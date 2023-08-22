@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/theme/theme_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -5,7 +6,8 @@ import 'package:get/get.dart';
 
 import 'app/routes/app_pages.dart';
 
-void main() {
+void main() async {
+  await ScreenUtil.ensureScreenSize();
   runApp(const AcnooApp());
 }
 
@@ -16,9 +18,10 @@ class AcnooApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       builder: (context, child) => GetMaterialApp(
-        title: "Application",
+        title: "Electronic POS",
         initialRoute: AppPages.INITIAL,
         getPages: AppPages.routes,
+        theme: AcnooTheme.lightTheme,
       ),
       designSize: Size(414, 896),
     );
