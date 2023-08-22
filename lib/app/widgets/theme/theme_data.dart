@@ -7,8 +7,8 @@ class AcnooTheme {
   static final lightTheme = ThemeData(
     //Typography
     fontFamily: 'Poppins',
-    // colorScheme:
-    //     ThemeData().colorScheme.copyWith(primary: AcnooAppColors.kPrimary),
+    colorScheme:
+        ThemeData().colorScheme.copyWith(primary: AcnooAppColors.kPrimary),
 
     //Appereance
     scaffoldBackgroundColor: AcnooAppColors.kPrimary,

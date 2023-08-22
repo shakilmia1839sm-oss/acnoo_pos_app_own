@@ -91,15 +91,16 @@ class AcnooLogo {
   void changeSize() {
     keyboardVisibilityController = KeyboardVisibilityController();
     //Update Keyboard Visibility Status
-    keyboardVisible =
-        keyboardVisibilityController.onChange.listen((bool visible) {
-      if (visible) {
-        logoHeight.value = logoHeight.value * 0.70;
-        spacing.value = 40;
-      } else {
-        logoHeight.value = 124;
-        spacing.value = 100;
-      }
-    });
+    keyboardVisible = keyboardVisibilityController.onChange.listen(
+      (bool visible) {
+        if (visible) {
+          logoHeight.value = logoHeight.value * 0.70;
+          spacing.value = 40;
+        } else {
+          logoHeight.value = 124;
+          spacing.value = 100;
+        }
+      },
+    );
   }
 }

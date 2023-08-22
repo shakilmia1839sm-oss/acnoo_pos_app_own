@@ -1,17 +1,34 @@
 import 'package:get/get.dart';
 
 class AcnooFormController extends GetxController {
-  final validator = AcnooValidation();
+  final validator = CoolAppValidation();
 
   RxBool obscureText = true.obs;
-  void toggleObscure() {
-    obscureText.value = !obscureText.value;
+  RxBool obscureText2 = true.obs;
+
+  void toggleObscure(RxBool value) {
+    value.value = !value.value;
   }
 }
 
-//For All kind of form validation
-class AcnooValidation {
-  //Email validation
+class CoolAppValidation {
+  String? validateUsername(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Username is required';
+    }
+
+    if (value.contains(' ')) {
+      return 'Username cannot contain spaces';
+    }
+
+    final usernameRegex = RegExp(r'^[a-zA-Z0-9_]+$');
+    if (!usernameRegex.hasMatch(value)) {
+      return 'Special characters not allowed';
+    }
+
+    return null;
+  }
+
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'Email is required';
@@ -27,14 +44,12 @@ class AcnooValidation {
     return null;
   }
 
-  //Password Validation
   String? validatePassword(String? value, {bool isRegistrationForm = false}) {
     if (value == null || value.isEmpty) {
       return 'Please enter a password';
     }
 
     if (isRegistrationForm) {
-      // Password validation for registration form
       if (value.length < 6) {
         return 'Password must be at least 6 characters long';
       }
@@ -49,10 +64,9 @@ class AcnooValidation {
       }
     }
 
-    return null; // Password is valid
+    return null;
   }
 
-  //Confirm Password Validation
   String? validateConfirmPassword(String? value, String? password) {
     if (value == null || value.isEmpty) {
       return 'Confirm password is required';
@@ -63,7 +77,6 @@ class AcnooValidation {
     return null;
   }
 
-  //Name Validator
   String? validateName(String? value) {
     if (value == null || value.isEmpty) {
       return 'Name is required';

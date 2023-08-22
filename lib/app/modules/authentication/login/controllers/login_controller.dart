@@ -1,23 +1,41 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
-class LoginController extends GetxController {
-  //TODO: Implement LoginController
+import '../../../../shared_controller/form_validation_controller.dart';
+import '../../../../widgets/constants.dart';
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
+class LoginController extends GetxController {
+  final logoSize = AcnooLogo();
+
+  late TextEditingController emailController;
+  late TextEditingController passwordController;
+
+  //For Validation
+  final formController = Get.put<AcnooFormController>(AcnooFormController());
+  final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
+
+  //Submit
+  void loginSubmit() {
+    if (loginFormKey.currentState!.validate()) {
+      Get.offAllNamed('/home');
+    }
   }
 
   @override
-  void onReady() {
-    super.onReady();
+  void onInit() {
+    super.onInit();
+    //For Logo Resizing
+    logoSize.changeSize();
+
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
   }
 
   @override
   void onClose() {
     super.onClose();
-  }
 
-  void increment() => count.value++;
+    emailController.dispose();
+    passwordController.dispose();
+  }
 }
