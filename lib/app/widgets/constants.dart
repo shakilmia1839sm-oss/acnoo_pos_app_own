@@ -1,0 +1,105 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+class AcnooAppColors {
+  static const k01 = Color(0xff567DF4);
+  static const k02 = Color(0xff22215B);
+  static const k03 = Color(0xff8B8B9E);
+  static const k04 = Color(0xffFFFFFF);
+  static const k05 = Color(0xffFF8C34);
+  static const k06 = Color(0xffF44236);
+  static const k07 = Color(0xff9D31FF);
+  static const kbg = Color(0xffF6F8FE);
+  static const kbg2 = Color(0xffF7F7F7);
+  static const kLine = Color(0xffE6E6E9);
+  static const k09 = Color(0xff23B100);
+
+  static const kPrimary = k01;
+  static const kWhite = Color(0xffffffff);
+
+  static const kMenuTitle = Color(0xff22215B);
+  static const kTextFiledBorder = Color(0xffD7D9DE);
+  static const kDividerBorder = Color(0xffD7D9DE);
+}
+
+//Acnoo Text Styles
+class AcnooTextStyle {
+  static final kHeadingText = TextStyle(
+      fontFamily: 'Poppins', fontSize: 24.sp, fontWeight: FontWeight.bold);
+
+  static final kSubtitleText = TextStyle(
+      fontFamily: 'Poppins', fontSize: 16.sp, fontWeight: FontWeight.normal);
+
+  static final kButtonText = TextStyle(
+      fontFamily: 'Poppins', fontSize: 20.sp, fontWeight: FontWeight.w600);
+}
+
+//InputDecoration
+class AcnooInputDecoration {
+  static final kUnstyledTextField = InputDecoration(
+      contentPadding: REdgeInsets.symmetric(horizontal: 2),
+      border: InputBorder.none,
+      focusedBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: AcnooAppColors.kPrimary)),
+      enabledBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: AcnooAppColors.k03)));
+}
+
+//Acnoo Button Styles
+class AcnooButtonStyle {
+  static final kPrimaryTextButton = ButtonStyle(
+    textStyle: MaterialStateProperty.all(
+        TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
+    minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
+    backgroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
+    foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+    shape: MaterialStateProperty.all(RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(30),
+    )),
+  );
+  static final kSecondaryButton = ButtonStyle(
+      textStyle: MaterialStateProperty.all(TextStyle(fontSize: 16.sp)),
+      foregroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
+      minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
+      shape: MaterialStateProperty.all(RoundedRectangleBorder(
+          side: BorderSide(color: AcnooAppColors.kPrimary, width: 1.w),
+          borderRadius: BorderRadius.circular(30))));
+
+  static final kTertiaryButton = ButtonStyle(
+    textStyle: MaterialStateProperty.all(TextStyle(fontSize: 16.sp)),
+    minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
+    backgroundColor:
+        MaterialStateProperty.all(AcnooAppColors.k06.withOpacity(0.1)),
+    foregroundColor: MaterialStateProperty.all<Color>(AcnooAppColors.k06),
+    shape: MaterialStateProperty.all(RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(30),
+    )),
+  );
+}
+
+//Logo responsive resizing widget
+class AcnooLogo {
+  RxDouble logoHeight = 124.0.obs;
+  RxDouble spacing = 100.0.obs;
+
+  late StreamSubscription<bool> keyboardVisible;
+  late KeyboardVisibilityController keyboardVisibilityController;
+  void changeSize() {
+    keyboardVisibilityController = KeyboardVisibilityController();
+    //Update Keyboard Visibility Status
+    keyboardVisible =
+        keyboardVisibilityController.onChange.listen((bool visible) {
+      if (visible) {
+        logoHeight.value = logoHeight.value * 0.70;
+        spacing.value = 40;
+      } else {
+        logoHeight.value = 124;
+        spacing.value = 100;
+      }
+    });
+  }
+}

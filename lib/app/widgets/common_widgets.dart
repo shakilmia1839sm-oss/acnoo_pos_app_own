@@ -1,0 +1,513 @@
+import 'package:bootstrap_icons/bootstrap_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+import '../shared_controller/image_picker_controller.dart';
+import 'constants.dart';
+
+//Rounded Scaffold Container
+class AcnooScaffoldContainer extends StatelessWidget {
+  const AcnooScaffoldContainer({super.key, required this.child, this.topBar});
+  final Widget child;
+  final Widget? topBar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        margin: REdgeInsets.only(top: 8),
+        clipBehavior: Clip.antiAlias,
+        height: ScreenUtil().screenHeight,
+        width: ScreenUtil().screenWidth,
+        decoration: BoxDecoration(
+            color: AcnooAppColors.kWhite,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(35.r))),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [if (topBar != null) topBar!, Expanded(child: child)],
+        ));
+  }
+}
+
+//Image picker popup
+class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
+  const AcnooImagePickerPopup({Key? key, this.galleryImage, this.cameraImage})
+      : super(key: key);
+
+  final VoidCallback? galleryImage;
+  final VoidCallback? cameraImage;
+
+  @override
+  Widget build(BuildContext context) {
+    Get.lazyPut<AcnooImagePickerController>(() => AcnooImagePickerController());
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      insetPadding: REdgeInsets.all(24),
+      child: Padding(
+        padding: REdgeInsets.fromLTRB(16, 12, 16, 36),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Choose',
+                    style: AcnooTextStyle.kHeadingText
+                        .copyWith(fontSize: 18, color: AcnooAppColors.k02)),
+                IconButton(
+                    onPressed: () => Get.back(),
+                    iconSize: 16.sp,
+                    icon: CircleAvatar(
+                        backgroundColor: AcnooAppColors.kbg,
+                        foregroundColor: AcnooAppColors.k02,
+                        radius: 16.r,
+                        child: Icon(Icons.close)))
+              ],
+            ),
+            RSizedBox(height: 26),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                InkResponse(
+                  onTap: galleryImage,
+                  child: Column(children: [
+                    Image.asset('assets/images/maan_assets/gallery_icon.png',
+                        color: AcnooAppColors.kPrimary, width: 40),
+                    RSizedBox(height: 6),
+                    Text('Gallery',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 18.sp, color: AcnooAppColors.kPrimary))
+                  ]),
+                ),
+                RSizedBox(width: 40),
+                InkResponse(
+                  onTap: cameraImage,
+                  child: Column(children: [
+                    Icon(
+                      BootstrapIcons.camera,
+                      size: 40,
+                      color: AcnooAppColors.k03,
+                    ),
+                    RSizedBox(height: 6),
+                    Text('Camera',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 18.sp, color: AcnooAppColors.k03))
+                  ]),
+                )
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+//Acnoo Styled Custom Switch
+class AcnooSwitch extends StatefulWidget {
+  const AcnooSwitch._({
+    required this.key,
+    required this.value,
+    required this.onChanged,
+    required this.height,
+    required this.width,
+    required this.padding,
+    required this.circleSize,
+    this.activeTrackColor,
+    this.activeThumbColor,
+    this.inactiveTrackColor,
+    this.inactiveThumbColor,
+  }) : super(key: key);
+
+  final Key? key;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final double height;
+  final double width;
+  final double padding;
+  final double circleSize;
+  final Color? activeTrackColor;
+  final Color? activeThumbColor;
+  final Color? inactiveTrackColor;
+  final Color? inactiveThumbColor;
+
+  // Large Switch
+  const AcnooSwitch.large({
+    Key? key,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+    Color? activeTrackColor,
+    Color? activeThumbColor,
+    Color? inactiveTrackColor,
+    Color? inactiveThumbColor,
+  }) : this._(
+          key: key,
+          value: value,
+          onChanged: onChanged,
+          height: 22.0,
+          width: 40.0,
+          padding: 2,
+          circleSize: 18.0,
+          activeTrackColor: activeTrackColor,
+          activeThumbColor: activeThumbColor,
+          inactiveTrackColor: inactiveTrackColor,
+          inactiveThumbColor: inactiveThumbColor,
+        );
+
+  // Medium Switch
+  const AcnooSwitch.medium({
+    Key? key,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+    Color? activeTrackColor,
+    Color? activeThumbColor,
+    Color? inactiveTrackColor,
+    Color? inactiveThumbColor,
+  }) : this._(
+          key: key,
+          value: value,
+          onChanged: onChanged,
+          height: 18.0,
+          width: 36.0,
+          padding: 4.0,
+          circleSize: 10.0,
+          activeTrackColor: activeTrackColor,
+          activeThumbColor: activeThumbColor,
+          inactiveTrackColor: inactiveTrackColor,
+          inactiveThumbColor: inactiveThumbColor,
+        );
+
+  // Small Switch
+  const AcnooSwitch.small({
+    Key? key,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+    Color? activeTrackColor,
+    Color? activeThumbColor,
+    Color? inactiveTrackColor,
+    Color? inactiveThumbColor,
+  }) : this._(
+          key: key,
+          value: value,
+          onChanged: onChanged,
+          height: 14.0,
+          width: 28.0,
+          padding: 3.0,
+          circleSize: 8.0,
+          activeTrackColor: activeTrackColor,
+          activeThumbColor: activeThumbColor,
+          inactiveTrackColor: inactiveTrackColor,
+          inactiveThumbColor: inactiveThumbColor,
+        );
+
+  @override
+  State<AcnooSwitch> createState() => _AcnooSwitchState();
+}
+
+class _AcnooSwitchState extends State<AcnooSwitch> {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: REdgeInsets.all(14),
+      child: GestureDetector(
+        onTap: () {
+          final newValue = !widget.value;
+          widget.onChanged(newValue);
+        },
+        onPanEnd: (_) {
+          final newValue = !widget.value;
+          widget.onChanged(newValue);
+        },
+        child: AnimatedContainer(
+          height: widget.height,
+          width: widget.width,
+          padding: EdgeInsets.all(widget.padding),
+          alignment:
+              widget.value ? Alignment.centerRight : Alignment.centerLeft,
+          duration: const Duration(milliseconds: 300),
+          decoration: BoxDecoration(
+            color: widget.value
+                ? widget.activeTrackColor ?? AcnooAppColors.kPrimary
+                : widget.inactiveTrackColor,
+            border: widget.value
+                ? null
+                : Border.all(color: const Color(0xff767676)),
+            borderRadius: BorderRadius.circular(widget.width / 2),
+          ),
+          child: Container(
+            height: widget.circleSize,
+            width: widget.circleSize,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: widget.value
+                  ? widget.activeThumbColor ?? AcnooAppColors.kWhite
+                  : widget.inactiveThumbColor ?? const Color(0xff767676),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+//AcnooInfoCard Widget
+class AcnooInfoCard extends StatelessWidget {
+  AcnooInfoCard({
+    Key? key,
+    this.ontap,
+    this.avatarImage,
+    this.leading,
+    this.topbarTitle,
+    this.topbarSubtitle,
+    this.trailing,
+    this.bottomBar,
+  }) : super(key: key)
+
+  //Throwing exception for {avatar image and leading can't be access at the same time}
+  {
+    if (avatarImage != null && leading != null) {
+      throw ArgumentError(
+          'Only either avatarImage or leading can be used, not both.');
+    }
+  }
+
+  final VoidCallback? ontap;
+  final ImageProvider? avatarImage;
+  final Widget? leading;
+  final Widget? topbarTitle;
+  final Widget? topbarSubtitle;
+  final Widget? trailing;
+  final Row? bottomBar;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkResponse(
+      onTap: ontap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: AcnooAppColors.kWhite,
+          boxShadow: [
+            BoxShadow(
+              color: AcnooAppColors.k03,
+              blurStyle: BlurStyle.outer,
+              blurRadius: 0.3,
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            // Top Section
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    // Avatar Section or Leading Widget
+                    if (avatarImage != null)
+                      Container(
+                        height: 42,
+                        width: 42,
+                        clipBehavior: Clip.antiAlias,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AcnooAppColors.kPrimary,
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: avatarImage!,
+                          ),
+                        ),
+                      )
+                    else if (leading != null)
+                      leading!,
+                    const RSizedBox(width: 10),
+                    // Title And Subtitle area
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (topbarTitle != null) topbarTitle!,
+                        const RSizedBox(height: 2),
+                        if (topbarSubtitle != null) topbarSubtitle!,
+                      ],
+                    ),
+                  ],
+                ),
+                trailing ?? const SizedBox(),
+              ],
+            ),
+            const RSizedBox(height: 17),
+
+            // Bottom bar
+            bottomBar ?? const SizedBox(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+//Acnoo Chip Style Discount TextFiled
+class AcnooDiscountChip extends StatelessWidget {
+  const AcnooDiscountChip(
+      {super.key,
+      this.chipColor,
+      this.chipUnit,
+      this.hintText,
+      this.chipController});
+  final Color? chipColor;
+  final String? chipUnit;
+  final String? hintText;
+  final TextEditingController? chipController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 30.h,
+      width: 66.w,
+      decoration: ShapeDecoration(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6.r),
+              side: BorderSide(
+                  color: chipColor ?? AcnooAppColors.kPrimary, width: 1.5.w))),
+      child: Row(children: [
+        Container(
+          alignment: Alignment.center,
+          height: 30.h,
+          width: 26.w,
+          color: chipColor ?? AcnooAppColors.kPrimary,
+          child: Text(
+            chipUnit ?? "%",
+            style: AcnooTextStyle.kHeadingText
+                .copyWith(color: AcnooAppColors.kWhite, fontSize: 16.sp),
+          ),
+        ),
+        Expanded(
+          child: TextFormField(
+            textAlign: TextAlign.end,
+            cursorColor: AcnooAppColors.kPrimary,
+            controller: chipController,
+            style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.sp),
+            decoration: InputDecoration(
+                hintText: hintText ?? "0",
+                contentPadding: REdgeInsets.symmetric(horizontal: 2),
+                border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none),
+            keyboardType: TextInputType.number,
+            inputFormatters: <TextInputFormatter>[
+              FilteringTextInputFormatter.digitsOnly,
+            ],
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+//Scaffold Toast
+showScaffoldToast(
+    {required BuildContext context,
+    required String message,
+    SnackBarAction? action}) {
+  final scaffold = ScaffoldMessenger.of(context);
+  scaffold.showSnackBar(
+    SnackBar(
+        backgroundColor: AcnooAppColors.k03,
+        duration: Duration(milliseconds: 1500),
+        content: Text(message),
+        action: action),
+  );
+}
+
+//Customized Tile
+class TileContainer extends StatelessWidget {
+  const TileContainer({super.key, required this.title, required this.content});
+  final String title;
+  final String content;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: REdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      decoration: BoxDecoration(
+          color: AcnooAppColors.kbg2, borderRadius: BorderRadius.circular(8)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title,
+              style: AcnooTextStyle.kSubtitleText
+                  .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03)),
+          SizedBox(height: 8.h),
+          Text(
+            content,
+            style: AcnooTextStyle.kHeadingText
+                .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+//Plan Upgrade Popup
+// class AcnooSubsPopup extends StatelessWidget {
+//   const AcnooSubsPopup({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Dialog(
+//       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+//       insetPadding: REdgeInsets.all(24),
+//       child: Padding(
+//         padding: REdgeInsets.fromLTRB(20, 16, 20, 30),
+//         child: Column(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             Stack(
+//               children: [
+//                 Container(
+//                     height: 198.h,
+//                     decoration: const BoxDecoration(
+//                         image: DecorationImage(
+//                             image: AssetImage(
+//                                 'assets/images/maan_assets/upgrade.png')))),
+//                 Positioned(
+//                   right: 0,
+//                   child: IconButton(
+//                       onPressed: () => Get.close(1),
+//                       iconSize: 16.sp,
+//                       icon: const CircleAvatar(
+//                           backgroundColor: AcnooAppColors.kbg2,
+//                           foregroundColor: AcnooAppColors.k02,
+//                           child: Icon(Icons.close))),
+//                 )
+//               ],
+//             ),
+//             SizedBox(height: 9.h),
+//             Text('End your Free plan',
+//                 style: AcnooTextStyle.kHeadingText
+//                     .copyWith(fontSize: 24.sp, color: AcnooAppColors.k02)),
+//             SizedBox(height: 12.h),
+//             Text('Your Free Package is almost done, buy your next plan Thanks.',
+//                 textAlign: TextAlign.center,
+//                 style: AcnooTextStyle.kSubtitleText
+//                     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03)),
+//             Padding(
+//               padding: REdgeInsets.only(top: 40),
+//               child: TextButton(
+//                   onPressed: () =>
+//                       Get.toNamed(Routes.SUBSCRIPTION, arguments: false),
+//                   style: AcnooButtonStyle.kPrimaryTextButton,
+//                   child: Text("Update Your Package")),
+//             )
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
