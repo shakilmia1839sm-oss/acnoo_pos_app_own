@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../modules/home/bindings/home_binding.dart';
-import '../modules/home/views/home_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
 import '../modules/authentication/login/views/login_view.dart';
 import '../modules/authentication/onboard/bindings/onboard_binding.dart';
@@ -12,6 +10,10 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/views/home_view.dart';
+import '../modules/authentication/profile_setup/bindings/profile_setup_binding.dart';
+import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 
 part 'app_routes.dart';
 
@@ -50,6 +52,11 @@ class AppPages {
       name: _Paths.REGISTER,
       page: () => const RegisterView(),
       binding: RegisterBinding(),
+    ),
+    GetPage(
+      name: _Paths.PROFILE_SETUP,
+      page: () => const ProfileSetupView(),
+      binding: ProfileSetupBinding(),
     ),
   ];
 }

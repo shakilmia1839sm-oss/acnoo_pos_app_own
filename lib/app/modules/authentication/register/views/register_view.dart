@@ -1,7 +1,12 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:unicons/unicons.dart';
 
+import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/constants.dart';
 import '../controllers/register_controller.dart';
 
 class RegisterView extends GetView<RegisterController> {
@@ -9,14 +14,178 @@ class RegisterView extends GetView<RegisterController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('RegisterView'),
-        centerTitle: true,
+      extendBody: true,
+      resizeToAvoidBottomInset: false,
+      appBar: AppBar(title: Text('Register')),
+      body: AcnooScaffoldContainer(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Obx(
+            () => AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              padding: REdgeInsets.fromLTRB(
+                  24, controller.logoSize.spacing.value, 24, 16),
+              child: Form(
+                key: controller.regFormKey,
+                child: Column(
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                      height: controller.logoSize.logoHeight.value * 0.95,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(
+                              'assets/images/acnoo_assets/splash_logo.png'),
+                        ),
+                      ),
+                    ),
+                    RSizedBox(height: controller.logoSize.spacing.value * 0.5),
+
+                    //Email Field
+                    TextFormField(
+                      controller: controller.emailController,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) => controller.formController.validator
+                          .validateEmail(value),
+                      decoration: InputDecoration(
+                          labelText: 'Email', hintText: 'user@example.com'),
+                    ),
+                    RSizedBox(height: 20),
+
+                    //Password Field
+                    TextFormField(
+                      obscureText: controller.formController.obscureText.value,
+                      controller: controller.passwordController,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) => controller.formController.validator
+                          .validatePassword(value, isRegistrationForm: true),
+                      decoration: InputDecoration(
+                          labelText: 'Password',
+                          hintText: '••••••••',
+                          suffixIcon: IconButton(
+                              onPressed: () => controller.formController
+                                  .toggleObscure(
+                                      controller.formController.obscureText),
+                              icon: Icon(
+                                  controller.formController.obscureText.value
+                                      ? UniconsLine.eye_slash
+                                      : UniconsLine.eye))),
+                    ),
+                    RSizedBox(height: 20),
+
+                    //Confirm Password Field
+                    TextFormField(
+                      obscureText: controller.formController.obscureText2.value,
+                      controller: controller.confirmPasswordController,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) => controller.formController.validator
+                          .validateConfirmPassword(
+                              value, controller.passwordController.text),
+                      decoration: InputDecoration(
+                        labelText: 'Confirm Password',
+                        hintText: '••••••••',
+                        suffixIcon: IconButton(
+                          onPressed: () => controller.formController
+                              .toggleObscure(
+                                  controller.formController.obscureText2),
+                          icon: Icon(
+                              controller.formController.obscureText2.value
+                                  ? UniconsLine.eye_slash
+                                  : UniconsLine.eye),
+                        ),
+                      ),
+                    ),
+                    RSizedBox(height: 30),
+
+                    //Register Button
+                    TextButton(
+                      onPressed: () => controller.regSubmit(
+                        ConfirmMailDialog(
+                          userEmail: controller.emailController.text,
+                          onPress: () => Get.offAllNamed('/profile-setup'),
+                        ),
+                      ),
+                      style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                        textStyle: MaterialStateProperty.all(
+                          AcnooTextStyle.kHeadingText.copyWith(
+                              fontSize: 20.sp, color: AcnooAppColors.k02),
+                        ),
+                      ),
+                      child: Text('Register'),
+                    ),
+                    RSizedBox(height: 24),
+
+                    //Login Btn
+                    Text.rich(
+                      TextSpan(
+                        text: 'Already have an account? ',
+                        style: AcnooTextStyle.kSubtitleText
+                            .copyWith(fontSize: 14.sp),
+                        children: [
+                          TextSpan(
+                            text: 'Login',
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => Get.offAndToNamed('/login'),
+                            style: AcnooTextStyle.kHeadingText.copyWith(
+                                fontSize: 14.sp,
+                                color: AcnooAppColors.kPrimary),
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
-      body: const Center(
-        child: Text(
-          'RegisterView is working',
-          style: TextStyle(fontSize: 20),
+    );
+  }
+}
+
+class ConfirmMailDialog extends StatelessWidget {
+  const ConfirmMailDialog({Key? key, required this.userEmail, this.onPress})
+      : super(key: key);
+  final userEmail;
+  final VoidCallback? onPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      insetPadding: REdgeInsets.all(24),
+      child: Padding(
+        padding: REdgeInsets.fromLTRB(42, 38, 42, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Verify Your Email',
+                style: AcnooTextStyle.kHeadingText
+                    .copyWith(color: AcnooAppColors.k02)),
+            RSizedBox(height: 16),
+            Text('We have sent a confirmation email to',
+                textAlign: TextAlign.center,
+                style: AcnooTextStyle.kSubtitleText),
+            RSizedBox(height: 4),
+            Text(
+              userEmail,
+              textAlign: TextAlign.center,
+              style: AcnooTextStyle.kHeadingText
+                  .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
+            ),
+            RSizedBox(height: 12),
+            Text('It May be that the mail ended up in your spam folder.',
+                textAlign: TextAlign.center,
+                style: AcnooTextStyle.kSubtitleText),
+            RSizedBox(height: 17),
+            TextButton(
+                onPressed: onPress,
+                style: AcnooButtonStyle.kPrimaryTextButton,
+                child: Text('Got it'))
+          ],
         ),
       ),
     );
