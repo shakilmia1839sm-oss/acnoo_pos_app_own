@@ -1,22 +1,172 @@
+import 'package:electronics_pos/app/widgets/constants.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../controllers/home_screen_controller.dart';
+import '../widgets/dashboard_overview.dart';
 
 class HomeScreenView extends GetView<HomeScreenController> {
   const HomeScreenView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      //AppBar
       appBar: AppBar(
-        title: const Text('HomeScreenView'),
-        centerTitle: true,
+        centerTitle: false,
+        leading: Padding(
+          padding: REdgeInsets.only(left: 16),
+          child: Container(
+            height: 40.h,
+            width: 40.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image:
+                    AssetImage('assets/images/acnoo_assets/profile_image.jpg'),
+              ),
+            ),
+          ),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Shaidul Store',
+              style: AcnooTextStyle.kHeadingText
+                  .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
+            ),
+            Text(
+              'Free plan',
+              style: AcnooTextStyle.kSubtitleText,
+            )
+          ],
+        ),
+        actions: [
+          IconButton(
+              onPressed: () => Get.toNamed('/'),
+              icon: Badge(child: Icon(FeatherIcons.bell))),
+          RSizedBox(width: 12)
+        ],
       ),
-      body: const Center(
-        child: Text(
-          'HomeScreenView is working',
-          style: TextStyle(fontSize: 20),
+      body: AcnooScaffoldContainer(
+        topBarBgColor: AcnooAppColors.kbg,
+        topBar: Padding(
+          padding: REdgeInsets.symmetric(horizontal: 24),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Dashboard Overview'),
+              Obx(
+                () => AcnooSwitch.small(
+                  inactiveTrackColor: AcnooAppColors.kWhite,
+                  value: controller.showDashboardOverview.value,
+                  onChanged: (value) =>
+                      controller.showDashboardOverview.value = value,
+                ),
+              )
+            ],
+          ),
+        ),
+        child: Obx(
+          () => SingleChildScrollView(
+            child: controller.showDashboardOverview.value
+                ? AcnooDashboardOverview()
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      //--------Grid Menus--------//
+                      GridView.builder(
+                        padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                        physics: NeverScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          childAspectRatio: 114 / 97,
+                          mainAxisSpacing: 12.h,
+                          crossAxisSpacing: 12.w,
+                          crossAxisCount: 3,
+                        ),
+                        shrinkWrap: true,
+                        itemCount: 15,
+                        itemBuilder: (context, index) => InkResponse(
+                          onTap: () => Get.toNamed(
+                              controller.menuItems[index]["navigation"]),
+                          child: Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                color: controller.menuItems[index]["color"],
+                                borderRadius: BorderRadius.circular(6)),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                    height: 46.h,
+                                    decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                            fit: BoxFit.fitHeight,
+                                            image: AssetImage(controller
+                                                .menuItems[index]["image"])))),
+                                RSizedBox(height: 4),
+                                Text(
+                                  controller.menuItems[index]["title"],
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 14.sp,
+                                    color: AcnooAppColors.k02,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      //What's New
+                      Padding(
+                        padding: REdgeInsets.fromLTRB(24, 12, 0, 12),
+                        child: Text(
+                          'What’s new',
+                          style: AcnooTextStyle.kHeadingText.copyWith(
+                              fontSize: 18.sp, color: AcnooAppColors.k02),
+                        ),
+                      ),
+                      //What's New Banner
+                      RSizedBox(
+                        height: 150,
+                        child: ListView.builder(
+                          physics: BouncingScrollPhysics(),
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: controller.bannerAds.length,
+                          itemBuilder: (context, index) => Padding(
+                            padding: REdgeInsets.only(
+                                left: index == controller.bannerAds.length - 1
+                                    ? 0
+                                    : 24,
+                                right: index == controller.bannerAds.length - 1
+                                    ? 0
+                                    : 18),
+                            child: Container(
+                              height: 150.h,
+                              width: 318.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                image: DecorationImage(
+                                  image:
+                                      AssetImage(controller.bannerAds[index]),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      RSizedBox(height: 24),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

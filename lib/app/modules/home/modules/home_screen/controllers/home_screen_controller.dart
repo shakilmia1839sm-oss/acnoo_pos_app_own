@@ -1,23 +1,106 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeScreenController extends GetxController {
-  //TODO: Implement HomeScreenController
+  //Dashboard Menu Items
+  List<Map<String, dynamic>> menuItems = [
+    {
+      "title": "Sales",
+      "color": Color(0xffEDFAFF),
+      "navigation": "/sales",
+      "image": "assets/images/grid_menu/grid_item01.png"
+    },
+    {
+      "title": "Parties",
+      "color": Color(0xffFFF6ED),
+      "navigation": "/parties",
+      "image": "assets/images/grid_menu/grid_item02.png"
+    },
+    {
+      "title": "Purchase",
+      "color": Color(0xffEAFFEA),
+      "navigation": "/purchase",
+      "image": "assets/images/grid_menu/grid_item03.png"
+    },
+    {
+      "title": "Products",
+      "color": Color(0xffEAFFEA),
+      "navigation": "/products",
+      "image": "assets/images/grid_menu/grid_item04.png"
+    },
+    {
+      "title": "Due List",
+      "color": Color(0xffEDFAFF),
+      "navigation": "/due-list",
+      "image": "assets/images/grid_menu/grid_item05.png"
+    },
+    {
+      "title": "Stock",
+      "color": Color(0xffFFF4F4),
+      "navigation": "/stock",
+      "image": "assets/images/grid_menu/grid_item06.png"
+    },
+    {
+      "title": "Reports",
+      "color": Color(0xffFFF3FB),
+      "navigation": "/reports",
+      "image": "assets/images/grid_menu/grid_item07.png"
+    },
+    {
+      "title": "Sales List",
+      "color": Color(0xffFFF4F4),
+      "navigation": "/sales-list",
+      "image": "assets/images/grid_menu/grid_item08.png"
+    },
+    {
+      "title": "Purchase List",
+      "color": Color(0xffEDEFFF),
+      "navigation": "/purchase-list",
+      "image": "assets/images/grid_menu/grid_item09.png"
+    },
+    {
+      "title": "Loss/Profit",
+      "color": Color(0xffEDFAFF),
+      "navigation": "/loss-profit",
+      "image": "assets/images/grid_menu/grid_item10.png"
+    },
+    {
+      "title": "Ledger",
+      "color": Color(0xffEAFFEA),
+      "navigation": "/ledger",
+      "image": "assets/images/grid_menu/grid_item11.png"
+    },
+    {
+      "title": "Warranty",
+      "color": Color(0xffFFF6ED),
+      "navigation": "/warranty",
+      "image": "assets/images/grid_menu/grid_item12.png"
+    },
+    {
+      "title": "SMS",
+      "color": Color(0xffFFF6ED),
+      "navigation": "/sms",
+      "image": "assets/images/grid_menu/grid_item13.png"
+    },
+    {
+      "title": "Income",
+      "color": Color(0xffFFF3FB),
+      "navigation": "/income",
+      "image": "assets/images/grid_menu/grid_item14.png"
+    },
+    {
+      "title": "Expense",
+      "color": Color(0xffEDFAFF),
+      "navigation": "/expense",
+      "image": "assets/images/grid_menu/grid_item15.png"
+    },
+  ];
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
-  }
+  //Banner Ads
+  List<String> bannerAds = [
+    'assets/images/banner_images/banner_image01.png',
+    'assets/images/banner_images/banner_image02.png'
+  ];
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
+  RxBool showDashboardOverview = false.obs;
 }

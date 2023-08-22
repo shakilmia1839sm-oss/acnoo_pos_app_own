@@ -25,7 +25,7 @@ class AcnooEmptyScreen extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 10.h),
+          RSizedBox(height: 10),
           Text(
             yourMsg ?? '',
             textAlign: TextAlign.center,

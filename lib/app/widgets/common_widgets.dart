@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,39 +11,46 @@ import 'constants.dart';
 //Rounded Scaffold Container
 class AcnooScaffoldContainer extends StatelessWidget {
   const AcnooScaffoldContainer({
-    super.key,
+    Key? key,
     required this.child,
     this.topBar,
-    this.bodyBgColor,
+    this.childBgColor,
     this.topBarBgColor,
-  });
+  }) : super(key: key);
   final Widget child;
   final Widget? topBar;
-  final Color? bodyBgColor;
   final Color? topBarBgColor;
+  final Color? childBgColor;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: REdgeInsets.only(top: 10),
+      margin: REdgeInsets.only(top: 8),
       clipBehavior: Clip.antiAlias,
       height: ScreenUtil().screenHeight,
       width: ScreenUtil().screenWidth,
       decoration: BoxDecoration(
-          color: bodyBgColor,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+        color: AcnooAppColors.kWhite,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(35.r),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (topBar != null)
             DecoratedBox(
-                decoration: BoxDecoration(color: topBarBgColor ?? Colors.white),
-                child: topBar!),
+              decoration:
+                  BoxDecoration(color: topBarBgColor ?? AcnooAppColors.kWhite),
+              child: topBar!,
+            ),
           Expanded(
             child: DecoratedBox(
-                decoration: BoxDecoration(color: bodyBgColor ?? Colors.white),
-                child: child),
+              decoration:
+                  BoxDecoration(color: childBgColor ?? AcnooAppColors.kWhite),
+              child: child,
+            ),
           )
         ],
       ),
@@ -124,6 +132,7 @@ class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
   }
 }
 
+//Acnoo Styled Custom Switch
 //Acnoo Styled Custom Switch
 class AcnooSwitch extends StatefulWidget {
   const AcnooSwitch._({
@@ -461,7 +470,7 @@ class TileContainer extends StatelessWidget {
           Text(title,
               style: AcnooTextStyle.kSubtitleText
                   .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03)),
-          SizedBox(height: 8.h),
+          RSizedBox(height: 8),
           Text(
             content,
             style: AcnooTextStyle.kHeadingText
@@ -494,7 +503,7 @@ class TileContainer extends StatelessWidget {
 //                     decoration: const BoxDecoration(
 //                         image: DecorationImage(
 //                             image: AssetImage(
-//                                 'assets/images/maan_assets/upgrade.png')))),
+//                                 'assets/images/Acnoo_assets/upgrade.png')))),
 //                 Positioned(
 //                   right: 0,
 //                   child: IconButton(

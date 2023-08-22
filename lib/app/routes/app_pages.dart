@@ -42,6 +42,7 @@ class AppPages {
       page: () => const HomeView(),
       bindings: [
         HomeBinding(),
+        HomeScreenBinding(),
         SalesListBinding(),
         ReportsBinding(),
         OnlineStoreBinding(),
