@@ -1,11 +1,11 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
+import 'overview_container.dart';
 
 class AcnooDashboardOverview extends StatefulWidget {
   const AcnooDashboardOverview({super.key});
@@ -319,7 +319,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
                       amount: 55000,
-                      title: 'Total Expense ',
+                      title: 'Total Expense',
                     ),
                   ),
                   RSizedBox(width: 10),
@@ -334,51 +334,6 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
               ),
               RSizedBox(height: 24),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class OverviewContainer extends StatelessWidget {
-  const OverviewContainer({
-    Key? key,
-    this.bgColor,
-    required this.amount,
-    required this.title,
-  }) : super(key: key);
-
-  final Color? bgColor;
-  final int amount;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    //Number formatter
-    String formatAmount(int amount) =>
-        NumberFormat('#,###,###,###,###').format(amount);
-
-    return Container(
-      height: 72.h,
-      width: double.infinity,
-      alignment: Alignment.center,
-      decoration: ShapeDecoration(
-          color: bgColor ?? const Color(0xffEFDDFF),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            "\$${formatAmount(amount)}",
-            style: AcnooTextStyle.kSubtitleText
-                .copyWith(fontWeight: FontWeight.w600),
-          ),
-          RSizedBox(height: 8),
-          Text(
-            title,
-            style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 14.sp),
           ),
         ],
       ),
