@@ -7,14 +7,14 @@ import '../data/onboard_data.dart';
 class OnboardController extends GetxController {
   final onboardItems = AcnooOnboardData.onboardItem;
 
-  final box = GetStorage();
+  final GetStorage box = GetStorage();
 
   late PageController pageController;
   RxInt currentIndex = 0.obs;
 
-  void nextPage() {
+  void nextPage() async {
     if (currentIndex == onboardItems.length - 1) {
-      box.write('onboardComplete', true);
+      await box.write('onboardComplete', true);
       Get.offAllNamed('/welcome');
     } else {
       pageController.nextPage(
@@ -25,7 +25,7 @@ class OnboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    pageController = PageController(initialPage: 0);
+    pageController = PageController(initialPage: currentIndex.value);
   }
 
   @override
