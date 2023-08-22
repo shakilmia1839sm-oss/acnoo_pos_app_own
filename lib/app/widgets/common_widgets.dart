@@ -9,25 +9,44 @@ import 'constants.dart';
 
 //Rounded Scaffold Container
 class AcnooScaffoldContainer extends StatelessWidget {
-  const AcnooScaffoldContainer({super.key, required this.child, this.topBar});
+  const AcnooScaffoldContainer({
+    super.key,
+    required this.child,
+    this.topBar,
+    this.bodyBgColor,
+    this.topBarBgColor,
+  });
   final Widget child;
   final Widget? topBar;
+  final Color? bodyBgColor;
+  final Color? topBarBgColor;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: REdgeInsets.only(top: 8),
-        clipBehavior: Clip.antiAlias,
-        height: ScreenUtil().screenHeight,
-        width: ScreenUtil().screenWidth,
-        decoration: BoxDecoration(
-            color: AcnooAppColors.kWhite,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(35.r))),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [if (topBar != null) topBar!, Expanded(child: child)],
-        ));
+      margin: REdgeInsets.only(top: 10),
+      clipBehavior: Clip.antiAlias,
+      height: ScreenUtil().screenHeight,
+      width: ScreenUtil().screenWidth,
+      decoration: BoxDecoration(
+          color: bodyBgColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (topBar != null)
+            DecoratedBox(
+                decoration: BoxDecoration(color: topBarBgColor ?? Colors.white),
+                child: topBar!),
+          Expanded(
+            child: DecoratedBox(
+                decoration: BoxDecoration(color: bodyBgColor ?? Colors.white),
+                child: child),
+          )
+        ],
+      ),
+    );
   }
 }
 

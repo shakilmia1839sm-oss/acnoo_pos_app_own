@@ -1,23 +1,22 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../data/subscription_data.dart';
+
 class SubscriptionController extends GetxController {
-  //TODO: Implement SubscriptionController
+  RxList<AcnooSubscriptionFeaturesModel> featureInfo =
+      AcnooSubscriptionFeatures.features.obs;
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
-  }
+  RxList<AcnooSubscriptionModel> subscriptions =
+      AcnooSubscriptionFeatures.subscription.obs;
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
+  final bool fromSettings = Get.arguments;
+//----------Show Dialog----------//
+  void viewDetails({required int index, required Widget popupWidget}) =>
+      Get.dialog(
+        popupWidget,
+        transitionDuration: Duration(milliseconds: 200),
+        transitionCurve: Curves.easeInOut,
+        arguments: featureInfo[index],
+      );
 }

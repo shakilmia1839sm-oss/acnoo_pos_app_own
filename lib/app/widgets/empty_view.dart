@@ -29,8 +29,10 @@ class AcnooEmptyScreen extends StatelessWidget {
           Text(
             yourMsg ?? '',
             textAlign: TextAlign.center,
-            style: AcnooTextStyle.kSubtitleText
-                .copyWith(fontSize: 20.sp, color: AcnooAppColors.k02),
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 20.sp,
+              color: AcnooAppColors.k02,
+            ),
           )
         ],
       ),
