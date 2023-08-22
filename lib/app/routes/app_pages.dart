@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
+import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
 import '../modules/authentication/login/views/login_view.dart';
 import '../modules/authentication/onboard/bindings/onboard_binding.dart';
@@ -12,10 +14,10 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/congratulation/bindings/congratulation_binding.dart';
-import '../modules/congratulation/views/congratulation_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/subscription/bindings/subscription_binding.dart';
+import '../modules/subscription/views/subscription_view.dart';
 
 part 'app_routes.dart';
 
@@ -64,6 +66,11 @@ class AppPages {
       name: _Paths.CONGRATULATION,
       page: () => const CongratulationView(),
       binding: CongratulationBinding(),
+    ),
+    GetPage(
+      name: _Paths.SUBSCRIPTION,
+      page: () => const SubscriptionView(),
+      binding: SubscriptionBinding(),
     ),
   ];
 }

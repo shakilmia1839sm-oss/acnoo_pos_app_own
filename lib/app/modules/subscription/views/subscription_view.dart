@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
-import '../controllers/congratulation_controller.dart';
+import '../controllers/subscription_controller.dart';
 
-class CongratulationView extends GetView<CongratulationController> {
-  const CongratulationView({Key? key}) : super(key: key);
+class SubscriptionView extends GetView<SubscriptionController> {
+  const SubscriptionView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('CongratulationView'),
+        title: const Text('SubscriptionView'),
         centerTitle: true,
       ),
       body: const Center(
         child: Text(
-          'CongratulationView is working',
+          'SubscriptionView is working',
           style: TextStyle(fontSize: 20),
         ),
       ),

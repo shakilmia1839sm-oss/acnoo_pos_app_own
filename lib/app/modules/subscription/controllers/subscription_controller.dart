@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-class CongratulationController extends GetxController {
-  //TODO: Implement CongratulationController
+class SubscriptionController extends GetxController {
+  //TODO: Implement SubscriptionController
 
   final count = 0.obs;
   @override
