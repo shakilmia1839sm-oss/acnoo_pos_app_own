@@ -73,7 +73,7 @@ class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
                 InkResponse(
                   onTap: galleryImage,
                   child: Column(children: [
-                    Image.asset('assets/images/maan_assets/gallery_icon.png',
+                    Image.asset('assets/images/acnoo_assets/gallery_icon.png',
                         color: AcnooAppColors.kPrimary, width: 40),
                     RSizedBox(height: 6),
                     Text('Gallery',

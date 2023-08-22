@@ -10,6 +10,7 @@ abstract class Routes {
   static const LOGIN = _Paths.LOGIN;
   static const REGISTER = _Paths.REGISTER;
   static const PROFILE_SETUP = _Paths.PROFILE_SETUP;
+  static const CONGRATULATION = _Paths.CONGRATULATION;
 }
 
 abstract class _Paths {
@@ -21,4 +22,5 @@ abstract class _Paths {
   static const LOGIN = '/login';
   static const REGISTER = '/register';
   static const PROFILE_SETUP = '/profile-setup';
+  static const CONGRATULATION = '/congratulation';
 }

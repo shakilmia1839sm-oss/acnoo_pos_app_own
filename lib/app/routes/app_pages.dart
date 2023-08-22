@@ -4,16 +4,18 @@ import '../modules/authentication/login/bindings/login_binding.dart';
 import '../modules/authentication/login/views/login_view.dart';
 import '../modules/authentication/onboard/bindings/onboard_binding.dart';
 import '../modules/authentication/onboard/views/onboard_view.dart';
+import '../modules/authentication/profile_setup/bindings/profile_setup_binding.dart';
+import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
 import '../modules/authentication/register/views/register_view.dart';
 import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/congratulation/bindings/congratulation_binding.dart';
+import '../modules/congratulation/views/congratulation_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/authentication/profile_setup/bindings/profile_setup_binding.dart';
-import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 
 part 'app_routes.dart';
 
@@ -57,6 +59,11 @@ class AppPages {
       name: _Paths.PROFILE_SETUP,
       page: () => const ProfileSetupView(),
       binding: ProfileSetupBinding(),
+    ),
+    GetPage(
+      name: _Paths.CONGRATULATION,
+      page: () => const CongratulationView(),
+      binding: CongratulationBinding(),
     ),
   ];
 }
