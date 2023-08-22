@@ -16,8 +16,18 @@ import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
+import '../modules/home/modules/home_screen/views/home_screen_view.dart';
+import '../modules/home/modules/online_store/bindings/online_store_binding.dart';
+import '../modules/home/modules/online_store/views/online_store_view.dart';
+import '../modules/home/modules/reports/bindings/reports_binding.dart';
+import '../modules/home/modules/reports/views/reports_view.dart';
+import '../modules/home/modules/sales_list/bindings/sales_list_binding.dart';
+import '../modules/home/modules/sales_list/views/sales_list_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
+import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
+import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 
 part 'app_routes.dart';
 
@@ -30,7 +40,13 @@ class AppPages {
     GetPage(
       name: _Paths.HOME,
       page: () => const HomeView(),
-      binding: HomeBinding(),
+      bindings: [
+        HomeBinding(),
+        SalesListBinding(),
+        ReportsBinding(),
+        OnlineStoreBinding(),
+        ProfileSetupBinding(),
+      ],
     ),
     GetPage(
       name: _Paths.SPLASH,
@@ -71,6 +87,31 @@ class AppPages {
       name: _Paths.SUBSCRIPTION,
       page: () => const SubscriptionView(),
       binding: SubscriptionBinding(),
+    ),
+    GetPage(
+      name: _Paths.HOME_SCREEN,
+      page: () => const HomeScreenView(),
+      binding: HomeScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.SALES_LIST,
+      page: () => const SalesListView(),
+      binding: SalesListBinding(),
+    ),
+    GetPage(
+      name: _Paths.REPORTS,
+      page: () => const ReportsView(),
+      binding: ReportsBinding(),
+    ),
+    GetPage(
+      name: _Paths.ONLINE_STORE,
+      page: () => const OnlineStoreView(),
+      binding: OnlineStoreBinding(),
+    ),
+    GetPage(
+      name: _Paths.USER_SETTINGS,
+      page: () => const UserSettingsView(),
+      binding: UserSettingsBinding(),
     ),
   ];
 }

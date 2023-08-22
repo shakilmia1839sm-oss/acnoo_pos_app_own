@@ -12,6 +12,11 @@ abstract class Routes {
   static const PROFILE_SETUP = _Paths.PROFILE_SETUP;
   static const CONGRATULATION = _Paths.CONGRATULATION;
   static const SUBSCRIPTION = _Paths.SUBSCRIPTION;
+  static const HOME_SCREEN = _Paths.HOME_SCREEN;
+  static const SALES_LIST = _Paths.SALES_LIST;
+  static const REPORTS = _Paths.REPORTS;
+  static const ONLINE_STORE = _Paths.ONLINE_STORE;
+  static const USER_SETTINGS = _Paths.USER_SETTINGS;
 }
 
 abstract class _Paths {
@@ -25,4 +30,9 @@ abstract class _Paths {
   static const PROFILE_SETUP = '/profile-setup';
   static const CONGRATULATION = '/congratulation';
   static const SUBSCRIPTION = '/subscription';
+  static const HOME_SCREEN = '/home-screen';
+  static const SALES_LIST = '/sales-list';
+  static const REPORTS = '/reports';
+  static const ONLINE_STORE = '/online-store';
+  static const USER_SETTINGS = '/user-settings';
 }

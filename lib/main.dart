@@ -11,9 +11,6 @@ void main() async {
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
   runApp(const AcnooApp());
-
-  //TODO: Remove this line after completing the authentication part
-  GetStorage().erase();
 }
 
 class AcnooApp extends StatelessWidget {

@@ -88,10 +88,15 @@ class AcnooTheme {
         suffixIconColor: AcnooAppColors.k03),
 
     //Bottom Navigation theme
-    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        showUnselectedLabels: true,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: AcnooAppColors.kPrimary,
-        unselectedItemColor: AcnooAppColors.k03),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      showUnselectedLabels: true,
+      type: BottomNavigationBarType.fixed,
+      selectedItemColor: AcnooAppColors.kPrimary,
+      unselectedItemColor: AcnooAppColors.k03,
+      selectedLabelStyle:
+          AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12.sp),
+      unselectedLabelStyle:
+          AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12.sp),
+    ),
   );
 }
