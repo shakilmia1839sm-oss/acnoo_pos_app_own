@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../widgets/common_widgets.dart';
+
 class HomeScreenController extends GetxController {
   //Dashboard Menu Items
   List<Map<String, dynamic>> menuItems = [
@@ -103,4 +105,12 @@ class HomeScreenController extends GetxController {
   ];
 
   RxBool showDashboardOverview = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    //For Subscription Popup
+    WidgetsBinding.instance
+        .addPostFrameCallback((timeStamp) => Get.dialog(AcnooSubsPopup()));
+  }
 }

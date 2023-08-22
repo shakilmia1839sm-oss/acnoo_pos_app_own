@@ -483,59 +483,69 @@ class TileContainer extends StatelessWidget {
 }
 
 //Plan Upgrade Popup
-// class AcnooSubsPopup extends StatelessWidget {
-//   const AcnooSubsPopup({super.key});
+class AcnooSubsPopup extends StatelessWidget {
+  const AcnooSubsPopup({Key? key}) : super(key: key);
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Dialog(
-//       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-//       insetPadding: REdgeInsets.all(24),
-//       child: Padding(
-//         padding: REdgeInsets.fromLTRB(20, 16, 20, 30),
-//         child: Column(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             Stack(
-//               children: [
-//                 Container(
-//                     height: 198.h,
-//                     decoration: const BoxDecoration(
-//                         image: DecorationImage(
-//                             image: AssetImage(
-//                                 'assets/images/Acnoo_assets/upgrade.png')))),
-//                 Positioned(
-//                   right: 0,
-//                   child: IconButton(
-//                       onPressed: () => Get.close(1),
-//                       iconSize: 16.sp,
-//                       icon: const CircleAvatar(
-//                           backgroundColor: AcnooAppColors.kbg2,
-//                           foregroundColor: AcnooAppColors.k02,
-//                           child: Icon(Icons.close))),
-//                 )
-//               ],
-//             ),
-//             SizedBox(height: 9.h),
-//             Text('End your Free plan',
-//                 style: AcnooTextStyle.kHeadingText
-//                     .copyWith(fontSize: 24.sp, color: AcnooAppColors.k02)),
-//             SizedBox(height: 12.h),
-//             Text('Your Free Package is almost done, buy your next plan Thanks.',
-//                 textAlign: TextAlign.center,
-//                 style: AcnooTextStyle.kSubtitleText
-//                     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03)),
-//             Padding(
-//               padding: REdgeInsets.only(top: 40),
-//               child: TextButton(
-//                   onPressed: () =>
-//                       Get.toNamed(Routes.SUBSCRIPTION, arguments: false),
-//                   style: AcnooButtonStyle.kPrimaryTextButton,
-//                   child: Text("Update Your Package")),
-//             )
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+      insetPadding: REdgeInsets.all(24),
+      child: Padding(
+        padding: REdgeInsets.fromLTRB(20, 16, 20, 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              children: [
+                Container(
+                  margin: REdgeInsets.only(top: 46),
+                  height: 198.h,
+                  decoration: const BoxDecoration(
+                    image: DecorationImage(
+                      image:
+                          AssetImage('assets/images/acnoo_assets/upgrade.png'),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  child: IconButton(
+                    onPressed: () => Get.close(1),
+                    iconSize: 16.sp,
+                    icon: const CircleAvatar(
+                      backgroundColor: AcnooAppColors.kbg2,
+                      foregroundColor: AcnooAppColors.k02,
+                      child: Icon(Icons.close),
+                    ),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(height: 9.h),
+            Text(
+              'End your Free plan',
+              style: AcnooTextStyle.kHeadingText
+                  .copyWith(fontSize: 24.sp, color: AcnooAppColors.k02),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              'Your Free Package is almost done, buy your next plan Thanks.',
+              textAlign: TextAlign.center,
+              style: AcnooTextStyle.kSubtitleText
+                  .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03),
+            ),
+            Padding(
+              padding: REdgeInsets.only(top: 40),
+              child: TextButton(
+                onPressed: () => Get.toNamed('/subscription', arguments: false),
+                style: AcnooButtonStyle.kPrimaryTextButton,
+                child: Text("Update Your Package"),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
