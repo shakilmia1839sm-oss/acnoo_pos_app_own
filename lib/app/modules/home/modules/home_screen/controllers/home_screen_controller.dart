@@ -9,13 +9,13 @@ class HomeScreenController extends GetxController {
     {
       "title": "Sales",
       "color": Color(0xffEDFAFF),
-      "navigation": "/sales",
+      "navigation": "/add-sales",
       "image": "assets/images/grid_menu/grid_item01.png"
     },
     {
       "title": "Parties",
       "color": Color(0xffFFF6ED),
-      "navigation": "/parties",
+      "navigation": "/parties-list",
       "image": "assets/images/grid_menu/grid_item02.png"
     },
     {
