@@ -26,7 +26,8 @@ class AcnooTheme {
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
         textStyle: MaterialStateProperty.all(
-            TextStyle(fontFamily: 'Poppins', fontSize: 20)),
+          TextStyle(fontFamily: 'Poppins', fontSize: 20),
+        ),
         overlayColor: MaterialStateProperty.all(
           AcnooAppColors.kPrimary.withOpacity(0.1),
         ),
@@ -42,14 +43,14 @@ class AcnooTheme {
 
     //Text field theme
     inputDecorationTheme: InputDecorationTheme(
-        contentPadding: REdgeInsets.fromLTRB(12, 16, 12, 16),
+        contentPadding: REdgeInsets.fromLTRB(12, 14, 12, 14),
         hintStyle: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.sp),
         floatingLabelBehavior: FloatingLabelBehavior.always,
         floatingLabelStyle:
             AcnooTextStyle.kSubtitleText.copyWith(fontSize: 20.sp),
         isDense: true,
         labelStyle: AcnooTextStyle.kSubtitleText
-            .copyWith(color: AcnooAppColors.k03, fontSize: 20.sp),
+            .copyWith(color: AcnooAppColors.k02, fontSize: 20.sp),
 
         //Enabled Border
         enabledBorder: OutlineInputBorder(

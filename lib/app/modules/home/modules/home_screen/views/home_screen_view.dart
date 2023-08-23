@@ -115,7 +115,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.sp,
                                     color: AcnooAppColors.k02,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 )
                               ],

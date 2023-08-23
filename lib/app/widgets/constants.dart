@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class AcnooAppColors {
   static const k01 = Color(0xff567DF4);
-  static const k02 = Color(0xff22215B);
+  static const k02 = Color(0xff212121);
   static const k03 = Color(0xff8B8B9E);
   static const k04 = Color(0xffFFFFFF);
   static const k05 = Color(0xffFF8C34);
