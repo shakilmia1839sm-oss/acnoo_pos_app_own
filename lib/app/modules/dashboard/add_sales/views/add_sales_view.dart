@@ -383,7 +383,9 @@ class AddSalesView extends GetView<AddSalesController> {
                       ),
 
                       //Item Added
-                      //TODO:Follow Voice msg from skype
+                      //TODO:Scrolling Behavior Changed as per suggestion {24/08/2023 3:43 PM}
+
+                      // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
                       Container(
                         padding:
                             REdgeInsets.symmetric(horizontal: 6, vertical: 6),
@@ -427,39 +429,37 @@ class AddSalesView extends GetView<AddSalesController> {
                               ),
                             ),
                           ),
-                          content: RSizedBox(
-                            height: ((124 + 16) * 3.5).h,
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: 20,
-                              itemBuilder: (context, index) => Padding(
-                                padding: REdgeInsets.only(
-                                  top: index == 0 ? 12 : 0,
-                                  //TODO:Fix bottom padding dynamically later
-                                  bottom: index == 19 ? 0 : 10,
-                                ),
-                                child: AddedItemWidget(
-                                  serialNo: index + 1,
-                                  showItemName: controller
-                                      .drawerSettings['Items Section']![
-                                          'Item Name']!
-                                      .value,
-                                  showItemPrice: controller
-                                      .drawerSettings['Items Section']![
-                                          'Item Price']!
-                                      .value,
-                                  showItemQty: controller
-                                      .drawerSettings['Items Section']![
-                                          'Quantity']!
-                                      .value,
-                                  showItemDiscount: controller
-                                      .drawerSettings['Items Section']![
-                                          'Discount']!
-                                      .value,
-                                  showItemTax: controller
-                                      .drawerSettings['Items Section']!['Tax']!
-                                      .value,
-                                ),
+                          content: ListView.builder(
+                            physics: NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            itemCount: 20,
+                            itemBuilder: (context, index) => Padding(
+                              padding: REdgeInsets.only(
+                                top: index == 0 ? 12 : 0,
+                                //TODO:Fix bottom padding dynamically later
+                                bottom: index == 19 ? 0 : 10,
+                              ),
+                              child: AddedItemWidget(
+                                serialNo: index + 1,
+                                showItemName: controller
+                                    .drawerSettings['Items Section']![
+                                        'Item Name']!
+                                    .value,
+                                showItemPrice: controller
+                                    .drawerSettings['Items Section']![
+                                        'Item Price']!
+                                    .value,
+                                showItemQty: controller
+                                    .drawerSettings['Items Section']![
+                                        'Quantity']!
+                                    .value,
+                                showItemDiscount: controller
+                                    .drawerSettings['Items Section']![
+                                        'Discount']!
+                                    .value,
+                                showItemTax: controller
+                                    .drawerSettings['Items Section']!['Tax']!
+                                    .value,
                               ),
                             ),
                           ),
