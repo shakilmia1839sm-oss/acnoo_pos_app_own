@@ -15,7 +15,6 @@ class HomeScreenView extends GetView<HomeScreenController> {
     return Scaffold(
       //AppBar
       appBar: AppBar(
-        centerTitle: false,
         leading: Padding(
           padding: REdgeInsets.only(left: 16),
           child: Container(

@@ -19,7 +19,6 @@ class SubscriptionView extends GetView<SubscriptionController> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         automaticallyImplyLeading: !controller.fromSettings,
-        centerTitle: false,
         title: Text('Purchase Premium Plan'),
         actions: [
           controller.fromSettings

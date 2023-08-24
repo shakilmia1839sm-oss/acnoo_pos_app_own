@@ -15,7 +15,6 @@ class AcnooTheme {
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      centerTitle: true,
       titleTextStyle: TextStyle(
           fontFamily: 'Poppins', fontSize: 20.sp, fontWeight: FontWeight.w500),
     ),
@@ -88,6 +87,11 @@ class AcnooTheme {
         //Suffix Icon Color
         suffixIconColor: AcnooAppColors.k03),
 
+    //Checkbox theme
+    checkboxTheme: CheckboxThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      side: BorderSide(width: 1, color: AcnooAppColors.kPrimary),
+    ),
     //Bottom Navigation theme
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       showUnselectedLabels: true,

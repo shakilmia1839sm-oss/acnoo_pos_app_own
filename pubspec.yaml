@@ -22,6 +22,7 @@ dependencies:
   dropdown_button2: ^2.3.8
   intl: ^0.18.1
   searchfield: ^0.8.4
+  expansion_widget: ^0.0.3
   
 
 dev_dependencies: 

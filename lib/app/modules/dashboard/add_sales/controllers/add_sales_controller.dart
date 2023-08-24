@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -6,6 +5,8 @@ class AddSalesController extends GetxController {
   List<String> salesMode = ['Credit', 'Cash'];
   RxString selectedMode = ''.obs;
 
+  final TextEditingController partyListController = TextEditingController();
+  //Demo Customers
   List<AcnooDemoCustomer> demoCustomers = [
     AcnooDemoCustomer(
         fullName: 'John Smith', phoneNumber: '123-456-7890', balance: 500),
@@ -59,12 +60,43 @@ class AddSalesController extends GetxController {
   Rx<AcnooDemoCustomer> selectedCustomer =
       AcnooDemoCustomer(fullName: '', balance: 0.00, phoneNumber: '').obs;
 
-  final TextEditingController partyListController = TextEditingController();
+  //Demo Sellers
+  List<String> sellerNames = [
+    'Jessica Miller',
+    'Alex Johnson',
+    'Michael Brown',
+    'Emily Davis',
+    'David Wilson',
+  ];
+
+  List<String> paymentType = ['Cash', 'Loan'];
+  RxString selectedPaymentType = ''.obs;
+
+  List<String> installmentFrequencies = [
+    'Weekly',
+    'Monthly',
+    'Quarterly',
+    'Annually',
+  ];
+  RxString selectedinstallmentFrequency = ''.obs;
+  TextEditingController installmentStartDate = TextEditingController();
+
+  Map<int, String> weekday = {
+    1: 'Sun',
+    2: 'Mon',
+    3: 'Tue',
+    4: 'Wed',
+    5: 'Thu',
+    6: 'Fri',
+    7: 'Sat',
+  };
 
   @override
   void onInit() {
     super.onInit();
     selectedMode.value = salesMode.first;
+    selectedPaymentType.value = paymentType.first;
+    selectedinstallmentFrequency.value = installmentFrequencies.first;
   }
 }
 

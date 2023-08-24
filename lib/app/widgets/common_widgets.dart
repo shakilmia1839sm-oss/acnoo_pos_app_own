@@ -381,51 +381,72 @@ class AcnooInfoCard extends StatelessWidget {
 
 //Acnoo Chip Style Discount TextFiled
 class AcnooDiscountChip extends StatelessWidget {
-  const AcnooDiscountChip(
-      {super.key,
-      this.chipColor,
-      this.chipUnit,
-      this.hintText,
-      this.chipController});
+  const AcnooDiscountChip({
+    Key? key,
+    this.height,
+    this.width,
+    this.chipColor,
+    this.textStyle,
+    this.chipUnit,
+    this.prefixIcon,
+    this.hintText,
+    this.readOnly = false,
+    this.onTap,
+    this.chipController,
+  }) : super(key: key);
+
+  final double? height;
+  final double? width;
   final Color? chipColor;
+  final TextStyle? textStyle;
   final String? chipUnit;
+  final Widget? prefixIcon;
   final String? hintText;
+  final bool readOnly;
+  final Function()? onTap;
   final TextEditingController? chipController;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 30.h,
-      width: 66.w,
+      height: height ?? 30.h,
+      width: width ?? 84.w,
       decoration: ShapeDecoration(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6.r),
-              side: BorderSide(
-                  color: chipColor ?? AcnooAppColors.kPrimary, width: 1.5.w))),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(6.r),
+          side: BorderSide(
+              color: chipColor ?? AcnooAppColors.kPrimary, width: 1.5.w),
+        ),
+      ),
       child: Row(children: [
         Container(
           alignment: Alignment.center,
-          height: 30.h,
-          width: 26.w,
+          height: height ?? 30.h,
+          // width: 26.w,
+          padding: REdgeInsets.symmetric(horizontal: 8),
           color: chipColor ?? AcnooAppColors.kPrimary,
-          child: Text(
-            chipUnit ?? "%",
-            style: AcnooTextStyle.kHeadingText
-                .copyWith(color: AcnooAppColors.kWhite, fontSize: 16.sp),
-          ),
+          child: prefixIcon ??
+              Text(
+                chipUnit ?? "%",
+                style: AcnooTextStyle.kHeadingText
+                    .copyWith(color: AcnooAppColors.kWhite, fontSize: 16.sp),
+              ),
         ),
         Expanded(
           child: TextFormField(
             textAlign: TextAlign.end,
             cursorColor: AcnooAppColors.kPrimary,
             controller: chipController,
-            style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.sp),
+            readOnly: readOnly,
+            style: textStyle ?? AcnooTextStyle.kSubtitleText,
             decoration: InputDecoration(
-                hintText: hintText ?? "0",
-                contentPadding: REdgeInsets.symmetric(horizontal: 2),
-                border: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                enabledBorder: InputBorder.none),
+              hintText: hintText ?? "0",
+              contentPadding: REdgeInsets.symmetric(horizontal: 2),
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+            ),
+            onTap: onTap,
             keyboardType: TextInputType.number,
             inputFormatters: <TextInputFormatter>[
               FilteringTextInputFormatter.digitsOnly,
