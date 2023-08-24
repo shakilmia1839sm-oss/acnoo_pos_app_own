@@ -20,6 +20,7 @@ class AcnooAppColors {
 
   static const kPrimary = k01;
   static const kWhite = Color(0xffffffff);
+  static const kParagraphColor = Color(0xff656565);
 
   static const kMenuTitle = Color(0xff22215B);
   static const kTextFiledBorder = Color(0xffD7D9DE);

@@ -5,11 +5,21 @@ import '../../../../widgets/constants.dart';
 
 class AddedItemWidget extends StatelessWidget {
   const AddedItemWidget(
-      {Key? key, required this.showDiscount, required this.showTax})
+      {Key? key,
+      required this.serialNo,
+      required this.showItemName,
+      required this.showItemPrice,
+      required this.showItemQty,
+      required this.showItemDiscount,
+      required this.showItemTax})
       : super(key: key);
 
-  final bool showDiscount;
-  final bool showTax;
+  final int serialNo;
+  final bool showItemName;
+  final bool showItemPrice;
+  final bool showItemQty;
+  final bool showItemDiscount;
+  final bool showItemTax;
 
   @override
   Widget build(BuildContext context) {
@@ -39,24 +49,30 @@ class AddedItemWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
-                      '#1',
+                      '#$serialNo',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.sp, fontWeight: FontWeight.w500),
                     ),
                   ),
                   RSizedBox(width: 4),
-                  Text(
-                    'Watch',
-                    style:
-                        AcnooTextStyle.kSubtitleText.copyWith(fontSize: 18.sp),
+                  Visibility(
+                    visible: showItemName,
+                    child: Text(
+                      'Watch',
+                      style: AcnooTextStyle.kSubtitleText
+                          .copyWith(fontSize: 18.sp),
+                    ),
                   ),
                 ],
               ),
-              Text(
-                '\$2000.00',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w500,
+              Visibility(
+                visible: showItemPrice,
+                child: Text(
+                  '\$2000.00',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               )
             ],
@@ -64,30 +80,33 @@ class AddedItemWidget extends StatelessWidget {
           RSizedBox(height: 8),
 
           //Item Subtotal
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Item Subtotal',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  color: AcnooAppColors.k03,
+          Visibility(
+            visible: showItemQty,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Item Subtotal',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
                 ),
-              ),
-              Text(
-                '10 Pc’s x 200 = \$2000.00',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  color: AcnooAppColors.k03,
-                ),
-              )
-            ],
+                Text(
+                  '10 Pc’s x 200 = \$2000.00',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
+                )
+              ],
+            ),
           ),
           RSizedBox(height: 8),
 
           //Discount
           Visibility(
-            visible: showDiscount,
+            visible: showItemDiscount,
             child: Column(
               children: [
                 Row(
@@ -116,7 +135,7 @@ class AddedItemWidget extends StatelessWidget {
 
           //Tax
           Visibility(
-            visible: showTax,
+            visible: showItemTax,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

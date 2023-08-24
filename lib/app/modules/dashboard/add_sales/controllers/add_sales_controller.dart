@@ -71,7 +71,16 @@ class AddSalesController extends GetxController {
     'David Wilson',
   ];
 
-  List<String> paymentType = ['Cash', 'Loan'];
+  //if Received
+  RxBool isReceived = false.obs;
+
+  List<String> paymentType = [
+    "Cash",
+    "Loan",
+    "Mobile Banking ",
+    "Bank",
+    "Cheque",
+  ];
   RxString selectedPaymentType = ''.obs;
 
   List<String> installmentFrequencies = [
@@ -99,16 +108,27 @@ class AddSalesController extends GetxController {
       'Date': true.obs,
       'Time on Transaction': false.obs,
       'Parties name of billing': true.obs,
+      'Sales By': true.obs,
+      'Description': true.obs,
+      'Image': true.obs,
     },
     'Items Section': {
-      'Display Purchase Price': true.obs,
-      'Display Sales Price': true.obs,
+      'Item Name': true.obs,
+      'Item Price': true.obs,
       'Quantity': false.obs,
-      'Barcode scanning for items': true.obs,
+      'Discount': true.obs,
+      'Tax': true.obs,
     },
     'Taxes, Discount & Total': {
       'Discount': true.obs,
       'Tax': true.obs,
+    },
+    'Loan': {
+      "Interest": true.obs,
+      "Number of installment": true.obs,
+      "Amount of Installment": true.obs,
+      "Collect": true.obs,
+      "Installment Start Date": true.obs,
     }
   };
   RxString selectedBarcodeScannerType = 'USB Scanner'.obs;
