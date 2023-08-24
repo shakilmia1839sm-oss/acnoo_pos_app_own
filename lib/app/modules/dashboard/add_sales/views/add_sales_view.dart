@@ -1039,9 +1039,10 @@ class AddSalesView extends GetView<AddSalesController> {
                   ),
                 ),
               ),
+
               //Description & Image
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: REdgeInsets.fromLTRB(24, 12, 24, 0),
                 child: Row(
                   children: [
                     Expanded(
