@@ -32,13 +32,16 @@ class LoginView extends GetView<LoginController> {
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      height: controller.logoSize.logoHeight.value,
-                      decoration: BoxDecoration(
-                          image: DecorationImage(
-                              image: AssetImage(
-                                  'assets/images/acnoo_assets/splash_logo.png')))),
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                    height: controller.logoSize.logoHeight.value,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage(
+                            'assets/images/acnoo_assets/splash_logo.png'),
+                      ),
+                    ),
+                  ),
                   RSizedBox(height: controller.logoSize.spacing.value * 0.5),
 
                   //Email Field

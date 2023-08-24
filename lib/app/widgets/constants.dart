@@ -83,7 +83,7 @@ class AcnooButtonStyle {
 
 //Logo responsive resizing widget
 class AcnooLogo {
-  RxDouble logoHeight = 124.0.obs;
+  RxDouble logoHeight = 140.0.obs;
   RxDouble spacing = 100.0.obs;
 
   late StreamSubscription<bool> keyboardVisible;

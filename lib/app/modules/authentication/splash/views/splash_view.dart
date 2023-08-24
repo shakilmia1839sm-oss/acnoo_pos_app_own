@@ -27,22 +27,28 @@ class SplashView extends GetView<SplashController> {
                   Container(
                     height: 500.h,
                     decoration: BoxDecoration(
-                        image: DecorationImage(
-                            image: AssetImage(
-                                'assets/images/acnoo_assets/splash_bg.png'))),
+                      image: DecorationImage(
+                        image: AssetImage(
+                          'assets/images/acnoo_assets/splash_bg.png',
+                        ),
+                      ),
+                    ),
                   ),
                   Container(
                     height: 232.h,
                     width: 232.h,
-                    padding: REdgeInsets.fromLTRB(27, 43, 26, 65),
+                    padding:
+                        REdgeInsets.symmetric(horizontal: 34, vertical: 45),
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                         shape: BoxShape.circle, color: AcnooAppColors.kWhite),
                     child: Container(
                       decoration: BoxDecoration(
-                          image: DecorationImage(
-                              image: AssetImage(
-                                  'assets/images/acnoo_assets/splash_logo.png'))),
+                        image: DecorationImage(
+                          image: AssetImage(
+                              'assets/images/acnoo_assets/splash_logo.png'),
+                        ),
+                      ),
                     ),
                   )
                 ],
@@ -56,7 +62,7 @@ class SplashView extends GetView<SplashController> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Acnoo Pos Inventory Mobile App',
+            Text('Copyright: Acnoo',
                 textAlign: TextAlign.center,
                 style:
                     TextStyle(fontSize: 20.sp, color: AcnooAppColors.kWhite)),

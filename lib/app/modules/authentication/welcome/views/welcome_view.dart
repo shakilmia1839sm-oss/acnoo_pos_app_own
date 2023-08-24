@@ -20,11 +20,14 @@ class WelcomeView extends GetView<WelcomeController> {
         child: Column(
           children: [
             Container(
-                height: 124.h,
-                decoration: BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage(
-                            'assets/images/acnoo_assets/splash_logo.png')))),
+              height: 140.h,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image:
+                      AssetImage('assets/images/acnoo_assets/splash_logo.png'),
+                ),
+              ),
+            ),
             RSizedBox(height: 109),
             Text('Create a Free Account',
                 style: AcnooTextStyle.kHeadingText

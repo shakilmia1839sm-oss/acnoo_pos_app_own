@@ -4,7 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../widgets/constants.dart';
 
 class AddedItemWidget extends StatelessWidget {
-  const AddedItemWidget({Key? key}) : super(key: key);
+  const AddedItemWidget(
+      {Key? key, required this.showDiscount, required this.showTax})
+      : super(key: key);
+
+  final bool showDiscount;
+  final bool showTax;
 
   @override
   Widget build(BuildContext context) {
@@ -81,46 +86,56 @@ class AddedItemWidget extends StatelessWidget {
           RSizedBox(height: 8),
 
           //Discount
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Discount (%) 0',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  color: AcnooAppColors.k05,
+          Visibility(
+            visible: showDiscount,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Discount (%) 0',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.sp,
+                        color: AcnooAppColors.k05,
+                      ),
+                    ),
+                    Text(
+                      '\$0',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.sp,
+                        color: AcnooAppColors.k05,
+                      ),
+                    )
+                  ],
                 ),
-              ),
-              Text(
-                '\$0',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  color: AcnooAppColors.k05,
-                ),
-              )
-            ],
+                RSizedBox(height: 8),
+              ],
+            ),
           ),
-          RSizedBox(height: 8),
 
           //Tax
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Tax: 0%',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  color: AcnooAppColors.k03,
+          Visibility(
+            visible: showTax,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Tax: 0%',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
                 ),
-              ),
-              Text(
-                '\$0',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.sp,
-                  color: AcnooAppColors.k03,
-                ),
-              )
-            ],
+                Text(
+                  '\$0',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
+                )
+              ],
+            ),
           ),
         ],
       ),
