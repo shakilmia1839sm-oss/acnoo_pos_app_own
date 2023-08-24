@@ -35,6 +35,7 @@ class AcnooTheme {
         ),
       ),
     ),
+
     //Icon Data
     iconTheme: IconThemeData(size: 24.sp),
     iconButtonTheme: IconButtonThemeData(
@@ -99,7 +100,12 @@ class AcnooTheme {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
       ),
-      side: BorderSide(width: 1, color: AcnooAppColors.kPrimary),
+      checkColor: MaterialStateProperty.all(AcnooAppColors.kWhite),
+      fillColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
+      side: BorderSide(
+        width: 1,
+        color: AcnooAppColors.kPrimary,
+      ),
     ),
     //Bottom Navigation theme
     bottomNavigationBarTheme: BottomNavigationBarThemeData(

@@ -2,12 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddSalesController extends GetxController {
-  List<String> salesMode = ['Credit', 'Cash'];
-  RxString selectedMode = ''.obs;
-
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
+  final TextEditingController invoiceNoController = TextEditingController();
+  final TextEditingController dateController = TextEditingController();
+  final TextEditingController timeController = TextEditingController();
   final TextEditingController partyListController = TextEditingController();
+  final TextEditingController salesByController = TextEditingController();
+
+  final TextEditingController installmentStartDate = TextEditingController();
+
+  List<String> salesMode = ['Credit', 'Cash'];
+  RxString selectedMode = ''.obs;
   //Demo Customers
   List<AcnooDemoCustomer> demoCustomers = [
     AcnooDemoCustomer(
@@ -86,11 +92,9 @@ class AddSalesController extends GetxController {
   List<String> installmentFrequencies = [
     'Weekly',
     'Monthly',
-    'Quarterly',
-    'Annually',
   ];
   RxString selectedinstallmentFrequency = ''.obs;
-  TextEditingController installmentStartDate = TextEditingController();
+
   Map<int, String> weekday = {
     1: 'Sun',
     2: 'Mon',
@@ -99,6 +103,20 @@ class AddSalesController extends GetxController {
     5: 'Thu',
     6: 'Fri',
     7: 'Sat',
+  };
+  Map<int, String> months = {
+    1: 'Jan',
+    2: 'Feb',
+    3: 'Mar',
+    4: 'Apr',
+    5: 'May',
+    6: 'Jun',
+    7: 'Jul',
+    8: 'Aug',
+    9: 'Sep',
+    10: 'Oct',
+    11: 'Nov',
+    12: 'Dec',
   };
 
   //Drawer Settings
@@ -131,7 +149,6 @@ class AddSalesController extends GetxController {
       "Installment Start Date": true.obs,
     }
   };
-  RxString selectedBarcodeScannerType = 'USB Scanner'.obs;
 
   @override
   void onInit() {

@@ -60,7 +60,22 @@ class AddSalesView extends GetView<AddSalesController> {
             Expanded(
               child: TextButton(
                 onPressed: () {},
-                style: AcnooButtonStyle.kTertiaryButton,
+                style: AcnooButtonStyle.kSecondaryButton.copyWith(
+                  foregroundColor:
+                      MaterialStateProperty.all(AcnooAppColors.k06),
+                  backgroundColor: MaterialStateProperty.all(
+                    AcnooAppColors.k06.withOpacity(0.1),
+                  ),
+                  shape: MaterialStateProperty.all(
+                    RoundedRectangleBorder(
+                      side: BorderSide(
+                        color: AcnooAppColors.k06,
+                        width: 1.25,
+                      ),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                ),
                 child: Text('Cancel'),
               ),
             ),
@@ -122,6 +137,13 @@ class AddSalesView extends GetView<AddSalesController> {
                                     ),
                                   ),
                                 ),
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Transaction Header']![
+                                          'Invoice No']!
+                                      .value,
+                                  child: RSizedBox(width: 20),
+                                ),
 
                                 //Date Field
                                 Visibility(
@@ -129,15 +151,10 @@ class AddSalesView extends GetView<AddSalesController> {
                                       .drawerSettings['Transaction Header']![
                                           'Date']!
                                       .value,
-                                  child: RSizedBox(width: 20),
-                                ),
-                                Visibility(
-                                  visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Date']!
-                                      .value,
                                   child: Expanded(
                                     child: TextFormField(
+                                      controller: controller.dateController,
+                                      readOnly: true,
                                       decoration: InputDecoration(
                                         labelText: 'Date',
                                         hintText: 'Enter Date',
@@ -148,8 +165,26 @@ class AddSalesView extends GetView<AddSalesController> {
                                         suffixIconConstraints:
                                             BoxConstraints(minWidth: 16 * 1.5),
                                       ),
+                                      onTap: () => showDatePicker(
+                                        context: context,
+                                        initialDate: DateTime.now(),
+                                        firstDate: DateTime(2000),
+                                        lastDate: DateTime(2030),
+                                      ).then(
+                                        (selectedDate) =>
+                                            controller.dateController.text =
+                                                DateFormat('dd/MM/yyyy')
+                                                    .format(selectedDate!),
+                                      ),
                                     ),
                                   ),
+                                ),
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Transaction Header']![
+                                          'Date']!
+                                      .value,
+                                  child: RSizedBox(width: 20),
                                 ),
 
                                 //Time Field
@@ -158,15 +193,10 @@ class AddSalesView extends GetView<AddSalesController> {
                                       .drawerSettings['Transaction Header']![
                                           'Time on Transaction']!
                                       .value,
-                                  child: RSizedBox(width: 20),
-                                ),
-                                Visibility(
-                                  visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Time on Transaction']!
-                                      .value,
                                   child: Expanded(
                                     child: TextFormField(
+                                      controller: controller.timeController,
+                                      readOnly: true,
                                       decoration: InputDecoration(
                                         labelText: 'Time',
                                         hintText: 'Enter Time',
@@ -177,12 +207,20 @@ class AddSalesView extends GetView<AddSalesController> {
                                         suffixIconConstraints:
                                             BoxConstraints(minWidth: 16 * 1.5),
                                       ),
+                                      onTap: () => showTimePicker(
+                                        context: context,
+                                        initialTime: TimeOfDay.now(),
+                                      ).then(
+                                        (selectedTime) =>
+                                            controller.timeController.text =
+                                                selectedTime!.format(context),
+                                      ),
                                     ),
                                   ),
                                 )
                               ],
                             ),
-                            RSizedBox(height: 20),
+                            RSizedBox(height: 16),
                           ],
                         ),
                       ),
@@ -665,59 +703,73 @@ class AddSalesView extends GetView<AddSalesController> {
                                               Row(
                                                 children: [
                                                   //TODO:Fix this dropdown later
-                                                  Container(
-                                                    height: 30.h,
-                                                    width: 84.w,
-                                                    decoration: ShapeDecoration(
-                                                      shape:
-                                                          RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(6.r),
-                                                        side: BorderSide(
-                                                          color: AcnooAppColors
-                                                              .k03,
-                                                          width: 1.5.w,
-                                                        ),
+                                                  DropdownButtonHideUnderline(
+                                                    child: DropdownButton2(
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 12.sp,
+                                                        color:
+                                                            AcnooAppColors.k03,
                                                       ),
-                                                    ),
-                                                    child:
-                                                        DropdownButtonHideUnderline(
-                                                      child: DropdownButton2(
-                                                        style: AcnooTextStyle
-                                                            .kSubtitleText
-                                                            .copyWith(
-                                                          fontSize: 12.sp,
-                                                          color: AcnooAppColors
-                                                              .k03,
+                                                      customButton: Container(
+                                                        height: 30.h,
+                                                        width: 84.w,
+                                                        padding: REdgeInsets
+                                                            .symmetric(
+                                                          horizontal: 4,
                                                         ),
-                                                        buttonStyleData:
-                                                            ButtonStyleData(
-                                                                width: 84.w),
-                                                        // selectedItemBuilder: (context) => [
-                                                        //   DropdownMenuItem(
-                                                        //     child: Text(
-                                                        //       'data',
-                                                        //       style: AcnooTextStyle
-                                                        //           .kSubtitleText
-                                                        //           .copyWith(
-                                                        //         fontSize: 14.sp,
-                                                        //         color: AcnooAppColors.k02,
-                                                        //       ),
-                                                        //     ),
-                                                        //   )
-                                                        // ],
-                                                        items: List.generate(
-                                                          5,
-                                                          (index) =>
-                                                              DropdownMenuItem(
-                                                            child: Text(
-                                                                'data $index'),
-                                                            value: index,
+                                                        alignment:
+                                                            Alignment.center,
+                                                        decoration:
+                                                            ShapeDecoration(
+                                                          shape:
+                                                              RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        6.r),
+                                                            side: BorderSide(
+                                                              color:
+                                                                  AcnooAppColors
+                                                                      .k03,
+                                                              width: 1.5.w,
+                                                            ),
                                                           ),
                                                         ),
-                                                        onChanged: (value) {},
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .spaceBetween,
+                                                          children: [
+                                                            Text(
+                                                              'None',
+                                                              style: AcnooTextStyle
+                                                                  .kSubtitleText
+                                                                  .copyWith(
+                                                                fontSize: 14.sp,
+                                                              ),
+                                                            ),
+                                                            Icon(
+                                                              UniconsLine
+                                                                  .angle_down,
+                                                              color:
+                                                                  AcnooAppColors
+                                                                      .k03,
+                                                            )
+                                                          ],
+                                                        ),
                                                       ),
+                                                      items: List.generate(
+                                                        5,
+                                                        (index) =>
+                                                            DropdownMenuItem(
+                                                          child: Text(
+                                                              'data $index'),
+                                                          value: index,
+                                                        ),
+                                                      ),
+                                                      onChanged: (value) {},
                                                     ),
                                                   ),
                                                   RSizedBox(width: 10),
@@ -881,9 +933,18 @@ class AddSalesView extends GetView<AddSalesController> {
                           underline: SizedBox(),
                           customButton: Container(
                             margin: REdgeInsets.symmetric(vertical: 14),
+                            padding: REdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AcnooAppColors.kLine,
+                              ),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                             child: Row(
                               children: [
                                 Text(controller.selectedPaymentType.value),
+                                RSizedBox(width: 6),
                                 Icon(
                                   UniconsLine.angle_down,
                                   size: 16.sp,
@@ -1008,7 +1069,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                     Text(
@@ -1075,7 +1136,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                           AcnooDiscountChip(
                                             height: 37.h,
                                             width: 168.w,
-                                            chipUnit: '#No.',
+                                            chipUnit: 'No.',
                                           ),
                                         ],
                                       ),
@@ -1135,10 +1196,17 @@ class AddSalesView extends GetView<AddSalesController> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
+                                    // Text(
+                                    //   'Collect',
+                                    //   style: AcnooTextStyle.kSubtitleText
+                                    //       .copyWith(color: AcnooAppColors.k03),
+                                    // ),
                                     Text(
-                                      'Collect',
-                                      style: AcnooTextStyle.kSubtitleText
-                                          .copyWith(color: AcnooAppColors.k03),
+                                      'Select collection days',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                     DropdownButton2(
                                       underline: SizedBox(),
@@ -1177,8 +1245,8 @@ class AddSalesView extends GetView<AddSalesController> {
                                         ),
                                       ),
                                       dropdownStyleData: DropdownStyleData(
-                                        width: 114.w,
-                                        offset: Offset(-(114 / 3), 0),
+                                        width: 94.w,
+                                        // offset: Offset(-(114 / 3), 0),
                                       ),
                                       value: controller
                                           .selectedinstallmentFrequency.value,
@@ -1190,45 +1258,62 @@ class AddSalesView extends GetView<AddSalesController> {
                                             ),
                                           )
                                           .toList(),
-                                      onChanged: (value) => controller
-                                          .selectedinstallmentFrequency
-                                          .value = value!,
+                                      onChanged: (value) {
+                                        controller.selectedinstallmentFrequency
+                                            .value = value!;
+                                        controller.update();
+                                      },
                                     ),
                                   ],
                                 ),
                                 RSizedBox(height: 16),
-                                Text(
-                                  'Select collection days',
-                                  style: AcnooTextStyle.kSubtitleText,
-                                ),
-                                Row(
-                                  children: List.generate(
-                                    controller.weekday.length,
-                                    (index) => Padding(
-                                      padding: REdgeInsets.only(
-                                        top: 8,
-                                        right: index + 1 ==
-                                                controller.weekday.length
-                                            ? 0
-                                            : 8,
-                                      ),
-                                      child: Container(
-                                        height: 42.h,
-                                        width: 42.h,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AcnooAppColors.kPrimary,
+                                SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    children: List.generate(
+                                      controller.selectedinstallmentFrequency
+                                                  .value ==
+                                              'Weekly'
+                                          ? controller.weekday.length
+                                          : controller.months.length,
+                                      (index) => Padding(
+                                        padding: REdgeInsets.only(
+                                          top: 8,
+                                          right: controller
+                                                      .selectedinstallmentFrequency
+                                                      .value ==
+                                                  'Weekly'
+                                              ? (index + 1 ==
+                                                      controller.weekday.length
+                                                  ? 0
+                                                  : 8)
+                                              : (index + 1 ==
+                                                      controller.months.length
+                                                  ? 0
+                                                  : 8),
                                         ),
-                                        child: Text(
-                                          "${controller.weekday.keys.toList()[index]}\n${controller.weekday.values.toList()[index]}",
-                                          textAlign: TextAlign.center,
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontFamily: 'Inter',
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.w500,
-                                            color: AcnooAppColors.kWhite,
+                                        child: Container(
+                                          height: 42.h,
+                                          width: 42.h,
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
+                                          child: Text(
+                                            controller.selectedinstallmentFrequency
+                                                        .value ==
+                                                    'Weekly'
+                                                ? "${controller.weekday.keys.toList()[index]}\n${controller.weekday.values.toList()[index]}"
+                                                : "${controller.months.keys.toList()[index]}\n${controller.months.values.toList()[index]}",
+                                            textAlign: TextAlign.center,
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontFamily: 'Inter',
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: AcnooAppColors.kWhite,
+                                            ),
                                           ),
                                         ),
                                       ),

@@ -54,7 +54,7 @@ class AcnooInputDecoration {
 class AcnooButtonStyle {
   static final kPrimaryTextButton = ButtonStyle(
     textStyle: MaterialStateProperty.all(
-        TextStyle(fontSize: 16.spMax, fontWeight: FontWeight.bold)),
+        TextStyle(fontSize: 18.spMax, fontWeight: FontWeight.bold)),
     minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
     backgroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
     foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
@@ -66,7 +66,7 @@ class AcnooButtonStyle {
   );
   static final kSecondaryButton = ButtonStyle(
     textStyle: MaterialStateProperty.all(
-      TextStyle(fontSize: 16.spMax, fontWeight: FontWeight.bold),
+      TextStyle(fontSize: 18.spMax, fontWeight: FontWeight.bold),
     ),
     foregroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
     minimumSize: MaterialStateProperty.all(
@@ -82,11 +82,12 @@ class AcnooButtonStyle {
 
   static final kTertiaryButton = ButtonStyle(
     textStyle: MaterialStateProperty.all(
-      TextStyle(fontSize: 16.spMax, fontWeight: FontWeight.bold),
+      TextStyle(fontSize: 18.spMax, fontWeight: FontWeight.bold),
     ),
     minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
-    backgroundColor:
-        MaterialStateProperty.all(AcnooAppColors.k06.withOpacity(0.1)),
+    backgroundColor: MaterialStateProperty.all(
+      AcnooAppColors.k06.withOpacity(0.1),
+    ),
     foregroundColor: MaterialStateProperty.all<Color>(AcnooAppColors.k06),
     shape: MaterialStateProperty.all(
       RoundedRectangleBorder(
