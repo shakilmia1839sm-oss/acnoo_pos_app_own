@@ -16,7 +16,10 @@ class AcnooTheme {
       backgroundColor: Colors.transparent,
       elevation: 0,
       titleTextStyle: TextStyle(
-          fontFamily: 'Poppins', fontSize: 20.sp, fontWeight: FontWeight.w500),
+        fontFamily: 'Poppins',
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w500,
+      ),
     ),
 
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -53,7 +56,9 @@ class AcnooTheme {
 
         //Enabled Border
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(5.0.r)),
+          borderRadius: BorderRadius.all(
+            Radius.circular(5.0),
+          ),
           borderSide: BorderSide(
             width: 1.w,
             color: Color(0xffD7D9DE),
@@ -63,7 +68,7 @@ class AcnooTheme {
         //Focus Border
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(
-            Radius.circular(5.0.r),
+            Radius.circular(5.0),
           ),
 
           //Previous Color [color: AcnooAppColors.k02,]
@@ -72,24 +77,28 @@ class AcnooTheme {
 
         //Error Border
         errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.all(
-              Radius.circular(5.0.r),
-            ),
-            borderSide: BorderSide(color: AcnooAppColors.k06, width: 1.w)),
+          borderRadius: BorderRadius.all(
+            Radius.circular(5.0),
+          ),
+          borderSide: BorderSide(color: AcnooAppColors.k06, width: 1.w),
+        ),
 
         //Error Focus Border
         focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.all(
-              Radius.circular(5.0.r),
-            ),
-            borderSide: BorderSide(color: AcnooAppColors.k06, width: 1.w)),
+          borderRadius: BorderRadius.all(
+            Radius.circular(5.0),
+          ),
+          borderSide: BorderSide(color: AcnooAppColors.k06, width: 1.w),
+        ),
 
         //Suffix Icon Color
         suffixIconColor: AcnooAppColors.k03),
 
     //Checkbox theme
     checkboxTheme: CheckboxThemeData(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
       side: BorderSide(width: 1, color: AcnooAppColors.kPrimary),
     ),
     //Bottom Navigation theme

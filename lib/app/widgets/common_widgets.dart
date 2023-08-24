@@ -133,7 +133,6 @@ class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
 }
 
 //Acnoo Styled Custom Switch
-//Acnoo Styled Custom Switch
 class AcnooSwitch extends StatefulWidget {
   const AcnooSwitch._({
     required this.key,
@@ -197,8 +196,8 @@ class AcnooSwitch extends StatefulWidget {
           key: key,
           value: value,
           onChanged: onChanged,
-          height: 18.0,
-          width: 36.0,
+          height: 20,
+          width: 35.0,
           padding: 4.0,
           circleSize: 10.0,
           activeTrackColor: activeTrackColor,

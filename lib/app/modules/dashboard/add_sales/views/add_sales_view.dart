@@ -89,12 +89,18 @@ class AddSalesView extends GetView<AddSalesController> {
                     //Invoice - Date - Time
                     Row(
                       children: [
-                        Expanded(
-                          child: TextFormField(
-                            decoration: InputDecoration(
-                              // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
-                              labelText: 'Invoice No',
-                              hintText: 'Enter Invoice',
+                        Visibility(
+                          visible: controller
+                              .drawerSettings['Transaction Header']![
+                                  'Invoice No']!
+                              .value,
+                          child: Expanded(
+                            child: TextFormField(
+                              decoration: InputDecoration(
+                                // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
+                                labelText: 'Invoice No',
+                                hintText: 'Enter Invoice',
+                              ),
                             ),
                           ),
                         ),
@@ -274,7 +280,7 @@ class AddSalesView extends GetView<AddSalesController> {
                         }
                       },
                     ),
-                    RSizedBox(height: 16),
+                    RSizedBox(height: 20),
 
                     //Sales By
                     DropdownButtonFormField2(
@@ -300,7 +306,7 @@ class AddSalesView extends GetView<AddSalesController> {
                           .toList(),
                       onChanged: (value) {},
                     ),
-                    RSizedBox(height: 24),
+                    RSizedBox(height: 20),
 
                     //Item Added
                     Container(
@@ -485,7 +491,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                     Text(
                                       'Discount',
                                       style: AcnooTextStyle.kSubtitleText
-                                          .copyWith(fontSize: 14.sp),
+                                          .copyWith(fontSize: 14.spMax),
                                     ),
                                     Row(
                                       children: [
@@ -509,7 +515,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                     Text(
                                       'Tax',
                                       style: AcnooTextStyle.kSubtitleText
-                                          .copyWith(fontSize: 14.sp),
+                                          .copyWith(fontSize: 14.spMax),
                                     ),
                                     Row(
                                       children: [
@@ -602,7 +608,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                           textAlign: TextAlign.end,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
-                                            fontSize: 14.sp,
+                                            fontSize: 14.spMax,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -625,7 +631,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                             onChanged: (value) {},
                                           ),
                                         ),
-                                        RSizedBox(width: 8),
+                                        RSizedBox(width: 12),
                                         Text(
                                           'Received',
                                           style: AcnooTextStyle.kSubtitleText
@@ -663,7 +669,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                       textAlign: TextAlign.end,
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontSize: 14.sp,
+                                        fontSize: 14.spMax,
                                         fontWeight: FontWeight.w500,
                                       ),
                                     )
@@ -1089,7 +1095,7 @@ class AddSalesView extends GetView<AddSalesController> {
   }
 }
 
-class AddSalesSettingsDrawer extends StatelessWidget {
+class AddSalesSettingsDrawer extends GetView<AddSalesController> {
   const AddSalesSettingsDrawer({super.key});
 
   @override
@@ -1103,17 +1109,266 @@ class AddSalesSettingsDrawer extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Row(
-              children: [
-                Text(
-                  'Settings',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 16.spMax, fontWeight: FontWeight.w500),
+            //Title
+            Container(
+              padding: REdgeInsets.fromLTRB(16, 24, 16, 16),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: AcnooAppColors.kLine,
+                  ),
                 ),
-              ],
-            )
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    'Settings',
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 16.spMax, fontWeight: FontWeight.w500),
+                  ),
+                  InkWell(
+                    onTap: () => Get.close(1),
+                    child: Icon(Icons.close),
+                  ),
+                ],
+              ),
+            ),
+
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: REdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          //Transaction Header
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Transaction Header',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              RSizedBox(height: 4),
+                              ...List.generate(
+                                controller.drawerSettings['Transaction Header']!
+                                    .entries.length,
+                                (index) => BuildToggleRow(
+                                  title: controller
+                                      .drawerSettings['Transaction Header']!
+                                      .keys
+                                      .toList()[index],
+                                  value: controller
+                                      .drawerSettings['Transaction Header']!
+                                      .values
+                                      .toList()[index],
+                                  onChanged: (value) => controller
+                                      .drawerSettings['Transaction Header']!
+                                      .values
+                                      .toList()[index]
+                                      .value = value,
+                                ),
+                              )
+                            ],
+                          ),
+                          RSizedBox(height: 24),
+
+                          //Item Section
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Items Section',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              RSizedBox(height: 4),
+                              ...List.generate(
+                                controller.drawerSettings['Items Section']!
+                                    .entries.length,
+                                (index) => BuildToggleRow(
+                                  title: controller
+                                      .drawerSettings['Items Section']!.keys
+                                      .toList()[index],
+                                  value: controller
+                                      .drawerSettings['Items Section']!.values
+                                      .toList()[index],
+                                  onChanged: (value) => controller
+                                      .drawerSettings['Items Section']!.values
+                                      .toList()[index]
+                                      .value = value,
+                                ),
+                              ),
+                              RSizedBox(height: 12),
+
+                              //Barcode Scanner Type
+                              Text(
+                                'Select barcode scanner type',
+                                style: AcnooTextStyle.kSubtitleText,
+                              ),
+                              RSizedBox(height: 12),
+                              Obx(
+                                () => Row(
+                                  children: [
+                                    RSizedBox(
+                                      width: 155,
+                                      child: Row(
+                                        children: [
+                                          RSizedBox(
+                                            height: 16,
+                                            width: 16,
+                                            child: Radio(
+                                              value: 'USB Scanner',
+                                              groupValue: controller
+                                                  .selectedBarcodeScannerType
+                                                  .value,
+                                              onChanged: (value) => controller
+                                                  .selectedBarcodeScannerType
+                                                  .value = value!,
+                                            ),
+                                          ),
+                                          RSizedBox(width: 10),
+                                          Text(
+                                            'USB Scanner',
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    RSizedBox(
+                                      width: 155,
+                                      child: Row(
+                                        children: [
+                                          RSizedBox(
+                                            height: 16,
+                                            width: 16,
+                                            child: Radio(
+                                              value: 'Phone camera',
+                                              groupValue: controller
+                                                  .selectedBarcodeScannerType
+                                                  .value,
+                                              onChanged: (value) => controller
+                                                  .selectedBarcodeScannerType
+                                                  .value = value!,
+                                            ),
+                                          ),
+                                          RSizedBox(width: 10),
+                                          Text(
+                                            'Phone camera',
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                          RSizedBox(height: 24),
+
+                          //Taxes, Discount & Total
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Taxes, Discount & Total',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              RSizedBox(height: 4),
+                              ...List.generate(
+                                2,
+                                (index) => BuildToggleRow(
+                                  title: controller
+                                      .drawerSettings[
+                                          'Taxes, Discount & Total']!
+                                      .keys
+                                      .toList()[index],
+                                  value: controller
+                                      .drawerSettings[
+                                          'Taxes, Discount & Total']!
+                                      .values
+                                      .toList()[index],
+                                  onChanged: (value) => controller
+                                      .drawerSettings[
+                                          'Taxes, Discount & Total']!
+                                      .values
+                                      .toList()[index]
+                                      .value = value,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class BuildToggleRow extends StatelessWidget {
+  const BuildToggleRow({
+    Key? key,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+  }) : super(key: key);
+  final String title;
+  final RxBool value;
+  final Function(bool) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: REdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: AcnooTextStyle.kSubtitleText,
+          ),
+          Obx(
+            () => AcnooSwitch.medium(
+              value: value.value,
+              onChanged: onChanged,
+              inactiveThumbColor: AcnooAppColors.kWhite,
+              inactiveTrackColor: Color(0xff9F9F9F),
+            ),
+          )
+        ],
       ),
     );
   }

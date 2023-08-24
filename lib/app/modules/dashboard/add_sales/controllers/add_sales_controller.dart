@@ -82,7 +82,6 @@ class AddSalesController extends GetxController {
   ];
   RxString selectedinstallmentFrequency = ''.obs;
   TextEditingController installmentStartDate = TextEditingController();
-
   Map<int, String> weekday = {
     1: 'Sun',
     2: 'Mon',
@@ -92,6 +91,27 @@ class AddSalesController extends GetxController {
     6: 'Fri',
     7: 'Sat',
   };
+
+  //Drawer Settings
+  Map<String, Map<String, RxBool>> drawerSettings = {
+    'Transaction Header': {
+      'Invoice No': true.obs,
+      'Date': true.obs,
+      'Time on Transaction': false.obs,
+      'Parties name of billing': true.obs,
+    },
+    'Items Section': {
+      'Display Purchase Price': true.obs,
+      'Display Sales Price': true.obs,
+      'Quantity': false.obs,
+      'Barcode scanning for items': true.obs,
+    },
+    'Taxes, Discount & Total': {
+      'Discount': true.obs,
+      'Tax': true.obs,
+    }
+  };
+  RxString selectedBarcodeScannerType = 'USB Scanner'.obs;
 
   @override
   void onInit() {
