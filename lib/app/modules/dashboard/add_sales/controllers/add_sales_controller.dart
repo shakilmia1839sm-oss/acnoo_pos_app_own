@@ -5,6 +5,8 @@ class AddSalesController extends GetxController {
   List<String> salesMode = ['Credit', 'Cash'];
   RxString selectedMode = ''.obs;
 
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
   final TextEditingController partyListController = TextEditingController();
   //Demo Customers
   List<AcnooDemoCustomer> demoCustomers = [
