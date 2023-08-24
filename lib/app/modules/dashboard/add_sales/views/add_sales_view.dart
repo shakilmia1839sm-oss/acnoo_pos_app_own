@@ -34,8 +34,9 @@ class AddSalesView extends GetView<AddSalesController> {
                   values: ['Credit', 'Cash'],
 
                   //TODO: Change view accordingly
-                  onValueChanged: (p0) {
-                    print(p0);
+                  onValueChanged: (value) {
+                    controller.selectedMode.value = value;
+                    controller.update();
                   },
                 ),
                 RSizedBox(width: 16),
@@ -382,163 +383,172 @@ class AddSalesView extends GetView<AddSalesController> {
                         ),
                       ),
 
-                      //Item Added
                       //TODO:Scrolling Behavior Changed as per suggestion {24/08/2023 3:43 PM}
 
                       // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
-                      Container(
-                        padding:
-                            REdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(
-                            color: AcnooAppColors.kLine,
-                          ),
-                        ),
-                        child: ExpansionWidget(
-                          initiallyExpanded: true,
-                          titleBuilder: (animationValue, easeInValue,
-                                  isExpanded, toggleFunction) =>
-                              //Tittle Widget
-                              InkWell(
-                            onTap: () => toggleFunction(animated: true),
-                            child: Container(
+
+                      //Item Added
+                      Visibility(
+                        visible: controller.selectedMode.value != 'Cash',
+                        child: Column(
+                          children: [
+                            Container(
                               padding: REdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 10),
-                              decoration: ShapeDecoration(
-                                color: Color(0xffEEF3FF),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4),
+                                  horizontal: 6, vertical: 6),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(
+                                  color: AcnooAppColors.kLine,
                                 ),
                               ),
-                              child: Row(
-                                children: [
-                                  Icon(isExpanded
-                                      ? UniconsLine.angle_up
-                                      : UniconsLine.angle_down),
-                                  SizedBox(width: 16.w),
-                                  Text(
-                                    'Item Added',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 15.sp,
-                                      fontWeight: FontWeight.w500,
+                              child: ExpansionWidget(
+                                initiallyExpanded: true,
+                                titleBuilder: (animationValue, easeInValue,
+                                        isExpanded, toggleFunction) =>
+                                    //Tittle Widget
+                                    InkWell(
+                                  onTap: () => toggleFunction(animated: true),
+                                  child: Container(
+                                    padding: REdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 10),
+                                    decoration: ShapeDecoration(
+                                      color: Color(0xffEEF3FF),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(isExpanded
+                                            ? UniconsLine.angle_up
+                                            : UniconsLine.angle_down),
+                                        SizedBox(width: 16.w),
+                                        Text(
+                                          'Item Added',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 15.sp,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          content: ListView.builder(
-                            physics: NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            itemCount: 20,
-                            itemBuilder: (context, index) => Padding(
-                              padding: REdgeInsets.only(
-                                top: index == 0 ? 12 : 0,
-                                //TODO:Fix bottom padding dynamically later
-                                bottom: index == 19 ? 0 : 10,
-                              ),
-                              child: AddedItemWidget(
-                                serialNo: index + 1,
-                                showItemName: controller
-                                    .drawerSettings['Items Section']![
-                                        'Item Name']!
-                                    .value,
-                                showItemPrice: controller
-                                    .drawerSettings['Items Section']![
-                                        'Item Price']!
-                                    .value,
-                                showItemQty: controller
-                                    .drawerSettings['Items Section']![
-                                        'Quantity']!
-                                    .value,
-                                showItemDiscount: controller
-                                    .drawerSettings['Items Section']![
-                                        'Discount']!
-                                    .value,
-                                showItemTax: controller
-                                    .drawerSettings['Items Section']!['Tax']!
-                                    .value,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      RSizedBox(height: 12),
-
-                      //Subtotal Amount
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Total Disc: 0.0',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              color: AcnooAppColors.k03,
-                            ),
-                          ),
-                          Text(
-                            'Total Tax Amt:af0.0',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              color: AcnooAppColors.k03,
-                            ),
-                          ),
-                        ],
-                      ),
-                      RSizedBox(height: 12),
-
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Total Qty: 20 pc’s',
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(color: AcnooAppColors.k03),
-                          ),
-                          Text(
-                            'Subtotal: \$4000',
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(color: AcnooAppColors.k03),
-                          ),
-                        ],
-                      ),
-                      RSizedBox(height: 16),
-
-                      //Add New Item Button
-                      InkWell(
-                        onTap: () {},
-                        child: Container(
-                          padding: REdgeInsets.symmetric(vertical: 10),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: AcnooAppColors.kWhite,
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(
-                              color: AcnooAppColors.kPrimary,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.add_circle,
-                                color: AcnooAppColors.kPrimary,
-                                size: 20.sp,
-                              ),
-                              RSizedBox(width: 4),
-                              Text(
-                                'Add New',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 15.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: AcnooAppColors.kPrimary,
+                                ),
+                                content: ListView.builder(
+                                  physics: NeverScrollableScrollPhysics(),
+                                  shrinkWrap: true,
+                                  itemCount: 20,
+                                  itemBuilder: (context, index) => Padding(
+                                    padding: REdgeInsets.only(
+                                      top: index == 0 ? 12 : 0,
+                                      //TODO:Fix bottom padding dynamically later
+                                      bottom: index == 19 ? 0 : 10,
+                                    ),
+                                    child: AddedItemWidget(
+                                      serialNo: index + 1,
+                                      showItemName: controller
+                                          .drawerSettings['Items Section']![
+                                              'Item Name']!
+                                          .value,
+                                      showItemPrice: controller
+                                          .drawerSettings['Items Section']![
+                                              'Item Price']!
+                                          .value,
+                                      showItemQty: controller
+                                          .drawerSettings['Items Section']![
+                                              'Quantity']!
+                                          .value,
+                                      showItemDiscount: controller
+                                          .drawerSettings['Items Section']![
+                                              'Discount']!
+                                          .value,
+                                      showItemTax: controller
+                                          .drawerSettings['Items Section']![
+                                              'Tax']!
+                                          .value,
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                            RSizedBox(height: 12),
+                            //Subtotal Amount
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Total Disc: 0.0',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ),
+                                Text(
+                                  'Total Tax Amt:af0.0',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            RSizedBox(height: 12),
+
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Total Qty: 20 pc’s',
+                                  style: AcnooTextStyle.kSubtitleText
+                                      .copyWith(color: AcnooAppColors.k03),
+                                ),
+                                Text(
+                                  'Subtotal: \$4000',
+                                  style: AcnooTextStyle.kSubtitleText
+                                      .copyWith(color: AcnooAppColors.k03),
+                                ),
+                              ],
+                            ),
+                            RSizedBox(height: 16),
+
+                            //Add New Item Button
+                            InkWell(
+                              onTap: () {},
+                              child: Container(
+                                padding: REdgeInsets.symmetric(vertical: 10),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: AcnooAppColors.kWhite,
+                                  borderRadius: BorderRadius.circular(4),
+                                  border: Border.all(
+                                    color: AcnooAppColors.kPrimary,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.add_circle,
+                                      color: AcnooAppColors.kPrimary,
+                                      size: 20.sp,
+                                    ),
+                                    RSizedBox(width: 4),
+                                    Text(
+                                      'Add New',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontSize: 15.sp,
+                                        fontWeight: FontWeight.w500,
+                                        color: AcnooAppColors.kPrimary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            RSizedBox(height: 24),
+                          ],
                         ),
                       ),
-                      RSizedBox(height: 24),
 
                       //Subtotal section
                       Container(

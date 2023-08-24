@@ -45,7 +45,7 @@ class AddedItemWidget extends StatelessWidget {
                   Container(
                     padding: REdgeInsets.symmetric(horizontal: 8),
                     decoration: BoxDecoration(
-                      color: AcnooAppColors.kWhite,
+                      // color: AcnooAppColors.kWhite,
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(

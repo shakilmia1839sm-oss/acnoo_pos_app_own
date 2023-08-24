@@ -54,31 +54,45 @@ class AcnooInputDecoration {
 class AcnooButtonStyle {
   static final kPrimaryTextButton = ButtonStyle(
     textStyle: MaterialStateProperty.all(
-        TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
+        TextStyle(fontSize: 16.spMax, fontWeight: FontWeight.bold)),
     minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
     backgroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
     foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
-    shape: MaterialStateProperty.all(RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(30),
-    )),
+    shape: MaterialStateProperty.all(
+      RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(30),
+      ),
+    ),
   );
   static final kSecondaryButton = ButtonStyle(
-      textStyle: MaterialStateProperty.all(TextStyle(fontSize: 16.sp)),
-      foregroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
-      minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
-      shape: MaterialStateProperty.all(RoundedRectangleBorder(
-          side: BorderSide(color: AcnooAppColors.kPrimary, width: 1.w),
-          borderRadius: BorderRadius.circular(30))));
+    textStyle: MaterialStateProperty.all(
+      TextStyle(fontSize: 16.spMax, fontWeight: FontWeight.bold),
+    ),
+    foregroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
+    minimumSize: MaterialStateProperty.all(
+      Size(366.w, 54.h),
+    ),
+    shape: MaterialStateProperty.all(
+      RoundedRectangleBorder(
+        side: BorderSide(color: AcnooAppColors.kPrimary, width: 1.w),
+        borderRadius: BorderRadius.circular(30),
+      ),
+    ),
+  );
 
   static final kTertiaryButton = ButtonStyle(
-    textStyle: MaterialStateProperty.all(TextStyle(fontSize: 16.sp)),
+    textStyle: MaterialStateProperty.all(
+      TextStyle(fontSize: 16.spMax, fontWeight: FontWeight.bold),
+    ),
     minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
     backgroundColor:
         MaterialStateProperty.all(AcnooAppColors.k06.withOpacity(0.1)),
     foregroundColor: MaterialStateProperty.all<Color>(AcnooAppColors.k06),
-    shape: MaterialStateProperty.all(RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(30),
-    )),
+    shape: MaterialStateProperty.all(
+      RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(30),
+      ),
+    ),
   );
 }
 
