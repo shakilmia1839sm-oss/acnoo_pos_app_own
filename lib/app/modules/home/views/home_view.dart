@@ -27,6 +27,8 @@ class HomeView extends GetView<HomeController> {
         bottomNavigationBar: BottomNavigationBar(
           currentIndex: controller.currentIndex.value,
           onTap: (value) => controller.handleOntap(value),
+
+          //TODO:Fix Item background color
           items: navItems.entries
               .map((data) => BottomNavigationBarItem(
                   icon: Icon(data.value), label: data.key))

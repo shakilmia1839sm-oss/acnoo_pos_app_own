@@ -41,13 +41,29 @@ class AcnooTextStyle {
 
 //InputDecoration
 class AcnooInputDecoration {
+  static final kSearchTextField = InputDecoration(
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(36),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(36),
+      borderSide: BorderSide(color: AcnooAppColors.k03),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(36),
+      borderSide: BorderSide(color: AcnooAppColors.kPrimary, width: 1.2),
+    ),
+  );
+
   static final kUnstyledTextField = InputDecoration(
-      contentPadding: REdgeInsets.symmetric(horizontal: 2),
-      border: InputBorder.none,
-      focusedBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: AcnooAppColors.kPrimary)),
-      enabledBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: AcnooAppColors.k03)));
+    contentPadding: REdgeInsets.symmetric(horizontal: 2),
+    border: InputBorder.none,
+    focusedBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(color: AcnooAppColors.kPrimary)),
+    enabledBorder: const UnderlineInputBorder(
+      borderSide: BorderSide(color: AcnooAppColors.k03),
+    ),
+  );
 }
 
 //Acnoo Button Styles

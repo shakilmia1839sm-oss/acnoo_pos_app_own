@@ -472,6 +472,47 @@ showScaffoldToast(
   );
 }
 
+//Acnoo Initial Avatar
+class AcnooInitialsAvatar extends StatelessWidget {
+  final String fullName;
+  final double size;
+  final Color backgroundColor;
+  final Color textColor;
+
+  const AcnooInitialsAvatar({
+    Key? key,
+    required this.fullName,
+    this.size = 44,
+    this.backgroundColor = AcnooAppColors.kPrimary,
+    this.textColor = Colors.white,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    List<String> nameParts = fullName.split(" ");
+    String firstInitial = nameParts.isNotEmpty ? nameParts[0][0] : '';
+    String lastInitial = nameParts.length > 1 ? nameParts.last[0] : '';
+
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        shape: BoxShape.circle,
+      ),
+      child: Text(
+        '$firstInitial$lastInitial'.toUpperCase(),
+        style: TextStyle(
+          color: textColor,
+          fontSize: size * 0.4,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}
+
 //Customized Tile
 class TileContainer extends StatelessWidget {
   const TileContainer({super.key, required this.title, required this.content});

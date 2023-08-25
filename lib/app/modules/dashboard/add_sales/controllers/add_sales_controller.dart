@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../data/customer_demo.dart';
+
 class AddSalesController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -14,59 +16,13 @@ class AddSalesController extends GetxController {
 
   List<String> salesMode = ['Credit', 'Cash'];
   RxString selectedMode = ''.obs;
+
   //Demo Customers
-  List<AcnooDemoCustomer> demoCustomers = [
-    AcnooDemoCustomer(
-        fullName: 'John Smith', phoneNumber: '123-456-7890', balance: 500),
-    AcnooDemoCustomer(
-        fullName: 'Emily Johnson', phoneNumber: '987-654-3210', balance: 1000),
-    AcnooDemoCustomer(
-        fullName: 'Michael Williams',
-        phoneNumber: '555-555-5555',
-        balance: 750),
-    AcnooDemoCustomer(
-        fullName: 'Jessica Brown', phoneNumber: '222-333-4444', balance: 1200),
-    AcnooDemoCustomer(
-        fullName: 'Daniel Davis', phoneNumber: '888-999-0000', balance: 300),
-    AcnooDemoCustomer(
-        fullName: 'Sarah Miller', phoneNumber: '777-888-9999', balance: 850),
-    AcnooDemoCustomer(
-        fullName: 'David Wilson', phoneNumber: '444-555-6666', balance: 620),
-    AcnooDemoCustomer(
-        fullName: 'Olivia Anderson',
-        phoneNumber: '111-222-3333',
-        balance: 1600),
-    AcnooDemoCustomer(
-        fullName: 'James Jackson', phoneNumber: '666-777-8888', balance: 450),
-    AcnooDemoCustomer(
-        fullName: 'Sophia Taylor', phoneNumber: '555-666-7777', balance: 900),
-    AcnooDemoCustomer(
-        fullName: 'Liam Garcia', phoneNumber: '333-444-5555', balance: 1100),
-    AcnooDemoCustomer(
-        fullName: 'Isabella Hernandez',
-        phoneNumber: '777-888-9999',
-        balance: 700),
-    AcnooDemoCustomer(
-        fullName: 'Noah Martinez', phoneNumber: '222-333-4444', balance: 1300),
-    AcnooDemoCustomer(
-        fullName: 'Emma Smith', phoneNumber: '888-999-0000', balance: 400),
-    AcnooDemoCustomer(
-        fullName: 'Ava Johnson', phoneNumber: '444-555-6666', balance: 750),
-    AcnooDemoCustomer(
-        fullName: 'Mia Williams', phoneNumber: '111-222-3333', balance: 950),
-    AcnooDemoCustomer(
-        fullName: 'Sophia Davis', phoneNumber: '666-777-8888', balance: 600),
-    AcnooDemoCustomer(
-        fullName: 'Olivia Martinez',
-        phoneNumber: '555-666-7777',
-        balance: 1200),
-    AcnooDemoCustomer(
-        fullName: 'Liam Anderson', phoneNumber: '333-444-5555', balance: 850),
-    AcnooDemoCustomer(
-        fullName: 'Ethan Taylor', phoneNumber: '777-888-9999', balance: 1100),
-  ];
+  final List<AcnooDemoCustomer> customerList =
+      AcnooDemoCustomerList.demoCustomers;
   Rx<AcnooDemoCustomer> selectedCustomer =
-      AcnooDemoCustomer(fullName: '', balance: 0.00, phoneNumber: '').obs;
+      AcnooDemoCustomer(fullName: '', role: '', balance: 0.00, phoneNumber: '')
+          .obs;
 
   //Demo Sellers
   List<String> sellerNames = [
@@ -157,12 +113,4 @@ class AddSalesController extends GetxController {
     selectedPaymentType.value = paymentType.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
   }
-}
-
-class AcnooDemoCustomer {
-  final String fullName;
-  final String? phoneNumber;
-  final double? balance;
-
-  AcnooDemoCustomer({required this.fullName, this.phoneNumber, this.balance});
 }

@@ -21,7 +21,8 @@ class AcnooEmptyScreen extends StatelessWidget {
             decoration: const BoxDecoration(
               image: DecorationImage(
                 fit: BoxFit.fitHeight,
-                image: AssetImage('assets/images/maan_assets/blank_screen.png'),
+                image:
+                    AssetImage('assets/images/acnoo_assets/blank_screen.png'),
               ),
             ),
           ),

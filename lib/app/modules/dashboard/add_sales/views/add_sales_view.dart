@@ -9,6 +9,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../data/customer_demo.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/add_sales_controller.dart';
@@ -359,7 +360,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                 ),
 
                                 //Parties List
-                                ...controller.demoCustomers
+                                ...controller.customerList
                                     .map(
                                       (customer) => SearchFieldListItem<
                                           AcnooDemoCustomer>(
