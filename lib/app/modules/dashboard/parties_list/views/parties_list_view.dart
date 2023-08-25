@@ -167,6 +167,10 @@ class PartiesListView extends GetView<PartiesListController> {
                   return ListView.builder(
                     itemCount: filteredCustomers.length,
                     itemBuilder: (context, index) => CustomerTile(
+                      onTap: () => Get.toNamed(
+                        '/party-details',
+                        arguments: {'customer': filteredCustomers[index]},
+                      ),
                       customer: filteredCustomers[index],
                     ),
                   );
@@ -303,6 +307,7 @@ class FilterBottomSheet extends StatelessWidget {
                       labelText: 'Party Type*',
                       hintText: 'Select one',
                     ),
+                    dropdownStyleData: DropdownStyleData(width: 366.w),
                     items: controller.roleList
                         .map(
                           (element) => DropdownMenuItem(
@@ -315,8 +320,9 @@ class FilterBottomSheet extends StatelessWidget {
                   ),
                   RSizedBox(height: 24),
                   DropdownButtonFormField2(
+                    dropdownStyleData: DropdownStyleData(width: 366.w),
                     decoration: InputDecoration(
-                      labelText: 'Party Type*',
+                      labelText: 'Status*',
                       hintText: 'Select one',
                     ),
                     items: status
