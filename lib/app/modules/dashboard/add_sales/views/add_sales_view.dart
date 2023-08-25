@@ -24,7 +24,6 @@ class AddSalesView extends GetView<AddSalesController> {
     return Scaffold(
       key: controller.scaffoldKey,
       appBar: AppBar(
-        titleSpacing: 0,
         title: Text('Add Sales'),
         actions: [
           Padding(

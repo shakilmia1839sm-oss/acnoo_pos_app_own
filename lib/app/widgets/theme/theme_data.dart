@@ -15,6 +15,7 @@ class AcnooTheme {
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
+      titleSpacing: 0,
       titleTextStyle: TextStyle(
         fontFamily: 'Poppins',
         fontSize: 20.sp,

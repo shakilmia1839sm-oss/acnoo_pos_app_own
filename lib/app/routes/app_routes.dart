@@ -19,6 +19,7 @@ abstract class Routes {
   static const USER_SETTINGS = _Paths.USER_SETTINGS;
   static const ADD_SALES = _Paths.ADD_SALES;
   static const PARTIES_LIST = _Paths.PARTIES_LIST;
+  static const PARTY_DETAILS = _Paths.PARTY_DETAILS;
 }
 
 abstract class _Paths {
@@ -39,4 +40,5 @@ abstract class _Paths {
   static const USER_SETTINGS = '/user-settings';
   static const ADD_SALES = '/add-sales';
   static const PARTIES_LIST = '/parties-list';
+  static const PARTY_DETAILS = '/party-details';
 }

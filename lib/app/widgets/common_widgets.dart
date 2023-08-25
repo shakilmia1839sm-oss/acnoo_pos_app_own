@@ -506,7 +506,7 @@ class AcnooInitialsAvatar extends StatelessWidget {
         style: TextStyle(
           color: textColor,
           fontSize: size * 0.4,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w500,
         ),
       ),
     );
@@ -537,6 +537,62 @@ class TileContainer extends StatelessWidget {
             style: AcnooTextStyle.kHeadingText
                 .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
           )
+        ],
+      ),
+    );
+  }
+}
+
+//Info Row
+class AcnooInfoRow extends StatelessWidget {
+  const AcnooInfoRow({
+    Key? key,
+    required this.title,
+    required this.value,
+    this.titleTextStyle,
+    this.valueTextStyle,
+    this.width,
+  }) : super(key: key);
+  final double? width;
+  final String title;
+  final String value;
+  final TextStyle? titleTextStyle;
+  final TextStyle? valueTextStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: REdgeInsets.only(bottom: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          RSizedBox(
+            width: width ?? 151,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  title,
+                  style: titleTextStyle ??
+                      AcnooTextStyle.kSubtitleText
+                          .copyWith(fontSize: 14.spMax)
+                          .copyWith(color: AcnooAppColors.k03),
+                ),
+                Text(':   ',
+                    style: titleTextStyle ??
+                        AcnooTextStyle.kSubtitleText
+                            .copyWith(fontSize: 14.spMax))
+              ],
+            ),
+          ),
+          Expanded(
+            child: Text(
+              '$value',
+              style: valueTextStyle ??
+                  AcnooTextStyle.kSubtitleText.copyWith(fontSize: 14.spMax),
+            ),
+          ),
         ],
       ),
     );

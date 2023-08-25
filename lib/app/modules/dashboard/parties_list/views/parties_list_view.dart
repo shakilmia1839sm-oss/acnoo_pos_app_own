@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
@@ -151,6 +150,10 @@ class PartiesListView extends GetView<PartiesListController> {
               ListView.builder(
                 itemCount: controller.customerList.length,
                 itemBuilder: (context, index) => CustomerTile(
+                  onTap: () => Get.toNamed(
+                    '/party-details',
+                    arguments: {'customer': controller.customerList[index]},
+                  ),
                   customer: controller.customerList[index],
                 ),
               ),
@@ -178,13 +181,16 @@ class PartiesListView extends GetView<PartiesListController> {
 }
 
 class CustomerTile extends StatelessWidget {
-  const CustomerTile({Key? key, required this.customer}) : super(key: key);
+  const CustomerTile({Key? key, required this.customer, this.onTap})
+      : super(key: key);
 
   final AcnooDemoCustomer customer;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: onTap,
       leading: AcnooInitialsAvatar(fullName: customer.fullName),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
