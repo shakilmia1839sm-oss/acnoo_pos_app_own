@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -65,6 +66,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 //Product Images
@@ -155,19 +157,55 @@ class AddNewProductView extends GetView<AddNewProductController> {
 
                       //Product Category
                       DropdownButtonFormField2(
+                        hint: Text(
+                          'Select Category',
+                          style: AcnooTextStyle.kSubtitleText
+                              .copyWith(fontSize: 14.spMax),
+                        ),
                         decoration: InputDecoration(
                           labelText: 'Product category*',
-                          hintText: 'Select Category',
                         ),
-                        style: AcnooTextStyle.kSubtitleText
-                            .copyWith(color: AcnooAppColors.k02),
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.spMax, color: AcnooAppColors.k02),
                         iconStyleData:
                             IconStyleData(icon: Icon(UniconsLine.angle_down)),
                         dropdownStyleData: DropdownStyleData(
                           width: 366.w,
                           maxHeight: 300.h,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6)),
                         ),
-                        items: [],
+                        items: [
+                          DropdownMenuItem(
+                            enabled: false,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Select Category',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 16.spMax,
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ),
+                                Text.rich(
+                                  TextSpan(
+                                    text: '+ Add New',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 14.spMax,
+                                      color: AcnooAppColors.kPrimary,
+                                    ),
+
+                                    //TODO:Add Navigation later
+                                    recognizer: TapGestureRecognizer()
+                                      ..onTap = () {},
+                                  ),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
                         onChanged: (value) {},
                       ),
                       RSizedBox(height: 20),
@@ -227,8 +265,42 @@ class AddNewProductView extends GetView<AddNewProductController> {
                               dropdownStyleData: DropdownStyleData(
                                 width: 175.w,
                                 maxHeight: 300.h,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(6)),
                               ),
-                              items: [],
+                              items: [
+                                DropdownMenuItem(
+                                  enabled: false,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        '#',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 16.spMax,
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ),
+                                      Text.rich(
+                                        TextSpan(
+                                          text: '+ Add New',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 14.spMax,
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
+
+                                          //TODO:Add Navigation later
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = () {},
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
                               onChanged: (value) {},
                             ),
                           ),
@@ -352,14 +424,10 @@ class AddNewProductView extends GetView<AddNewProductController> {
                 ),
                 Padding(
                   padding: REdgeInsets.all(24),
-                  child: IndexedStack(
-                    index: controller.tabController.index,
-                    children: [
-                      StockTab(),
-                      PricingTab(),
-                    ],
-                  ),
-                )
+                  child: controller.tabController.index == 0
+                      ? StockTab()
+                      : PricingTab(),
+                ),
               ],
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,7 @@ class StockTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         //Quantity
         TextFormField(
@@ -30,9 +32,9 @@ class StockTab extends StatelessWidget {
 
         //Product Units
         DropdownButtonFormField2(
+          hint: Text('Select Unit'),
           decoration: InputDecoration(
             labelText: 'Product Units',
-            hintText: 'Select Unit',
           ),
           style:
               AcnooTextStyle.kSubtitleText.copyWith(color: AcnooAppColors.k02),
@@ -40,17 +42,46 @@ class StockTab extends StatelessWidget {
           dropdownStyleData: DropdownStyleData(
             width: 366.w,
             maxHeight: 300.h,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
           ),
-          items: [],
+          items: [
+            DropdownMenuItem(
+              enabled: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Select Unit',
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 16.spMax,
+                      color: AcnooAppColors.k03,
+                    ),
+                  ),
+                  Text.rich(
+                    TextSpan(
+                      text: '+ Add New',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+
+                      //TODO:Add Navigation later
+                      recognizer: TapGestureRecognizer()..onTap = () {},
+                    ),
+                  )
+                ],
+              ),
+            )
+          ],
           onChanged: (value) {},
         ),
         RSizedBox(height: 20),
 
         //Warehouse
         DropdownButtonFormField2(
+          hint: Text('Select Warehouse'),
           decoration: InputDecoration(
             labelText: 'Warehouse',
-            hintText: 'Select One',
           ),
           style:
               AcnooTextStyle.kSubtitleText.copyWith(color: AcnooAppColors.k02),
@@ -58,8 +89,37 @@ class StockTab extends StatelessWidget {
           dropdownStyleData: DropdownStyleData(
             width: 366.w,
             maxHeight: 300.h,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
           ),
-          items: [],
+          items: [
+            DropdownMenuItem(
+              enabled: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Warehouse',
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 16.spMax,
+                      color: AcnooAppColors.k03,
+                    ),
+                  ),
+                  Text.rich(
+                    TextSpan(
+                      text: '+ Add New',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+
+                      //TODO:Add Navigation later
+                      recognizer: TapGestureRecognizer()..onTap = () {},
+                    ),
+                  )
+                ],
+              ),
+            )
+          ],
           onChanged: (value) {},
         ),
         RSizedBox(height: 20),
