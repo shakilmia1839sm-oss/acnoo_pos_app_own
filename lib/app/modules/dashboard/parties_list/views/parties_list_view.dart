@@ -78,7 +78,7 @@ class PartiesListView extends GetView<PartiesListController> {
         padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
-          onPressed: () {},
+          onPressed: () => Get.toNamed('/add-parties'),
           style: AcnooButtonStyle.kPrimaryTextButton,
           child: Text('+ Add Parties'),
         ),

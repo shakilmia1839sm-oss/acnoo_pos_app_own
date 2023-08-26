@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/dashboard/parties_list/modules/add_parties/bindings/add_parties_binding.dart';
+import '../modules/dashboard/parties_list/modules/add_parties/views/add_parties_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -17,6 +19,8 @@ import '../modules/authentication/welcome/views/welcome_view.dart';
 import '../modules/dashboard/add_sales/bindings/add_sales_binding.dart';
 import '../modules/dashboard/add_sales/views/add_sales_view.dart';
 import '../modules/dashboard/parties_list/bindings/parties_list_binding.dart';
+import '../modules/dashboard/parties_list/modules/party_details/bindings/party_details_binding.dart';
+import '../modules/dashboard/parties_list/modules/party_details/views/party_details_view.dart';
 import '../modules/dashboard/parties_list/views/parties_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
@@ -30,8 +34,6 @@ import '../modules/home/modules/sales_list/views/sales_list_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/dashboard/parties_list/modules/party_details/bindings/party_details_binding.dart';
-import '../modules/dashboard/parties_list/modules/party_details/views/party_details_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -134,6 +136,11 @@ class AppPages {
       name: _Paths.PARTY_DETAILS,
       page: () => const PartyDetailsView(),
       binding: PartyDetailsBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PARTIES,
+      page: () => const AddPartiesView(),
+      binding: AddPartiesBinding(),
     ),
   ];
 }

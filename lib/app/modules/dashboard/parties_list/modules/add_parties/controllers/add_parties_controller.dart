@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class AddPartiesController extends GetxController
+    with GetSingleTickerProviderStateMixin {
+  List<String> roles = [
+    "Retailer",
+    "Wholesaler",
+    "Supplier",
+    "Dealer",
+  ];
+
+  late TabController tabController;
+  List<String> tabItems = [
+    "Balance",
+    "Address",
+    "Reference",
+  ];
+
+  //Balance Tab
+  TextEditingController openingBalanceController = TextEditingController();
+  RxString balanceType = 'Advanced'.obs;
+  TextEditingController creditLimitController = TextEditingController();
+  TextEditingController asOfDateController = TextEditingController();
+
+  @override
+  void onInit() {
+    super.onInit();
+    tabController = TabController(length: tabItems.length, vsync: this);
+  }
+}
