@@ -1,3 +1,4 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:unicons/unicons.dart';
 
 import '../controllers/add_new_product_controller.dart';
 import '../widget/show_remove_alert.dart';
@@ -50,73 +52,279 @@ class AddNewProductView extends GetView<AddNewProductController> {
           ],
         ),
         body: AcnooScaffoldContainer(
-          topBar: Visibility(
-            visible: controller.productImages.isNotEmpty,
-            child: SingleChildScrollView(
-              padding: REdgeInsets.all(24),
-              reverse: true,
-              scrollDirection: Axis.horizontal,
-              child: Row(
+          child: NestedScrollView(
+            physics: const ClampingScrollPhysics(
+                parent: NeverScrollableScrollPhysics()),
+            headerSliverBuilder: (context, innerBoxIsScrolled) => [
+              SliverList.list(
                 children: [
-                  ...List.generate(
-                    controller.productImages.length,
-                    (index) => Padding(
-                      padding: REdgeInsets.only(right: 12),
-                      child: Container(
-                        height: 64.h,
-                        width: 64.h,
-                        alignment: Alignment.topRight,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                              fit: BoxFit.cover,
-                              image:
-                                  FileImage(controller.productImages[index]!)),
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                              color: AcnooAppColors.kPrimary.withOpacity(0.10)),
-                        ),
-                        child: InkWell(
-                          onTap: () =>
-                              Get.dialog(ShowRemoveAlert(), arguments: index),
-                          child: Icon(
-                            MdiIcons.closeCircleOutline,
-                            color: AcnooAppColors.k06,
-                            size: 20.spMax,
+                  //Product Images
+                  Visibility(
+                    visible: controller.productImages.isNotEmpty,
+                    child: SingleChildScrollView(
+                      padding: REdgeInsets.all(24),
+                      reverse: true,
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ...List.generate(
+                            controller.productImages.length,
+                            (index) => Padding(
+                              padding: REdgeInsets.only(right: 12),
+                              child: Container(
+                                height: 64.h,
+                                width: 64.h,
+                                alignment: Alignment.topRight,
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                      fit: BoxFit.cover,
+                                      image: FileImage(
+                                          controller.productImages[index]!)),
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(
+                                      color: AcnooAppColors.kPrimary
+                                          .withOpacity(0.10)),
+                                ),
+                                child: InkWell(
+                                  onTap: () => Get.dialog(ShowRemoveAlert(),
+                                      arguments: index),
+                                  child: Icon(
+                                    MdiIcons.closeCircleOutline,
+                                    color: AcnooAppColors.k06,
+                                    size: 20.spMax,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ).reversed,
+
+                          //Add Image Button
+                          InkWell(
+                            onTap: () => Get.dialog(
+                              AcnooImagePickerPopup(
+                                galleryImage: () async =>
+                                    await controller.addProductImage(false),
+                                cameraImage: () async =>
+                                    await controller.addProductImage(true),
+                              ),
+                            ),
+                            child: Container(
+                              height: 64.h,
+                              width: 64.h,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                border:
+                                    Border.all(color: AcnooAppColors.kPrimary),
+                              ),
+                              child: Icon(
+                                Icons.add,
+                                color: AcnooAppColors.kPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  //Basic Info
+                  Padding(
+                    padding: REdgeInsets.fromLTRB(
+                        24, controller.productImages.isEmpty ? 24 : 0, 24, 0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        //Product Name
+                        TextFormField(
+                          decoration: InputDecoration(
+                            labelText: 'Product name*',
+                            hintText: 'Enter Product Name',
                           ),
                         ),
-                      ),
-                    ),
-                  ).reversed,
+                        RSizedBox(height: 20),
 
-                  //Add Image Button
-                  InkWell(
-                    onTap: () => Get.dialog(
-                      AcnooImagePickerPopup(
-                        galleryImage: () async =>
-                            await controller.addProductImage(false),
-                        cameraImage: () async =>
-                            await controller.addProductImage(true),
-                      ),
-                    ),
-                    child: Container(
-                      height: 64.h,
-                      width: 64.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: AcnooAppColors.kPrimary),
-                      ),
-                      child: Icon(
-                        Icons.add,
-                        color: AcnooAppColors.kPrimary,
-                      ),
+                        //Product Category
+                        DropdownButtonFormField2(
+                          decoration: InputDecoration(
+                            labelText: 'Product category*',
+                            hintText: 'Select Category',
+                          ),
+                          style: AcnooTextStyle.kSubtitleText
+                              .copyWith(color: AcnooAppColors.k02),
+                          iconStyleData:
+                              IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                          dropdownStyleData: DropdownStyleData(
+                            width: 366.w,
+                            maxHeight: 300.h,
+                          ),
+                          items: [],
+                          onChanged: (value) {},
+                        ),
+                        RSizedBox(height: 20),
+
+                        //Article Code
+                        Row(
+                          children: [
+                            Expanded(
+                              flex: 5,
+                              child: TextFormField(
+                                cursorColor: AcnooAppColors.kPrimary,
+                                style: AcnooTextStyle.kSubtitleText
+                                    .copyWith(fontSize: 16.sp),
+                                decoration: InputDecoration(
+                                    labelText: 'Article Code*',
+                                    hintText: 'Enter Code'),
+                              ),
+                            ),
+                            RSizedBox(width: 14),
+                            Expanded(
+                              flex: 1,
+                              child: InkResponse(
+                                //TODO: Navigate to Add Party View
+                                onTap: () =>
+                                    print('Navigate to Add Party View'),
+                                child: Container(
+                                  height: 54.h,
+                                  width: 54.h,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                        color: AcnooAppColors.kTextFiledBorder),
+                                    borderRadius: BorderRadius.circular(4.r),
+                                  ),
+                                  child: Icon(MdiIcons.barcodeScan,
+                                      size: 24.sp,
+                                      color: AcnooAppColors.kPrimary),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        RSizedBox(height: 20),
+
+                        //Brand & Model Name
+                        Row(
+                          children: [
+                            Expanded(
+                              child: DropdownButtonFormField2(
+                                hint: Text('Select brand'),
+                                decoration: InputDecoration(labelText: 'Brand'),
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 16.sp,
+                                  color: AcnooAppColors.k02,
+                                ),
+                                iconStyleData: IconStyleData(
+                                    icon: Icon(UniconsLine.angle_down)),
+                                dropdownStyleData: DropdownStyleData(
+                                  width: 175.w,
+                                  maxHeight: 300.h,
+                                ),
+                                items: [],
+                                onChanged: (value) {},
+                              ),
+                            ),
+                            RSizedBox(width: 16),
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Model Name',
+                                  hintText: 'Enter model',
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        RSizedBox(height: 20),
+
+                        //Weight & Size
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Product Weight',
+                                  hintText: 'Enter weight',
+                                ),
+                              ),
+                            ),
+                            RSizedBox(width: 16),
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Product Size',
+                                  hintText: 'Enter size',
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        RSizedBox(height: 20),
+
+                        //Color & Capacity
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Product Color',
+                                  hintText: 'Enter Color',
+                                ),
+                              ),
+                            ),
+                            RSizedBox(width: 16),
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Product Capacity',
+                                  hintText: 'Enter Capacity',
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        RSizedBox(height: 20),
+
+                        // Type & Warranty
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Product Type',
+                                  hintText: 'Enter Type',
+                                ),
+                              ),
+                            ),
+                            RSizedBox(width: 16),
+                            Expanded(
+                              child: TextFormField(
+                                readOnly: true,
+                                decoration: InputDecoration(
+                                  labelText: 'Product Warranty',
+                                  hintText: 'Select Date',
+                                  suffixIcon: Icon(IconlyLight.calendar),
+                                ),
+                                onTap: () => showDatePicker(
+                                  context: context,
+                                  initialDate: DateTime.now(),
+                                  firstDate: DateTime(2023),
+                                  lastDate: DateTime(2024),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        RSizedBox(height: 20),
+                      ],
                     ),
                   ),
                 ],
               ),
-            ),
+            ],
+            body: Column(),
           ),
-          child: Column(),
         ),
       ),
     );
