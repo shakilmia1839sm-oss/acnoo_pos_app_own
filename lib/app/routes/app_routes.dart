@@ -25,6 +25,7 @@ abstract class Routes {
   static const LEDGER_LIST = _Paths.LEDGER_LIST;
   static const PRODUCT_LIST = _Paths.PRODUCT_LIST;
   static const ADD_NEW_PRODUCT = _Paths.ADD_NEW_PRODUCT;
+  static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
 }
 
 abstract class _Paths {
@@ -51,4 +52,5 @@ abstract class _Paths {
   static const LEDGER_LIST = '/ledger-list';
   static const PRODUCT_LIST = '/product-list';
   static const ADD_NEW_PRODUCT = '/add-new-product';
+  static const PRODUCT_DETAILS = '/product-details';
 }

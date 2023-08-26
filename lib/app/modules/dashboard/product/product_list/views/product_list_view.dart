@@ -35,7 +35,7 @@ class ProductListView extends GetView<ProductListController> {
         padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
-          onPressed: () {},
+          onPressed: () => Get.toNamed('/add-new-product'),
           style: AcnooButtonStyle.kPrimaryTextButton,
           child: Text('Add New Product'),
         ),
@@ -99,6 +99,7 @@ class ProductListView extends GetView<ProductListController> {
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
             child: ProductCard(
+              onTap: () => Get.toNamed('/product-details'),
               productName: 'Running Sports',
               articleCode: 1512 * (index + 1),
               freeQty: (index + 1) * 4,
@@ -116,6 +117,7 @@ class ProductListView extends GetView<ProductListController> {
 class ProductCard extends StatelessWidget {
   const ProductCard({
     Key? key,
+    this.onTap,
     required this.productName,
     required this.freeQty,
     required this.articleCode,
@@ -123,6 +125,7 @@ class ProductCard extends StatelessWidget {
     required this.salesPrice,
     required this.stockQty,
   }) : super(key: key);
+  final Function()? onTap;
   final String productName;
   final int freeQty;
   final dynamic articleCode;
@@ -132,133 +135,136 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: REdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: AcnooAppColors.kWhite,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: AcnooAppColors.k03.withOpacity(0.5),
-            blurRadius: 1.5,
-            blurStyle: BlurStyle.outer,
-            spreadRadius: 0.5,
-          )
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                productName,
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.spMax,
-                  color: AcnooAppColors.k02,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              Text(
-                'Free',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.spMax,
-                  color: AcnooAppColors.k02,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-          RSizedBox(height: 2),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "$articleCode",
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                  color: AcnooAppColors.kParagraphColor,
-                ),
-              ),
-              Text(
-                '$freeQty',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                  color: AcnooAppColors.kParagraphColor,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-          RSizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Purchase Price',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 13.spMax,
-                      color: AcnooAppColors.kParagraphColor,
-                    ),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: REdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: AcnooAppColors.kWhite,
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: [
+            BoxShadow(
+              color: AcnooAppColors.k03.withOpacity(0.5),
+              blurRadius: 1.5,
+              blurStyle: BlurStyle.outer,
+              spreadRadius: 0.5,
+            )
+          ],
+        ),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  productName,
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.spMax,
+                    color: AcnooAppColors.k02,
+                    fontWeight: FontWeight.w500,
                   ),
-                  Text(
-                    '\$${purchasePrice.toStringAsFixed(0)}',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 14.spMax,
-                      fontWeight: FontWeight.w500,
-                      color: AcnooAppColors.k02,
-                    ),
-                  )
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Sales Price',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 13.spMax,
-                      color: AcnooAppColors.kParagraphColor,
-                    ),
+                ),
+                Text(
+                  'Free',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.spMax,
+                    color: AcnooAppColors.k02,
+                    fontWeight: FontWeight.w500,
                   ),
-                  Text(
-                    '\$${salesPrice.toStringAsFixed(0)}',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 14.spMax,
-                      fontWeight: FontWeight.w500,
-                      color: AcnooAppColors.k02,
-                    ),
-                  )
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    'Stock',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 13.spMax,
-                      color: AcnooAppColors.kParagraphColor,
-                    ),
+                ),
+              ],
+            ),
+            RSizedBox(height: 2),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "$articleCode",
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 12.spMax,
+                    color: AcnooAppColors.kParagraphColor,
                   ),
-                  Text(
-                    stockQty <= 0 ? "0" : '$stockQty',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 14.spMax,
-                      fontWeight: FontWeight.w500,
-                      color: stockQty <= 5
-                          ? AcnooAppColors.k05
-                          : AcnooAppColors.k09,
+                ),
+                Text(
+                  '$freeQty',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 12.spMax,
+                    color: AcnooAppColors.kParagraphColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            RSizedBox(height: 14),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Purchase Price',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 13.spMax,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
                     ),
-                  )
-                ],
-              ),
-            ],
-          )
-        ],
+                    Text(
+                      '\$${purchasePrice.toStringAsFixed(0)}',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.k02,
+                      ),
+                    )
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Sales Price',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 13.spMax,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                    ),
+                    Text(
+                      '\$${salesPrice.toStringAsFixed(0)}',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.k02,
+                      ),
+                    )
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      'Stock',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 13.spMax,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                    ),
+                    Text(
+                      stockQty <= 0 ? "0" : '$stockQty',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        fontWeight: FontWeight.w500,
+                        color: stockQty <= 5
+                            ? AcnooAppColors.k05
+                            : AcnooAppColors.k09,
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/dashboard/product/add_new_product/bindings/add_new_product_binding.dart';
+import '../modules/dashboard/product/add_new_product/views/add_new_product_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -22,6 +24,10 @@ import '../modules/dashboard/parties/parties_list/bindings/parties_list_binding.
 import '../modules/dashboard/parties/parties_list/views/parties_list_view.dart';
 import '../modules/dashboard/parties/party_details/bindings/party_details_binding.dart';
 import '../modules/dashboard/parties/party_details/views/party_details_view.dart';
+import '../modules/dashboard/product/product_details/bindings/product_details_binding.dart';
+import '../modules/dashboard/product/product_details/views/product_details_view.dart';
+import '../modules/dashboard/product/product_list/bindings/product_list_binding.dart';
+import '../modules/dashboard/product/product_list/views/product_list_view.dart';
 import '../modules/dashboard/sales/add_sales/bindings/add_sales_binding.dart';
 import '../modules/dashboard/sales/add_sales/views/add_sales_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
@@ -36,8 +42,6 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/dashboard/product/product_list/bindings/product_list_binding.dart';
-import '../modules/dashboard/product/product_list/views/product_list_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -155,6 +159,16 @@ class AppPages {
       name: _Paths.PRODUCT_LIST,
       page: () => const ProductListView(),
       binding: ProductListBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_DETAILS,
+      page: () => const ProductDetailsView(),
+      binding: ProductDetailsBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_PRODUCT,
+      page: () => const AddNewProductView(),
+      binding: AddNewProductBinding(),
     ),
   ];
 }

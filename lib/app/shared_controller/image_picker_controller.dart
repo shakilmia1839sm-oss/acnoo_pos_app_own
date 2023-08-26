@@ -33,4 +33,18 @@ class AcnooImagePickerController extends GetxController {
     }
     return null;
   }
+
+  Future<List<File>?> pickMultipleImages() async {
+    Get.close(1);
+    final imagePicker = ImagePicker();
+    final pickedImages = await imagePicker.pickMultiImage();
+
+    if (pickedImages.isNotEmpty) {
+      List<File> selectedFiles =
+          pickedImages.map((pickedFile) => File(pickedFile.path)).toList();
+      return selectedFiles;
+    } else {
+      return null;
+    }
+  }
 }
