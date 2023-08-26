@@ -33,5 +33,6 @@ class AddNewProductController extends GetxController
   void onInit() {
     super.onInit();
     tabController = TabController(length: 2, vsync: this);
+    tabController.addListener(() => update());
   }
 }

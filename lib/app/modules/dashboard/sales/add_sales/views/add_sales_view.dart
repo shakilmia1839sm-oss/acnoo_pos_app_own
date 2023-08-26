@@ -60,22 +60,7 @@ class AddSalesView extends GetView<AddSalesController> {
             Expanded(
               child: TextButton(
                 onPressed: () {},
-                style: AcnooButtonStyle.kSecondaryButton.copyWith(
-                  foregroundColor:
-                      MaterialStateProperty.all(AcnooAppColors.k06),
-                  backgroundColor: MaterialStateProperty.all(
-                    AcnooAppColors.k06.withOpacity(0.1),
-                  ),
-                  shape: MaterialStateProperty.all(
-                    RoundedRectangleBorder(
-                      side: BorderSide(
-                        color: AcnooAppColors.k06,
-                        width: 1.25,
-                      ),
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                  ),
-                ),
+                style: AcnooButtonStyle.kTertiaryButton,
                 child: Text('Cancel'),
               ),
             ),

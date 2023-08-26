@@ -101,12 +101,16 @@ class AcnooButtonStyle {
       TextStyle(fontSize: 18.spMax, fontWeight: FontWeight.bold),
     ),
     minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
+    foregroundColor: MaterialStateProperty.all(AcnooAppColors.k06),
     backgroundColor: MaterialStateProperty.all(
       AcnooAppColors.k06.withOpacity(0.1),
     ),
-    foregroundColor: MaterialStateProperty.all<Color>(AcnooAppColors.k06),
     shape: MaterialStateProperty.all(
       RoundedRectangleBorder(
+        side: BorderSide(
+          color: AcnooAppColors.k06,
+          width: 1.25,
+        ),
         borderRadius: BorderRadius.circular(30),
       ),
     ),
