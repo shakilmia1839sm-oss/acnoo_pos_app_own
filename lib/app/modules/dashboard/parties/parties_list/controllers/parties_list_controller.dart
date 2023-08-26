@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../data/customer_demo.dart';
+import '../../../../../data/customer_demo.dart';
 
 class PartiesListController extends GetxController
     with GetSingleTickerProviderStateMixin {

@@ -21,6 +21,8 @@ abstract class Routes {
   static const PARTIES_LIST = _Paths.PARTIES_LIST;
   static const PARTY_DETAILS = _Paths.PARTY_DETAILS;
   static const ADD_PARTIES = _Paths.ADD_PARTIES;
+  static const LEDGER_DETAILS = _Paths.LEDGER_DETAILS;
+  static const LEDGER_LIST = _Paths.LEDGER_LIST;
 }
 
 abstract class _Paths {
@@ -43,4 +45,6 @@ abstract class _Paths {
   static const PARTIES_LIST = '/parties-list';
   static const PARTY_DETAILS = '/party-details';
   static const ADD_PARTIES = '/add-parties';
+  static const LEDGER_DETAILS = '/ledger-details';
+  static const LEDGER_LIST = '/ledger-list';
 }

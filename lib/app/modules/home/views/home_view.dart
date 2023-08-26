@@ -8,7 +8,7 @@ import '../controllers/home_controller.dart';
 import '../modules/home_screen/views/home_screen_view.dart';
 import '../modules/online_store/views/online_store_view.dart';
 import '../modules/reports/views/reports_view.dart';
-import '../modules/sales_list/views/sales_list_view.dart';
+import '../../dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/user_settings/views/user_settings_view.dart';
 
 class HomeView extends GetView<HomeController> {

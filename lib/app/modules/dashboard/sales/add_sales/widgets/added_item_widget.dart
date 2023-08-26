@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../widgets/constants.dart';
+import '../../../../../widgets/constants.dart';
 
 class AddedItemWidget extends StatelessWidget {
   const AddedItemWidget(

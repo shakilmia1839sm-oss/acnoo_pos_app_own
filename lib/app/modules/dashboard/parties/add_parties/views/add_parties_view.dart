@@ -12,7 +12,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../../widgets/constants.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/add_parties_controller.dart';
 
 class AddPartiesView extends GetView<AddPartiesController> {

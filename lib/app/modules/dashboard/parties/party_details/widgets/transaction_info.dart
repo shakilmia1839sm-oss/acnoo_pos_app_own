@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../../../widgets/constants.dart';
+import '../../../../../widgets/constants.dart';
 
 class TransactionInfoWidget extends StatelessWidget {
   const TransactionInfoWidget({
