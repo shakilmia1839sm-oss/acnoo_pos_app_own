@@ -14,14 +14,18 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/dashboard/sales/add_sales/bindings/add_sales_binding.dart';
-import '../modules/dashboard/sales/add_sales/views/add_sales_view.dart';
-import '../modules/dashboard/parties/parties_list/bindings/parties_list_binding.dart';
+import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
+import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
 import '../modules/dashboard/parties/add_parties/bindings/add_parties_binding.dart';
 import '../modules/dashboard/parties/add_parties/views/add_parties_view.dart';
+import '../modules/dashboard/parties/parties_list/bindings/parties_list_binding.dart';
+import '../modules/dashboard/parties/parties_list/views/parties_list_view.dart';
 import '../modules/dashboard/parties/party_details/bindings/party_details_binding.dart';
 import '../modules/dashboard/parties/party_details/views/party_details_view.dart';
-import '../modules/dashboard/parties/parties_list/views/parties_list_view.dart';
+import '../modules/dashboard/sales/add_sales/bindings/add_sales_binding.dart';
+import '../modules/dashboard/sales/add_sales/views/add_sales_view.dart';
+import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
+import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -29,13 +33,11 @@ import '../modules/home/modules/online_store/bindings/online_store_binding.dart'
 import '../modules/home/modules/online_store/views/online_store_view.dart';
 import '../modules/home/modules/reports/bindings/reports_binding.dart';
 import '../modules/home/modules/reports/views/reports_view.dart';
-import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
-import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
-import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
+import '../modules/dashboard/product/product_list/bindings/product_list_binding.dart';
+import '../modules/dashboard/product/product_list/views/product_list_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -148,6 +150,11 @@ class AppPages {
       name: _Paths.LEDGER_DETAILS,
       page: () => const LedgerDetailsView(),
       binding: LedgerDetailsBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_LIST,
+      page: () => const ProductListView(),
+      binding: ProductListBinding(),
     ),
   ];
 }
