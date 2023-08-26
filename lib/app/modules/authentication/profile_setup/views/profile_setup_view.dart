@@ -1,3 +1,4 @@
+import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -86,11 +87,10 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
                             ]),
                         //Acutal Icon
                         child: CircleAvatar(
-                            backgroundColor: AcnooAppColors.kPrimary,
-                            foregroundColor: AcnooAppColors.kWhite,
-
-                            //TODO: Change Icon
-                            child: Icon(Icons.camera, size: 16.sp)),
+                          backgroundColor: AcnooAppColors.kPrimary,
+                          foregroundColor: AcnooAppColors.kWhite,
+                          child: Icon(BootstrapIcons.camera, size: 16.sp),
+                        ),
                       ),
                     ),
                   ),
