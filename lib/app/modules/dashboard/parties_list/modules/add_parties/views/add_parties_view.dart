@@ -31,105 +31,137 @@ class AddPartiesView extends GetView<AddPartiesController> {
         ),
       ),
 
-      body: AcnooScaffoldContainer(
-        child: Form(
-          child: NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) => [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: REdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      //Party Name
-                      TextFormField(
-                        decoration: InputDecoration(
-                          labelText: 'Party Name*',
-                          hintText: 'Enter party name',
+      body: GetBuilder<AddPartiesController>(
+        init: AddPartiesController(),
+        builder: (controller) => AcnooScaffoldContainer(
+          child: Form(
+            child: NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: REdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        //Party Name
+                        TextFormField(
+                          controller: controller.partyNameController,
+                          decoration: InputDecoration(
+                            labelText: 'Party Name*',
+                            hintText: 'Enter party name',
+                          ),
+                          onChanged: (value) => controller.update(),
                         ),
-                      ),
-                      RSizedBox(height: 20),
+                        RSizedBox(height: 20),
 
-                      //Party Role
-                      DropdownButtonFormField2(
-                        decoration: InputDecoration(
-                          labelText: 'Party Type*',
-                          hintText: 'Select Party Type',
-                        ),
-                        style: AcnooTextStyle.kSubtitleText
-                            .copyWith(color: AcnooAppColors.k02),
-                        iconStyleData:
-                            IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                        dropdownStyleData: DropdownStyleData(
-                          width: 366.w,
-                          maxHeight: 300.h,
-                        ),
-                        items: controller.roles
-                            .map(
-                              (e) => DropdownMenuItem(
-                                child: Text(e),
-                                value: e,
+                        //Party Role
+                        Visibility(
+                          visible:
+                              controller.partyNameController.text.isNotEmpty,
+                          child: Column(
+                            children: [
+                              DropdownButtonFormField2(
+                                decoration: InputDecoration(
+                                  labelText: 'Party Type*',
+                                  hintText: 'Select Party Type',
+                                ),
+                                style: AcnooTextStyle.kSubtitleText
+                                    .copyWith(color: AcnooAppColors.k02),
+                                iconStyleData: IconStyleData(
+                                    icon: Icon(UniconsLine.angle_down)),
+                                dropdownStyleData: DropdownStyleData(
+                                  width: 366.w,
+                                  maxHeight: 300.h,
+                                ),
+                                value:
+                                    controller.partyRoleController.text.isEmpty
+                                        ? null
+                                        : controller.partyRoleController.text,
+                                items: controller.roles
+                                    .map(
+                                      (e) => DropdownMenuItem(
+                                        child: Text(e),
+                                        value: e,
+                                      ),
+                                    )
+                                    .toList(),
+                                onChanged: (value) {
+                                  controller.partyRoleController.text = value!;
+                                  controller.update();
+                                },
                               ),
-                            )
-                            .toList(),
-                        onChanged: (value) {},
-                      ),
-                      RSizedBox(height: 20),
+                              RSizedBox(height: 20),
+                            ],
+                          ),
+                        ),
 
-                      //Party Phone Number
-                      TextFormField(
-                        decoration: InputDecoration(
-                          labelText: 'Phone Number*',
-                          hintText: 'Enter Phone number',
+                        //Party Phone Number
+                        Visibility(
+                          visible: controller
+                                  .partyNameController.text.isNotEmpty &&
+                              controller.partyRoleController.text.isNotEmpty,
+                          child: TextFormField(
+                            controller: controller.partyPhoneNumberController,
+                            keyboardType: TextInputType.number,
+                            decoration: InputDecoration(
+                              labelText: 'Phone Number*',
+                              hintText: 'Enter Phone number',
+                            ),
+                            onChanged: (value) => controller.update(),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-            body: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AcnooAppColors.kParagraphColor.withOpacity(0.05),
-                    border: Border(
-                      bottom: BorderSide(color: AcnooAppColors.kLine),
+                      ],
                     ),
-                  ),
-                  child: TabBar(
-                    controller: controller.tabController,
-                    labelColor: AcnooAppColors.kPrimary,
-                    indicator: BoxDecoration(
-                      color: AcnooAppColors.kbg,
-                      border: Border(
-                        bottom: BorderSide(
-                          color: AcnooAppColors.kPrimary,
-                          width: 1.2,
-                        ),
-                      ),
-                    ),
-                    unselectedLabelColor: AcnooAppColors.kParagraphColor,
-                    tabs: controller.tabItems
-                        .map((e) => Tab(
-                              text: e,
-                            ))
-                        .toList(),
-                  ),
-                ),
-                Flexible(
-                  fit: FlexFit.loose,
-                  child: TabBarView(
-                    controller: controller.tabController,
-                    children: [
-                      BalanceTab(),
-                      AddressTab(),
-                      ReferenceTab(),
-                    ],
                   ),
                 ),
               ],
+              body: controller.partyPhoneNumberController.text.isEmpty
+                  ? SizedBox()
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AcnooAppColors.kParagraphColor
+                                .withOpacity(0.05),
+                            border: Border(
+                              bottom: BorderSide(color: AcnooAppColors.kLine),
+                            ),
+                          ),
+                          child: TabBar(
+                            controller: controller.tabController,
+                            labelColor: AcnooAppColors.kPrimary,
+                            indicator: BoxDecoration(
+                              color: AcnooAppColors.kbg,
+                              border: Border(
+                                bottom: BorderSide(
+                                  color: AcnooAppColors.kPrimary,
+                                  width: 1.2,
+                                ),
+                              ),
+                            ),
+                            unselectedLabelColor:
+                                AcnooAppColors.kParagraphColor,
+                            tabs: controller.tabItems
+                                .map((e) => Tab(
+                                      text: e,
+                                    ))
+                                .toList(),
+                          ),
+                        ),
+                        Flexible(
+                          fit: FlexFit.loose,
+                          child: TabBarView(
+                            controller: controller.tabController,
+                            children: [
+                              BalanceTab(),
+                              AddressTab(),
+                              ReferenceTab(),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
             ),
           ),
         ),

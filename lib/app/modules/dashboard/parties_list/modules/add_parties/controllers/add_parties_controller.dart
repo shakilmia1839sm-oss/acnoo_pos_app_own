@@ -17,6 +17,13 @@ class AddPartiesController extends GetxController
     "Reference",
   ];
 
+  //Party's Basic Info
+  TextEditingController partyNameController = TextEditingController();
+  TextEditingController partyRoleController = TextEditingController();
+  TextEditingController partyTypeController = TextEditingController();
+
+  TextEditingController partyPhoneNumberController = TextEditingController();
+
   //Balance Tab
   TextEditingController openingBalanceController = TextEditingController();
   RxString balanceType = 'Advanced'.obs;
