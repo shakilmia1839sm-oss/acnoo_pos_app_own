@@ -1,9 +1,7 @@
-import 'package:electronics_pos/app/modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
 import 'package:get/get.dart';
 
-import '../modules/dashboard/ledger/ledger_list/views/ledger_list_view.dart';
-import '../modules/dashboard/product/add_new_product/bindings/add_new_product_binding.dart';
-import '../modules/dashboard/product/add_new_product/views/add_new_product_view.dart';
+import '../modules/dashboard/sales/add_items/bindings/add_items_binding.dart';
+import '../modules/dashboard/sales/add_items/views/add_items_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -20,12 +18,16 @@ import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
 import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
 import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
+import '../modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
+import '../modules/dashboard/ledger/ledger_list/views/ledger_list_view.dart';
 import '../modules/dashboard/parties/add_parties/bindings/add_parties_binding.dart';
 import '../modules/dashboard/parties/add_parties/views/add_parties_view.dart';
 import '../modules/dashboard/parties/parties_list/bindings/parties_list_binding.dart';
 import '../modules/dashboard/parties/parties_list/views/parties_list_view.dart';
 import '../modules/dashboard/parties/party_details/bindings/party_details_binding.dart';
 import '../modules/dashboard/parties/party_details/views/party_details_view.dart';
+import '../modules/dashboard/product/add_new_product/bindings/add_new_product_binding.dart';
+import '../modules/dashboard/product/add_new_product/views/add_new_product_view.dart';
 import '../modules/dashboard/product/product_details/bindings/product_details_binding.dart';
 import '../modules/dashboard/product/product_details/views/product_details_view.dart';
 import '../modules/dashboard/product/product_list/bindings/product_list_binding.dart';
@@ -176,6 +178,11 @@ class AppPages {
       name: _Paths.ADD_NEW_PRODUCT,
       page: () => const AddNewProductView(),
       binding: AddNewProductBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_ITEMS,
+      page: () => const AddItemsView(),
+      binding: AddItemsBinding(),
     ),
   ];
 }

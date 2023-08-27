@@ -535,8 +535,8 @@ class AddSalesView extends GetView<AddSalesController> {
                             RSizedBox(height: 16),
 
                             //Add New Item Button
-                            InkWell(
-                              onTap: () {},
+                            GestureDetector(
+                              onTap: () => Get.toNamed('/add-items'),
                               child: Container(
                                 padding: REdgeInsets.symmetric(vertical: 10),
                                 alignment: Alignment.center,
