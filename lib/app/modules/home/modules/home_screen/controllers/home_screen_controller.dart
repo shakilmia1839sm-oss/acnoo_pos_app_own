@@ -69,7 +69,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "Ledger",
       "color": Color(0xffEAFFEA),
-      "navigation": "/ledger",
+      "navigation": "/ledger-list",
       "image": "assets/images/grid_menu/grid_item11.png"
     },
     {

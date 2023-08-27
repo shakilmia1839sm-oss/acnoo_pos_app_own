@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
 
-import 'package:electronics_pos/app/data/customer_demo.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
 
@@ -181,80 +180,6 @@ class PartiesListView extends GetView<PartiesListController> {
         ),
       ),
     );
-  }
-}
-
-class CustomerTile extends StatelessWidget {
-  const CustomerTile({Key? key, required this.customer, this.onTap})
-      : super(key: key);
-
-  final AcnooDemoCustomer customer;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      onTap: onTap,
-      leading: AcnooInitialsAvatar(fullName: customer.fullName),
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            customer.fullName,
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 16.sp,
-              color: Color(0xff22215B),
-            ),
-          ),
-          Text(
-            customer.balance!.toString(),
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 16.sp,
-              color: Color(0xff22215B),
-            ),
-          ),
-        ],
-      ),
-      subtitle: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            customer.role,
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 12.spMax,
-              color: _getRoleColor(customer.role),
-            ),
-          ),
-          Text(
-            _getBalanceStatus(customer.balance!),
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 12.spMax,
-              color: _getBalanceColor(customer.balance!),
-            ),
-          ),
-        ],
-      ),
-      trailing: Icon(UniconsLine.angle_right),
-    );
-  }
-
-  Color _getRoleColor(String role) {
-    if (role == 'Retailer') return AcnooAppColors.k09;
-    if (role == 'Wholesaler') return AcnooAppColors.k06;
-    if (role == 'Supplier') return AcnooAppColors.kPrimary;
-    return AcnooAppColors.k07;
-  }
-
-  Color _getBalanceColor(double balance) {
-    if (balance < 700) return AcnooAppColors.k05;
-    if (balance >= 700 && balance <= 1000) return AcnooAppColors.k09;
-    return AcnooAppColors.k07;
-  }
-
-  String _getBalanceStatus(double balance) {
-    if (balance < 700) return 'Due';
-    if (balance >= 700 && balance <= 1000) return 'Paid';
-    return 'Advanced';
   }
 }
 

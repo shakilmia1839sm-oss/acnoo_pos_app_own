@@ -1,5 +1,7 @@
+import 'package:electronics_pos/app/modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
 import 'package:get/get.dart';
 
+import '../modules/dashboard/ledger/ledger_list/views/ledger_list_view.dart';
 import '../modules/dashboard/product/add_new_product/bindings/add_new_product_binding.dart';
 import '../modules/dashboard/product/add_new_product/views/add_new_product_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
@@ -149,6 +151,11 @@ class AppPages {
       name: _Paths.ADD_PARTIES,
       page: () => const AddPartiesView(),
       binding: AddPartiesBinding(),
+    ),
+    GetPage(
+      name: _Paths.LEDGER_LIST,
+      page: () => const LedgerListView(),
+      binding: LedgerListBinding(),
     ),
     GetPage(
       name: _Paths.LEDGER_DETAILS,
