@@ -34,5 +34,6 @@ class AddPartiesController extends GetxController
   void onInit() {
     super.onInit();
     tabController = TabController(length: tabItems.length, vsync: this);
+    tabController.addListener(() => update());
   }
 }

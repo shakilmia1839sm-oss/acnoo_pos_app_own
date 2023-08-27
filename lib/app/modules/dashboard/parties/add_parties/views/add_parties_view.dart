@@ -37,10 +37,11 @@ class AddPartiesView extends GetView<AddPartiesController> {
         init: AddPartiesController(),
         builder: (controller) => AcnooScaffoldContainer(
           child: Form(
-            child: NestedScrollView(
-              headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                SliverToBoxAdapter(
-                  child: Padding(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  //Basic Info
+                  Padding(
                     padding: REdgeInsets.all(24),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -115,55 +116,57 @@ class AddPartiesView extends GetView<AddPartiesController> {
                       ],
                     ),
                   ),
-                ),
-              ],
-              body: controller.partyPhoneNumberController.text.isEmpty
-                  ? SizedBox()
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: AcnooAppColors.kParagraphColor
-                                .withOpacity(0.05),
-                            border: Border(
-                              bottom: BorderSide(color: AcnooAppColors.kLine),
-                            ),
-                          ),
-                          child: TabBar(
-                            controller: controller.tabController,
-                            labelColor: AcnooAppColors.kPrimary,
-                            indicator: BoxDecoration(
-                              color: AcnooAppColors.kbg,
-                              border: Border(
-                                bottom: BorderSide(
-                                  color: AcnooAppColors.kPrimary,
-                                  width: 1.2,
-                                ),
-                              ),
-                            ),
-                            unselectedLabelColor:
-                                AcnooAppColors.kParagraphColor,
-                            tabs: controller.tabItems
-                                .map((e) => Tab(
-                                      text: e,
-                                    ))
-                                .toList(),
+
+                  //Additional Info
+                  Visibility(
+                    visible:
+                        controller.partyPhoneNumberController.text.isNotEmpty,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: AcnooAppColors.kbg2,
+                        border: Border(
+                          bottom: BorderSide(
+                            color: AcnooAppColors.kLine,
                           ),
                         ),
-                        Flexible(
-                          fit: FlexFit.loose,
-                          child: TabBarView(
-                            controller: controller.tabController,
-                            children: [
-                              BalanceTab(),
-                              AddressTab(),
-                              ReferenceTab(),
-                            ],
+                      ),
+                      child: TabBar(
+                        controller: controller.tabController,
+                        labelColor: AcnooAppColors.kPrimary,
+                        indicator: BoxDecoration(
+                          color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                          border: Border(
+                            bottom: BorderSide(
+                              color: AcnooAppColors.kPrimary,
+                              width: 1.2,
+                            ),
                           ),
                         ),
-                      ],
+                        unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                        tabs: controller.tabItems
+                            .map((e) => Tab(
+                                  text: e,
+                                ))
+                            .toList(),
+                      ),
                     ),
+                  ),
+
+                  Visibility(
+                    visible:
+                        controller.partyPhoneNumberController.text.isNotEmpty,
+                    child: Padding(
+                      padding: REdgeInsets.all(24),
+                      child: switch (controller.tabController.index) {
+                        0 => BalanceTab(),
+                        1 => AddressTab(),
+                        2 => ReferenceTab(),
+                        _ => SizedBox(),
+                      },
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),
@@ -177,88 +180,83 @@ class BalanceTab extends GetView<AddPartiesController> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: REdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.openingBalanceController,
-                    decoration: InputDecoration(
-                      labelText: 'Opening Balance',
-                      hintText: 'Ex. 20',
-                    ),
-                  ),
+            Expanded(
+              child: TextFormField(
+                controller: controller.openingBalanceController,
+                decoration: InputDecoration(
+                  labelText: 'Opening Balance',
+                  hintText: 'Ex. 20',
                 ),
-                RSizedBox(width: 14),
-                Expanded(
-                  child: DropdownButton2(
-                    underline: SizedBox(),
-                    style: AcnooTextStyle.kSubtitleText
-                        .copyWith(color: AcnooAppColors.k03),
-                    customButton: InputDecorator(
-                      decoration: InputDecoration(
-                        suffixIcon: Icon(UniconsLine.angle_down),
-                      ),
-                      child: Obx(() => Text(controller.balanceType.value)),
-                    ),
-                    items: [
-                      DropdownMenuItem(
-                        child: Text('Advanced'),
-                        value: 'Advanced',
-                      ),
-                      DropdownMenuItem(
-                        child: Text('Due'),
-                        value: 'Due',
-                      )
-                    ],
-                    onChanged: (value) => controller.balanceType.value = value!,
-                  ),
-                ),
-              ],
+              ),
             ),
-            RSizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.creditLimitController,
-                    decoration: InputDecoration(
-                      labelText: 'Credit Limit',
-                      hintText: 'Ex. 20',
-                    ),
+            RSizedBox(width: 14),
+            Expanded(
+              child: DropdownButton2(
+                underline: SizedBox(),
+                style: AcnooTextStyle.kSubtitleText
+                    .copyWith(color: AcnooAppColors.k03),
+                customButton: InputDecorator(
+                  decoration: InputDecoration(
+                    suffixIcon: Icon(UniconsLine.angle_down),
                   ),
+                  child: Obx(() => Text(controller.balanceType.value)),
                 ),
-                RSizedBox(width: 14),
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.asOfDateController,
-                    readOnly: true,
-                    onTap: () => showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(2023),
-                      lastDate: DateTime(2024),
-                    ).then(
-                      (selectedDate) => controller.asOfDateController.text =
-                          DateFormat('dd/MM/yyyy').format(selectedDate!),
-                    ),
-                    decoration: InputDecoration(
-                      labelText: 'As of Date',
-                      hintText: 'Select date',
-                      suffixIcon: Icon(IconlyLight.calendar),
-                    ),
+                items: [
+                  DropdownMenuItem(
+                    child: Text('Advanced'),
+                    value: 'Advanced',
                   ),
-                )
-              ],
+                  DropdownMenuItem(
+                    child: Text('Due'),
+                    value: 'Due',
+                  )
+                ],
+                onChanged: (value) => controller.balanceType.value = value!,
+              ),
             ),
           ],
         ),
-      ),
+        RSizedBox(height: 20),
+        Row(
+          children: [
+            Expanded(
+              child: TextFormField(
+                controller: controller.creditLimitController,
+                decoration: InputDecoration(
+                  labelText: 'Credit Limit',
+                  hintText: 'Ex. 20',
+                ),
+              ),
+            ),
+            RSizedBox(width: 14),
+            Expanded(
+              child: TextFormField(
+                controller: controller.asOfDateController,
+                readOnly: true,
+                onTap: () => showDatePicker(
+                  context: context,
+                  initialDate: DateTime.now(),
+                  firstDate: DateTime(2023),
+                  lastDate: DateTime(2024),
+                ).then(
+                  (selectedDate) => controller.asOfDateController.text =
+                      DateFormat('dd/MM/yyyy').format(selectedDate!),
+                ),
+                decoration: InputDecoration(
+                  labelText: 'As of Date',
+                  hintText: 'Select date',
+                  suffixIcon: Icon(IconlyLight.calendar),
+                ),
+              ),
+            )
+          ],
+        ),
+      ],
     );
   }
 }
@@ -268,58 +266,53 @@ class AddressTab extends GetView<AddPartiesController> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: REdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextFormField(
-              decoration: InputDecoration(
-                labelText: 'Address 1',
-                hintText: 'Enter balance',
-              ),
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              decoration: InputDecoration(
-                labelText: 'Email',
-                hintText: 'Enter Email',
-              ),
-            ),
-            RSizedBox(height: 20),
-            Text(
-              'NID/ Passport*',
-              style: AcnooTextStyle.kSubtitleText
-                  .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
-            ),
-            RSizedBox(height: 8),
-            DottedBorder(
-              color: AcnooAppColors.k03,
-              radius: Radius.circular(4),
-              dashPattern: [5, 5, 5],
-              borderType: BorderType.RRect,
-              child: Container(
-                padding: REdgeInsets.symmetric(horizontal: 160, vertical: 38),
-                child: Container(
-                  height: 44.h,
-                  width: 44.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AcnooAppColors.kPrimary,
-                  ),
-                  child: Icon(
-                    BootstrapIcons.camera,
-                    size: 20.spMax,
-                    color: AcnooAppColors.kWhite,
-                  ),
-                ),
-              ),
-            )
-          ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Address 1',
+            hintText: 'Enter balance',
+          ),
         ),
-      ),
+        RSizedBox(height: 20),
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Email',
+            hintText: 'Enter Email',
+          ),
+        ),
+        RSizedBox(height: 20),
+        Text(
+          'NID/ Passport*',
+          style: AcnooTextStyle.kSubtitleText
+              .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
+        ),
+        RSizedBox(height: 8),
+        DottedBorder(
+          color: AcnooAppColors.k03,
+          radius: Radius.circular(4),
+          dashPattern: [5, 5, 5],
+          borderType: BorderType.RRect,
+          child: Container(
+            padding: REdgeInsets.symmetric(horizontal: 160, vertical: 38),
+            child: Container(
+              height: 44.h,
+              width: 44.h,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AcnooAppColors.kPrimary,
+              ),
+              child: Icon(
+                BootstrapIcons.camera,
+                size: 20.spMax,
+                color: AcnooAppColors.kWhite,
+              ),
+            ),
+          ),
+        )
+      ],
     );
   }
 }
@@ -329,133 +322,128 @@ class ReferenceTab extends GetView<AddPartiesController> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text.rich(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text.rich(
+          TextSpan(
+            text: 'Reference  ',
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 20.sp,
+              color: AcnooAppColors.k02,
+              fontWeight: FontWeight.w600,
+            ),
+            children: [
               TextSpan(
-                text: 'Reference  ',
+                text: '(1 to 3)',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 20.sp,
-                  color: AcnooAppColors.k02,
+                  color: AcnooAppColors.k03,
                   fontWeight: FontWeight.w600,
                 ),
-                children: [
-                  TextSpan(
-                    text: '(1 to 3)',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 20.sp,
-                      color: AcnooAppColors.k03,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
               ),
-            ),
-            RSizedBox(height: 8),
+            ],
+          ),
+        ),
+        RSizedBox(height: 8),
 
-            //Reference Counter
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Reference - 1',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: AcnooAppColors.k03,
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {},
-                  style: ButtonStyle(
-                    foregroundColor: MaterialStateColor.resolveWith(
-                        (states) => AcnooAppColors.k06),
-                    textStyle:
-                        MaterialStateProperty.all(AcnooTextStyle.kSubtitleText),
-                  ),
-                  child: Text('Remove'),
-                )
-              ],
-            ),
-            RSizedBox(height: 8 * 2),
-            TextFormField(
-              decoration: InputDecoration(
-                labelText: 'Full Name*',
-                hintText: 'Enter full name',
-              ),
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              decoration: InputDecoration(
-                labelText: 'Mobile Number*',
-                hintText: 'Enter mobile number',
-              ),
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              decoration: InputDecoration(
-                labelText: 'Email',
-                hintText: 'Enter email',
-              ),
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              decoration: InputDecoration(
-                labelText: 'Address',
-                hintText: 'Enter address',
-              ),
-            ),
-            RSizedBox(height: 20),
+        //Reference Counter
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
             Text(
-              'NID/ Passport*',
-              style: AcnooTextStyle.kSubtitleText
-                  .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
-            ),
-            RSizedBox(height: 8),
-            DottedBorder(
-              color: AcnooAppColors.k03,
-              radius: Radius.circular(4),
-              dashPattern: [5, 5, 5],
-              borderType: BorderType.RRect,
-              child: Container(
-                padding: REdgeInsets.symmetric(horizontal: 160, vertical: 38),
-                child: Container(
-                  height: 44.h,
-                  width: 44.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AcnooAppColors.kPrimary,
-                  ),
-                  child: Icon(
-                    BootstrapIcons.camera,
-                    size: 20.spMax,
-                    color: AcnooAppColors.kWhite,
-                  ),
-                ),
+              'Reference - 1',
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontWeight: FontWeight.w500,
+                color: AcnooAppColors.k03,
               ),
             ),
-            RSizedBox(height: 8 * 2),
-
-            //Add Reference Button
-            InkWell(
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.add_circle_outline,
-                    color: AcnooAppColors.kPrimary,
-                  ),
-                  RSizedBox(width: 8),
-                  Text('Add Reference')
-                ],
+            TextButton(
+              onPressed: () {},
+              style: ButtonStyle(
+                foregroundColor: MaterialStateColor.resolveWith(
+                    (states) => AcnooAppColors.k06),
+                textStyle:
+                    MaterialStateProperty.all(AcnooTextStyle.kSubtitleText),
               ),
+              child: Text('Remove'),
             )
           ],
         ),
-      ),
+        RSizedBox(height: 8 * 2),
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Full Name*',
+            hintText: 'Enter full name',
+          ),
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Mobile Number*',
+            hintText: 'Enter mobile number',
+          ),
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Email',
+            hintText: 'Enter email',
+          ),
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Address',
+            hintText: 'Enter address',
+          ),
+        ),
+        RSizedBox(height: 20),
+        Text(
+          'NID/ Passport*',
+          style: AcnooTextStyle.kSubtitleText
+              .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
+        ),
+        RSizedBox(height: 8),
+        DottedBorder(
+          color: AcnooAppColors.k03,
+          radius: Radius.circular(4),
+          dashPattern: [5, 5, 5],
+          borderType: BorderType.RRect,
+          child: Container(
+            padding: REdgeInsets.symmetric(horizontal: 160, vertical: 38),
+            child: Container(
+              height: 44.h,
+              width: 44.h,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AcnooAppColors.kPrimary,
+              ),
+              child: Icon(
+                BootstrapIcons.camera,
+                size: 20.spMax,
+                color: AcnooAppColors.kWhite,
+              ),
+            ),
+          ),
+        ),
+        RSizedBox(height: 8 * 2),
+
+        //Add Reference Button
+        InkWell(
+          child: Row(
+            children: [
+              Icon(
+                Icons.add_circle_outline,
+                color: AcnooAppColors.kPrimary,
+              ),
+              RSizedBox(width: 8),
+              Text('Add Reference')
+            ],
+          ),
+        )
+      ],
     );
   }
 }

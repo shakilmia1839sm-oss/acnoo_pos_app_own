@@ -362,6 +362,7 @@ class QtySerialPopup extends StatelessWidget {
                           'Add',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp,
+                            fontWeight: FontWeight.w500,
                             color: AcnooAppColors.kWhite,
                           ),
                         ),
