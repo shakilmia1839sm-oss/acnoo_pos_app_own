@@ -35,11 +35,15 @@ class PartyDetailsView extends GetView<PartyDetailsController> {
         padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
-          onPressed: () {},
+          onPressed: () => Get.toNamed(
+            '/ledger-details',
+            arguments: {'customer': controller.customer},
+          ),
           style: AcnooButtonStyle.kPrimaryTextButton,
           child: Text('View Ledger'),
         ),
       ),
+
       body: AcnooScaffoldContainer(
         child: SingleChildScrollView(
           child: Column(

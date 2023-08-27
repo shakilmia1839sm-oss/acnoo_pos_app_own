@@ -1,23 +1,22 @@
 import 'package:get/get.dart';
 
-class LedgerDetailsController extends GetxController {
-  //TODO: Implement LedgerDetailsController
+import '../../../../../data/customer_demo.dart';
 
-  final count = 0.obs;
+class LedgerDetailsController extends GetxController {
+  late AcnooDemoCustomer customer;
+
+  List<String> filterByFrequency = [
+    "Daily",
+    "Weekly",
+    "Monthly",
+    "Yearly",
+  ];
+  RxString selectedFilterByFrequency = ''.obs;
+
   @override
   void onInit() {
     super.onInit();
+    customer = Get.arguments['customer'];
+    selectedFilterByFrequency.value = filterByFrequency.first;
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
