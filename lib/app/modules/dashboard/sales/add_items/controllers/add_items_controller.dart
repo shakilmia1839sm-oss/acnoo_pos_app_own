@@ -16,7 +16,7 @@ class AddItemsController extends GetxController {
       "Sales Price": true.obs,
       "Discount sales price": true.obs,
       "Purchase Price": true.obs,
-      " Dealer Price": true.obs,
+      "Dealer Price": true.obs,
       "Wholesale Price": true.obs,
       "Tax Rate": true.obs,
     },
