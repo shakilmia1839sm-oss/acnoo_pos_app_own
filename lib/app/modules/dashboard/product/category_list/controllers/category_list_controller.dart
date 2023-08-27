@@ -1,23 +1,9 @@
 import 'package:get/get.dart';
 
+import '../data/category_model.dart';
+
 class CategoryListController extends GetxController {
-  //TODO: Implement CategoryListController
+  // AcnooCategoryModel category = AcnooCategoryModel();
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
+  RxList<AcnooCategoryModel> categoryList = <AcnooCategoryModel>[].obs;
 }

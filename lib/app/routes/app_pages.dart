@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/modules/dashboard/product/category_list/modules/add_category_view.dart';
 import 'package:get/get.dart';
 
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
@@ -193,6 +194,11 @@ class AppPages {
     GetPage(
       name: _Paths.CATEGORY_LIST,
       page: () => const CategoryListView(),
+      binding: CategoryListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_CATEGORY,
+      page: () => AddCategoryView(),
       binding: CategoryListBinding(),
     ),
     GetPage(
