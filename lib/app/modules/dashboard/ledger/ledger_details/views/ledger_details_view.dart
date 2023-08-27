@@ -183,8 +183,7 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
 
                 //Transaction Overview
                 Container(
-                  width: ScreenUtil().screenWidth,
-                  padding: REdgeInsets.symmetric(horizontal: 40, vertical: 24),
+                  padding: REdgeInsets.symmetric(horizontal: 40, vertical: 20),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       color: AcnooAppColors.kbg,
@@ -195,21 +194,20 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
                     children: [
                       //Total Sale
                       Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             '\$ 500',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 18.spMax,
-                              fontWeight: FontWeight.w500,
-                              color: AcnooAppColors.kMenuTitle,
+                              fontSize: 20.spMax,
+                              fontWeight: FontWeight.w600,
+                              color: AcnooAppColors.k09,
                             ),
                           ),
-                          SizedBox(height: 7.h),
+                          RSizedBox(height: 2),
                           Text(
                             'Total Sale',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
+                              fontSize: 14.spMax,
                               color: AcnooAppColors.kParagraphColor,
                             ),
                           )
@@ -225,21 +223,20 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
 
                       // Total Due
                       Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             '\$ 200',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 18.spMax,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 20.spMax,
+                              fontWeight: FontWeight.w600,
                               color: AcnooAppColors.k05,
                             ),
                           ),
-                          SizedBox(height: 7.h),
+                          RSizedBox(height: 2),
                           Text(
-                            'Total Sale',
+                            'Total Due',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
+                              fontSize: 14.spMax,
                               color: AcnooAppColors.kParagraphColor,
                             ),
                           )

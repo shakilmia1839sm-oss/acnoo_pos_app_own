@@ -108,7 +108,7 @@ class LedgerListView extends GetView<LedgerListController> {
                       itemCount: filteredCustomers.length,
                       itemBuilder: (context, index) => CustomerTile(
                         onTap: () => Get.toNamed(
-                          '/party-details',
+                          '/ledger-details',
                           arguments: {'customer': filteredCustomers[index]},
                         ),
                         customer: filteredCustomers[index],
