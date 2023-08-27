@@ -8,182 +8,260 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
+import '../controllers/add_new_product_controller.dart';
+
 class StockTab extends StatelessWidget {
   const StockTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        //Quantity
-        TextFormField(
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: 'Quantity*',
-            hintText: 'Enter Quantity',
-            suffixIcon: IconButton(
-              onPressed: () => Get.dialog(QtySerialPopup()),
-              icon: Icon(FeatherIcons.list),
-            ),
-          ),
-        ),
-        RSizedBox(height: 20),
-
-        //Free Quantity
-        TextFormField(
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: 'Free Quantity',
-            hintText: 'Enter Free Quantity',
-          ),
-        ),
-        RSizedBox(height: 20),
-
-        //Product Units
-        DropdownButtonFormField2(
-          hint: Text('Select Unit'),
-          decoration: InputDecoration(
-            labelText: 'Product Units',
-          ),
-          style:
-              AcnooTextStyle.kSubtitleText.copyWith(color: AcnooAppColors.k02),
-          iconStyleData: IconStyleData(icon: Icon(UniconsLine.angle_down)),
-          dropdownStyleData: DropdownStyleData(
-            width: 366.w,
-            maxHeight: 300.h,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
-          ),
-          items: [
-            DropdownMenuItem(
-              enabled: false,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Select Unit',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 16.spMax,
-                      color: AcnooAppColors.k03,
+    return GetBuilder<AddNewProductController>(
+      init: AddNewProductController(),
+      builder: (controller) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          //Quantity
+          Visibility(
+            visible:
+                controller.drawerSettings['Items Stock']!['Quantity']!.value,
+            child: Column(
+              children: [
+                TextFormField(
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: 'Quantity*',
+                    hintText: 'Enter Quantity',
+                    suffixIcon: IconButton(
+                      onPressed: () => Get.dialog(QtySerialPopup()),
+                      icon: Icon(FeatherIcons.list),
                     ),
                   ),
-                  Text.rich(
-                    TextSpan(
-                      text: '+ Add New',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        color: AcnooAppColors.kPrimary,
-                      ),
-
-                      //TODO:Add Navigation later
-                      recognizer: TapGestureRecognizer()..onTap = () {},
-                    ),
-                  )
-                ],
-              ),
-            )
-          ],
-          onChanged: (value) {},
-        ),
-        RSizedBox(height: 20),
-
-        //Warehouse
-        DropdownButtonFormField2(
-          hint: Text('Select Warehouse'),
-          decoration: InputDecoration(
-            labelText: 'Warehouse',
+                ),
+                RSizedBox(height: 20),
+              ],
+            ),
           ),
-          style:
-              AcnooTextStyle.kSubtitleText.copyWith(color: AcnooAppColors.k02),
-          iconStyleData: IconStyleData(icon: Icon(UniconsLine.angle_down)),
-          dropdownStyleData: DropdownStyleData(
-            width: 366.w,
-            maxHeight: 300.h,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
-          ),
-          items: [
-            DropdownMenuItem(
-              enabled: false,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Warehouse',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 16.spMax,
-                      color: AcnooAppColors.k03,
-                    ),
+
+          //Free Quantity
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Stock']!['Free Items Qty']!.value,
+            child: Column(
+              children: [
+                TextFormField(
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: 'Free Quantity',
+                    hintText: 'Enter Free Quantity',
                   ),
-                  Text.rich(
-                    TextSpan(
-                      text: '+ Add New',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        color: AcnooAppColors.kPrimary,
+                ),
+                RSizedBox(height: 20),
+              ],
+            ),
+          ),
+
+          //Product Units
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Stock']!['Product Units']!.value,
+            child: Column(
+              children: [
+                DropdownButtonFormField2(
+                  hint: Text('Select Unit'),
+                  decoration: InputDecoration(
+                    labelText: 'Product Units',
+                  ),
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                  iconStyleData:
+                      IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                  dropdownStyleData: DropdownStyleData(
+                    width: 366.w,
+                    maxHeight: 300.h,
+                    decoration:
+                        BoxDecoration(borderRadius: BorderRadius.circular(6)),
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      enabled: false,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Select Unit',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.spMax,
+                              color: AcnooAppColors.k03,
+                            ),
+                          ),
+                          Text.rich(
+                            TextSpan(
+                              text: '+ Add New',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                color: AcnooAppColors.kPrimary,
+                              ),
+
+                              //TODO:Add Navigation later
+                              recognizer: TapGestureRecognizer()..onTap = () {},
+                            ),
+                          )
+                        ],
                       ),
+                    )
+                  ],
+                  onChanged: (value) {},
+                ),
+                RSizedBox(height: 20),
+              ],
+            ),
+          ),
 
-                      //TODO:Add Navigation later
-                      recognizer: TapGestureRecognizer()..onTap = () {},
+          //Warehouse
+          Visibility(
+            visible:
+                controller.drawerSettings['Items Stock']!['Warehouse']!.value,
+            child: Column(
+              children: [
+                DropdownButtonFormField2(
+                  hint: Text('Select Warehouse'),
+                  decoration: InputDecoration(
+                    labelText: 'Warehouse',
+                  ),
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                  iconStyleData:
+                      IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                  dropdownStyleData: DropdownStyleData(
+                    width: 366.w,
+                    maxHeight: 300.h,
+                    decoration:
+                        BoxDecoration(borderRadius: BorderRadius.circular(6)),
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      enabled: false,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Warehouse',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.spMax,
+                              color: AcnooAppColors.k03,
+                            ),
+                          ),
+                          Text.rich(
+                            TextSpan(
+                              text: '+ Add New',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                color: AcnooAppColors.kPrimary,
+                              ),
+
+                              //TODO:Add Navigation later
+                              recognizer: TapGestureRecognizer()..onTap = () {},
+                            ),
+                          )
+                        ],
+                      ),
+                    )
+                  ],
+                  onChanged: (value) {},
+                ),
+                RSizedBox(height: 20),
+              ],
+            ),
+          ),
+
+          //Low Stock Qty & Expire Date
+          Visibility(
+            visible: controller
+                    .drawerSettings['Items Stock']!['Low Stock QTY']!.value ||
+                controller.drawerSettings['Items Stock']!['Expire Date']!.value,
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    //Low Stock Qty
+                    Visibility(
+                      visible: controller
+                          .drawerSettings['Items Stock']!['Low Stock QTY']!
+                          .value,
+                      child: Expanded(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Low Stock Qty',
+                                  hintText: 'Enter Qty',
+                                ),
+                              ),
+                            ),
+                            RSizedBox(width: 16),
+                          ],
+                        ),
+                      ),
                     ),
-                  )
-                ],
-              ),
-            )
-          ],
-          onChanged: (value) {},
-        ),
-        RSizedBox(height: 20),
-
-        //Low Stock Qty & Expire Date
-        Row(
-          children: [
-            Expanded(
-              child: TextFormField(
-                decoration: InputDecoration(
-                  labelText: 'Low Stock Qty',
-                  hintText: 'Enter Qty',
+                    Visibility(
+                      visible: controller
+                          .drawerSettings['Items Stock']!['Expire Date']!.value,
+                      child: Expanded(
+                        child: TextFormField(
+                          readOnly: true,
+                          decoration: InputDecoration(
+                            labelText: 'Expire Date',
+                            hintText: 'Select Date',
+                            suffixIcon: Icon(IconlyLight.calendar),
+                          ),
+                          onTap: () => showDatePicker(
+                            context: context,
+                            initialDate: DateTime.now(),
+                            firstDate: DateTime(2023),
+                            lastDate: DateTime(2024),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+                RSizedBox(height: 20),
+              ],
+            ),
+          ),
+
+          //Manufacturer
+          Visibility(
+            visible:
+                controller.drawerSettings['Items Stock']!['Manufacture']!.value,
+            child: Column(
+              children: [
+                TextFormField(
+                  decoration: InputDecoration(
+                    labelText: 'Manufacturer',
+                    hintText: 'Enter manufacture',
+                  ),
+                ),
+                RSizedBox(height: 20),
+              ],
+            ),
+          ),
+
+          //Description
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Section']!['Description']!.value,
+            child: TextFormField(
+              maxLines: 3,
+              decoration: InputDecoration(
+                labelText: 'Description',
+                hintText: 'Enter description',
               ),
             ),
-            RSizedBox(width: 16),
-            Expanded(
-              child: TextFormField(
-                readOnly: true,
-                decoration: InputDecoration(
-                  labelText: 'Expire Date',
-                  hintText: 'Select Date',
-                  suffixIcon: Icon(IconlyLight.calendar),
-                ),
-                onTap: () => showDatePicker(
-                  context: context,
-                  initialDate: DateTime.now(),
-                  firstDate: DateTime(2023),
-                  lastDate: DateTime(2024),
-                ),
-              ),
-            ),
-          ],
-        ),
-        RSizedBox(height: 20),
-
-        //Manufacturer
-        TextFormField(
-          decoration: InputDecoration(
-            labelText: 'Manufacturer',
-            hintText: 'Enter manufacture',
-          ),
-        ),
-        RSizedBox(height: 20),
-
-        //Description
-        TextFormField(
-          maxLines: 3,
-          decoration: InputDecoration(
-            labelText: 'Description',
-            hintText: 'Enter description',
-          ),
-        )
-      ],
+          )
+        ],
+      ),
     );
   }
 }

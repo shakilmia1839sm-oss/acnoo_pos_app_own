@@ -164,98 +164,123 @@ class AddNewProductView extends GetView<AddNewProductController> {
                       RSizedBox(height: 20),
 
                       //Product Category
-                      DropdownButtonFormField2(
-                        hint: Text(
-                          'Select Category',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 14.spMax),
-                        ),
-                        decoration: InputDecoration(
-                          labelText: 'Product category*',
-                        ),
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax, color: AcnooAppColors.k02),
-                        iconStyleData:
-                            IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                        dropdownStyleData: DropdownStyleData(
-                          width: 366.w,
-                          maxHeight: 300.h,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(6)),
-                        ),
-                        items: [
-                          DropdownMenuItem(
-                            enabled: false,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Select Category',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 16.spMax,
-                                    color: AcnooAppColors.k03,
-                                  ),
-                                ),
-                                Text.rich(
-                                  TextSpan(
-                                    text: '+ Add New',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14.spMax,
-                                      color: AcnooAppColors.kPrimary,
-                                    ),
+                      Visibility(
+                        visible: controller
+                            .drawerSettings['Items Section']!['Item Category']!
+                            .value,
+                        child: Column(
+                          children: [
+                            DropdownButtonFormField2(
+                              hint: Text(
+                                'Select Category',
+                                style: AcnooTextStyle.kSubtitleText
+                                    .copyWith(fontSize: 14.spMax),
+                              ),
+                              decoration: InputDecoration(
+                                labelText: 'Product category*',
+                              ),
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 16.spMax,
+                                  color: AcnooAppColors.k02),
+                              iconStyleData: IconStyleData(
+                                  icon: Icon(UniconsLine.angle_down)),
+                              dropdownStyleData: DropdownStyleData(
+                                width: 366.w,
+                                maxHeight: 300.h,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(6)),
+                              ),
+                              items: [
+                                DropdownMenuItem(
+                                  enabled: false,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Select Category',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 16.spMax,
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ),
+                                      Text.rich(
+                                        TextSpan(
+                                          text: '+ Add New',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 14.spMax,
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
 
-                                    //TODO:Add Navigation later
-                                    recognizer: TapGestureRecognizer()
-                                      ..onTap = () {},
+                                          //TODO:Add Navigation later
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = () {},
+                                        ),
+                                      )
+                                    ],
                                   ),
                                 )
                               ],
+                              onChanged: (value) {},
                             ),
-                          )
-                        ],
-                        onChanged: (value) {},
+                            RSizedBox(height: 20),
+                          ],
+                        ),
                       ),
-                      RSizedBox(height: 20),
 
                       //Article Code
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 5,
-                            child: TextFormField(
-                              cursorColor: AcnooAppColors.kPrimary,
-                              style: AcnooTextStyle.kSubtitleText
-                                  .copyWith(fontSize: 16.sp),
-                              decoration: InputDecoration(
-                                  labelText: 'Article Code*',
-                                  hintText: 'Enter Code'),
-                            ),
-                          ),
-                          RSizedBox(width: 14),
-                          Expanded(
-                            flex: 1,
-                            child: InkResponse(
-                              //TODO: Navigate to Add Party View
-                              onTap: () => print('Navigate to Add Party View'),
-                              child: Container(
-                                height: 54.h,
-                                width: 54.h,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                      color: AcnooAppColors.kTextFiledBorder),
-                                  borderRadius: BorderRadius.circular(4.r),
+                      Visibility(
+                        visible: controller
+                            .drawerSettings['Items Section']![
+                                'Barcode scanning for items']!
+                            .value,
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  flex: 5,
+                                  child: TextFormField(
+                                    cursorColor: AcnooAppColors.kPrimary,
+                                    style: AcnooTextStyle.kSubtitleText
+                                        .copyWith(fontSize: 16.sp),
+                                    decoration: InputDecoration(
+                                        labelText: 'Article Code*',
+                                        hintText: 'Enter Code'),
+                                  ),
                                 ),
-                                child: Icon(MdiIcons.barcodeScan,
-                                    size: 24.sp,
-                                    color: AcnooAppColors.kPrimary),
-                              ),
+                                RSizedBox(width: 14),
+                                Expanded(
+                                  flex: 1,
+                                  child: InkResponse(
+                                    //TODO: Navigate to Add Party View
+                                    onTap: () =>
+                                        print('Navigate to Add Party View'),
+                                    child: Container(
+                                      height: 54.h,
+                                      width: 54.h,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: AcnooAppColors
+                                                .kTextFiledBorder),
+                                        borderRadius:
+                                            BorderRadius.circular(4.r),
+                                      ),
+                                      child: Icon(MdiIcons.barcodeScan,
+                                          size: 24.sp,
+                                          color: AcnooAppColors.kPrimary),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
+                            RSizedBox(height: 20),
+                          ],
+                        ),
                       ),
-                      RSizedBox(height: 20),
 
                       //Brand & Model Name
                       Row(
