@@ -19,16 +19,17 @@ class ProductListView extends GetView<ProductListController> {
         title: Text('Product List'),
         actions: [
           PopupMenuButton(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-            itemBuilder: (context) => controller.popupMenuOptions
-                .map((e) => PopupMenuItem(
-                      textStyle: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax, color: AcnooAppColors.k02),
-                      child: Text(e),
-                    ))
-                .toList(),
-          )
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4)),
+              itemBuilder: (context) => controller.popupMenuOptions.entries
+                  .map((e) => PopupMenuItem(
+                        child: Text(e.key),
+                        onTap: () => Future.delayed(
+                          Duration.zero,
+                          () => Get.toNamed(e.value),
+                        ),
+                      ))
+                  .toList())
         ],
       ),
       bottomNavigationBar: Container(

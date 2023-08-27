@@ -3,11 +3,11 @@ import 'package:get/get.dart';
 
 class ProductListController extends GetxController
     with GetSingleTickerProviderStateMixin {
-  List<String> popupMenuOptions = [
-    "Category List",
-    "Brand List",
-    "Unit List",
-  ];
+  Map<String, String> popupMenuOptions = {
+    "Category List": '/category-list',
+    "Brand List": '/brand-list',
+    "Unit List": '/unit-list',
+  };
 
   late TabController tabController;
   List<String> demoCategory = [
