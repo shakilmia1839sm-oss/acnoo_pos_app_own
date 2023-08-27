@@ -182,69 +182,12 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
                 RSizedBox(height: 24),
 
                 //Transaction Overview
-                Container(
-                  padding: REdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                      color: AcnooAppColors.kbg,
-                      shape: BoxShape.rectangle,
-                      borderRadius: BorderRadius.circular(10)),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      //Total Sale
-                      Column(
-                        children: [
-                          Text(
-                            '\$ 500',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 20.spMax,
-                              fontWeight: FontWeight.w600,
-                              color: AcnooAppColors.k09,
-                            ),
-                          ),
-                          RSizedBox(height: 2),
-                          Text(
-                            'Total Sale',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax,
-                              color: AcnooAppColors.kParagraphColor,
-                            ),
-                          )
-                        ],
-                      ),
-
-                      //Divider
-                      Container(
-                        height: 50.h,
-                        width: 1.w,
-                        color: AcnooAppColors.kParagraphColor,
-                      ),
-
-                      // Total Due
-                      Column(
-                        children: [
-                          Text(
-                            '\$ 200',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 20.spMax,
-                              fontWeight: FontWeight.w600,
-                              color: AcnooAppColors.k05,
-                            ),
-                          ),
-                          RSizedBox(height: 2),
-                          Text(
-                            'Total Due',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax,
-                              color: AcnooAppColors.kParagraphColor,
-                            ),
-                          )
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+                LargeOverviewCard(
+                  value1: '\$500',
+                  title1: 'Total Sale',
+                  value2: '\$200',
+                  title2: 'Total Due',
+                )
               ],
             ),
           ),

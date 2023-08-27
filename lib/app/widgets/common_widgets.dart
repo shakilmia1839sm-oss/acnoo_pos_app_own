@@ -718,6 +718,92 @@ class CustomerTile extends StatelessWidget {
   }
 }
 
+//Large Overview Card
+class LargeOverviewCard extends StatelessWidget {
+  const LargeOverviewCard({
+    Key? key,
+    required this.value1,
+    required this.title1,
+    required this.value2,
+    required this.title2,
+  }) : super(key: key);
+  final String value1;
+  final String title1;
+  final String value2;
+  final String title2;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: REdgeInsets.symmetric(horizontal: 40, vertical: 20),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AcnooAppColors.kbg,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: AcnooAppColors.kPrimary,
+          strokeAlign: BorderSide.strokeAlignOutside,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          //Total Sale
+          Column(
+            children: [
+              Text(
+                value1,
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 20.spMax,
+                  fontWeight: FontWeight.w600,
+                  color: AcnooAppColors.k09,
+                ),
+              ),
+              RSizedBox(height: 2),
+              Text(
+                title1,
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 14.spMax,
+                  color: AcnooAppColors.kParagraphColor,
+                ),
+              )
+            ],
+          ),
+
+          //Divider
+          Container(
+            height: 50.h,
+            width: 1.w,
+            color: AcnooAppColors.kParagraphColor,
+          ),
+
+          // Total Due
+          Column(
+            children: [
+              Text(
+                value2,
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 20.spMax,
+                  fontWeight: FontWeight.w600,
+                  color: AcnooAppColors.k05,
+                ),
+              ),
+              RSizedBox(height: 2),
+              Text(
+                title2,
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 14.spMax,
+                  color: AcnooAppColors.kParagraphColor,
+                ),
+              )
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 //Plan Upgrade Popup
 class AcnooSubsPopup extends StatelessWidget {
   const AcnooSubsPopup({Key? key}) : super(key: key);
