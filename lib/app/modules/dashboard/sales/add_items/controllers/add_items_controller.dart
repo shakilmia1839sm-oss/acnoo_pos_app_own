@@ -1,23 +1,24 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddItemsController extends GetxController {
-  //TODO: Implement AddItemsController
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
+  //Drawer Settings
+  Map<String, Map<String, RxBool>> drawerSettings = {
+    'Items Section': {
+      'Item Name': true.obs,
+      'Quantity': true.obs,
+      "Free Items Quantity": true.obs,
+      'Description': false.obs,
+    },
+    'Items Price': {
+      "Sales Price": true.obs,
+      "Discount sales price": true.obs,
+      "Purchase Price": true.obs,
+      " Dealer Price": true.obs,
+      "Wholesale Price": true.obs,
+      "Tax Rate": true.obs,
+    },
+  };
 }

@@ -11,21 +11,26 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../controllers/add_items_controller.dart';
+import '../widgets/add_items_drawer_settings.dart';
 
 class AddItemsView extends GetView<AddItemsController> {
   const AddItemsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: controller.scaffoldKey,
       appBar: AppBar(
         title: Text('Add Items'),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () =>
+                controller.scaffoldKey.currentState?.openEndDrawer(),
             icon: Icon(IconlyLight.setting),
           ),
         ],
       ),
+
+      endDrawer: AddItemsSettingsDrawer(),
 
       //Action Button
       bottomNavigationBar: Container(
