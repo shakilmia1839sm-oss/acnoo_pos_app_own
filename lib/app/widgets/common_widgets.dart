@@ -599,6 +599,48 @@ class AcnooInfoRow extends StatelessWidget {
   }
 }
 
+//Toggle Row
+class BuildToggleRow extends StatelessWidget {
+  const BuildToggleRow({
+    Key? key,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+  }) : super(key: key);
+  final String title;
+  final RxBool value;
+  final Function(bool) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: REdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: AcnooTextStyle.kSubtitleText,
+          ),
+          Obx(
+            () => AcnooSwitch.medium(
+              value: value.value,
+              onChanged: onChanged,
+              inactiveThumbColor: AcnooAppColors.kWhite,
+              inactiveTrackColor: Color(0xff9F9F9F),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
 //Plan Upgrade Popup
 class AcnooSubsPopup extends StatelessWidget {
   const AcnooSubsPopup({Key? key}) : super(key: key);

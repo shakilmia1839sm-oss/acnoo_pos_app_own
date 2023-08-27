@@ -12,6 +12,7 @@ import 'package:electronics_pos/app/widgets/constants.dart';
 
 import '../controllers/add_new_product_controller.dart';
 import '../widget/pricing_tab.dart';
+import '../widget/product_settings_drawer.dart';
 import '../widget/show_remove_alert.dart';
 import '../widget/stock_tab.dart';
 
@@ -22,6 +23,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
     return GetBuilder<AddNewProductController>(
       init: AddNewProductController(),
       builder: (controller) => Scaffold(
+        key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text('Add New Product'),
           actions: [
@@ -47,13 +49,16 @@ class AddNewProductView extends GetView<AddNewProductController> {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () =>
+                      controller.scaffoldKey.currentState?.openEndDrawer(),
                   icon: Icon(IconlyLight.setting),
                 )
               ],
             ),
           ],
         ),
+
+        //Action Button
         bottomNavigationBar: Container(
           padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
           color: AcnooAppColors.kWhite,
@@ -63,6 +68,9 @@ class AddNewProductView extends GetView<AddNewProductController> {
             child: Text('Save & Publish'),
           ),
         ),
+
+        endDrawer: ProductSettingsDrawer(),
+
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
             child: Column(

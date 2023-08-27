@@ -30,6 +30,16 @@ class StockTab extends StatelessWidget {
         ),
         RSizedBox(height: 20),
 
+        //Free Quantity
+        TextFormField(
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: 'Free Quantity',
+            hintText: 'Enter Free Quantity',
+          ),
+        ),
+        RSizedBox(height: 20),
+
         //Product Units
         DropdownButtonFormField2(
           hint: Text('Select Unit'),
