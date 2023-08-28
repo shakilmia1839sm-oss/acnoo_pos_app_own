@@ -102,7 +102,6 @@ class AcnooTheme {
         borderRadius: BorderRadius.circular(4),
       ),
       checkColor: MaterialStateProperty.all(AcnooAppColors.kWhite),
-      fillColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
       side: BorderSide(
         width: 1,
         color: AcnooAppColors.kPrimary,
