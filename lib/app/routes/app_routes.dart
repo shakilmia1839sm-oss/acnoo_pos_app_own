@@ -32,6 +32,7 @@ abstract class Routes {
   static const UNIT_LIST = _Paths.UNIT_LIST;
   static const ADD_CATEGORY = _Paths.ADD_CATEGORY;
   static const ADD_BRAND = _Paths.ADD_BRAND;
+  static const ADD_UNIT = _Paths.ADD_UNIT;
 }
 
 abstract class _Paths {
@@ -65,4 +66,5 @@ abstract class _Paths {
   static const UNIT_LIST = '/unit-list';
   static const ADD_CATEGORY = '/add-category';
   static const ADD_BRAND = '/add-brand';
+  static const ADD_UNIT = '/add-unit';
 }

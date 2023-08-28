@@ -1,9 +1,7 @@
 import 'package:get/get.dart';
 
-import '../modules/dashboard/product/brand_list/modules/add_brand/bindings/add_brand_binding.dart';
-import '../modules/dashboard/product/brand_list/modules/add_brand/views/add_brand_view.dart';
-import '../modules/dashboard/product/category_list/modules/add_category/bindings/add_category_binding.dart';
-import '../modules/dashboard/product/category_list/modules/add_category/views/add_category_view.dart';
+import '../modules/dashboard/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
+import '../modules/dashboard/product/unit_list/modules/add_unit/views/add_unit_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -31,8 +29,12 @@ import '../modules/dashboard/parties/party_details/views/party_details_view.dart
 import '../modules/dashboard/product/add_new_product/bindings/add_new_product_binding.dart';
 import '../modules/dashboard/product/add_new_product/views/add_new_product_view.dart';
 import '../modules/dashboard/product/brand_list/bindings/brand_list_binding.dart';
+import '../modules/dashboard/product/brand_list/modules/add_brand/bindings/add_brand_binding.dart';
+import '../modules/dashboard/product/brand_list/modules/add_brand/views/add_brand_view.dart';
 import '../modules/dashboard/product/brand_list/views/brand_list_view.dart';
 import '../modules/dashboard/product/category_list/bindings/category_list_binding.dart';
+import '../modules/dashboard/product/category_list/modules/add_category/bindings/add_category_binding.dart';
+import '../modules/dashboard/product/category_list/modules/add_category/views/add_category_view.dart';
 import '../modules/dashboard/product/category_list/views/category_list_view.dart';
 import '../modules/dashboard/product/product_details/bindings/product_details_binding.dart';
 import '../modules/dashboard/product/product_details/views/product_details_view.dart';
@@ -218,6 +220,11 @@ class AppPages {
       name: _Paths.ADD_BRAND,
       page: () => const AddBrandView(),
       binding: AddBrandBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_UNIT,
+      page: () => const AddUnitView(),
+      binding: AddUnitBinding(),
     ),
   ];
 }
