@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../modules/dashboard/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
-import '../modules/dashboard/product/unit_list/modules/add_unit/views/add_unit_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -41,6 +39,8 @@ import '../modules/dashboard/product/product_details/views/product_details_view.
 import '../modules/dashboard/product/product_list/bindings/product_list_binding.dart';
 import '../modules/dashboard/product/product_list/views/product_list_view.dart';
 import '../modules/dashboard/product/unit_list/bindings/unit_list_binding.dart';
+import '../modules/dashboard/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
+import '../modules/dashboard/product/unit_list/modules/add_unit/views/add_unit_view.dart';
 import '../modules/dashboard/product/unit_list/views/unit_list_view.dart';
 import '../modules/dashboard/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/dashboard/sales/add_items/views/add_items_view.dart';
@@ -58,6 +58,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.dart';
+import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -225,6 +227,11 @@ class AppPages {
       name: _Paths.ADD_UNIT,
       page: () => const AddUnitView(),
       binding: AddUnitBinding(),
+    ),
+    GetPage(
+      name: _Paths.RECEIVED_LOAN,
+      page: () => const ReceivedLoanView(),
+      binding: ReceivedLoanBinding(),
     ),
   ];
 }

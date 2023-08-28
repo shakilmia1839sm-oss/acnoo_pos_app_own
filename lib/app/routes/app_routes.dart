@@ -33,6 +33,7 @@ abstract class Routes {
   static const ADD_CATEGORY = _Paths.ADD_CATEGORY;
   static const ADD_BRAND = _Paths.ADD_BRAND;
   static const ADD_UNIT = _Paths.ADD_UNIT;
+  static const RECEIVED_LOAN = _Paths.RECEIVED_LOAN;
 }
 
 abstract class _Paths {
@@ -67,4 +68,5 @@ abstract class _Paths {
   static const ADD_CATEGORY = '/add-category';
   static const ADD_BRAND = '/add-brand';
   static const ADD_UNIT = '/add-unit';
+  static const RECEIVED_LOAN = '/received-loan';
 }

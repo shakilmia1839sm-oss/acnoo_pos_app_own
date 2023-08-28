@@ -129,6 +129,7 @@ class SalesListView extends GetView<SalesListController> {
                         2 => 'Paid',
                         _ => 'Unpaid',
                       },
+                onTap: () => Get.toNamed('/add-sales'),
               ),
             ),
             AcnooEmptyScreen(),
@@ -146,6 +147,7 @@ class SalesListView extends GetView<SalesListController> {
                 paidInstallment: 3,
                 dateTime: DateTime.now(),
                 status: index % 2 == 0 ? 'Paid' : 'Unpaid',
+                onTap: () => Get.toNamed('/received-loan'),
               ),
             ),
             //Filter By Status

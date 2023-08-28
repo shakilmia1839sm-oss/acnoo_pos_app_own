@@ -33,8 +33,6 @@ class AddSalesView extends GetView<AddSalesController> {
               children: [
                 AcnooCustomToggle(
                   values: ['Credit', 'Cash'],
-
-                  //TODO: Change view accordingly
                   onValueChanged: (value) {
                     controller.selectedMode.value = value;
                     controller.update();
@@ -60,7 +58,7 @@ class AddSalesView extends GetView<AddSalesController> {
           children: [
             Expanded(
               child: TextButton(
-                onPressed: () {},
+                onPressed: () => Get.back(),
                 style: AcnooButtonStyle.kTertiaryButton,
                 child: Text('Cancel'),
               ),
