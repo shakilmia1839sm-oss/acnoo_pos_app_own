@@ -18,6 +18,7 @@ class SalesListController extends GetxController
     "Due Sales",
     "Paid Sales",
     "Return Sales",
+    "Loan Sales",
   ];
 
   @override

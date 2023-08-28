@@ -117,6 +117,7 @@ class SalesListView extends GetView<SalesListController> {
             ListView.builder(
               itemCount: 10,
               itemBuilder: (context, index) => TransactionInfoWidget(
+                // customerName: 'John Doe',
                 status: index % 2 != 0
                     ? 'Return'
                     : switch (index) {
@@ -125,6 +126,7 @@ class SalesListView extends GetView<SalesListController> {
                       },
               ),
             ),
+            AcnooEmptyScreen(),
             AcnooEmptyScreen(),
             AcnooEmptyScreen(),
             AcnooEmptyScreen(),
