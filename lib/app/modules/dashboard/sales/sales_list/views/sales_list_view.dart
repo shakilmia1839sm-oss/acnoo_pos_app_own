@@ -115,6 +115,7 @@ class SalesListView extends GetView<SalesListController> {
           controller: controller.tabController,
           children: [
             ListView.builder(
+              padding: REdgeInsets.only(bottom: 84),
               itemCount: 10,
               itemBuilder: (context, index) => TransactionInfoWidget(
                 customerName: 'John Doe',
@@ -136,6 +137,7 @@ class SalesListView extends GetView<SalesListController> {
             AcnooEmptyScreen(),
             AcnooEmptyScreen(),
             ListView.builder(
+              padding: REdgeInsets.only(bottom: 84),
               itemCount: 10,
               itemBuilder: (context, index) => TransactionInfoWidget(
                 customerName: 'John Doe',

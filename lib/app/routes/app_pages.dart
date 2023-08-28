@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/dashboard/purchase/add_purchase/bindings/add_purchase_binding.dart';
+import '../modules/dashboard/purchase/add_purchase/views/add_purchase_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -46,6 +48,8 @@ import '../modules/dashboard/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/dashboard/sales/add_items/views/add_items_view.dart';
 import '../modules/dashboard/sales/add_sales/bindings/add_sales_binding.dart';
 import '../modules/dashboard/sales/add_sales/views/add_sales_view.dart';
+import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.dart';
+import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
@@ -58,8 +62,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.dart';
-import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
+import '../modules/dashboard/purchase/purchase_list/bindings/purchase_list_binding.dart';
+import '../modules/dashboard/purchase/purchase_list/views/purchase_list_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -232,6 +236,16 @@ class AppPages {
       name: _Paths.RECEIVED_LOAN,
       page: () => const ReceivedLoanView(),
       binding: ReceivedLoanBinding(),
+    ),
+    GetPage(
+      name: _Paths.PURCHASE_LIST,
+      page: () => const PurchaseListView(),
+      binding: PurchaseListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PURCHASE,
+      page: () => const AddPurchaseView(),
+      binding: AddPurchaseBinding(),
     ),
   ];
 }

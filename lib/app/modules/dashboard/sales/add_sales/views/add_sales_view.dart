@@ -165,9 +165,14 @@ class AddSalesView extends GetView<AddSalesController> {
                                 ),
                                 Visibility(
                                   visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Date']!
-                                      .value,
+                                          .drawerSettings[
+                                              'Transaction Header']!['Date']!
+                                          .value &&
+                                      controller
+                                          .drawerSettings[
+                                              'Transaction Header']![
+                                              'Time on Transaction']!
+                                          .value,
                                   child: RSizedBox(width: 20),
                                 ),
 
