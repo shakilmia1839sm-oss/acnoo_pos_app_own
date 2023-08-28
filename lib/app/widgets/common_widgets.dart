@@ -553,7 +553,7 @@ class AcnooInfoRow extends StatelessWidget {
     required this.value,
     this.titleTextStyle,
     this.valueTextStyle,
-    this.width,
+    this.width = 151,
   }) : super(key: key);
   final double? width;
   final String title;
@@ -569,7 +569,7 @@ class AcnooInfoRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           RSizedBox(
-            width: width ?? 151,
+            width: width,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

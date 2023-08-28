@@ -165,14 +165,16 @@ class ProductCard extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                Text(
-                  'Free',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 14.spMax,
-                    color: AcnooAppColors.k02,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                freeQty <= 0
+                    ? SizedBox()
+                    : Text(
+                        'Free',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          color: AcnooAppColors.k02,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
               ],
             ),
             RSizedBox(height: 2),
@@ -186,14 +188,16 @@ class ProductCard extends StatelessWidget {
                     color: AcnooAppColors.kParagraphColor,
                   ),
                 ),
-                Text(
-                  '$freeQty',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12.spMax,
-                    color: AcnooAppColors.kParagraphColor,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                freeQty <= 0
+                    ? SizedBox()
+                    : Text(
+                        '$freeQty',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 12.spMax,
+                          color: AcnooAppColors.kParagraphColor,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
               ],
             ),
             RSizedBox(height: 14),
