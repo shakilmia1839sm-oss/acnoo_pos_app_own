@@ -72,6 +72,15 @@ class SalesListView extends GetView<SalesListController> {
           )
         ],
       ),
+
+      //Action Button
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          Get.toNamed('/add-sales');
+        },
+        label: Text('+ Add Sale'),
+      ),
+
       body: AcnooScaffoldContainer(
         topBar: Column(
           children: [
