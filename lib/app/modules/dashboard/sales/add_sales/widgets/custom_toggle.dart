@@ -11,7 +11,7 @@ class AcnooCustomToggle extends StatefulWidget {
   }) : super(key: key);
 
   final List<String> values;
-  final void Function(String) onValueChanged;
+  final Function(String) onValueChanged;
 
   @override
   State<AcnooCustomToggle> createState() => _AcnooCustomToggleState();
