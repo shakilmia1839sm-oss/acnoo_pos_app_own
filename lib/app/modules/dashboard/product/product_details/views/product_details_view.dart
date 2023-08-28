@@ -1,13 +1,14 @@
-import 'package:electronics_pos/app/modules/dashboard/product/product_details/widgets/add_stock_popup.dart';
-import 'package:electronics_pos/app/modules/dashboard/product/product_list/views/product_list_view.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
+import 'package:electronics_pos/app/widgets/constants.dart';
+
 import '../../../../../widgets/common_widgets.dart';
+import '../../product_list/widgets/product_card.dart';
 import '../controllers/product_details_controller.dart';
+import '../widgets/add_stock_popup.dart';
 
 class ProductDetailsView extends GetView<ProductDetailsController> {
   const ProductDetailsView({Key? key}) : super(key: key);

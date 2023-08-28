@@ -1,12 +1,14 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
+import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_list_controller.dart';
 
 class SalesListView extends GetView<SalesListController> {
@@ -71,8 +73,72 @@ class SalesListView extends GetView<SalesListController> {
         ],
       ),
       body: AcnooScaffoldContainer(
-        child: Column(
-          children: [],
+        topBar: Column(
+          children: [
+            //Tabs
+            TabBar(
+              controller: controller.tabController,
+              labelColor: AcnooAppColors.kPrimary,
+              unselectedLabelColor: AcnooAppColors.k03,
+              isScrollable: true,
+              tabs: [
+                //For All Parties
+                Tab(text: 'All Parties'),
+
+                //For Rest of the roles
+                ...controller.tabTitle.map((e) => Tab(text: e)).toList(),
+              ],
+            ),
+
+            //Search Field
+            Padding(
+              padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+              child: TextFormField(
+                decoration: AcnooInputDecoration.kSearchTextField.copyWith(
+                  prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                  hintText: 'Search here...',
+                ),
+              ),
+            ),
+          ],
+        ),
+        child: TabBarView(
+          controller: controller.tabController,
+          children: [
+            ListView.builder(
+              itemCount: 10,
+              itemBuilder: (context, index) => TransactionInfoWidget(
+                status: index % 2 != 0
+                    ? 'Return'
+                    : switch (index) {
+                        2 => 'Paid',
+                        _ => 'Unpaid',
+                      },
+              ),
+            ),
+            AcnooEmptyScreen(),
+            AcnooEmptyScreen(),
+            AcnooEmptyScreen(),
+            //Filter By Status
+            // ...controller.tabTitle.map(
+            //   (e) {
+            //     final filteredSales = controller.demoStatus
+            //         .where(
+            //           (element) => element.contains(
+            //             e.toLowerCase(),
+            //           ),
+            //         )
+            //         .toList();
+            //     print(filteredSales.length);
+            //     return ListView.builder(
+            //       itemCount: filteredSales.length,
+            //       itemBuilder: (context, index) => TransactionInfoWidget(
+            //         status: filteredSales[index],
+            //       ),
+            //     );
+            //   },
+            // ).toList()
+          ],
         ),
       ),
     );

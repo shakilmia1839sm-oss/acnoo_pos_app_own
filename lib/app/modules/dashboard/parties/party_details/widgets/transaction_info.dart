@@ -41,17 +41,23 @@ class TransactionInfoWidget extends StatelessWidget {
               Container(
                 padding: REdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: status == 'Unpaid'
-                      ? AcnooAppColors.k06.withOpacity(0.1)
-                      : AcnooAppColors.k09.withOpacity(0.1),
+                  color: switch (status) {
+                    'Paid' => AcnooAppColors.k09.withOpacity(0.1),
+                    'Unpaid' || 'Due' => AcnooAppColors.k06.withOpacity(0.1),
+                    'Return' => AcnooAppColors.k07.withOpacity(0.1),
+                    _ => AcnooAppColors.k09.withOpacity(0.1)
+                  },
                 ),
                 child: Text(
                   status,
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 10.spMax,
-                    color: status == 'Unpaid'
-                        ? AcnooAppColors.k06
-                        : AcnooAppColors.k09,
+                    color: switch (status) {
+                      'Paid' => AcnooAppColors.k09,
+                      'Unpaid' || 'Due' => AcnooAppColors.k06,
+                      'Return' => AcnooAppColors.k07,
+                      _ => AcnooAppColors.k09
+                    },
                   ),
                 ),
               ),
@@ -76,11 +82,13 @@ class TransactionInfoWidget extends StatelessWidget {
               ),
               RSizedBox(height: 4),
               Text(
-                'Due: \$500',
+                status == 'Return' ? 'Return: \$500' : 'Due: \$500',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 13.spMax,
                   fontWeight: FontWeight.w500,
-                  color: AcnooAppColors.k05,
+                  color: status == "Return"
+                      ? AcnooAppColors.k06
+                      : AcnooAppColors.k05,
                 ),
               )
             ],
