@@ -117,7 +117,12 @@ class SalesListView extends GetView<SalesListController> {
             ListView.builder(
               itemCount: 10,
               itemBuilder: (context, index) => TransactionInfoWidget(
-                // customerName: 'John Doe',
+                customerName: 'John Doe',
+                totalAmount: 5000,
+                paidAmount: 2000,
+                dueAmount: 3000,
+                transactionID: 'TR9001',
+                dateTime: DateTime.now(),
                 status: index % 2 != 0
                     ? 'Return'
                     : switch (index) {
@@ -129,7 +134,20 @@ class SalesListView extends GetView<SalesListController> {
             AcnooEmptyScreen(),
             AcnooEmptyScreen(),
             AcnooEmptyScreen(),
-            AcnooEmptyScreen(),
+            ListView.builder(
+              itemCount: 10,
+              itemBuilder: (context, index) => TransactionInfoWidget(
+                customerName: 'John Doe',
+                salesType: 'Loan',
+                totalAmount: 7000,
+                paidAmount: 3000,
+                dueAmount: 4000,
+                totalInstallment: 7,
+                paidInstallment: 3,
+                dateTime: DateTime.now(),
+                status: index % 2 == 0 ? 'Paid' : 'Unpaid',
+              ),
+            ),
             //Filter By Status
             // ...controller.tabTitle.map(
             //   (e) {

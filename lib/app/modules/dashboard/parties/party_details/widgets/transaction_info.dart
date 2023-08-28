@@ -1,5 +1,7 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../../widgets/constants.dart';
@@ -7,12 +9,32 @@ import '../../../../../widgets/constants.dart';
 class TransactionInfoWidget extends StatelessWidget {
   const TransactionInfoWidget({
     Key? key,
+    this.onTap,
     required this.status,
     this.customerName,
+    this.transactionID,
+    this.salesType = 'Paid Sales',
+    this.totalAmount,
+    this.paidAmount,
+    this.dueAmount,
+    this.returnAmount,
+    this.totalInstallment,
+    this.paidInstallment,
+    this.dateTime,
   }) : super(key: key);
-
+  final Function()? onTap;
   final String status;
   final String? customerName;
+  final String? transactionID;
+  final String salesType;
+  final int? totalAmount;
+  final int? paidAmount;
+
+  final int? dueAmount;
+  final int? returnAmount;
+  final int? totalInstallment;
+  final int? paidInstallment;
+  final DateTime? dateTime;
 
   @override
   Widget build(BuildContext context) {
@@ -22,155 +44,170 @@ class TransactionInfoWidget extends StatelessWidget {
       "Edit",
       "Delete",
     ];
-    return Container(
-      padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AcnooAppColors.kLine),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: AcnooAppColors.kLine),
+          ),
         ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          //Customer Info
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              //Customer Name
-              customerName == null
-                  ? SizedBox.shrink()
-                  : Text(
-                      customerName ?? '',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        fontWeight: FontWeight.w500,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            //Customer Info
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //Customer Name
+                customerName == null
+                    ? SizedBox.shrink()
+                    : Text(
+                        customerName ?? '',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-              RSizedBox.vertical(4),
+                RSizedBox.vertical(4),
 
-              //Payment Status
-              Container(
-                padding: REdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2),
-                  color: switch (status) {
-                    'Paid' => AcnooAppColors.k09.withOpacity(0.1),
-                    'Unpaid' || 'Due' => AcnooAppColors.k06.withOpacity(0.1),
-                    'Return' => AcnooAppColors.k07.withOpacity(0.1),
-                    _ => AcnooAppColors.k09.withOpacity(0.1)
-                  },
-                ),
-                child: Text(
-                  status,
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 10.spMax,
-                    letterSpacing: 0.2,
+                //Payment Status
+                Container(
+                  padding: REdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
                     color: switch (status) {
-                      'Paid' => AcnooAppColors.k09,
-                      'Unpaid' || 'Due' => AcnooAppColors.k06,
-                      'Return' => AcnooAppColors.k07,
-                      _ => AcnooAppColors.k09
+                      'Paid' => AcnooAppColors.k09.withOpacity(0.1),
+                      'Unpaid' || 'Due' => AcnooAppColors.k06.withOpacity(0.1),
+                      'Return' => AcnooAppColors.k07.withOpacity(0.1),
+                      _ => AcnooAppColors.k09.withOpacity(0.1)
                     },
                   ),
-                ),
-              ),
-              RSizedBox.vertical(8),
-
-              //Total Amount
-              Text(
-                'Total  : \$2,000',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 13.spMax,
-                  fontWeight: FontWeight.w500,
-                  color: AcnooAppColors.kParagraphColor,
-                ),
-              ),
-              RSizedBox.vertical(2),
-
-              //Paid Amount
-              Text(
-                'Paid : \$1500',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 13.spMax,
-                  fontWeight: FontWeight.w500,
-                  color: AcnooAppColors.kParagraphColor,
-                ),
-              ),
-              RSizedBox.vertical(2),
-
-              //Due / Return Amount
-              Text(
-                status == 'Return' ? 'Return: \$500' : 'Due: \$500',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 13.spMax,
-                  fontWeight: FontWeight.w500,
-                  color: status == "Return"
-                      ? AcnooAppColors.k06
-                      : AcnooAppColors.k05,
-                ),
-              )
-            ],
-          ),
-
-          //Transaction Info
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              //Transaction ID
-              Text(
-                '#21546',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 13.spMax,
-                ),
-              ),
-              RSizedBox.vertical(5),
-
-              //Transaction Date & Time
-              Text(
-                '30 oct 2022\n12:000 PM',
-                textAlign: TextAlign.end,
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 13.spMax,
-                  color: AcnooAppColors.kParagraphColor,
-                ),
-              ),
-              RSizedBox.vertical(customerName == null ? 8 : 22),
-
-              //Action Buttons
-              Row(
-                children: [
-                  Icon(
-                    Icons.print,
-                    size: 24.spMax,
-                    color: AcnooAppColors.k03,
+                  child: Text(
+                    status,
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 10.spMax,
+                      letterSpacing: 0.2,
+                      color: switch (status) {
+                        'Paid' => AcnooAppColors.k09,
+                        'Unpaid' || 'Due' => AcnooAppColors.k06,
+                        'Return' => AcnooAppColors.k07,
+                        _ => AcnooAppColors.k09
+                      },
+                    ),
                   ),
-                  RSizedBox(width: 20),
-                  Icon(
-                    MdiIcons.share,
-                    size: 24.spMax,
-                    color: AcnooAppColors.k03,
+                ),
+                RSizedBox.vertical(8),
+
+                //Total Amount
+                Text(
+                  'Total  : \$' +
+                      (salesType.contains('Loan')
+                          ? '$totalAmount, $totalInstallment Installment'
+                          : '$totalAmount'),
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 13.spMax,
+                    fontWeight: FontWeight.w500,
+                    color: AcnooAppColors.kParagraphColor,
                   ),
-                  RSizedBox(width: 16),
-                  PopupMenuButton(
-                    child: Icon(MdiIcons.dotsVertical,
-                        color: AcnooAppColors.k03, size: 24.spMax),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4)),
-                    itemBuilder: (context) => popupButtonActions
-                        .map(
-                          (e) => PopupMenuItem(
-                            child: Text(e),
-                          ),
-                        )
-                        .toList(),
+                ),
+                RSizedBox.vertical(2),
+
+                //Paid Amount
+                Text(
+                  'Paid : \$' +
+                      (salesType.contains('Loan')
+                          ? '$paidAmount, $paidInstallment Installment'
+                          : '$totalAmount'),
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 13.spMax,
+                    fontWeight: FontWeight.w500,
+                    color: AcnooAppColors.kParagraphColor,
                   ),
-                ],
-              )
-            ],
-          )
-        ],
+                ),
+                RSizedBox.vertical(2),
+
+                //Due / Return Amount
+                Text(
+                  status == 'Return'
+                      ? 'Return: \$${returnAmount ?? ''}'
+                      : 'Due: \$${dueAmount ?? ''}',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 13.spMax,
+                    fontWeight: FontWeight.w500,
+                    color: status == "Return"
+                        ? AcnooAppColors.k06
+                        : AcnooAppColors.k05,
+                  ),
+                )
+              ],
+            ),
+
+            //Transaction Info
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                //Transaction ID
+                Text(
+                  "#${transactionID ?? ''}",
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 13.spMax,
+                  ),
+                ),
+                RSizedBox.vertical(5),
+
+                //Transaction Date & Time
+                Text(
+                  salesType.contains('Loan')
+                      ? 'Loan Date\n${DateFormat('dd MMM yyyy').format(dateTime!)}'
+                      : dateTime != null
+                          ? '${DateFormat('dd MMM yyy').format(dateTime!)}\n${DateFormat('hh:mm a').format(dateTime!)}'
+                          : '',
+                  textAlign: TextAlign.end,
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 13.spMax,
+                    color: AcnooAppColors.kParagraphColor,
+                  ),
+                ),
+                RSizedBox.vertical(customerName == null ? 8 : 22),
+
+                //Action Buttons
+                Row(
+                  children: [
+                    Icon(
+                      Icons.print,
+                      size: 24.spMax,
+                      color: AcnooAppColors.k03,
+                    ),
+                    RSizedBox(width: 20),
+                    Icon(
+                      MdiIcons.share,
+                      size: 24.spMax,
+                      color: AcnooAppColors.k03,
+                    ),
+                    RSizedBox(width: 16),
+                    PopupMenuButton(
+                      child: Icon(MdiIcons.dotsVertical,
+                          color: AcnooAppColors.k03, size: 24.spMax),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4)),
+                      itemBuilder: (context) => popupButtonActions
+                          .map(
+                            (e) => PopupMenuItem(
+                              child: Text(e),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                )
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
