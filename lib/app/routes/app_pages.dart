@@ -54,6 +54,8 @@ import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.
 import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
+import '../modules/dashboard/due_list/bindings/due_list_binding.dart';
+import '../modules/dashboard/due_list/views/due_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -246,6 +248,11 @@ class AppPages {
       name: _Paths.ADD_PURCHASE,
       page: () => const AddPurchaseView(),
       binding: AddPurchaseBinding(),
+    ),
+    GetPage(
+      name: _Paths.DUE_LIST,
+      page: () => const DueListView(),
+      binding: DueListBinding(),
     ),
   ];
 }

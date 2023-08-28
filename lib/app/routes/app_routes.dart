@@ -36,6 +36,7 @@ abstract class Routes {
   static const RECEIVED_LOAN = _Paths.RECEIVED_LOAN;
   static const PURCHASE_LIST = _Paths.PURCHASE_LIST;
   static const ADD_PURCHASE = _Paths.ADD_PURCHASE;
+  static const DUE_LIST = _Paths.DUE_LIST;
 }
 
 abstract class _Paths {
@@ -73,4 +74,5 @@ abstract class _Paths {
   static const RECEIVED_LOAN = '/received-loan';
   static const PURCHASE_LIST = '/purchase-list';
   static const ADD_PURCHASE = '/add-purchase';
+  static const DUE_LIST = '/due-list';
 }
