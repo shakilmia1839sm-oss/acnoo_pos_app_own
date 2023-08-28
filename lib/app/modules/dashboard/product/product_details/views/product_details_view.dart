@@ -22,7 +22,12 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             icon: Icon(IconlyBold.edit),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () => Get.dialog(
+              ShowRemoveAlert(
+                msg: 'Are you sure you want to delete this product?',
+                onCancel: () => Get.close(1),
+              ),
+            ),
             icon: Icon(IconlyBold.delete),
           )
         ],
