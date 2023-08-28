@@ -38,7 +38,7 @@ class HomeView extends GetView<HomeController> {
                   width: 90.w,
                   padding: REdgeInsets.symmetric(vertical: 15),
                   color: index == controller.currentIndex.value
-                      ? AcnooAppColors.kbg
+                      ? Color(0xffEEF3FF)
                       : null,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

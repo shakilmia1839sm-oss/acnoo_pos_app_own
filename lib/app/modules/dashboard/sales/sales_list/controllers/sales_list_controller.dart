@@ -1,23 +1,17 @@
 import 'package:get/get.dart';
 
-class SalesListController extends GetxController {
-  //TODO: Implement SalesListController
+class SalesListController extends GetxController
+    with GetSingleTickerProviderStateMixin {
+  //Filter By Frequency
+  List<String> filterFrequency = [
+    'Weekly',
+    'Monthly',
+  ];
+  RxString selectedFilterFrequency = ''.obs;
 
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
+    selectedFilterFrequency.value = filterFrequency.first;
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }

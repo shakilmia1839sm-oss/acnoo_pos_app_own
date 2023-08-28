@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import '../../../controllers/home_controller.dart';
 import '../controllers/home_screen_controller.dart';
 import '../widgets/dashboard_overview.dart';
 
@@ -90,8 +91,14 @@ class HomeScreenView extends GetView<HomeScreenController> {
                         shrinkWrap: true,
                         itemCount: 15,
                         itemBuilder: (context, index) => InkResponse(
-                          onTap: () => Get.toNamed(
-                              controller.menuItems[index]["navigation"]),
+                          onTap: () {
+                            controller.menuItems[index]['title'] == 'Sales List'
+                                ? Get.find<HomeController>()
+                                    .currentIndex
+                                    .value = 1
+                                : Get.toNamed(
+                                    controller.menuItems[index]["navigation"]);
+                          },
                           child: Container(
                             alignment: Alignment.center,
                             decoration: BoxDecoration(

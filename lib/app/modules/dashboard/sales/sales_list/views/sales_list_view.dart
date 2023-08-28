@@ -1,7 +1,12 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:unicons/unicons.dart';
 
+import '../../../../../widgets/constants.dart';
 import '../controllers/sales_list_controller.dart';
 
 class SalesListView extends GetView<SalesListController> {
@@ -10,13 +15,64 @@ class SalesListView extends GetView<SalesListController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('SalesListView'),
-        centerTitle: true,
+        leading: SizedBox(),
+        leadingWidth: 24.w,
+        title: Text('Sales List'),
+        actions: [
+          Padding(
+            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+            child: DropdownButton2(
+              underline: SizedBox(),
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 12.spMax,
+                color: AcnooAppColors.k02,
+              ),
+              customButton: Container(
+                padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: AcnooAppColors.kLine,
+                  ),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Row(
+                  children: [
+                    Obx(
+                      () => Text(
+                        controller.selectedFilterFrequency.value,
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 12.spMax,
+                          fontWeight: FontWeight.w500,
+                          color: AcnooAppColors.kWhite,
+                        ),
+                      ),
+                    ),
+                    RSizedBox(width: 6),
+                    Icon(
+                      UniconsLine.angle_down,
+                      size: 16.sp,
+                      color: AcnooAppColors.kWhite,
+                    ),
+                  ],
+                ),
+              ),
+              items: controller.filterFrequency
+                  .map(
+                    (e) => DropdownMenuItem(
+                      child: Text(e),
+                      value: e,
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) =>
+                  controller.selectedFilterFrequency.value = value!,
+            ),
+          )
+        ],
       ),
-      body: const Center(
-        child: Text(
-          'SalesListView is working',
-          style: TextStyle(fontSize: 20),
+      body: AcnooScaffoldContainer(
+        child: Column(
+          children: [],
         ),
       ),
     );
