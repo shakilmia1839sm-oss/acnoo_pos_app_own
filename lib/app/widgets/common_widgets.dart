@@ -804,6 +804,53 @@ class LargeOverviewCard extends StatelessWidget {
   }
 }
 
+//Show Remove Alert
+class ShowRemoveAlert extends StatelessWidget {
+  const ShowRemoveAlert({required this.msg, this.onCancel, this.onYes});
+  final String msg;
+  final Function()? onCancel;
+  final Function()? onYes;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      insetPadding: REdgeInsets.all(24),
+      child: Padding(
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(msg,
+                textAlign: TextAlign.center,
+                style: AcnooTextStyle.kHeadingText.copyWith(fontSize: 20.sp)),
+            RSizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: onCancel,
+                    style: AcnooButtonStyle.kTertiaryButton,
+                    child: Text('Cancel'),
+                  ),
+                ),
+                RSizedBox(width: 10),
+                Expanded(
+                  child: TextButton(
+                    onPressed: onYes,
+                    style: AcnooButtonStyle.kPrimaryTextButton,
+                    child: Text('Yes'),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 //Plan Upgrade Popup
 class AcnooSubsPopup extends StatelessWidget {
   const AcnooSubsPopup({Key? key}) : super(key: key);

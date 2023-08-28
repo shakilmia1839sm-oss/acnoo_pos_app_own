@@ -29,7 +29,7 @@ class CategoryListView extends GetView<CategoryListController> {
               ),
               RSizedBox(width: 16),
               InkWell(
-                onTap: () => Get.toNamed('/add-new-category'),
+                onTap: () => Get.toNamed('/add-category'),
                 child: Container(
                   height: 50.h,
                   width: 50.h,

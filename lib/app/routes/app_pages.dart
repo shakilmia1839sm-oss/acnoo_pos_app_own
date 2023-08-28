@@ -1,6 +1,9 @@
-import 'package:electronics_pos/app/modules/dashboard/product/category_list/modules/add_category_view.dart';
 import 'package:get/get.dart';
 
+import '../modules/dashboard/product/brand_list/modules/add_brand/bindings/add_brand_binding.dart';
+import '../modules/dashboard/product/brand_list/modules/add_brand/views/add_brand_view.dart';
+import '../modules/dashboard/product/category_list/modules/add_category/bindings/add_category_binding.dart';
+import '../modules/dashboard/product/category_list/modules/add_category/views/add_category_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -15,8 +18,6 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/dashboard/product/brand_list/bindings/brand_list_binding.dart';
-import '../modules/dashboard/product/brand_list/views/brand_list_view.dart';
 import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
 import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
 import '../modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
@@ -29,12 +30,16 @@ import '../modules/dashboard/parties/party_details/bindings/party_details_bindin
 import '../modules/dashboard/parties/party_details/views/party_details_view.dart';
 import '../modules/dashboard/product/add_new_product/bindings/add_new_product_binding.dart';
 import '../modules/dashboard/product/add_new_product/views/add_new_product_view.dart';
+import '../modules/dashboard/product/brand_list/bindings/brand_list_binding.dart';
+import '../modules/dashboard/product/brand_list/views/brand_list_view.dart';
 import '../modules/dashboard/product/category_list/bindings/category_list_binding.dart';
 import '../modules/dashboard/product/category_list/views/category_list_view.dart';
 import '../modules/dashboard/product/product_details/bindings/product_details_binding.dart';
 import '../modules/dashboard/product/product_details/views/product_details_view.dart';
 import '../modules/dashboard/product/product_list/bindings/product_list_binding.dart';
 import '../modules/dashboard/product/product_list/views/product_list_view.dart';
+import '../modules/dashboard/product/unit_list/bindings/unit_list_binding.dart';
+import '../modules/dashboard/product/unit_list/views/unit_list_view.dart';
 import '../modules/dashboard/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/dashboard/sales/add_items/views/add_items_view.dart';
 import '../modules/dashboard/sales/add_sales/bindings/add_sales_binding.dart';
@@ -53,8 +58,6 @@ import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
-import '../modules/dashboard/product/unit_list/bindings/unit_list_binding.dart';
-import '../modules/dashboard/product/unit_list/views/unit_list_view.dart';
 
 part 'app_routes.dart';
 
@@ -197,11 +200,6 @@ class AppPages {
       binding: CategoryListBinding(),
     ),
     GetPage(
-      name: _Paths.ADD_NEW_CATEGORY,
-      page: () => AddCategoryView(),
-      binding: CategoryListBinding(),
-    ),
-    GetPage(
       name: _Paths.BRAND_LIST,
       page: () => const BrandListView(),
       binding: BrandListBinding(),
@@ -210,6 +208,16 @@ class AppPages {
       name: _Paths.UNIT_LIST,
       page: () => const UnitListView(),
       binding: UnitListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_CATEGORY,
+      page: () => const AddCategoryView(),
+      binding: AddCategoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_BRAND,
+      page: () => const AddBrandView(),
+      binding: AddBrandBinding(),
     ),
   ];
 }

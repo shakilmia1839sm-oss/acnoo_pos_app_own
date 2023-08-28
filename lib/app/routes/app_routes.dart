@@ -28,9 +28,10 @@ abstract class Routes {
   static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
   static const ADD_ITEMS = _Paths.ADD_ITEMS;
   static const CATEGORY_LIST = _Paths.CATEGORY_LIST;
-  static const ADD_NEW_CATEGORY = _Paths.ADD_NEW_CATEGORY;
   static const BRAND_LIST = _Paths.BRAND_LIST;
   static const UNIT_LIST = _Paths.UNIT_LIST;
+  static const ADD_CATEGORY = _Paths.ADD_CATEGORY;
+  static const ADD_BRAND = _Paths.ADD_BRAND;
 }
 
 abstract class _Paths {
@@ -60,7 +61,8 @@ abstract class _Paths {
   static const PRODUCT_DETAILS = '/product-details';
   static const ADD_ITEMS = '/add-items';
   static const CATEGORY_LIST = '/category-list';
-  static const ADD_NEW_CATEGORY = '/add-new-category';
   static const BRAND_LIST = '/brand-list';
   static const UNIT_LIST = '/unit-list';
+  static const ADD_CATEGORY = '/add-category';
+  static const ADD_BRAND = '/add-brand';
 }

@@ -7,13 +7,11 @@ import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
 
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
-
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/add_new_product_controller.dart';
 import '../widget/pricing_tab.dart';
 import '../widget/product_settings_drawer.dart';
-import '../widget/show_remove_alert.dart';
 import '../widget/stock_tab.dart';
 
 class AddNewProductView extends GetView<AddNewProductController> {
@@ -106,8 +104,18 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                         .withOpacity(0.10)),
                               ),
                               child: InkWell(
-                                onTap: () => Get.dialog(ShowRemoveAlert(),
-                                    arguments: index),
+                                onTap: () => Get.dialog(
+                                  ShowRemoveAlert(
+                                    msg:
+                                        'Are you sure you want to delete this photo?',
+                                    onCancel: () => Get.close(1),
+                                    onYes: () {
+                                      controller.productImages.removeAt(index);
+                                      controller.update();
+                                      Get.close(1);
+                                    },
+                                  ),
+                                ),
                                 child: Icon(
                                   MdiIcons.closeCircleOutline,
                                   color: AcnooAppColors.k06,
