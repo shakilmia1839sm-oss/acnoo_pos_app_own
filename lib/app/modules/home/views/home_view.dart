@@ -1,5 +1,7 @@
+import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -24,15 +26,45 @@ class HomeView extends GetView<HomeController> {
     };
     return Obx(
       () => Scaffold(
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: controller.currentIndex.value,
-          onTap: (value) => controller.handleOntap(value),
-
-          //TODO:Fix Item background color
-          items: navItems.entries
-              .map((data) => BottomNavigationBarItem(
-                  icon: Icon(data.value), label: data.key))
-              .toList(),
+        bottomNavigationBar: BottomAppBar(
+          elevation: 1,
+          child: Row(
+              children: List.generate(
+            navItems.length,
+            (index) => Expanded(
+              child: InkWell(
+                onTap: () => controller.handleOntap(index),
+                child: Container(
+                  width: 90.w,
+                  padding: REdgeInsets.symmetric(vertical: 15),
+                  color: index == controller.currentIndex.value
+                      ? AcnooAppColors.kbg
+                      : null,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        navItems.values.toList()[index],
+                        color: index == controller.currentIndex.value
+                            ? AcnooAppColors.kPrimary
+                            : AcnooAppColors.kParagraphColor,
+                      ),
+                      RSizedBox.vertical(4),
+                      Text(
+                        navItems.keys.toList()[index],
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 12.sp,
+                          color: index == controller.currentIndex.value
+                              ? AcnooAppColors.kPrimary
+                              : AcnooAppColors.kParagraphColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          )),
         ),
         body: IndexedStack(
           index: controller.currentIndex.value,
