@@ -42,7 +42,7 @@ class AddSalesView extends GetView<AddSalesController> {
                 InkResponse(
                   onTap: () =>
                       controller.scaffoldKey.currentState?.openEndDrawer(),
-                  child: Icon(IconlyBold.setting),
+                  child: Icon(IconlyLight.setting),
                 )
               ],
             ),
@@ -380,7 +380,7 @@ class AddSalesView extends GetView<AddSalesController> {
                             DropdownButtonFormField2(
                               decoration: InputDecoration(
                                 labelText: 'Sales By*',
-                                hintText: 'Select Parties',
+                                hintText: 'Select Seller',
                               ),
                               style: AcnooTextStyle.kSubtitleText
                                   .copyWith(color: AcnooAppColors.k02),
@@ -424,7 +424,6 @@ class AddSalesView extends GetView<AddSalesController> {
                                 ),
                               ),
                               child: ExpansionWidget(
-                                initiallyExpanded: true,
                                 titleBuilder: (animationValue, easeInValue,
                                         isExpanded, toggleFunction) =>
                                     //Tittle Widget
