@@ -102,8 +102,9 @@ class ReportsView extends GetView<ReportsController> {
                                   ),
                           ),
                           child: InkWell(
-                            onTap: () => print(controller.reportItems[index]
-                                ['navigations'][navIndex]['navigation']),
+                            onTap: () => Get.toNamed(
+                                controller.reportItems[index]['navigations']
+                                    [navIndex]['navigation']),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [

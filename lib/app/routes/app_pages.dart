@@ -62,6 +62,8 @@ import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.
 import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
+import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
+import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -72,8 +74,10 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
-import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
+import '../modules/reports/purchase_report/bindings/purchase_report_binding.dart';
+import '../modules/reports/purchase_report/views/purchase_report_view.dart';
+import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
+import '../modules/reports/sales_report/views/sales_report_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -281,6 +285,16 @@ class AppPages {
       name: _Paths.STOCK_LIST,
       page: () => const StockListView(),
       binding: StockListBinding(),
+    ),
+    GetPage(
+      name: _Paths.SALES_REPORT,
+      page: () => const SalesReportView(),
+      binding: SalesReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.PURCHASE_REPORT,
+      page: () => const PurchaseReportView(),
+      binding: PurchaseReportBinding(),
     ),
   ];
 }

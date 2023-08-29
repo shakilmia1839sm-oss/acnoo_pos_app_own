@@ -41,6 +41,8 @@ abstract class Routes {
   static const LOSS_PROFIT = _Paths.LOSS_PROFIT;
   static const LOSS_PROFIT_INFO = _Paths.LOSS_PROFIT_INFO;
   static const STOCK_LIST = _Paths.STOCK_LIST;
+  static const SALES_REPORT = _Paths.SALES_REPORT;
+  static const PURCHASE_REPORT = _Paths.PURCHASE_REPORT;
 }
 
 abstract class _Paths {
@@ -83,4 +85,6 @@ abstract class _Paths {
   static const LOSS_PROFIT = '/loss-profit';
   static const LOSS_PROFIT_INFO = '/loss-profit-info';
   static const STOCK_LIST = '/stock-list';
+  static const SALES_REPORT = '/sales-report';
+  static const PURCHASE_REPORT = '/purchase-report';
 }

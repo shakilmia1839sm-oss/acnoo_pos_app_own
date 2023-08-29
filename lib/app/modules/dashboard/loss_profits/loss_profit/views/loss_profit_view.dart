@@ -1,13 +1,12 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/modules/dashboard/parties/party_details/widgets/transaction_info.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/loss_profit_controller.dart';
 
 class LossProfitView extends GetView<LossProfitController> {
@@ -17,7 +16,9 @@ class LossProfitView extends GetView<LossProfitController> {
     return GetBuilder<LossProfitController>(
       init: LossProfitController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Loss/Profit Details')),
+        appBar: AppBar(
+          title: Text('Loss/Profit Details'),
+        ),
 
         //Action Button
         floatingActionButton: FloatingActionButton.extended(
