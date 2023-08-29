@@ -7,8 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../widgets/common_widgets.dart';
-import '../../../../widgets/constants.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/due_list_controller.dart';
 
 class DueListView extends GetView<DueListController> {
@@ -73,7 +73,7 @@ class DueListView extends GetView<DueListController> {
 
       //Action Button
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {},
+        onPressed: () => Get.toNamed('/due-collection'),
         label: Text('+ Payment'),
       ),
 

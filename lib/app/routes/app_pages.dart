@@ -14,6 +14,8 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
+import '../modules/dashboard/due/due_list/views/due_list_view.dart';
 import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
 import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
 import '../modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
@@ -54,8 +56,8 @@ import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.
 import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
-import '../modules/dashboard/due_list/bindings/due_list_binding.dart';
-import '../modules/dashboard/due_list/views/due_list_view.dart';
+import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
+import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -253,6 +255,11 @@ class AppPages {
       name: _Paths.DUE_LIST,
       page: () => const DueListView(),
       binding: DueListBinding(),
+    ),
+    GetPage(
+      name: _Paths.DUE_COLLECTION,
+      page: () => const DueCollectionView(),
+      binding: DueCollectionBinding(),
     ),
   ];
 }
