@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
+import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -76,10 +78,10 @@ import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/reports/purchase_report/bindings/purchase_report_binding.dart';
 import '../modules/reports/purchase_report/views/purchase_report_view.dart';
-import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
-import '../modules/reports/sales_report/views/sales_report_view.dart';
 import '../modules/reports/return_sales_report/bindings/return_sales_report_binding.dart';
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
+import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
+import '../modules/reports/sales_report/views/sales_report_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -302,6 +304,11 @@ class AppPages {
       name: _Paths.RETURN_SALES_REPORT,
       page: () => const ReturnSalesReportView(),
       binding: ReturnSalesReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.ALL_TRANSACTIONS_REPORT,
+      page: () => const AllTransactionsReportView(),
+      binding: AllTransactionsReportBinding(),
     ),
   ];
 }
