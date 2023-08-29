@@ -24,6 +24,8 @@ import '../modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dar
 import '../modules/dashboard/ledger/ledger_list/views/ledger_list_view.dart';
 import '../modules/dashboard/loss_profits/loss_profit/bindings/loss_profit_binding.dart';
 import '../modules/dashboard/loss_profits/loss_profit/views/loss_profit_view.dart';
+import '../modules/dashboard/loss_profits/loss_profit_info/bindings/loss_profit_info_binding.dart';
+import '../modules/dashboard/loss_profits/loss_profit_info/views/loss_profit_info_view.dart';
 import '../modules/dashboard/parties/add_parties/bindings/add_parties_binding.dart';
 import '../modules/dashboard/parties/add_parties/views/add_parties_view.dart';
 import '../modules/dashboard/parties/parties_list/bindings/parties_list_binding.dart';
@@ -70,8 +72,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/dashboard/loss_profits/loss_profit_info/bindings/loss_profit_info_binding.dart';
-import '../modules/dashboard/loss_profits/loss_profit_info/views/loss_profit_info_view.dart';
+import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
+import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -274,6 +276,11 @@ class AppPages {
       name: _Paths.LOSS_PROFIT_INFO,
       page: () => const LossProfitInfoView(),
       binding: LossProfitInfoBinding(),
+    ),
+    GetPage(
+      name: _Paths.STOCK_LIST,
+      page: () => const StockListView(),
+      binding: StockListBinding(),
     ),
   ];
 }

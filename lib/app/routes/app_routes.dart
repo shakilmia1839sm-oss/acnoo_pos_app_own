@@ -40,6 +40,7 @@ abstract class Routes {
   static const DUE_COLLECTION = _Paths.DUE_COLLECTION;
   static const LOSS_PROFIT = _Paths.LOSS_PROFIT;
   static const LOSS_PROFIT_INFO = _Paths.LOSS_PROFIT_INFO;
+  static const STOCK_LIST = _Paths.STOCK_LIST;
 }
 
 abstract class _Paths {
@@ -81,4 +82,5 @@ abstract class _Paths {
   static const DUE_COLLECTION = '/due-collection';
   static const LOSS_PROFIT = '/loss-profit';
   static const LOSS_PROFIT_INFO = '/loss-profit-info';
+  static const STOCK_LIST = '/stock-list';
 }

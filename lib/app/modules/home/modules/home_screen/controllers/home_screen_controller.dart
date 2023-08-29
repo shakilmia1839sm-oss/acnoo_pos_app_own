@@ -39,7 +39,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "Stock",
       "color": Color(0xffFFF4F4),
-      "navigation": "/stock",
+      "navigation": "/stock-list",
       "image": "assets/images/grid_menu/grid_item06.png"
     },
     {
