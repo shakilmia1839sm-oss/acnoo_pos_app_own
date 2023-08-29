@@ -14,6 +14,8 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/reports/cashflow_report/bindings/cashflow_report_binding.dart';
+import '../modules/reports/cashflow_report/views/cashflow_report_view.dart';
 import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
@@ -74,10 +76,10 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/reports/loss_profit_report/bindings/loss_profit_report_binding.dart';
-import '../modules/reports/loss_profit_report/views/loss_profit_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
 import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
+import '../modules/reports/loss_profit_report/bindings/loss_profit_report_binding.dart';
+import '../modules/reports/loss_profit_report/views/loss_profit_report_view.dart';
 import '../modules/reports/purchase_report/bindings/purchase_report_binding.dart';
 import '../modules/reports/purchase_report/views/purchase_report_view.dart';
 import '../modules/reports/return_sales_report/bindings/return_sales_report_binding.dart';
@@ -316,6 +318,11 @@ class AppPages {
       name: _Paths.LOSS_PROFIT_REPORT,
       page: () => const LossProfitReportView(),
       binding: LossProfitReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.CASHFLOW_REPORT,
+      page: () => const CashflowReportView(),
+      binding: CashflowReportBinding(),
     ),
   ];
 }

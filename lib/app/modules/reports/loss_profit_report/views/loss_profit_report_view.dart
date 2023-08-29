@@ -18,7 +18,7 @@ class LossProfitReportView extends GetView<LossProfitReportController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Purchase Report'),
+        title: Text('Loss/Profit Report'),
         actions: [
           Padding(
             padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
