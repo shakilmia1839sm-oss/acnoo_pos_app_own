@@ -19,7 +19,66 @@ class SalesReportView extends GetView<SalesReportController> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Sale Report'),
-        actions: [],
+        actions: [
+          Padding(
+            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Row(
+              children: [
+                InkWell(
+                  child: Container(
+                    height: 34.h,
+                    width: 34.h,
+                    padding: REdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      border: Border.all(
+                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Image.asset(
+                        'assets/images/acnoo_assets/sheet_icon.png'),
+                  ),
+                ),
+                RSizedBox.horizontal(16),
+                InkWell(
+                  child: Container(
+                    height: 34.h,
+                    width: 34.h,
+                    padding: REdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      border: Border.all(
+                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child:
+                        Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
+                  ),
+                ),
+                RSizedBox.horizontal(16),
+                InkWell(
+                  child: Container(
+                    height: 34.h,
+                    width: 34.h,
+                    padding: REdgeInsets.all(5),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      border: Border.all(
+                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Image.asset(
+                        'assets/images/acnoo_assets/printer_icon.png'),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
       ),
       body: AcnooScaffoldContainer(
         topBar: Column(
