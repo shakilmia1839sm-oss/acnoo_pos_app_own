@@ -20,7 +20,7 @@ class ReportsController extends GetxController {
       'title': 'Party Reports',
       'icon': IconlyBold.user_3,
       'navigations': [
-        {'title': 'Party Statement', 'navigation': '/party-statement'},
+        {'title': 'Party Statement', 'navigation': '/party-statement-report'},
         {'title': 'All Parties Report', 'navigation': '/all-parties-report'},
         {'title': 'Item Detail Report', 'navigation': '/item-detail-report'},
         {'title': 'Item Wise Discount', 'navigation': '/item-wise-discount'},
