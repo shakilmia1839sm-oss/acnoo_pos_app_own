@@ -12,6 +12,7 @@ class ProductCard extends StatelessWidget {
     required this.articleCode,
     required this.purchasePrice,
     required this.salesPrice,
+    this.discountPrice,
     required this.stockQty,
   }) : super(key: key);
   final Function()? onTap;
@@ -20,6 +21,7 @@ class ProductCard extends StatelessWidget {
   final dynamic articleCode;
   final double purchasePrice;
   final double salesPrice;
+  final double? discountPrice;
   final int stockQty;
 
   @override
@@ -122,12 +124,27 @@ class ProductCard extends StatelessWidget {
                         color: AcnooAppColors.kParagraphColor,
                       ),
                     ),
-                    Text(
-                      '\$${salesPrice.toStringAsFixed(0)}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        fontWeight: FontWeight.w500,
-                        color: AcnooAppColors.k02,
+                    Text.rich(
+                      TextSpan(
+                        text:
+                            '\$${(discountPrice ?? salesPrice).toStringAsFixed(0)}  ',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          fontWeight: FontWeight.w500,
+                          color: AcnooAppColors.k02,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: discountPrice == null
+                                ? null
+                                : "\$${salesPrice.toStringAsFixed(0)}",
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 12.spMax,
+                              color: AcnooAppColors.kParagraphColor,
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                          ),
+                        ],
                       ),
                     )
                   ],

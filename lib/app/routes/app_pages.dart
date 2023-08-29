@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
-import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -76,6 +74,10 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/reports/item_detail_report/bindings/item_detail_report_binding.dart';
+import '../modules/reports/item_detail_report/views/item_detail_report_view.dart';
+import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
+import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
 import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
 import '../modules/reports/cashflow_report/bindings/cashflow_report_binding.dart';
@@ -337,6 +339,11 @@ class AppPages {
       name: _Paths.ALL_PARTIES_REPORT,
       page: () => const AllPartiesReportView(),
       binding: AllPartiesReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.ITEM_DETAIL_REPORT,
+      page: () => const ItemDetailReportView(),
+      binding: ItemDetailReportBinding(),
     ),
   ];
 }

@@ -1,0 +1,210 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/modules/dashboard/product/product_list/widgets/product_card.dart';
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+
+import '../../../../widgets/constants.dart';
+import '../controllers/item_detail_report_controller.dart';
+
+class ItemDetailReportView extends GetView<ItemDetailReportController> {
+  const ItemDetailReportView({Key? key}) : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Item Detail Report'),
+        actions: [
+          Padding(
+            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Row(
+              children: [
+                InkWell(
+                  child: Container(
+                    height: 34.h,
+                    width: 34.h,
+                    padding: REdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      border: Border.all(
+                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Image.asset(
+                        'assets/images/acnoo_assets/sheet_icon.png'),
+                  ),
+                ),
+                RSizedBox.horizontal(8),
+                InkWell(
+                  child: Container(
+                    height: 34.h,
+                    width: 34.h,
+                    padding: REdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      border: Border.all(
+                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child:
+                        Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
+                  ),
+                ),
+                RSizedBox.horizontal(8),
+                InkWell(
+                  child: Container(
+                    height: 34.h,
+                    width: 34.h,
+                    padding: REdgeInsets.all(5),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      border: Border.all(
+                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Image.asset(
+                        'assets/images/acnoo_assets/printer_icon.png'),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+      body: AcnooScaffoldContainer(
+        topBar: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            //Filters
+            Padding(
+              padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      readOnly: true,
+                      decoration: InputDecoration(
+                          labelText: 'From Date', hintText: 'Select Date'),
+                      onTap: () => showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2023),
+                        lastDate: DateTime(2024),
+                      ),
+                    ),
+                  ),
+                  RSizedBox(width: 12),
+
+                  //To Date Selector
+                  Expanded(
+                    child: TextFormField(
+                      readOnly: true,
+                      decoration: InputDecoration(
+                          labelText: 'To Date', hintText: 'Select Date'),
+                      onTap: () => showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2023),
+                        lastDate: DateTime(2024),
+                      ),
+                    ),
+                  ),
+                  RSizedBox(width: 12),
+
+                  //Frequency Selector
+                  Expanded(
+                    child: DropdownButton2(
+                      underline: SizedBox(),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        color: AcnooAppColors.k03,
+                      ),
+                      dropdownStyleData: DropdownStyleData(width: 100),
+                      customButton: InputDecorator(
+                        decoration: InputDecoration(
+                          label: Text(
+                            'Daily',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 20.sp,
+                              color: AcnooAppColors.k02,
+                            ),
+                          ),
+                        ),
+                        child: Text(controller.selectedFilterByFrequency.value),
+                      ),
+                      items: [
+                        ...controller.filterByFrequency
+                            .map((e) =>
+                                DropdownMenuItem(child: Text(e), value: e))
+                            .toList(),
+
+                        //Custom Filter
+                        DropdownMenuItem(
+                          child: Text('Custom'),
+                          value: 'Custom',
+                          onTap: () => Future.delayed(
+                            Duration.zero,
+                            () => showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(2023),
+                              lastDate: DateTime(2024),
+                            ).then(
+                              (value) {
+                                controller.selectedFilterByFrequency.value =
+                                    DateFormat("dd/MM/yy").format(value!);
+                                controller.update();
+                              },
+                            ),
+                          ),
+                        )
+                      ],
+                      onChanged: (value) {
+                        controller.selectedFilterByFrequency.value = value!;
+                        controller.update();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            //Search Field
+            Padding(
+              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              child: TextFormField(
+                decoration: AcnooInputDecoration.kSearchTextField.copyWith(
+                  prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                  hintText: 'Search here...',
+                ),
+              ),
+            ),
+          ],
+        ),
+        child: ListView.builder(
+          padding: REdgeInsets.symmetric(horizontal: 24),
+          itemCount: 15,
+          itemBuilder: (context, index) => Padding(
+            padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
+            child: ProductCard(
+              productName: 'Running Sports',
+              freeQty: index * 5,
+              articleCode: 'TR600$index',
+              purchasePrice: 150,
+              salesPrice: 200,
+              stockQty: 50,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

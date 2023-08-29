@@ -49,6 +49,7 @@ abstract class Routes {
   static const CASHFLOW_REPORT = _Paths.CASHFLOW_REPORT;
   static const PARTY_STATEMENT_REPORT = _Paths.PARTY_STATEMENT_REPORT;
   static const ALL_PARTIES_REPORT = _Paths.ALL_PARTIES_REPORT;
+  static const ITEM_DETAIL_REPORT = _Paths.ITEM_DETAIL_REPORT;
 }
 
 abstract class _Paths {
@@ -99,4 +100,5 @@ abstract class _Paths {
   static const CASHFLOW_REPORT = '/cashflow-report';
   static const PARTY_STATEMENT_REPORT = '/party-statement-report';
   static const ALL_PARTIES_REPORT = '/all-parties-report';
+  static const ITEM_DETAIL_REPORT = '/item-detail-report';
 }
