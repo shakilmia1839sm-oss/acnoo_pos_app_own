@@ -41,7 +41,7 @@ class AllTransactionsReportView
                         'assets/images/acnoo_assets/sheet_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(16),
+                RSizedBox.horizontal(8),
                 InkWell(
                   child: Container(
                     height: 34.h,
@@ -58,7 +58,7 @@ class AllTransactionsReportView
                         Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(16),
+                RSizedBox.horizontal(8),
                 InkWell(
                   child: Container(
                     height: 34.h,

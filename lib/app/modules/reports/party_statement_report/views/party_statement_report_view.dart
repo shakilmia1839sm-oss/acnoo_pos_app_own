@@ -39,7 +39,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
                         'assets/images/acnoo_assets/sheet_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(16),
+                RSizedBox.horizontal(8),
                 InkWell(
                   child: Container(
                     height: 34.h,
@@ -56,7 +56,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
                         Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(16),
+                RSizedBox.horizontal(8),
                 InkWell(
                   child: Container(
                     height: 34.h,

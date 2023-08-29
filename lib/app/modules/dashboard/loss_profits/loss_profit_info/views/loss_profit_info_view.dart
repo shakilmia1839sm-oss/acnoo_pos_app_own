@@ -35,7 +35,7 @@ class LossProfitInfoView extends GetView<LossProfitInfoController> {
                         'assets/images/acnoo_assets/sheet_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(16),
+                RSizedBox.horizontal(8),
                 InkWell(
                   child: Container(
                     height: 34.h,
@@ -52,7 +52,7 @@ class LossProfitInfoView extends GetView<LossProfitInfoController> {
                         Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(16),
+                RSizedBox.horizontal(8),
                 InkWell(
                   child: Container(
                     height: 34.h,
