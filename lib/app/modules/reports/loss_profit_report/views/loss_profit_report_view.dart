@@ -196,7 +196,7 @@ class LossProfitReportView extends GetView<LossProfitReportController> {
                       ),
                       RSizedBox.vertical(4),
                       Text(
-                        'Total Purchase',
+                        'Total Profit',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: AcnooAppColors.kParagraphColor,
@@ -222,7 +222,7 @@ class LossProfitReportView extends GetView<LossProfitReportController> {
                       ),
                       RSizedBox.vertical(4),
                       Text(
-                        'Due Balance',
+                        'Total Loss',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: AcnooAppColors.kParagraphColor,
