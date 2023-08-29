@@ -43,6 +43,7 @@ abstract class Routes {
   static const STOCK_LIST = _Paths.STOCK_LIST;
   static const SALES_REPORT = _Paths.SALES_REPORT;
   static const PURCHASE_REPORT = _Paths.PURCHASE_REPORT;
+  static const RETURN_SALES_REPORT = _Paths.RETURN_SALES_REPORT;
 }
 
 abstract class _Paths {
@@ -87,4 +88,5 @@ abstract class _Paths {
   static const STOCK_LIST = '/stock-list';
   static const SALES_REPORT = '/sales-report';
   static const PURCHASE_REPORT = '/purchase-report';
+  static const RETURN_SALES_REPORT = '/return-sales-report';
 }

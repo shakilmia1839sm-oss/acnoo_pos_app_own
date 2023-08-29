@@ -78,6 +78,8 @@ import '../modules/reports/purchase_report/bindings/purchase_report_binding.dart
 import '../modules/reports/purchase_report/views/purchase_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/reports/return_sales_report/bindings/return_sales_report_binding.dart';
+import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -295,6 +297,11 @@ class AppPages {
       name: _Paths.PURCHASE_REPORT,
       page: () => const PurchaseReportView(),
       binding: PurchaseReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.RETURN_SALES_REPORT,
+      page: () => const ReturnSalesReportView(),
+      binding: ReturnSalesReportBinding(),
     ),
   ];
 }
