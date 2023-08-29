@@ -15,6 +15,7 @@ class AcnooAppColors {
   static const k07 = Color(0xff9D31FF);
   static const kbg = Color(0xffF6F8FE);
   static const kbg2 = Color(0xffF7F7F7);
+  static const kbg3 = Color(0xffEEF3FF);
   static const kLine = Color(0xffE6E6E9);
   static const k09 = Color(0xff23B100);
 

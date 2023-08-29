@@ -136,12 +136,16 @@ class LossProfitView extends GetView<LossProfitController> {
             itemCount: 15,
             itemBuilder: (context, index) => TransactionInfoWidget(
               status: index % 2 == 0 ? 'Paid' : 'Unpaid',
-              customerName: 'John Doe',
+              customerName: controller.customerList[index].fullName,
               totalAmount: 2000,
               paidAmount: 1500,
               dueAmount: 500,
               transactionID: 'TR600${index + 1}',
               dateTime: DateTime.now(),
+              onTap: () => Get.toNamed(
+                '/loss-profit-info',
+                arguments: {'customer': controller.customerList[index]},
+              ),
             ),
           ),
         ),
