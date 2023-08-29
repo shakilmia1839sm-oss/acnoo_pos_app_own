@@ -38,6 +38,8 @@ abstract class Routes {
   static const ADD_PURCHASE = _Paths.ADD_PURCHASE;
   static const DUE_LIST = _Paths.DUE_LIST;
   static const DUE_COLLECTION = _Paths.DUE_COLLECTION;
+  static const LOSS_PROFIT = _Paths.LOSS_PROFIT;
+  static const LOSS_PROFIT_INFO = _Paths.LOSS_PROFIT_INFO;
 }
 
 abstract class _Paths {
@@ -77,4 +79,6 @@ abstract class _Paths {
   static const ADD_PURCHASE = '/add-purchase';
   static const DUE_LIST = '/due-list';
   static const DUE_COLLECTION = '/due-collection';
+  static const LOSS_PROFIT = '/loss-profit';
+  static const LOSS_PROFIT_INFO = '/loss-profit-info';
 }

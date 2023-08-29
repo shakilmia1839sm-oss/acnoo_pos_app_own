@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
@@ -71,12 +72,33 @@ class DueCollectionView extends GetView<DueCollectionController> {
                             decoration: InputDecoration(
                               labelText: 'Date',
                               hintText: 'Select Date',
+                              suffixIcon: Icon(MdiIcons.clockOutline),
                             ),
                             onTap: () => showDatePicker(
                               context: context,
                               initialDate: DateTime.now(),
                               firstDate: DateTime(2023),
                               lastDate: DateTime(2024),
+                            ),
+                          ),
+                        ),
+                        RSizedBox.horizontal(16),
+                        Expanded(
+                          child: TextFormField(
+                            readOnly: true,
+                            decoration: InputDecoration(
+                              labelText: 'Time',
+                              hintText: 'Enter Time',
+                              suffixIcon: Icon(
+                                MdiIcons.clockOutline,
+                                size: 18.sp,
+                              ),
+                              suffixIconConstraints:
+                                  BoxConstraints(minWidth: 16 * 1.5),
+                            ),
+                            onTap: () => showTimePicker(
+                              context: context,
+                              initialTime: TimeOfDay.now(),
                             ),
                           ),
                         ),

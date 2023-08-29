@@ -153,7 +153,7 @@ class DueListView extends GetView<DueListController> {
                     .where((customer) => customer.role == role)
                     .toList();
                 return ListView.builder(
-                  padding: REdgeInsets.only(bottom: 84),
+                  padding: REdgeInsets.only(bottom: 80),
                   itemCount: filteredCustomers.length,
                   itemBuilder: (context, index) => TransactionInfoWidget(
                     status: 'Due',

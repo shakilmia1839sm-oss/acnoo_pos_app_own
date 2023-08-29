@@ -111,7 +111,7 @@ class PurchaseListView extends GetView<PurchaseListController> {
           controller: controller.tabController,
           children: [
             ListView.builder(
-              padding: REdgeInsets.only(bottom: 84),
+              padding: REdgeInsets.only(bottom: 80),
               itemCount: 10,
               itemBuilder: (context, index) => TransactionInfoWidget(
                 totalAmount: 2000,

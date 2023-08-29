@@ -14,12 +14,16 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
+import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
 import '../modules/dashboard/due/due_list/views/due_list_view.dart';
 import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
 import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
 import '../modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
 import '../modules/dashboard/ledger/ledger_list/views/ledger_list_view.dart';
+import '../modules/dashboard/loss_profits/loss_profit/bindings/loss_profit_binding.dart';
+import '../modules/dashboard/loss_profits/loss_profit/views/loss_profit_view.dart';
 import '../modules/dashboard/parties/add_parties/bindings/add_parties_binding.dart';
 import '../modules/dashboard/parties/add_parties/views/add_parties_view.dart';
 import '../modules/dashboard/parties/parties_list/bindings/parties_list_binding.dart';
@@ -56,8 +60,6 @@ import '../modules/dashboard/sales/received_loan/bindings/received_loan_binding.
 import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
-import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
-import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -68,6 +70,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/dashboard/loss_profits/loss_profit_info/bindings/loss_profit_info_binding.dart';
+import '../modules/dashboard/loss_profits/loss_profit_info/views/loss_profit_info_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
 
@@ -260,6 +264,16 @@ class AppPages {
       name: _Paths.DUE_COLLECTION,
       page: () => const DueCollectionView(),
       binding: DueCollectionBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOSS_PROFIT,
+      page: () => const LossProfitView(),
+      binding: LossProfitBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOSS_PROFIT_INFO,
+      page: () => const LossProfitInfoView(),
+      binding: LossProfitInfoBinding(),
     ),
   ];
 }

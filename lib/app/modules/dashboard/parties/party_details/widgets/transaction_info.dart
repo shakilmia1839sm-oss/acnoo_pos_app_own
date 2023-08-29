@@ -118,7 +118,7 @@ class TransactionInfoWidget extends StatelessWidget {
                   'Paid : \$' +
                       (salesType.contains('Loan')
                           ? '$paidAmount, $paidInstallment Installment'
-                          : '$totalAmount'),
+                          : '$paidAmount'),
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 13.spMax,
                     fontWeight: FontWeight.w500,
