@@ -53,6 +53,8 @@ abstract class Routes {
   static const ITEM_WISE_DISCOUNT_REPORT = _Paths.ITEM_WISE_DISCOUNT_REPORT;
   static const EXPENSE_REPORT = _Paths.EXPENSE_REPORT;
   static const EXPENSE_CATEGORY_REPORT = _Paths.EXPENSE_CATEGORY_REPORT;
+  static const INCOME_CATEGORY_REPORT = _Paths.INCOME_CATEGORY_REPORT;
+  static const INCOME_REPORT = _Paths.INCOME_REPORT;
 }
 
 abstract class _Paths {
@@ -107,4 +109,6 @@ abstract class _Paths {
   static const ITEM_WISE_DISCOUNT_REPORT = '/item-wise-discount-report';
   static const EXPENSE_REPORT = '/expense-report';
   static const EXPENSE_CATEGORY_REPORT = '/expense-category-report';
+  static const INCOME_CATEGORY_REPORT = '/income-category-report';
+  static const INCOME_REPORT = '/income-report';
 }

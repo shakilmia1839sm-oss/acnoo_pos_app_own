@@ -64,8 +64,6 @@ import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
-import '../modules/reports/expense_category_report/bindings/expense_category_report_binding.dart';
-import '../modules/reports/expense_category_report/views/expense_category_report_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -76,14 +74,20 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/reports/income_report/bindings/income_report_binding.dart';
+import '../modules/reports/income_report/views/income_report_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
 import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
 import '../modules/reports/cashflow_report/bindings/cashflow_report_binding.dart';
 import '../modules/reports/cashflow_report/views/cashflow_report_view.dart';
+import '../modules/reports/expense_category_report/bindings/expense_category_report_binding.dart';
+import '../modules/reports/expense_category_report/views/expense_category_report_view.dart';
 import '../modules/reports/expense_report/bindings/expense_report_binding.dart';
 import '../modules/reports/expense_report/views/expense_report_view.dart';
+import '../modules/reports/income_category_report/bindings/income_category_report_binding.dart';
+import '../modules/reports/income_category_report/views/income_category_report_view.dart';
 import '../modules/reports/item_detail_report/bindings/item_detail_report_binding.dart';
 import '../modules/reports/item_detail_report/views/item_detail_report_view.dart';
 import '../modules/reports/item_wise_discount_report/bindings/item_wise_discount_report_binding.dart';
@@ -365,6 +369,16 @@ class AppPages {
       name: _Paths.EXPENSE_CATEGORY_REPORT,
       page: () => const ExpenseCategoryReportView(),
       binding: ExpenseCategoryReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.INCOME_CATEGORY_REPORT,
+      page: () => const IncomeCategoryReportView(),
+      binding: IncomeCategoryReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.INCOME_REPORT,
+      page: () => const IncomeReportView(),
+      binding: IncomeReportBinding(),
     ),
   ];
 }
