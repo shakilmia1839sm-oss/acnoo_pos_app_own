@@ -74,7 +74,7 @@ class PurchaseListView extends GetView<PurchaseListController> {
 
       //Action Button
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {},
+        onPressed: () => Get.toNamed('/add-purchase'),
         label: Text('+ Add Purchas'),
       ),
       body: AcnooScaffoldContainer(
