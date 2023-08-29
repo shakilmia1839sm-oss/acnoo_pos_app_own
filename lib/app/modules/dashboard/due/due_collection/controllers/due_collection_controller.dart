@@ -1,23 +1,50 @@
 import 'package:get/get.dart';
 
-class DueCollectionController extends GetxController {
-  //TODO: Implement DueCollectionController
+import '../../../../../data/customer_demo.dart';
 
-  final count = 0.obs;
+class DueCollectionController extends GetxController {
+  //Demo Customers
+  final List<AcnooDemoCustomer> customerList =
+      AcnooDemoCustomerList.demoCustomers;
+  Rx<AcnooDemoCustomer> selectedCustomer =
+      AcnooDemoCustomer(fullName: '', role: '', balance: 0.00, phoneNumber: '')
+          .obs;
+
+  List<String> paymentType = [
+    "Cash",
+    "Mobile Banking ",
+    "Bank",
+    "Cheque",
+  ];
+  RxString selectedPaymentType = ''.obs;
+
+  Map<int, String> weekday = {
+    1: 'Sun',
+    2: 'Mon',
+    3: 'Tue',
+    4: 'Wed',
+    5: 'Thu',
+    6: 'Fri',
+    7: 'Sat',
+  };
+  Map<int, String> months = {
+    1: 'Jan',
+    2: 'Feb',
+    3: 'Mar',
+    4: 'Apr',
+    5: 'May',
+    6: 'Jun',
+    7: 'Jul',
+    8: 'Aug',
+    9: 'Sep',
+    10: 'Oct',
+    11: 'Nov',
+    12: 'Dec',
+  };
+
   @override
   void onInit() {
     super.onInit();
+    selectedPaymentType.value = paymentType.first;
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }

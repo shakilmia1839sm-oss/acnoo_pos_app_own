@@ -268,17 +268,12 @@ class ReceivedLoanView extends GetView<ReceivedLoanController> {
                                     ),
                                     RSizedBox(
                                       width: 178,
-                                      child: InputDecorator(
+                                      child: TextFormField(
+                                        textAlign: TextAlign.end,
                                         decoration: AcnooInputDecoration
-                                            .kUnstyledTextField,
-                                        child: Text(
-                                          '\$2000.00',
-                                          textAlign: TextAlign.end,
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontSize: 14.spMax,
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                            .kUnstyledTextField
+                                            .copyWith(
+                                          hintText: '\$2000',
                                         ),
                                       ),
                                     )

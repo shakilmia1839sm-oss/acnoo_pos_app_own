@@ -15,6 +15,7 @@ class DueListController extends GetxController
   ];
   RxString selectedFilterFrequency = ''.obs;
 
+  //Tab Items
   late TabController tabController;
   RxList<String> roleList = <String>[].obs;
   void extractRoles() {
