@@ -110,6 +110,8 @@ class ReportsView extends GetView<ReportsController> {
                                 Text(
                                   controller.reportItems[index]['navigations']
                                       [navIndex]['title'],
+                                  style: AcnooTextStyle.kSubtitleText
+                                      .copyWith(fontSize: 15.spMax),
                                 ),
                                 Icon(UniconsLine.angle_right)
                               ],
