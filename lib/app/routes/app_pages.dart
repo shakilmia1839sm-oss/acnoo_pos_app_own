@@ -74,8 +74,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/reports/income_report/bindings/income_report_binding.dart';
-import '../modules/reports/income_report/views/income_report_view.dart';
+import '../modules/reports/loan_statement_report/bindings/loan_statement_report_binding.dart';
+import '../modules/reports/loan_statement_report/views/loan_statement_report_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
@@ -88,6 +88,8 @@ import '../modules/reports/expense_report/bindings/expense_report_binding.dart';
 import '../modules/reports/expense_report/views/expense_report_view.dart';
 import '../modules/reports/income_category_report/bindings/income_category_report_binding.dart';
 import '../modules/reports/income_category_report/views/income_category_report_view.dart';
+import '../modules/reports/income_report/bindings/income_report_binding.dart';
+import '../modules/reports/income_report/views/income_report_view.dart';
 import '../modules/reports/item_detail_report/bindings/item_detail_report_binding.dart';
 import '../modules/reports/item_detail_report/views/item_detail_report_view.dart';
 import '../modules/reports/item_wise_discount_report/bindings/item_wise_discount_report_binding.dart';
@@ -379,6 +381,11 @@ class AppPages {
       name: _Paths.INCOME_REPORT,
       page: () => const IncomeReportView(),
       binding: IncomeReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOAN_STATEMENT_REPORT,
+      page: () => const LoanStatementReportView(),
+      binding: LoanStatementReportBinding(),
     ),
   ];
 }

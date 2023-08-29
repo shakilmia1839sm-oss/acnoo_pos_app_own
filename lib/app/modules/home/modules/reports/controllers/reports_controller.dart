@@ -55,7 +55,7 @@ class ReportsController extends GetxController {
       'title': 'Loan Reports',
       'icon': FontAwesomeIcons.handHoldingDollar,
       'navigations': [
-        {'title': 'Loan Statement', 'navigation': '/loan-statement'},
+        {'title': 'Loan Statement', 'navigation': '/loan-statement-report'},
       ]
     }
   ];
