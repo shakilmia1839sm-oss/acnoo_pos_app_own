@@ -23,7 +23,10 @@ class ReportsController extends GetxController {
         {'title': 'Party Statement', 'navigation': '/party-statement-report'},
         {'title': 'All Parties Report', 'navigation': '/all-parties-report'},
         {'title': 'Item Detail Report', 'navigation': '/item-detail-report'},
-        {'title': 'Item Wise Discount', 'navigation': '/item-wise-discount'},
+        {
+          'title': 'Item Wise Discount',
+          'navigation': '/item-wise-discount-report'
+        },
       ]
     },
     {

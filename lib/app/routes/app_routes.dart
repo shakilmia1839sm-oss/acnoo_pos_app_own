@@ -50,6 +50,7 @@ abstract class Routes {
   static const PARTY_STATEMENT_REPORT = _Paths.PARTY_STATEMENT_REPORT;
   static const ALL_PARTIES_REPORT = _Paths.ALL_PARTIES_REPORT;
   static const ITEM_DETAIL_REPORT = _Paths.ITEM_DETAIL_REPORT;
+  static const ITEM_WISE_DISCOUNT_REPORT = _Paths.ITEM_WISE_DISCOUNT_REPORT;
 }
 
 abstract class _Paths {
@@ -101,4 +102,5 @@ abstract class _Paths {
   static const PARTY_STATEMENT_REPORT = '/party-statement-report';
   static const ALL_PARTIES_REPORT = '/all-parties-report';
   static const ITEM_DETAIL_REPORT = '/item-detail-report';
+  static const ITEM_WISE_DISCOUNT_REPORT = '/item-wise-discount-report';
 }
