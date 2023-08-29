@@ -91,13 +91,15 @@ class HomeScreenView extends GetView<HomeScreenController> {
                         shrinkWrap: true,
                         itemCount: 15,
                         itemBuilder: (context, index) => InkResponse(
-                          onTap: () {
-                            controller.menuItems[index]['title'] == 'Sales List'
-                                ? Get.find<HomeController>()
-                                    .currentIndex
-                                    .value = 1
-                                : Get.toNamed(
-                                    controller.menuItems[index]["navigation"]);
+                          onTap: () =>
+                              switch (controller.menuItems[index]['title']) {
+                            'Sales List' =>
+                              Get.find<HomeController>().currentIndex.value = 1,
+                            'Reports' =>
+                              Get.find<HomeController>().currentIndex.value = 2,
+                            _ => Get.toNamed(
+                                controller.menuItems[index]["navigation"],
+                              )
                           },
                           child: Container(
                             alignment: Alignment.center,
