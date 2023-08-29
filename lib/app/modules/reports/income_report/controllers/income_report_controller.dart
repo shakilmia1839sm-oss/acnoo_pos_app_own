@@ -1,23 +1,18 @@
 import 'package:get/get.dart';
 
 class IncomeReportController extends GetxController {
-  //TODO: Implement IncomeReportController
+  List<String> filterByFrequency = [
+    "Daily",
+    "Weekly",
+    "Monthly",
+    "Yearly",
+  ];
+  RxString selectedFilterByFrequency = ''.obs;
 
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
-  }
 
-  @override
-  void onReady() {
-    super.onReady();
+    selectedFilterByFrequency.value = filterByFrequency.first;
   }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
