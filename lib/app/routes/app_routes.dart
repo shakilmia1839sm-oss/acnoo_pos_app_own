@@ -58,6 +58,7 @@ abstract class Routes {
   static const LOAN_STATEMENT_REPORT = _Paths.LOAN_STATEMENT_REPORT;
   static const MY_PROFILE = _Paths.MY_PROFILE;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
+  static const YOUR_PACKAGE = _Paths.YOUR_PACKAGE;
 }
 
 abstract class _Paths {
@@ -117,4 +118,5 @@ abstract class _Paths {
   static const LOAN_STATEMENT_REPORT = '/loan-statement-report';
   static const MY_PROFILE = '/my-profile';
   static const EDIT_PROFILE = '/edit-profile';
+  static const YOUR_PACKAGE = '/your-package';
 }

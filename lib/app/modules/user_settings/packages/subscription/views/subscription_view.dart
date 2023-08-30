@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 
-import '../../../widgets/common_widgets.dart';
-import '../../../widgets/constants.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/subscription_controller.dart';
 import '../data/subscription_data.dart';
 
@@ -18,10 +18,10 @@ class SubscriptionView extends GetView<SubscriptionController> {
       extendBody: true,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        automaticallyImplyLeading: !controller.fromSettings,
+        automaticallyImplyLeading: controller.fromSettings,
         title: Text('Purchase Premium Plan'),
         actions: [
-          controller.fromSettings
+          !controller.fromSettings
               ? IconButton(
                   onPressed: () => Get.offAllNamed('/home'),
                   icon: Icon(Icons.close),

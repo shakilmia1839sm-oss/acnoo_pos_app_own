@@ -64,8 +64,6 @@ import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
-import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_binding.dart';
-import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -106,10 +104,14 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/subscription/bindings/subscription_binding.dart';
-import '../modules/subscription/views/subscription_view.dart';
+import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
+import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
+import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_binding.dart';
+import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
 import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
+import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
+import '../modules/user_settings/packages/your_package/views/your_package_view.dart';
 
 part 'app_routes.dart';
 
@@ -400,6 +402,11 @@ class AppPages {
       name: _Paths.EDIT_PROFILE,
       page: () => const EditProfileView(),
       binding: EditProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.YOUR_PACKAGE,
+      page: () => const YourPackageView(),
+      binding: YourPackageBinding(),
     ),
   ];
 }
