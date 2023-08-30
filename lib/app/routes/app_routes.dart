@@ -56,6 +56,8 @@ abstract class Routes {
   static const INCOME_CATEGORY_REPORT = _Paths.INCOME_CATEGORY_REPORT;
   static const INCOME_REPORT = _Paths.INCOME_REPORT;
   static const LOAN_STATEMENT_REPORT = _Paths.LOAN_STATEMENT_REPORT;
+  static const MY_PROFILE = _Paths.MY_PROFILE;
+  static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
 }
 
 abstract class _Paths {
@@ -113,4 +115,6 @@ abstract class _Paths {
   static const INCOME_CATEGORY_REPORT = '/income-category-report';
   static const INCOME_REPORT = '/income-report';
   static const LOAN_STATEMENT_REPORT = '/loan-statement-report';
+  static const MY_PROFILE = '/my-profile';
+  static const EDIT_PROFILE = '/edit-profile';
 }

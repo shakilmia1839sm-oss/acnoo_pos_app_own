@@ -18,31 +18,31 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'title': 'My Profile',
         'icon': FeatherIcons.user,
         'color': 0xff567DF4,
-        'navigation': '',
+        'navigation': '/my-profile',
       },
       {
         'title': 'Your Package',
         'icon': UniconsLine.gift,
         'color': 0xffFF722C,
-        'navigation': '',
+        'navigation': '/your-package',
       },
       {
         'title': 'Dashboard',
         'icon': FeatherIcons.grid,
         'color': 0xffB218C9,
-        'navigation': '',
+        'navigation': '/dashboard',
       },
       {
         'title': 'Settings',
         'icon': FeatherIcons.tool,
         'color': 0xff04D0F8,
-        'navigation': '',
+        'navigation': '/settings',
       },
       {
         'title': 'Invoice Print',
         'icon': FeatherIcons.fileText,
         'color': 0xff567DF4,
-        'navigation': '',
+        'navigation': '/invoice-print',
       },
       {
         'title': 'Dark Theme',
@@ -54,13 +54,13 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'title': 'Terms & Conditions',
         'icon': FeatherIcons.helpCircle,
         'color': 0xffB218C9,
-        'navigation': '',
+        'navigation': '/terms-conditions',
       },
       {
         'title': 'About Us',
         'icon': FeatherIcons.alertCircle,
         'color': 0xff04D0F8,
-        'navigation': '',
+        'navigation': '/about-us',
       },
       {
         'title': 'Log Out',
@@ -69,6 +69,7 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'navigation': '',
       },
     ];
+
     return Scaffold(
       appBar: AppBar(
         leading: Padding(
@@ -109,6 +110,11 @@ class UserSettingsView extends GetView<UserSettingsController> {
             //Nav Items
             ...settingsItems.map(
               (navItem) => ListTile(
+                onTap: () => switch (navItem['title']) {
+                  'Dark Theme' => print('Dark Theme'),
+                  'Log Out' => print('Log Out'),
+                  _ => Get.toNamed(navItem['navigation'])
+                },
                 leading: CircleAvatar(
                   foregroundColor: Color(navItem['color']),
                   backgroundColor: Color(navItem['color']).withOpacity(0.10),

@@ -64,6 +64,8 @@ import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
+import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_binding.dart';
+import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -74,8 +76,6 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/reports/loan_statement_report/bindings/loan_statement_report_binding.dart';
-import '../modules/reports/loan_statement_report/views/loan_statement_report_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
@@ -94,6 +94,8 @@ import '../modules/reports/item_detail_report/bindings/item_detail_report_bindin
 import '../modules/reports/item_detail_report/views/item_detail_report_view.dart';
 import '../modules/reports/item_wise_discount_report/bindings/item_wise_discount_report_binding.dart';
 import '../modules/reports/item_wise_discount_report/views/item_wise_discount_report_view.dart';
+import '../modules/reports/loan_statement_report/bindings/loan_statement_report_binding.dart';
+import '../modules/reports/loan_statement_report/views/loan_statement_report_view.dart';
 import '../modules/reports/loss_profit_report/bindings/loss_profit_report_binding.dart';
 import '../modules/reports/loss_profit_report/views/loss_profit_report_view.dart';
 import '../modules/reports/party_statement_report/bindings/party_statement_report_binding.dart';
@@ -106,6 +108,8 @@ import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
 import '../modules/subscription/bindings/subscription_binding.dart';
 import '../modules/subscription/views/subscription_view.dart';
+import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
+import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
 
 part 'app_routes.dart';
 
@@ -386,6 +390,16 @@ class AppPages {
       name: _Paths.LOAN_STATEMENT_REPORT,
       page: () => const LoanStatementReportView(),
       binding: LoanStatementReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.MY_PROFILE,
+      page: () => const MyProfileView(),
+      binding: MyProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.EDIT_PROFILE,
+      page: () => const EditProfileView(),
+      binding: EditProfileBinding(),
     ),
   ];
 }
