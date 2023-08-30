@@ -31,6 +31,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
             ),
           ),
         ),
+        titleSpacing: 16.w,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

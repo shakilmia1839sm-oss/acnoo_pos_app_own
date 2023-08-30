@@ -1,22 +1,147 @@
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:unicons/unicons.dart';
 
+import '../../../../../widgets/constants.dart';
 import '../controllers/user_settings_controller.dart';
 
 class UserSettingsView extends GetView<UserSettingsController> {
   const UserSettingsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
+    List<Map<String, dynamic>> settingsItems = [
+      {
+        'title': 'My Profile',
+        'icon': FeatherIcons.user,
+        'color': 0xff567DF4,
+        'navigation': '',
+      },
+      {
+        'title': 'Your Package',
+        'icon': UniconsLine.gift,
+        'color': 0xffFF722C,
+        'navigation': '',
+      },
+      {
+        'title': 'Dashboard',
+        'icon': FeatherIcons.grid,
+        'color': 0xffB218C9,
+        'navigation': '',
+      },
+      {
+        'title': 'Settings',
+        'icon': FeatherIcons.tool,
+        'color': 0xff04D0F8,
+        'navigation': '',
+      },
+      {
+        'title': 'Invoice Print',
+        'icon': FeatherIcons.fileText,
+        'color': 0xff567DF4,
+        'navigation': '',
+      },
+      {
+        'title': 'Dark Theme',
+        'icon': UniconsLine.brightness_half,
+        'color': 0xffFF8243,
+        'navigation': '',
+      },
+      {
+        'title': 'Terms & Conditions',
+        'icon': FeatherIcons.helpCircle,
+        'color': 0xffB218C9,
+        'navigation': '',
+      },
+      {
+        'title': 'About Us',
+        'icon': FeatherIcons.alertCircle,
+        'color': 0xff04D0F8,
+        'navigation': '',
+      },
+      {
+        'title': 'Log Out',
+        'icon': FeatherIcons.logOut,
+        'color': 0xffFF722C,
+        'navigation': '',
+      },
+    ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('UserSettingsView'),
-        centerTitle: true,
+        leading: Padding(
+          padding: REdgeInsets.only(left: 16),
+          child: Container(
+            height: 40.h,
+            width: 40.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image:
+                    AssetImage('assets/images/acnoo_assets/profile_image.jpg'),
+              ),
+            ),
+          ),
+        ),
+        titleSpacing: 16.w,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Shaidul Store',
+              style: AcnooTextStyle.kHeadingText
+                  .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
+            ),
+            Text(
+              'Free plan',
+              style: AcnooTextStyle.kSubtitleText,
+            )
+          ],
+        ),
       ),
-      body: const Center(
-        child: Text(
-          'UserSettingsView is working',
-          style: TextStyle(fontSize: 20),
+      body: AcnooScaffoldContainer(
+        child: ListView(
+          padding: REdgeInsets.symmetric(vertical: 16),
+          children: [
+            //Nav Items
+            ...settingsItems.map(
+              (navItem) => ListTile(
+                leading: CircleAvatar(
+                  foregroundColor: Color(navItem['color']),
+                  backgroundColor: Color(navItem['color']).withOpacity(0.10),
+                  radius: (36 / 2),
+                  child: Icon(navItem['icon'], size: 22.spMax),
+                ),
+                title: Text(
+                  navItem['title'],
+                  style:
+                      AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
+                ),
+                trailing: switch (navItem['title']) {
+                  'Dark Theme' => AcnooSwitch.small(
+                      value: false,
+                      onChanged: (value) {},
+                    ),
+                  _ => Icon(UniconsLine.angle_right)
+                },
+              ),
+            ),
+
+            //Copyright
+            Padding(
+              padding: REdgeInsets.all(24),
+              child: Text(
+                'Acnoo POS V-1.0',
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 14.spMax,
+                  color: AcnooAppColors.k03,
+                ),
+              ),
+            )
+          ],
         ),
       ),
     );
