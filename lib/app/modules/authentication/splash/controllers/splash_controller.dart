@@ -7,7 +7,7 @@ class SplashController extends GetxController
   late AnimationController _animationController;
   late Animation<double> animation;
 
-  final box = GetStorage();
+  final GetStorage box = GetStorage();
 
   //Splash Function {can be check if user is logged in or not via conditions}
   void _splash() async {
@@ -36,6 +36,8 @@ class SplashController extends GetxController
     );
     _animationController.forward();
     _splash();
+
+    box.write('hasStore', false);
   }
 
   @override

@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
+import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -106,12 +108,12 @@ import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
+import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
+import '../modules/user_settings/packages/your_package/views/your_package_view.dart';
 import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_binding.dart';
 import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
 import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
-import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
-import '../modules/user_settings/packages/your_package/views/your_package_view.dart';
 
 part 'app_routes.dart';
 
@@ -407,6 +409,11 @@ class AppPages {
       name: _Paths.YOUR_PACKAGE,
       page: () => const YourPackageView(),
       binding: YourPackageBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_STORE,
+      page: () => const AddNewStoreView(),
+      binding: AddNewStoreBinding(),
     ),
   ];
 }

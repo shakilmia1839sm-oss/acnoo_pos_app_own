@@ -59,6 +59,7 @@ abstract class Routes {
   static const MY_PROFILE = _Paths.MY_PROFILE;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const YOUR_PACKAGE = _Paths.YOUR_PACKAGE;
+  static const ADD_NEW_STORE = _Paths.ADD_NEW_STORE;
 }
 
 abstract class _Paths {
@@ -119,4 +120,5 @@ abstract class _Paths {
   static const MY_PROFILE = '/my-profile';
   static const EDIT_PROFILE = '/edit-profile';
   static const YOUR_PACKAGE = '/your-package';
+  static const ADD_NEW_STORE = '/add-new-store';
 }

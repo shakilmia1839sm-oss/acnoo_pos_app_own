@@ -1,23 +1,16 @@
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 class OnlineStoreController extends GetxController {
-  //TODO: Implement OnlineStoreController
+  final GetStorage box = GetStorage();
 
-  final count = 0.obs;
+  //For Demo Store
+  RxBool hasStore = RxBool(false);
+
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
+    hasStore.value = await box.read('hasStore') ?? false;
+    print(hasStore);
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }

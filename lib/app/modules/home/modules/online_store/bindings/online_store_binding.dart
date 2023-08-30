@@ -5,8 +5,6 @@ import '../controllers/online_store_controller.dart';
 class OnlineStoreBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<OnlineStoreController>(
-      () => OnlineStoreController(),
-    );
+    Get.put<OnlineStoreController>(OnlineStoreController());
   }
 }
