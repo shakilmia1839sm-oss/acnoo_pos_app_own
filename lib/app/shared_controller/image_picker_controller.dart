@@ -5,7 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AcnooImagePickerController extends GetxController {
-  final box = GetStorage();
+  final GetStorage box = GetStorage();
 
   Rx<File?> selectedImage = Rx<File?>(null);
 
@@ -17,7 +17,7 @@ class AcnooImagePickerController extends GetxController {
         await imagePicker.pickImage(source: ImageSource.gallery);
     if (pickedImage != null) {
       selectedImage.value = File(pickedImage.path);
-      return selectedImage.value;
+      return File(pickedImage.path);
     }
     return null;
   }
@@ -29,7 +29,7 @@ class AcnooImagePickerController extends GetxController {
     final pickedImage = await imagePicker.pickImage(source: ImageSource.camera);
     if (pickedImage != null) {
       selectedImage.value = File(pickedImage.path);
-      return selectedImage.value;
+      return File(pickedImage.path);
     }
     return null;
   }

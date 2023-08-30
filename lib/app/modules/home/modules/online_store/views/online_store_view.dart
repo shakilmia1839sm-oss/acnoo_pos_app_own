@@ -11,20 +11,17 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
   const OnlineStoreView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OnlineStoreController>(
-      init: OnlineStoreController(),
-      builder: (controller) {
-        return Scaffold(
-          appBar: AppBar(
-            leading: SizedBox(),
-            leadingWidth: 24.w,
-            title: Text('Online Store'),
-          ),
-          body: AcnooScaffoldContainer(
-            child: !controller.hasStore.value ? EmptyOnlineStore() : Column(),
-          ),
-        );
-      },
+    return Obx(
+      () => Scaffold(
+        appBar: AppBar(
+          leading: SizedBox(),
+          leadingWidth: 24.w,
+          title: Text('Online Store'),
+        ),
+        body: AcnooScaffoldContainer(
+          child: !controller.hasStore.value ? EmptyOnlineStore() : Column(),
+        ),
+      ),
     );
   }
 }
@@ -43,7 +40,8 @@ class EmptyOnlineStore extends StatelessWidget {
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(
-                    'assets/images/acnoo_assets/empty_online_store.png'),
+                  'assets/images/acnoo_assets/empty_online_store.png',
+                ),
               ),
             ),
           ),
