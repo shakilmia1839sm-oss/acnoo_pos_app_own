@@ -1,10 +1,13 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import '../../../../../shared_controller/image_picker_controller.dart';
+
 class OnlineStoreController extends GetxController {
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   final imagePickerController = Get.put(AcnooImagePickerController());
   final GetStorage box = GetStorage();
 
@@ -27,6 +30,17 @@ class OnlineStoreController extends GetxController {
     'Last Month',
   ];
   RxString selectedFilterFrequency = ''.obs;
+
+  //Drawer Settings
+  Map<String, Map<String, RxBool>> drawerSettings = {
+    'Store Settings': {
+      "Accept Online Orders": true.obs,
+      "Delivery Charges": true.obs,
+      "Tax": true.obs,
+      "Item Discount": false.obs,
+      "In Stock": false.obs,
+    },
+  };
 
   //For Demo Store
   RxBool hasStore = RxBool(false);

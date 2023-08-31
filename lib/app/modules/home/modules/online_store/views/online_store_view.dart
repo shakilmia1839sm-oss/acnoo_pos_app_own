@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/modules/home/modules/online_store/widgets/online_store_drawer_settings.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +10,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../online_store/widgets/online_store_product_card.dart';
 import '../controllers/online_store_controller.dart';
 
 class OnlineStoreView extends GetView<OnlineStoreController> {
@@ -26,6 +28,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
 
     return Obx(
       () => Scaffold(
+        key: controller.scaffoldKey,
         appBar: AppBar(
           leading: SizedBox(),
           leadingWidth: 24.w,
@@ -33,7 +36,8 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
           actions: [
             controller.hasStore.value
                 ? InkResponse(
-                    onTap: () => print('object'),
+                    onTap: () =>
+                        controller.scaffoldKey.currentState?.openEndDrawer(),
                     child: Container(
                       height: 40.h,
                       width: 40.h,
@@ -50,6 +54,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                 : SizedBox(),
           ],
         ),
+        endDrawer: OnlineStoreDrawerSettings(),
         body: AcnooScaffoldContainer(
           child: !controller.hasStore.value
               ? EmptyOnlineStore()
@@ -354,6 +359,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
 
                       //Manage Order Button
                       InkWell(
+                        onTap: () => Get.toNamed('/manage-store-order'),
                         child: Container(
                           padding: REdgeInsets.symmetric(
                               horizontal: 16, vertical: 12),

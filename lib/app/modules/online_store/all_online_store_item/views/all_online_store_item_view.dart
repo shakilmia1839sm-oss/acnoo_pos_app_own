@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../widgets/constants.dart';
+import '../../widgets/online_store_product_card.dart';
 import '../controllers/all_online_store_item_controller.dart';
 
 class AllOnlineStoreItemView extends GetView<AllOnlineStoreItemController> {

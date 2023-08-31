@@ -61,6 +61,7 @@ abstract class Routes {
   static const YOUR_PACKAGE = _Paths.YOUR_PACKAGE;
   static const ADD_NEW_STORE = _Paths.ADD_NEW_STORE;
   static const ALL_ONLINE_STORE_ITEM = _Paths.ALL_ONLINE_STORE_ITEM;
+  static const MANAGE_STORE_ORDER = _Paths.MANAGE_STORE_ORDER;
 }
 
 abstract class _Paths {
@@ -123,4 +124,5 @@ abstract class _Paths {
   static const YOUR_PACKAGE = '/your-package';
   static const ADD_NEW_STORE = '/add-new-store';
   static const ALL_ONLINE_STORE_ITEM = '/all-online-store-item';
+  static const MANAGE_STORE_ORDER = '/manage-store-order';
 }
