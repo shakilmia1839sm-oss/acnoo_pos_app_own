@@ -74,12 +74,14 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/online_store/manage_store_order/bindings/manage_store_order_binding.dart';
-import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
 import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
 import '../modules/online_store/all_online_store_item/views/all_online_store_item_view.dart';
+import '../modules/online_store/manage_store_order/bindings/manage_store_order_binding.dart';
+import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
+import '../modules/order_details/bindings/order_details_binding.dart';
+import '../modules/order_details/views/order_details_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
@@ -428,6 +430,11 @@ class AppPages {
       name: _Paths.MANAGE_STORE_ORDER,
       page: () => const ManageStoreOrderView(),
       binding: ManageStoreOrderBinding(),
+    ),
+    GetPage(
+      name: _Paths.ORDER_DETAILS,
+      page: () => const OrderDetailsView(),
+      binding: OrderDetailsBinding(),
     ),
   ];
 }
