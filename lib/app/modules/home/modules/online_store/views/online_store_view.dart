@@ -400,7 +400,9 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                                 fontSize: 14.spMax,
                                 color: AcnooAppColors.kParagraphColor,
                               ),
-                              recognizer: TapGestureRecognizer()..onTap = () {},
+                              recognizer: TapGestureRecognizer()
+                                ..onTap =
+                                    () => Get.toNamed('/all-online-store-item'),
                             ),
                           )
                         ],
