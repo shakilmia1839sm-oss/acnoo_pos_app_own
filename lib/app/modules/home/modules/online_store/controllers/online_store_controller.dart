@@ -1,8 +1,32 @@
+import 'dart:io';
+
+import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 class OnlineStoreController extends GetxController {
+  final imagePickerController = Get.put(AcnooImagePickerController());
   final GetStorage box = GetStorage();
+
+  Rx<File?> businessLogo = Rx<File?>(null);
+  void handleBusinessLogoUpdate(
+      {required bool isCamera, required Rx<File?> fileImage}) async {
+    File? image = await (isCamera
+        ? imagePickerController.cameraImage()
+        : imagePickerController.galleryImage());
+
+    if (image != null) {
+      fileImage.value = image;
+    }
+    update();
+  }
+
+  List<String> filterFrequency = [
+    'Today',
+    'Yesterday',
+    'Last Month',
+  ];
+  RxString selectedFilterFrequency = ''.obs;
 
   //For Demo Store
   RxBool hasStore = RxBool(false);
@@ -11,6 +35,6 @@ class OnlineStoreController extends GetxController {
   void onInit() async {
     super.onInit();
     hasStore.value = await box.read('hasStore') ?? false;
-    print(hasStore);
+    selectedFilterFrequency.value = filterFrequency.first;
   }
 }

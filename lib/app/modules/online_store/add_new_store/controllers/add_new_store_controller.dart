@@ -22,7 +22,6 @@ class AddNewStoreController extends GetxController {
     if (image != null) {
       fileImage.value = image;
     }
-    update();
   }
 
   void handleSave() async {
