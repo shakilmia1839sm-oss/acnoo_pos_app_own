@@ -21,7 +21,7 @@ class SplashController extends GetxController
   }
 
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
     //Splash Animation
     _animationController = AnimationController(
@@ -37,7 +37,8 @@ class SplashController extends GetxController
     _animationController.forward();
     _splash();
 
-    box.write('hasStore', false);
+    await box.write('hasStore', false);
+    await box.write('isVerified', false);
   }
 
   @override

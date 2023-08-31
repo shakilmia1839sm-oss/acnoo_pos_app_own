@@ -7,7 +7,7 @@ import '../../../../widgets/common_widgets.dart';
 
 class SendSmsController extends GetxController {
   final GetStorage box = GetStorage();
-  RxBool isVerified = RxBool(false);
+  RxBool isVerified = false.obs;
 
   final TextEditingController phoneController = TextEditingController();
   final RxList<AcnooDemoCustomer> customerList =
@@ -54,6 +54,5 @@ class SendSmsController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
-    isVerified.value = await box.read('isVerified') ?? false;
   }
 }

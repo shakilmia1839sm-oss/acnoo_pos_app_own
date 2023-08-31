@@ -65,6 +65,8 @@ import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/dashboard/send_sms/bindings/send_sms_binding.dart';
 import '../modules/dashboard/send_sms/modules/id_verification/bindings/id_verification_binding.dart';
 import '../modules/dashboard/send_sms/modules/id_verification/views/id_verification_view.dart';
+import '../modules/dashboard/send_sms/modules/scan_id/bindings/scan_id_binding.dart';
+import '../modules/dashboard/send_sms/modules/scan_id/views/scan_id_view.dart';
 import '../modules/dashboard/send_sms/views/send_sms_view.dart';
 import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
@@ -116,8 +118,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/dashboard/send_sms/modules/scan_id/bindings/scan_id_binding.dart';
-import '../modules/dashboard/send_sms/modules/scan_id/views/scan_id_view.dart';
+import '../modules/dashboard/send_sms/modules/review_id_info/bindings/review_id_info_binding.dart';
+import '../modules/dashboard/send_sms/modules/review_id_info/views/review_id_info_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
@@ -456,6 +458,11 @@ class AppPages {
       name: _Paths.SCAN_ID,
       page: () => const ScanIdView(),
       binding: ScanIdBinding(),
+    ),
+    GetPage(
+      name: _Paths.REVIEW_ID_INFO,
+      page: () => const ReviewIdInfoView(),
+      binding: ReviewIdInfoBinding(),
     ),
   ];
 }

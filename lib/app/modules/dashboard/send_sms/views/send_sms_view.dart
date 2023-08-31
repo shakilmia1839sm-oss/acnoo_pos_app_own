@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
-// SendSmsView
+
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/send_sms_controller.dart';
@@ -15,77 +15,81 @@ class SendSmsView extends GetView<SendSmsController> {
   const SendSmsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Obx(() => !controller.isVerified.value
-        ? Scaffold(
-            appBar: AppBar(),
-            body: AcnooScaffoldContainer(
-                child: Padding(
-              padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
-              child: IDVerifyView(),
-            )),
-          )
-        : Scaffold(
-            appBar: AppBar(
-              leadingWidth: 135.w,
-              leading: Row(
-                children: [
-                  IconButton(
-                      onPressed: () => Get.back(),
-                      icon: Icon(Icons.arrow_back)),
-                  Text('SMS',
-                      style:
-                          AcnooTextStyle.kHeadingText.copyWith(fontSize: 18.sp))
-                ],
-              ),
-              actions: [
-                Row(
+    return Obx(
+      () => Scaffold(
+        appBar: controller.isVerified.value
+            ? AppBar()
+            : AppBar(
+                leadingWidth: 135.w,
+                leading: Row(
                   children: [
-                    Container(
-                      height: 35.h,
-                      width: 111.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: AcnooAppColors.kWhite.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(55),
-                        border: Border.all(color: AcnooAppColors.kWhite),
-                      ),
-                      child: Obx(() => Text(
-                            'SMS Left: ${controller.smsLeft}',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.sp,
-                              color: AcnooAppColors.kWhite,
-                            ),
-                          )),
+                    IconButton(
+                      onPressed: () => Get.back(),
+                      icon: Icon(Icons.arrow_back),
                     ),
-                    ConstrainedBox(constraints: BoxConstraints(minWidth: 55.w)),
-                    Center(
-                      child: Padding(
-                        padding: REdgeInsets.only(right: 24),
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
-                              WidgetSpan(
-                                  child: Icon(Icons.history, size: 20.sp)),
-                              TextSpan(
-                                // recognizer: TapGestureRecognizer()
-                                //   ..onTap =
-                                //       () => Get.toNamed(Routes.SMS_HISTORY),
-                                text: " History",
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 14.sp,
-                                  color: AcnooAppColors.kWhite,
-                                ),
+                    Text(
+                      'SMS',
+                      style:
+                          AcnooTextStyle.kHeadingText.copyWith(fontSize: 18.sp),
+                    )
+                  ],
+                ),
+                actions: [
+                  Row(
+                    children: [
+                      Container(
+                        height: 35.h,
+                        width: 111.w,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: AcnooAppColors.kWhite.withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(55),
+                          border: Border.all(color: AcnooAppColors.kWhite),
+                        ),
+                        child: Obx(() => Text(
+                              'SMS Left: ${controller.smsLeft}',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.sp,
+                                color: AcnooAppColors.kWhite,
                               ),
-                            ],
+                            )),
+                      ),
+                      ConstrainedBox(
+                          constraints: BoxConstraints(minWidth: 55.w)),
+                      Center(
+                        child: Padding(
+                          padding: REdgeInsets.only(right: 24),
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                WidgetSpan(
+                                    child: Icon(Icons.history, size: 20.sp)),
+                                TextSpan(
+                                  // recognizer: TapGestureRecognizer()
+                                  //   ..onTap =
+                                  //       () => Get.toNamed(Routes.SMS_HISTORY),
+                                  text: " History",
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 14.sp,
+                                    color: AcnooAppColors.kWhite,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            body: AcnooScaffoldContainer(
+                    ],
+                  ),
+                ],
+              ),
+        body: controller.isVerified.value
+            ? AcnooScaffoldContainer(
+                child: Padding(
+                padding: REdgeInsets.all(24),
+                child: IDVerifyView(),
+              ))
+            : AcnooScaffoldContainer(
                 topBar: Padding(
                   padding: REdgeInsets.only(top: 24, bottom: 16),
                   child: RSizedBox(
@@ -312,8 +316,10 @@ class SendSmsView extends GetView<SendSmsController> {
                       ),
                     ),
                   ],
-                )),
-          ));
+                ),
+              ),
+      ),
+    );
   }
 }
 
