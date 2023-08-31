@@ -81,7 +81,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "SMS",
       "color": Color(0xffFFF6ED),
-      "navigation": "/sms",
+      "navigation": "/send-sms",
       "image": "assets/images/grid_menu/grid_item13.png"
     },
     {

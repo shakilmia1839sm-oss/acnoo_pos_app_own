@@ -63,6 +63,9 @@ abstract class Routes {
   static const ALL_ONLINE_STORE_ITEM = _Paths.ALL_ONLINE_STORE_ITEM;
   static const MANAGE_STORE_ORDER = _Paths.MANAGE_STORE_ORDER;
   static const ORDER_DETAILS = _Paths.ORDER_DETAILS;
+  static const SEND_SMS = _Paths.SEND_SMS;
+  static const ID_VERIFICATION = _Paths.ID_VERIFICATION;
+  static const SCAN_ID = _Paths.SCAN_ID;
 }
 
 abstract class _Paths {
@@ -127,4 +130,7 @@ abstract class _Paths {
   static const ALL_ONLINE_STORE_ITEM = '/all-online-store-item';
   static const MANAGE_STORE_ORDER = '/manage-store-order';
   static const ORDER_DETAILS = '/order-details';
+  static const SEND_SMS = '/send-sms';
+  static const ID_VERIFICATION = '/id-verification';
+  static const SCAN_ID = '/scan-id';
 }
