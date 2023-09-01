@@ -1,23 +1,79 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
-class AddCategoryController extends GetxController {
-  //TODO: Implement AddCategoryController
+import '../../../controllers/category_list_controller.dart';
+import '../../../data/category_model.dart';
 
-  final count = 0.obs;
+class AddCategoryController extends GetxController {
+  late RxList<AcnooCategoryModel> categoryList;
+  final TextEditingController categoryNameController = TextEditingController();
+
+  late AcnooCategoryModel? editCategoryValue;
+  late bool isEditMode;
+
+  late Map<String, RxBool?> variationValues;
+
+  void handleAddingNewCategory() {
+    AcnooCategoryModel tempCategory = AcnooCategoryModel(
+      categoryName: categoryNameController.text,
+      hasSize: variationValues["Size"]!.value,
+      hasColor: variationValues["Color"]!.value,
+      hasWeight: variationValues["Weight"]!.value,
+      hasCapacity: variationValues["Capacity"]!.value,
+      hasType: variationValues["Type"]!.value,
+      hasWarranty: variationValues["Warranty"]!.value,
+      hasModel: variationValues["Model"]!.value,
+      hasLowStock: variationValues["LowStock"]!.value,
+      hasExpireDate: variationValues["ExpireDate"]!.value,
+    );
+
+    categoryList.add(tempCategory);
+
+    Get.find<CategoryListController>().update();
+  }
+
+  void handleUpdate({required AcnooCategoryModel oldValue}) {
+    int index = categoryList.indexWhere((category) => category == oldValue);
+    AcnooCategoryModel newValue = AcnooCategoryModel(
+      categoryName: categoryNameController.text,
+      hasSize: variationValues["Size"]!.value,
+      hasColor: variationValues["Color"]!.value,
+      hasWeight: variationValues["Weight"]!.value,
+      hasCapacity: variationValues["Capacity"]!.value,
+      hasType: variationValues["Type"]!.value,
+      hasWarranty: variationValues["Warranty"]!.value,
+      hasModel: variationValues["Model"]!.value,
+      hasLowStock: variationValues["LowStock"]!.value,
+      hasExpireDate: variationValues["ExpireDate"]!.value,
+    );
+
+    if (index != -1) {
+      categoryList[index] = newValue;
+      Get.find<CategoryListController>().update();
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
-  }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
+    isEditMode = Get.arguments['isEditMode'] ?? false;
+    editCategoryValue = isEditMode ? Get.arguments['editCategoryValue'] : null;
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
+    variationValues = {
+      "Size": editCategoryValue?.hasSize.obs ?? false.obs,
+      "Color": editCategoryValue?.hasColor.obs ?? false.obs,
+      "Weight": editCategoryValue?.hasWeight.obs ?? false.obs,
+      "Capacity": editCategoryValue?.hasCapacity.obs ?? false.obs,
+      "Type": editCategoryValue?.hasType.obs ?? false.obs,
+      "Warranty": editCategoryValue?.hasWarranty.obs ?? false.obs,
+      "Model": editCategoryValue?.hasModel.obs ?? false.obs,
+      "LowStock": editCategoryValue?.hasLowStock.obs ?? false.obs,
+      "ExpireDate": editCategoryValue?.hasExpireDate.obs ?? false.obs,
+    };
+    categoryNameController.text =
+        isEditMode ? (editCategoryValue?.categoryName ?? '') : '';
 
-  void increment() => count.value++;
+    categoryList = Get.find<CategoryListController>().categoryList;
+  }
 }

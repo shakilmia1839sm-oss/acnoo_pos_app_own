@@ -22,4 +22,19 @@ class AcnooCategoryModel {
     this.hasLowStock = false,
     this.hasExpireDate = false,
   });
+
+  factory AcnooCategoryModel.fromJson(Map<String, dynamic> json) {
+    return AcnooCategoryModel(
+      categoryName: json['categoryName'],
+      hasSize: json['hasSize'] ?? false,
+      hasColor: json['hasColor'] ?? false,
+      hasWeight: json['hasWeight'] ?? false,
+      hasCapacity: json['hasCapacity'] ?? false,
+      hasType: json['hasType'] ?? false,
+      hasWarranty: json['hasWarranty'] ?? false,
+      hasModel: json['hasModel'] ?? false,
+      hasLowStock: json['hasLowStock'] ?? false,
+      hasExpireDate: json['hasExpireDate'] ?? false,
+    );
+  }
 }
