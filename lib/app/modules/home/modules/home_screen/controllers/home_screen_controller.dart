@@ -87,7 +87,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "Income",
       "color": Color(0xffFFF3FB),
-      "navigation": "/income",
+      "navigation": "/income-list",
       "image": "assets/images/grid_menu/grid_item14.png"
     },
     {

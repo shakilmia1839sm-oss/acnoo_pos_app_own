@@ -14,10 +14,16 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/dashboard/income_list/modules/create_income/bindings/create_income_binding.dart';
+import '../modules/dashboard/income_list/modules/create_income/views/create_income_view.dart';
 import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
 import '../modules/dashboard/due/due_list/views/due_list_view.dart';
+import '../modules/dashboard/income_list/bindings/income_list_binding.dart';
+import '../modules/dashboard/income_list/modules/create_income_category/bindings/create_income_category_binding.dart';
+import '../modules/dashboard/income_list/modules/create_income_category/views/create_income_category_view.dart';
+import '../modules/dashboard/income_list/views/income_list_view.dart';
 import '../modules/dashboard/ledger/ledger_details/bindings/ledger_details_binding.dart';
 import '../modules/dashboard/ledger/ledger_details/views/ledger_details_view.dart';
 import '../modules/dashboard/ledger/ledger_list/bindings/ledger_list_binding.dart';
@@ -50,6 +56,8 @@ import '../modules/dashboard/product/unit_list/bindings/unit_list_binding.dart';
 import '../modules/dashboard/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
 import '../modules/dashboard/product/unit_list/modules/add_unit/views/add_unit_view.dart';
 import '../modules/dashboard/product/unit_list/views/unit_list_view.dart';
+import '../modules/dashboard/product_warranty/bindings/product_warranty_binding.dart';
+import '../modules/dashboard/product_warranty/views/product_warranty_view.dart';
 import '../modules/dashboard/purchase/add_purchase/bindings/add_purchase_binding.dart';
 import '../modules/dashboard/purchase/add_purchase/views/add_purchase_view.dart';
 import '../modules/dashboard/purchase/purchase_list/bindings/purchase_list_binding.dart';
@@ -96,8 +104,6 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
-import '../modules/dashboard/product_warranty/bindings/product_warranty_binding.dart';
-import '../modules/dashboard/product_warranty/views/product_warranty_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
@@ -491,6 +497,21 @@ class AppPages {
       name: _Paths.PRODUCT_WARRANTY,
       page: () => const ProductWarrantyView(),
       binding: ProductWarrantyBinding(),
+    ),
+    GetPage(
+      name: _Paths.INCOME_LIST,
+      page: () => const IncomeListView(),
+      binding: IncomeListBinding(),
+    ),
+    GetPage(
+      name: _Paths.CREATE_INCOME_CATEGORY,
+      page: () => const CreateIncomeCategoryView(),
+      binding: CreateIncomeCategoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.CREATE_INCOME,
+      page: () => const CreateIncomeView(),
+      binding: CreateIncomeBinding(),
     ),
   ];
 }

@@ -71,6 +71,9 @@ abstract class Routes {
   static const SMS_HISTORY = _Paths.SMS_HISTORY;
   static const CONFIRM_PAYMENT = _Paths.CONFIRM_PAYMENT;
   static const PRODUCT_WARRANTY = _Paths.PRODUCT_WARRANTY;
+  static const INCOME_LIST = _Paths.INCOME_LIST;
+  static const CREATE_INCOME_CATEGORY = _Paths.CREATE_INCOME_CATEGORY;
+  static const CREATE_INCOME = _Paths.CREATE_INCOME;
 }
 
 abstract class _Paths {
@@ -143,4 +146,7 @@ abstract class _Paths {
   static const SMS_HISTORY = '/sms-history';
   static const CONFIRM_PAYMENT = '/confirm-payment';
   static const PRODUCT_WARRANTY = '/product-warranty';
+  static const INCOME_LIST = '/income-list';
+  static const CREATE_INCOME_CATEGORY = '/create-income-category';
+  static const CREATE_INCOME = '/create-income';
 }
