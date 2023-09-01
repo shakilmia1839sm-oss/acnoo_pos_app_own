@@ -74,6 +74,9 @@ abstract class Routes {
   static const INCOME_LIST = _Paths.INCOME_LIST;
   static const CREATE_INCOME_CATEGORY = _Paths.CREATE_INCOME_CATEGORY;
   static const CREATE_INCOME = _Paths.CREATE_INCOME;
+  static const EXPENSE_LIST = _Paths.EXPENSE_LIST;
+  static const CREATE_EXPENSE = _Paths.CREATE_EXPENSE;
+  static const CREATE_EXPENSE_CATEGORY = _Paths.CREATE_EXPENSE_CATEGORY;
 }
 
 abstract class _Paths {
@@ -149,4 +152,7 @@ abstract class _Paths {
   static const INCOME_LIST = '/income-list';
   static const CREATE_INCOME_CATEGORY = '/create-income-category';
   static const CREATE_INCOME = '/create-income';
+  static const EXPENSE_LIST = '/expense-list';
+  static const CREATE_EXPENSE = '/create-expense';
+  static const CREATE_EXPENSE_CATEGORY = '/create-expense-category';
 }

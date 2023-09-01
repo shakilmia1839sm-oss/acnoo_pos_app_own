@@ -14,13 +14,17 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/dashboard/income_list/modules/create_income/bindings/create_income_binding.dart';
-import '../modules/dashboard/income_list/modules/create_income/views/create_income_view.dart';
+import '../modules/dashboard/expense_list/modules/create_expense/bindings/create_expense_binding.dart';
+import '../modules/dashboard/expense_list/modules/create_expense/views/create_expense_view.dart';
+import '../modules/dashboard/expense_list/modules/create_expense_category/bindings/create_expense_category_binding.dart';
+import '../modules/dashboard/expense_list/modules/create_expense_category/views/create_expense_category_view.dart';
 import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
 import '../modules/dashboard/due/due_list/views/due_list_view.dart';
 import '../modules/dashboard/income_list/bindings/income_list_binding.dart';
+import '../modules/dashboard/income_list/modules/create_income/bindings/create_income_binding.dart';
+import '../modules/dashboard/income_list/modules/create_income/views/create_income_view.dart';
 import '../modules/dashboard/income_list/modules/create_income_category/bindings/create_income_category_binding.dart';
 import '../modules/dashboard/income_list/modules/create_income_category/views/create_income_category_view.dart';
 import '../modules/dashboard/income_list/views/income_list_view.dart';
@@ -86,6 +90,8 @@ import '../modules/dashboard/send_sms/modules/sms_history/views/sms_history_view
 import '../modules/dashboard/send_sms/views/send_sms_view.dart';
 import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
+import '../modules/dashboard/expense_list/bindings/expense_list_binding.dart';
+import '../modules/dashboard/expense_list/views/expense_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -512,6 +518,21 @@ class AppPages {
       name: _Paths.CREATE_INCOME,
       page: () => const CreateIncomeView(),
       binding: CreateIncomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.EXPENSE_LIST,
+      page: () => const ExpenseListView(),
+      binding: ExpenseListBinding(),
+    ),
+    GetPage(
+      name: _Paths.CREATE_EXPENSE,
+      page: () => const CreateExpenseView(),
+      binding: CreateExpenseBinding(),
+    ),
+    GetPage(
+      name: _Paths.CREATE_EXPENSE_CATEGORY,
+      page: () => const CreateExpenseCategoryView(),
+      binding: CreateExpenseCategoryBinding(),
     ),
   ];
 }
