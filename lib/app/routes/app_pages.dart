@@ -14,6 +14,8 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/dashboard/send_sms/modules/confirm_payment/bindings/confirm_payment_binding.dart';
+import '../modules/dashboard/send_sms/modules/confirm_payment/views/confirm_payment_view.dart';
 import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
@@ -63,10 +65,16 @@ import '../modules/dashboard/sales/received_loan/views/received_loan_view.dart';
 import '../modules/dashboard/sales/sales_list/bindings/sales_list_binding.dart';
 import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/dashboard/send_sms/bindings/send_sms_binding.dart';
+import '../modules/dashboard/send_sms/modules/buy_sms/bindings/buy_sms_binding.dart';
+import '../modules/dashboard/send_sms/modules/buy_sms/views/buy_sms_view.dart';
 import '../modules/dashboard/send_sms/modules/id_verification/bindings/id_verification_binding.dart';
 import '../modules/dashboard/send_sms/modules/id_verification/views/id_verification_view.dart';
+import '../modules/dashboard/send_sms/modules/review_id_info/bindings/review_id_info_binding.dart';
+import '../modules/dashboard/send_sms/modules/review_id_info/views/review_id_info_view.dart';
 import '../modules/dashboard/send_sms/modules/scan_id/bindings/scan_id_binding.dart';
 import '../modules/dashboard/send_sms/modules/scan_id/views/scan_id_view.dart';
+import '../modules/dashboard/send_sms/modules/sms_history/bindings/sms_history_binding.dart';
+import '../modules/dashboard/send_sms/modules/sms_history/views/sms_history_view.dart';
 import '../modules/dashboard/send_sms/views/send_sms_view.dart';
 import '../modules/dashboard/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/dashboard/stock/stock_list/views/stock_list_view.dart';
@@ -118,8 +126,6 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/dashboard/send_sms/modules/review_id_info/bindings/review_id_info_binding.dart';
-import '../modules/dashboard/send_sms/modules/review_id_info/views/review_id_info_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
@@ -463,6 +469,21 @@ class AppPages {
       name: _Paths.REVIEW_ID_INFO,
       page: () => const ReviewIdInfoView(),
       binding: ReviewIdInfoBinding(),
+    ),
+    GetPage(
+      name: _Paths.BUY_SMS,
+      page: () => const BuySmsView(),
+      binding: BuySmsBinding(),
+    ),
+    GetPage(
+      name: _Paths.SMS_HISTORY,
+      page: () => const SmsHistoryView(),
+      binding: SmsHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.CONFIRM_PAYMENT,
+      page: () => const ConfirmPaymentView(),
+      binding: ConfirmPaymentBinding(),
     ),
   ];
 }

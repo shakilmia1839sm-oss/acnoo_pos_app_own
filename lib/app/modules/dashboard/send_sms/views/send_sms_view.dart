@@ -181,8 +181,8 @@ class SendSmsView extends GetView<SendSmsController> {
                                     fontSize: 14.sp,
                                     color: const Color(0xffEB5757),
                                     decoration: TextDecoration.underline),
-                                // recognizer: TapGestureRecognizer()
-                                //   ..onTap = () => Get.toNamed(Routes.BUY_SMS),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () => Get.toNamed('/buy-sms'),
                               )
                             ],
                           ),
@@ -283,7 +283,7 @@ class SendSmsView extends GetView<SendSmsController> {
                               ),
                             ),
                             InkWell(
-                              // onTap: () => Get.toNamed(Routes.BUY_SMS),
+                              onTap: () => Get.toNamed('/buy-sms'),
                               child: Container(
                                 padding: REdgeInsets.symmetric(horizontal: 14),
                                 alignment: Alignment.center,

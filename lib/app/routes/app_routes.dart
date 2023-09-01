@@ -67,6 +67,9 @@ abstract class Routes {
   static const ID_VERIFICATION = _Paths.ID_VERIFICATION;
   static const SCAN_ID = _Paths.SCAN_ID;
   static const REVIEW_ID_INFO = _Paths.REVIEW_ID_INFO;
+  static const BUY_SMS = _Paths.BUY_SMS;
+  static const SMS_HISTORY = _Paths.SMS_HISTORY;
+  static const CONFIRM_PAYMENT = _Paths.CONFIRM_PAYMENT;
 }
 
 abstract class _Paths {
@@ -135,4 +138,7 @@ abstract class _Paths {
   static const ID_VERIFICATION = '/id-verification';
   static const SCAN_ID = '/scan-id';
   static const REVIEW_ID_INFO = '/review-id-info';
+  static const BUY_SMS = '/buy-sms';
+  static const SMS_HISTORY = '/sms-history';
+  static const CONFIRM_PAYMENT = '/confirm-payment';
 }
