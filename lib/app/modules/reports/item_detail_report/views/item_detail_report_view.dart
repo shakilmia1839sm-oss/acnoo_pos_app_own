@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/modules/dashboard/product/product_list/widgets/product_card.dart';
+import 'package:electronics_pos/app/modules/quick_access/product/product_list/widgets/product_card.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';

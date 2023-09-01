@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/modules/dashboard/parties/party_details/widgets/transaction_info.dart';
+import 'package:electronics_pos/app/modules/quick_access/parties/party_details/widgets/transaction_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';

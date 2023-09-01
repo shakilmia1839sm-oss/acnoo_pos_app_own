@@ -9,7 +9,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
-import '../../../dashboard/parties/party_details/widgets/transaction_info.dart';
+import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/return_sales_report_controller.dart';
 
 class ReturnSalesReportView extends GetView<ReturnSalesReportController> {

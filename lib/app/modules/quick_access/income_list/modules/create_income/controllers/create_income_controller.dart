@@ -1,4 +1,4 @@
-import 'package:electronics_pos/app/modules/dashboard/income_list/controllers/income_list_controller.dart';
+import 'package:electronics_pos/app/modules/quick_access/income_list/controllers/income_list_controller.dart';
 import 'package:get/get.dart';
 
 class CreateIncomeController extends GetxController {

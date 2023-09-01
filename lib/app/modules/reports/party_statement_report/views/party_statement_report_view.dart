@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
-import '../../../dashboard/parties/party_details/widgets/transaction_info.dart';
+import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/party_statement_report_controller.dart';
 
 class PartyStatementReportView extends GetView<PartyStatementReportController> {

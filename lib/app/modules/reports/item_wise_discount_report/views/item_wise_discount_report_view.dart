@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
-import '../../../dashboard/product/product_list/widgets/product_card.dart';
+import '../../../quick_access/product/product_list/widgets/product_card.dart';
 import '../controllers/item_wise_discount_report_controller.dart';
 
 class ItemWiseDiscountReportView
