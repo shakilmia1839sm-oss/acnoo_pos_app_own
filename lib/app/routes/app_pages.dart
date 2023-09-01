@@ -14,8 +14,6 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/dashboard/send_sms/modules/confirm_payment/bindings/confirm_payment_binding.dart';
-import '../modules/dashboard/send_sms/modules/confirm_payment/views/confirm_payment_view.dart';
 import '../modules/dashboard/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/dashboard/due/due_collection/views/due_collection_view.dart';
 import '../modules/dashboard/due/due_list/bindings/due_list_binding.dart';
@@ -67,6 +65,8 @@ import '../modules/dashboard/sales/sales_list/views/sales_list_view.dart';
 import '../modules/dashboard/send_sms/bindings/send_sms_binding.dart';
 import '../modules/dashboard/send_sms/modules/buy_sms/bindings/buy_sms_binding.dart';
 import '../modules/dashboard/send_sms/modules/buy_sms/views/buy_sms_view.dart';
+import '../modules/dashboard/send_sms/modules/confirm_payment/bindings/confirm_payment_binding.dart';
+import '../modules/dashboard/send_sms/modules/confirm_payment/views/confirm_payment_view.dart';
 import '../modules/dashboard/send_sms/modules/id_verification/bindings/id_verification_binding.dart';
 import '../modules/dashboard/send_sms/modules/id_verification/views/id_verification_view.dart';
 import '../modules/dashboard/send_sms/modules/review_id_info/bindings/review_id_info_binding.dart';
@@ -96,6 +96,8 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
+import '../modules/dashboard/product_warranty/bindings/product_warranty_binding.dart';
+import '../modules/dashboard/product_warranty/views/product_warranty_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
@@ -484,6 +486,11 @@ class AppPages {
       name: _Paths.CONFIRM_PAYMENT,
       page: () => const ConfirmPaymentView(),
       binding: ConfirmPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_WARRANTY,
+      page: () => const ProductWarrantyView(),
+      binding: ProductWarrantyBinding(),
     ),
   ];
 }

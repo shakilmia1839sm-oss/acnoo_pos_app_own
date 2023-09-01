@@ -70,6 +70,7 @@ abstract class Routes {
   static const BUY_SMS = _Paths.BUY_SMS;
   static const SMS_HISTORY = _Paths.SMS_HISTORY;
   static const CONFIRM_PAYMENT = _Paths.CONFIRM_PAYMENT;
+  static const PRODUCT_WARRANTY = _Paths.PRODUCT_WARRANTY;
 }
 
 abstract class _Paths {
@@ -141,4 +142,5 @@ abstract class _Paths {
   static const BUY_SMS = '/buy-sms';
   static const SMS_HISTORY = '/sms-history';
   static const CONFIRM_PAYMENT = '/confirm-payment';
+  static const PRODUCT_WARRANTY = '/product-warranty';
 }

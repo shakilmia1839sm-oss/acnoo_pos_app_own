@@ -75,7 +75,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "Warranty",
       "color": Color(0xffFFF6ED),
-      "navigation": "/warranty",
+      "navigation": "/product-warranty",
       "image": "assets/images/grid_menu/grid_item12.png"
     },
     {
