@@ -101,9 +101,8 @@ class StockTab extends StatelessWidget {
                                 fontSize: 14.spMax,
                                 color: AcnooAppColors.kPrimary,
                               ),
-
-                              //TODO:Add Navigation later
-                              recognizer: TapGestureRecognizer()..onTap = () {},
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () => Get.toNamed('/unit-list'),
                             ),
                           )
                         ],

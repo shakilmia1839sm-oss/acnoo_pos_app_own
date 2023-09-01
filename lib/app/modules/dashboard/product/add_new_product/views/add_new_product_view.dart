@@ -224,7 +224,8 @@ class AddNewProductView extends GetView<AddNewProductController> {
 
                                           //TODO:Add Navigation later
                                           recognizer: TapGestureRecognizer()
-                                            ..onTap = () {},
+                                            ..onTap = () =>
+                                                Get.toNamed('/category-list'),
                                         ),
                                       )
                                     ],
@@ -332,10 +333,9 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                             fontSize: 14.spMax,
                                             color: AcnooAppColors.kPrimary,
                                           ),
-
-                                          //TODO:Add Navigation later
                                           recognizer: TapGestureRecognizer()
-                                            ..onTap = () {},
+                                            ..onTap = () =>
+                                                Get.toNamed('/brand-list'),
                                         ),
                                       )
                                     ],
