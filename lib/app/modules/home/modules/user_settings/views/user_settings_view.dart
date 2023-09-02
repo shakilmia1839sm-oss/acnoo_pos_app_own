@@ -61,7 +61,7 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'title': 'Support & Helpdesk',
         'icon': IconlyLight.chat,
         'color': 0xff5D1BEA,
-        'navigation': '',
+        'navigation': '/support-helpdesk',
       },
       {
         'title': 'Terms & Conditions',
