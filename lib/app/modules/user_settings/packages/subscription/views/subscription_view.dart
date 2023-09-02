@@ -110,76 +110,235 @@ class SubscriptionView extends GetView<SubscriptionController> {
               )
             ],
           ),
-          child: Padding(
-            padding: REdgeInsets.all(10),
-            child: Container(
-              clipBehavior: Clip.antiAlias,
-              width: 394,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: AcnooAppColors.kLine,
-                  strokeAlign: BorderSide.strokeAlignOutside,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: REdgeInsets.all(10),
+              child: Container(
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: AcnooAppColors.kLine,
+                    strokeAlign: BorderSide.strokeAlignOutside,
+                  ),
+                  borderRadius: BorderRadius.circular(5),
                 ),
-                borderRadius: BorderRadius.circular(5),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    padding: REdgeInsets.fromLTRB(16, 16, 18, 16),
-                    decoration: BoxDecoration(color: AcnooAppColors.kbg),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Features',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax, fontWeight: FontWeight.w500),
+                child: Column(
+                  children: [
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: DataTable(
+                        headingRowColor: MaterialStateColor.resolveWith(
+                          (states) => AcnooAppColors.kbg,
                         ),
-                        RSizedBox.horizontal(50),
-                        Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                'Free',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 14.spMax,
-                                    fontWeight: FontWeight.w500),
+                        columns: [
+                          DataColumn(
+                            label: Text('Features'),
+                          ),
+                          DataColumn(
+                            label: Text('Free'),
+                          ),
+                          DataColumn(
+                            label: Text('Standard'),
+                          ),
+                          DataColumn(
+                            label: Text('Advance'),
+                          ),
+                        ],
+                        rows: [
+                          DataRow(
+                            cells: [
+                              DataCell(
+                                Text('Sync data across devices'),
                               ),
-                              RSizedBox.horizontal(14),
-                              Text(
-                                'Standard',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 14.spMax,
-                                    fontWeight: FontWeight.w500),
+                              DataCell(
+                                Text('40'),
                               ),
-                              RSizedBox.horizontal(14),
-                              Text(
-                                'Advanced',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 14.spMax,
-                                    fontWeight: FontWeight.w500),
+                              DataCell(
+                                Icon(
+                                  MdiIcons.checkCircleOutline,
+                                  color: AcnooAppColors.k09,
+                                ),
+                              ),
+                              DataCell(
+                                Icon(
+                                  MdiIcons.closeCircleOutline,
+                                  color: AcnooAppColors.k06,
+                                ),
                               ),
                             ],
                           ),
-                        ),
-                      ],
+                          DataRow(
+                            cells: [
+                              DataCell(
+                                Text('Create multiple Branch'),
+                              ),
+                              DataCell(
+                                Text('2'),
+                              ),
+                              DataCell(
+                                Text('3'),
+                              ),
+                              DataCell(
+                                Text('Unlimited'),
+                              ),
+                            ],
+                          ),
+                          ...List.generate(
+                            7,
+                            (index) => DataRow(
+                              cells: [
+                                DataCell(
+                                  Text('Online Store'),
+                                ),
+                                DataCell(
+                                  Icon(
+                                    MdiIcons.closeCircleOutline,
+                                    color: AcnooAppColors.k06,
+                                  ),
+                                ),
+                                DataCell(
+                                  Icon(
+                                    MdiIcons.checkCircleOutline,
+                                    color: AcnooAppColors.k09,
+                                  ),
+                                ),
+                                DataCell(
+                                  Icon(
+                                    MdiIcons.checkCircleOutline,
+                                    color: AcnooAppColors.k09,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    padding:
-                        REdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    child: Row(
+                    Row(
                       children: [
-                        Text(
-                          'Sync data across devices',
+                        //Standard
+                        Expanded(
+                          child: Container(
+                            padding: REdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              image: DecorationImage(
+                                image: AssetImage(
+                                  'assets/images/acnoo_assets/gradient_bg.png',
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Flexible(
+                                  child: Image.asset(
+                                    'assets/images/acnoo_assets/premium_crown.png',
+                                    color: AcnooAppColors.kWhite,
+                                    height: 28.h,
+                                    width: 20.w,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                RSizedBox.horizontal(8),
+                                Text.rich(
+                                  TextSpan(
+                                    text: 'Standard\n',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 18.spMax,
+                                      fontWeight: FontWeight.w600,
+                                      color: AcnooAppColors.kWhite,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: '\$80.00 ',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 18.spMax,
+                                          fontWeight: FontWeight.w600,
+                                          color: AcnooAppColors.kWhite,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: '\$100.00',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 14.spMax,
+                                          color: AcnooAppColors.kWhite,
+                                          decoration:
+                                              TextDecoration.lineThrough,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
                         ),
-                        Text('40'),
-                        Icon(MdiIcons.checkCircleOutline),
+                        RSizedBox.horizontal(12),
+
+                        //Advanced
+                        Expanded(
+                          child: Container(
+                            padding: REdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: AcnooAppColors.kLine),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Flexible(
+                                  child: Image.asset(
+                                    'assets/images/acnoo_assets/premium_crown.png',
+                                    color: AcnooAppColors.kParagraphColor,
+                                    height: 28.h,
+                                    width: 20.w,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                RSizedBox.horizontal(8),
+                                Text.rich(
+                                  TextSpan(
+                                    text: 'Advance\n',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 18.spMax,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: '\$250.00 ',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 18.spMax,
+                                          fontWeight: FontWeight.w600,
+                                          color: AcnooAppColors.kParagraphColor,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: '\$300.0',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 14.spMax,
+                                          color: AcnooAppColors.k03,
+                                          decoration:
+                                              TextDecoration.lineThrough,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
             ),
           ),
