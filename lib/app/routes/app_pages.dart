@@ -14,14 +14,36 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/quick_access/expense_list/modules/create_expense/bindings/create_expense_binding.dart';
-import '../modules/quick_access/expense_list/modules/create_expense/views/create_expense_view.dart';
-import '../modules/quick_access/expense_list/modules/create_expense_category/bindings/create_expense_category_binding.dart';
-import '../modules/quick_access/expense_list/modules/create_expense_category/views/create_expense_category_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
+import '../modules/home/modules/home_screen/views/home_screen_view.dart';
+import '../modules/home/modules/online_store/bindings/online_store_binding.dart';
+import '../modules/home/modules/online_store/views/online_store_view.dart';
+import '../modules/home/modules/reports/bindings/reports_binding.dart';
+import '../modules/home/modules/reports/views/reports_view.dart';
+import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
+import '../modules/home/modules/user_settings/views/user_settings_view.dart';
+import '../modules/home/views/home_view.dart';
+import '../modules/user_settings/settings/modules/languages/bindings/languages_binding.dart';
+import '../modules/user_settings/settings/modules/languages/views/languages_view.dart';
+import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
+import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
+import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
+import '../modules/online_store/all_online_store_item/views/all_online_store_item_view.dart';
+import '../modules/online_store/manage_store_order/bindings/manage_store_order_binding.dart';
+import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
+import '../modules/order_details/bindings/order_details_binding.dart';
+import '../modules/order_details/views/order_details_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
 import '../modules/quick_access/due/due_list/views/due_list_view.dart';
+import '../modules/quick_access/expense_list/bindings/expense_list_binding.dart';
+import '../modules/quick_access/expense_list/modules/create_expense/bindings/create_expense_binding.dart';
+import '../modules/quick_access/expense_list/modules/create_expense/views/create_expense_view.dart';
+import '../modules/quick_access/expense_list/modules/create_expense_category/bindings/create_expense_category_binding.dart';
+import '../modules/quick_access/expense_list/modules/create_expense_category/views/create_expense_category_view.dart';
+import '../modules/quick_access/expense_list/views/expense_list_view.dart';
 import '../modules/quick_access/income_list/bindings/income_list_binding.dart';
 import '../modules/quick_access/income_list/modules/create_income/bindings/create_income_binding.dart';
 import '../modules/quick_access/income_list/modules/create_income/views/create_income_view.dart';
@@ -90,26 +112,6 @@ import '../modules/quick_access/send_sms/modules/sms_history/views/sms_history_v
 import '../modules/quick_access/send_sms/views/send_sms_view.dart';
 import '../modules/quick_access/stock/stock_list/bindings/stock_list_binding.dart';
 import '../modules/quick_access/stock/stock_list/views/stock_list_view.dart';
-import '../modules/quick_access/expense_list/bindings/expense_list_binding.dart';
-import '../modules/quick_access/expense_list/views/expense_list_view.dart';
-import '../modules/home/bindings/home_binding.dart';
-import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
-import '../modules/home/modules/home_screen/views/home_screen_view.dart';
-import '../modules/home/modules/online_store/bindings/online_store_binding.dart';
-import '../modules/home/modules/online_store/views/online_store_view.dart';
-import '../modules/home/modules/reports/bindings/reports_binding.dart';
-import '../modules/home/modules/reports/views/reports_view.dart';
-import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
-import '../modules/home/modules/user_settings/views/user_settings_view.dart';
-import '../modules/home/views/home_view.dart';
-import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
-import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
-import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
-import '../modules/online_store/all_online_store_item/views/all_online_store_item_view.dart';
-import '../modules/online_store/manage_store_order/bindings/manage_store_order_binding.dart';
-import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
-import '../modules/order_details/bindings/order_details_binding.dart';
-import '../modules/order_details/views/order_details_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
@@ -140,6 +142,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
+import '../modules/user_settings/dashboard/views/dashboard_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
@@ -148,6 +152,10 @@ import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_bind
 import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
 import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
+import '../modules/user_settings/settings/bindings/settings_binding.dart';
+import '../modules/user_settings/settings/modules/notification/bindings/notification_binding.dart';
+import '../modules/user_settings/settings/modules/notification/views/notification_view.dart';
+import '../modules/user_settings/settings/views/settings_view.dart';
 
 part 'app_routes.dart';
 
@@ -533,6 +541,26 @@ class AppPages {
       name: _Paths.CREATE_EXPENSE_CATEGORY,
       page: () => const CreateExpenseCategoryView(),
       binding: CreateExpenseCategoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.DASHBOARD,
+      page: () => const DashboardView(),
+      binding: DashboardBinding(),
+    ),
+    GetPage(
+      name: _Paths.SETTINGS,
+      page: () => const SettingsView(),
+      binding: SettingsBinding(),
+    ),
+    GetPage(
+      name: _Paths.NOTIFICATION,
+      page: () => const NotificationView(),
+      binding: NotificationBinding(),
+    ),
+    GetPage(
+      name: _Paths.LANGUAGES,
+      page: () => const LanguagesView(),
+      binding: LanguagesBinding(),
     ),
   ];
 }

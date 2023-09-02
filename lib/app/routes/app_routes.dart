@@ -77,6 +77,10 @@ abstract class Routes {
   static const EXPENSE_LIST = _Paths.EXPENSE_LIST;
   static const CREATE_EXPENSE = _Paths.CREATE_EXPENSE;
   static const CREATE_EXPENSE_CATEGORY = _Paths.CREATE_EXPENSE_CATEGORY;
+  static const DASHBOARD = _Paths.DASHBOARD;
+  static const SETTINGS = _Paths.SETTINGS;
+  static const NOTIFICATION = _Paths.NOTIFICATION;
+  static const LANGUAGES = _Paths.LANGUAGES;
 }
 
 abstract class _Paths {
@@ -155,4 +159,8 @@ abstract class _Paths {
   static const EXPENSE_LIST = '/expense-list';
   static const CREATE_EXPENSE = '/create-expense';
   static const CREATE_EXPENSE_CATEGORY = '/create-expense-category';
+  static const DASHBOARD = '/dashboard';
+  static const SETTINGS = '/settings';
+  static const NOTIFICATION = '/notification';
+  static const LANGUAGES = '/languages';
 }

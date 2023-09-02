@@ -28,6 +28,7 @@ dependencies:
   percent_indicator: ^4.2.3
   timeline_tile: ^2.0.0
   action_slider: ^0.7.0
+  country_flags: ^2.1.1
   
   
 
