@@ -82,6 +82,8 @@ abstract class Routes {
   static const NOTIFICATION = _Paths.NOTIFICATION;
   static const LANGUAGES = _Paths.LANGUAGES;
   static const INVOICE_PRINT_SETTING = _Paths.INVOICE_PRINT_SETTING;
+  static const TERMS_CONDITIONS = _Paths.TERMS_CONDITIONS;
+  static const ABOUT_US = _Paths.ABOUT_US;
 }
 
 abstract class _Paths {
@@ -165,4 +167,6 @@ abstract class _Paths {
   static const NOTIFICATION = '/notification';
   static const LANGUAGES = '/languages';
   static const INVOICE_PRINT_SETTING = '/invoice-print-setting';
+  static const TERMS_CONDITIONS = '/terms-conditions';
+  static const ABOUT_US = '/about-us';
 }

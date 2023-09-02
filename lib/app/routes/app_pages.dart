@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
+import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -24,8 +26,6 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/user_settings/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
-import '../modules/user_settings/invoice_print_setting/views/invoice_print_setting_view.dart';
 import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
 import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
@@ -144,6 +144,8 @@ import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
 import '../modules/user_settings/dashboard/views/dashboard_view.dart';
+import '../modules/user_settings/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
+import '../modules/user_settings/invoice_print_setting/views/invoice_print_setting_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
@@ -158,6 +160,8 @@ import '../modules/user_settings/settings/modules/languages/views/languages_view
 import '../modules/user_settings/settings/modules/notification/bindings/notification_binding.dart';
 import '../modules/user_settings/settings/modules/notification/views/notification_view.dart';
 import '../modules/user_settings/settings/views/settings_view.dart';
+import '../modules/user_settings/terms_conditions/bindings/terms_conditions_binding.dart';
+import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
 
 part 'app_routes.dart';
 
@@ -568,6 +572,16 @@ class AppPages {
       name: _Paths.INVOICE_PRINT_SETTING,
       page: () => const InvoicePrintSettingView(),
       binding: InvoicePrintSettingBinding(),
+    ),
+    GetPage(
+      name: _Paths.TERMS_CONDITIONS,
+      page: () => const TermsConditionsView(),
+      binding: TermsConditionsBinding(),
+    ),
+    GetPage(
+      name: _Paths.ABOUT_US,
+      page: () => const AboutUsView(),
+      binding: AboutUsBinding(),
     ),
   ];
 }
