@@ -13,52 +13,59 @@ class SettingsView extends GetView<SettingsController> {
   const SettingsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Settings')),
-      body: AcnooScaffoldContainer(
+    return GetBuilder<SettingsController>(
+      init: SettingsController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(title: Text('Settings')),
+        body: AcnooScaffoldContainer(
           child: Padding(
-        padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
-        child: Column(
-          children: [
-            //Notification
-            ListTile(
-                onTap: () => Get.toNamed('/notification'),
-                contentPadding: EdgeInsets.zero,
-                leading: CircleAvatar(
-                    foregroundColor: const Color(0xff567DF4),
-                    backgroundColor: const Color(0xff567DF4).withOpacity(0.1),
-                    child: Icon(FeatherIcons.user, size: 24.sp)),
-                title: Text('Notification',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 16.sp, color: AcnooAppColors.kMenuTitle)),
-                trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
-            SizedBox(height: 4.h),
-
-            //Language
-            ListTile(
-                onTap: () => Get.toNamed('/languages'),
-                contentPadding: EdgeInsets.zero,
-                leading: CircleAvatar(
-                    foregroundColor: const Color(0xffFF722C),
-                    backgroundColor: const Color(0xffFF722C).withOpacity(0.1),
-                    child: Icon(FeatherIcons.globe, size: 24.sp)),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Language',
+            padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
+            child: Column(
+              children: [
+                //Notification
+                ListTile(
+                    onTap: () => Get.toNamed('/notification'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: CircleAvatar(
+                        foregroundColor: const Color(0xff567DF4),
+                        backgroundColor:
+                            const Color(0xff567DF4).withOpacity(0.1),
+                        child: Icon(FeatherIcons.user, size: 24.sp)),
+                    title: Text('Notification',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 16.sp, color: AcnooAppColors.kMenuTitle)),
-                    Text(
-                      'English',
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03),
+                    trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
+                SizedBox(height: 4.h),
+
+                //Language
+                ListTile(
+                    onTap: () => Get.toNamed('/languages'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: CircleAvatar(
+                        foregroundColor: const Color(0xffFF722C),
+                        backgroundColor:
+                            const Color(0xffFF722C).withOpacity(0.1),
+                        child: Icon(FeatherIcons.globe, size: 24.sp)),
+                    title: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Language',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 16.sp,
+                                color: AcnooAppColors.kMenuTitle)),
+                        Text(
+                          controller.selectedLanguage.value,
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.sp, color: AcnooAppColors.k03),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
-          ],
+                    trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
+              ],
+            ),
+          ),
         ),
-      )),
+      ),
     );
   }
 }

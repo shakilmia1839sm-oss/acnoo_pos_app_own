@@ -1,23 +1,25 @@
 import 'package:get/get.dart';
 
 class LanguagesController extends GetxController {
-  //TODO: Implement LanguagesController
+  final Map<String, String> supportedLanguage = {
+    'English': 'US',
+    'Spanish': 'ES',
+    'Hindi': 'IN',
+    'Arabic': 'SA',
+    'Italy': 'IT',
+    'Germany': 'DE',
+    'France': 'FR',
+    'Bangladesh': 'BD',
+    'Canada': 'CA',
+    'Australia': 'AU',
+    'Uruguay': 'UY',
+    'Turkey': 'TR',
+  };
+  late Rx<MapEntry<String, String>> selectedLanguage;
 
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
+    selectedLanguage = supportedLanguage.entries.first.obs;
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
