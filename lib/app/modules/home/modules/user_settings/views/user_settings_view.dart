@@ -42,7 +42,7 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'title': 'Invoice Print',
         'icon': FeatherIcons.fileText,
         'color': 0xff567DF4,
-        'navigation': '/invoice-print',
+        'navigation': '/invoice-print-setting',
       },
       {
         'title': 'Dark Theme',

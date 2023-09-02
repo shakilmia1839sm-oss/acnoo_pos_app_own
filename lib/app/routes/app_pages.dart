@@ -24,8 +24,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/user_settings/settings/modules/languages/bindings/languages_binding.dart';
-import '../modules/user_settings/settings/modules/languages/views/languages_view.dart';
+import '../modules/user_settings/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
+import '../modules/user_settings/invoice_print_setting/views/invoice_print_setting_view.dart';
 import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
 import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
@@ -153,6 +153,8 @@ import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.da
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
 import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
 import '../modules/user_settings/settings/bindings/settings_binding.dart';
+import '../modules/user_settings/settings/modules/languages/bindings/languages_binding.dart';
+import '../modules/user_settings/settings/modules/languages/views/languages_view.dart';
 import '../modules/user_settings/settings/modules/notification/bindings/notification_binding.dart';
 import '../modules/user_settings/settings/modules/notification/views/notification_view.dart';
 import '../modules/user_settings/settings/views/settings_view.dart';
@@ -561,6 +563,11 @@ class AppPages {
       name: _Paths.LANGUAGES,
       page: () => const LanguagesView(),
       binding: LanguagesBinding(),
+    ),
+    GetPage(
+      name: _Paths.INVOICE_PRINT_SETTING,
+      page: () => const InvoicePrintSettingView(),
+      binding: InvoicePrintSettingBinding(),
     ),
   ];
 }
