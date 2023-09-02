@@ -1,14 +1,14 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../controllers/invoice_print_setting_controller.dart';
+import '../widget/invoice_print_drawer_settings.dart';
 
 class InvoicePrintSettingView extends GetView<InvoicePrintSettingController> {
   const InvoicePrintSettingView({Key? key}) : super(key: key);
@@ -17,44 +17,83 @@ class InvoicePrintSettingView extends GetView<InvoicePrintSettingController> {
     return GetBuilder<InvoicePrintSettingController>(
       init: InvoicePrintSettingController(),
       builder: (controller) => Scaffold(
+        key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text('Preview'),
           actions: [
             IconButton(
               onPressed: () {},
+              icon: Icon(MdiIcons.storefrontOutline),
+            ),
+            IconButton(
+              onPressed: () =>
+                  controller.scaffoldKey.currentState?.openEndDrawer(),
               icon: Icon(IconlyLight.setting),
-            )
+            ),
           ],
         ),
+
+        endDrawer: InvoicePrintDrawerSettings(),
 
         //Action Button
         bottomNavigationBar: DecoratedBox(
           decoration: BoxDecoration(color: AcnooAppColors.kWhite),
           child: Row(
             children: [
-              Expanded(
-                child: InkWell(
-                  //TODO:Add Print Action
-                  onTap: () => print('Print'),
+              Visibility(
+                visible: controller.drawerSettings['Action']!['Print']!.value,
+                child: Expanded(
+                  child: InkWell(
+                    //TODO:Add Print Action
+                    onTap: () => print('Print'),
+                    child: Container(
+                      height: 87.h,
+                      alignment: Alignment.center,
+                      color: AcnooAppColors.kbg,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            'assets/images/acnoo_assets/printer_icon.png',
+                            height: 32.h,
+                            width: 32.h,
+                            color: AcnooAppColors.kPrimary,
+                          ),
+                          RSizedBox.vertical(5),
+                          Text(
+                            'Print',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.spMax,
+                              color: AcnooAppColors.kPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Visibility(
+                visible:
+                    controller.drawerSettings['Action']!['Pos Print']!.value,
+                child: Expanded(
                   child: Container(
                     height: 87.h,
-                    alignment: Alignment.center,
-                    color: AcnooAppColors.kbg,
+                    color: Color(0xffF5EAFF),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(
-                          'assets/images/acnoo_assets/printer_icon.png',
+                          'assets/images/acnoo_assets/pos_icon.png',
                           height: 32.h,
                           width: 32.h,
-                          color: AcnooAppColors.kPrimary,
                         ),
                         RSizedBox.vertical(5),
                         Text(
-                          'Print',
+                          'POS Print',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 16.spMax,
-                            color: AcnooAppColors.kPrimary,
+                            color: Color(0xff9D31FF),
                           ),
                         ),
                       ],
@@ -62,51 +101,30 @@ class InvoicePrintSettingView extends GetView<InvoicePrintSettingController> {
                   ),
                 ),
               ),
-              Expanded(
-                child: Container(
-                  height: 87.h,
-                  color: Color(0xffF5EAFF),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        'assets/images/acnoo_assets/pos_icon.png',
-                        height: 32.h,
-                        width: 32.h,
-                      ),
-                      RSizedBox.vertical(5),
-                      Text(
-                        'POS Print',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16.spMax,
-                          color: Color(0xff9D31FF),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Container(
-                  height: 87.h,
-                  color: AcnooAppColors.k05.withOpacity(0.15),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        MdiIcons.share,
-                        color: AcnooAppColors.k05,
-                        size: 32.spMax,
-                      ),
-                      RSizedBox.vertical(5),
-                      Text(
-                        'Share',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16.spMax,
+              Visibility(
+                visible: controller.drawerSettings['Action']!['Share']!.value,
+                child: Expanded(
+                  child: Container(
+                    height: 87.h,
+                    color: AcnooAppColors.k05.withOpacity(0.15),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          MdiIcons.share,
                           color: AcnooAppColors.k05,
+                          size: 32.spMax,
                         ),
-                      ),
-                    ],
+                        RSizedBox.vertical(5),
+                        Text(
+                          'Share',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.spMax,
+                            color: AcnooAppColors.k05,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               )
@@ -124,27 +142,47 @@ class InvoicePrintSettingView extends GetView<InvoicePrintSettingController> {
                   alignment: Alignment.topCenter,
                   child: Column(
                     children: [
-                      Text(
-                        'Maan Technology',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16.spMax,
-                          fontWeight: FontWeight.w500,
-                        ),
+                      //Company Name
+                      Visibility(
+                        visible: controller
+                            .drawerSettings['Print Company Info']![
+                                'Company Name ']!
+                            .value,
+                        child: Text(
+                          'Maan Technology',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.spMax,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ).marginOnly(bottom: 4.h),
                       ),
-                      RSizedBox.vertical(4),
-                      Text(
-                        'Mobile: 01991122666',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 12.spMax,
-                          color: AcnooAppColors.kParagraphColor,
-                        ),
+
+                      //Mobile Number
+                      Visibility(
+                        visible: controller
+                            .drawerSettings['Print Company Info']![
+                                'Mobile number']!
+                            .value,
+                        child: Text(
+                          'Mobile: 01991122666',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 12.spMax,
+                            color: AcnooAppColors.kParagraphColor,
+                          ),
+                        ).marginOnly(bottom: 4.h),
                       ),
-                      RSizedBox.vertical(4),
-                      Text(
-                        'RH Home Cener, 2nd floor',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 12.spMax,
-                          color: AcnooAppColors.kParagraphColor,
+
+                      //Address
+                      Visibility(
+                        visible: controller
+                            .drawerSettings['Print Company Info']!['Address']!
+                            .value,
+                        child: Text(
+                          'RH Home Cener, 2nd floor',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 12.spMax,
+                            color: AcnooAppColors.kParagraphColor,
+                          ),
                         ),
                       ),
                     ],
@@ -250,11 +288,15 @@ class InvoicePrintSettingView extends GetView<InvoicePrintSettingController> {
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
-                        Text(
-                          'Total Vat',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
+                        Visibility(
+                          visible: controller
+                              .drawerSettings['Print Taxes']!['VAT/GST']!.value,
+                          child: Text(
+                            'Total Vat',
+                            style: AcnooTextStyle.kSubtitleText
+                                .copyWith(fontSize: 12.spMax),
+                          ).marginOnly(bottom: 4.h),
+                        ),
                         Text(
                           'Delivery Charge',
                           style: AcnooTextStyle.kSubtitleText
