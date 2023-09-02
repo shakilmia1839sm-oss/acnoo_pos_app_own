@@ -84,6 +84,10 @@ abstract class Routes {
   static const INVOICE_PRINT_SETTING = _Paths.INVOICE_PRINT_SETTING;
   static const TERMS_CONDITIONS = _Paths.TERMS_CONDITIONS;
   static const ABOUT_US = _Paths.ABOUT_US;
+  static const EMPLOYEE_MANAGEMENT = _Paths.EMPLOYEE_MANAGEMENT;
+  static const ADD_EMPLOYEE = _Paths.ADD_EMPLOYEE;
+  static const ADD_DESIGNATION = _Paths.ADD_DESIGNATION;
+  static const VIEW_EMPLOYEE_DETAILS = _Paths.VIEW_EMPLOYEE_DETAILS;
 }
 
 abstract class _Paths {
@@ -169,4 +173,8 @@ abstract class _Paths {
   static const INVOICE_PRINT_SETTING = '/invoice-print-setting';
   static const TERMS_CONDITIONS = '/terms-conditions';
   static const ABOUT_US = '/about-us';
+  static const EMPLOYEE_MANAGEMENT = '/employee-management';
+  static const ADD_EMPLOYEE = '/add-employee';
+  static const ADD_DESIGNATION = '/add-designation';
+  static const VIEW_EMPLOYEE_DETAILS = '/view-employee-details';
 }

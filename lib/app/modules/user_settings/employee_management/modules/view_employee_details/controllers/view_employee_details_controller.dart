@@ -1,0 +1,13 @@
+import 'package:get/get.dart';
+
+class ViewEmployeeDetailsController extends GetxController {
+  Map<String, String> employeeDetails = {
+    "Full Name": "Kristin Watson",
+    "Phone Number": "01671942658",
+    "Email Address": "info@gmail.com",
+    "Birth Date": "05 Jan 2020",
+    "Joining Date": "25 July 2023",
+    "Designation": "Sales man",
+    "Basic Salary": "\$5,000.00",
+  };
+}

@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 
-import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
-import '../modules/user_settings/about_us/views/about_us_view.dart';
+import '../modules/user_settings/employee_management/modules/add_designation/bindings/add_designation_binding.dart';
+import '../modules/user_settings/employee_management/modules/add_designation/views/add_designation_view.dart';
+import '../modules/user_settings/employee_management/modules/add_employee/bindings/add_employee_binding.dart';
+import '../modules/user_settings/employee_management/modules/add_employee/views/add_employee_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -142,8 +144,12 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
+import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
 import '../modules/user_settings/dashboard/views/dashboard_view.dart';
+import '../modules/user_settings/employee_management/bindings/employee_management_binding.dart';
+import '../modules/user_settings/employee_management/views/employee_management_view.dart';
 import '../modules/user_settings/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
 import '../modules/user_settings/invoice_print_setting/views/invoice_print_setting_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
@@ -162,6 +168,8 @@ import '../modules/user_settings/settings/modules/notification/views/notificatio
 import '../modules/user_settings/settings/views/settings_view.dart';
 import '../modules/user_settings/terms_conditions/bindings/terms_conditions_binding.dart';
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
+import '../modules/user_settings/employee_management/modules/view_employee_details/bindings/view_employee_details_binding.dart';
+import '../modules/user_settings/employee_management/modules/view_employee_details/views/view_employee_details_view.dart';
 
 part 'app_routes.dart';
 
@@ -582,6 +590,26 @@ class AppPages {
       name: _Paths.ABOUT_US,
       page: () => const AboutUsView(),
       binding: AboutUsBinding(),
+    ),
+    GetPage(
+      name: _Paths.EMPLOYEE_MANAGEMENT,
+      page: () => const EmployeeManagementView(),
+      binding: EmployeeManagementBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_EMPLOYEE,
+      page: () => const AddEmployeeView(),
+      binding: AddEmployeeBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_DESIGNATION,
+      page: () => const AddDesignationView(),
+      binding: AddDesignationBinding(),
+    ),
+    GetPage(
+      name: _Paths.VIEW_EMPLOYEE_DETAILS,
+      page: () => const ViewEmployeeDetailsView(),
+      binding: ViewEmployeeDetailsBinding(),
     ),
   ];
 }

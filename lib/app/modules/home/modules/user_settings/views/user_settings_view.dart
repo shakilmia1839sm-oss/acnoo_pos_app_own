@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
@@ -33,6 +34,12 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'navigation': '/dashboard',
       },
       {
+        'title': 'Employee',
+        'icon': FeatherIcons.users,
+        'color': 0xff5D1BEA,
+        'navigation': '/employee-management',
+      },
+      {
         'title': 'Settings',
         'icon': FeatherIcons.tool,
         'color': 0xff04D0F8,
@@ -48,6 +55,12 @@ class UserSettingsView extends GetView<UserSettingsController> {
         'title': 'Dark Theme',
         'icon': UniconsLine.brightness_half,
         'color': 0xffFF8243,
+        'navigation': '',
+      },
+      {
+        'title': 'Support & Helpdesk',
+        'icon': IconlyLight.chat,
+        'color': 0xff5D1BEA,
         'navigation': '',
       },
       {
