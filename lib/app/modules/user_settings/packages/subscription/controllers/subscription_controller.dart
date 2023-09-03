@@ -19,54 +19,24 @@ class SubscriptionController extends GetxController
   ];
   RxString selectedPackageDuration = ''.obs;
 
-  List<SubscriptionFeaturesModel> tiers = [
-    SubscriptionFeaturesModel(
-      tier: 'Free',
-      features: Features(
-        syncDataAcrossDevices: '20',
-        createMultipleBranch: '2',
-        onlineStore: false,
-      ),
-    ),
-    SubscriptionFeaturesModel(
-      tier: 'Standard',
-      features: Features(
-        syncDataAcrossDevices: '40',
-        createMultipleBranch: '8',
-        onlineStore: true,
-      ),
-    ),
-    SubscriptionFeaturesModel(
-      tier: 'Advanced',
-      features: Features(
-        syncDataAcrossDevices: 'Unlimited',
-        createMultipleBranch: 'Unlimited',
-        onlineStore: true,
-      ),
-    )
-  ];
+  Map<String, Map<String, dynamic>> packages = {
+    'Standard': {
+      'price': 100,
+      'discountPrice': 80,
+    },
+    'Advanced': {
+      'price': 300,
+      'discountPrice': 250,
+    }
+  };
+  late Rx<MapEntry<String, Map<String, dynamic>>> selectedPackage;
 
   @override
   void onInit() {
     super.onInit();
     tabController = TabController(length: tabTitles.length, vsync: this);
     selectedPackageDuration.value = packageDuration.first;
+
+    selectedPackage = packages.entries.first.obs;
   }
-}
-
-class SubscriptionFeaturesModel {
-  final String tier;
-  final Features features;
-  SubscriptionFeaturesModel({required this.tier, required this.features});
-}
-
-class Features {
-  final String syncDataAcrossDevices;
-  final String createMultipleBranch;
-  final bool onlineStore;
-  Features({
-    required this.syncDataAcrossDevices,
-    required this.createMultipleBranch,
-    required this.onlineStore,
-  });
 }

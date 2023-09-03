@@ -14,12 +14,12 @@ class SplashController extends GetxController
     final onboardComplete = await box.read('onboardComplete') ?? false;
     Future.delayed(const Duration(milliseconds: 1800), () {
       onboardComplete
-          //TODO: Change Routes.Home to Routes.Routes.LOGIN_REGISTRATION before release
-          ? Get.offAllNamed('/home')
+          ? Get.offAllNamed('/welcome')
           : Get.offAllNamed('/onboard');
     });
   }
 
+//TODO: Change Routes.Home to Routes.Routes.LOGIN_REGISTRATION before release
   @override
   void onInit() async {
     super.onInit();

@@ -124,6 +124,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
                 ),
                 child: Column(
                   children: [
+                    //Features
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: DataTable(
@@ -214,128 +215,125 @@ class SubscriptionView extends GetView<SubscriptionController> {
                         ],
                       ),
                     ),
+
+                    //Packages with price button
                     Row(
-                      children: [
-                        //Standard
-                        Expanded(
-                          child: Container(
+                      children: List.generate(
+                        controller.packages.length,
+                        (index) => Expanded(
+                          child: Padding(
                             padding: REdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              image: DecorationImage(
-                                image: AssetImage(
-                                  'assets/images/acnoo_assets/gradient_bg.png',
+                            child: InkWell(
+                              onTap: () {
+                                controller.selectedPackage.value =
+                                    controller.packages.entries.toList()[index];
+                                controller.update();
+                              },
+                              child: Container(
+                                padding: REdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: controller
+                                              .selectedPackage.value.key !=
+                                          controller.packages.entries
+                                              .toList()[index]
+                                              .key
+                                      ? Border.all(color: AcnooAppColors.kLine)
+                                      : null,
+                                  image: controller.selectedPackage.value.key ==
+                                          controller.packages.entries
+                                              .toList()[index]
+                                              .key
+                                      ? DecorationImage(
+                                          fit: BoxFit.cover,
+                                          image: AssetImage(
+                                            'assets/images/acnoo_assets/gradient_bg.png',
+                                          ),
+                                        )
+                                      : null,
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Flexible(
+                                      child: Image.asset(
+                                        'assets/images/acnoo_assets/premium_crown.png',
+                                        color: controller.selectedPackage.value
+                                                    .key ==
+                                                controller.packages.entries
+                                                    .toList()[index]
+                                                    .key
+                                            ? AcnooAppColors.kWhite
+                                            : AcnooAppColors.kParagraphColor,
+                                        height: 28.h,
+                                        width: 20.w,
+                                        fit: BoxFit.fitWidth,
+                                      ),
+                                    ),
+                                    RSizedBox.horizontal(8),
+                                    Text.rich(
+                                      TextSpan(
+                                        text:
+                                            '${controller.packages.keys.toList()[index]}\n',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 18.spMax,
+                                          fontWeight: FontWeight.w600,
+                                          color: controller.selectedPackage
+                                                      .value.key ==
+                                                  controller.packages.entries
+                                                      .toList()[index]
+                                                      .key
+                                              ? AcnooAppColors.kWhite
+                                              : null,
+                                        ),
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                '\$${controller.packages.values.toList()[index]['discountPrice']} ',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 18.spMax,
+                                              fontWeight: FontWeight.w600,
+                                              color: controller.selectedPackage
+                                                          .value.key ==
+                                                      controller
+                                                          .packages.entries
+                                                          .toList()[index]
+                                                          .key
+                                                  ? AcnooAppColors.kWhite
+                                                  : AcnooAppColors
+                                                      .kParagraphColor,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                                '\$${controller.packages.values.toList()[index]['price']} ',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 14.spMax,
+                                              color: controller.selectedPackage
+                                                          .value.key ==
+                                                      controller
+                                                          .packages.entries
+                                                          .toList()[index]
+                                                          .key
+                                                  ? AcnooAppColors.kWhite
+                                                  : AcnooAppColors.k03,
+                                              decoration:
+                                                  TextDecoration.lineThrough,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    )
+                                  ],
                                 ),
                               ),
                             ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  child: Image.asset(
-                                    'assets/images/acnoo_assets/premium_crown.png',
-                                    color: AcnooAppColors.kWhite,
-                                    height: 28.h,
-                                    width: 20.w,
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                ),
-                                RSizedBox.horizontal(8),
-                                Text.rich(
-                                  TextSpan(
-                                    text: 'Standard\n',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 18.spMax,
-                                      fontWeight: FontWeight.w600,
-                                      color: AcnooAppColors.kWhite,
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                        text: '\$80.00 ',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 18.spMax,
-                                          fontWeight: FontWeight.w600,
-                                          color: AcnooAppColors.kWhite,
-                                        ),
-                                      ),
-                                      TextSpan(
-                                        text: '\$100.00',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 14.spMax,
-                                          color: AcnooAppColors.kWhite,
-                                          decoration:
-                                              TextDecoration.lineThrough,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
                           ),
                         ),
-                        RSizedBox.horizontal(12),
-
-                        //Advanced
-                        Expanded(
-                          child: Container(
-                            padding: REdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: AcnooAppColors.kLine),
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  child: Image.asset(
-                                    'assets/images/acnoo_assets/premium_crown.png',
-                                    color: AcnooAppColors.kParagraphColor,
-                                    height: 28.h,
-                                    width: 20.w,
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                ),
-                                RSizedBox.horizontal(8),
-                                Text.rich(
-                                  TextSpan(
-                                    text: 'Advance\n',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 18.spMax,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                        text: '\$250.00 ',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 18.spMax,
-                                          fontWeight: FontWeight.w600,
-                                          color: AcnooAppColors.kParagraphColor,
-                                        ),
-                                      ),
-                                      TextSpan(
-                                        text: '\$300.0',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 14.spMax,
-                                          color: AcnooAppColors.k03,
-                                          decoration:
-                                              TextDecoration.lineThrough,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     )
                   ],
                 ),
