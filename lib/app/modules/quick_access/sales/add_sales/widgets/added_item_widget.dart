@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import '../../../../../widgets/constants.dart';
 
@@ -10,6 +11,7 @@ class AddedItemWidget extends StatelessWidget {
       required this.showItemName,
       required this.showItemPrice,
       required this.showItemQty,
+      required this.showFreeQty,
       required this.showItemDiscount,
       required this.showItemTax})
       : super(key: key);
@@ -18,6 +20,7 @@ class AddedItemWidget extends StatelessWidget {
   final bool showItemName;
   final bool showItemPrice;
   final bool showItemQty;
+  final bool showFreeQty;
   final bool showItemDiscount;
   final bool showItemTax;
 
@@ -25,15 +28,7 @@ class AddedItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: REdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: AcnooAppColors.kbg2,
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(
-          color: AcnooAppColors.kLine,
-          strokeAlign: BorderSide.strokeAlignInside,
-          width: 1,
-        ),
-      ),
+      color: AcnooAppColors.kbg,
       child: Column(
         children: [
           //Item Title & Price
@@ -100,9 +95,32 @@ class AddedItemWidget extends StatelessWidget {
                   ),
                 )
               ],
-            ),
+            ).marginOnly(bottom: 8.h),
           ),
-          RSizedBox(height: 8),
+
+          //Item Subtotal
+          Visibility(
+            visible: showItemQty,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Free Qty',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
+                ),
+                Text(
+                  '2 Pc',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
+                )
+              ],
+            ).marginOnly(bottom: 8.h),
+          ),
 
           //Discount
           Visibility(

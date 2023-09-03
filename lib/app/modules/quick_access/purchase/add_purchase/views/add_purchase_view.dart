@@ -43,7 +43,10 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                 InkResponse(
                   onTap: () =>
                       controller.scaffoldKey.currentState?.openEndDrawer(),
-                  child: Icon(IconlyLight.setting),
+                  child: Icon(
+                    IconlyLight.setting,
+                    size: 24.spMax,
+                  ),
                 )
               ],
             ),
@@ -450,6 +453,10 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                       showItemQty: controller
                                           .drawerSettings['Items Section']![
                                               'Quantity']!
+                                          .value,
+                                      showFreeQty: controller
+                                          .drawerSettings['Items Section']![
+                                              'Free Items']!
                                           .value,
                                       showItemDiscount: controller
                                           .drawerSettings['Items Section']![
