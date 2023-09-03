@@ -42,7 +42,10 @@ class AddSalesView extends GetView<AddSalesController> {
                 InkResponse(
                   onTap: () =>
                       controller.scaffoldKey.currentState?.openEndDrawer(),
-                  child: Icon(IconlyLight.setting),
+                  child: Icon(
+                    IconlyLight.setting,
+                    size: 24.spMax,
+                  ),
                 )
               ],
             ),

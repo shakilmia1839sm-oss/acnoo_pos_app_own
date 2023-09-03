@@ -25,7 +25,10 @@ class AddItemsView extends GetView<AddItemsController> {
           IconButton(
             onPressed: () =>
                 controller.scaffoldKey.currentState?.openEndDrawer(),
-            icon: Icon(IconlyLight.setting),
+            icon: Icon(
+              IconlyLight.setting,
+              size: 24.spMax,
+            ),
           ),
         ],
       ),
