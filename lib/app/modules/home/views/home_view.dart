@@ -53,7 +53,8 @@ class HomeView extends GetView<HomeController> {
                       Text(
                         navItems.keys.toList()[index],
                         style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 12.sp,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w500,
                           color: index == controller.currentIndex.value
                               ? AcnooAppColors.kPrimary
                               : AcnooAppColors.kParagraphColor,
