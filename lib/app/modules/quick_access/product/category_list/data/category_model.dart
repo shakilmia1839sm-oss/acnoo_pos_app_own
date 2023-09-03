@@ -7,6 +7,7 @@ class AcnooCategoryModel {
   final bool hasType;
   final bool hasWarranty;
   final bool hasModel;
+  final bool hasBrand;
   final bool hasLowStock;
   final bool hasExpireDate;
 
@@ -19,6 +20,7 @@ class AcnooCategoryModel {
     this.hasType = false,
     this.hasWarranty = false,
     this.hasModel = false,
+    this.hasBrand = false,
     this.hasLowStock = false,
     this.hasExpireDate = false,
   });
@@ -33,6 +35,7 @@ class AcnooCategoryModel {
       hasType: json['hasType'] ?? false,
       hasWarranty: json['hasWarranty'] ?? false,
       hasModel: json['hasModel'] ?? false,
+      hasBrand: json['hasBrand'] ?? false,
       hasLowStock: json['hasLowStock'] ?? false,
       hasExpireDate: json['hasExpireDate'] ?? false,
     );

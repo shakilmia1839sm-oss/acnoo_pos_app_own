@@ -43,8 +43,9 @@ class AddCategoryController extends GetxController {
       hasType: variationValues["Type"]!.value,
       hasWarranty: variationValues["Warranty"]!.value,
       hasModel: variationValues["Model"]!.value,
-      hasLowStock: variationValues["LowStock"]!.value,
-      hasExpireDate: variationValues["ExpireDate"]!.value,
+      hasBrand: variationValues["Brand"]!.value,
+      hasLowStock: variationValues["Low Stock"]!.value,
+      hasExpireDate: variationValues["Expire Date"]!.value,
     );
 
     if (index != -1) {
@@ -68,8 +69,9 @@ class AddCategoryController extends GetxController {
       "Type": editCategoryValue?.hasType.obs ?? false.obs,
       "Warranty": editCategoryValue?.hasWarranty.obs ?? false.obs,
       "Model": editCategoryValue?.hasModel.obs ?? false.obs,
-      "LowStock": editCategoryValue?.hasLowStock.obs ?? false.obs,
-      "ExpireDate": editCategoryValue?.hasExpireDate.obs ?? false.obs,
+      "Brand": editCategoryValue?.hasModel.obs ?? false.obs,
+      "Low Stock": editCategoryValue?.hasLowStock.obs ?? false.obs,
+      "Expire Date": editCategoryValue?.hasExpireDate.obs ?? false.obs,
     };
     categoryNameController.text =
         isEditMode ? (editCategoryValue?.categoryName ?? '') : '';
