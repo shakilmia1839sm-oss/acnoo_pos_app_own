@@ -140,7 +140,7 @@ class UserSettingsView extends GetView<UserSettingsController> {
                       AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
                 ),
                 trailing: switch (navItem['title']) {
-                  'Dark Theme' => AcnooSwitch.small(
+                  'Dark Theme' => AcnooSwitch.medium(
                       value: false,
                       onChanged: (value) {},
                     ),
