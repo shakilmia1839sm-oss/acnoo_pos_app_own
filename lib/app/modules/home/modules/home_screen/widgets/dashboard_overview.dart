@@ -39,6 +39,41 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
       padding: REdgeInsets.fromLTRB(24, 16, 24, 24),
       child: Column(
         children: [
+          //Total Item & Category
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Total Items & Category',
+                style: AcnooTextStyle.kSubtitleText
+                    .copyWith(fontSize: 18.sp, fontWeight: FontWeight.w500),
+              ),
+              RSizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: OverviewContainer(
+                      bgColor: Color(0xffD6F1E0),
+                      amount: 50,
+                      title: 'Total Items',
+                      showDollaSign: false,
+                    ),
+                  ),
+                  RSizedBox(width: 10),
+                  Expanded(
+                    child: OverviewContainer(
+                      bgColor: Color(0xffFFE7CB),
+                      amount: 20,
+                      title: 'Total Item Category',
+                      showDollaSign: false,
+                    ),
+                  ),
+                ],
+              ),
+              RSizedBox(height: 24),
+            ],
+          ),
+
           //Sales Overview
           Column(
             children: [
@@ -325,7 +360,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   RSizedBox(width: 10),
                   Expanded(
                     child: OverviewContainer(
-                      bgColor: Color(0xffFFDEDE),
+                      bgColor: Color(0xffD6F1E0),
                       amount: 10000,
                       title: 'Total Income',
                     ),

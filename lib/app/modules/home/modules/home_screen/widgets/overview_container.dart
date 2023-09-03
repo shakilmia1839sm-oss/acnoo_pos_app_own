@@ -10,11 +10,13 @@ class OverviewContainer extends StatelessWidget {
     this.bgColor,
     required this.amount,
     required this.title,
+    this.showDollaSign = true,
   }) : super(key: key);
 
   final Color? bgColor;
   final int amount;
   final String title;
+  final bool showDollaSign;
 
   @override
   Widget build(BuildContext context) {
@@ -34,14 +36,18 @@ class OverviewContainer extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            "\$${formatAmount(amount)}",
-            style: AcnooTextStyle.kSubtitleText
-                .copyWith(fontWeight: FontWeight.w600),
+            showDollaSign ? "\$${formatAmount(amount)}" : "$amount",
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontWeight: FontWeight.w600,
+              fontSize: 16.spMax,
+            ),
           ),
           RSizedBox(height: 8),
           Text(
             title,
-            style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 14.sp),
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 14.spMax,
+            ),
           ),
         ],
       ),
