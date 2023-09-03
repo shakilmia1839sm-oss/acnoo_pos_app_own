@@ -16,21 +16,24 @@ class AcnooDashboardOverview extends StatefulWidget {
 
 class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
   final List<String> filters = [
-    'This Month',
-    'Last Month',
-    'This Year',
-    'Last Year',
+    'Daily',
+    'Weekly',
+    'Monthly',
+    'Yearly',
   ];
 
   RxString selectedSalesFilter = ''.obs;
   RxString selectedPurchaseFilter = ''.obs;
   RxString selectedlossProfitFilter = ''.obs;
+  RxString selectedIncomeExpenseFilter = ''.obs;
+
   @override
   void initState() {
     super.initState();
     selectedSalesFilter.value = filters.first;
     selectedPurchaseFilter.value = filters.first;
     selectedlossProfitFilter.value = filters.first;
+    selectedIncomeExpenseFilter.value = filters.first;
   }
 
   @override
@@ -64,7 +67,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
                       amount: 20,
-                      title: 'Total Item Category',
+                      title: 'Item Category',
                       showDollaSign: false,
                     ),
                   ),
@@ -89,24 +92,44 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   //Filter Dropdown
                   DropdownButtonHideUnderline(
                     child: DropdownButton2(
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-                      iconStyleData: IconStyleData(
-                        iconSize: 16.sp,
-                        icon: Icon(UniconsLine.angle_down),
-                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax, color: AcnooAppColors.k03),
+
                       dropdownStyleData: DropdownStyleData(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-                      selectedItemBuilder: (context) => filters
-                          .map(
-                            (e) => DropdownMenuItem(
-                              child: Text(e, textAlign: TextAlign.right),
+                      // selectedItemBuilder: (context) => filters
+                      //     .map(
+                      //       (e) => DropdownMenuItem(
+                      //         child: Text(e, textAlign: TextAlign.right),
+                      //       ),
+                      //     )
+                      //     .toList(),
+
+                      customButton: Container(
+                        padding: REdgeInsets.symmetric(vertical: 16),
+                        width: 122.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              selectedSalesFilter.value,
+                              textAlign: TextAlign.end,
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
-                          )
-                          .toList(),
+                            RSizedBox.horizontal(6),
+                            Icon(
+                              UniconsLine.angle_down,
+                              color: AcnooAppColors.k03,
+                            )
+                          ],
+                        ),
+                      ),
                       value: selectedSalesFilter.value,
                       items: filters
                           .map(
@@ -158,24 +181,35 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   //Filter Dropdown
                   DropdownButtonHideUnderline(
                     child: DropdownButton2(
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-                      iconStyleData: IconStyleData(
-                        iconSize: 16.sp,
-                        icon: Icon(UniconsLine.angle_down),
-                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax, color: AcnooAppColors.k03),
                       dropdownStyleData: DropdownStyleData(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-                      selectedItemBuilder: (context) => filters
-                          .map(
-                            (e) => DropdownMenuItem(
-                              child: Text(e, textAlign: TextAlign.right),
+                      customButton: Container(
+                        padding: REdgeInsets.symmetric(vertical: 16),
+                        width: 122.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              selectedPurchaseFilter.value,
+                              textAlign: TextAlign.end,
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
-                          )
-                          .toList(),
+                            RSizedBox.horizontal(6),
+                            Icon(
+                              UniconsLine.angle_down,
+                              color: AcnooAppColors.k03,
+                            )
+                          ],
+                        ),
+                      ),
                       value: selectedPurchaseFilter.value,
                       items: filters
                           .map(
@@ -238,24 +272,35 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: DropdownButton2(
                       buttonStyleData:
                           ButtonStyleData(padding: EdgeInsets.zero),
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-                      iconStyleData: IconStyleData(
-                        iconSize: 16.sp,
-                        icon: Icon(UniconsLine.angle_down),
-                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax, color: AcnooAppColors.k03),
                       dropdownStyleData: DropdownStyleData(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-                      selectedItemBuilder: (context) => filters
-                          .map(
-                            (e) => DropdownMenuItem(
-                              child: Text(e, textAlign: TextAlign.right),
+                      customButton: Container(
+                        padding: REdgeInsets.symmetric(vertical: 16),
+                        width: 122.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              selectedlossProfitFilter.value,
+                              textAlign: TextAlign.end,
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
-                          )
-                          .toList(),
+                            RSizedBox.horizontal(6),
+                            Icon(
+                              UniconsLine.angle_down,
+                              color: AcnooAppColors.k03,
+                            )
+                          ],
+                        ),
+                      ),
                       value: selectedlossProfitFilter.value,
                       items: filters
                           .map(
@@ -313,25 +358,36 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: DropdownButton2(
                       buttonStyleData:
                           ButtonStyleData(padding: EdgeInsets.zero),
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-                      iconStyleData: IconStyleData(
-                        iconSize: 16.sp,
-                        icon: Icon(UniconsLine.angle_down),
-                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax, color: AcnooAppColors.k03),
                       dropdownStyleData: DropdownStyleData(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-                      selectedItemBuilder: (context) => filters
-                          .map(
-                            (e) => DropdownMenuItem(
-                              child: Text(e, textAlign: TextAlign.right),
+                      customButton: Container(
+                        padding: REdgeInsets.symmetric(vertical: 16),
+                        width: 122.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              selectedIncomeExpenseFilter.value,
+                              textAlign: TextAlign.end,
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
-                          )
-                          .toList(),
-                      value: selectedlossProfitFilter.value,
+                            RSizedBox.horizontal(6),
+                            Icon(
+                              UniconsLine.angle_down,
+                              color: AcnooAppColors.k03,
+                            )
+                          ],
+                        ),
+                      ),
+                      value: selectedIncomeExpenseFilter.value,
                       items: filters
                           .map(
                             (e) => DropdownMenuItem(
@@ -341,7 +397,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                           )
                           .toList(),
                       onChanged: (value) => setState(
-                        () => selectedlossProfitFilter.value = value!,
+                        () => selectedIncomeExpenseFilter.value = value!,
                       ),
                     ),
                   )
