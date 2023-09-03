@@ -65,9 +65,8 @@ class SendSmsView extends GetView<SendSmsController> {
                                 WidgetSpan(
                                     child: Icon(Icons.history, size: 20.sp)),
                                 TextSpan(
-                                  // recognizer: TapGestureRecognizer()
-                                  //   ..onTap =
-                                  //       () => Get.toNamed(Routes.SMS_HISTORY),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () => Get.toNamed('/sms-history'),
                                   text: " History",
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.sp,
@@ -424,33 +423,29 @@ class AcnooContactListDialog extends GetView<SendSmsController> {
   Widget build(BuildContext context) {
     return Dialog(
       insetPadding: REdgeInsets.all(20),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
       child: Padding(
         padding: REdgeInsets.fromLTRB(16, 24, 16, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            //Header
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Obx(() => Text.rich(TextSpan(
-                        text: '${controller.selectedContact.length}',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 13.sp, color: AcnooAppColors.k02),
-                        children: [
-                          TextSpan(
-                              text: ' Selected',
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 12.sp, color: AcnooAppColors.k03)),
-                        ]))),
-                RSizedBox(width: 40),
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         'Customer Contact',
-                        style: AcnooTextStyle.kHeadingText.copyWith(
-                            fontSize: 16.sp, color: AcnooAppColors.k02),
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 16.spMax,
+                          color: AcnooAppColors.k02,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       InkResponse(
                           onTap: () => Get.close(1), child: Icon(Icons.close)),
@@ -480,6 +475,8 @@ class AcnooContactListDialog extends GetView<SendSmsController> {
                       borderRadius: BorderRadius.circular(30))),
             ),
             RSizedBox(height: 20),
+
+            //Contact List
             Expanded(
                 child: ListView.builder(
                     physics: BouncingScrollPhysics(),
@@ -496,9 +493,11 @@ class AcnooContactListDialog extends GetView<SendSmsController> {
                             children: [
                               Row(
                                 children: [
-                                  CircleAvatar(),
+                                  AcnooInitialsAvatar(
+                                      fullName: contact.fullName),
                                   RSizedBox(width: 12),
-                                  Text.rich(TextSpan(
+                                  Text.rich(
+                                    TextSpan(
                                       text: contact.fullName,
                                       style: AcnooTextStyle.kSubtitleText
                                           .copyWith(
@@ -512,7 +511,9 @@ class AcnooContactListDialog extends GetView<SendSmsController> {
                                                 .copyWith(
                                                     fontSize: 12.sp,
                                                     color: AcnooAppColors.k03))
-                                      ]))
+                                      ],
+                                    ),
+                                  )
                                 ],
                               ),
                               Obx(() => Icon(
@@ -530,7 +531,7 @@ class AcnooContactListDialog extends GetView<SendSmsController> {
             TextButton(
                 onPressed: () {
                   Get.close(1);
-                  controller.selectedContact.refresh();
+                  controller.update();
                 },
                 style: AcnooButtonStyle.kPrimaryTextButton,
                 child: Text('Continue'))

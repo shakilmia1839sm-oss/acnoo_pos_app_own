@@ -14,7 +14,8 @@ class SplashController extends GetxController
     final onboardComplete = await box.read('onboardComplete') ?? false;
     Future.delayed(const Duration(milliseconds: 1800), () {
       onboardComplete
-          ? Get.offAllNamed('/welcome')
+          // TODO: change this to welcome screen while building final apk
+          ? Get.offAllNamed('/home')
           : Get.offAllNamed('/onboard');
     });
   }
