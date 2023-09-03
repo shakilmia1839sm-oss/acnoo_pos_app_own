@@ -56,13 +56,13 @@ class HomeScreenView extends GetView<HomeScreenController> {
       body: AcnooScaffoldContainer(
         topBarBgColor: AcnooAppColors.kbg,
         topBar: Padding(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.only(left: 24, right: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Dashboard Overview'),
               Obx(
-                () => AcnooSwitch.small(
+                () => AcnooSwitch.medium(
                   inactiveTrackColor: AcnooAppColors.kWhite,
                   value: controller.showDashboardOverview.value,
                   onChanged: (value) =>
@@ -112,12 +112,16 @@ class HomeScreenView extends GetView<HomeScreenController> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Container(
-                                    height: 46.h,
-                                    decoration: BoxDecoration(
-                                        image: DecorationImage(
-                                            fit: BoxFit.fitHeight,
-                                            image: AssetImage(controller
-                                                .menuItems[index]["image"])))),
+                                  height: 46.h,
+                                  decoration: BoxDecoration(
+                                    image: DecorationImage(
+                                      fit: BoxFit.fitHeight,
+                                      image: AssetImage(
+                                        controller.menuItems[index]["image"],
+                                      ),
+                                    ),
+                                  ),
+                                ),
                                 RSizedBox(height: 4),
                                 Text(
                                   controller.menuItems[index]["title"],
