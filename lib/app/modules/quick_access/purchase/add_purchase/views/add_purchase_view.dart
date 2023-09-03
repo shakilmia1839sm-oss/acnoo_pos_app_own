@@ -389,8 +389,7 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                         child: Column(
                           children: [
                             Container(
-                              padding: REdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 6),
+                              // padding: REdgeInsets.symmetric(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4),
                                 border: Border.all(
@@ -406,6 +405,7 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                   child: Container(
                                     padding: REdgeInsets.symmetric(
                                         horizontal: 12, vertical: 10),
+                                    margin: REdgeInsets.all(6),
                                     decoration: ShapeDecoration(
                                       color: Color(0xffEEF3FF),
                                       shape: RoundedRectangleBorder(
@@ -438,7 +438,7 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                     padding: REdgeInsets.only(
                                       top: index == 0 ? 12 : 0,
                                       //TODO:Fix bottom padding dynamically later
-                                      bottom: index == 19 ? 0 : 10,
+                                      bottom: index == 19 ? 0 : 4,
                                     ),
                                     child: AddedItemWidget(
                                       serialNo: index + 1,
