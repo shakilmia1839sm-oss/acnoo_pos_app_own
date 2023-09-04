@@ -97,7 +97,7 @@ class DueListView extends GetView<DueListController> {
               //Overview
               Container(
                 padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                height: 56.h,
+                height: 60.h,
                 decoration: BoxDecoration(
                   color: AcnooAppColors.kbg,
                   border: Border(
@@ -117,7 +117,7 @@ class DueListView extends GetView<DueListController> {
                       ),
                     ),
                     VerticalDivider(
-                      thickness: 2,
+                      thickness: 2.5,
                     ),
                     Text(
                       '\$20,000',

@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../data/customer_demo.dart';
 
@@ -10,9 +12,12 @@ class DueCollectionController extends GetxController {
       AcnooDemoCustomer(fullName: '', role: '', balance: 0.00, phoneNumber: '')
           .obs;
 
+  final TextEditingController dateController = TextEditingController();
+  final TextEditingController timeController = TextEditingController();
+
   List<String> paymentType = [
     "Cash",
-    "Mobile Banking ",
+    "Mobile Banking",
     "Bank",
     "Cheque",
   ];
@@ -46,5 +51,8 @@ class DueCollectionController extends GetxController {
   void onInit() {
     super.onInit();
     selectedPaymentType.value = paymentType.first;
+
+    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
   }
 }
