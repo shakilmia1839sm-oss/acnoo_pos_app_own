@@ -25,13 +25,15 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
               children: [
                 InkWell(
                   child: Container(
-                    height: 34.h,
-                    width: 34.h,
+                    height: 30.h,
+                    width: 30.h,
                     padding: REdgeInsets.all(5),
                     decoration: BoxDecoration(
-                      color: AcnooAppColors.kWhite.withOpacity(0.22),
+                      // color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
-                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                        color: AcnooAppColors.kWhite,
+                        width: 1.5,
+                        strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -39,16 +41,17 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
                         'assets/images/acnoo_assets/sheet_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(8),
+                RSizedBox.horizontal(16),
                 InkWell(
                   child: Container(
-                    height: 34.h,
-                    width: 34.h,
+                    height: 30.h,
+                    width: 30.h,
                     padding: REdgeInsets.all(5),
                     decoration: BoxDecoration(
-                      color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
-                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                        color: AcnooAppColors.kWhite,
+                        width: 1.2,
+                        strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -56,17 +59,18 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
                         Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
                   ),
                 ),
-                RSizedBox.horizontal(8),
+                RSizedBox.horizontal(16),
                 InkWell(
                   child: Container(
-                    height: 34.h,
-                    width: 34.h,
+                    height: 30.h,
+                    width: 30.h,
                     padding: REdgeInsets.all(5),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
-                        color: AcnooAppColors.kWhite.withOpacity(0.13),
+                        color: AcnooAppColors.kWhite,
+                        width: 1.2,
+                        strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),
                     ),
