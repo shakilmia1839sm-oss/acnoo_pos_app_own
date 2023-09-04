@@ -436,6 +436,34 @@ class DueCollectionView extends GetView<DueCollectionController> {
                   ).marginSymmetric(horizontal: 24.w, vertical: 20.h),
                 ),
 
+                //Bank
+                Visibility(
+                  visible: controller.selectedPaymentType.value == 'Bank',
+                  child: Padding(
+                    padding: REdgeInsets.fromLTRB(24, 24, 24, 12),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: 'Bank Name',
+                        hintText: 'Enter Bank Name',
+                      ),
+                    ),
+                  ),
+                ),
+
+                //Cheque
+                Visibility(
+                  visible: controller.selectedPaymentType.value == 'Cheque',
+                  child: Padding(
+                    padding: REdgeInsets.fromLTRB(24, 24, 24, 12),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: 'Cheque No.',
+                        hintText: 'Enter Cheque No.',
+                      ),
+                    ),
+                  ),
+                ),
+
                 //Description & Image
                 Padding(
                   padding: REdgeInsets.fromLTRB(
