@@ -36,7 +36,7 @@ class ProductCard extends StatelessWidget {
           border: Border(
             bottom: BorderSide(
               color: AcnooAppColors.kLine,
-              // width: 1.5,
+              // width: 2.5,
             ),
           ),
           // boxShadow: [

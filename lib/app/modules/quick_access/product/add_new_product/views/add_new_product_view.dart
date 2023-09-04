@@ -454,7 +454,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                       border: Border(
                         bottom: BorderSide(
                           color: AcnooAppColors.kPrimary,
-                          width: 1.5,
+                          width: 2.5,
                         ),
                       ),
                     ),

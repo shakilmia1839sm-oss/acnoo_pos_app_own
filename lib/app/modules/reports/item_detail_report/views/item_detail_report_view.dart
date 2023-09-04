@@ -32,7 +32,7 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
                       // color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
                         color: AcnooAppColors.kWhite,
-                        width: 1.5,
+                        width: 2.5,
                         strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),

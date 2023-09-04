@@ -378,7 +378,7 @@ class QtySerialPopup extends StatelessWidget {
                       borderRadius: BorderRadius.circular(4),
                       border: Border.all(
                         color: AcnooAppColors.kLine,
-                        width: 1.5,
+                        width: 2.5,
                       ),
                     ),
                     child: RawScrollbar(

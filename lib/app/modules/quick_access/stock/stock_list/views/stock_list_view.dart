@@ -32,7 +32,7 @@ class StockListView extends GetView<StockListController> {
                       // color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
                         color: AcnooAppColors.kWhite,
-                        width: 1.5,
+                        width: 2.5,
                         strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),
@@ -216,7 +216,7 @@ class StockListView extends GetView<StockListController> {
 
                     Container(
                       height: 54.h,
-                      width: 1.5,
+                      width: 2.5,
                       color: AcnooAppColors.kLine,
                     ),
 
@@ -244,7 +244,7 @@ class StockListView extends GetView<StockListController> {
                     ),
                     Container(
                       height: 54.h,
-                      width: 1.5,
+                      width: 2.5,
                       color: AcnooAppColors.kLine,
                     ),
 

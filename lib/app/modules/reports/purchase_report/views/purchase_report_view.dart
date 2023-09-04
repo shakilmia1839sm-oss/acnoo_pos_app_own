@@ -33,7 +33,7 @@ class PurchaseReportView extends GetView<PurchaseReportController> {
                       // color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
                         color: AcnooAppColors.kWhite,
-                        width: 1.5,
+                        width: 2.5,
                         strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),
@@ -210,7 +210,7 @@ class PurchaseReportView extends GetView<PurchaseReportController> {
                   ),
                   Container(
                     height: 54.h,
-                    width: 1.5,
+                    width: 2.5,
                     margin: REdgeInsets.symmetric(horizontal: 24),
                     color: AcnooAppColors.kLine,
                   ),

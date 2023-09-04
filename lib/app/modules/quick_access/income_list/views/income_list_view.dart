@@ -108,7 +108,7 @@ class IncomeListView extends GetView<IncomeListController> {
                     ),
                     Container(
                       height: 36.h,
-                      width: 1.5,
+                      width: 2.5,
                       color: AcnooAppColors.kLine,
                     ),
                     Text(

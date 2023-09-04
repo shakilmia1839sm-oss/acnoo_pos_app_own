@@ -54,7 +54,7 @@ class EmployeeManagementView extends GetView<EmployeeManagementController> {
                     Container(
                       height: 36.h,
                       margin: EdgeInsets.symmetric(horizontal: 60),
-                      width: 1.5,
+                      width: 2.5,
                       color: AcnooAppColors.kLine,
                     ),
                     Spacer(),
