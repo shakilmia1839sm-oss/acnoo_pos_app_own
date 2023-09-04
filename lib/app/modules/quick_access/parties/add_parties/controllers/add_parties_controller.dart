@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class AddPartiesController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -35,5 +36,7 @@ class AddPartiesController extends GetxController
     super.onInit();
     tabController = TabController(length: tabItems.length, vsync: this);
     tabController.addListener(() => update());
+
+    asOfDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }

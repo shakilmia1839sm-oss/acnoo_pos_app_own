@@ -202,7 +202,12 @@ class BalanceTab extends GetView<AddPartiesController> {
                   decoration: InputDecoration(
                     suffixIcon: Icon(UniconsLine.angle_down),
                   ),
-                  child: Obx(() => Text(controller.balanceType.value)),
+                  child: Obx(
+                    () => Text(
+                      controller.balanceType.value,
+                      style: AcnooTextStyle.kSubtitleText,
+                    ),
+                  ),
                 ),
                 items: [
                   DropdownMenuItem(
