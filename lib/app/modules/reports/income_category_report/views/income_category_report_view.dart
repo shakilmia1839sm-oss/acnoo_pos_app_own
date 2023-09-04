@@ -31,7 +31,7 @@ class IncomeCategoryReportView extends GetView<IncomeCategoryReportController> {
                       // color: AcnooAppColors.kWhite.withOpacity(0.22),
                       border: Border.all(
                         color: AcnooAppColors.kWhite,
-                        width: 2.5,
+                        width: 1.2,
                         strokeAlign: BorderSide.strokeAlignOutside,
                       ),
                       borderRadius: BorderRadius.circular(4),
