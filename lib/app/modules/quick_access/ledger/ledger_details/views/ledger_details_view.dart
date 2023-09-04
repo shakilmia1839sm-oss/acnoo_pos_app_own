@@ -194,7 +194,13 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
           child: ListView.builder(
             itemCount: 30,
             itemBuilder: (context, index) => TransactionInfoWidget(
-                status: index % 2 == 0 ? "Paid" : "Unpaid"),
+              status: index % 2 != 0 ? 'Paid' : 'Unpaid',
+              customerName: controller.customer.fullName,
+              dateTime: DateTime.now(),
+              totalAmount: 2000,
+              paidAmount: 1500,
+              dueAmount: 500,
+            ),
           ),
         ),
       ),

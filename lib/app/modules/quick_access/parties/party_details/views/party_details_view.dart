@@ -209,6 +209,11 @@ class PartyDetailsView extends GetView<PartyDetailsController> {
                 3,
                 (index) => TransactionInfoWidget(
                   status: index % 2 != 0 ? 'Paid' : 'Unpaid',
+                  customerName: controller.customer.fullName,
+                  dateTime: DateTime.now(),
+                  totalAmount: 2000,
+                  paidAmount: 1500,
+                  dueAmount: 500,
                 ),
               )
             ],
