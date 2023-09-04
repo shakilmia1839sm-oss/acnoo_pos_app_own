@@ -53,7 +53,7 @@ class IncomeListView extends GetView<IncomeListController> {
                       RSizedBox(width: 6),
                       Icon(
                         UniconsLine.angle_down,
-                        size: 16.sp,
+                        size: 18.spMax,
                         color: AcnooAppColors.kWhite,
                       ),
                     ],
@@ -158,16 +158,18 @@ class AllIncomeTab extends StatelessWidget {
       children: [
         Expanded(
           child: ListView.builder(
-            padding: REdgeInsets.symmetric(horizontal: 24),
             itemCount: 15,
             itemBuilder: (context, index) => Padding(
               padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  border: Border.all(color: AcnooAppColors.kLine),
-                  borderRadius: BorderRadius.circular(8),
+                  border: Border(
+                    bottom: BorderSide(color: AcnooAppColors.kLine),
+                  ),
+                  // borderRadius: BorderRadius.circular(8),
                 ),
                 child: ListTile(
+                  contentPadding: REdgeInsets.symmetric(horizontal: 24),
                   title: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
