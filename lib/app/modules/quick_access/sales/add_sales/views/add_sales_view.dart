@@ -470,7 +470,6 @@ class AddSalesView extends GetView<AddSalesController> {
                                   itemCount: 20,
                                   itemBuilder: (context, index) => Padding(
                                     padding: REdgeInsets.only(
-                                      top: index == 0 ? 12 : 0,
                                       //TODO:Fix bottom padding dynamically later
                                       bottom: index == 19 ? 0 : 4,
                                     ),
@@ -1367,6 +1366,49 @@ class AddSalesView extends GetView<AddSalesController> {
                           ),
                         )
                       ],
+                    ),
+                  ),
+                ),
+
+                //Mobile Banking
+                Visibility(
+                  visible:
+                      controller.selectedPaymentType.value == 'Mobile Banking ',
+                  child: Padding(
+                    padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: 'Transaction ID',
+                        hintText: 'Enter Transaction ID',
+                      ),
+                    ),
+                  ),
+                ),
+
+                //Bank
+                Visibility(
+                  visible: controller.selectedPaymentType.value == 'Bank',
+                  child: Padding(
+                    padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: 'Bank Name',
+                        hintText: 'Enter Bank Name',
+                      ),
+                    ),
+                  ),
+                ),
+
+                //Cheque
+                Visibility(
+                  visible: controller.selectedPaymentType.value == 'Cheque',
+                  child: Padding(
+                    padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: 'Cheque No.',
+                        hintText: 'Enter Cheque No.',
+                      ),
                     ),
                   ),
                 ),

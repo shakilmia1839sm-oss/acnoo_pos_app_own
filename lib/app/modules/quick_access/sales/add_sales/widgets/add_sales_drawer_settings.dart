@@ -183,38 +183,44 @@ class AddSalesSettingsDrawer extends GetView<AddSalesController> {
                           RSizedBox(height: 24),
 
                           //Loan
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
-                                child: Text(
-                                  'Loan',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontWeight: FontWeight.w500,
+                          Visibility(
+                            visible:
+                                controller.selectedPaymentType.value == 'Loan',
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  color: Color(0xffDFE7FF),
+                                  padding: REdgeInsets.symmetric(horizontal: 4),
+                                  child: Text(
+                                    'Loan',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              RSizedBox(height: 4),
-                              ...List.generate(
-                                controller
-                                    .drawerSettings['Loan']!.entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller.drawerSettings['Loan']!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings['Loan']!.values
-                                      .toList()[index],
-                                  onChanged: (value) {
-                                    controller.drawerSettings['Loan']!.values
-                                        .toList()[index]
-                                        .value = value;
-                                    controller.update();
-                                  },
+                                RSizedBox(height: 4),
+                                ...List.generate(
+                                  controller
+                                      .drawerSettings['Loan']!.entries.length,
+                                  (index) => BuildToggleRow(
+                                    title: controller
+                                        .drawerSettings['Loan']!.keys
+                                        .toList()[index],
+                                    value: controller
+                                        .drawerSettings['Loan']!.values
+                                        .toList()[index],
+                                    onChanged: (value) {
+                                      controller.drawerSettings['Loan']!.values
+                                          .toList()[index]
+                                          .value = value;
+                                      controller.update();
+                                    },
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                           RSizedBox(height: 24),
                         ],

@@ -424,6 +424,7 @@ class DueCollectionView extends GetView<DueCollectionController> {
                   ),
                 ),
 
+                //For Mobile Banking
                 Visibility(
                   visible:
                       controller.selectedPaymentType.value == 'Mobile Banking',
