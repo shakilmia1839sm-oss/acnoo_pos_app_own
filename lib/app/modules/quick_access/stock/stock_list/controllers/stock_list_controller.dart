@@ -1,18 +1,27 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class StockListController extends GetxController {
-  List<String> filterByFrequency = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
+  final TextEditingController fromDateController = TextEditingController();
+  final TextEditingController toDateController = TextEditingController();
+
+  List<String> filterByCategory = [
+    "Ball Pen",
+    "Shoes",
+    "Watch",
+    "Mobile",
+    'Women Cloths'
   ];
-  RxString selectedFilterByFrequency = ''.obs;
+  RxString selectedFilterByCategory = ''.obs;
 
   @override
   void onInit() {
     super.onInit();
+    selectedFilterByCategory.value = filterByCategory.first;
+    fromDateController.text = DateFormat('dd MMM yyyy')
+        .format(DateTime.now().subtract(Duration(days: 2)));
 
-    selectedFilterByFrequency.value = filterByFrequency.first;
+    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }
