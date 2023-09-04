@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:unicons/unicons.dart';
+// import 'package:unicons/unicons.dart';
 
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
@@ -20,55 +20,55 @@ class PartiesListView extends GetView<PartiesListController> {
       appBar: AppBar(
         title: Text('Parties List'),
         actions: [
-          Padding(
-            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
-            child: DropdownButton2(
-              underline: SizedBox(),
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                color: AcnooAppColors.k02,
-              ),
-              customButton: Container(
-                padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: AcnooAppColors.kLine,
-                  ),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Row(
-                  children: [
-                    Obx(
-                      () => Text(
-                        controller.selectedFilterFrequency.value,
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 12.spMax,
-                          fontWeight: FontWeight.w500,
-                          color: AcnooAppColors.kWhite,
-                        ),
-                      ),
-                    ),
-                    RSizedBox(width: 6),
-                    Icon(
-                      UniconsLine.angle_down,
-                      size: 16.sp,
-                      color: AcnooAppColors.kWhite,
-                    ),
-                  ],
-                ),
-              ),
-              items: controller.filterFrequency
-                  .map(
-                    (e) => DropdownMenuItem(
-                      child: Text(e),
-                      value: e,
-                    ),
-                  )
-                  .toList(),
-              onChanged: (value) =>
-                  controller.selectedFilterFrequency.value = value!,
-            ),
-          )
+          // Padding(
+          //   padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+          //   child: DropdownButton2(
+          //     underline: SizedBox(),
+          //     style: AcnooTextStyle.kSubtitleText.copyWith(
+          //       fontSize: 12.spMax,
+          //       color: AcnooAppColors.k02,
+          //     ),
+          //     customButton: Container(
+          //       padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          //       decoration: BoxDecoration(
+          //         border: Border.all(
+          //           color: AcnooAppColors.kLine,
+          //         ),
+          //         borderRadius: BorderRadius.circular(4),
+          //       ),
+          //       child: Row(
+          //         children: [
+          //           Obx(
+          //             () => Text(
+          //               controller.selectedFilterFrequency.value,
+          //               style: AcnooTextStyle.kSubtitleText.copyWith(
+          //                 fontSize: 12.spMax,
+          //                 fontWeight: FontWeight.w500,
+          //                 color: AcnooAppColors.kWhite,
+          //               ),
+          //             ),
+          //           ),
+          //           RSizedBox(width: 6),
+          //           Icon(
+          //             UniconsLine.angle_down,
+          //             size: 16.sp,
+          //             color: AcnooAppColors.kWhite,
+          //           ),
+          //         ],
+          //       ),
+          //     ),
+          //     items: controller.filterFrequency
+          //         .map(
+          //           (e) => DropdownMenuItem(
+          //             child: Text(e),
+          //             value: e,
+          //           ),
+          //         )
+          //         .toList(),
+          //     onChanged: (value) =>
+          //         controller.selectedFilterFrequency.value = value!,
+          //   ),
+          // )
         ],
       ),
 

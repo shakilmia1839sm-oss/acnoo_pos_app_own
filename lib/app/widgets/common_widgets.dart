@@ -716,7 +716,7 @@ class CustomerTile extends StatelessWidget {
   Color _getBalanceColor(double balance) {
     if (balance < 700) return AcnooAppColors.k05;
     if (balance >= 700 && balance <= 1000) return AcnooAppColors.k09;
-    return AcnooAppColors.k07;
+    return AcnooAppColors.k09;
   }
 
   String _getBalanceStatus(double balance) {
