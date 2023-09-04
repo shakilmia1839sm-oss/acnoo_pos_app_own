@@ -29,18 +29,24 @@ class ProductCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: REdgeInsets.all(10),
+        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
         decoration: BoxDecoration(
           color: AcnooAppColors.kWhite,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: AcnooAppColors.k03.withOpacity(0.5),
-              blurRadius: 1.5,
-              blurStyle: BlurStyle.outer,
-              spreadRadius: 0.5,
-            )
-          ],
+          // borderRadius: BorderRadius.circular(8),
+          border: Border(
+            bottom: BorderSide(
+              color: AcnooAppColors.kLine,
+              // width: 1.5,
+            ),
+          ),
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: AcnooAppColors.k03.withOpacity(0.5),
+          //     blurRadius: 1.5,
+          //     blurStyle: BlurStyle.outer,
+          //     spreadRadius: 0.5,
+          //   )
+          // ],
         ),
         child: Column(
           children: [

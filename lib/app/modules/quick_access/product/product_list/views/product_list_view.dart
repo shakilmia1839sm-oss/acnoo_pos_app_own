@@ -1,13 +1,11 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:iconly/iconly.dart';
 
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
-
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/product_card.dart';
 
@@ -33,6 +31,8 @@ class ProductListView extends GetView<ProductListController> {
                   .toList())
         ],
       ),
+
+      //Action Button
       bottomNavigationBar: Container(
         padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
         color: AcnooAppColors.kWhite,
@@ -82,7 +82,7 @@ class ProductListView extends GetView<ProductListController> {
                         color: AcnooAppColors.kPrimary,
                       ),
                       child: Icon(
-                        MdiIcons.qrcodeScan,
+                        IconlyBold.scan,
                         color: AcnooAppColors.kWhite,
                         size: 24.sp,
                       ),
@@ -97,7 +97,7 @@ class ProductListView extends GetView<ProductListController> {
         //TODO: Add TabbarView and filter products by category later with api
         child: ListView.builder(
           itemCount: 20,
-          padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
+          // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
             child: ProductCard(
