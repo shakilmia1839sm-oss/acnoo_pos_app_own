@@ -49,12 +49,12 @@ class AcnooTheme {
     inputDecorationTheme: InputDecorationTheme(
         contentPadding: REdgeInsets.fromLTRB(12, 14, 12, 14),
         hintStyle: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.sp),
-        floatingLabelBehavior: FloatingLabelBehavior.always,
+        // floatingLabelBehavior: FloatingLabelBehavior.always,
         floatingLabelStyle:
             AcnooTextStyle.kSubtitleText.copyWith(fontSize: 18.spMax),
         isDense: true,
         labelStyle: AcnooTextStyle.kSubtitleText
-            .copyWith(color: AcnooAppColors.k02, fontSize: 18.spMax),
+            .copyWith(color: AcnooAppColors.k02, fontSize: 16.spMax),
 
         //Enabled Border
         enabledBorder: OutlineInputBorder(
