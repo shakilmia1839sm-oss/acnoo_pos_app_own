@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
@@ -32,6 +33,7 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
             children: [
               Row(
                 children: [
+                  //Invoice
                   Expanded(
                     child: DropdownButtonFormField2(
                       hint: Text('0'),
@@ -60,32 +62,36 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                   ),
                   RSizedBox.horizontal(8),
 
-                  //Date Field
+                  //Date
                   Expanded(
                     child: TextFormField(
-                        readOnly: true,
-                        decoration: InputDecoration(
-                          labelText: 'Date',
-                          hintText: 'Enter Date',
-                          suffixIcon: Icon(
-                            IconlyLight.calendar,
-                            size: 18.sp,
-                          ),
-                          suffixIconConstraints:
-                              BoxConstraints(minWidth: 16 * 1.5),
-                        ),
-                        onTap: () => showDatePicker(
-                              context: context,
-                              initialDate: DateTime.now(),
-                              firstDate: DateTime(2000),
-                              lastDate: DateTime(2030),
-                            )),
+                      controller: controller.dateController,
+                      // style: AcnooTextStyle.kSubtitleText.copyWith(
+                      //   fontSize: 12.spMax,
+                      // ),
+                      readOnly: true,
+                      decoration: InputDecoration(
+                        labelText: 'Date',
+                        hintText: 'Select Date',
+                        suffixIcon: Icon(IconlyLight.calendar),
+                        suffixIconConstraints:
+                            BoxConstraints(minWidth: 16 * 1.5),
+                      ),
+                      onTap: () => showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2023),
+                        lastDate: DateTime(2024),
+                      ).then(
+                        (value) => controller.dateController.text =
+                            DateFormat('dd MMM YYYY').format(value!),
+                      ),
+                    ),
                   ),
-                  RSizedBox.horizontal(8),
-
-                  //Time Field
+                  RSizedBox.horizontal(16),
                   Expanded(
                     child: TextFormField(
+                      controller: controller.timeController,
                       readOnly: true,
                       decoration: InputDecoration(
                         labelText: 'Time',
@@ -100,9 +106,12 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                       onTap: () => showTimePicker(
                         context: context,
                         initialTime: TimeOfDay.now(),
+                      ).then(
+                        (value) => controller.timeController.text =
+                            value!.format(context),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
               RSizedBox.vertical(20),

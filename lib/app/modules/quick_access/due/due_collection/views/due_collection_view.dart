@@ -82,7 +82,7 @@ class DueCollectionView extends GetView<DueCollectionController> {
                               decoration: InputDecoration(
                                 labelText: 'Date',
                                 hintText: 'Select Date',
-                                suffixIcon: Icon(MdiIcons.clockOutline),
+                                suffixIcon: Icon(IconlyLight.calendar),
                                 suffixIconConstraints:
                                     BoxConstraints(minWidth: 16 * 1.5),
                               ),

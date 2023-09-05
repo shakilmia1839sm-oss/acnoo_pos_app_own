@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../data/customer_demo.dart';
 
@@ -112,5 +113,8 @@ class AddPurchaseController extends GetxController {
     selectedMode.value = purchaseMode.first;
     selectedPaymentType.value = paymentType.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
+
+    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
   }
 }
