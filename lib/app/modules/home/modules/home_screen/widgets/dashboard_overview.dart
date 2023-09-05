@@ -38,7 +38,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
       padding: REdgeInsets.fromLTRB(24, 16, 24, 24),
       child: Column(
         children: [

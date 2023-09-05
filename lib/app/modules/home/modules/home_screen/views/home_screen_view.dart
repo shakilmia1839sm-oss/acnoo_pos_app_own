@@ -73,10 +73,10 @@ class HomeScreenView extends GetView<HomeScreenController> {
           ),
         ),
         child: Obx(
-          () => SingleChildScrollView(
-            child: controller.showDashboardOverview.value
-                ? AcnooDashboardOverview()
-                : Column(
+          () => controller.showDashboardOverview.value
+              ? AcnooDashboardOverview()
+              : SingleChildScrollView(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       //--------Grid Menus--------//
@@ -179,7 +179,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                       RSizedBox(height: 24),
                     ],
                   ),
-          ),
+                ),
         ),
       ),
     );
