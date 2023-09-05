@@ -20,7 +20,19 @@ class SplashController extends GetxController
     });
   }
 
-//TODO: Change Routes.Home to Routes.Routes.LOGIN_REGISTRATION before release
+  Future<void> _writeInitialValues() async {
+    if (box.read('isVerified') == null) {
+      await box.write('isVerified', true);
+
+      print('written isVerified');
+    }
+    if (box.read('hasStore') == null) {
+      await box.write('hasStore', true);
+
+      print('written hasStore');
+    }
+  }
+
   @override
   void onInit() async {
     super.onInit();
@@ -38,8 +50,7 @@ class SplashController extends GetxController
     _animationController.forward();
     _splash();
 
-    await box.write('hasStore', false);
-    await box.write('isVerified', false);
+    _writeInitialValues();
   }
 
   @override

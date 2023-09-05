@@ -75,7 +75,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "TopUp",
       "color": Color(0xffFFF6ED),
-      "navigation": "/product-warranty",
+      "navigation": "/topup",
       "image": "assets/images/grid_menu/light_theme/grid_item16.png"
     },
     {

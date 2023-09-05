@@ -140,8 +140,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/user_settings/support_helpdesk/bindings/support_helpdesk_binding.dart';
-import '../modules/user_settings/support_helpdesk/views/support_helpdesk_view.dart';
+import '../modules/quick_access/topup/topup/bindings/topup_binding.dart';
+import '../modules/quick_access/topup/topup/views/topup_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -170,6 +170,8 @@ import '../modules/user_settings/settings/modules/languages/views/languages_view
 import '../modules/user_settings/settings/modules/notification/bindings/notification_binding.dart';
 import '../modules/user_settings/settings/modules/notification/views/notification_view.dart';
 import '../modules/user_settings/settings/views/settings_view.dart';
+import '../modules/user_settings/support_helpdesk/bindings/support_helpdesk_binding.dart';
+import '../modules/user_settings/support_helpdesk/views/support_helpdesk_view.dart';
 import '../modules/user_settings/terms_conditions/bindings/terms_conditions_binding.dart';
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
 
@@ -617,6 +619,11 @@ class AppPages {
       name: _Paths.SUPPORT_HELPDESK,
       page: () => const SupportHelpdeskView(),
       binding: SupportHelpdeskBinding(),
+    ),
+    GetPage(
+      name: _Paths.TOPUP,
+      page: () => const TopupView(),
+      binding: TopupBinding(),
     ),
   ];
 }
