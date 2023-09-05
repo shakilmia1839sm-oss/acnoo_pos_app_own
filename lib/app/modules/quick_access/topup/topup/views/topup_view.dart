@@ -14,10 +14,10 @@ class TopupView extends GetView<TopupController> {
         centerTitle: true,
       ),
       body: Center(
-        child: Text(
-          'TopupView is ${controller.isVerified?.value}',
-          style: TextStyle(fontSize: 20),
-        ),
+        child: Obx(() => Text(
+              'TopupView is ${controller.isIDVerified.value}',
+              style: TextStyle(fontSize: 20),
+            )),
       ),
     );
   }

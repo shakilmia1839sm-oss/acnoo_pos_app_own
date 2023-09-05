@@ -17,7 +17,7 @@ class SendSmsView extends GetView<SendSmsController> {
   Widget build(BuildContext context) {
     return Obx(
       () => Scaffold(
-        appBar: controller.isVerified.value
+        appBar: !controller.isIDVerified.value
             ? AppBar()
             : AppBar(
                 leadingWidth: 135.w,
@@ -82,7 +82,7 @@ class SendSmsView extends GetView<SendSmsController> {
                   ),
                 ],
               ),
-        body: controller.isVerified.value
+        body: !controller.isIDVerified.value
             ? AcnooScaffoldContainer(
                 child: Padding(
                 padding: REdgeInsets.all(24),

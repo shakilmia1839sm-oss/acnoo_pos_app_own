@@ -20,17 +20,18 @@ class SplashController extends GetxController
     });
   }
 
+  //TODO:Fix this function's condition for final release
   Future<void> _writeInitialValues() async {
-    if (box.read('isVerified') == null) {
-      await box.write('isVerified', true);
+    // if (box.read('isIDVerified') == null) {
+    await box.write('isIDVerified', false);
 
-      print('written isVerified');
-    }
-    if (box.read('hasStore') == null) {
-      await box.write('hasStore', true);
+    print('written isIDVerified');
+    // }
+    // if (box.read('hasStore') == null) {
+    await box.write('hasStore', false);
 
-      print('written hasStore');
-    }
+    print('written hasStore');
+    // }
   }
 
   @override

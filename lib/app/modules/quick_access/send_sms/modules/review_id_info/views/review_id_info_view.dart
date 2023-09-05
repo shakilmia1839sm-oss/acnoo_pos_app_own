@@ -182,7 +182,7 @@ class ReviewIdInfoView extends GetView<ReviewIdInfoController> {
   }
 }
 
-class ShowSuccess extends StatelessWidget {
+class ShowSuccess extends GetView<ReviewIdInfoController> {
   const ShowSuccess({super.key});
 
   @override
@@ -221,9 +221,9 @@ class ShowSuccess extends StatelessWidget {
             ),
             SizedBox(height: 32.h),
             TextButton(
-              onPressed: () async {
-                Get.offAllNamed('/home');
-              },
+              onPressed: () async => controller.saveIDSettings().then(
+                    (value) => Get.offAllNamed('/home'),
+                  ),
               style: AcnooButtonStyle.kPrimaryTextButton,
               child: Text('Done'),
             )

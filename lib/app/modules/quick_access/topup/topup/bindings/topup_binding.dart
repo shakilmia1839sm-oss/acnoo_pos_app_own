@@ -5,8 +5,6 @@ import '../controllers/topup_controller.dart';
 class TopupBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<TopupController>(
-      () => TopupController(),
-    );
+    Get.put<TopupController>(TopupController());
   }
 }
