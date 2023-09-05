@@ -44,7 +44,7 @@ flutter:
     - assets/images/
     - assets/images/banner_images/
     - assets/images/acnoo_assets/
-    - assets/images/grid_menu/
+    - assets/images/grid_menu/light_theme/
     - assets/images/report_images/
     - assets/images/onboard_images/
     - assets/images/subscription_images/

@@ -10,91 +10,97 @@ class HomeScreenController extends GetxController {
       "title": "Sales",
       "color": Color(0xffEDFAFF),
       "navigation": "/add-sales",
-      "image": "assets/images/grid_menu/grid_item01.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item01.png"
     },
     {
       "title": "Parties",
       "color": Color(0xffFFF6ED),
       "navigation": "/parties-list",
-      "image": "assets/images/grid_menu/grid_item02.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item02.png"
     },
     {
       "title": "Purchase",
       "color": Color(0xffEAFFEA),
       "navigation": "/add-purchase",
-      "image": "assets/images/grid_menu/grid_item03.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item03.png"
     },
     {
       "title": "Products",
       "color": Color(0xffEAFFEA),
       "navigation": "/product-list",
-      "image": "assets/images/grid_menu/grid_item04.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item04.png"
     },
     {
       "title": "Due List",
       "color": Color(0xffEDFAFF),
       "navigation": "/due-list",
-      "image": "assets/images/grid_menu/grid_item05.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item05.png"
     },
     {
       "title": "Stock",
       "color": Color(0xffFFF4F4),
       "navigation": "/stock-list",
-      "image": "assets/images/grid_menu/grid_item06.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item06.png"
     },
     {
       "title": "Reports",
       "color": Color(0xffFFF3FB),
       "navigation": "/reports",
-      "image": "assets/images/grid_menu/grid_item07.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item07.png"
     },
     {
       "title": "Sales List",
       "color": Color(0xffFFF4F4),
       "navigation": "/sales-list",
-      "image": "assets/images/grid_menu/grid_item08.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item08.png"
     },
     {
       "title": "Purchase List",
       "color": Color(0xffEDEFFF),
       "navigation": "/purchase-list",
-      "image": "assets/images/grid_menu/grid_item09.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item09.png"
     },
     {
       "title": "Loss/Profit",
       "color": Color(0xffEDFAFF),
       "navigation": "/loss-profit",
-      "image": "assets/images/grid_menu/grid_item10.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item10.png"
     },
     {
       "title": "Ledger",
       "color": Color(0xffEAFFEA),
       "navigation": "/ledger-list",
-      "image": "assets/images/grid_menu/grid_item11.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item11.png"
     },
     {
-      "title": "Warranty",
+      "title": "TopUp",
       "color": Color(0xffFFF6ED),
       "navigation": "/product-warranty",
-      "image": "assets/images/grid_menu/grid_item12.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item16.png"
     },
     {
       "title": "SMS",
       "color": Color(0xffFFF6ED),
       "navigation": "/send-sms",
-      "image": "assets/images/grid_menu/grid_item13.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item13.png"
     },
     {
       "title": "Income",
       "color": Color(0xffFFF3FB),
       "navigation": "/income-list",
-      "image": "assets/images/grid_menu/grid_item14.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item14.png"
     },
     {
       "title": "Expense",
       "color": Color(0xffEDFAFF),
       "navigation": "/expense-list",
-      "image": "assets/images/grid_menu/grid_item15.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item15.png"
+    },
+    {
+      "title": "Warranty",
+      "color": Color(0xffEDFAFF),
+      "navigation": "/product-warranty",
+      "image": "assets/images/grid_menu/light_theme/grid_item12.png"
     },
   ];
 

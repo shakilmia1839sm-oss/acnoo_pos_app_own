@@ -90,7 +90,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
                           crossAxisCount: 3,
                         ),
                         shrinkWrap: true,
-                        itemCount: 15,
+                        itemCount: controller.menuItems.length,
                         itemBuilder: (context, index) => InkResponse(
                           onTap: () =>
                               switch (controller.menuItems[index]['title']) {
