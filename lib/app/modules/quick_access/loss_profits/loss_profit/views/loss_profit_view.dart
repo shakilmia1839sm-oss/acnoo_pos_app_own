@@ -36,6 +36,7 @@ class LossProfitView extends GetView<LossProfitController> {
                   children: [
                     Expanded(
                       child: TextFormField(
+                        controller: controller.fromDateController,
                         readOnly: true,
                         decoration: InputDecoration(
                             labelText: 'From Date', hintText: 'Select Date'),
@@ -44,6 +45,9 @@ class LossProfitView extends GetView<LossProfitController> {
                           initialDate: DateTime.now(),
                           firstDate: DateTime(2023),
                           lastDate: DateTime(2024),
+                        ).then(
+                          (value) => controller.fromDateController.text =
+                              DateFormat('dd MMM yyyy').format(value!),
                         ),
                       ),
                     ),
@@ -52,6 +56,7 @@ class LossProfitView extends GetView<LossProfitController> {
                     //To Date Selector
                     Expanded(
                       child: TextFormField(
+                        controller: controller.toDateController,
                         readOnly: true,
                         decoration: InputDecoration(
                             labelText: 'To Date', hintText: 'Select Date'),
@@ -60,6 +65,9 @@ class LossProfitView extends GetView<LossProfitController> {
                           initialDate: DateTime.now(),
                           firstDate: DateTime(2023),
                           lastDate: DateTime(2024),
+                        ).then(
+                          (value) => controller.toDateController.text =
+                              DateFormat('dd MMM yyyy').format(value!),
                         ),
                       ),
                     ),

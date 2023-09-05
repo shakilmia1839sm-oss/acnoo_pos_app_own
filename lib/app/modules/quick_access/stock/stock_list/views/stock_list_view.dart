@@ -105,12 +105,15 @@ class StockListView extends GetView<StockListController> {
                           initialDate: DateTime.now(),
                           firstDate: DateTime(2023),
                           lastDate: DateTime(2024),
+                        ).then(
+                          (value) => controller.fromDateController.text =
+                              DateFormat('dd MMM yyyy').format(value!),
                         ),
                       ),
                     ),
                     RSizedBox(width: 12),
 
-                    //To Date
+                    //To Date Selector
                     Expanded(
                       child: TextFormField(
                         controller: controller.toDateController,
@@ -122,6 +125,9 @@ class StockListView extends GetView<StockListController> {
                           initialDate: DateTime.now(),
                           firstDate: DateTime(2023),
                           lastDate: DateTime(2024),
+                        ).then(
+                          (value) => controller.toDateController.text =
+                              DateFormat('dd MMM yyyy').format(value!),
                         ),
                       ),
                     ),

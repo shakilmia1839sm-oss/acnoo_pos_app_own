@@ -1,6 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class ExpenseReportController extends GetxController {
+  final TextEditingController fromDateController = TextEditingController();
+  final TextEditingController toDateController = TextEditingController();
+
   List<String> filterByFrequency = [
     "Daily",
     "Weekly",
@@ -12,7 +17,11 @@ class ExpenseReportController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
     selectedFilterByFrequency.value = filterByFrequency.first;
+
+    fromDateController.text = DateFormat('dd MMM yyyy')
+        .format(DateTime.now().subtract(Duration(days: 2)));
+
+    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }

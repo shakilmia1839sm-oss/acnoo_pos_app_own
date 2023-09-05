@@ -94,6 +94,7 @@ class PurchaseReportView extends GetView<PurchaseReportController> {
                 children: [
                   Expanded(
                     child: TextFormField(
+                      controller: controller.fromDateController,
                       readOnly: true,
                       decoration: InputDecoration(
                           labelText: 'From Date', hintText: 'Select Date'),
@@ -102,6 +103,9 @@ class PurchaseReportView extends GetView<PurchaseReportController> {
                         initialDate: DateTime.now(),
                         firstDate: DateTime(2023),
                         lastDate: DateTime(2024),
+                      ).then(
+                        (value) => controller.fromDateController.text =
+                            DateFormat('dd MMM yyyy').format(value!),
                       ),
                     ),
                   ),
@@ -110,6 +114,7 @@ class PurchaseReportView extends GetView<PurchaseReportController> {
                   //To Date Selector
                   Expanded(
                     child: TextFormField(
+                      controller: controller.toDateController,
                       readOnly: true,
                       decoration: InputDecoration(
                           labelText: 'To Date', hintText: 'Select Date'),
@@ -118,9 +123,13 @@ class PurchaseReportView extends GetView<PurchaseReportController> {
                         initialDate: DateTime.now(),
                         firstDate: DateTime(2023),
                         lastDate: DateTime(2024),
+                      ).then(
+                        (value) => controller.toDateController.text =
+                            DateFormat('dd MMM yyyy').format(value!),
                       ),
                     ),
                   ),
+
                   RSizedBox(width: 12),
 
                   //Frequency Selector
