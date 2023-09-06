@@ -32,6 +32,12 @@ class SplashController extends GetxController
 
     print('written hasStore');
     // }
+
+    // if (box.read('topUpBalance') == null) {
+    await box.write('topUpBalance', 0);
+
+    print('written topUpBalance');
+    // }
   }
 
   @override

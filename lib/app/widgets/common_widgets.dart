@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
 import '../data/customer_demo.dart';
@@ -921,6 +922,131 @@ class AcnooSubsPopup extends StatelessWidget {
               ),
             )
           ],
+        ),
+      ),
+    );
+  }
+}
+
+//bKash Style Balance Widget
+class CusomBalanceWidget extends StatefulWidget {
+  const CusomBalanceWidget({Key? key, required this.balance}) : super(key: key);
+
+  final double balance;
+
+  @override
+  State<CusomBalanceWidget> createState() => _CusomBalanceWidgetState();
+}
+
+class _CusomBalanceWidgetState extends State<CusomBalanceWidget> {
+  bool showBalance = false;
+  bool isAnimating = false;
+
+  _animateContainer() {
+    setState(() {
+      showBalance = true;
+      isAnimating = true;
+    });
+    Future.delayed(
+      Duration(milliseconds: 3000),
+      () => setState(() {
+        showBalance = false;
+        isAnimating = false;
+      }),
+    );
+  }
+
+//Number formatter
+  String formatAmount(double amount) =>
+      NumberFormat('#,###,###,###,###').format(amount);
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: REdgeInsets.all(16),
+      child: InkWell(
+        onTap: () => isAnimating ? null : _animateContainer(),
+        borderRadius: BorderRadius.circular(30),
+        child: Container(
+          constraints: BoxConstraints(
+            minHeight: 28.h,
+            minWidth: 100.w,
+            maxHeight: 30.h,
+            maxWidth: 110.w,
+          ),
+          alignment: Alignment.centerLeft,
+          padding: REdgeInsets.symmetric(horizontal: 6, vertical: 3),
+          decoration: BoxDecoration(
+            color: AcnooAppColors.kWhite,
+            borderRadius: BorderRadius.circular(160),
+          ),
+          child: Stack(
+            alignment: Alignment.centerLeft,
+            children: [
+              AnimatedOpacity(
+                duration: Duration(milliseconds: 350),
+                opacity: showBalance ? 1 : 0,
+                alwaysIncludeSemantics: true,
+                curve: Curves.easeInCubic,
+                child: Visibility(
+                  visible: showBalance,
+                  child: RSizedBox(
+                    width: 100 - 18,
+                    child: Text(
+                      formatAmount(widget.balance),
+                      overflow: TextOverflow.ellipsis,
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 13.spMax,
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.k02,
+                      ),
+                    ).marginOnly(left: 4),
+                  ),
+                ),
+              ),
+              AnimatedAlign(
+                alignment:
+                    showBalance ? Alignment.centerRight : Alignment.centerLeft,
+                duration: Duration(milliseconds: 700),
+                curve: Curves.linearToEaseOut,
+                child: Container(
+                  height: 22.h,
+                  width: 22.h,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AcnooAppColors.kPrimary,
+                  ),
+                  child: Text(
+                    '৳',
+                    style: TextStyle(
+                      fontSize: 16.spMax,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: AnimatedOpacity(
+                  duration: Duration(milliseconds: 350),
+                  opacity: showBalance ? 0 : 1,
+                  alwaysIncludeSemantics: true,
+                  curve: Curves.easeInCubic,
+                  child: Visibility(
+                    visible: !showBalance,
+                    child: Text(
+                      'Balance',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 13.spMax,
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.k02,
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

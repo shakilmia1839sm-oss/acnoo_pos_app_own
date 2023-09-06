@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
+
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 
 import '../controllers/topup_controller.dart';
 
@@ -10,14 +11,13 @@ class TopupView extends GetView<TopupController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TopupView'),
-        centerTitle: true,
+        title: Text('Top Up'),
+        actions: [
+          CusomBalanceWidget(balance: 50000000),
+        ],
       ),
-      body: Center(
-        child: Obx(() => Text(
-              'TopupView is ${controller.isIDVerified.value}',
-              style: TextStyle(fontSize: 20),
-            )),
+      body: AcnooScaffoldContainer(
+        child: Column(),
       ),
     );
   }
