@@ -90,6 +90,7 @@ abstract class Routes {
   static const VIEW_EMPLOYEE_DETAILS = _Paths.VIEW_EMPLOYEE_DETAILS;
   static const SUPPORT_HELPDESK = _Paths.SUPPORT_HELPDESK;
   static const TOPUP = _Paths.TOPUP;
+  static const ADD_BALANCE = _Paths.ADD_BALANCE;
 }
 
 abstract class _Paths {
@@ -181,4 +182,5 @@ abstract class _Paths {
   static const VIEW_EMPLOYEE_DETAILS = '/view-employee-details';
   static const SUPPORT_HELPDESK = '/support-helpdesk';
   static const TOPUP = '/topup';
+  static const ADD_BALANCE = '/add-balance';
 }

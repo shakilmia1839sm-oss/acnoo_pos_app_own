@@ -929,16 +929,17 @@ class AcnooSubsPopup extends StatelessWidget {
 }
 
 //bKash Style Balance Widget
-class CusomBalanceWidget extends StatefulWidget {
-  const CusomBalanceWidget({Key? key, required this.balance}) : super(key: key);
+class CustomBalanceWidget extends StatefulWidget {
+  const CustomBalanceWidget({Key? key, required this.balance})
+      : super(key: key);
 
   final double balance;
 
   @override
-  State<CusomBalanceWidget> createState() => _CusomBalanceWidgetState();
+  State<CustomBalanceWidget> createState() => _CustomBalanceWidgetState();
 }
 
-class _CusomBalanceWidgetState extends State<CusomBalanceWidget> {
+class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
   bool showBalance = false;
   bool isAnimating = false;
 
