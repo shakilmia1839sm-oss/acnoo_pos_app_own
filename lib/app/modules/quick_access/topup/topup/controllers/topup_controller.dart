@@ -10,6 +10,7 @@ class TopupController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
+
     isIDVerified.value = await box.read('isIDVerified') ?? false;
     topUpBalance.value = await box.read('topUpBalance') ?? 0;
   }

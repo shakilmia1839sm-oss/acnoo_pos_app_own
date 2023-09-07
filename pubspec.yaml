@@ -47,6 +47,7 @@ flutter:
     - assets/images/grid_menu/light_theme/
     - assets/images/report_images/
     - assets/images/onboard_images/
+    - assets/images/mobile_operators/
     - assets/images/subscription_images/
     - assets/images/subscription_images/icon/
     - assets/images/payment_images/

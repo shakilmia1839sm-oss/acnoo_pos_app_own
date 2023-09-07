@@ -91,6 +91,7 @@ abstract class Routes {
   static const SUPPORT_HELPDESK = _Paths.SUPPORT_HELPDESK;
   static const TOPUP = _Paths.TOPUP;
   static const ADD_BALANCE = _Paths.ADD_BALANCE;
+  static const TOPUP_AMOUNT = _Paths.TOPUP_AMOUNT;
 }
 
 abstract class _Paths {
@@ -183,4 +184,5 @@ abstract class _Paths {
   static const SUPPORT_HELPDESK = '/support-helpdesk';
   static const TOPUP = '/topup';
   static const ADD_BALANCE = '/add-balance';
+  static const TOPUP_AMOUNT = '/topup-amount';
 }
