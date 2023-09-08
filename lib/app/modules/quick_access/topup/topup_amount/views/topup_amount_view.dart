@@ -442,7 +442,7 @@ class SMSOfferTab extends StatelessWidget {
       itemBuilder: (context, index) => Padding(
         padding: REdgeInsets.only(bottom: 12),
         child: TopupTileWidget(
-          offerTypes: TopUpOfferTypes.Minutes,
+          offerTypes: TopUpOfferTypes.SMS,
           title: '500 SMS',
           price: 100,
           duration: '15 Days',
