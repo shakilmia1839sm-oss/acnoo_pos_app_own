@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -253,12 +254,132 @@ class TopupAmountView extends GetView<TopupAmountController> {
   }
 }
 
-class AmountTab extends StatelessWidget {
+class AmountTab extends StatefulWidget {
   const AmountTab({super.key});
 
   @override
+  State<AmountTab> createState() => _AmountTabState();
+}
+
+class _AmountTabState extends State<AmountTab> {
+  List<int> quickAmounts = [50, 100, 200, 300];
+
+  final TextEditingController amountController = TextEditingController();
+  bool showNextBtn = false;
+  int amount = 0;
+  void updateAmount(String? value) {
+    if (value != null && value.isNotEmpty) {
+      int tempAmount = int.parse(value);
+      amount = tempAmount;
+
+      setState(() => amount);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Padding(
+      padding: REdgeInsets.all(16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: List.generate(
+              quickAmounts.length,
+              (index) => Padding(
+                padding: REdgeInsets.only(
+                  bottom: index + 1 == quickAmounts.length ? 0 : 14,
+                ),
+                child: InkWell(
+                  onTap: () => setState(() {
+                    amount = quickAmounts[index];
+                    amountController.text = quickAmounts[index].toString();
+                    showNextBtn = true;
+                  }),
+                  child: Container(
+                    height: 32.h,
+                    width: (32 * 2).w,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                    ),
+                    child: Text(
+                      quickAmounts[index].toString(),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 16.spMax,
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextFormField(
+                  controller: amountController,
+                  textAlign: TextAlign.center,
+                  keyboardType: TextInputType.number,
+                  style:
+                      AcnooTextStyle.kSubtitleText.copyWith(fontSize: 24.spMax),
+                  decoration: AcnooInputDecoration.kUnstyledTextField.copyWith(
+                    hintText: '৳0',
+                    hintStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 24.spMax,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
+                  ),
+                  onChanged: (value) {
+                    updateAmount(value);
+                    if (amountController.text.isNotEmpty) {
+                      if (amount > 0) {
+                        showNextBtn = true;
+                      }
+                    } else {
+                      showNextBtn = false;
+                    }
+                    setState(() => showNextBtn);
+                  },
+                ),
+                RSizedBox.vertical(showNextBtn ? 24 : 34 + 24),
+                Visibility(
+                  visible: showNextBtn,
+                  child: InkWell(
+                    onTap: () => Get.toNamed('/topup-type'),
+                    child: Container(
+                      height: 46.h,
+                      width: 46.h,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                      child: Icon(
+                        UniconsLine.arrow_right,
+                        color: AcnooAppColors.kWhite,
+                        size: 24.spMax,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
   }
 }
 
