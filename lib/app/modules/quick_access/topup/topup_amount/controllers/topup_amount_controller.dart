@@ -24,6 +24,6 @@ class TopupAmountController extends GetxController
     tabController = TabController(length: tabItems.length, vsync: this);
     tabController.addListener(() => update());
     topUpBalance.value = await box.read('topUpBalance') ?? 0;
-    selectedOperator.value = await Get.arguments['operator'];
+    selectedOperator.value = Get.arguments['operator'];
   }
 }

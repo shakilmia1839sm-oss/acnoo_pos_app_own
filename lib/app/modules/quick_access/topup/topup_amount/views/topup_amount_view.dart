@@ -280,106 +280,116 @@ class _AmountTabState extends State<AmountTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: REdgeInsets.all(16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: List.generate(
-              quickAmounts.length,
-              (index) => Padding(
-                padding: REdgeInsets.only(
-                  bottom: index + 1 == quickAmounts.length ? 0 : 14,
-                ),
-                child: InkWell(
-                  onTap: () => setState(() {
-                    amount = quickAmounts[index];
-                    amountController.text = quickAmounts[index].toString();
-                    showNextBtn = true;
-                  }),
-                  child: Container(
-                    height: 32.h,
-                    width: (32 * 2).w,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(
-                        color: AcnooAppColors.kPrimary,
+    return GetBuilder<TopupAmountController>(
+      init: TopupAmountController(),
+      builder: (controller) => Padding(
+        padding: REdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(
+                quickAmounts.length,
+                (index) => Padding(
+                  padding: REdgeInsets.only(
+                    bottom: index + 1 == quickAmounts.length ? 0 : 14,
+                  ),
+                  child: InkWell(
+                    onTap: () => setState(() {
+                      amount = quickAmounts[index];
+                      amountController.text = quickAmounts[index].toString();
+                      showNextBtn = true;
+                    }),
+                    child: Container(
+                      height: 32.h,
+                      width: (32 * 2).w,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(
+                          color: AcnooAppColors.kPrimary,
+                        ),
                       ),
-                    ),
-                    child: Text(
-                      quickAmounts[index].toString(),
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 16.spMax,
-                        fontWeight: FontWeight.w500,
-                        color: AcnooAppColors.kPrimary,
+                      child: Text(
+                        quickAmounts[index].toString(),
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 16.spMax,
+                          fontWeight: FontWeight.w500,
+                          color: AcnooAppColors.kPrimary,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextFormField(
-                  controller: amountController,
-                  textAlign: TextAlign.center,
-                  keyboardType: TextInputType.number,
-                  style:
-                      AcnooTextStyle.kSubtitleText.copyWith(fontSize: 24.spMax),
-                  decoration: AcnooInputDecoration.kUnstyledTextField.copyWith(
-                    hintText: '৳0',
-                    hintStyle: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 24.spMax,
-                      fontWeight: FontWeight.w500,
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextFormField(
+                    controller: amountController,
+                    textAlign: TextAlign.center,
+                    keyboardType: TextInputType.number,
+                    style: AcnooTextStyle.kSubtitleText
+                        .copyWith(fontSize: 24.spMax),
+                    decoration:
+                        AcnooInputDecoration.kUnstyledTextField.copyWith(
+                      hintText: '৳0',
+                      hintStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 24.spMax,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedErrorBorder: InputBorder.none,
                     ),
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    errorBorder: InputBorder.none,
-                    focusedErrorBorder: InputBorder.none,
-                  ),
-                  onChanged: (value) {
-                    updateAmount(value);
-                    if (amountController.text.isNotEmpty) {
-                      if (amount > 0) {
-                        showNextBtn = true;
+                    onChanged: (value) {
+                      updateAmount(value);
+                      if (amountController.text.isNotEmpty) {
+                        if (amount > 0) {
+                          showNextBtn = true;
+                        }
+                      } else {
+                        showNextBtn = false;
                       }
-                    } else {
-                      showNextBtn = false;
-                    }
-                    setState(() => showNextBtn);
-                  },
-                ),
-                RSizedBox.vertical(showNextBtn ? 24 : 34 + 24),
-                Visibility(
-                  visible: showNextBtn,
-                  child: InkWell(
-                    onTap: () => Get.toNamed('/topup-type'),
-                    child: Container(
-                      height: 46.h,
-                      width: 46.h,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AcnooAppColors.kPrimary,
+                      setState(() => showNextBtn);
+                    },
+                  ),
+                  RSizedBox.vertical(showNextBtn ? 24 : 34 + 24),
+                  Visibility(
+                    visible: showNextBtn,
+                    child: InkWell(
+                      onTap: () => Get.toNamed(
+                        '/topup-type',
+                        arguments: {
+                          'operator': controller.selectedOperator.value,
+                          'rechargeAmount': amount,
+                        },
                       ),
-                      child: Icon(
-                        UniconsLine.arrow_right,
-                        color: AcnooAppColors.kWhite,
-                        size: 24.spMax,
+                      child: Container(
+                        height: 46.h,
+                        width: 46.h,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AcnooAppColors.kPrimary,
+                        ),
+                        child: Icon(
+                          UniconsLine.arrow_right,
+                          color: AcnooAppColors.kWhite,
+                          size: 24.spMax,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          )
-        ],
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
@@ -390,19 +400,28 @@ class InternetOfferTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: REdgeInsets.all(16),
-      itemCount: 20,
-      itemBuilder: (context, index) => Padding(
-        padding: REdgeInsets.only(bottom: 12),
-        child: TopupTileWidget(
-          offerTypes: TopUpOfferTypes.Internet,
-          title: '15 GB',
-          price: 200,
-          duration: '15 Days',
-          hasCashback: index < 4,
-          cashbackAmount: 10,
-          onTap: () => Get.toNamed('/topup-type'),
+    return GetBuilder<TopupAmountController>(
+      init: TopupAmountController(),
+      builder: (controller) => ListView.builder(
+        padding: REdgeInsets.all(16),
+        itemCount: 20,
+        itemBuilder: (context, index) => Padding(
+          padding: REdgeInsets.only(bottom: 12),
+          child: TopupTileWidget(
+            offerTypes: TopUpOfferTypes.Internet,
+            title: '15 GB',
+            price: 200,
+            duration: '15 Days',
+            hasCashback: index < 4,
+            cashbackAmount: 10,
+            onTap: () => Get.toNamed(
+              '/topup-type',
+              arguments: {
+                'operator': controller.selectedOperator.value,
+                'rechargeAmount': 200,
+              },
+            ),
+          ),
         ),
       ),
     );
@@ -414,21 +433,32 @@ class MinutesOfferTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: REdgeInsets.all(16),
-      itemCount: 20,
-      itemBuilder: (context, index) => Padding(
-        padding: REdgeInsets.only(bottom: 12),
-        child: TopupTileWidget(
-          offerTypes: TopUpOfferTypes.Minutes,
-          title: '190 Mins',
-          price: 200,
-          duration: '15 Days',
-          hasCashback: index < 4,
-          cashbackAmount: 10,
-          onTap: () => Get.toNamed('/topup-type'),
-        ),
-      ),
+    return GetBuilder<TopupAmountController>(
+      init: TopupAmountController(),
+      builder: (controller) {
+        return ListView.builder(
+          padding: REdgeInsets.all(16),
+          itemCount: 20,
+          itemBuilder: (context, index) => Padding(
+            padding: REdgeInsets.only(bottom: 12),
+            child: TopupTileWidget(
+              offerTypes: TopUpOfferTypes.Minutes,
+              title: '190 Mins',
+              price: 200,
+              duration: '15 Days',
+              hasCashback: index < 4,
+              cashbackAmount: 10,
+              onTap: () => Get.toNamed(
+                '/topup-type',
+                arguments: {
+                  'operator': controller.selectedOperator.value,
+                  'rechargeAmount': 200
+                },
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -438,21 +468,32 @@ class SMSOfferTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: REdgeInsets.all(16),
-      itemCount: 20,
-      itemBuilder: (context, index) => Padding(
-        padding: REdgeInsets.only(bottom: 12),
-        child: TopupTileWidget(
-          offerTypes: TopUpOfferTypes.SMS,
-          title: '500 SMS',
-          price: 100,
-          duration: '15 Days',
-          hasCashback: index < 4,
-          cashbackAmount: 10,
-          onTap: () => Get.toNamed('/topup-type'),
-        ),
-      ),
+    return GetBuilder<TopupAmountController>(
+      init: TopupAmountController(),
+      builder: (controller) {
+        return ListView.builder(
+          padding: REdgeInsets.all(16),
+          itemCount: 20,
+          itemBuilder: (context, index) => Padding(
+            padding: REdgeInsets.only(bottom: 12),
+            child: TopupTileWidget(
+              offerTypes: TopUpOfferTypes.SMS,
+              title: '500 SMS',
+              price: 100,
+              duration: '15 Days',
+              hasCashback: index < 4,
+              cashbackAmount: 10,
+              onTap: () => Get.toNamed(
+                '/topup-type',
+                arguments: {
+                  'operator': controller.selectedOperator.value,
+                  'rechargeAmount': 200,
+                },
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
