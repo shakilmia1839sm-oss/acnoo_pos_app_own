@@ -402,6 +402,7 @@ class InternetOfferTab extends StatelessWidget {
           duration: '15 Days',
           hasCashback: index < 4,
           cashbackAmount: 10,
+          onTap: () => Get.toNamed('/topup-type'),
         ),
       ),
     );
@@ -425,6 +426,7 @@ class MinutesOfferTab extends StatelessWidget {
           duration: '15 Days',
           hasCashback: index < 4,
           cashbackAmount: 10,
+          onTap: () => Get.toNamed('/topup-type'),
         ),
       ),
     );
@@ -448,6 +450,7 @@ class SMSOfferTab extends StatelessWidget {
           duration: '15 Days',
           hasCashback: index < 4,
           cashbackAmount: 10,
+          onTap: () => Get.toNamed('/topup-type'),
         ),
       ),
     );
