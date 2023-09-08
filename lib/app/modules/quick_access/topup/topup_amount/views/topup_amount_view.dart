@@ -17,7 +17,9 @@ class TopupAmountView extends GetView<TopupAmountController> {
   Widget build(BuildContext context) {
     List<Widget> tabChildren = [
       AmountTab(),
-      InternetTab(),
+      InternetOfferTab(),
+      MinutesOfferTab(),
+      SMSOfferTab(),
     ];
     return GetBuilder<TopupAmountController>(
       init: TopupAmountController(),
@@ -383,8 +385,8 @@ class _AmountTabState extends State<AmountTab> {
   }
 }
 
-class InternetTab extends StatelessWidget {
-  const InternetTab({super.key});
+class InternetOfferTab extends StatelessWidget {
+  const InternetOfferTab({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -397,6 +399,52 @@ class InternetTab extends StatelessWidget {
           offerTypes: TopUpOfferTypes.Internet,
           title: '15 GB',
           price: 200,
+          duration: '15 Days',
+          hasCashback: index < 4,
+          cashbackAmount: 10,
+        ),
+      ),
+    );
+  }
+}
+
+class MinutesOfferTab extends StatelessWidget {
+  const MinutesOfferTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      padding: REdgeInsets.all(16),
+      itemCount: 20,
+      itemBuilder: (context, index) => Padding(
+        padding: REdgeInsets.only(bottom: 12),
+        child: TopupTileWidget(
+          offerTypes: TopUpOfferTypes.Minutes,
+          title: '190 Mins',
+          price: 200,
+          duration: '15 Days',
+          hasCashback: index < 4,
+          cashbackAmount: 10,
+        ),
+      ),
+    );
+  }
+}
+
+class SMSOfferTab extends StatelessWidget {
+  const SMSOfferTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      padding: REdgeInsets.all(16),
+      itemCount: 20,
+      itemBuilder: (context, index) => Padding(
+        padding: REdgeInsets.only(bottom: 12),
+        child: TopupTileWidget(
+          offerTypes: TopUpOfferTypes.Minutes,
+          title: '500 SMS',
+          price: 100,
           duration: '15 Days',
           hasCashback: index < 4,
           cashbackAmount: 10,

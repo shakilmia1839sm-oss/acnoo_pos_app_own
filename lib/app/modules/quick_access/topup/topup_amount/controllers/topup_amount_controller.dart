@@ -16,7 +16,6 @@ class TopupAmountController extends GetxController
     "Internet",
     "Minutes",
     "SMS",
-    "Bundle",
   ];
 
   @override
