@@ -92,6 +92,7 @@ abstract class Routes {
   static const TOPUP = _Paths.TOPUP;
   static const ADD_BALANCE = _Paths.ADD_BALANCE;
   static const TOPUP_AMOUNT = _Paths.TOPUP_AMOUNT;
+  static const TOPUP_TYPE = _Paths.TOPUP_TYPE;
 }
 
 abstract class _Paths {
@@ -185,4 +186,5 @@ abstract class _Paths {
   static const TOPUP = '/topup';
   static const ADD_BALANCE = '/add-balance';
   static const TOPUP_AMOUNT = '/topup-amount';
+  static const TOPUP_TYPE = '/topup-type';
 }

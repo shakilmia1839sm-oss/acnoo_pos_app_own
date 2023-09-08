@@ -7,6 +7,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../widget/operator_selector.dart';
 import '../controllers/topup_controller.dart';
 
 class TopupView extends GetView<TopupController> {
@@ -146,9 +147,12 @@ class TopupView extends GetView<TopupController> {
                             suffixIcon: InkWell(
                               onTap: () => Get.bottomSheet(
                                 SelectOperatorBottomSheet(
-                                  ontap: () {
+                                  ontap: (value) {
                                     Get.close(1);
-                                    Get.toNamed('/topup-amount');
+                                    Get.toNamed(
+                                      '/topup-amount',
+                                      arguments: {'operator': value},
+                                    );
                                   },
                                 ),
                                 backgroundColor: AcnooAppColors.kWhite,
@@ -228,7 +232,8 @@ class TopupView extends GetView<TopupController> {
                             child: ListTile(
                               contentPadding: EdgeInsets.zero,
                               leading: AcnooInitialsAvatar(
-                                  fullName: 'Shaidul Islam'),
+                                fullName: 'Shaidul Islam',
+                              ),
                               title: Text('Shaidul Islam'),
                               horizontalTitleGap: 10,
                               subtitle: Text('01655671613'),
@@ -367,83 +372,6 @@ class ShowZeroBalance extends StatelessWidget {
           )
         ],
       ),
-    );
-  }
-}
-
-class SelectOperatorBottomSheet extends StatelessWidget {
-  const SelectOperatorBottomSheet({Key? key, this.ontap}) : super(key: key);
-  final Function()? ontap;
-
-  @override
-  Widget build(BuildContext context) {
-    Map<String, String> operators = {
-      'Airtel': 'assets/images/mobile_operators/airtel_logo.png',
-      'Banglalink': 'assets/images/mobile_operators/banglalink_logo.png',
-      'Grameenphone': 'assets/images/mobile_operators/grameenphone_logo.png',
-      'Robi': 'assets/images/mobile_operators/robi_logo.png',
-      'Teletalk': 'assets/images/mobile_operators/teletalk_logo.png',
-    };
-    return Column(
-      children: [
-        Container(
-          padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: AcnooAppColors.kLine,
-              ),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Select The Current Operator',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 16.spMax,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              InkWell(
-                onTap: () => Get.close(1),
-                child: Icon(Icons.close),
-              ),
-            ],
-          ),
-        ),
-        GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            childAspectRatio: 1 / 1,
-            crossAxisCount: 3,
-            mainAxisSpacing: 16.h,
-            crossAxisSpacing: 16.w,
-          ),
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          shrinkWrap: true,
-          itemCount: operators.length,
-          itemBuilder: (context, index) => InkWell(
-            onTap: ontap,
-            child: Container(
-              padding: REdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AcnooAppColors.kWhite,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.10),
-                    blurRadius: 2.5,
-                    spreadRadius: 0.5,
-                  ),
-                ],
-              ),
-              child: Image.asset(
-                operators.values.toList()[index],
-              ),
-            ),
-          ),
-        )
-      ],
     );
   }
 }
