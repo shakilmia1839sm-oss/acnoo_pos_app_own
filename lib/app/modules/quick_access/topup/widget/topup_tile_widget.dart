@@ -7,6 +7,8 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../../widgets/constants.dart';
 
+enum TopUpOfferTypes { Internet, Minutes, SMS, Bundle }
+
 class TopupTileWidget extends StatelessWidget {
   const TopupTileWidget({
     Key? key,
@@ -15,12 +17,14 @@ class TopupTileWidget extends StatelessWidget {
     required this.duration,
     required this.hasCashback,
     required this.cashbackAmount,
+    required this.offerTypes,
   }) : super(key: key);
   final String title;
   final int price;
   final String duration;
   final bool hasCashback;
   final int cashbackAmount;
+  final TopUpOfferTypes offerTypes;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +69,12 @@ class TopupTileWidget extends StatelessWidget {
                     Row(
                       children: [
                         Icon(
-                          FeatherIcons.globe,
+                          switch (offerTypes) {
+                            TopUpOfferTypes.Internet => FeatherIcons.globe,
+                            TopUpOfferTypes.Minutes => FeatherIcons.smartphone,
+                            TopUpOfferTypes.SMS => IconlyLight.chat,
+                            TopUpOfferTypes.Bundle => Icons.discount_outlined,
+                          },
                           size: 16.spMax,
                           color: AcnooAppColors.kParagraphColor,
                         ),

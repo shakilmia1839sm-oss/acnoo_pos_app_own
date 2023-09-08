@@ -394,6 +394,7 @@ class InternetTab extends StatelessWidget {
       itemBuilder: (context, index) => Padding(
         padding: REdgeInsets.only(bottom: 12),
         child: TopupTileWidget(
+          offerTypes: TopUpOfferTypes.Internet,
           title: '15 GB',
           price: 200,
           duration: '15 Days',
