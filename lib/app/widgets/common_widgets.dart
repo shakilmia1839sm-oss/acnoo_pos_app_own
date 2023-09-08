@@ -48,7 +48,7 @@ class AcnooScaffoldContainer extends StatelessWidget {
                   BoxDecoration(color: topBarBgColor ?? AcnooAppColors.kWhite),
               child: topBar!,
             ),
-          Expanded(
+          Flexible(
             child: DecoratedBox(
               decoration:
                   BoxDecoration(color: childBgColor ?? AcnooAppColors.kWhite),
