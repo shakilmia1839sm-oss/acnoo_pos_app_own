@@ -25,7 +25,13 @@ class TopupTypeView extends GetView<TopupTypeController> {
           padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
-            onPressed: () {},
+            onPressed: () => Get.toNamed('/confirm-topup', arguments: {
+              'operator': controller.selectedOperator.value,
+              'rechargeAmount': controller.rechargeAmount,
+              'topUpType': controller.selectedTopUpTypes.value,
+              'newTopUpBalance':
+                  (controller.topUpBalance - controller.rechargeAmount).abs(),
+            }),
             style: AcnooButtonStyle.kPrimaryTextButton,
             child: Text('Next'),
           ),
@@ -187,7 +193,7 @@ class TopupTypeView extends GetView<TopupTypeController> {
                             ),
                             RSizedBox.vertical(4),
                             Text(
-                              '৳${(controller.topUpBalance - controller.rechargeAmount).abs().toStringAsFixed(2)}',
+                              '৳${((controller.topUpBalance - controller.rechargeAmount).abs()).toStringAsFixed(2)}',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 16.spMax,
                                 fontWeight: FontWeight.w500,
@@ -281,53 +287,56 @@ class TopupTypeView extends GetView<TopupTypeController> {
                           ),
                         ),
                         RSizedBox.vertical(8),
-                        Row(
-                          children: [
-                            ...List.generate(
-                              controller.selectedOperator.value!.key ==
-                                      'Grameenphone'
-                                  ? controller.topUpTypes.length
-                                  : controller.topUpTypes.length - 1,
-                              (index) => Padding(
-                                padding: REdgeInsets.only(right: 12),
-                                child: InkWell(
-                                  onTap: () {
-                                    controller.selectedTopUpTypes.value =
-                                        controller.topUpTypes[index];
-                                    controller.update();
-                                  },
-                                  child: Container(
-                                    padding: REdgeInsets.symmetric(
-                                      horizontal: 20,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color:
-                                          controller.selectedTopUpTypes.value ==
-                                                  controller.topUpTypes[index]
-                                              ? AcnooAppColors.kPrimary
-                                              : null,
-                                      borderRadius: BorderRadius.circular(48),
-                                      border: Border.all(
-                                          color: AcnooAppColors.kPrimary),
-                                    ),
-                                    child: Text(
-                                      controller.topUpTypes[index],
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontSize: 16.spMax,
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              ...List.generate(
+                                controller.selectedOperator.value!.key ==
+                                        'Grameenphone'
+                                    ? controller.topUpTypes.length
+                                    : controller.topUpTypes.length - 1,
+                                (index) => Padding(
+                                  padding: REdgeInsets.only(right: 12),
+                                  child: InkWell(
+                                    onTap: () {
+                                      controller.selectedTopUpTypes.value =
+                                          controller.topUpTypes[index];
+                                      controller.update();
+                                    },
+                                    child: Container(
+                                      padding: REdgeInsets.symmetric(
+                                        horizontal: 20,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
                                         color: controller
                                                     .selectedTopUpTypes.value ==
                                                 controller.topUpTypes[index]
-                                            ? AcnooAppColors.kWhite
-                                            : AcnooAppColors.kPrimary,
+                                            ? AcnooAppColors.kPrimary
+                                            : null,
+                                        borderRadius: BorderRadius.circular(48),
+                                        border: Border.all(
+                                            color: AcnooAppColors.kPrimary),
+                                      ),
+                                      child: Text(
+                                        controller.topUpTypes[index],
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 16.spMax,
+                                          color: controller.selectedTopUpTypes
+                                                      .value ==
+                                                  controller.topUpTypes[index]
+                                              ? AcnooAppColors.kWhite
+                                              : AcnooAppColors.kPrimary,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            )
-                          ],
+                              )
+                            ],
+                          ),
                         )
                       ],
                     ),

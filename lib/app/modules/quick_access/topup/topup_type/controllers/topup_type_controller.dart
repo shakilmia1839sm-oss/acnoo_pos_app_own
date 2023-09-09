@@ -24,5 +24,6 @@ class TopupTypeController extends GetxController {
     rechargeAmount = Get.arguments['rechargeAmount'];
     topUpBalance = await box.read('topUpBalance');
     selectedTopUpTypes.value = topUpTypes.first;
+    update();
   }
 }
