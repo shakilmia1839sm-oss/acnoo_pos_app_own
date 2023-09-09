@@ -165,13 +165,360 @@ class AddNewProductView extends GetView<AddNewProductController> {
                       24, controller.productImages.isEmpty ? 24 : 0, 24, 0),
                   child: Column(
                     children: [
-                      //Product Name
+                      // Product Name
                       TextFormField(
                         decoration: InputDecoration(
                           labelText: 'Product name*',
                           hintText: 'Enter Product Name',
                         ),
                       ),
+
+                      // SearchField<ProductVariationModel>(
+                      //   searchInputDecoration: InputDecoration(
+                      //     labelText: 'Product Name',
+                      //     hintText: 'Enter product name',
+                      //   ),
+                      //   maxSuggestionsInViewPort: 4,
+                      //   scrollbarAlwaysVisible: false,
+                      //   offset: Offset(0, kToolbarHeight),
+                      //   itemHeight: (57 + 10).h,
+                      //   emptyWidget: Padding(
+                      //     padding: REdgeInsets.symmetric(
+                      //         horizontal: 16, vertical: 10),
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //       children: [
+                      //         Text(
+                      //           'Product not found',
+                      //           style: AcnooTextStyle.kSubtitleText.copyWith(
+                      //             fontSize: 15.sp,
+                      //             fontWeight: FontWeight.w500,
+                      //             color: AcnooAppColors.k02,
+                      //           ),
+                      //         ),
+                      //         Row(
+                      //           children: [
+                      //             Icon(
+                      //               Icons.add_circle,
+                      //               color: AcnooAppColors.kPrimary,
+                      //               size: 20.sp,
+                      //             ),
+                      //             RSizedBox(width: 4),
+                      //             Text(
+                      //               'Add New',
+                      //               style:
+                      //                   AcnooTextStyle.kSubtitleText.copyWith(
+                      //                 fontSize: 15.sp,
+                      //                 fontWeight: FontWeight.w500,
+                      //                 color: AcnooAppColors.kPrimary,
+                      //               ),
+                      //             ),
+                      //           ],
+                      //         )
+                      //       ],
+                      //     ),
+                      //   ),
+                      //   suggestions: [
+                      //     //First Item
+                      //     SearchFieldListItem(
+                      //       '',
+                      //       item: null,
+                      //       child: Padding(
+                      //         padding: REdgeInsets.symmetric(
+                      //             horizontal: 16, vertical: 10),
+                      //         child: Row(
+                      //           mainAxisAlignment:
+                      //               MainAxisAlignment.spaceBetween,
+                      //           children: [
+                      //             Text(
+                      //               'Showing saved Parties',
+                      //               style:
+                      //                   AcnooTextStyle.kSubtitleText.copyWith(
+                      //                 fontSize: 15.sp,
+                      //                 fontWeight: FontWeight.w500,
+                      //                 color: AcnooAppColors.k02,
+                      //               ),
+                      //             ),
+                      //             InkWell(
+                      //               onTap: () =>
+                      //                   Get.toNamed('/add-product-variation'),
+                      //               child: Row(
+                      //                 children: [
+                      //                   Icon(
+                      //                     Icons.add_circle,
+                      //                     color: AcnooAppColors.kPrimary,
+                      //                     size: 20.sp,
+                      //                   ),
+                      //                   RSizedBox(width: 4),
+                      //                   Text(
+                      //                     'Add New',
+                      //                     style: AcnooTextStyle.kSubtitleText
+                      //                         .copyWith(
+                      //                       fontSize: 15.sp,
+                      //                       fontWeight: FontWeight.w500,
+                      //                       color: AcnooAppColors.kPrimary,
+                      //                     ),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //             )
+                      //           ],
+                      //         ),
+                      //       ),
+                      //     ),
+
+                      //     //Product List
+                      //     ...List.generate(
+                      //       controller.productVariationList.length,
+                      //       (index) =>
+                      //           SearchFieldListItem<ProductVariationModel>(
+                      //         controller
+                      //             .productVariationList[index].productName,
+                      //         item: controller.productVariationList[index],
+                      //         child: Padding(
+                      //           padding: REdgeInsets.fromLTRB(16, 6, 16, 0),
+                      //           child: Container(
+                      //             child: Row(
+                      //               children: [
+                      //                 Column(
+                      //                   crossAxisAlignment:
+                      //                       CrossAxisAlignment.start,
+                      //                   children: [
+                      //                     Text(
+                      //                       controller
+                      //                           .productVariationList[index]
+                      //                           .productName,
+                      //                       style: AcnooTextStyle.kSubtitleText
+                      //                           .copyWith(
+                      //                         fontSize: 16.spMax,
+                      //                         fontWeight: FontWeight.w500,
+                      //                       ),
+                      //                     ),
+
+                      //                     //Product Variation
+                      //                     RSizedBox(
+                      //                       width: 250,
+                      //                       child: Text.rich(
+                      //                         TextSpan(
+                      //                           text: controller
+                      //                                   .productVariationList[
+                      //                                       index]
+                      //                                   .hasSize
+                      //                               ? 'Size'
+                      //                               : null,
+                      //                           children: [
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasColor) ...[
+                      //                               if (controller
+                      //                                   .productVariationList[
+                      //                                       index]
+                      //                                   .hasSize)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Color'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasWeight) ...[
+                      //                               if (controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Weight'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasCapacity) ...[
+                      //                               if (controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWeight)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Capacity'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasType) ...[
+                      //                               if (controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWeight ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasCapacity)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Type'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasWarranty) ...[
+                      //                               if (controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWeight ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasCapacity ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasType)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Warranty'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasModel) ...[
+                      //                               if (controller.productVariationList[index].hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWeight ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasCapacity ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasType ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWarranty)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Model'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasLowStock) ...[
+                      //                               if (controller.productVariationList[index].hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWeight ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasCapacity ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasType ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWarranty ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasModel)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(text: 'Low Stock'),
+                      //                             ],
+                      //                             if (controller
+                      //                                 .productVariationList[
+                      //                                     index]
+                      //                                 .hasExpireDate) ...[
+                      //                               if (controller.productVariationList[index].hasSize ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasColor ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWeight ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasCapacity ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasType ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasWarranty ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasModel ||
+                      //                                   controller
+                      //                                       .productVariationList[
+                      //                                           index]
+                      //                                       .hasLowStock)
+                      //                                 TextSpan(text: ', '),
+                      //                               TextSpan(
+                      //                                   text: 'Expire Date'),
+                      //                             ],
+                      //                           ],
+                      //                         ),
+                      //                       ),
+                      //                     )
+                      //                   ],
+                      //                 )
+                      //               ],
+                      //             ),
+                      //           ),
+                      //         ),
+                      //       ),
+                      //     )
+                      //   ],
+                      //   onSuggestionTap: (selected) {
+                      //     if (selected.item != null) {
+                      //       // controller.selectedCustomer.value = selected.item!;
+                      //     }
+                      //   },
+                      // ),
+
                       RSizedBox(height: 20),
 
                       //Product Category
@@ -308,7 +655,12 @@ class AddNewProductView extends GetView<AddNewProductController> {
                               iconStyleData: IconStyleData(
                                   icon: Icon(UniconsLine.angle_down)),
                               dropdownStyleData: DropdownStyleData(
-                                width: 175.w,
+                                width: controller
+                                        .drawerSettings['Items Variation']![
+                                            'Model']!
+                                        .value
+                                    ? 175.w
+                                    : 366.w,
                                 maxHeight: 300.h,
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(6)),
@@ -348,12 +700,22 @@ class AddNewProductView extends GetView<AddNewProductController> {
                               onChanged: (value) {},
                             ),
                           ),
-                          RSizedBox(width: 16),
-                          Expanded(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Model Name',
-                                hintText: 'Enter model',
+                          Visibility(
+                            visible: controller
+                                .drawerSettings['Items Variation']!['Model']!
+                                .value,
+                            child: RSizedBox(width: 16),
+                          ),
+                          Visibility(
+                            visible: controller
+                                .drawerSettings['Items Variation']!['Model']!
+                                .value,
+                            child: Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  labelText: 'Model Name',
+                                  hintText: 'Enter model',
+                                ),
                               ),
                             ),
                           ),
@@ -362,84 +724,180 @@ class AddNewProductView extends GetView<AddNewProductController> {
                       RSizedBox(height: 20),
 
                       //Weight & Size
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Product Weight',
-                                hintText: 'Enter weight',
+                      Visibility(
+                        visible: controller
+                                .drawerSettings['Items Variation']!['Size']!
+                                .value ||
+                            controller
+                                .drawerSettings['Items Variation']!['Weight']!
+                                .value,
+                        child: Row(
+                          children: [
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']!['Weight']!
+                                  .value,
+                              child: Expanded(
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    labelText: 'Product Weight',
+                                    hintText: 'Enter weight',
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          RSizedBox(width: 16),
-                          Expanded(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Product Size',
-                                hintText: 'Enter size',
+                            Visibility(
+                              visible: controller
+                                      .drawerSettings['Items Variation']![
+                                          'Size']!
+                                      .value &&
+                                  controller
+                                      .drawerSettings['Items Variation']![
+                                          'Weight']!
+                                      .value,
+                              child: RSizedBox(width: 16),
+                            ),
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']!['Size']!
+                                  .value,
+                              child: Expanded(
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    labelText: 'Product Size',
+                                    hintText: 'Enter size',
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ).marginOnly(bottom: 20.h),
                       ),
-                      RSizedBox(height: 20),
 
                       //Color & Capacity
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Product Color',
-                                hintText: 'Enter Color',
+                      Visibility(
+                        visible: controller
+                                .drawerSettings['Items Variation']!['Color']!
+                                .value ||
+                            controller
+                                .drawerSettings['Items Variation']!['Capacity']!
+                                .value,
+                        child: Row(
+                          children: [
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']!['Color']!
+                                  .value,
+                              child: Expanded(
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    labelText: 'Product Color',
+                                    hintText: 'Enter Color',
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          RSizedBox(width: 16),
-                          Expanded(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Product Capacity',
-                                hintText: 'Enter Capacity',
+                            Visibility(
+                                visible: controller
+                                        .drawerSettings['Items Variation']![
+                                            'Color']!
+                                        .value &&
+                                    controller
+                                        .drawerSettings['Items Variation']![
+                                            'Capacity']!
+                                        .value,
+                                child: RSizedBox(width: 16)),
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']![
+                                      'Capacity']!
+                                  .value,
+                              child: Expanded(
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    labelText: 'Product Capacity',
+                                    hintText: 'Enter Capacity',
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ).marginOnly(bottom: 20),
                       ),
-                      RSizedBox(height: 20),
 
                       // Type & Warranty
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Product Type',
-                                hintText: 'Enter Type',
+                      Visibility(
+                        visible: controller
+                                .drawerSettings['Items Variation']!['Type']!
+                                .value ||
+                            controller
+                                .drawerSettings['Items Variation']!['Warranty']!
+                                .value,
+                        child: Row(
+                          children: [
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']!['Type']!
+                                  .value,
+                              child: Expanded(
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    labelText: 'Product Type',
+                                    hintText: 'Enter Type',
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          RSizedBox(width: 16),
-                          Expanded(
-                            child: TextFormField(
-                              readOnly: true,
-                              decoration: InputDecoration(
-                                labelText: 'Product Warranty',
-                                hintText: 'Select Date',
-                                suffixIcon: Icon(IconlyLight.calendar),
-                              ),
-                              onTap: () => showDatePicker(
-                                context: context,
-                                initialDate: DateTime.now(),
-                                firstDate: DateTime(2023),
-                                lastDate: DateTime(2024),
+                            Visibility(
+                              visible: controller
+                                      .drawerSettings['Items Variation']![
+                                          'Type']!
+                                      .value &&
+                                  controller
+                                      .drawerSettings['Items Variation']![
+                                          'Warranty']!
+                                      .value,
+                              child: RSizedBox(width: 16),
+                            ),
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']![
+                                      'Warranty']!
+                                  .value,
+                              child: Expanded(
+                                child: DropdownButtonFormField2(
+                                  hint: Text('Select one'),
+                                  decoration: InputDecoration(
+                                    labelText: 'Product Warranty',
+                                  ),
+                                  iconStyleData: IconStyleData(
+                                      icon: Icon(UniconsLine.angle_down)),
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: controller
+                                            .drawerSettings['Items Variation']![
+                                                'Type']!
+                                            .value
+                                        ? 175.w
+                                        : 366.w,
+                                    maxHeight: 300.h,
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6)),
+                                  ),
+                                  items: controller.warrantyDuration
+                                      .map(
+                                        (e) => DropdownMenuItem(
+                                          child: Text(e),
+                                          value: e,
+                                        ),
+                                      )
+                                      .toList(),
+                                  onChanged: (value) {},
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ).marginOnly(bottom: 20.h),
                       ),
-                      RSizedBox(height: 20),
                     ],
                   ),
                 ),

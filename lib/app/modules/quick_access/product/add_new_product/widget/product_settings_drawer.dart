@@ -199,6 +199,45 @@ class ProductSettingsDrawer extends GetView<AddNewProductController> {
                           ),
                           RSizedBox(height: 24),
 
+                          //Items Variation
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Items Variation',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              RSizedBox(height: 4),
+                              ...List.generate(
+                                controller.drawerSettings['Items Variation']!
+                                    .entries.length,
+                                (index) => BuildToggleRow(
+                                  title: controller
+                                      .drawerSettings['Items Variation']!.keys
+                                      .toList()[index],
+                                  value: controller
+                                      .drawerSettings['Items Variation']!.values
+                                      .toList()[index],
+                                  onChanged: (value) {
+                                    controller
+                                        .drawerSettings['Items Variation']!
+                                        .values
+                                        .toList()[index]
+                                        .value = value;
+                                    controller.update();
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                          RSizedBox(height: 24),
+
                           //Items Price
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
