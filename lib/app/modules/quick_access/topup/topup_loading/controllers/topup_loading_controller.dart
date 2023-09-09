@@ -6,6 +6,11 @@ class TopupLoadingController extends GetxController
     with GetSingleTickerProviderStateMixin {
   RxDouble bottomPosition = RxDouble(ScreenUtil().screenHeight / 2.5);
 
+  final MapEntry<String, String> operator = Get.arguments['operator'];
+  final int rechargeAmount = Get.arguments['rechargeAmount'];
+  final String topUpType = Get.arguments['topUpType'];
+  final double newTopUpBalance = Get.arguments['newTopUpBalance'];
+
   late Animation<double> animation;
   late AnimationController animationController;
   double startValue = 2.5;
@@ -35,7 +40,16 @@ class TopupLoadingController extends GetxController
   void onInit() async {
     super.onInit();
     animateLogo();
-    await Future.delayed(Duration(milliseconds: 2500), () => Get.back());
+
+    await Future.delayed(
+      Duration(milliseconds: 3000),
+      () => Get.offAllNamed('/topup-status', arguments: {
+        "operator": operator,
+        "rechargeAmount": rechargeAmount,
+        "topUpType": topUpType,
+        "newTopUpBalance": newTopUpBalance,
+      }),
+    );
   }
 
   @override

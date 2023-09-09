@@ -29,7 +29,13 @@ class ConfirmTopupView extends GetView<ConfirmTopupController> {
             style: AcnooTextStyle.kHeadingText
                 .copyWith(fontSize: 20.sp, color: AcnooAppColors.kWhite),
           ),
-          action: (actionController) => Get.toNamed('/topup-loading'),
+          action: (actionController) =>
+              Get.offAllNamed('/topup-loading', arguments: {
+            'operator': controller.operator,
+            'rechargeAmount': controller.rechargeAmount,
+            'topUpType': controller.topUpType,
+            'newTopUpBalance': controller.newTopUpBalance,
+          }),
         ),
       ),
       body: AcnooScaffoldContainer(

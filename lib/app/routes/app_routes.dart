@@ -95,6 +95,7 @@ abstract class Routes {
   static const TOPUP_TYPE = _Paths.TOPUP_TYPE;
   static const CONFIRM_TOPUP = _Paths.CONFIRM_TOPUP;
   static const TOPUP_LOADING = _Paths.TOPUP_LOADING;
+  static const TOPUP_STATUS = _Paths.TOPUP_STATUS;
 }
 
 abstract class _Paths {
@@ -191,4 +192,5 @@ abstract class _Paths {
   static const TOPUP_TYPE = '/topup-type';
   static const CONFIRM_TOPUP = '/confirm-topup';
   static const TOPUP_LOADING = '/topup-loading';
+  static const TOPUP_STATUS = '/topup-status';
 }

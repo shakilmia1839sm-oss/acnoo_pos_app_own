@@ -118,6 +118,8 @@ import '../modules/quick_access/topup/topup/bindings/topup_binding.dart';
 import '../modules/quick_access/topup/topup/views/topup_view.dart';
 import '../modules/quick_access/topup/topup_amount/bindings/topup_amount_binding.dart';
 import '../modules/quick_access/topup/topup_amount/views/topup_amount_view.dart';
+import '../modules/quick_access/topup/topup_loading/bindings/topup_loading_binding.dart';
+import '../modules/quick_access/topup/topup_loading/views/topup_loading_view.dart';
 import '../modules/quick_access/topup/topup_type/bindings/topup_type_binding.dart';
 import '../modules/quick_access/topup/topup_type/views/topup_type_view.dart';
 import '../modules/reports/all_parties_report/bindings/all_parties_report_binding.dart';
@@ -150,8 +152,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/quick_access/topup/topup_loading/bindings/topup_loading_binding.dart';
-import '../modules/quick_access/topup/topup_loading/views/topup_loading_view.dart';
+import '../modules/quick_access/topup/topup_status/bindings/topup_status_binding.dart';
+import '../modules/quick_access/topup/topup_status/views/topup_status_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -659,6 +661,11 @@ class AppPages {
       name: _Paths.TOPUP_LOADING,
       page: () => const TopupLoadingView(),
       binding: TopupLoadingBinding(),
+    ),
+    GetPage(
+      name: _Paths.TOPUP_STATUS,
+      page: () => const TopupStatusView(),
+      binding: TopupStatusBinding(),
     ),
   ];
 }
