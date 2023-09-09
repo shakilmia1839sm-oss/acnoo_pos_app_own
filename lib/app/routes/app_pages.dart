@@ -14,8 +14,6 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
-import '../modules/quick_access/topup/confirm_topup/bindings/confirm_topup_binding.dart';
-import '../modules/quick_access/topup/confirm_topup/views/confirm_topup_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -114,6 +112,8 @@ import '../modules/quick_access/stock/stock_list/bindings/stock_list_binding.dar
 import '../modules/quick_access/stock/stock_list/views/stock_list_view.dart';
 import '../modules/quick_access/topup/add_balance/bindings/add_balance_binding.dart';
 import '../modules/quick_access/topup/add_balance/views/add_balance_view.dart';
+import '../modules/quick_access/topup/confirm_topup/bindings/confirm_topup_binding.dart';
+import '../modules/quick_access/topup/confirm_topup/views/confirm_topup_view.dart';
 import '../modules/quick_access/topup/topup/bindings/topup_binding.dart';
 import '../modules/quick_access/topup/topup/views/topup_view.dart';
 import '../modules/quick_access/topup/topup_amount/bindings/topup_amount_binding.dart';
@@ -150,6 +150,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/quick_access/topup/topup_loading/bindings/topup_loading_binding.dart';
+import '../modules/quick_access/topup/topup_loading/views/topup_loading_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -652,6 +654,11 @@ class AppPages {
       name: _Paths.CONFIRM_TOPUP,
       page: () => const ConfirmTopupView(),
       binding: ConfirmTopupBinding(),
+    ),
+    GetPage(
+      name: _Paths.TOPUP_LOADING,
+      page: () => const TopupLoadingView(),
+      binding: TopupLoadingBinding(),
     ),
   ];
 }

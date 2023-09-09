@@ -29,11 +29,7 @@ class ConfirmTopupView extends GetView<ConfirmTopupController> {
             style: AcnooTextStyle.kHeadingText
                 .copyWith(fontSize: 20.sp, color: AcnooAppColors.kWhite),
           ),
-          action: (actionController) async {
-            // actionController.loading();
-            // await Future.delayed(const Duration(milliseconds: 300));
-            // actionController.success();
-          },
+          action: (actionController) => Get.toNamed('/topup-loading'),
         ),
       ),
       body: AcnooScaffoldContainer(
