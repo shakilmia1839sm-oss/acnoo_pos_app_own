@@ -22,22 +22,22 @@ class SplashController extends GetxController
 
   //TODO:Fix this function's condition for final release
   Future<void> _writeInitialValues() async {
-    // if (box.read('isIDVerified') == null) {
-    await box.write('isIDVerified', true);
+    if (box.read('isIDVerified') == null) {
+      await box.write('isIDVerified', false);
 
-    print('written isIDVerified');
-    // }
-    // if (box.read('hasStore') == null) {
-    await box.write('hasStore', false);
+      print('written isIDVerified');
+    }
+    if (box.read('hasStore') == null) {
+      await box.write('hasStore', false);
 
-    print('written hasStore');
-    // }
+      print('written hasStore');
+    }
 
-    // if (box.read('topUpBalance') == null) {
-    await box.write('topUpBalance', 2000.0);
+    if (box.read('topUpBalance') == null) {
+      await box.write('topUpBalance', 0.00);
 
-    print('written topUpBalance');
-    // }
+      print('written topUpBalance');
+    }
   }
 
   @override
