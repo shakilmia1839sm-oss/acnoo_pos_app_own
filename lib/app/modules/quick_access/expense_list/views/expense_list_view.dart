@@ -58,6 +58,7 @@ class ExpenseListView extends GetView<ExpenseListController> {
                     ],
                   ),
                 ),
+                dropdownStyleData: DropdownStyleData(width: 110.w),
                 items: controller.filterFrequency
                     .map(
                       (e) => DropdownMenuItem(

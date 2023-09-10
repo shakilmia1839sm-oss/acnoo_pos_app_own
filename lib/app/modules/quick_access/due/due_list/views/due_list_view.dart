@@ -56,6 +56,7 @@ class DueListView extends GetView<DueListController> {
                   ],
                 ),
               ),
+              dropdownStyleData: DropdownStyleData(width: 110.w),
               items: controller.filterFrequency
                   .map(
                     (e) => DropdownMenuItem(

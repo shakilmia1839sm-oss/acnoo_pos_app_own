@@ -1240,10 +1240,8 @@ class AddSalesView extends GetView<AddSalesController> {
                                           ],
                                         ),
                                       ),
-                                      dropdownStyleData: DropdownStyleData(
-                                        width: 94.w,
-                                        // offset: Offset(-(114 / 3), 0),
-                                      ),
+                                      dropdownStyleData:
+                                          DropdownStyleData(width: 110.w),
                                       value: controller
                                           .selectedinstallmentFrequency.value,
                                       items: controller.installmentFrequencies

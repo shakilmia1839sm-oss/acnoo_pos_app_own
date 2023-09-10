@@ -58,6 +58,7 @@ class SalesListView extends GetView<SalesListController> {
                   ],
                 ),
               ),
+              dropdownStyleData: DropdownStyleData(width: 110.w),
               items: controller.filterFrequency
                   .map(
                     (e) => DropdownMenuItem(

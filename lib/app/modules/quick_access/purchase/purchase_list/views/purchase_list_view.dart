@@ -57,6 +57,7 @@ class PurchaseListView extends GetView<PurchaseListController> {
                   ],
                 ),
               ),
+              dropdownStyleData: DropdownStyleData(width: 110.w),
               items: controller.filterFrequency
                   .map(
                     (e) => DropdownMenuItem(
