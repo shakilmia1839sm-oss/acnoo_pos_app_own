@@ -642,86 +642,105 @@ class AddNewProductView extends GetView<AddNewProductController> {
                       ),
 
                       //Brand & Model Name
-                      Row(
-                        children: [
-                          Expanded(
-                            child: DropdownButtonFormField2(
-                              hint: Text('Select brand'),
-                              decoration: InputDecoration(labelText: 'Brand'),
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 16.sp,
-                                color: AcnooAppColors.k02,
-                              ),
-                              iconStyleData: IconStyleData(
-                                  icon: Icon(UniconsLine.angle_down)),
-                              dropdownStyleData: DropdownStyleData(
-                                width: controller
-                                        .drawerSettings['Items Variation']![
-                                            'Model']!
-                                        .value
-                                    ? 175.w
-                                    : 366.w,
-                                maxHeight: 300.h,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(6)),
-                              ),
-                              items: [
-                                DropdownMenuItem(
-                                  enabled: false,
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        '#',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 16.spMax,
-                                          color: AcnooAppColors.k03,
-                                        ),
-                                      ),
-                                      Text.rich(
-                                        TextSpan(
-                                          text: '+ Add New',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontSize: 14.spMax,
-                                            color: AcnooAppColors.kPrimary,
-                                          ),
-                                          recognizer: TapGestureRecognizer()
-                                            ..onTap = () =>
-                                                Get.toNamed('/brand-list'),
-                                        ),
-                                      )
-                                    ],
+                      Visibility(
+                        visible: controller
+                                .drawerSettings['Items Variation']!['Model']!
+                                .value ||
+                            controller
+                                .drawerSettings['Items Section']!['Brand']!
+                                .value,
+                        child: Row(
+                          children: [
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Section']!['Brand']!
+                                  .value,
+                              child: Expanded(
+                                child: DropdownButtonFormField2(
+                                  hint: Text('Select brand'),
+                                  decoration:
+                                      InputDecoration(labelText: 'Brand'),
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 16.sp,
+                                    color: AcnooAppColors.k02,
                                   ),
-                                )
-                              ],
-                              onChanged: (value) {},
-                            ),
-                          ),
-                          Visibility(
-                            visible: controller
-                                .drawerSettings['Items Variation']!['Model']!
-                                .value,
-                            child: RSizedBox(width: 16),
-                          ),
-                          Visibility(
-                            visible: controller
-                                .drawerSettings['Items Variation']!['Model']!
-                                .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                decoration: InputDecoration(
-                                  labelText: 'Model Name',
-                                  hintText: 'Enter model',
+                                  iconStyleData: IconStyleData(
+                                      icon: Icon(UniconsLine.angle_down)),
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: controller
+                                            .drawerSettings['Items Variation']![
+                                                'Model']!
+                                            .value
+                                        ? 175.w
+                                        : 366.w,
+                                    maxHeight: 300.h,
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6)),
+                                  ),
+                                  items: [
+                                    DropdownMenuItem(
+                                      enabled: false,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            '#',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 16.spMax,
+                                              color: AcnooAppColors.k03,
+                                            ),
+                                          ),
+                                          Text.rich(
+                                            TextSpan(
+                                              text: '+ Add New',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 14.spMax,
+                                                color: AcnooAppColors.kPrimary,
+                                              ),
+                                              recognizer: TapGestureRecognizer()
+                                                ..onTap = () =>
+                                                    Get.toNamed('/brand-list'),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    )
+                                  ],
+                                  onChanged: (value) {},
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                            Visibility(
+                              visible: controller
+                                      .drawerSettings['Items Variation']![
+                                          'Model']!
+                                      .value &&
+                                  controller
+                                      .drawerSettings['Items Section']![
+                                          'Brand']!
+                                      .value,
+                              child: RSizedBox(width: 16),
+                            ),
+                            Visibility(
+                              visible: controller
+                                  .drawerSettings['Items Variation']!['Model']!
+                                  .value,
+                              child: Expanded(
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    labelText: 'Model Name',
+                                    hintText: 'Enter model',
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ).marginOnly(bottom: 20.h),
                       ),
-                      RSizedBox(height: 20),
 
                       //Weight & Size
                       Visibility(

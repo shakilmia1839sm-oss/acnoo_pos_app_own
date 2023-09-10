@@ -56,6 +56,7 @@ class AddNewProductController extends GetxController
     'Items Section': {
       "Item Category": true.obs,
       "Description": false.obs,
+      "Brand": true.obs,
       "Barcode scanning for items": true.obs,
     },
     'Items Stock': {
