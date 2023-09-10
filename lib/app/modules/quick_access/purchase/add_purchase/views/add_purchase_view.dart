@@ -627,11 +627,13 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                                   Row(
                                                     children: [
                                                       AcnooDiscountChip(
+                                                        height: 35,
                                                         chipColor:
                                                             AcnooAppColors.k05,
                                                       ),
                                                       RSizedBox(width: 10),
                                                       AcnooDiscountChip(
+                                                        height: 35,
                                                         chipUnit: '\$',
                                                       ),
                                                     ],
@@ -673,7 +675,7 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                                             AcnooAppColors.k03,
                                                       ),
                                                       customButton: Container(
-                                                        height: 30.h,
+                                                        height: 35.h,
                                                         width: 84.w,
                                                         padding: REdgeInsets
                                                             .symmetric(
@@ -734,6 +736,7 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                                   ),
                                                   RSizedBox(width: 10),
                                                   AcnooDiscountChip(
+                                                    height: 35,
                                                     chipColor:
                                                         AcnooAppColors.k03,
                                                     chipUnit: '\$',
@@ -1000,13 +1003,13 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                     Row(
                                       children: [
                                         AcnooDiscountChip(
-                                          height: 37.h,
-                                          width: 102.w,
+                                          height: 37,
+                                          width: 102,
                                         ),
                                         RSizedBox(width: 12),
                                         AcnooDiscountChip(
-                                          height: 37.h,
-                                          width: 102.w,
+                                          height: 37,
+                                          width: 102,
                                           chipUnit: '\$',
                                         ),
                                       ],
@@ -1094,8 +1097,8 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                           ),
                                           RSizedBox(height: 8),
                                           AcnooDiscountChip(
-                                            height: 37.h,
-                                            width: 168.w,
+                                            height: 37,
+                                            width: 168,
                                             chipUnit: 'No.',
                                           ),
                                         ],
@@ -1126,8 +1129,8 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                       ),
                                       RSizedBox(height: 8),
                                       AcnooDiscountChip(
-                                        height: 37.h,
-                                        width: 168.w,
+                                        height: 37,
+                                        width: 168,
                                         chipUnit: 'Amount',
                                       ),
                                     ],
@@ -1304,8 +1307,8 @@ class AddPurchaseView extends GetView<AddPurchaseController> {
                                   ),
                                 ),
                                 AcnooDiscountChip(
-                                  height: 37.h,
-                                  width: 167.w,
+                                  height: 37,
+                                  width: 167,
                                   chipColor: Color(0xffE6E6E9),
                                   chipController:
                                       controller.installmentStartDate,

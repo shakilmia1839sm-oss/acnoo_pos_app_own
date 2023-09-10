@@ -660,11 +660,13 @@ class AddSalesView extends GetView<AddSalesController> {
                                                   Row(
                                                     children: [
                                                       AcnooDiscountChip(
+                                                        height: 35,
                                                         chipColor:
                                                             AcnooAppColors.k05,
                                                       ),
                                                       RSizedBox(width: 10),
                                                       AcnooDiscountChip(
+                                                        height: 35,
                                                         chipUnit: '\$',
                                                       ),
                                                     ],
@@ -767,6 +769,7 @@ class AddSalesView extends GetView<AddSalesController> {
                                                   ),
                                                   RSizedBox(width: 10),
                                                   AcnooDiscountChip(
+                                                    height: 35,
                                                     chipColor:
                                                         AcnooAppColors.k03,
                                                     chipUnit: '\$',
@@ -1033,13 +1036,13 @@ class AddSalesView extends GetView<AddSalesController> {
                                     Row(
                                       children: [
                                         AcnooDiscountChip(
-                                          height: 37.h,
-                                          width: 102.w,
+                                          height: 37,
+                                          width: 102,
                                         ),
                                         RSizedBox(width: 12),
                                         AcnooDiscountChip(
-                                          height: 37.h,
-                                          width: 102.w,
+                                          height: 37,
+                                          width: 102,
                                           chipUnit: '\$',
                                         ),
                                       ],
@@ -1127,8 +1130,8 @@ class AddSalesView extends GetView<AddSalesController> {
                                           ),
                                           RSizedBox(height: 8),
                                           AcnooDiscountChip(
-                                            height: 37.h,
-                                            width: 168.w,
+                                            height: 37,
+                                            width: 168,
                                             chipUnit: 'No.',
                                           ),
                                         ],
@@ -1159,8 +1162,8 @@ class AddSalesView extends GetView<AddSalesController> {
                                       ),
                                       RSizedBox(height: 8),
                                       AcnooDiscountChip(
-                                        height: 37.h,
-                                        width: 168.w,
+                                        height: 37,
+                                        width: 168,
                                         chipUnit: 'Amount',
                                       ),
                                     ],
@@ -1337,8 +1340,8 @@ class AddSalesView extends GetView<AddSalesController> {
                                   ),
                                 ),
                                 AcnooDiscountChip(
-                                  height: 37.h,
-                                  width: 167.w,
+                                  height: 37,
+                                  width: 167,
                                   chipColor: Color(0xffE6E6E9),
                                   chipController:
                                       controller.installmentStartDate,
