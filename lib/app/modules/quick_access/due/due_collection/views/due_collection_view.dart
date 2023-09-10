@@ -310,7 +310,7 @@ class DueCollectionView extends GetView<DueCollectionController> {
                                     decoration: AcnooInputDecoration
                                         .kUnstyledTextField
                                         .copyWith(
-                                      hintText: '\$2000',
+                                      hintText: 'Ex. 1000',
                                     ),
                                   ),
                                 )

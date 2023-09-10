@@ -273,7 +273,7 @@ class ReceivedLoanView extends GetView<ReceivedLoanController> {
                                         decoration: AcnooInputDecoration
                                             .kUnstyledTextField
                                             .copyWith(
-                                          hintText: '\$2000',
+                                          hintText: 'Ex. 1000',
                                         ),
                                       ),
                                     )

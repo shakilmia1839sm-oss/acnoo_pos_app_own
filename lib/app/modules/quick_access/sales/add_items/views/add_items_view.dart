@@ -255,7 +255,7 @@ class AddItemsView extends GetView<AddItemsController> {
                                 keyboardType: TextInputType.number,
                                 decoration: InputDecoration(
                                   labelText: 'Purchase Price*',
-                                  hintText: '\$1000',
+                                  hintText: 'Ex. 10',
                                 ),
                               ),
                             ),
@@ -279,7 +279,7 @@ class AddItemsView extends GetView<AddItemsController> {
                                 keyboardType: TextInputType.number,
                                 decoration: InputDecoration(
                                   labelText: 'Sales Price*',
-                                  hintText: '\$1000',
+                                  hintText: 'Ex. 10',
                                 ),
                               ),
                             ),
@@ -312,7 +312,7 @@ class AddItemsView extends GetView<AddItemsController> {
                                 keyboardType: TextInputType.number,
                                 decoration: InputDecoration(
                                   labelText: 'Dealer Price',
-                                  hintText: '\$1000',
+                                  hintText: 'Ex. 1000',
                                 ),
                               ),
                             ),
@@ -337,7 +337,7 @@ class AddItemsView extends GetView<AddItemsController> {
                                 keyboardType: TextInputType.number,
                                 decoration: InputDecoration(
                                   labelText: 'Wholesale Price',
-                                  hintText: '\$1000',
+                                  hintText: 'Ex. 1000',
                                 ),
                               ),
                             ),
