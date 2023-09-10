@@ -22,8 +22,10 @@ class LedgerListController extends GetxController
 
   //Filter By Frequency
   List<String> filterFrequency = [
+    'Daily',
     'Weekly',
     'Monthly',
+    'Yearly',
   ];
   RxString selectedFilterFrequency = ''.obs;
 

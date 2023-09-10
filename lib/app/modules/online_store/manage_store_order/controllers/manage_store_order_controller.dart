@@ -5,10 +5,10 @@ class ManageStoreOrderController extends GetxController
     with GetSingleTickerProviderStateMixin {
   //Filter By Frequency
   List<String> filterFrequency = [
-    'Today',
-    'Yesterday',
+    'Daily',
     'Weekly',
     'Monthly',
+    'Yearly',
   ];
   RxString selectedFilterFrequency = ''.obs;
   late TabController tabController;

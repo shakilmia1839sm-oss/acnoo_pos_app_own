@@ -46,8 +46,10 @@ class AddPurchaseController extends GetxController {
   RxString selectedPaymentType = ''.obs;
 
   List<String> installmentFrequencies = [
+    'Daily',
     'Weekly',
     'Monthly',
+    'Yearly',
   ];
   RxString selectedinstallmentFrequency = ''.obs;
 
