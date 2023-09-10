@@ -125,7 +125,7 @@ class UserSettingsView extends GetView<UserSettingsController> {
               (navItem) => ListTile(
                 onTap: () => switch (navItem['title']) {
                   'Dark Theme' => print('Dark Theme'),
-                  'Log Out' => print('Log Out'),
+                  'Log Out' => Get.offAllNamed('/welcome'),
                   _ => Get.toNamed(navItem['navigation'])
                 },
                 leading: CircleAvatar(

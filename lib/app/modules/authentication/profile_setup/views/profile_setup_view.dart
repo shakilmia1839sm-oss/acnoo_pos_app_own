@@ -15,7 +15,11 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Set Up your Profile')),
+      appBar: AppBar(
+        leading: SizedBox(),
+        leadingWidth: 24.w,
+        title: Text('Set Up your Profile'),
+      ),
 
       // Continue Btn
       bottomNavigationBar: Container(

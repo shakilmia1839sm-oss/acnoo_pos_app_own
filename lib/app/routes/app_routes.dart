@@ -97,6 +97,7 @@ abstract class Routes {
   static const TOPUP_LOADING = _Paths.TOPUP_LOADING;
   static const TOPUP_STATUS = _Paths.TOPUP_STATUS;
   static const ADD_PRODUCT_VARIATION = _Paths.ADD_PRODUCT_VARIATION;
+  static const OTP_VERIFICATION = _Paths.OTP_VERIFICATION;
 }
 
 abstract class _Paths {
@@ -195,4 +196,5 @@ abstract class _Paths {
   static const TOPUP_LOADING = '/topup-loading';
   static const TOPUP_STATUS = '/topup-status';
   static const ADD_PRODUCT_VARIATION = '/add-product-variation';
+  static const OTP_VERIFICATION = '/otp-verification';
 }

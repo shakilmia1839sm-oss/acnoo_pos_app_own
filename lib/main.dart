@@ -11,9 +11,9 @@ void main() async {
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
 
-  final GetStorage box = GetStorage();
+  // final GetStorage box = GetStorage();
 
-  bool isDarkMode = box.read('isDarkMode') ?? false;
+  // bool isDarkMode = box.read('isDarkMode') ?? false;
   runApp(
     ScreenUtilInit(
       builder: (context, child) => ThemeProvider(
@@ -22,7 +22,7 @@ void main() async {
           title: "Electronic POS",
           initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
-          themeMode: ThemeMode.system,
+          themeMode: ThemeMode.light,
           theme: AcnooTheme.lightTheme,
           darkTheme: AcnooTheme.darkTheme,
         ),

@@ -104,7 +104,12 @@ class RegisterView extends GetView<RegisterController> {
                       onPressed: () => controller.regSubmit(
                         ConfirmMailDialog(
                           userEmail: controller.emailController.text,
-                          onPress: () => Get.offAllNamed('/profile-setup'),
+                          onPress: () => Get.offNamed(
+                            '/otp-verification',
+                            arguments: {
+                              'userEmail': controller.emailController.text
+                            },
+                          ),
                         ),
                       ),
                       style: AcnooButtonStyle.kPrimaryTextButton.copyWith(

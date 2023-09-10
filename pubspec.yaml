@@ -30,6 +30,7 @@ dependencies:
   action_slider: ^0.7.0
   country_flags: ^2.1.1
   animated_theme_switcher: ^2.0.8
+  pinput: ^3.0.1
   
   
 
