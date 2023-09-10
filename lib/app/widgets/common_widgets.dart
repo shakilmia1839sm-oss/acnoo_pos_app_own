@@ -418,8 +418,8 @@ class AcnooDiscountChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: height ?? 30.h,
-      width: width ?? 84.w,
+      height: (height ?? 30).h,
+      width: (width ?? 84).w,
       decoration: ShapeDecoration(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6.r),
