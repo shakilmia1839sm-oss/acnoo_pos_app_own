@@ -5,7 +5,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
 import '../controllers/add_new_product_controller.dart';
@@ -212,7 +211,7 @@ class StockTab extends StatelessWidget {
                           decoration: InputDecoration(
                             labelText: 'Expire Date',
                             hintText: 'Select Date',
-                            suffixIcon: Icon(IconlyLight.calendar),
+                            // suffixIcon: Icon(IconlyLight.calendar),
                           ),
                           onTap: () => showDatePicker(
                             context: context,

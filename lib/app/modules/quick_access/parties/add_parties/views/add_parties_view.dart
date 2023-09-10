@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
-import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
@@ -253,7 +252,7 @@ class BalanceTab extends GetView<AddPartiesController> {
                 decoration: InputDecoration(
                   labelText: 'As of Date',
                   hintText: 'Select date',
-                  suffixIcon: Icon(IconlyLight.calendar),
+                  // suffixIcon: Icon(IconlyLight.calendar),
                 ),
               ),
             )

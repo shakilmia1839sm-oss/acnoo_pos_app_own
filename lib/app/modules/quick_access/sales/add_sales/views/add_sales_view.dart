@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
@@ -145,12 +144,12 @@ class AddSalesView extends GetView<AddSalesController> {
                                       decoration: InputDecoration(
                                         labelText: 'Date',
                                         hintText: 'Enter Date',
-                                        suffixIcon: Icon(
-                                          IconlyLight.calendar,
-                                          size: 18.sp,
-                                        ),
-                                        suffixIconConstraints:
-                                            BoxConstraints(minWidth: 16 * 1.5),
+                                        // suffixIcon: Icon(
+                                        //   IconlyLight.calendar,
+                                        //   size: 18.sp,
+                                        // ),
+                                        // suffixIconConstraints:
+                                        //     BoxConstraints(minWidth: 16 * 1.5),
                                       ),
                                       onTap: () => showDatePicker(
                                         context: context,
@@ -192,12 +191,12 @@ class AddSalesView extends GetView<AddSalesController> {
                                       decoration: InputDecoration(
                                         labelText: 'Time',
                                         hintText: 'Enter Time',
-                                        suffixIcon: Icon(
-                                          MdiIcons.clockOutline,
-                                          size: 18.sp,
-                                        ),
-                                        suffixIconConstraints:
-                                            BoxConstraints(minWidth: 16 * 1.5),
+                                        // suffixIcon: Icon(
+                                        //   MdiIcons.clockOutline,
+                                        //   size: 18.sp,
+                                        // ),
+                                        // suffixIconConstraints:
+                                        //     BoxConstraints(minWidth: 16 * 1.5),
                                       ),
                                       onTap: () => showTimePicker(
                                         context: context,
