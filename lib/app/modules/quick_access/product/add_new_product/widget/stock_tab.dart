@@ -309,10 +309,14 @@ class QtySerialPopup extends StatelessWidget {
                       ),
                     ],
                   ),
-                  InkWell(
+                  InkResponse(
                     onTap: () => Get.close(1),
-                    child: Icon(Icons.close, size: 48.sp),
-                  )
+                    child: Icon(
+                      Icons.close,
+                      size: 24.spMax,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                  ).marginOnly(right: 16.w)
                 ],
               ),
             ),
@@ -375,10 +379,10 @@ class QtySerialPopup extends StatelessWidget {
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(
-                        color: AcnooAppColors.kLine,
-                        width: 2.5,
-                      ),
+                      // border: Border.all(
+                      //   color: AcnooAppColors.kLine,
+                      //   width: 2.5,
+                      // ),
                     ),
                     child: RawScrollbar(
                       controller: scrollController,
