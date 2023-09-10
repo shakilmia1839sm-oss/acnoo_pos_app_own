@@ -206,7 +206,7 @@ class AppPages {
         SalesListBinding(),
         ReportsBinding(),
         OnlineStoreBinding(),
-        ProfileSetupBinding(),
+        UserSettingsBinding(),
       ],
     ),
     GetPage(

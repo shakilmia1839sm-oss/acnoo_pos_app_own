@@ -140,9 +140,16 @@ class UserSettingsView extends GetView<UserSettingsController> {
                       AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
                 ),
                 trailing: switch (navItem['title']) {
-                  'Dark Theme' => AcnooSwitch.medium(
-                      value: false,
-                      onChanged: (value) {},
+                  'Dark Theme' => Obx(
+                      () => AcnooSwitch.medium(
+                        value: controller.isDarkMode.value,
+                        onChanged: (value) {
+                          controller.isDarkMode.value = value;
+                          controller.isDarkMode.value
+                              ? Get.changeThemeMode(ThemeMode.dark)
+                              : Get.changeThemeMode(ThemeMode.light);
+                        },
+                      ),
                     ),
                   _ => Icon(UniconsLine.angle_right)
                 },

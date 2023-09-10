@@ -1,3 +1,4 @@
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,22 +10,24 @@ import 'app/widgets/theme/theme_data.dart';
 void main() async {
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
-  runApp(const AcnooApp());
-}
 
-class AcnooApp extends StatelessWidget {
-  const AcnooApp({super.key});
+  final GetStorage box = GetStorage();
 
-  @override
-  Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      builder: (context, child) => GetMaterialApp(
-        title: "Electronic POS",
-        initialRoute: AppPages.INITIAL,
-        getPages: AppPages.routes,
-        theme: AcnooTheme.lightTheme,
+  bool isDarkMode = box.read('isDarkMode') ?? false;
+  runApp(
+    ScreenUtilInit(
+      builder: (context, child) => ThemeProvider(
+        initTheme: AcnooTheme.lightTheme,
+        builder: (p0, theme) => GetMaterialApp(
+          title: "Electronic POS",
+          initialRoute: AppPages.INITIAL,
+          getPages: AppPages.routes,
+          themeMode: ThemeMode.system,
+          theme: AcnooTheme.lightTheme,
+          darkTheme: AcnooTheme.darkTheme,
+        ),
       ),
       designSize: Size(414, 896),
-    );
-  }
+    ),
+  );
 }

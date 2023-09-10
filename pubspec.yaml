@@ -29,6 +29,7 @@ dependencies:
   timeline_tile: ^2.0.0
   action_slider: ^0.7.0
   country_flags: ^2.1.1
+  animated_theme_switcher: ^2.0.8
   
   
 
@@ -44,6 +45,7 @@ flutter:
     - assets/images/
     - assets/images/banner_images/
     - assets/images/acnoo_assets/
+    - assets/images/grid_menu/dark_theme/
     - assets/images/grid_menu/light_theme/
     - assets/images/report_images/
     - assets/images/onboard_images/
