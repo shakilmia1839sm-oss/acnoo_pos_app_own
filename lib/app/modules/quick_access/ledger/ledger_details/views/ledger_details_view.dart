@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
+import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -151,34 +152,21 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
                               ),
                             ),
                           ),
-                          child:
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
                               Text(controller.selectedFilterByFrequency.value),
+                              Icon(
+                                UniconsLine.angle_down,
+                                color: AcnooAppColors.k03,
+                              )
+                            ],
+                          ),
                         ),
-                        items: [
-                          ...controller.filterByFrequency
-                              .map((e) =>
-                                  DropdownMenuItem(child: Text(e), value: e))
-                              .toList(),
-
-                          //Custom Filter
-                          DropdownMenuItem(
-                            child: Text('Custom'),
-                            value: 'Custom',
-                            onTap: () => Future.delayed(
-                              Duration.zero,
-                              () => showDatePicker(
-                                context: context,
-                                initialDate: DateTime.now(),
-                                firstDate: DateTime(2023),
-                                lastDate: DateTime(2024),
-                              ).then((value) {
-                                controller.selectedFilterByFrequency.value =
-                                    DateFormat("dd/MM/yy").format(value!);
-                                controller.update();
-                              }),
-                            ),
-                          )
-                        ],
+                        items: controller.filterByFrequency
+                            .map((e) =>
+                                DropdownMenuItem(child: Text(e), value: e))
+                            .toList(),
                         onChanged: (value) {
                           controller.selectedFilterByFrequency.value = value!;
                           controller.update();

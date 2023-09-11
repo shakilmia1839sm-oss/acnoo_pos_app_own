@@ -152,33 +152,10 @@ class SalesReportView extends GetView<SalesReportController> {
                         ),
                         child: Text(controller.selectedFilterByFrequency.value),
                       ),
-                      items: [
-                        ...controller.filterByFrequency
-                            .map((e) =>
-                                DropdownMenuItem(child: Text(e), value: e))
-                            .toList(),
-
-                        //Custom Filter
-                        DropdownMenuItem(
-                          child: Text('Custom'),
-                          value: 'Custom',
-                          onTap: () => Future.delayed(
-                            Duration.zero,
-                            () => showDatePicker(
-                              context: context,
-                              initialDate: DateTime.now(),
-                              firstDate: DateTime(2023),
-                              lastDate: DateTime(2024),
-                            ).then(
-                              (value) {
-                                controller.selectedFilterByFrequency.value =
-                                    DateFormat("dd/MM/yy").format(value!);
-                                controller.update();
-                              },
-                            ),
-                          ),
-                        )
-                      ],
+                      items: controller.filterByFrequency
+                          .map(
+                              (e) => DropdownMenuItem(child: Text(e), value: e))
+                          .toList(),
                       onChanged: (value) {
                         controller.selectedFilterByFrequency.value = value!;
                         controller.update();
