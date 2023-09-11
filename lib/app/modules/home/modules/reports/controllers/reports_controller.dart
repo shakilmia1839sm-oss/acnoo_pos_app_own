@@ -21,7 +21,7 @@ class ReportsController extends GetxController {
       'icon': IconlyBold.user_3,
       'navigations': [
         {'title': 'Party Statement', 'navigation': '/party-statement-report'},
-        {'title': 'All Parties Report', 'navigation': '/all-parties-report'},
+        {'title': 'All Parties Ledger', 'navigation': '/all-parties-report'},
         {'title': 'Item Detail Report', 'navigation': '/item-detail-report'},
         {
           'title': 'Item Wise Discount',
@@ -34,21 +34,24 @@ class ReportsController extends GetxController {
       'icon': IconlyBold.activity,
       'navigations': [
         {'title': 'Expense Report', 'navigation': '/expense-report'},
-        {
-          'title': 'Expense Category Report',
-          'navigation': '/expense-category-report'
-        },
+        // {
+        //   'title': 'Expense Category Report',
+        //   'navigation': '/expense-category-report'
+        // },
       ]
     },
     {
       'title': 'Income Reports',
       'icon': IconlyBold.wallet,
       'navigations': [
-        {'title': 'Income Report', 'navigation': '/income-report'},
         {
-          'title': 'Income Category Report',
-          'navigation': '/income-category-report'
+          'title': 'Income Report',
+          'navigation': '/income-report',
         },
+        // {
+        //   'title': 'Income Category Report',
+        //   'navigation': '/income-category-report'
+        // },
       ]
     },
     {
