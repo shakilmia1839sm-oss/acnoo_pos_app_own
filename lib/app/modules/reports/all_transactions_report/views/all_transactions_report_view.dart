@@ -179,6 +179,63 @@ class AllTransactionsReportView
               ),
             ),
 
+            //Overview Card
+            Container(
+              padding: REdgeInsets.symmetric(vertical: 12),
+              color: AcnooAppColors.kbg3,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Column(
+                    children: [
+                      Text(
+                        '\$400,000.00',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 16.spMax,
+                          fontWeight: FontWeight.w600,
+                          color: AcnooAppColors.k09,
+                        ),
+                      ),
+                      RSizedBox.vertical(4),
+                      Text(
+                        'Total Sale',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Container(
+                    height: 54.h,
+                    width: 2.5,
+                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    color: AcnooAppColors.kLine,
+                  ),
+                  Column(
+                    children: [
+                      Text(
+                        '\$50,000.00',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 16.spMax,
+                          fontWeight: FontWeight.w600,
+                          color: AcnooAppColors.k05,
+                        ),
+                      ),
+                      RSizedBox.vertical(4),
+                      Text(
+                        'Total Transaction',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+
             //Search Field
             Padding(
               padding: REdgeInsets.fromLTRB(24, (24 - 16), 24, 12),
