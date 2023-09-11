@@ -191,7 +191,7 @@ class IncomeCategoryReportView extends GetView<IncomeCategoryReportController> {
 
             //Overview Card
             Container(
-              height: 56.h,
+              height: 66.h,
               padding: REdgeInsets.symmetric(vertical: 6, horizontal: 12),
               color: AcnooAppColors.kbg3,
               child: Row(
