@@ -72,6 +72,7 @@ class TopupView extends GetView<TopupController> {
                           ),
                         ),
                         PopupMenuItem(
+                          onTap: () => Get.offNamed('/id-verification'),
                           child: Row(
                             children: [
                               Icon(
