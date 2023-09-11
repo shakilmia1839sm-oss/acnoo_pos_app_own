@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -152,7 +153,17 @@ class AllTransactionsReportView
                             ),
                           ),
                         ),
-                        child: Text(controller.selectedFilterByFrequency.value),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(controller.selectedFilterByFrequency.value),
+                            Icon(
+                              UniconsLine.angle_down,
+                              size: 16.spMax,
+                              color: AcnooAppColors.k03,
+                            )
+                          ],
+                        ),
                       ),
                       items: controller.filterByFrequency
                           .map(
