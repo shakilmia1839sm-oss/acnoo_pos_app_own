@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/common_widgets.dart';
@@ -236,11 +237,38 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
 
             //Search Field
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
               child: TextFormField(
                 decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                   prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
                   hintText: 'Search here...',
+                  suffixIcon: InkResponse(
+                    // onTap: () => Get.bottomSheet(
+                    //   SalesReportBottomSheet(),
+                    //   backgroundColor: AcnooAppColors.kWhite,
+                    //   isScrollControlled: false,
+                    //   shape: RoundedRectangleBorder(
+                    //     borderRadius: BorderRadius.vertical(
+                    //       top: Radius.circular(30),
+                    //     ),
+                    //   ),
+                    // ),
+                    child: Container(
+                      margin: REdgeInsets.all(4),
+                      height: 44.h,
+                      width: 44.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                      child: Icon(
+                        MdiIcons.tuneVariant,
+                        color: AcnooAppColors.kWhite,
+                        size: 24.sp,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
