@@ -201,7 +201,6 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
           ],
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
@@ -300,41 +299,16 @@ class ItemDetailCard extends StatelessWidget {
               ],
             ),
             RSizedBox(height: 2),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "$articleCode",
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12.spMax,
-                        color: AcnooAppColors.kParagraphColor,
-                      ),
-                    ),
-
-                    Text(
-                      '${(stockQty * salesPrice).toStringAsFixed(0)}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12.spMax,
-                        color: AcnooAppColors.kParagraphColor,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    // freeQty <= 0
-                    //     ? SizedBox()
-                    //     : Text(
-                    //         '$freeQty',
-                    //         style: AcnooTextStyle.kSubtitleText.copyWith(
-                    //           fontSize: 12.spMax,
-                    //           color: AcnooAppColors.kParagraphColor,
-                    //           fontWeight: FontWeight.w500,
-                    //         ),
-                    //       ),
-                  ],
-                ),
-                RSizedBox(height: 4),
+                // Text(
+                //   "$articleCode",
+                //   style: AcnooTextStyle.kSubtitleText.copyWith(
+                //     fontSize: 12.spMax,
+                //     color: AcnooAppColors.kParagraphColor,
+                //   ),
+                // ),
                 Text.rich(
                   TextSpan(
                     text: 'Free: ',
@@ -351,7 +325,26 @@ class ItemDetailCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                )
+                ),
+
+                Text(
+                  '${(stockQty * salesPrice).toStringAsFixed(0)}',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 12.spMax,
+                    color: AcnooAppColors.kParagraphColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                // freeQty <= 0
+                //     ? SizedBox()
+                //     : Text(
+                //         '$freeQty',
+                //         style: AcnooTextStyle.kSubtitleText.copyWith(
+                //           fontSize: 12.spMax,
+                //           color: AcnooAppColors.kParagraphColor,
+                //           fontWeight: FontWeight.w500,
+                //         ),
+                //       ),
               ],
             ),
             RSizedBox(height: 14),
