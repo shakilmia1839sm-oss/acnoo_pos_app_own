@@ -468,18 +468,37 @@ class AcnooDiscountChip extends StatelessWidget {
 }
 
 //Scaffold Toast
-showScaffoldToast(
+DateTime? _lastSnackbarTime;
+void showScaffoldToast(
     {required BuildContext context,
     required String message,
     SnackBarAction? action}) {
   final scaffold = ScaffoldMessenger.of(context);
+
+  // Check if the snackbar was shown within the last 3 seconds
+  final now = DateTime.now();
+  if (_lastSnackbarTime != null &&
+      now.difference(_lastSnackbarTime!) < const Duration(seconds: 3)) {
+    return;
+  }
+
   scaffold.showSnackBar(
     SnackBar(
-        backgroundColor: AcnooAppColors.k03,
-        duration: Duration(milliseconds: 1500),
-        content: Text(message),
-        action: action),
+      backgroundColor: AcnooAppColors.kPrimary,
+      duration: const Duration(milliseconds: 2000),
+      content: Text(
+        message,
+        style: AcnooTextStyle.kSubtitleText.copyWith(
+          color: AcnooAppColors.kWhite,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      action: action,
+    ),
   );
+
+  // Update the last snackbar time
+  _lastSnackbarTime = now;
 }
 
 //Acnoo Initial Avatar
