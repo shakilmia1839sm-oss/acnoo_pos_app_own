@@ -245,7 +245,9 @@ class CashflowReportView extends GetView<CashflowReportController> {
             ListView.builder(
               itemCount: 15,
               itemBuilder: (context, index) => Padding(
-                padding: REdgeInsets.fromLTRB(24, index == 0 ? 16 : 0, 24, 16),
+                // padding: REdgeInsets.fromLTRB(24, index == 0 ? 16 : 0, 24, 16),
+                padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
+
                 child: CashFlowCard(
                   productName: 'Running Sports',
                   amount: 200,
@@ -258,7 +260,8 @@ class CashflowReportView extends GetView<CashflowReportController> {
             ListView.builder(
               itemCount: 15,
               itemBuilder: (context, index) => Padding(
-                padding: REdgeInsets.fromLTRB(24, index == 0 ? 16 : 0, 24, 16),
+                // padding: REdgeInsets.fromLTRB(24, index == 0 ? 16 : 0, 24, 16),
+                padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
                 child: CashFlowCard(
                   productName: 'Running Sports',
                   amount: 200,
@@ -293,18 +296,22 @@ class CashFlowCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: REdgeInsets.all(10),
+      padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
       decoration: BoxDecoration(
         color: AcnooAppColors.kWhite,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: AcnooAppColors.k03.withOpacity(0.5),
-            blurRadius: 1.5,
-            blurStyle: BlurStyle.outer,
-            spreadRadius: 0.5,
-          )
-        ],
+
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+        // borderRadius: BorderRadius.circular(8),
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: AcnooAppColors.k03.withOpacity(0.5),
+        //     blurRadius: 1.5,
+        //     blurStyle: BlurStyle.outer,
+        //     spreadRadius: 0.5,
+        //   )
+        // ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
