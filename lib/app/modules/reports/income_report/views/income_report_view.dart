@@ -97,8 +97,14 @@ class IncomeReportView extends GetView<IncomeReportController> {
                     child: TextFormField(
                       controller: controller.fromDateController,
                       readOnly: true,
+                      style: AcnooTextStyle.kSubtitleText
+                          .copyWith(fontSize: 14.spMax),
                       decoration: InputDecoration(
-                          labelText: 'From Date', hintText: 'Select Date'),
+                        labelText: 'From Date',
+                        hintText: 'Select Date',
+                        contentPadding:
+                            REdgeInsets.symmetric(horizontal: 8, vertical: 14),
+                      ),
                       onTap: () => showDatePicker(
                         context: context,
                         initialDate: DateTime.now(),
@@ -117,8 +123,14 @@ class IncomeReportView extends GetView<IncomeReportController> {
                     child: TextFormField(
                       controller: controller.toDateController,
                       readOnly: true,
+                      style: AcnooTextStyle.kSubtitleText
+                          .copyWith(fontSize: 14.spMax),
                       decoration: InputDecoration(
-                          labelText: 'To Date', hintText: 'Select Date'),
+                        labelText: 'To Date',
+                        hintText: 'Select Date',
+                        contentPadding:
+                            REdgeInsets.symmetric(horizontal: 8, vertical: 14),
+                      ),
                       onTap: () => showDatePicker(
                         context: context,
                         initialDate: DateTime.now(),
