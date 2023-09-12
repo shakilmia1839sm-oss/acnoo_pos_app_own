@@ -50,7 +50,9 @@ class RegisterView extends GetView<RegisterController> {
                       validator: (value) => controller.formController.validator
                           .validateEmail(value),
                       decoration: InputDecoration(
-                          labelText: 'Email', hintText: 'user@example.com'),
+                        labelText: 'Email',
+                        hintText: 'user@example.com',
+                      ),
                     ),
                     RSizedBox(height: 20),
 
@@ -62,16 +64,19 @@ class RegisterView extends GetView<RegisterController> {
                       validator: (value) => controller.formController.validator
                           .validatePassword(value, isRegistrationForm: true),
                       decoration: InputDecoration(
-                          labelText: 'Password',
-                          hintText: '••••••••',
-                          suffixIcon: IconButton(
-                              onPressed: () => controller.formController
-                                  .toggleObscure(
-                                      controller.formController.obscureText),
-                              icon: Icon(
-                                  controller.formController.obscureText.value
-                                      ? UniconsLine.eye_slash
-                                      : UniconsLine.eye))),
+                        labelText: 'Password',
+                        hintText: '••••••••',
+                        suffixIcon: IconButton(
+                          onPressed: () => controller.formController
+                              .toggleObscure(
+                                  controller.formController.obscureText),
+                          icon: Icon(
+                            controller.formController.obscureText.value
+                                ? UniconsLine.eye_slash
+                                : UniconsLine.eye,
+                          ),
+                        ),
+                      ),
                     ),
                     RSizedBox(height: 20),
 
