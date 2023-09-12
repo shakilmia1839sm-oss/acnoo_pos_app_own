@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -8,35 +10,58 @@ class SplashController extends GetxController
   late Animation<double> animation;
 
   final GetStorage box = GetStorage();
+  final Dio dio = Dio();
+  final apiConf = AcnooAppApi();
 
   //Splash Function {can be check if user is logged in or not via conditions}
   void _splash() async {
-    final onboardComplete = await box.read('onboardComplete') ?? false;
-    Future.delayed(const Duration(milliseconds: 1800), () {
-      onboardComplete
-          // TODO: change this to welcome screen while building final apk
-          ? Get.offAllNamed('/home')
-          : Get.offAllNamed('/onboard');
-    });
+    final String? jwt = await box.read('jwt') ?? null;
+    final bool onboardComplete = await box.read('onboardComplete') ?? false;
+
+    Future.delayed(
+      Duration(milliseconds: 1800),
+      () async {
+        int? statusCode;
+        if (onboardComplete) {
+          if (jwt != null && jwt.isNotEmpty) {
+            try {
+              var response = await dio.get(
+                apiConf.baseUrl + '/user-info',
+                options: Options(headers: {
+                  'Authorization': 'Bearer $jwt',
+                }),
+              );
+              statusCode = response.statusCode;
+            } on DioException catch (e) {
+              print(e);
+            } finally {
+              if (statusCode == 200) {
+                Get.offAllNamed('/home');
+              } else if (statusCode == 401) {
+                Get.offAllNamed('/welcome');
+              }
+            }
+          } else {
+            Get.offAllNamed('/welcome');
+          }
+        } else {
+          Get.offAllNamed('/onboard');
+        }
+      },
+    );
   }
 
   //TODO:Fix this function's condition for final release
   Future<void> _writeInitialValues() async {
     if (box.read('isIDVerified') == null) {
       await box.write('isIDVerified', false);
-
-      print('written isIDVerified');
     }
     if (box.read('hasStore') == null) {
       await box.write('hasStore', false);
-
-      print('written hasStore');
     }
 
     if (box.read('topUpBalance') == null) {
       await box.write('topUpBalance', 0.00);
-
-      print('written topUpBalance');
     }
   }
 

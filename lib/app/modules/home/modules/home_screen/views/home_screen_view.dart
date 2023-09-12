@@ -3,6 +3,7 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../controllers/home_controller.dart';
@@ -48,7 +49,10 @@ class HomeScreenView extends GetView<HomeScreenController> {
         ),
         actions: [
           IconButton(
-              onPressed: () => Get.toNamed('/'),
+              onPressed: () {
+                final GetStorage box = GetStorage();
+                box.erase();
+              },
               icon: Badge(child: Icon(FeatherIcons.bell))),
           RSizedBox(width: 12)
         ],

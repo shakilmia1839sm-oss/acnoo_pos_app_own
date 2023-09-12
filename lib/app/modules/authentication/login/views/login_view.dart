@@ -66,16 +66,17 @@ class LoginView extends GetView<LoginController> {
                     validator: (value) => controller.formController.validator
                         .validatePassword(value),
                     decoration: InputDecoration(
-                        labelText: 'Password',
-                        hintText: '••••••••',
-                        suffixIcon: IconButton(
-                            onPressed: () => controller.formController
-                                .toggleObscure(
-                                    controller.formController.obscureText),
-                            icon: Icon(
-                                controller.formController.obscureText.value
-                                    ? UniconsLine.eye_slash
-                                    : UniconsLine.eye))),
+                      labelText: 'Password',
+                      hintText: '••••••••',
+                      suffixIcon: IconButton(
+                        onPressed: () => controller.formController
+                            .toggleObscure(
+                                controller.formController.obscureText),
+                        icon: Icon(controller.formController.obscureText.value
+                            ? UniconsLine.eye_slash
+                            : UniconsLine.eye),
+                      ),
+                    ),
                   ),
                   RSizedBox(height: 10),
 
@@ -94,14 +95,20 @@ class LoginView extends GetView<LoginController> {
 
                   //Login Btn
                   TextButton(
-                      onPressed: () {
-                        controller.loginSubmit();
-                      },
-                      style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
-                          textStyle: MaterialStateProperty.all(
-                              AcnooTextStyle.kHeadingText.copyWith(
-                                  fontSize: 20.sp, color: AcnooAppColors.k02))),
-                      child: Text('Login')),
+                    onPressed: () {
+                      FocusScope.of(context).unfocus();
+                      controller.loginSubmit(
+                        loadingWidget: Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      );
+                    },
+                    style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                        textStyle: MaterialStateProperty.all(
+                            AcnooTextStyle.kHeadingText.copyWith(
+                                fontSize: 20.sp, color: AcnooAppColors.k02))),
+                    child: Text('Login'),
+                  ),
                   RSizedBox(height: 24),
 
                   //Register Btn
