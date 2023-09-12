@@ -22,6 +22,11 @@ class OnboardController extends GetxController {
     }
   }
 
+  void handleSkip() async {
+    await box.write('onboardComplete', true);
+    Get.offAllNamed('/welcome');
+  }
+
   @override
   void onInit() {
     super.onInit();

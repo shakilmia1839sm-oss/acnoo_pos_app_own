@@ -19,12 +19,12 @@ class OnboardView extends GetView<OnboardController> {
           Row(
             children: [
               TextButton(
-                  onPressed: () => Get.offAndToNamed('/welcome'),
-                  child: Text(
-                    'Skip',
-                    style:
-                        TextStyle(fontSize: 18.sp, color: AcnooAppColors.k03),
-                  ))
+                onPressed: () => controller.handleSkip(),
+                child: Text(
+                  'Skip',
+                  style: TextStyle(fontSize: 18.sp, color: AcnooAppColors.k03),
+                ),
+              )
             ],
           )
         ],
