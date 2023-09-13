@@ -106,17 +106,23 @@ class RegisterView extends GetView<RegisterController> {
 
                     //Register Button
                     TextButton(
-                      onPressed: () => controller.regSubmit(
-                        ConfirmMailDialog(
-                          userEmail: controller.emailController.text,
-                          onPress: () => Get.offNamed(
-                            '/otp-verification',
-                            arguments: {
-                              'userEmail': controller.emailController.text
-                            },
+                      onPressed: () {
+                        FocusScope.of(context).unfocus();
+                        controller.regSubmit(
+                          popupWidget: ConfirmMailDialog(
+                            userEmail: controller.emailController.text,
+                            onPress: () => Get.offNamed(
+                              '/otp-verification',
+                              arguments: {
+                                'userEmail': controller.emailController.text
+                              },
+                            ),
                           ),
-                        ),
-                      ),
+                          loadingWidget: Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                        );
+                      },
                       style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
                         textStyle: MaterialStateProperty.all(
                           AcnooTextStyle.kHeadingText.copyWith(
