@@ -1,4 +1,6 @@
-import 'package:dio/dio.dart' as dio;
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -20,30 +22,31 @@ class LoginController extends GetxController {
   final GetStorage box = GetStorage();
   final InternetConnectionChecker connectionChecker =
       InternetConnectionChecker();
-  final dio.Dio dioClient = dio.Dio();
   final apiConf = AcnooAppApi();
 
-  Future<Map<String, dynamic>> handleLogin(
+  Future<Map<String, dynamic>?> handleLogin(
       {required String email, required String password}) async {
     try {
-      dio.Response response = await dioClient.post(
-        apiConf.baseUrl + apiConf.userLogin,
-        data: {
+      Map<String, dynamic>? responseData;
+      http.Response response = await http.post(
+        Uri.parse(apiConf.baseUrl + apiConf.userLogin),
+        body: {
           'email': email,
           'password': password,
         },
-        options: dio.Options(
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        ),
       );
+      if (response.statusCode == 200) {
+        responseData = jsonDecode(response.body);
+      }
 
       return {
         'statusCode': response.statusCode,
-        'responseData': response.data,
+        'responseData': responseData,
       };
-    } on dio.DioException catch (e) {
+    } on http.ClientException catch (e) {
+      print(e);
       return {
-        'statusCode': e.response?.statusCode,
+        'statusCode': e,
         'responseData': null,
       };
     }
@@ -74,6 +77,8 @@ class LoginController extends GetxController {
                 .then(
                   (value) => Get.offAllNamed('/home'),
                 );
+
+            print(result);
           } else if (statusCode == 401) {
             showScaffoldToast(
               context: Get.context!,
