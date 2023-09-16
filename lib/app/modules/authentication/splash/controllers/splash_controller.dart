@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import 'package:http/http.dart' as http;
 import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -10,7 +10,6 @@ class SplashController extends GetxController
   late Animation<double> animation;
 
   final GetStorage box = GetStorage();
-  final Dio dio = Dio();
   final apiConf = AcnooAppApi();
 
   //Splash Function {can be check if user is logged in or not via conditions}
@@ -25,14 +24,14 @@ class SplashController extends GetxController
         if (onboardComplete) {
           if (jwt != null && jwt.isNotEmpty) {
             try {
-              var response = await dio.get(
-                apiConf.baseUrl + '/user-info',
-                options: Options(headers: {
+              var response = await http.get(
+                Uri.parse(apiConf.baseUrl + apiConf.userInfo),
+                headers: {
                   'Authorization': 'Bearer $jwt',
-                }),
+                },
               );
               statusCode = response.statusCode;
-            } on DioException catch (e) {
+            } on http.ClientException catch (e) {
               print(e);
             } finally {
               if (statusCode == 200) {
