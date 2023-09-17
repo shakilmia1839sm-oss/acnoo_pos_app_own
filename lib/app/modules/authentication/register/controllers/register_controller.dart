@@ -1,6 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio;
+import 'package:http/http.dart' as http;
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../services/api_services/api_const.dart';
@@ -20,7 +22,6 @@ class RegisterController extends GetxController {
   late TextEditingController passwordController;
   late TextEditingController confirmPasswordController;
 
-  final dio.Dio dioClient = dio.Dio();
   final apiConf = AcnooAppApi();
 
   Future<Map<String, dynamic>?> handleRegistration({
@@ -29,24 +30,31 @@ class RegisterController extends GetxController {
     required String confirmPassword,
   }) async {
     try {
-      dio.Response response = await dioClient.post(
-        apiConf.baseUrl + apiConf.userRegister,
-        data: {
+      Map<String, dynamic>? responseData;
+
+      http.Response response = await http.post(
+        Uri.parse(apiConf.baseUrl + apiConf.userRegister),
+        body: {
           'email': email,
           'password': password,
           'password_confirmation': confirmPassword,
         },
-        options: dio.Options(
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        ),
       );
+
+      if (response.statusCode == 200) {
+        responseData = jsonDecode(response.body);
+      }
+
       return {
         'statusCode': response.statusCode,
-        'responseData': response.data,
+        'responseData': responseData,
       };
-    } on dio.DioException catch (e) {
+    } catch (e) {
+      if (e is http.Response) {
+        print(e.statusCode);
+      }
       return {
-        'statusCode': e.response?.statusCode,
+        'statusCode': -1,
         'responseData': null,
       };
     }

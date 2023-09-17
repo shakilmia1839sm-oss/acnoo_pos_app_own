@@ -111,7 +111,7 @@ class RegisterView extends GetView<RegisterController> {
                         controller.regSubmit(
                           popupWidget: ConfirmMailDialog(
                             userEmail: controller.emailController.text,
-                            onPress: () => Get.offNamed(
+                            onPress: () => Get.offAndToNamed(
                               '/otp-verification',
                               arguments: {
                                 'userEmail': controller.emailController.text

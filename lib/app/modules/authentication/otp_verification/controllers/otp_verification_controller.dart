@@ -1,26 +1,121 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'dart:async';
+import 'package:http/http.dart' as http;
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+import '../../../../../services/api_services/api_const.dart';
+import '../../../../widgets/common_widgets.dart';
 
 class OtpVerificationController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  RxString userEmail = RxString('');
-  RxInt remainingSeconds = RxInt(30);
+  final TextEditingController otpController = TextEditingController();
   late Timer timer;
 
-  void updateRemainingTime() {
-    timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      if (remainingSeconds.value > 0) {
-        remainingSeconds.value--;
-      } else {
-        timer.cancel();
-      }
-    });
+  RxString userEmail = RxString('');
+  final apiConf = AcnooAppApi();
+
+  Future<Map<String, dynamic>?> handleOtpVerification(
+      {required String email, required String otpCode}) async {
+    try {
+      http.Response response = await http.post(
+        Uri.parse(apiConf.baseUrl + apiConf.otpVerification),
+        body: {
+          "email": email,
+          "otp": otpCode,
+        },
+      );
+      print(response.statusCode);
+      return {
+        "statusCode": response.statusCode,
+        "responseData": jsonDecode(response.body),
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": e.message,
+        "responseData": null,
+      };
+    }
   }
 
-  void handleVerify() {
+  Future<Map<String, dynamic>?> handleResendOtp() async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+    if (hasConnection) {
+      try {
+        http.Response response = await http.post(
+          Uri.parse(apiConf.baseUrl + '/user-otp-resend'),
+          body: {
+            "email": userEmail.value,
+          },
+        );
+
+        print(response.statusCode);
+
+        return {
+          "statusCode": response.statusCode,
+          "responseData": jsonDecode(response.body),
+        };
+      } on http.ClientException catch (e) {
+        return {
+          "statusCode": e.message,
+          "responseData": null,
+        };
+      }
+    } else {
+      showScaffoldToast(
+          context: Get.context!, message: 'No Internet Connection');
+    }
+    return null;
+  }
+
+  RxInt remainingSeconds = RxInt(30);
+  void updateRemainingTime() {
+    timer = Timer.periodic(
+      Duration(seconds: 1),
+      (timer) {
+        if (remainingSeconds.value > 0) {
+          remainingSeconds.value--;
+        } else {
+          timer.cancel();
+        }
+      },
+    );
+  }
+
+  void handleVerify(
+      {Widget? loadingWidget, required Widget popupWidget}) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
     if (formKey.currentState!.validate()) {
-      Get.offAllNamed('/profile-setup');
+      if (hasConnection) {
+        Map<String, dynamic>? result = await Get.showOverlay(
+          asyncFunction: () async => await handleOtpVerification(
+            email: userEmail.value,
+            otpCode: otpController.text,
+          ),
+          loadingWidget: loadingWidget,
+        );
+        if (result != null) {
+          int statusCode = result['statusCode'];
+          if (statusCode == 200) {
+            Get.dialog(
+              popupWidget,
+              barrierDismissible: false,
+            );
+          } else if (statusCode == 401) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: 'Incorrect Code',
+            );
+          }
+        }
+      } else {
+        showScaffoldToast(
+          context: Get.context!,
+          message: 'No Internet Connection',
+        );
+      }
     }
   }
 

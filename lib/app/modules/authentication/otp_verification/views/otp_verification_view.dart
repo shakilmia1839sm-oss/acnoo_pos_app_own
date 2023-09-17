@@ -44,6 +44,7 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
                 ),
                 RSizedBox.vertical(30),
                 Pinput(
+                  controller: controller.otpController,
                   length: 6,
                   cursor: Container(
                     margin: REdgeInsets.symmetric(horizontal: 21, vertical: 16),
@@ -117,8 +118,10 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
                                   text: 'Resend Code',
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () async {
-                                      controller.remainingSeconds.value = 120;
+                                      //TODO:Reset timer to 3minutes later
+                                      controller.remainingSeconds.value = 15;
                                       controller.timer.cancel();
+                                      controller.handleResendOtp();
                                       controller.updateRemainingTime();
                                     },
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -137,13 +140,70 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
                 ),
                 RSizedBox.vertical(30),
                 TextButton(
-                  onPressed: () => controller.handleVerify(),
+                  onPressed: () => controller.handleVerify(
+                    popupWidget: OtpConfirmDialog(
+                      onPress: () {
+                        Get.offAllNamed('/welcome');
+                      },
+                    ),
+                    loadingWidget: Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Verify'),
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class OtpConfirmDialog extends StatelessWidget {
+  const OtpConfirmDialog({Key? key, this.onPress}) : super(key: key);
+
+  final VoidCallback? onPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      insetPadding: REdgeInsets.all(24),
+      child: Padding(
+        padding: REdgeInsets.fromLTRB(42, 38, 42, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Verification Successfull',
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                color: AcnooAppColors.k02,
+                fontSize: 20.spMax,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            RSizedBox(height: 16),
+            Text(
+              'Your account was created successfully!',
+              textAlign: TextAlign.center,
+              style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
+            ),
+            RSizedBox(height: 12),
+            Text(
+              'Please log in to your account.',
+              textAlign: TextAlign.center,
+              style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
+            ),
+            RSizedBox(height: 17),
+            TextButton(
+              onPressed: onPress,
+              style: AcnooButtonStyle.kPrimaryTextButton,
+              child: Text('Login'),
+            )
+          ],
         ),
       ),
     );
