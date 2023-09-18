@@ -20,7 +20,9 @@ class MyProfileView extends GetView<MyProfileController> {
         color: AcnooAppColors.kWhite,
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
         child: TextButton(
-          onPressed: () => controller.goToEditView(),
+          onPressed: () => controller.getJWT().then(
+                (value) => controller.fetchUserInfo(value),
+              ),
           style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
               textStyle: MaterialStateProperty.all(
                   TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
@@ -35,74 +37,73 @@ class MyProfileView extends GetView<MyProfileController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               //Profile Picture & User name
-              Obx(
-                () => Center(
-                  child: Column(
-                    children: [
-                      //Profile Picture
-                      Container(
-                        height: 100.h,
-                        width: 100.w,
-                        alignment: Alignment.bottomRight,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: AcnooAppColors.kPrimary, width: 2),
-                          image: controller.imagePickerController.selectedImage
-                                      .value !=
-                                  null
-                              ? DecorationImage(
-                                  fit: BoxFit.cover,
-                                  image: FileImage(controller
-                                      .imagePickerController
-                                      .selectedImage
-                                      .value!),
-                                )
-                              : DecorationImage(
-                                  fit: BoxFit.cover,
-                                  image: AssetImage(
-                                    'assets/images/acnoo_assets/profile_image.jpg',
-                                  ),
-                                ),
-                        ),
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              bottom: -7,
-                              right: -7,
-                              child: IconButton(
-                                onPressed: () => controller.selectImage(),
-                                color: AcnooAppColors.kWhite,
-                                icon: Container(
-                                  alignment: Alignment.center,
-                                  decoration: ShapeDecoration(
-                                      shadows: [
-                                        BoxShadow(
-                                            color: Colors.grey.withOpacity(0.5),
-                                            offset: const Offset(0.3, 0.5))
-                                      ],
-                                      shape: CircleBorder(
-                                          side: BorderSide(
-                                              color: AcnooAppColors.kWhite,
-                                              width: 2)),
-                                      color: AcnooAppColors.kPrimary),
-                                  child: Icon(UniconsLine.camera),
+              Center(
+                child: Column(
+                  children: [
+                    //Profile Picture
+                    Container(
+                      height: 100.h,
+                      width: 100.w,
+                      alignment: Alignment.bottomRight,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                            color: AcnooAppColors.kPrimary, width: 2),
+                        image: controller.imagePickerController.selectedImage
+                                    .value !=
+                                null
+                            ? DecorationImage(
+                                fit: BoxFit.cover,
+                                image: FileImage(controller
+                                    .imagePickerController
+                                    .selectedImage
+                                    .value!),
+                              )
+                            : DecorationImage(
+                                fit: BoxFit.cover,
+                                image: AssetImage(
+                                  'assets/images/acnoo_assets/profile_image.jpg',
                                 ),
                               ),
-                            )
-                          ],
-                        ),
                       ),
-                      RSizedBox(height: 8),
-                      Text(
-                        'Shaidul Store',
-                        style: AcnooTextStyle.kHeadingText
-                            .copyWith(fontSize: 20.sp),
-                      )
-                    ],
-                  ),
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            bottom: -7,
+                            right: -7,
+                            child: IconButton(
+                              onPressed: () => controller.selectImage(),
+                              color: AcnooAppColors.kWhite,
+                              icon: Container(
+                                alignment: Alignment.center,
+                                decoration: ShapeDecoration(
+                                    shadows: [
+                                      BoxShadow(
+                                          color: Colors.grey.withOpacity(0.5),
+                                          offset: const Offset(0.3, 0.5))
+                                    ],
+                                    shape: CircleBorder(
+                                        side: BorderSide(
+                                            color: AcnooAppColors.kWhite,
+                                            width: 2)),
+                                    color: AcnooAppColors.kPrimary),
+                                child: Icon(UniconsLine.camera),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    RSizedBox(height: 8),
+                    Text(
+                      'Shaidul Store',
+                      style:
+                          AcnooTextStyle.kHeadingText.copyWith(fontSize: 20.sp),
+                    )
+                  ],
                 ),
               ),
+
               RSizedBox(height: 24),
 
               //Business Name
@@ -113,7 +114,7 @@ class MyProfileView extends GetView<MyProfileController> {
               ),
               RSizedBox(height: 2),
               Text(
-                'Shaidul Store',
+                controller.getJWT().toString(),
                 style: AcnooTextStyle.kSubtitleText
                     .copyWith(color: AcnooAppColors.k02),
               ),

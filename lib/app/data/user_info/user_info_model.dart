@@ -1,9 +1,47 @@
 import 'dart:convert';
 
 class UserInfo {
-  UserInfoClass userInfo;
+  int? id;
+  String? name;
+  String? email;
+  String? phone;
+  dynamic gender;
+  dynamic emailVerifiedAt;
+  String? userType;
+  int? userTypeId;
+  dynamic address;
+  dynamic countryId;
+  String? image;
+  String? lang;
+  int? isOwner;
+  int? isAccess;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  dynamic deletedAt;
+  Business? business;
 
-  UserInfo({required this.userInfo});
+  UserInfo({
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+    this.gender,
+    this.emailVerifiedAt,
+    this.userType,
+    this.userTypeId,
+    this.address,
+    this.countryId,
+    this.image,
+    this.lang,
+    this.isOwner,
+    this.isAccess,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.business,
+  });
 
   factory UserInfo.fromRawJson(String str) =>
       UserInfo.fromJson(json.decode(str));
@@ -11,63 +49,6 @@ class UserInfo {
   String toRawJson() => json.encode(toJson());
 
   factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
-        userInfo: UserInfoClass.fromJson(json["user_info"]),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "user_info": userInfo.toJson(),
-      };
-}
-
-class UserInfoClass {
-  int id;
-  String name;
-  String email;
-  String phone;
-  dynamic gender;
-  dynamic emailVerifiedAt;
-  String userType;
-  int userTypeId;
-  dynamic address;
-  dynamic countryId;
-  String image;
-  String lang;
-  int isOwner;
-  int isAccess;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
-  dynamic deletedAt;
-  Business business;
-
-  UserInfoClass({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.gender,
-    required this.emailVerifiedAt,
-    required this.userType,
-    required this.userTypeId,
-    required this.address,
-    required this.countryId,
-    required this.image,
-    required this.lang,
-    required this.isOwner,
-    required this.isAccess,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.deletedAt,
-    required this.business,
-  });
-
-  factory UserInfoClass.fromRawJson(String str) =>
-      UserInfoClass.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory UserInfoClass.fromJson(Map<String, dynamic> json) => UserInfoClass(
         id: json["id"],
         name: json["name"],
         email: json["email"],
@@ -83,10 +64,16 @@ class UserInfoClass {
         isOwner: json["is_owner"],
         isAccess: json["is_access"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
         deletedAt: json["deleted_at"],
-        business: Business.fromJson(json["business"]),
+        business: json["business"] == null
+            ? null
+            : Business.fromJson(json["business"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -105,34 +92,34 @@ class UserInfoClass {
         "is_owner": isOwner,
         "is_access": isAccess,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt,
-        "business": business.toJson(),
+        "business": business?.toJson(),
       };
 }
 
 class Business {
-  int id;
-  int userId;
-  int businessCategoryId;
-  String name;
+  int? id;
+  int? userId;
+  int? businessCategoryId;
+  String? name;
   dynamic businessAddress;
-  int balance;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
+  int? balance;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   Business({
-    required this.id,
-    required this.userId,
-    required this.businessCategoryId,
-    required this.name,
-    required this.businessAddress,
-    required this.balance,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
+    this.id,
+    this.userId,
+    this.businessCategoryId,
+    this.name,
+    this.businessAddress,
+    this.balance,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Business.fromRawJson(String str) =>
@@ -148,8 +135,12 @@ class Business {
         businessAddress: json["business_address"],
         balance: json["balance"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -160,7 +151,7 @@ class Business {
         "business_address": businessAddress,
         "balance": balance,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
       };
 }
