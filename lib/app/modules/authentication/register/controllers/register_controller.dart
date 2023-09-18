@@ -74,6 +74,8 @@ class RegisterController extends GetxController {
                 confirmPassword: confirmPasswordController.text);
           },
           loadingWidget: loadingWidget,
+          opacity: 0.35,
+          opacityColor: AcnooAppColors.k02,
         );
         if (result != null) {
           int statusCode = result['statusCode'];

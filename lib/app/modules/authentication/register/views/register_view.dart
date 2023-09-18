@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/common_widgets.dart';
@@ -119,7 +120,10 @@ class RegisterView extends GetView<RegisterController> {
                             ),
                           ),
                           loadingWidget: Center(
-                            child: CircularProgressIndicator(),
+                            child: LoadingAnimationWidget.inkDrop(
+                              color: AcnooAppColors.kPrimary,
+                              size: 50,
+                            ),
                           ),
                         );
                       },

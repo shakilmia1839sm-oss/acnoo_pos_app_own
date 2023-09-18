@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -95,6 +96,8 @@ class OtpVerificationController extends GetxController {
             otpCode: otpController.text,
           ),
           loadingWidget: loadingWidget,
+          opacity: 0.35,
+          opacityColor: AcnooAppColors.k02,
         );
         if (result != null) {
           int statusCode = result['statusCode'];

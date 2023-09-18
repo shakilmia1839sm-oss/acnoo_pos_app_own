@@ -66,6 +66,8 @@ class LoginController extends GetxController {
             );
           },
           loadingWidget: loadingWidget,
+          opacity: 0.35,
+          opacityColor: AcnooAppColors.k02,
         );
 
         if (result != null) {

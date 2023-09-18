@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:pinput/pinput.dart';
 
 import '../controllers/otp_verification_controller.dart';
@@ -147,7 +148,10 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
                       },
                     ),
                     loadingWidget: Center(
-                      child: CircularProgressIndicator(),
+                      child: LoadingAnimationWidget.inkDrop(
+                        color: AcnooAppColors.kPrimary,
+                        size: 50,
+                      ),
                     ),
                   ),
                   style: AcnooButtonStyle.kPrimaryTextButton,
