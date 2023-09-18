@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,49 +53,83 @@ class LoginController extends GetxController {
     }
   }
 
+  Future<bool> checkIfProfileUpdated(String token) async {
+    UserInfo? userInfo;
+    try {
+      http.Response response = await http.get(
+        Uri.parse(apiConf.baseUrl + apiConf.userInfo),
+        headers: {"Authorization": "Bearer $token"},
+      );
+
+      if (response.statusCode == 200) {
+        userInfo =
+            UserInfo.fromJson(jsonDecode(response.body)['data']['user_info']);
+        if (userInfo.business?.id == null) {
+          return false;
+        } else {
+          return true;
+        }
+      }
+    } on http.ClientException catch (e) {
+      print(e);
+    }
+    return false;
+  }
+
   void loginSubmit({Widget? loadingWidget}) async {
     bool hasConnection = await connectionChecker.hasConnection;
 
-    if (hasConnection) {
-      if (loginFormKey.currentState!.validate()) {
-        Map<String, dynamic>? result =
-            await Get.showOverlay<Map<String, dynamic>?>(
-          asyncFunction: () async {
-            return await handleLogin(
-              email: emailController.text,
-              password: passwordController.text,
-            );
-          },
-          loadingWidget: loadingWidget,
-          opacity: 0.35,
-          opacityColor: AcnooAppColors.k02,
-        );
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No Internet Connection',
+      );
+      return;
+    }
 
-        if (result != null) {
+    if (!loginFormKey.currentState!.validate()) {
+      return;
+    }
+
+    Get.showOverlay(
+      asyncFunction: () async {
+        try {
+          Map<String, dynamic>? result = await handleLogin(
+            email: emailController.text,
+            password: passwordController.text,
+          );
+
+          if (result == null) {
+            return;
+          }
+
           int statusCode = result['statusCode'];
 
           if (statusCode == 200) {
-            await box
-                .write('jwt', result['responseData']['data']['token'])
-                .then(
-                  (value) => Get.offAllNamed('/home'),
-                );
+            String jwt = result['responseData']['data']['token'];
 
-            print(result);
+            bool isProfileCompleted = await checkIfProfileUpdated(jwt);
+
+            await box.write('jwt', result['responseData']['data']['token']);
+
+            Get.offAllNamed(isProfileCompleted ? '/home' : '/profile-setup');
           } else if (statusCode == 401) {
             showScaffoldToast(
               context: Get.context!,
               message: 'Email or Password is incorrect',
             );
           }
+        } catch (e) {
+          showScaffoldToast(
+            context: Get.context!,
+            message: 'An unexpected error occurred',
+          );
         }
-      }
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No Internet Connection',
-      );
-    }
+      },
+      loadingWidget: loadingWidget,
+      opacity: 0.35,
+      opacityColor: AcnooAppColors.k02,
+    );
   }
 
   @override
@@ -103,12 +138,5 @@ class LoginController extends GetxController {
     logoSize.changeSize();
     emailController = TextEditingController();
     passwordController = TextEditingController();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-    emailController.dispose();
-    passwordController.dispose();
   }
 }

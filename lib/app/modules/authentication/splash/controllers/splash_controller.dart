@@ -15,6 +15,8 @@ class SplashController extends GetxController
   //Splash Function {can be check if user is logged in or not via conditions}
   void _splash() async {
     final String? jwt = await box.read('jwt') ?? null;
+    final bool isProfileCompleted =
+        await box.read('isProfileCompleted') ?? false;
     final bool onboardComplete = await box.read('onboardComplete') ?? false;
 
     Future.delayed(
@@ -35,7 +37,12 @@ class SplashController extends GetxController
               print(e);
             } finally {
               if (statusCode == 200) {
-                Get.offAllNamed('/home');
+                //TODO:Add Checking functionality later
+                if (isProfileCompleted) {
+                  Get.offAllNamed('/home');
+                } else {
+                  Get.offAllNamed('/profile-setup');
+                }
               } else if (statusCode == 401) {
                 Get.offAllNamed('/welcome');
               }
@@ -54,6 +61,9 @@ class SplashController extends GetxController
   Future<void> _writeInitialValues() async {
     if (box.read('isIDVerified') == null) {
       await box.write('isIDVerified', false);
+    }
+    if (box.read('isProfileCompleted') == null) {
+      await box.write('isProfileCompleted', false);
     }
     if (box.read('hasStore') == null) {
       await box.write('hasStore', false);
