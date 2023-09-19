@@ -1,51 +1,65 @@
+// To parse this JSON data, do
+//
+//     final businessCategories = businessCategoriesFromJson(jsonString);
+
 import 'dart:convert';
 
-class BusinessCategoriesModel {
-  List<BusinessCategory>? businessCategories;
+BusinessCategories businessCategoriesFromJson(String str) =>
+    BusinessCategories.fromJson(json.decode(str));
 
-  BusinessCategoriesModel({
-    this.businessCategories,
+String businessCategoriesToJson(BusinessCategories data) =>
+    json.encode(data.toJson());
+
+class BusinessCategories {
+  Data data;
+
+  BusinessCategories({
+    required this.data,
   });
 
-  factory BusinessCategoriesModel.fromRawJson(String str) =>
-      BusinessCategoriesModel.fromJson(json.decode(str));
+  factory BusinessCategories.fromJson(Map<String, dynamic> json) =>
+      BusinessCategories(
+        data: Data.fromJson(json["data"]),
+      );
 
-  String toRawJson() => json.encode(toJson());
+  Map<String, dynamic> toJson() => {
+        "data": data.toJson(),
+      };
+}
 
-  factory BusinessCategoriesModel.fromJson(Map<String, dynamic> json) =>
-      BusinessCategoriesModel(
-        businessCategories: json["business_categories"] == null
-            ? []
-            : List<BusinessCategory>.from(json["business_categories"]!
+class Data {
+  List<BusinessCategory> businessCategories;
+
+  Data({
+    required this.businessCategories,
+  });
+
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+        businessCategories: List<BusinessCategory>.from(
+            json["business_categories"]
                 .map((x) => BusinessCategory.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "business_categories": businessCategories == null
-            ? []
-            : List<dynamic>.from(businessCategories!.map((x) => x.toJson())),
+        "business_categories":
+            List<dynamic>.from(businessCategories.map((x) => x.toJson())),
       };
 }
 
 class BusinessCategory {
-  int? id;
-  String? name;
-  int? status;
+  int id;
+  String name;
+  int status;
   dynamic createdAt;
   dynamic updatedAt;
 
   BusinessCategory({
-    this.id,
-    this.name,
-    this.status,
-    this.createdAt,
-    this.updatedAt,
+    required this.id,
+    required this.name,
+    required this.status,
+    required this.createdAt,
+    required this.updatedAt,
   });
-
-  factory BusinessCategory.fromRawJson(String str) =>
-      BusinessCategory.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory BusinessCategory.fromJson(Map<String, dynamic> json) =>
       BusinessCategory(

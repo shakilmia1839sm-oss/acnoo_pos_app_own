@@ -4,4 +4,5 @@ class AcnooAppApi {
   final String userRegister = '/user-registration';
   final String otpVerification = '/user-verification';
   final String userInfo = '/user-info';
+  final String profileUpdate = "/profile-update";
 }
