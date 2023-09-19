@@ -17,14 +17,16 @@ class CongratulationView extends GetView<CongratulationController> {
       appBar: AppBar(),
       //Continue button
       bottomNavigationBar: Container(
-          color: AcnooAppColors.kWhite,
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          child: TextButton(
-              onPressed: () => controller.goToHome(),
-              style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
-                  textStyle: MaterialStateProperty.all(
-                      TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
-              child: Text('Continue'))),
+        color: AcnooAppColors.kWhite,
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+        child: TextButton(
+          onPressed: () => controller.goToHome(),
+          style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+              textStyle: MaterialStateProperty.all(
+                  TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
+          child: Text('Continue'),
+        ),
+      ),
       body: AcnooScaffoldContainer(
         child: Padding(
           padding: REdgeInsets.fromLTRB(44, 87, 44, 0),

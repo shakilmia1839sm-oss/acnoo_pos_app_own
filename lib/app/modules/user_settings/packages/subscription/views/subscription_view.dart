@@ -19,21 +19,23 @@ class SubscriptionView extends GetView<SubscriptionController> {
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           automaticallyImplyLeading: controller.fromSettings,
+          leading: SizedBox(),
+          leadingWidth: 24.w,
           title: Text('Purchase Premium Plan'),
           actions: [
             !controller.fromSettings
-                ? IconButton(
+                ? SizedBox()
+                : IconButton(
                     onPressed: () => Get.offAllNamed('/home'),
                     icon: Icon(Icons.close),
                   )
-                : SizedBox()
           ],
         ),
 
         //Buy Now Button
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
-          padding: REdgeInsets.fromLTRB(24, 0, 24, 24),
+          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
           child: TextButton(
             //TODO:Add Navigation to payment screen
             onPressed: () => Get.toNamed('/'),
