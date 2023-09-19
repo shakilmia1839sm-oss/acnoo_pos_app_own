@@ -22,7 +22,6 @@ class MyProfileController extends GetxController {
 
   final apiConf = AcnooAppApi();
   Future<void> fetchUserInfo(String token) async {
-    print('called');
     try {
       http.Response response = await http.get(
         Uri.parse(apiConf.baseUrl + apiConf.userInfo),
@@ -33,7 +32,7 @@ class MyProfileController extends GetxController {
         userInfo =
             UserInfo.fromJson(jsonDecode(response.body)['data']['user_info']);
 
-        print(userInfo?.email);
+        update();
       }
     } on http.ClientException catch (e) {
       print(e);

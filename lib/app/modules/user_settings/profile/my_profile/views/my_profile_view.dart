@@ -13,16 +13,13 @@ class MyProfileView extends GetView<MyProfileController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('My Profile')),
-      extendBody: true,
-      resizeToAvoidBottomInset: false,
+
       //Next / Use Acnoo POS Button
       bottomNavigationBar: Container(
         color: AcnooAppColors.kWhite,
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
         child: TextButton(
-          onPressed: () => controller.getJWT().then(
-                (value) => controller.fetchUserInfo(value),
-              ),
+          onPressed: () {},
           style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
               textStyle: MaterialStateProperty.all(
                   TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
@@ -30,152 +27,155 @@ class MyProfileView extends GetView<MyProfileController> {
         ),
       ),
 
-      body: AcnooScaffoldContainer(
-        child: Padding(
-          padding: REdgeInsets.fromLTRB(24, 30, 24, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              //Profile Picture & User name
-              Center(
-                child: Column(
-                  children: [
-                    //Profile Picture
-                    Container(
-                      height: 100.h,
-                      width: 100.w,
-                      alignment: Alignment.bottomRight,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            color: AcnooAppColors.kPrimary, width: 2),
-                        image: controller.imagePickerController.selectedImage
-                                    .value !=
-                                null
-                            ? DecorationImage(
-                                fit: BoxFit.cover,
-                                image: FileImage(controller
-                                    .imagePickerController
-                                    .selectedImage
-                                    .value!),
-                              )
-                            : DecorationImage(
-                                fit: BoxFit.cover,
-                                image: AssetImage(
-                                  'assets/images/acnoo_assets/profile_image.jpg',
+      body: GetBuilder<MyProfileController>(
+        init: MyProfileController(),
+        builder: (controller) => AcnooScaffoldContainer(
+          child: Padding(
+            padding: REdgeInsets.fromLTRB(24, 30, 24, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //Profile Picture & User name
+                Center(
+                  child: Column(
+                    children: [
+                      //Profile Picture
+                      Container(
+                        height: 100.h,
+                        width: 100.w,
+                        alignment: Alignment.bottomRight,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: AcnooAppColors.kPrimary, width: 2),
+                          image: controller.imagePickerController.selectedImage
+                                      .value !=
+                                  null
+                              ? DecorationImage(
+                                  fit: BoxFit.cover,
+                                  image: FileImage(controller
+                                      .imagePickerController
+                                      .selectedImage
+                                      .value!),
+                                )
+                              : DecorationImage(
+                                  fit: BoxFit.cover,
+                                  image: AssetImage(
+                                    'assets/images/acnoo_assets/profile_image.jpg',
+                                  ),
+                                ),
+                        ),
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              bottom: -7,
+                              right: -7,
+                              child: IconButton(
+                                onPressed: () => controller.selectImage(),
+                                color: AcnooAppColors.kWhite,
+                                icon: Container(
+                                  alignment: Alignment.center,
+                                  decoration: ShapeDecoration(
+                                      shadows: [
+                                        BoxShadow(
+                                            color: Colors.grey.withOpacity(0.5),
+                                            offset: const Offset(0.3, 0.5))
+                                      ],
+                                      shape: CircleBorder(
+                                          side: BorderSide(
+                                              color: AcnooAppColors.kWhite,
+                                              width: 2)),
+                                      color: AcnooAppColors.kPrimary),
+                                  child: Icon(UniconsLine.camera),
                                 ),
                               ),
+                            )
+                          ],
+                        ),
                       ),
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            bottom: -7,
-                            right: -7,
-                            child: IconButton(
-                              onPressed: () => controller.selectImage(),
-                              color: AcnooAppColors.kWhite,
-                              icon: Container(
-                                alignment: Alignment.center,
-                                decoration: ShapeDecoration(
-                                    shadows: [
-                                      BoxShadow(
-                                          color: Colors.grey.withOpacity(0.5),
-                                          offset: const Offset(0.3, 0.5))
-                                    ],
-                                    shape: CircleBorder(
-                                        side: BorderSide(
-                                            color: AcnooAppColors.kWhite,
-                                            width: 2)),
-                                    color: AcnooAppColors.kPrimary),
-                                child: Icon(UniconsLine.camera),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                    RSizedBox(height: 8),
-                    Text(
-                      'Shaidul Store',
-                      style:
-                          AcnooTextStyle.kHeadingText.copyWith(fontSize: 20.sp),
-                    )
-                  ],
+                      RSizedBox(height: 8),
+                      Text(
+                        controller.userInfo?.business?.name ?? '',
+                        style: AcnooTextStyle.kHeadingText
+                            .copyWith(fontSize: 20.sp),
+                      )
+                    ],
+                  ),
                 ),
-              ),
 
-              RSizedBox(height: 24),
+                RSizedBox(height: 24),
 
-              //Business Name
-              Text(
-                'Company & Business Name',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-              ),
-              RSizedBox(height: 2),
-              Text(
-                controller.getJWT().toString(),
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-              ),
-              RSizedBox(height: 16),
+                //Business Name
+                Text(
+                  'Company & Business Name',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
+                ),
+                RSizedBox(height: 2),
+                Text(
+                  controller.userInfo?.name ?? '',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                ),
+                RSizedBox(height: 16),
 
-              //Business Category
-              Text(
-                'Business Category',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-              ),
-              RSizedBox(height: 2),
-              Text(
-                'Shoes Store',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-              ),
-              RSizedBox(height: 16),
+                //Business Category
+                Text(
+                  'Business Category',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
+                ),
+                RSizedBox(height: 2),
+                Text(
+                  'Shoes Store',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                ),
+                RSizedBox(height: 16),
 
-              //Business Email
-              Text(
-                'Email',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-              ),
-              RSizedBox(height: 2),
-              Text(
-                'shaidul@gmail.com',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-              ),
-              RSizedBox(height: 16),
+                //Business Email
+                Text(
+                  'Email',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
+                ),
+                RSizedBox(height: 2),
+                Text(
+                  'shaidul@gmail.com',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                ),
+                RSizedBox(height: 16),
 
-              //Phone Number
-              Text(
-                'Phone Number',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-              ),
-              RSizedBox(height: 2),
-              Text(
-                '01568245464',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-              ),
-              RSizedBox(height: 16),
+                //Phone Number
+                Text(
+                  'Phone Number',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
+                ),
+                RSizedBox(height: 2),
+                Text(
+                  '01568245464',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                ),
+                RSizedBox(height: 16),
 
-              //Language
-              Text(
-                'Language',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
-              ),
-              RSizedBox(height: 2),
-              Text(
-                'English',
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-              ),
-              RSizedBox(height: 16),
-            ],
+                //Language
+                Text(
+                  'Language',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(fontSize: 14.sp, color: AcnooAppColors.k03),
+                ),
+                RSizedBox(height: 2),
+                Text(
+                  'English',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(color: AcnooAppColors.k02),
+                ),
+                RSizedBox(height: 16),
+              ],
+            ),
           ),
         ),
       ),
