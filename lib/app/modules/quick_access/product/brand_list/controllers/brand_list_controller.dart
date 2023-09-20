@@ -11,11 +11,28 @@ class BrandListController extends GetxController {
 
   RxBool isLoading = false.obs;
   RxList<Brand> brandList = <Brand>[].obs;
+
   Future<void> getBrands() async {
     isLoading(true);
     brandList.value = await brandsRepo.getBrandList();
     isLoading(false);
     update();
+  }
+
+  Future<void> deleteBrand(int brandID) async {
+    Get.showOverlay(
+      asyncFunction: () async {
+        try {
+          await BrandRepositorySingleton.instance.deleteBrand(brandID);
+          brandList.removeWhere((brand) => brand.id == brandID);
+        } catch (e) {
+          print("Error deleting brand: $e");
+        }
+      },
+      loadingWidget: Center(
+        child: CircularProgressIndicator(),
+      ),
+    );
   }
 
   @override

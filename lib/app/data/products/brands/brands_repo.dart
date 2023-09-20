@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import '../../../../services/api_services/api_const.dart';
@@ -8,7 +9,7 @@ class _BrandRepository {
   final GetStorage box = GetStorage();
   final apiConf = AcnooAppApi();
 
-  List<Brand> brands = [];
+  List<Brand> brands = <Brand>[].obs;
 
   Future<String> getJWT() async => await box.read('jwt');
 
@@ -87,8 +88,33 @@ class _BrandRepository {
         return false;
       }
     } on http.ClientException catch (e) {
+      print(e.message);
       return false;
     }
+  }
+
+  Future<bool> editBrand(
+      {required int brandID, required String newValue}) async {
+    String token = await getJWT();
+    try {
+      http.Response response = await http.patch(
+        Uri.parse(apiConf.baseUrl + apiConf.brandList + '/$brandID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": newValue,
+        },
+      );
+      print(response.body);
+      if (response.statusCode == 426) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {}
+    return false;
   }
 }
 

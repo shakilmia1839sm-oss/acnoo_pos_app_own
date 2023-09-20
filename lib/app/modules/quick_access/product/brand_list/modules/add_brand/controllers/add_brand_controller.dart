@@ -11,9 +11,9 @@ class AddBrandController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController brandNameController = TextEditingController();
 
-  late RxList<Brand> brandList;
-  late bool isEditMode;
-  late String editValue;
+  late RxList<Brand> brandList = RxList<Brand>();
+  bool isEditMode = false;
+  Brand? editValue = null;
 
   final brandsRepo = BrandRepositorySingleton.instance;
 
@@ -46,14 +46,39 @@ class AddBrandController extends GetxController {
     }
   }
 
-  // void handleBrandAdding() {
-  //   if (formKey.currentState!.validate()) {
-  //     String trimmedBrandName = brandNameController.text.trim();
-  //     brandList.add(trimmedBrandName);
-  //     brandNameController.clear();
-  //     Get.back();
-  //   }
-  // }
+  Future<void> editBrand(
+      {Widget? loadingWidget, required String newValue}) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    //Get the brand id
+    int brandID = editValue!.id;
+
+    if (hasConnection) {
+      Get.showOverlay(
+        asyncFunction: () async {
+          bool result =
+              await brandsRepo.editBrand(brandID: brandID, newValue: newValue);
+
+          if (result) {
+            await brandsRepo.updateBrandList();
+            Get.find<BrandListController>().getBrands();
+            Get.back();
+          } else {
+            showScaffoldToast(
+              context: Get.context!,
+              message: 'Something went wrong.',
+            );
+          }
+        },
+        loadingWidget: loadingWidget,
+      );
+    } else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection',
+      );
+    }
+  }
 
   String? handleValidation(String? value) {
     if (value == null || value.isEmpty) {
@@ -69,20 +94,19 @@ class AddBrandController extends GetxController {
     return null;
   }
 
-  // void handleUpdateBrand({required String oldValue, required String newValue}) {
-  //   int index = brandList.indexOf(oldValue);
-  //   if (index != -1) {
-  //     brandList[index] = newValue;
-  //     Get.back();
-  //   }
-  // }
-
   @override
   void onInit() async {
-    super.onInit();
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    editValue = isEditMode ? Get.arguments['editValue'] : '';
-    isEditMode ? brandNameController.text = editValue : null;
     brandList = await Get.find<BrandListController>().brandList;
+
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
+    editValue = isEditMode ? Get.arguments['editValue'] : null;
+    brandNameController.text = isEditMode ? editValue!.name : '';
+
+    super.onReady();
   }
 }
