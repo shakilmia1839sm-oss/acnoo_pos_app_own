@@ -20,7 +20,7 @@ class BrandListController extends GetxController {
 
   @override
   void onInit() async {
-    await getBrands().then((value) => print('Got Brands'));
+    await getBrands().then((value) => update());
     super.onInit();
   }
 }

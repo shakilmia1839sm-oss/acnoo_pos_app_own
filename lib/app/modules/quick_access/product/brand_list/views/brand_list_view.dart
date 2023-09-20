@@ -107,11 +107,16 @@ class BrandListView extends GetView<BrandListController> {
                                           msg:
                                               'Are you sure you want to remove this brand?',
                                           onCancel: () => Get.close(1),
-                                          onYes: () {
-                                            controller.brandsRepo.deleteBrand(
-                                              controller.brandList[index].id,
-                                            );
-                                            controller.update();
+                                          onYes: () async {
+                                            await controller.brandsRepo
+                                                .deleteBrand(controller
+                                                    .brandList[index].id)
+                                                .then(
+                                                  (value) async =>
+                                                      await controller
+                                                          .getBrands(),
+                                                );
+
                                             Get.close(1);
                                           },
                                         ),

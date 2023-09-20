@@ -51,10 +51,7 @@ class _BrandRepository {
 
   Future<void> deleteBrand(int brandID) async {
     String token = await getJWT();
-    int index = brands.indexWhere((element) => element.id == brandID);
     try {
-      brands.removeAt(index);
-
       http.Response response = await http.delete(
         Uri.parse(apiConf.baseUrl + apiConf.brandList + '/$brandID'),
         headers: {
@@ -62,11 +59,35 @@ class _BrandRepository {
           'Authorization': 'Bearer $token',
         },
       );
+
       updateBrandList();
 
       print(response.body);
     } catch (e) {
       print(e);
+    }
+  }
+
+  Future<bool> createBrand({required String brandName}) async {
+    String token = await getJWT();
+    try {
+      http.Response response = await http.post(
+        Uri.parse(apiConf.baseUrl + apiConf.brandList),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": brandName,
+        },
+      );
+      if (response.statusCode == 201) {
+        return true;
+      } else {
+        return false;
+      }
+    } on http.ClientException catch (e) {
+      return false;
     }
   }
 }
