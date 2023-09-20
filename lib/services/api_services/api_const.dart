@@ -5,4 +5,7 @@ class AcnooAppApi {
   final String otpVerification = '/user-verification';
   final String userInfo = '/user-info';
   final String profileUpdate = "/profile-update";
+
+  //Products
+  final String brandList = '/brand';
 }

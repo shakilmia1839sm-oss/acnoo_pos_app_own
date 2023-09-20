@@ -43,7 +43,7 @@ class AddBrandController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    brandList = Get.find<BrandListController>().brandList;
+    // brandList = Get.find<BrandListController>().brandList;
     isEditMode = Get.arguments['isEditMode'] ?? false;
     editValue = isEditMode ? Get.arguments['editValue'] : '';
     isEditMode ? brandNameController.text = editValue : null;
