@@ -87,7 +87,7 @@ class AddBrandController extends GetxController {
 
     String trimmedValue = value.trim();
     for (var brand in brandList) {
-      if (brand.name == trimmedValue) {
+      if (brand.name.toLowerCase() == trimmedValue.toLowerCase()) {
         return 'Brand name already exists';
       }
     }
