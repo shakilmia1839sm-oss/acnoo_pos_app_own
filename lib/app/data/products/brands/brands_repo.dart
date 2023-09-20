@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import '../../../../services/api_services/api_const.dart';
@@ -9,7 +8,7 @@ class _BrandRepository {
   final GetStorage box = GetStorage();
   final apiConf = AcnooAppApi();
 
-  List<Brand> brands = <Brand>[].obs;
+  List<Brand> brands = <Brand>[];
 
   Future<String> getJWT() async => await box.read('jwt');
 

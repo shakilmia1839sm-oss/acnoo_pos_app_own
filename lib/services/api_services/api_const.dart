@@ -8,4 +8,5 @@ class AcnooAppApi {
 
   //Products
   final String brandList = '/brand';
+  final String unitList = '/unit';
 }
