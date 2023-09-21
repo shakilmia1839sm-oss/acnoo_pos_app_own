@@ -33,9 +33,12 @@ class UnitListView extends StatelessWidget {
                 ),
                 RSizedBox(width: 16),
                 InkWell(
-                  onTap: () => Get.toNamed(
+                  onTap: () async => await Get.toNamed(
                     '/add-unit',
                     arguments: {'isEditMode': false},
+                  )!
+                      .then(
+                    (value) => controller.update(),
                   ),
                   child: Container(
                     height: 50.h,
@@ -59,12 +62,12 @@ class UnitListView extends StatelessWidget {
           child: Obx(
             () => controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
-                : controller.unitList.isEmpty
+                : controller.unitsRepo.units.isEmpty
                     ? AcnooEmptyScreen(
                         yourMsg: 'No Unit Added Yet',
                       )
                     : ListView.builder(
-                        itemCount: controller.unitList.length,
+                        itemCount: controller.unitsRepo.units.length,
                         itemBuilder: (context, index) => Container(
                           padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
                           decoration: BoxDecoration(
@@ -76,7 +79,7 @@ class UnitListView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                controller.unitList[index].name,
+                                controller.unitsRepo.units[index].name,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.spMax,
                                   color: AcnooAppColors.k02,
@@ -85,12 +88,16 @@ class UnitListView extends StatelessWidget {
                               Row(
                                 children: [
                                   InkWell(
-                                    onTap: () => Get.toNamed(
+                                    onTap: () async => await Get.toNamed(
                                       '/add-unit',
                                       arguments: {
                                         'isEditMode': true,
-                                        'editValue': controller.unitList[index],
+                                        'editValue':
+                                            controller.unitsRepo.units[index],
                                       },
+                                    )!
+                                        .then(
+                                      (value) => controller.update(),
                                     ),
                                     child: Icon(
                                       IconlyLight.edit,
@@ -106,8 +113,8 @@ class UnitListView extends StatelessWidget {
                                             'Are you sure you want to remove this brand?',
                                         onCancel: () => Get.close(1),
                                         onYes: () {
-                                          controller.deleteUnit(
-                                              controller.unitList[index].id);
+                                          controller.deleteUnit(controller
+                                              .unitsRepo.units[index].id);
                                           Get.close(1);
                                         },
                                       ),

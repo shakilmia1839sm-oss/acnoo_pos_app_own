@@ -59,7 +59,6 @@ class AddBrandController extends GetxController {
 
           if (result) {
             await brandsRepo.updateBrandList();
-            // Get.find<BrandListController>().getBrands();
             Get.back();
           } else {
             showScaffoldToast(

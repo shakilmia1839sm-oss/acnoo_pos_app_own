@@ -13,13 +13,14 @@ class _UnitRepository {
 
   Future<String> getJWT() async => await box.read('jwt');
 
-  Future<List<Unit>> getUnitList() async {
-    if (units.isNotEmpty) {
-      return units;
-    } else {
+  Future<bool> getUnitList() async {
+    bool loadingComplete = true;
+    if (units.isEmpty) {
+      loadingComplete = false;
       units = await fetchUnits();
-      return units;
+      loadingComplete = true;
     }
+    return loadingComplete;
   }
 
   Future<void> updateUnitList() async {

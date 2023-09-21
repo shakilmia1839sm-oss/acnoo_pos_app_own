@@ -5,13 +5,12 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../../../data/products/units/units_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
-import '../../../controllers/unit_list_controller.dart';
 
 class AddUnitController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController unitNameController = TextEditingController();
 
-  late RxList<Unit> UnitList = RxList<Unit>();
+  late RxList<Unit> unitList = RxList<Unit>();
   bool isEditMode = false;
   Unit? editValue = null;
 
@@ -27,7 +26,6 @@ class AddUnitController extends GetxController {
 
           if (result) {
             await unitsRepo.updateUnitList();
-            Get.find<UnitListController>().getUnits();
             Get.back();
           } else {
             showScaffoldToast(
@@ -51,17 +49,16 @@ class AddUnitController extends GetxController {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     //Get the Unit id
-    int UnitID = editValue!.id;
+    int unitID = editValue!.id;
 
     if (hasConnection) {
       Get.showOverlay(
         asyncFunction: () async {
           bool result =
-              await unitsRepo.editUnit(unitID: UnitID, newValue: newValue);
+              await unitsRepo.editUnit(unitID: unitID, newValue: newValue);
 
           if (result) {
             await unitsRepo.updateUnitList();
-            Get.find<UnitListController>().getUnits();
             Get.back();
           } else {
             showScaffoldToast(
@@ -80,14 +77,15 @@ class AddUnitController extends GetxController {
     }
   }
 
+  //For Unit Validation
   String? handleValidation(String? value) {
     if (value == null || value.isEmpty) {
       return 'Unit name cannot be empty';
     }
 
     String trimmedValue = value.trim();
-    for (var Unit in UnitList) {
-      if (Unit.name.toLowerCase() == trimmedValue.toLowerCase()) {
+    for (var unit in unitList) {
+      if (unit.name.toLowerCase() == trimmedValue.toLowerCase()) {
         return 'Unit name already exists';
       }
     }
@@ -97,7 +95,7 @@ class AddUnitController extends GetxController {
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    UnitList = await Get.find<UnitListController>().unitList;
+    unitList.value = await unitsRepo.units;
 
     super.onInit();
   }
