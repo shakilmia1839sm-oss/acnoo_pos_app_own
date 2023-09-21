@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../../../data/products/brands/brands_repo.dart';
-import '../../../controllers/brand_list_controller.dart';
 
 class AddBrandController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -27,7 +26,6 @@ class AddBrandController extends GetxController {
 
           if (result) {
             await brandsRepo.updateBrandList();
-            Get.find<BrandListController>().getBrands();
             Get.back();
           } else {
             showScaffoldToast(
@@ -61,7 +59,7 @@ class AddBrandController extends GetxController {
 
           if (result) {
             await brandsRepo.updateBrandList();
-            Get.find<BrandListController>().getBrands();
+            // Get.find<BrandListController>().getBrands();
             Get.back();
           } else {
             showScaffoldToast(
@@ -80,6 +78,7 @@ class AddBrandController extends GetxController {
     }
   }
 
+  //For Brand Validation
   String? handleValidation(String? value) {
     if (value == null || value.isEmpty) {
       return 'Brand name cannot be empty';
@@ -97,7 +96,7 @@ class AddBrandController extends GetxController {
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    brandList = await Get.find<BrandListController>().brandList;
+    brandList(await brandsRepo.brands);
 
     super.onInit();
   }

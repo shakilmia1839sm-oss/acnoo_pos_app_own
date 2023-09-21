@@ -12,13 +12,14 @@ class _BrandRepository {
 
   Future<String> getJWT() async => await box.read('jwt');
 
-  Future<List<Brand>> getBrandList() async {
-    if (brands.isNotEmpty) {
-      return brands;
-    } else {
+  Future<bool> getBrandList() async {
+    bool loadingComplete = true;
+    if (brands.isEmpty) {
+      loadingComplete = false;
       brands = await fetchBrands();
-      return brands;
+      loadingComplete = true;
     }
+    return loadingComplete;
   }
 
   Future<void> updateBrandList() async {

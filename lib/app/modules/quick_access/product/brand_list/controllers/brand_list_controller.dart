@@ -2,29 +2,25 @@ import 'package:electronics_pos/app/data/products/brands/brands_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../data/products/brands/brands_model.dart';
-
 class BrandListController extends GetxController {
   final TextEditingController searchController = TextEditingController();
 
   final brandsRepo = BrandRepositorySingleton.instance;
 
   RxBool isLoading = false.obs;
-  RxList<Brand> brandList = <Brand>[].obs;
 
   Future<void> getBrands() async {
     isLoading(true);
-    brandList.value = await brandsRepo.getBrandList();
-    isLoading(false);
-    update();
+    bool complete = await brandsRepo.getBrandList();
+    complete ? isLoading(false) : isLoading(true);
   }
 
   Future<void> deleteBrand(int brandID) async {
-    Get.showOverlay(
+    await Get.showOverlay(
       asyncFunction: () async {
         try {
           await BrandRepositorySingleton.instance.deleteBrand(brandID);
-          brandList.removeWhere((brand) => brand.id == brandID);
+          brandsRepo.brands.removeWhere((brand) => brand.id == brandID);
         } catch (e) {
           print("Error deleting brand: $e");
         }
@@ -32,12 +28,14 @@ class BrandListController extends GetxController {
       loadingWidget: Center(
         child: CircularProgressIndicator(),
       ),
+    ).then(
+      (value) => update(),
     );
   }
 
   @override
   void onInit() async {
-    await getBrands().then((value) => update());
+    await getBrands();
     super.onInit();
   }
 }

@@ -34,9 +34,12 @@ class BrandListView extends GetView<BrandListController> {
                   ),
                   RSizedBox(width: 16),
                   InkWell(
-                    onTap: () => Get.toNamed(
+                    onTap: () async => await Get.toNamed(
                       '/add-brand',
                       arguments: {'isEditMode': false},
+                    )!
+                        .then(
+                      (value) => controller.update(),
                     ),
                     child: Container(
                       height: 50.h,
@@ -60,12 +63,12 @@ class BrandListView extends GetView<BrandListController> {
             child: Obx(
               () => controller.isLoading.value
                   ? Center(child: CircularProgressIndicator())
-                  : controller.brandList.isEmpty
+                  : controller.brandsRepo.brands.isEmpty
                       ? AcnooEmptyScreen(
                           yourMsg: 'No Brand Added Yet',
                         )
                       : ListView.builder(
-                          itemCount: controller.brandList.length,
+                          itemCount: controller.brandsRepo.brands.length,
                           itemBuilder: (context, index) => Container(
                             padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
                             decoration: BoxDecoration(
@@ -77,7 +80,7 @@ class BrandListView extends GetView<BrandListController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  controller.brandList[index].name,
+                                  controller.brandsRepo.brands[index].name,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 16.spMax,
                                     color: AcnooAppColors.k02,
@@ -86,13 +89,16 @@ class BrandListView extends GetView<BrandListController> {
                                 Row(
                                   children: [
                                     InkWell(
-                                      onTap: () => Get.toNamed(
+                                      onTap: () async => await Get.toNamed(
                                         '/add-brand',
                                         arguments: {
                                           'isEditMode': true,
-                                          'editValue':
-                                              controller.brandList[index],
+                                          'editValue': controller
+                                              .brandsRepo.brands[index],
                                         },
+                                      )!
+                                          .then(
+                                        (value) => controller.update(),
                                       ),
                                       child: Icon(
                                         IconlyLight.edit,
@@ -107,18 +113,11 @@ class BrandListView extends GetView<BrandListController> {
                                           msg:
                                               'Are you sure you want to remove this brand?',
                                           onCancel: () => Get.close(1),
-                                          onYes: () async {
-                                            // await controller.brandsRepo
-                                            //     .deleteBrand(controller
-                                            //         .brandList[index].id)
-                                            //     .then(
-                                            //       (value) async =>
-                                            //           await controller
-                                            //               .getBrands(),
-                                            //     );
-
+                                          onYes: () {
                                             controller.deleteBrand(
-                                                controller.brandList[index].id);
+                                              controller
+                                                  .brandsRepo.brands[index].id,
+                                            );
                                             Get.close(1);
                                           },
                                         ),
