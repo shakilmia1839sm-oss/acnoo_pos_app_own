@@ -1,0 +1,128 @@
+import 'dart:convert';
+
+import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../../services/api_services/api_const.dart';
+import 'categories_model.dart';
+
+class _CategoriesRepo {
+  final GetStorage _box = GetStorage();
+  final _apiConf = AcnooAppApi();
+
+  List<ProductCategory> categories = <ProductCategory>[];
+
+  Future<String> _getJWT() async => await _box.read('jwt');
+
+  Future<void> updateCategoryList() async {
+    categories = await fetchCategories();
+  }
+
+  Future<bool> getCategoryList() async {
+    bool loadingComplete = true;
+    if (categories.isEmpty) {
+      loadingComplete = false;
+      categories = await fetchCategories();
+      loadingComplete = true;
+    }
+    return loadingComplete;
+  }
+
+  Future<List<ProductCategory>> fetchCategories() async {
+    try {
+      String token = await _getJWT();
+      http.Response response = await http.get(
+        Uri.parse(_apiConf.baseUrl + _apiConf.categorylist),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+        print(responseData);
+
+        CategoriesModel categoriesModel =
+            CategoriesModel.fromJson(responseData);
+        return categoriesModel.data.productCategories;
+      } else {
+        return [];
+      }
+    } catch (e) {
+      throw Exception("Error fetching categories: $e");
+    }
+  }
+
+  Future<void> deleteCategory(int categoryID) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.delete(
+        Uri.parse(_apiConf.baseUrl + _apiConf.categorylist + '/$categoryID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      updateCategoryList();
+
+      print(response.body);
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<bool> createCategory({required String categoryName}) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.post(
+        Uri.parse(_apiConf.baseUrl + _apiConf.categorylist),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": categoryName,
+        },
+      );
+      if (response.statusCode == 201) {
+        return true;
+      } else {
+        return false;
+      }
+    } on http.ClientException catch (e) {
+      print(e.message);
+      return false;
+    }
+  }
+
+  Future<bool> editCategory(
+      {required int categoryID, required String newValue}) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.patch(
+        Uri.parse(_apiConf.baseUrl + _apiConf.categorylist + '/$categoryID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": newValue,
+        },
+      );
+      print(response.body);
+      if (response.statusCode == 426) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {}
+    return false;
+  }
+}
+
+class CategoriesRepoSingleton {
+  static final _CategoriesRepo _instance = _CategoriesRepo();
+  static _CategoriesRepo get instance => _instance;
+}
