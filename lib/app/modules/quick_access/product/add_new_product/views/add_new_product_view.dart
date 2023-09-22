@@ -167,6 +167,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                     children: [
                       // Product Name
                       TextFormField(
+                        controller: controller.productNameController,
                         decoration: InputDecoration(
                           labelText: 'Product name*',
                           hintText: 'Enter Product Name',
@@ -602,7 +603,8 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                 Expanded(
                                   flex: 5,
                                   child: TextFormField(
-                                    cursorColor: AcnooAppColors.kPrimary,
+                                    controller:
+                                        controller.articleCodeController,
                                     style: AcnooTextStyle.kSubtitleText
                                         .copyWith(fontSize: 16.sp),
                                     decoration: InputDecoration(
@@ -678,6 +680,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                         borderRadius: BorderRadius.circular(6)),
                                   ),
                                   items: [
+                                    //First Item
                                     DropdownMenuItem(
                                       enabled: false,
                                       child: Row(
@@ -702,15 +705,39 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                                 color: AcnooAppColors.kPrimary,
                                               ),
                                               recognizer: TapGestureRecognizer()
-                                                ..onTap = () =>
-                                                    Get.toNamed('/brand-list'),
+                                                ..onTap = () async {
+                                                  controller.selectedBrand =
+                                                      null;
+                                                  controller.update();
+                                                  await Get.offNamed(
+                                                          '/brand-list')!
+                                                      .then(
+                                                    (value) =>
+                                                        controller.update(),
+                                                  );
+                                                },
                                             ),
                                           )
                                         ],
                                       ),
+                                    ),
+
+                                    //Brand List
+                                    ...List.generate(
+                                      controller.brandRepo.brands.length,
+                                      (index) => DropdownMenuItem(
+                                        child: Text(controller
+                                            .brandRepo.brands[index].name),
+                                        value: controller
+                                            .brandRepo.brands[index].id,
+                                      ),
                                     )
                                   ],
-                                  onChanged: (value) {},
+                                  value: controller.selectedBrand ?? null,
+                                  onChanged: (value) {
+                                    controller.selectedBrand = value;
+                                    controller.update();
+                                  },
                                 ),
                               ),
                             ),
@@ -731,6 +758,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                   .value,
                               child: Expanded(
                                 child: TextFormField(
+                                  controller: controller.modelNameController,
                                   decoration: InputDecoration(
                                     labelText: 'Model Name',
                                     hintText: 'Enter model',
@@ -758,6 +786,8 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                   .value,
                               child: Expanded(
                                 child: TextFormField(
+                                  controller:
+                                      controller.productWeightController,
                                   decoration: InputDecoration(
                                     labelText: 'Product Weight',
                                     hintText: 'Enter weight',
@@ -782,6 +812,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                   .value,
                               child: Expanded(
                                 child: TextFormField(
+                                  controller: controller.productSizeController,
                                   decoration: InputDecoration(
                                     labelText: 'Product Size',
                                     hintText: 'Enter size',
@@ -809,6 +840,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                   .value,
                               child: Expanded(
                                 child: TextFormField(
+                                  controller: controller.productColorController,
                                   decoration: InputDecoration(
                                     labelText: 'Product Color',
                                     hintText: 'Enter Color',
@@ -833,6 +865,8 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                   .value,
                               child: Expanded(
                                 child: TextFormField(
+                                  controller:
+                                      controller.productCapacityController,
                                   decoration: InputDecoration(
                                     labelText: 'Product Capacity',
                                     hintText: 'Enter Capacity',
@@ -860,6 +894,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                   .value,
                               child: Expanded(
                                 child: TextFormField(
+                                  controller: controller.productTypeController,
                                   decoration: InputDecoration(
                                     labelText: 'Product Type',
                                     hintText: 'Enter Type',

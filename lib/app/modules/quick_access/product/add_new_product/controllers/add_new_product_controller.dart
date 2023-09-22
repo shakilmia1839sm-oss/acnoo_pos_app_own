@@ -1,32 +1,29 @@
 import 'dart:io';
 
-import '../../add_product_variation/data/product_variation_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/products/brands/brands_repo.dart';
+import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 
 class AddNewProductController extends GetxController
     with GetTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-  //TODO:Fix later
-  final RxList<ProductVariationModel> productVariationList =
-      <ProductVariationModel>[
-    ProductVariationModel(
-      productName: 'Noodles',
-      hasBrand: true,
-      hasCapacity: true,
-      hasColor: true,
-      hasExpireDate: true,
-      hasLowStock: true,
-      hasModel: true,
-      hasSize: true,
-      hasType: true,
-      hasWarranty: true,
-      hasWeight: true,
-    ),
-  ].obs;
+  //----------API Data Repo---------//
+  final brandRepo = BrandRepositorySingleton.instance;
+  final unitRepo = UnitRepositorySingleton.instance;
+
+  //Fetch Data From Repo
+  RxBool isLoading = false.obs;
+  Future<void> fetchRepoData() async {
+    isLoading(true);
+    bool isComplete =
+        await brandRepo.getBrandList() && await unitRepo.getUnitList();
+    isComplete ? isLoading(false) : isLoading(true);
+    update();
+  }
 
   //Stock & Pricing Tab Controller
   late TabController tabController;
@@ -109,11 +106,36 @@ class AddNewProductController extends GetxController
     "5 Years",
   ];
 
+  //----------Form Field Controllers------------//
+  final TextEditingController productNameController = TextEditingController();
+  final TextEditingController articleCodeController = TextEditingController();
+  final TextEditingController modelNameController = TextEditingController();
+  final TextEditingController productWeightController = TextEditingController();
+  final TextEditingController productSizeController = TextEditingController();
+  final TextEditingController productColorController = TextEditingController();
+  final TextEditingController productCapacityController =
+      TextEditingController();
+  final TextEditingController productTypeController = TextEditingController();
+  final TextEditingController productQtyController = TextEditingController();
+  final TextEditingController freeQtyController = TextEditingController();
+  final TextEditingController lowStockController = TextEditingController();
+  final TextEditingController expireDateController = TextEditingController();
+  final TextEditingController manufactureController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+
+  //-----------Selected Options-----------//
+  int? selectedBrand;
+  int? selectedUnit;
+
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() => update());
     selectedBarcodeScannerType.value = barcodeScannerType.first;
+
+    await fetchRepoData();
   }
 }
+
+class AddNewProductValidator {}

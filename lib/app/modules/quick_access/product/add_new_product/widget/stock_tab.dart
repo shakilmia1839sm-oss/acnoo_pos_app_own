@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
 import '../controllers/add_new_product_controller.dart';
@@ -26,6 +27,7 @@ class StockTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.productQtyController,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Quantity*',
@@ -48,6 +50,7 @@ class StockTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.freeQtyController,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Free Quantity',
@@ -81,6 +84,7 @@ class StockTab extends StatelessWidget {
                         BoxDecoration(borderRadius: BorderRadius.circular(6)),
                   ),
                   items: [
+                    //First Item
                     DropdownMenuItem(
                       enabled: false,
                       child: Row(
@@ -101,14 +105,30 @@ class StockTab extends StatelessWidget {
                                 color: AcnooAppColors.kPrimary,
                               ),
                               recognizer: TapGestureRecognizer()
-                                ..onTap = () => Get.toNamed('/unit-list'),
+                                ..onTap = () async {
+                                  controller.selectedUnit = null;
+                                  await Get.offNamed('/unit-list')!.then(
+                                    (value) => controller.update(),
+                                  );
+                                },
                             ),
                           )
                         ],
                       ),
-                    )
+                    ),
+                    //Unit List
+                    ...controller.unitRepo.units.map(
+                      (unit) => DropdownMenuItem(
+                        child: Text(unit.name),
+                        value: unit.id,
+                      ),
+                    ),
                   ],
-                  onChanged: (value) {},
+                  value: controller.selectedUnit,
+                  onChanged: (value) {
+                    controller.selectedUnit = value;
+                    controller.update();
+                  },
                 ),
                 RSizedBox(height: 20),
               ],
@@ -191,6 +211,8 @@ class StockTab extends StatelessWidget {
                           children: [
                             Expanded(
                               child: TextFormField(
+                                controller: controller.lowStockController,
+                                keyboardType: TextInputType.number,
                                 decoration: InputDecoration(
                                   labelText: 'Low Stock Qty',
                                   hintText: 'Enter Qty',
@@ -207,6 +229,7 @@ class StockTab extends StatelessWidget {
                           .drawerSettings['Items Stock']!['Expire Date']!.value,
                       child: Expanded(
                         child: TextFormField(
+                          controller: controller.expireDateController,
                           readOnly: true,
                           decoration: InputDecoration(
                             labelText: 'Expire Date',
@@ -218,6 +241,9 @@ class StockTab extends StatelessWidget {
                             initialDate: DateTime.now(),
                             firstDate: DateTime(2023),
                             lastDate: DateTime(2024),
+                          ).then(
+                            (value) => controller.expireDateController.text =
+                                DateFormat('dd MMM yyyy').format(value!),
                           ),
                         ),
                       ),
@@ -236,6 +262,7 @@ class StockTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.manufactureController,
                   decoration: InputDecoration(
                     labelText: 'Manufacturer',
                     hintText: 'Enter manufacture',
