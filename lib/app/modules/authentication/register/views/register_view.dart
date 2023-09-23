@@ -103,7 +103,30 @@ class RegisterView extends GetView<RegisterController> {
                         ),
                       ),
                     ),
-                    RSizedBox(height: 30),
+                    RSizedBox.vertical(16),
+                    Row(
+                      children: [
+                        RSizedBox(
+                          height: 16,
+                          width: 16,
+                          child: Checkbox(
+                            value: controller.savePassword.value,
+                            onChanged: (value) {
+                              controller.savePassword(value);
+                            },
+                          ),
+                        ),
+                        RSizedBox.horizontal(12),
+                        Text(
+                          'Save Password?',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 14.spMax,
+                            color: AcnooAppColors.kParagraphColor,
+                          ),
+                        )
+                      ],
+                    ),
+                    RSizedBox(height: 24),
 
                     //Register Button
                     TextButton(

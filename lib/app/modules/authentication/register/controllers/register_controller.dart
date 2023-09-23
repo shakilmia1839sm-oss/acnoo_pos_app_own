@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
@@ -11,6 +12,7 @@ import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 
 class RegisterController extends GetxController {
+  final GetStorage box = GetStorage();
   //For Logo Resizing
   final logoSize = AcnooLogo();
 
@@ -60,6 +62,14 @@ class RegisterController extends GetxController {
     }
   }
 
+  RxBool savePassword = false.obs;
+  Future<void> handleSavePassword() async {
+    if (savePassword.value) {
+      await box.write('savedEmail', emailController.text);
+      await box.write('savedPassword', confirmPasswordController.text);
+    }
+  }
+
   //Submit
   void regSubmit({required Widget popupWidget, Widget? loadingWidget}) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
@@ -69,9 +79,10 @@ class RegisterController extends GetxController {
         Map<String, dynamic>? result = await Get.showOverlay(
           asyncFunction: () async {
             return await handleRegistration(
-                email: emailController.text,
-                password: passwordController.text,
-                confirmPassword: confirmPasswordController.text);
+              email: emailController.text,
+              password: passwordController.text,
+              confirmPassword: confirmPasswordController.text,
+            );
           },
           loadingWidget: loadingWidget,
           opacity: 0.35,
@@ -81,9 +92,11 @@ class RegisterController extends GetxController {
           int statusCode = result['statusCode'];
 
           if (statusCode >= 200 && statusCode <= 299) {
-            Get.dialog(
-              popupWidget,
-              barrierDismissible: false,
+            await handleSavePassword().then(
+              (value) => Get.dialog(
+                popupWidget,
+                barrierDismissible: false,
+              ),
             );
           } else if (statusCode >= 300 && statusCode <= 399) {
             showScaffoldToast(
