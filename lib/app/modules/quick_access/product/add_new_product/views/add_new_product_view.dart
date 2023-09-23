@@ -530,17 +530,13 @@ class AddNewProductView extends GetView<AddNewProductController> {
                         child: Column(
                           children: [
                             DropdownButtonFormField2(
-                              hint: Text(
-                                'Select Category',
-                                style: AcnooTextStyle.kSubtitleText
-                                    .copyWith(fontSize: 14.spMax),
-                              ),
+                              hint: Text('Select Category'),
                               decoration: InputDecoration(
-                                labelText: 'Product category*',
-                              ),
+                                  labelText: 'Product Category*'),
                               style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 16.spMax,
-                                  color: AcnooAppColors.k02),
+                                fontSize: 16.sp,
+                                color: AcnooAppColors.k02,
+                              ),
                               iconStyleData: IconStyleData(
                                   icon: Icon(UniconsLine.angle_down)),
                               dropdownStyleData: DropdownStyleData(
@@ -550,6 +546,7 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                     borderRadius: BorderRadius.circular(6)),
                               ),
                               items: [
+                                //First Item
                                 DropdownMenuItem(
                                   enabled: false,
                                   child: Row(
@@ -572,18 +569,39 @@ class AddNewProductView extends GetView<AddNewProductController> {
                                             fontSize: 14.spMax,
                                             color: AcnooAppColors.kPrimary,
                                           ),
-
-                                          //TODO:Add Navigation later
                                           recognizer: TapGestureRecognizer()
-                                            ..onTap = () =>
-                                                Get.toNamed('/category-list'),
+                                            ..onTap = () async {
+                                              controller.selectedCategory =
+                                                  null;
+                                              controller.update();
+                                              await Get.offNamed(
+                                                      '/category-list')!
+                                                  .then(
+                                                (value) => controller.update(),
+                                              );
+                                            },
                                         ),
                                       )
                                     ],
                                   ),
+                                ),
+
+                                //Brand List
+                                ...List.generate(
+                                  controller.categoryRepo.categories.length,
+                                  (index) => DropdownMenuItem(
+                                    child: Text(controller
+                                        .categoryRepo.categories[index].name),
+                                    value: controller
+                                        .categoryRepo.categories[index].id,
+                                  ),
                                 )
                               ],
-                              onChanged: (value) {},
+                              value: controller.selectedCategory ?? null,
+                              onChanged: (value) {
+                                controller.selectedCategory = value;
+                                controller.update();
+                              },
                             ),
                             RSizedBox(height: 20),
                           ],

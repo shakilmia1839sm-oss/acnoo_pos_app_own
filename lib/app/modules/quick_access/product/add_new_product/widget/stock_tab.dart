@@ -166,7 +166,7 @@ class StockTab extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Select Category',
+                            'Select Warehouse',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 16.spMax,
                               color: AcnooAppColors.k03,
@@ -181,7 +181,7 @@ class StockTab extends StatelessWidget {
                               ),
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () async {
-                                  controller.selectedCategory = null;
+                                  controller.selectedWarehouse = null;
                                   controller.update();
                                   await Get.offNamed('/warehouse-list')!.then(
                                     (value) => controller.update(),
@@ -195,17 +195,17 @@ class StockTab extends StatelessWidget {
 
                     //Brand List
                     ...List.generate(
-                      controller.categoryRepo.categories.length,
+                      controller.warehouseRepo.warehouseList.length,
                       (index) => DropdownMenuItem(
                         child: Text(
-                            controller.categoryRepo.categories[index].name),
-                        value: controller.categoryRepo.categories[index].id,
+                            controller.warehouseRepo.warehouseList[index].name),
+                        value: controller.warehouseRepo.warehouseList[index].id,
                       ),
                     )
                   ],
-                  value: controller.selectedCategory ?? null,
+                  value: controller.selectedWarehouse ?? null,
                   onChanged: (value) {
-                    controller.selectedCategory = value;
+                    controller.selectedWarehouse = value;
                     controller.update();
                   },
                 ),

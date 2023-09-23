@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/data/products/category/categories_repo.dart';
+import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,15 +14,18 @@ class AddNewProductController extends GetxController
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   //----------API Data Repo---------//
+  final categoryRepo = ProductCategoriesRepoSingleton.instance;
   final brandRepo = BrandRepositorySingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
+  final warehouseRepo = WarehouseRepoSingleton.instance;
 
   //Fetch Data From Repo
   RxBool isLoading = false.obs;
   Future<void> fetchRepoData() async {
     isLoading(true);
-    bool isComplete =
-        await brandRepo.getBrandList() && await unitRepo.getUnitList();
+    bool isComplete = await categoryRepo.getCategoryList() &&
+        await brandRepo.getBrandList() &&
+        await unitRepo.getUnitList();
     isComplete ? isLoading(false) : isLoading(true);
     update();
   }
@@ -124,8 +129,10 @@ class AddNewProductController extends GetxController
   final TextEditingController descriptionController = TextEditingController();
 
   //-----------Selected Options-----------//
+  int? selectedCategory;
   int? selectedBrand;
   int? selectedUnit;
+  int? selectedWarehouse;
 
   @override
   void onInit() async {
