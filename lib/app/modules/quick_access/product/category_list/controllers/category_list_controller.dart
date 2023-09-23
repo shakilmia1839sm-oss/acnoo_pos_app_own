@@ -7,7 +7,7 @@ import '../data/category_model.dart';
 class CategoryListController extends GetxController {
   RxList<AcnooCategoryModel> categoryList = <AcnooCategoryModel>[].obs;
 
-  final categoryRepo = CategoriesRepoSingleton.instance;
+  final categoryRepo = ProductCategoriesRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
 
@@ -21,7 +21,8 @@ class CategoryListController extends GetxController {
     await Get.showOverlay(
       asyncFunction: () async {
         try {
-          await CategoriesRepoSingleton.instance.deleteCategory(categoryID);
+          await ProductCategoriesRepoSingleton.instance
+              .deleteCategory(categoryID);
           categoryRepo.categories
               .removeWhere((category) => category.id == categoryID);
         } catch (e) {

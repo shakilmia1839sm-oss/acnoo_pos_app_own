@@ -122,7 +122,7 @@ class _CategoriesRepo {
   }
 }
 
-class CategoriesRepoSingleton {
+class ProductCategoriesRepoSingleton {
   static _CategoriesRepo? _instance;
   static _CategoriesRepo get instance => _instance ??= _CategoriesRepo();
   static void clearInstance() => _instance = null;

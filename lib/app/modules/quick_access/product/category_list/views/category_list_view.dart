@@ -230,7 +230,9 @@ class CategoryListView extends GetView<CategoryListController> {
                                             .categoryRepo.categories[index],
                                       },
                                     )!
-                                        .then((value) => controller.update()),
+                                        .then(
+                                      (value) => controller.update(),
+                                    ),
                                     child: Icon(
                                       IconlyLight.edit,
                                       size: 20.spMax,

@@ -7,7 +7,7 @@ import '../../../../../../../data/products/category/categories_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
 class AddCategoryController extends GetxController {
-  final categoryRepo = CategoriesRepoSingleton.instance;
+  final categoryRepo = ProductCategoriesRepoSingleton.instance;
   late RxList<ProductCategory> categoryList = RxList<ProductCategory>();
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
