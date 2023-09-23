@@ -4,7 +4,6 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../services/api_services/api_const.dart';
-import '../business/business_categories.dart';
 import 'user_info_model.dart';
 
 class _UserInfoRepo {
@@ -12,7 +11,6 @@ class _UserInfoRepo {
   final _apiConf = AcnooAppApi();
 
   UserInfo? userInfo;
-  List<BusinessCategory> categoryList = [];
 
   Future<bool> getUserInfo() async {
     bool loadingComplete = true;

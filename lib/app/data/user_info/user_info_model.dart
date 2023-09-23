@@ -146,6 +146,7 @@ class Business {
   int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
+  BusinessCategory? businessCategory;
 
   Business({
     this.id,
@@ -157,6 +158,7 @@ class Business {
     this.status,
     this.createdAt,
     this.updatedAt,
+    this.businessCategory,
   });
 
   factory Business.fromJson(Map<String, dynamic> json) => Business(
@@ -173,6 +175,9 @@ class Business {
         updatedAt: json["updated_at"] == null
             ? null
             : DateTime.parse(json["updated_at"]),
+        businessCategory: json["business_category"] == null
+            ? null
+            : BusinessCategory.fromJson(json["business_category"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -185,5 +190,39 @@ class Business {
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
+        "business_category": businessCategory?.toJson(),
+      };
+}
+
+class BusinessCategory {
+  int? id;
+  String? name;
+  int? status;
+  dynamic createdAt;
+  dynamic updatedAt;
+
+  BusinessCategory({
+    this.id,
+    this.name,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory BusinessCategory.fromJson(Map<String, dynamic> json) =>
+      BusinessCategory(
+        id: json["id"],
+        name: json["name"],
+        status: json["status"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "status": status,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
       };
 }
