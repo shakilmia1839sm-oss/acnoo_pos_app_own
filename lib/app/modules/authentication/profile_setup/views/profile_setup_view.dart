@@ -211,12 +211,12 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
                     labelText: 'Company Address',
                     hintText: 'Enter company address',
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please enter company address";
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value == null || value.isEmpty) {
+                  //     return "Please enter company address";
+                  //   }
+                  //   return null;
+                  // },
                 ),
                 RSizedBox(height: 16),
 
@@ -260,7 +260,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
                   controller: controller.businessOpeningBalanceController,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
-                    labelText: 'Opening Balance (Optional)',
+                    labelText: 'Opening Balance',
                     hintText: 'Enter Balance',
                   ),
                 ),
