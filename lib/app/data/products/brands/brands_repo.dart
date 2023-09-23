@@ -119,7 +119,9 @@ class _BrandRepository {
 }
 
 class BrandRepositorySingleton {
-  static final _BrandRepository _instance = _BrandRepository();
+  static _BrandRepository? _instance;
 
-  static _BrandRepository get instance => _instance;
+  static _BrandRepository get instance => _instance ??= _BrandRepository();
+
+  static void clearInstance() => _instance = null;
 }
