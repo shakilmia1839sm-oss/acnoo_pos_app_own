@@ -17,8 +17,8 @@ class LoginController extends GetxController {
 
   final formController = Get.put<AcnooFormController>(AcnooFormController());
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
-  late TextEditingController emailController;
-  late TextEditingController passwordController;
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   final GetStorage box = GetStorage();
   final InternetConnectionChecker connectionChecker =
@@ -74,6 +74,16 @@ class LoginController extends GetxController {
       print(e);
     }
     return false;
+  }
+
+  Future<void> retriveSavedPassword() async {
+    String? savedEmail = await box.read('savedEmail') ?? '';
+    String? savedPassword = await box.read('savedPassword') ?? '';
+
+    if (savedEmail.isNotEmpty && savedPassword.isNotEmpty) {
+      emailController.text = savedEmail;
+      passwordController.text = savedPassword;
+    }
   }
 
   void loginSubmit({Widget? loadingWidget}) async {
@@ -134,9 +144,14 @@ class LoginController extends GetxController {
 
   @override
   void onInit() {
-    super.onInit();
     logoSize.changeSize();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
+
+    super.onInit();
+  }
+
+  @override
+  void onReady() async {
+    await retriveSavedPassword();
+    super.onReady();
   }
 }

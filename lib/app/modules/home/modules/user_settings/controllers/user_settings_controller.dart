@@ -6,7 +6,12 @@ class UserSettingsController extends GetxController {
 
   RxBool isDarkMode = Get.isDarkMode.obs;
 
-  void handleLogout() async {
-    await box.remove('jwt').then((value) => Get.offAllNamed('/welcome'));
+  Future<void> eraseSavedValues() async {
+    await box.remove('jwt');
+    await box.remove('isProfileCompleted');
   }
+
+  void handleLogout() async => await eraseSavedValues().then(
+        (value) => Get.offAllNamed('/welcome'),
+      );
 }
