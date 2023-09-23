@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
+import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
 import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,6 +13,7 @@ import '../../../../../shared_controller/image_picker_controller.dart';
 
 class MyProfileController extends GetxController {
   final GetStorage box = GetStorage();
+  final userInfoRepo = UserInfoRepoSingleton.instance;
   final imagePickerController = Get.put(AcnooImagePickerController());
 
   void goToEditView() => Get.toNamed('/edit-profile');
@@ -52,7 +54,7 @@ class MyProfileController extends GetxController {
 
   @override
   void onInit() async {
-    getJWT().then((token) => fetchUserInfo(token));
+    userInfoRepo.fetchUserInfo();
     super.onInit();
   }
 }

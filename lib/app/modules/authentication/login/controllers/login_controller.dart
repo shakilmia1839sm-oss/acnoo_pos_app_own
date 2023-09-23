@@ -121,6 +121,7 @@ class LoginController extends GetxController {
             bool isProfileCompleted = await checkIfProfileUpdated(jwt);
 
             await box.write('jwt', result['responseData']['data']['token']);
+            await box.write('isProfileCompleted', isProfileCompleted);
 
             Get.offAllNamed(isProfileCompleted ? '/home' : '/profile-setup');
           } else if (statusCode == 401) {

@@ -1,8 +1,10 @@
-import 'package:http/http.dart' as http;
-import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../../../services/api_services/api_const.dart';
+import '../../../../data/user_info/user_info_repo.dart';
 
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -11,42 +13,50 @@ class SplashController extends GetxController
 
   final GetStorage box = GetStorage();
   final apiConf = AcnooAppApi();
+  final userInfoRepo = UserInfoRepoSingleton.instance;
 
-  void _splash() async {
-    final String? jwt = await box.read('jwt') ?? null;
-    final bool isProfileCompleted =
-        await box.read('isProfileCompleted') ?? false;
+  Future<bool> checkJWT(String jwt) async {
+    bool isValidJWT = false;
+
+    try {
+      http.Response response = await http.get(
+        Uri.parse(apiConf.baseUrl + apiConf.userInfo),
+        headers: {
+          'Authorization': 'Bearer $jwt',
+        },
+      );
+      if (response.statusCode == 200) {
+        isValidJWT = true;
+        return isValidJWT;
+      } else {
+        isValidJWT = false;
+        return isValidJWT;
+      }
+    } on http.ClientException catch (e) {
+      print(e);
+    }
+
+    return isValidJWT;
+  }
+
+  Future<void> _splashRecreate() async {
+    //Check if tour complete
     final bool onboardComplete = await box.read('onboardComplete') ?? false;
+
+    //Check if logged in
+    String? jwt = await box.read('jwt') ?? null;
 
     Future.delayed(
       Duration(milliseconds: 1800),
       () async {
-        //TODO:Remove Print
-        print(isProfileCompleted);
-        int? statusCode;
         if (onboardComplete) {
-          if (jwt != null && jwt.isNotEmpty) {
-            try {
-              var response = await http.get(
-                Uri.parse(apiConf.baseUrl + apiConf.userInfo),
-                headers: {
-                  'Authorization': 'Bearer $jwt',
-                },
-              );
-              statusCode = response.statusCode;
-            } on http.ClientException catch (e) {
-              print(e);
-            } finally {
-              if (statusCode == 200) {
-                //TODO:Add Checking functionality later
-                if (isProfileCompleted) {
-                  Get.offAllNamed('/home');
-                } else {
-                  Get.offAllNamed('/profile-setup');
-                }
-              } else if (statusCode == 401) {
-                Get.offAllNamed('/welcome');
-              }
+          if (jwt != null) {
+            bool isProfileComplete =
+                await box.read('isProfileCompleted') ?? false;
+            if (isProfileComplete) {
+              Get.offAllNamed('/home');
+            } else {
+              Get.offAllNamed('/profile-setup');
             }
           } else {
             Get.offAllNamed('/welcome');
@@ -56,23 +66,6 @@ class SplashController extends GetxController
         }
       },
     );
-  }
-
-  //TODO:Fix this function's condition for final release
-  Future<void> _writeInitialValues() async {
-    if (box.read('isIDVerified') == null) {
-      await box.write('isIDVerified', false);
-    }
-    if (box.read('isProfileCompleted') == null) {
-      await box.write('isProfileCompleted', false);
-    }
-    if (box.read('hasStore') == null) {
-      await box.write('hasStore', false);
-    }
-
-    if (box.read('topUpBalance') == null) {
-      await box.write('topUpBalance', 0.00);
-    }
   }
 
   @override
@@ -90,9 +83,9 @@ class SplashController extends GetxController
       ),
     );
     _animationController.forward();
-    _splash();
 
-    _writeInitialValues();
+    // _splash();
+    await _splashRecreate();
   }
 
   @override
