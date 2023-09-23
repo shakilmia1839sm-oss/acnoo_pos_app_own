@@ -123,6 +123,7 @@ class _CategoriesRepo {
 }
 
 class CategoriesRepoSingleton {
-  static final _CategoriesRepo _instance = _CategoriesRepo();
-  static _CategoriesRepo get instance => _instance;
+  static _CategoriesRepo? _instance;
+  static _CategoriesRepo get instance => _instance ??= _CategoriesRepo();
+  static void clearInstance() => _instance = null;
 }

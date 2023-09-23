@@ -119,7 +119,8 @@ class _UnitRepository {
 }
 
 class UnitRepositorySingleton {
-  static final _UnitRepository _instance = _UnitRepository();
+  static _UnitRepository? _instance;
 
-  static _UnitRepository get instance => _instance;
+  static _UnitRepository get instance => _instance ??= _UnitRepository();
+  static void clearInstance() => _instance = null;
 }
