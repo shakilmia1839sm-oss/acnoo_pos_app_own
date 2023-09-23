@@ -12,6 +12,8 @@ class UserSettingsController extends GetxController {
   }
 
   void handleLogout() async => await eraseSavedValues().then(
-        (value) => Get.offAllNamed('/welcome'),
+        (value) {
+          Get.offAllNamed('/welcome');
+        },
       );
 }

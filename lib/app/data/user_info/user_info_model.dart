@@ -1,4 +1,46 @@
+// To parse this JSON data, do
+//
+//     final userModel = userModelFromJson(jsonString);
+
 import 'dart:convert';
+
+UserModel userModelFromJson(String str) => UserModel.fromJson(json.decode(str));
+
+String userModelToJson(UserModel data) => json.encode(data.toJson());
+
+class UserModel {
+  Data? data;
+
+  UserModel({
+    this.data,
+  });
+
+  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "data": data?.toJson(),
+      };
+}
+
+class Data {
+  UserInfo? userInfo;
+
+  Data({
+    this.userInfo,
+  });
+
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+        userInfo: json["user_info"] == null
+            ? null
+            : UserInfo.fromJson(json["user_info"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "user_info": userInfo?.toJson(),
+      };
+}
 
 class UserInfo {
   int? id;
@@ -42,11 +84,6 @@ class UserInfo {
     this.deletedAt,
     this.business,
   });
-
-  factory UserInfo.fromRawJson(String str) =>
-      UserInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
         id: json["id"],
@@ -121,11 +158,6 @@ class Business {
     this.createdAt,
     this.updatedAt,
   });
-
-  factory Business.fromRawJson(String str) =>
-      Business.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Business.fromJson(Map<String, dynamic> json) => Business(
         id: json["id"],
