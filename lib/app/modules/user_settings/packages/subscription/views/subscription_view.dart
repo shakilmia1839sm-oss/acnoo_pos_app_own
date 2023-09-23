@@ -19,11 +19,10 @@ class SubscriptionView extends GetView<SubscriptionController> {
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           automaticallyImplyLeading: controller.fromSettings,
-          leading: SizedBox(),
-          leadingWidth: 24.w,
+          titleSpacing: controller.fromSettings ? 0 : 24.w,
           title: Text('Purchase Premium Plan'),
           actions: [
-            !controller.fromSettings
+            controller.fromSettings
                 ? SizedBox()
                 : IconButton(
                     onPressed: () => Get.offAllNamed('/home'),

@@ -162,6 +162,7 @@ class ProfileSetupController extends GetxController {
         if (result != null) {
           int statusCode = result['statusCode'];
           if (statusCode == 426) {
+            await box.write('isProfileCompleted', true);
             Get.offAllNamed('/congratulation');
           } else {
             showScaffoldToast(

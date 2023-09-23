@@ -1,12 +1,8 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' as http;
 import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
-import '../../../../data/user_info/user_info_model.dart';
 
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -16,32 +12,10 @@ class SplashController extends GetxController
   final GetStorage box = GetStorage();
   final apiConf = AcnooAppApi();
 
-  Future<bool> checkIfProfileUpdated(String token) async {
-    UserInfo? userInfo;
-    try {
-      http.Response response = await http.get(
-        Uri.parse(apiConf.baseUrl + apiConf.userInfo),
-        headers: {"Authorization": "Bearer $token"},
-      );
-
-      if (response.statusCode == 200) {
-        userInfo =
-            UserInfo.fromJson(jsonDecode(response.body)['data']['user_info']);
-        if (userInfo.business?.id == null) {
-          return false;
-        } else {
-          return true;
-        }
-      }
-    } on http.ClientException catch (e) {
-      print(e);
-    }
-    return false;
-  }
-
   void _splash() async {
     final String? jwt = await box.read('jwt') ?? null;
-    final bool isProfileCompleted = await checkIfProfileUpdated(jwt ?? '');
+    final bool isProfileCompleted =
+        await box.read('isProfileCompleted') ?? false;
     final bool onboardComplete = await box.read('onboardComplete') ?? false;
 
     Future.delayed(

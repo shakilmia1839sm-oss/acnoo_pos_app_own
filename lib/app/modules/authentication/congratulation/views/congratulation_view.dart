@@ -35,9 +35,11 @@ class CongratulationView extends GetView<CongratulationController> {
               Container(
                 height: 270.h,
                 decoration: BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage(
-                            "assets/images/acnoo_assets/congratulation.png"))),
+                  image: DecorationImage(
+                    image: AssetImage(
+                        "assets/images/acnoo_assets/congratulation.png"),
+                  ),
+                ),
               ),
               RSizedBox(height: 46),
               Text('Congratulations',
