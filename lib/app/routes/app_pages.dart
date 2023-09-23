@@ -1,11 +1,15 @@
 import 'package:get/get.dart';
 
+import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/bindings/add_warehouse_binding.dart';
+import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/views/add_warehouse_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
 import '../modules/authentication/login/views/login_view.dart';
 import '../modules/authentication/onboard/bindings/onboard_binding.dart';
 import '../modules/authentication/onboard/views/onboard_view.dart';
+import '../modules/authentication/otp_verification/bindings/otp_verification_binding.dart';
+import '../modules/authentication/otp_verification/views/otp_verification_view.dart';
 import '../modules/authentication/profile_setup/bindings/profile_setup_binding.dart';
 import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
@@ -32,8 +36,6 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
-import '../modules/authentication/otp_verification/bindings/otp_verification_binding.dart';
-import '../modules/authentication/otp_verification/views/otp_verification_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -84,6 +86,8 @@ import '../modules/quick_access/product/unit_list/bindings/unit_list_binding.dar
 import '../modules/quick_access/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
 import '../modules/quick_access/product/unit_list/modules/add_unit/views/add_unit_view.dart';
 import '../modules/quick_access/product/unit_list/views/unit_list_view.dart';
+import '../modules/quick_access/product/warehouse_list/bindings/warehouse_list_binding.dart';
+import '../modules/quick_access/product/warehouse_list/views/warehouse_list_view.dart';
 import '../modules/quick_access/product_warranty/bindings/product_warranty_binding.dart';
 import '../modules/quick_access/product_warranty/views/product_warranty_view.dart';
 import '../modules/quick_access/purchase/add_purchase/bindings/add_purchase_binding.dart';
@@ -680,6 +684,16 @@ class AppPages {
       name: _Paths.OTP_VERIFICATION,
       page: () => const OtpVerificationView(),
       binding: OtpVerificationBinding(),
+    ),
+    GetPage(
+      name: _Paths.WAREHOUSE_LIST,
+      page: () => const WarehouseListView(),
+      binding: WarehouseListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_WAREHOUSE,
+      page: () => const AddWarehouseView(),
+      binding: AddWarehouseBinding(),
     ),
   ];
 }

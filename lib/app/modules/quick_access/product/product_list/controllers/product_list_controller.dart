@@ -7,6 +7,7 @@ class ProductListController extends GetxController
     "Category List": '/category-list',
     "Brand List": '/brand-list',
     "Unit List": '/unit-list',
+    "Warehouse List": "/warehouse-list",
   };
 
   late TabController tabController;

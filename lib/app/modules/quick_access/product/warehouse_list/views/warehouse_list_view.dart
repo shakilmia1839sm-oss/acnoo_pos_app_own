@@ -1,0 +1,151 @@
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
+
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
+import '../controllers/warehouse_list_controller.dart';
+
+class WarehouseListView extends StatelessWidget {
+  const WarehouseListView({Key? key}) : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<WarehouseListController>(
+      init: WarehouseListController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text('Warehouse'),
+        ),
+        body: AcnooScaffoldContainer(
+          //Search Field
+          topBar: Padding(
+            padding: REdgeInsets.all(24),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    decoration: InputDecoration(
+                      prefixIcon: Icon(FeatherIcons.search),
+                      hintText: 'Search here...',
+                    ),
+                  ),
+                ),
+                RSizedBox(width: 16),
+                InkWell(
+                  onTap: () async => await Get.toNamed(
+                    '/add-warehouse',
+                    arguments: {'isEditMode': false},
+                  )!
+                      .then((value) => controller.update()),
+                  child: Container(
+                    height: 50.h,
+                    width: 50.h,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.add,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+          child: controller.warehouseRepo.warehouseList.isEmpty
+              ? AcnooEmptyScreen(
+                  yourMsg: 'No Category Added',
+                )
+              : ListView.builder(
+                  padding: REdgeInsets.symmetric(horizontal: 24),
+                  itemCount: controller.warehouseRepo.warehouseList.length,
+                  itemBuilder: (context, index) => Padding(
+                    padding: REdgeInsets.only(bottom: 6),
+                    child: Container(
+                      padding: REdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: AcnooAppColors.kLine),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                //Category Title
+                                Text(
+                                  controller
+                                      .warehouseRepo.warehouseList[index].name,
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 16.spMax,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                RSizedBox.vertical(4),
+                              ],
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              InkWell(
+                                onTap: () async => await Get.toNamed(
+                                  '/add-warehouse',
+                                  arguments: {
+                                    'isEditMode': true,
+                                    'editWarehouseValue': controller
+                                        .warehouseRepo.warehouseList[index],
+                                  },
+                                )!
+                                    .then(
+                                  (value) => controller.update(),
+                                ),
+                                child: Icon(
+                                  IconlyLight.edit,
+                                  size: 20.spMax,
+                                  color: AcnooAppColors.k09,
+                                ),
+                              ),
+                              RSizedBox.horizontal(16),
+                              InkWell(
+                                onTap: () => Get.dialog(
+                                  ShowRemoveAlert(
+                                    msg:
+                                        'Are you sure you want to remove this brand?',
+                                    onCancel: () => Get.close(1),
+                                    onYes: () {
+                                      controller.deleteWarehouse(
+                                        controller.warehouseRepo
+                                            .warehouseList[index].id,
+                                      );
+                                      Get.close(1);
+                                    },
+                                  ),
+                                ),
+                                child: Icon(
+                                  IconlyLight.delete,
+                                  size: 20.spMax,
+                                  color: AcnooAppColors.k06,
+                                ),
+                              )
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+}

@@ -98,6 +98,8 @@ abstract class Routes {
   static const TOPUP_STATUS = _Paths.TOPUP_STATUS;
   static const ADD_PRODUCT_VARIATION = _Paths.ADD_PRODUCT_VARIATION;
   static const OTP_VERIFICATION = _Paths.OTP_VERIFICATION;
+  static const WAREHOUSE_LIST = _Paths.WAREHOUSE_LIST;
+  static const ADD_WAREHOUSE = _Paths.ADD_WAREHOUSE;
 }
 
 abstract class _Paths {
@@ -197,4 +199,6 @@ abstract class _Paths {
   static const TOPUP_STATUS = '/topup-status';
   static const ADD_PRODUCT_VARIATION = '/add-product-variation';
   static const OTP_VERIFICATION = '/otp-verification';
+  static const WAREHOUSE_LIST = '/warehouse-list';
+  static const ADD_WAREHOUSE = '/add-warehouse';
 }

@@ -126,6 +126,7 @@ class StockTab extends StatelessWidget {
                   ],
                   value: controller.selectedUnit,
                   onChanged: (value) {
+                    print(value);
                     controller.selectedUnit = value;
                     controller.update();
                   },
@@ -141,13 +142,14 @@ class StockTab extends StatelessWidget {
                 controller.drawerSettings['Items Stock']!['Warehouse']!.value,
             child: Column(
               children: [
+                //TODO:Fix this dropdown
                 DropdownButtonFormField2(
                   hint: Text('Select Warehouse'),
-                  decoration: InputDecoration(
-                    labelText: 'Warehouse',
+                  decoration: InputDecoration(labelText: 'Warehouse'),
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 16.sp,
+                    color: AcnooAppColors.k02,
                   ),
-                  style: AcnooTextStyle.kSubtitleText
-                      .copyWith(color: AcnooAppColors.k02),
                   iconStyleData:
                       IconStyleData(icon: Icon(UniconsLine.angle_down)),
                   dropdownStyleData: DropdownStyleData(
@@ -157,13 +159,14 @@ class StockTab extends StatelessWidget {
                         BoxDecoration(borderRadius: BorderRadius.circular(6)),
                   ),
                   items: [
+                    //First Item
                     DropdownMenuItem(
                       enabled: false,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Warehouse',
+                            'Select Category',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 16.spMax,
                               color: AcnooAppColors.k03,
@@ -176,16 +179,35 @@ class StockTab extends StatelessWidget {
                                 fontSize: 14.spMax,
                                 color: AcnooAppColors.kPrimary,
                               ),
-
-                              //TODO:Add Navigation later
-                              recognizer: TapGestureRecognizer()..onTap = () {},
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () async {
+                                  controller.selectedCategory = null;
+                                  controller.update();
+                                  await Get.offNamed('/warehouse-list')!.then(
+                                    (value) => controller.update(),
+                                  );
+                                },
                             ),
                           )
                         ],
                       ),
+                    ),
+
+                    //Brand List
+                    ...List.generate(
+                      controller.categoryRepo.categories.length,
+                      (index) => DropdownMenuItem(
+                        child: Text(
+                            controller.categoryRepo.categories[index].name),
+                        value: controller.categoryRepo.categories[index].id,
+                      ),
                     )
                   ],
-                  onChanged: (value) {},
+                  value: controller.selectedCategory ?? null,
+                  onChanged: (value) {
+                    controller.selectedCategory = value;
+                    controller.update();
+                  },
                 ),
                 RSizedBox(height: 20),
               ],

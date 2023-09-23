@@ -13,101 +13,104 @@ class ProductListView extends GetView<ProductListController> {
   const ProductListView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Product List'),
-        actions: [
-          PopupMenuButton(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4)),
-              itemBuilder: (context) => controller.popupMenuOptions.entries
-                  .map((e) => PopupMenuItem(
-                        child: Text(e.key),
-                        onTap: () => Future.delayed(
-                          Duration.zero,
-                          () => Get.toNamed(e.value),
-                        ),
-                      ))
-                  .toList())
-        ],
-      ),
-
-      //Action Button
-      bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        color: AcnooAppColors.kWhite,
-        child: TextButton(
-          onPressed: () => Get.toNamed('/add-new-product'),
-          style: AcnooButtonStyle.kPrimaryTextButton,
-          child: Text('Add New Product'),
+    return GetBuilder<ProductListController>(
+      init: ProductListController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text('Product List'),
+          actions: [
+            PopupMenuButton(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4)),
+                itemBuilder: (context) => controller.popupMenuOptions.entries
+                    .map((e) => PopupMenuItem(
+                          child: Text(e.key),
+                          onTap: () => Future.delayed(
+                            Duration.zero,
+                            () => Get.toNamed(e.value),
+                          ),
+                        ))
+                    .toList())
+          ],
         ),
-      ),
-      body: AcnooScaffoldContainer(
-        topBar: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: ScreenUtil().screenWidth,
-              decoration: BoxDecoration(color: AcnooAppColors.kbg),
-              child: TabBar(
-                controller: controller.tabController,
-                isScrollable: true,
-                labelColor: AcnooAppColors.kPrimary,
-                unselectedLabelColor: AcnooAppColors.k03,
-                indicatorColor: Color(0xFF577EF1),
-                tabs: [
-                  Tab(text: 'All Product'),
-                  ...controller.demoCategory
-                      .map((e) => Tab(
-                            text: e,
-                          ))
-                      .toList(),
-                ],
+
+        //Action Button
+        bottomNavigationBar: Container(
+          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          color: AcnooAppColors.kWhite,
+          child: TextButton(
+            onPressed: () => Get.toNamed('/add-new-product'),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('Add New Product'),
+          ),
+        ),
+        body: AcnooScaffoldContainer(
+          topBar: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: ScreenUtil().screenWidth,
+                decoration: BoxDecoration(color: AcnooAppColors.kbg),
+                child: TabBar(
+                  controller: controller.tabController,
+                  isScrollable: true,
+                  labelColor: AcnooAppColors.kPrimary,
+                  unselectedLabelColor: AcnooAppColors.k03,
+                  indicatorColor: Color(0xFF577EF1),
+                  tabs: [
+                    Tab(text: 'All Product'),
+                    ...controller.demoCategory
+                        .map((e) => Tab(
+                              text: e,
+                            ))
+                        .toList(),
+                  ],
+                ),
               ),
-            ),
-            Padding(
-              padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
-              child: TextFormField(
-                decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                  prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                  hintText: 'Search here...',
-                  suffixIcon: InkResponse(
-                    child: Container(
-                      margin: REdgeInsets.all(4),
-                      height: 44.h,
-                      width: 44.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AcnooAppColors.kPrimary,
-                      ),
-                      child: Icon(
-                        IconlyBold.scan,
-                        color: AcnooAppColors.kWhite,
-                        size: 24.sp,
+              Padding(
+                padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
+                child: TextFormField(
+                  decoration: AcnooInputDecoration.kSearchTextField.copyWith(
+                    prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                    hintText: 'Search here...',
+                    suffixIcon: InkResponse(
+                      child: Container(
+                        margin: REdgeInsets.all(4),
+                        height: 44.h,
+                        width: 44.h,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AcnooAppColors.kPrimary,
+                        ),
+                        child: Icon(
+                          IconlyBold.scan,
+                          color: AcnooAppColors.kWhite,
+                          size: 24.sp,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
 
-        //TODO: Add TabbarView and filter products by category later with api
-        child: ListView.builder(
-          itemCount: 20,
-          // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
-          itemBuilder: (context, index) => Padding(
-            padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
-            child: ProductCard(
-              onTap: () => Get.toNamed('/product-details'),
-              productName: 'Running Sports',
-              articleCode: 1512 * (index + 1),
-              freeQty: (index + 1) * 4,
-              purchasePrice: 150,
-              salesPrice: 200,
-              stockQty: 20 - (index * 5),
+          //TODO: Add TabbarView and filter products by category later with api
+          child: ListView.builder(
+            itemCount: 20,
+            // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
+            itemBuilder: (context, index) => Padding(
+              padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
+              child: ProductCard(
+                onTap: () => Get.toNamed('/product-details'),
+                productName: 'Running Sports',
+                articleCode: 1512 * (index + 1),
+                freeQty: (index + 1) * 4,
+                purchasePrice: 150,
+                salesPrice: 200,
+                stockQty: 20 - (index * 5),
+              ),
             ),
           ),
         ),

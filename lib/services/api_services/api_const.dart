@@ -11,4 +11,5 @@ class AcnooAppApi {
   final String categorylist = '/product-category';
   final String brandList = '/brand';
   final String unitList = '/unit';
+  final String warehouseList = '/warehouse';
 }
