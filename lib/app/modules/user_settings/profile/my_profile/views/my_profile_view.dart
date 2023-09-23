@@ -133,8 +133,9 @@ class MyProfileView extends GetView<MyProfileController> {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        // controller.userInfoRepo.userInfo?.,
-                        '',
+                        controller.userInfoRepo.userInfo?.business
+                                ?.businessCategory?.name ??
+                            '',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(color: AcnooAppColors.k02),
                       ),
