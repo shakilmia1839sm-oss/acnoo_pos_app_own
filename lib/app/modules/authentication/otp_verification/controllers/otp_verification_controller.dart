@@ -71,7 +71,7 @@ class OtpVerificationController extends GetxController {
     return null;
   }
 
-  RxInt remainingSeconds = RxInt(30);
+  RxInt remainingSeconds = RxInt(150);
   void updateRemainingTime() {
     timer = Timer.periodic(
       Duration(seconds: 1),

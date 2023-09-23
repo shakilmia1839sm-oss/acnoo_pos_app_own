@@ -119,8 +119,7 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
                                   text: 'Resend Code',
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () async {
-                                      //TODO:Reset timer to 3minutes later
-                                      controller.remainingSeconds.value = 15;
+                                      controller.remainingSeconds.value = 150;
                                       controller.timer.cancel();
                                       controller.handleResendOtp();
                                       controller.updateRemainingTime();
