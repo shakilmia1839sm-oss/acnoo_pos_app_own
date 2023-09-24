@@ -8,6 +8,7 @@ class AcnooAppApi {
   final String profileUpdate = "/profile-update";
 
   //Products
+  final String productList = '/products';
   final String categorylist = '/product-category';
   final String brandList = '/brand';
   final String unitList = '/unit';

@@ -10,122 +10,131 @@ import '../../product_list/widgets/product_card.dart';
 import '../controllers/product_details_controller.dart';
 import '../widgets/add_stock_popup.dart';
 
-class ProductDetailsView extends GetView<ProductDetailsController> {
+class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Product Details'),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(IconlyBold.edit),
-          ),
-          IconButton(
-            onPressed: () => Get.dialog(
-              ShowRemoveAlert(
-                msg: 'Are you sure you want to delete this product?',
-                onCancel: () => Get.close(1),
-              ),
+    return GetBuilder<ProductDetailsController>(
+      init: ProductDetailsController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text('Product Details'),
+          actions: [
+            IconButton(
+              onPressed: () {},
+              icon: Icon(IconlyBold.edit),
             ),
-            icon: Icon(IconlyBold.delete),
-          )
-        ],
-      ),
-
-      //Action Button
-      bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        color: AcnooAppColors.kWhite,
-        child: TextButton(
-          onPressed: () => Get.dialog(AddProductStockDialog()),
-          style: AcnooButtonStyle.kPrimaryTextButton,
-          child: Text('+ Add Stock'),
-        ),
-      ),
-
-      body: AcnooScaffoldContainer(
-        child: SingleChildScrollView(
-          padding: REdgeInsets.fromLTRB(24, 20, 24, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              //Product Title
-              Text(
-                'Running Sports',
-                style: AcnooTextStyle.kHeadingText
-                    .copyWith(fontWeight: FontWeight.w500),
-              ),
-              RSizedBox.vertical(2),
-              Text(
-                'Item Code: 2365',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.spMax,
-                  color: AcnooAppColors.k03,
+            IconButton(
+              onPressed: () => Get.dialog(
+                ShowRemoveAlert(
+                  msg: 'Are you sure you want to delete this product?',
+                  onCancel: () => Get.close(1),
                 ),
               ),
-              RSizedBox.vertical(16),
+              icon: Icon(IconlyBold.delete),
+            )
+          ],
+        ),
 
-              //Product Details
-              Container(
-                padding: REdgeInsets.fromLTRB(16, 16, 0, 12),
-                decoration: BoxDecoration(
-                  color: Color(0xfff5f5f5),
-                  border: Border(
-                    top: BorderSide(
-                      color: AcnooAppColors.kLine,
+        //Action Button
+        bottomNavigationBar: Container(
+          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          color: AcnooAppColors.kWhite,
+          child: TextButton(
+            onPressed: () => showDialog(
+              context: context,
+              //TODO:Fix Null check later
+              builder: (context) => AddProductStockDialog(),
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('+ Add Stock'),
+          ),
+        ),
+
+        body: AcnooScaffoldContainer(
+          child: SingleChildScrollView(
+            padding: REdgeInsets.fromLTRB(24, 20, 24, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //Product Title
+                Text(
+                  controller.product!.name,
+                  style: AcnooTextStyle.kHeadingText
+                      .copyWith(fontWeight: FontWeight.w500),
+                ),
+                RSizedBox.vertical(2),
+                Text(
+                  'Item Code: ${controller.product!.skuCode}',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.spMax,
+                    color: AcnooAppColors.k03,
+                  ),
+                ),
+                RSizedBox.vertical(16),
+
+                //Product Details
+                Container(
+                  padding: REdgeInsets.fromLTRB(16, 16, 0, 12),
+                  decoration: BoxDecoration(
+                    color: Color(0xfff5f5f5),
+                    border: Border(
+                      top: BorderSide(
+                        color: AcnooAppColors.kLine,
+                      ),
                     ),
                   ),
-                ),
-                child: Column(
-                  children: controller.demoProductDetails.entries
-                      .map(
-                        (e) => AcnooInfoRow(
-                          title: e.key,
-                          value: e.value,
-                          titleTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
-                            color: AcnooAppColors.kParagraphColor,
+                  child: Column(
+                    children: controller.demoProductDetails!.entries
+                        .map(
+                          (e) => AcnooInfoRow(
+                            title: e.key,
+                            value: e.value,
+                            titleTextStyle:
+                                AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.spMax,
+                              color: AcnooAppColors.kParagraphColor,
+                            ),
+                            valueTextStyle:
+                                AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.spMax,
+                              color: e.key == 'In Stock'
+                                  ? AcnooAppColors.k09
+                                  : AcnooAppColors.k02,
+                            ),
+                            width: 160,
                           ),
-                          valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
-                            color: e.key == 'In Stock'
-                                ? AcnooAppColors.k09
-                                : AcnooAppColors.k02,
-                          ),
-                          width: 160,
-                        ),
-                      )
-                      .toList(),
-                ),
-              ),
-              RSizedBox.vertical(24),
-
-              //Stock Transactions
-              Text(
-                'Stock Transactions',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 16.spMax,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              RSizedBox.vertical(16),
-              ...List.generate(
-                8,
-                (index) => Padding(
-                  padding: REdgeInsets.only(bottom: 16),
-                  child: ProductCard(
-                    productName: 'Opening Stock',
-                    freeQty: 0,
-                    articleCode: '20 Jun 2023',
-                    purchasePrice: 150,
-                    salesPrice: 200,
-                    stockQty: 20,
+                        )
+                        .toList(),
                   ),
                 ),
-              )
-            ],
+                RSizedBox.vertical(24),
+
+                //Stock Transactions
+                Text(
+                  'Stock Transactions',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 16.spMax,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                RSizedBox.vertical(16),
+                ...List.generate(
+                  8,
+                  (index) => Padding(
+                    padding: REdgeInsets.only(bottom: 16),
+                    child: ProductCard(
+                      productName: 'Opening Stock',
+                      freeQty: 0,
+                      articleCode: '20 Jun 2023',
+                      purchasePrice: 150,
+                      salesPrice: 200,
+                      stockQty: 20,
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),

@@ -13,7 +13,6 @@ class AddProductStockDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ProductDetailsController>(
-      init: ProductDetailsController(),
       builder: (controller) => Dialog(
         insetPadding: REdgeInsets.all(24),
         shape: RoundedRectangleBorder(

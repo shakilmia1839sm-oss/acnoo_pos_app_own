@@ -97,22 +97,32 @@ class ProductListView extends GetView<ProductListController> {
           ),
 
           //TODO: Add TabbarView and filter products by category later with api
-          child: ListView.builder(
-            itemCount: 20,
-            // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
-            itemBuilder: (context, index) => Padding(
-              padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
-              child: ProductCard(
-                onTap: () => Get.toNamed('/product-details'),
-                productName: 'Running Sports',
-                articleCode: 1512 * (index + 1),
-                freeQty: (index + 1) * 4,
-                purchasePrice: 150,
-                salesPrice: 200,
-                stockQty: 20 - (index * 5),
-              ),
-            ),
-          ),
+          child: controller.isLoading.value
+              ? Center(child: CircularProgressIndicator())
+              : ListView.builder(
+                  itemCount: controller.productsRepo.productList.length,
+                  // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
+                  itemBuilder: (context, index) {
+                    final product = controller.productsRepo.productList[index];
+                    return Padding(
+                      padding: REdgeInsets.only(
+                          top: index == 0 ? 16 : 0, bottom: 16),
+                      child: ProductCard(
+                        onTap: () => Get.toNamed(
+                          '/product-details',
+                          arguments: {"product": product},
+                        ),
+                        productName: product.name,
+                        articleCode: product.skuCode,
+                        freeQty: product.freeQuantity,
+                        purchasePrice:
+                            double.parse(product.purchasePrice.toString()),
+                        salesPrice: double.parse(product.salePrice.toString()),
+                        stockQty: product.quantity,
+                      ),
+                    );
+                  },
+                ),
         ),
       ),
     );

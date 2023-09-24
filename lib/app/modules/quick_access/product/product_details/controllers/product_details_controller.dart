@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -6,16 +7,29 @@ class ProductDetailsController extends GetxController {
   final TextEditingController quantityController = TextEditingController();
   final TextEditingController purchasePriceController = TextEditingController();
   final TextEditingController salesPriceController = TextEditingController();
-  Map<String, String> demoProductDetails = {
-    "Category": "Man Shoes",
-    "Brand": "Nike",
-    "Sizes": "30, 31, 32, 35, 38, 40",
-    "Colors": "Black, White, Red",
-    "Unit": "Pc",
-    "Purchase Price": "\$150",
-    "Sales Price": "\$200",
-    "In Stock": "20",
-    "Free Qty": "2",
-    "Stock value": "\$240.00",
-  };
+
+  Product? product;
+  Map<String, String>? demoProductDetails;
+
+  @override
+  void onInit() {
+    product = Get.arguments['product'];
+
+    if (product != null) {
+      demoProductDetails = {
+        "Category": product?.productCategory.name ?? '',
+        "Brand": product?.brand.name ?? '',
+        "Sizes": "30, 31, 32, 35, 38, 40",
+        "Colors": "Black, White, Red",
+        "Unit": product?.unit.name ?? '',
+        "Purchase Price": "\$${product?.purchasePrice ?? 0}",
+        "Sales Price": "\$${product?.salePrice ?? 0}",
+        "In Stock": "${product?.quantity ?? 0}",
+        "Free Qty": "${product?.freeQuantity ?? 0}",
+        "Stock value": "\$${product!.quantity * product!.salePrice}",
+      };
+    }
+
+    super.onInit();
+  }
 }
