@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../services/api_services/api_const.dart';
+import '../business/business_categories.dart' as businessCategories;
 import 'user_info_model.dart';
 
 class _UserInfoRepo {
@@ -11,15 +13,45 @@ class _UserInfoRepo {
   final _apiConf = AcnooAppApi();
 
   UserInfo? userInfo;
+  List<businessCategories.BusinessCategory> businessCategory = [];
+
+  Future<List<businessCategories.BusinessCategory>>
+      fetchBusinessCategories() async {
+    try {
+      http.Response response = await http.get(
+        Uri.parse(_apiConf.baseUrl + "/business-categories"),
+        // headers: {"Authorization": "Bearer $token"},
+      );
+
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+        var category =
+            businessCategories.BusinessCategories.fromJson(responseData)
+                .data
+                .businessCategories;
+
+        return category;
+      }
+    } on http.ClientException catch (e) {
+      print(e);
+    }
+    return [];
+  }
 
   Future<bool> getUserInfo() async {
     bool loadingComplete = true;
     if (userInfo == null) {
       loadingComplete = false;
       userInfo = await fetchUserInfo();
+
+      businessCategory = await fetchBusinessCategories();
       loadingComplete = true;
     }
     return loadingComplete;
+  }
+
+  Future<void> updateUserInfo() async {
+    userInfo = await fetchUserInfo();
   }
 
   Future<String> _getJWT() async => await _box.read('jwt');
@@ -69,6 +101,63 @@ class _UserInfoRepo {
     } on http.ClientException catch (e) {
       print('Error: $e');
       return null;
+    }
+  }
+
+  Future<Map<String, dynamic>?> editProfile({
+    required String token,
+    required String fullName,
+    required int businessCategoryID,
+    required String businessName,
+    required String phoneNumber,
+    required String companyAddress,
+    required String lang,
+    required double openingBalance,
+    File? profileImage,
+  }) async {
+    http.MultipartRequest request = http.MultipartRequest(
+      "POST",
+      Uri.parse(_apiConf.baseUrl + _apiConf.profileUpdate),
+    );
+
+    // Add fields to the request
+    request.fields["name"] = fullName;
+    request.fields["business_category_id"] = businessCategoryID.toString();
+    request.fields["business_name"] = businessName;
+    request.fields["phone"] = phoneNumber;
+    request.fields["balance"] = openingBalance.toString();
+    request.fields["lang"] = lang;
+
+    // Add image to the request if available
+    if (profileImage != null) {
+      request.files.add(
+        await http.MultipartFile.fromPath(
+          "image",
+          File(profileImage.path).path,
+        ),
+      );
+    }
+
+    // Set authorization header
+    request.headers.addAll(
+      {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    try {
+      var response = await http.Response.fromStream(await request.send());
+
+      return {
+        "statusCode": response.statusCode,
+        "message": jsonDecode(response.body),
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
     }
   }
 }

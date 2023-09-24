@@ -1,35 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/my_profile_controller.dart';
 
-class MyProfileView extends GetView<MyProfileController> {
+class MyProfileView extends StatelessWidget {
   const MyProfileView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('My Profile')),
+    return GetBuilder<MyProfileController>(
+      init: MyProfileController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(title: Text('My Profile')),
 
-      //Next / Use Acnoo POS Button
-      bottomNavigationBar: Container(
-        color: AcnooAppColors.kWhite,
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-        child: TextButton(
-          onPressed: () {},
-          style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
-              textStyle: MaterialStateProperty.all(
-                  TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
-          child: Text('Edit Profile'),
+        //Next / Use Acnoo POS Button
+        bottomNavigationBar: Container(
+          color: AcnooAppColors.kWhite,
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          child: TextButton(
+            onPressed: () async =>
+                await Get.toNamed('/edit-profile', arguments: {
+              "userInfo": controller.userInfoRepo.userInfo,
+            })!
+                    .then(
+              (value) => controller.update(),
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                textStyle: MaterialStateProperty.all(
+                    TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
+            child: Text('Edit Profile'),
+          ),
         ),
-      ),
 
-      body: GetBuilder<MyProfileController>(
-        init: MyProfileController(),
-        builder: (controller) => AcnooScaffoldContainer(
+        body: AcnooScaffoldContainer(
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : Padding(
@@ -51,52 +56,56 @@ class MyProfileView extends GetView<MyProfileController> {
                                 border: Border.all(
                                     color: AcnooAppColors.kPrimary, width: 2),
                                 image: controller.userInfoRepo.userInfo!.image!
+                                        .split('storage/')
+                                        .join('')
                                         .isNotEmpty
                                     ? DecorationImage(
                                         fit: BoxFit.cover,
                                         image: NetworkImage(
-                                            controller.apiConfig.imageBaseUrl +
-                                                controller.userInfoRepo
-                                                    .userInfo!.image!),
+                                          controller.apiConfig.imageBaseUrl +
+                                              controller.userInfoRepo.userInfo!
+                                                  .image!,
+                                        ),
                                       )
                                     : DecorationImage(
                                         fit: BoxFit.cover,
                                         image: AssetImage(
-                                          'assets/images/acnoo_assets/profile_image.jpg',
+                                          'assets/images/acnoo_assets/blank_avatar.png',
                                         ),
                                       ),
                               ),
-                              child: Stack(
-                                children: [
-                                  Positioned(
-                                    bottom: -7,
-                                    right: -7,
-                                    child: IconButton(
-                                      onPressed: () => controller.selectImage(),
-                                      color: AcnooAppColors.kWhite,
-                                      icon: Container(
-                                        alignment: Alignment.center,
-                                        decoration: ShapeDecoration(
-                                            shadows: [
-                                              BoxShadow(
-                                                  color: Colors.grey
-                                                      .withOpacity(0.5),
-                                                  offset:
-                                                      const Offset(0.3, 0.5))
-                                            ],
-                                            shape: CircleBorder(
-                                                side: BorderSide(
-                                                    color:
-                                                        AcnooAppColors.kWhite,
-                                                    width: 2)),
-                                            color: AcnooAppColors.kPrimary),
-                                        child: Icon(UniconsLine.camera),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
+                              // child: Stack(
+                              //   children: [
+                              //     Positioned(
+                              //       bottom: -7,
+                              //       right: -7,
+                              //       child: IconButton(
+                              //         onPressed: () => controller.selectImage(),
+                              //         color: AcnooAppColors.kWhite,
+                              //         icon: Container(
+                              //           alignment: Alignment.center,
+                              //           decoration: ShapeDecoration(
+                              //               shadows: [
+                              //                 BoxShadow(
+                              //                     color: Colors.grey
+                              //                         .withOpacity(0.5),
+                              //                     offset:
+                              //                         const Offset(0.3, 0.5))
+                              //               ],
+                              //               shape: CircleBorder(
+                              //                   side: BorderSide(
+                              //                       color:
+                              //                           AcnooAppColors.kWhite,
+                              //                       width: 2)),
+                              //               color: AcnooAppColors.kPrimary),
+                              //           child: Icon(UniconsLine.camera),
+                              //         ),
+                              //       ),
+                              //     )
+                              //   ],
+                              // ),
                             ),
+
                             RSizedBox(height: 8),
                             Text(
                               controller

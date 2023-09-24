@@ -40,6 +40,7 @@ class MyProfileController extends GetxController {
   void onInit() async {
     await getUser().then((value) => update());
     String jwt = await getJWT();
+
     print(jwt);
     super.onInit();
   }

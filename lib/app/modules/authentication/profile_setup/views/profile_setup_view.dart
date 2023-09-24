@@ -47,7 +47,6 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
         builder: (controller) => AcnooScaffoldContainer(
           child: Form(
             key: controller.formKey,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
             child: ListView(
               padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
               children: [

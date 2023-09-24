@@ -4,45 +4,60 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/edit_profile_controller.dart';
 
-class EditProfileView extends GetView<EditProfileController> {
+class EditProfileView extends StatelessWidget {
   const EditProfileView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      // resizeToAvoidBottomInset: false,
-      appBar: AppBar(title: const Text('Edit Profile'), centerTitle: true),
-      //Next / Use Acnoo POS Button
-      bottomNavigationBar: Container(
+    return GetBuilder<EditProfileController>(
+      init: EditProfileController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(title: Text('Edit Profile')),
+        //Next / Use Acnoo POS Button
+        bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
           child: TextButton(
-              onPressed: () {},
-              style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
-                  textStyle: MaterialStateProperty.all(
-                      TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
-              child: Text('Update'))),
+            onPressed: () => controller.handleSubmit(
+              loadingWidget: Center(
+                child: LoadingAnimationWidget.inkDrop(
+                  color: AcnooAppColors.kPrimary,
+                  size: 50,
+                ),
+              ),
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                textStyle: MaterialStateProperty.all(
+                    TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
+            child: Text('Update'),
+          ),
+        ),
 
-      body: KeyboardDismissOnTap(
-        child: Obx(
-          () => AcnooScaffoldContainer(
+        body: KeyboardDismissOnTap(
+          child: AcnooScaffoldContainer(
             child: Form(
+              key: controller.formKey,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               child: ListView(
                 padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
-                physics: const BouncingScrollPhysics(),
                 children: [
-                  Text('Profile Picture (Optional)',
-                      style: AcnooTextStyle.kHeadingText.copyWith(
-                          fontSize: 16.sp, color: AcnooAppColors.k02)),
+                  //Profile Image
+                  Text(
+                    'Profile Picture (Optional)',
+                    style: AcnooTextStyle.kHeadingText.copyWith(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AcnooAppColors.k02,
+                    ),
+                  ),
                   RSizedBox(height: 16),
 
-                  //Profile Image
                   Center(
                     child: Container(
                       height: 100.h,
@@ -52,21 +67,30 @@ class EditProfileView extends GetView<EditProfileController> {
                         shape: BoxShape.circle,
                         border: Border.all(
                             color: AcnooAppColors.kPrimary, width: 2),
-                        image: controller.imagePickerController.selectedImage
-                                    .value !=
-                                null
+                        image: controller.profileImage.value != null
                             ? DecorationImage(
                                 fit: BoxFit.cover,
-                                image: FileImage(controller
-                                    .imagePickerController
-                                    .selectedImage
-                                    .value!))
-                            : DecorationImage(
-                                fit: BoxFit.cover,
-                                image: AssetImage(
-                                  'assets/images/acnoo_assets/profile_image.jpg',
-                                ),
-                              ),
+                                image:
+                                    FileImage(controller.profileImage.value!),
+                              )
+                            : controller.userInfoRepo.userInfo!.image!
+                                    .split('storage/')
+                                    .join('')
+                                    .isNotEmpty
+                                ? DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: NetworkImage(
+                                      controller.apiConf.imageBaseUrl +
+                                          controller
+                                              .userInfoRepo.userInfo!.image!,
+                                    ),
+                                  )
+                                : DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: AssetImage(
+                                      'assets/images/acnoo_assets/blank_avatar.png',
+                                    ),
+                                  ),
                       ),
                       child: Stack(
                         children: [
@@ -74,7 +98,16 @@ class EditProfileView extends GetView<EditProfileController> {
                             bottom: -7,
                             right: -7,
                             child: IconButton(
-                                onPressed: () => controller.selectImage(),
+                                onPressed: () => showDialog(
+                                      context: context,
+                                      builder: (context) =>
+                                          AcnooImagePickerPopup(
+                                        cameraImage: () =>
+                                            controller.pickProfileImage(true),
+                                        galleryImage: () =>
+                                            controller.pickProfileImage(false),
+                                      ),
+                                    ),
                                 color: AcnooAppColors.kWhite,
                                 icon: Container(
                                     alignment: Alignment.center,
@@ -96,15 +129,33 @@ class EditProfileView extends GetView<EditProfileController> {
                       ),
                     ),
                   ),
+
                   RSizedBox(height: 28),
+
+                  //Full Name
+                  TextFormField(
+                    controller: controller.fullNameController,
+                    decoration: InputDecoration(
+                      labelText: 'Full Name',
+                      hintText: 'Enter Your Full Name',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your full name';
+                      }
+                      return null;
+                    },
+                  ),
+                  RSizedBox(height: 16),
 
                   //Business category
                   DropdownButtonFormField2(
                     decoration: InputDecoration(
-                        labelText: 'Business Category',
-                        hintText: 'Select Category'),
-                    style: AcnooTextStyle.kSubtitleText
-                        .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
+                      labelText: 'Business Category',
+                      hintText: 'Select Category',
+                    ),
+                    // style: AcnooTextStyle.kSubtitleText
+                    //     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
                     iconStyleData:
                         IconStyleData(icon: Icon(UniconsLine.angle_down)),
                     dropdownStyleData: DropdownStyleData(
@@ -112,73 +163,122 @@ class EditProfileView extends GetView<EditProfileController> {
                       maxHeight: 300.h,
                     ),
                     items: List.generate(
-                        controller
-                            .userProfileController.businessCategories.length,
-                        (index) => DropdownMenuItem(
-                              child: Text(
-                                  controller.userProfileController
-                                      .businessCategories[index],
-                                  style: AcnooTextStyle.kSubtitleText
-                                      .copyWith(color: AcnooAppColors.k02)),
-                              value: controller.userProfileController
-                                  .businessCategories[index],
-                            )),
-                    onChanged: (value) {},
+                      controller.userInfoRepo.businessCategory.length,
+                      (index) => DropdownMenuItem(
+                        child: Text(
+                          controller.userInfoRepo.businessCategory[index].name,
+                        ),
+                        value:
+                            controller.userInfoRepo.businessCategory[index].id,
+                      ),
+                    ),
+                    value: controller.selectedBusinessCategory ?? null,
+                    onChanged: (value) {
+                      controller.selectedBusinessCategory = value;
+                      controller.update();
+                    },
+                    validator: (value) {
+                      if (value == null) {
+                        return 'Please select business category';
+                      }
+                      return null;
+                    },
                   ),
                   RSizedBox(height: 16),
 
                   //Business Name
                   TextFormField(
-                    // controller: controller.businessNameController,
+                    controller: controller.businessNameController,
                     decoration: InputDecoration(
-                        labelText: 'Company & Business Name',
-                        hintText: 'Enter company & business name'),
+                      labelText: 'Company & Business Name',
+                      hintText: 'Enter company & business name',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter you business name";
+                      }
+                      return null;
+                    },
                   ),
                   RSizedBox(height: 16),
 
                   //Business Phone number
                   TextFormField(
+                    controller: controller.businessPhoneNumberController,
+                    keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
-                        labelText: 'Phone Number',
-                        hintText: 'Enter phone number'),
+                      labelText: 'Phone Number',
+                      hintText: 'Enter phone number',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter phone number";
+                      }
+                      return null;
+                    },
                   ),
                   RSizedBox(height: 16),
+
                   //Company Address
                   TextFormField(
+                    controller: controller.businessAddressController,
+                    keyboardType: TextInputType.streetAddress,
                     decoration: InputDecoration(
-                        labelText: 'Company Address',
-                        hintText: 'Enter company address'),
+                      labelText: 'Company Address',
+                      hintText: 'Enter company address',
+                    ),
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return "Please enter company address";
+                    //   }
+                    //   return null;
+                    // },
                   ),
                   RSizedBox(height: 16),
+
+                  //Select Language
                   DropdownButtonFormField2(
                     decoration: InputDecoration(
-                        labelText: 'Language', hintText: 'Select language'),
+                      labelText: 'Language',
+                      hintText: 'Select language',
+                    ),
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
                     iconStyleData:
                         IconStyleData(icon: Icon(UniconsLine.angle_down)),
                     dropdownStyleData: DropdownStyleData(
                       width: 366.w,
-                      maxHeight: 300.h,
+                      maxHeight: (300 - 56).h,
                     ),
                     items: List.generate(
-                        controller.userProfileController.languages.length,
-                        (index) => DropdownMenuItem(
-                              child: Text(
-                                  controller
-                                      .userProfileController.languages[index],
-                                  style: AcnooTextStyle.kSubtitleText
-                                      .copyWith(color: AcnooAppColors.k02)),
-                              value: controller
-                                  .userProfileController.languages[index],
-                            )),
-                    onChanged: (value) {},
+                      controller.languages.length,
+                      (index) => DropdownMenuItem(
+                        child: Text(controller.languages[index]),
+                        value: controller.languages[index].toLowerCase(),
+                      ),
+                    ),
+                    value: controller.selectedLanguage.toLowerCase(),
+                    onChanged: (value) {
+                      controller.selectedLanguage = value!;
+                      controller.update();
+                    },
+                    validator: (value) {
+                      if (value == null) {
+                        return "Please select a language";
+                      }
+                      return null;
+                    },
                   ),
                   RSizedBox(height: 16),
+
+                  //Opening Balance
                   TextFormField(
+                    controller: controller.businessOpeningBalanceController,
+                    keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: 'Opening Balance (Optional)',
-                        hintText: 'Enter Balance'),
+                      labelText: 'Opening Balance',
+                      hintText: 'Enter Balance',
+                    ),
                   ),
                   RSizedBox(height: 16),
                 ],
