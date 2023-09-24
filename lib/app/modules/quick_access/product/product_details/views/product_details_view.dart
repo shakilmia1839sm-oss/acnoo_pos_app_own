@@ -59,7 +59,7 @@ class ProductDetailsView extends StatelessWidget {
               children: [
                 //Product Title
                 Text(
-                  controller.product!.name,
+                  controller.product?.name ?? '',
                   style: AcnooTextStyle.kHeadingText
                       .copyWith(fontWeight: FontWeight.w500),
                 ),

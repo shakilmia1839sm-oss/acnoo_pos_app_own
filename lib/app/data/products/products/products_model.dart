@@ -10,109 +10,113 @@ ProductsModel productsModelFromJson(String str) =>
 String productsModelToJson(ProductsModel data) => json.encode(data.toJson());
 
 class ProductsModel {
-  Data data;
+  Data? data;
 
   ProductsModel({
-    required this.data,
+    this.data,
   });
 
   factory ProductsModel.fromJson(Map<String, dynamic> json) => ProductsModel(
-        data: Data.fromJson(json["data"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "data": data.toJson(),
+        "data": data?.toJson(),
       };
 }
 
 class Data {
-  List<Product> products;
+  List<Product>? products;
 
   Data({
-    required this.products,
+    this.products,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        products: List<Product>.from(
-            json["products"].map((x) => Product.fromJson(x))),
+        products: json["products"] == null
+            ? []
+            : List<Product>.from(
+                json["products"]!.map((x) => Product.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "products": List<dynamic>.from(products.map((x) => x.toJson())),
+        "products": products == null
+            ? []
+            : List<dynamic>.from(products!.map((x) => x.toJson())),
       };
 }
 
 class Product {
-  int id;
-  int businessId;
-  int productCategoryId;
-  int brandId;
-  int pModelId;
-  int unitId;
-  int warehouseId;
-  String name;
-  int quantity;
-  int freeQuantity;
-  int lowQuantity;
-  int purchasePrice;
-  int unitPrice;
-  int salePrice;
-  int wholesalePrice;
-  int dealerPrice;
-  String discountType;
-  int discount;
-  int discountPercent;
-  int vat;
-  List<String> serialNo;
-  String skuCode;
-  String warranty;
-  dynamic image;
-  String manufacturer;
-  String capacity;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
+  int? id;
+  int? businessId;
+  int? productCategoryId;
+  int? brandId;
+  int? pModelId;
+  int? unitId;
+  int? warehouseId;
+  String? name;
+  int? quantity;
+  int? freeQuantity;
+  int? lowQuantity;
+  int? purchasePrice;
+  int? unitPrice;
+  int? salePrice;
+  int? wholesalePrice;
+  int? dealerPrice;
+  String? discountType;
+  int? discount;
+  int? discountPercent;
+  int? vat;
+  List<String>? serialNo;
+  String? skuCode;
+  String? warranty;
+  List<String>? image;
+  String? manufacturer;
+  String? capacity;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
   dynamic deletedAt;
-  int laravelThroughKey;
-  Brand brand;
-  Brand productCategory;
-  Unit unit;
+  int? laravelThroughKey;
+  Brand? brand;
+  Brand? productCategory;
+  Unit? unit;
 
   Product({
-    required this.id,
-    required this.businessId,
-    required this.productCategoryId,
-    required this.brandId,
-    required this.pModelId,
-    required this.unitId,
-    required this.warehouseId,
-    required this.name,
-    required this.quantity,
-    required this.freeQuantity,
-    required this.lowQuantity,
-    required this.purchasePrice,
-    required this.unitPrice,
-    required this.salePrice,
-    required this.wholesalePrice,
-    required this.dealerPrice,
-    required this.discountType,
-    required this.discount,
-    required this.discountPercent,
-    required this.vat,
-    required this.serialNo,
-    required this.skuCode,
-    required this.warranty,
-    required this.image,
-    required this.manufacturer,
-    required this.capacity,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.deletedAt,
-    required this.laravelThroughKey,
-    required this.brand,
-    required this.productCategory,
-    required this.unit,
+    this.id,
+    this.businessId,
+    this.productCategoryId,
+    this.brandId,
+    this.pModelId,
+    this.unitId,
+    this.warehouseId,
+    this.name,
+    this.quantity,
+    this.freeQuantity,
+    this.lowQuantity,
+    this.purchasePrice,
+    this.unitPrice,
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
+    this.discountType,
+    this.discount,
+    this.discountPercent,
+    this.vat,
+    this.serialNo,
+    this.skuCode,
+    this.warranty,
+    this.image,
+    this.manufacturer,
+    this.capacity,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.laravelThroughKey,
+    this.brand,
+    this.productCategory,
+    this.unit,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -136,20 +140,30 @@ class Product {
         discount: json["discount"],
         discountPercent: json["discount_percent"],
         vat: json["vat"],
-        serialNo: List<String>.from(json["serial_no"].map((x) => x)),
+        serialNo: json["serial_no"] == null
+            ? []
+            : List<String>.from(json["serial_no"]!.map((x) => x)),
         skuCode: json["sku_code"],
         warranty: json["warranty"],
-        image: json["image"],
+        image: json["image"] == null
+            ? []
+            : List<String>.from(json["image"]!.map((x) => x)),
         manufacturer: json["manufacturer"],
         capacity: json["capacity"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
         deletedAt: json["deleted_at"],
         laravelThroughKey: json["laravel_through_key"],
-        brand: Brand.fromJson(json["brand"]),
-        productCategory: Brand.fromJson(json["product_category"]),
-        unit: Unit.fromJson(json["unit"]),
+        brand: json["brand"] == null ? null : Brand.fromJson(json["brand"]),
+        productCategory: json["product_category"] == null
+            ? null
+            : Brand.fromJson(json["product_category"]),
+        unit: json["unit"] == null ? null : Unit.fromJson(json["unit"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -173,30 +187,31 @@ class Product {
         "discount": discount,
         "discount_percent": discountPercent,
         "vat": vat,
-        "serial_no": List<dynamic>.from(serialNo.map((x) => x)),
+        "serial_no":
+            serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
         "sku_code": skuCode,
         "warranty": warranty,
-        "image": image,
+        "image": image == null ? [] : List<dynamic>.from(image!.map((x) => x)),
         "manufacturer": manufacturer,
         "capacity": capacity,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt,
         "laravel_through_key": laravelThroughKey,
-        "brand": brand.toJson(),
-        "product_category": productCategory.toJson(),
-        "unit": unit.toJson(),
+        "brand": brand?.toJson(),
+        "product_category": productCategory?.toJson(),
+        "unit": unit?.toJson(),
       };
 }
 
 class Brand {
-  int id;
-  String name;
+  int? id;
+  String? name;
 
   Brand({
-    required this.id,
-    required this.name,
+    this.id,
+    this.name,
   });
 
   factory Brand.fromJson(Map<String, dynamic> json) => Brand(
@@ -211,20 +226,20 @@ class Brand {
 }
 
 class Unit {
-  int id;
-  int businessId;
-  String name;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
+  int? id;
+  int? businessId;
+  String? name;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   Unit({
-    required this.id,
-    required this.businessId,
-    required this.name,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
+    this.id,
+    this.businessId,
+    this.name,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Unit.fromJson(Map<String, dynamic> json) => Unit(
@@ -232,8 +247,12 @@ class Unit {
         businessId: json["business_id"],
         name: json["name"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -241,7 +260,7 @@ class Unit {
         "business_id": businessId,
         "name": name,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
       };
 }

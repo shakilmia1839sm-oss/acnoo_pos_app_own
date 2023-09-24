@@ -17,16 +17,17 @@ class ProductDetailsController extends GetxController {
 
     if (product != null) {
       demoProductDetails = {
-        "Category": product?.productCategory.name ?? '',
-        "Brand": product?.brand.name ?? '',
+        "Category": product?.productCategory?.name ?? '',
+        "Brand": product?.brand?.name ?? '',
         "Sizes": "30, 31, 32, 35, 38, 40",
         "Colors": "Black, White, Red",
-        "Unit": product?.unit.name ?? '',
+        "Unit": product?.unit?.name ?? '',
         "Purchase Price": "\$${product?.purchasePrice ?? 0}",
         "Sales Price": "\$${product?.salePrice ?? 0}",
         "In Stock": "${product?.quantity ?? 0}",
         "Free Qty": "${product?.freeQuantity ?? 0}",
-        "Stock value": "\$${product!.quantity * product!.salePrice}",
+        "Stock value":
+            "\$${product?.quantity ?? 0 * (product?.salePrice ?? 0)}",
       };
     }
 
