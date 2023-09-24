@@ -1,9 +1,13 @@
 import 'dart:io';
 
 import 'package:electronics_pos/app/data/products/category/categories_repo.dart';
+import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
@@ -14,6 +18,7 @@ class AddNewProductController extends GetxController
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   //----------API Data Repo---------//
+  final productRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
   final brandRepo = BrandRepositorySingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
@@ -25,7 +30,8 @@ class AddNewProductController extends GetxController
     isLoading(true);
     bool isComplete = await categoryRepo.getCategoryList() &&
         await brandRepo.getBrandList() &&
-        await unitRepo.getUnitList();
+        await unitRepo.getUnitList() &&
+        await warehouseRepo.getWarehouseList();
     isComplete ? isLoading(false) : isLoading(true);
     update();
   }
@@ -112,6 +118,8 @@ class AddNewProductController extends GetxController
   ];
 
   //----------Form Field Controllers------------//
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   final TextEditingController productNameController = TextEditingController();
   final TextEditingController articleCodeController = TextEditingController();
   final TextEditingController modelNameController = TextEditingController();
@@ -124,24 +132,105 @@ class AddNewProductController extends GetxController
   final TextEditingController productQtyController = TextEditingController();
   final TextEditingController freeQtyController = TextEditingController();
   final TextEditingController lowStockController = TextEditingController();
+  final TextEditingController serialNumberController = TextEditingController();
   final TextEditingController expireDateController = TextEditingController();
   final TextEditingController manufactureController = TextEditingController();
+  final TextEditingController capacityController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController purchasePriceController = TextEditingController();
+  final TextEditingController salesPriceController = TextEditingController();
+  final TextEditingController discountSalesPriceController =
+      TextEditingController();
+  final TextEditingController dealerPriceController = TextEditingController();
+  final TextEditingController wholeSalePriceController =
+      TextEditingController();
 
   //-----------Selected Options-----------//
   int? selectedCategory;
   int? selectedBrand;
   int? selectedUnit;
   int? selectedWarehouse;
+  String? selectedWarranty;
+  RxList<String> serialNumbers = <String>[].obs;
+  bool handleAddSerialNumber(String value) {
+    if (value.isNotEmpty) {
+      if (serialNumbers.length <= 50) {
+        if (!serialNumbers.contains(value)) {
+          serialNumbers.add(value);
+          return true;
+        }
+      }
+    }
+    serialNumbers.refresh();
+    return false;
+  }
+
+  Future<void> handleAddProduct({Widget? loadingWidget}) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+    if (hasConnection) {
+      await Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? result = await productRepo.addProduct(
+            product_category_id: selectedCategory ?? 0,
+            brand_id: selectedBrand ?? 0,
+            p_model_id: 1,
+            unit_id: selectedUnit ?? 0,
+            warehouse_id: selectedWarehouse ?? 0,
+            name: productNameController.text,
+            serial_no: serialNumbers,
+            sku_code: articleCodeController.text,
+            quantity: int.parse(productQtyController.text),
+            low_quantity: int.parse(
+              lowStockController.text.isEmpty ? '0' : lowStockController.text,
+            ),
+            purchase_price: double.parse(purchasePriceController.text),
+            sale_price: double.parse(salesPriceController.text),
+            dealer_price: double.parse(dealerPriceController.text),
+            wholesale_price: double.parse(wholeSalePriceController.text.isEmpty
+                ? '0'
+                : wholeSalePriceController.text),
+            date: DateFormat("dd/MM/yyyy").format(DateTime.now()),
+            discount_type: 'Fixed',
+            discount: double.parse(discountSalesPriceController.text),
+            warranty: selectedWarranty ?? '',
+            manufacturer: manufactureController.text,
+            capacity: capacityController.text,
+            // ignore: invalid_use_of_protected_member
+            images: productImages.value,
+          );
+
+          if (result != null) {
+            if (result['statusCode'] != 201) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: result['message']['message'],
+              );
+            } else {
+              await productRepo.updateProductList().then(
+                    (value) => Get.back(),
+                  );
+            }
+          }
+        },
+        loadingWidget: loadingWidget,
+      );
+    } else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection!',
+      );
+    }
+  }
 
   @override
   void onInit() async {
-    super.onInit();
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() => update());
     selectedBarcodeScannerType.value = barcodeScannerType.first;
 
     await fetchRepoData();
+
+    super.onInit();
   }
 }
 

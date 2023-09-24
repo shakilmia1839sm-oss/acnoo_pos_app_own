@@ -24,6 +24,7 @@ class PricingTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.purchasePriceController,
                   decoration: InputDecoration(
                     labelText: 'Purchase Price',
                     hintText: 'Ex 30',
@@ -89,6 +90,7 @@ class PricingTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.salesPriceController,
                   decoration: InputDecoration(
                     labelText: 'Sale Price',
                     hintText: 'Ex 30',
@@ -154,6 +156,7 @@ class PricingTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.discountSalesPriceController,
                   decoration: InputDecoration(
                     labelText: 'Discount Sales Price',
                     hintText: 'Ex 30',
@@ -212,6 +215,7 @@ class PricingTab extends StatelessWidget {
             child: Column(
               children: [
                 TextFormField(
+                  controller: controller.dealerPriceController,
                   decoration: InputDecoration(
                     labelText: 'Dealer Price',
                     hintText: 'Ex 30',

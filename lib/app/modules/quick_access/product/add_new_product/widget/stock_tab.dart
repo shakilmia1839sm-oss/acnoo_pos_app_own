@@ -33,7 +33,9 @@ class StockTab extends StatelessWidget {
                     labelText: 'Quantity*',
                     hintText: 'Enter Quantity',
                     suffixIcon: IconButton(
-                      onPressed: () => Get.dialog(QtySerialPopup()),
+                      onPressed: () => Get.dialog(
+                        QtySerialPopup(),
+                      ),
                       icon: Icon(FeatherIcons.list),
                     ),
                   ),
@@ -318,187 +320,232 @@ class QtySerialPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final GlobalKey<FormState> serialFormKey = GlobalKey<FormState>();
     final scrollController = ScrollController();
-    return Dialog(
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      insetPadding: REdgeInsets.all(24),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: REdgeInsets.fromLTRB(24, 11, 11, 11),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: AcnooAppColors.kLine),
+    return GetBuilder<AddNewProductController>(
+      builder: (controller) => Dialog(
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        insetPadding: REdgeInsets.all(24),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: REdgeInsets.fromLTRB(24, 11, 11, 11),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: AcnooAppColors.kLine),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Opening Stock - 10',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 18.spMax,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          'Shoes',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 14.spMax,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    InkResponse(
+                      onTap: () => Get.close(1),
+                      child: Icon(
+                        Icons.close,
+                        size: 24.spMax,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                    ).marginOnly(right: 16.w)
+                  ],
                 ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Opening Stock - 10',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 18.spMax,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Text(
-                        'Shoes',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                  InkResponse(
-                    onTap: () => Get.close(1),
-                    child: Icon(
-                      Icons.close,
-                      size: 24.spMax,
-                      color: AcnooAppColors.kPrimary,
-                    ),
-                  ).marginOnly(right: 16.w)
-                ],
-              ),
-            ),
-            Padding(
-              padding: REdgeInsets.fromLTRB(22, 16, 22, 24),
-              child: Column(
-                children: [
-                  //Heading / Title
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Serial Number',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Text(
-                        '7/50 Entered',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          fontWeight: FontWeight.w500,
-                          color: AcnooAppColors.kParagraphColor,
-                        ),
-                      )
-                    ],
-                  ),
-                  RSizedBox(height: 6),
-
-                  //Serial Number Field
-                  TextFormField(
-                    decoration: InputDecoration(
-                      contentPadding: REdgeInsets.fromLTRB(16, 8, 8, 8),
-                      hintText: 'Enter/Scan',
-                      suffixIcon: Container(
-                        width: 65.w,
-                        margin: REdgeInsets.all(5),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AcnooAppColors.kPrimary,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: Text(
-                          'Add',
+              Padding(
+                padding: REdgeInsets.fromLTRB(22, 16, 22, 24),
+                child: Column(
+                  children: [
+                    //Heading / Title
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Serial Number',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.sp,
+                            fontSize: 14.spMax,
                             fontWeight: FontWeight.w500,
-                            color: AcnooAppColors.kWhite,
                           ),
                         ),
-                      ),
+                        Text(
+                          '${controller.serialNumbers.length}/50 Entered',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 14.spMax,
+                            fontWeight: FontWeight.w500,
+                            color: AcnooAppColors.kParagraphColor,
+                          ),
+                        )
+                      ],
                     ),
-                  ),
-                  RSizedBox(height: 20),
+                    RSizedBox(height: 6),
 
-                  //Serial Number's List
-                  Container(
-                    height: 296.h,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      // border: Border.all(
-                      //   color: AcnooAppColors.kLine,
-                      //   width: 2.5,
-                      // ),
-                    ),
-                    child: RawScrollbar(
-                      controller: scrollController,
-                      radius: Radius.circular(16),
-                      thumbVisibility: true,
-                      trackVisibility: true,
-                      trackColor: AcnooAppColors.kLine,
-                      thumbColor: AcnooAppColors.kWhite,
-                      crossAxisMargin: 2,
-                      child: ListView.builder(
-                        controller: scrollController,
-                        padding:
-                            REdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        shrinkWrap: true,
-                        itemCount: 20,
-                        itemBuilder: (context, index) => Padding(
-                          padding: REdgeInsets.symmetric(vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "${2351 + index}",
+                    //Serial Number Field
+                    Form(
+                      key: serialFormKey,
+                      child: TextFormField(
+                        controller: controller.serialNumberController,
+                        decoration: InputDecoration(
+                          contentPadding: REdgeInsets.fromLTRB(16, 8, 8, 8),
+                          hintText: 'Enter/Scan',
+                          suffixIcon: InkWell(
+                            onTap: () {
+                              if (serialFormKey.currentState!.validate()) {
+                                bool isAdded = controller.handleAddSerialNumber(
+                                  controller.serialNumberController.text,
+                                );
+                                isAdded
+                                    ? controller.serialNumberController.clear()
+                                    : null;
+
+                                controller.update();
+                              }
+                            },
+                            child: Container(
+                              width: 65.w,
+                              margin: REdgeInsets.all(5),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AcnooAppColors.kPrimary,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Text(
+                                'Add',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 14.spMax,
+                                  fontSize: 14.sp,
                                   fontWeight: FontWeight.w500,
-                                  color: AcnooAppColors.kParagraphColor,
+                                  color: AcnooAppColors.kWhite,
                                 ),
                               ),
-                              InkWell(
-                                child: Icon(
-                                  Icons.close,
-                                  size: 16.spMax,
-                                  color: AcnooAppColors.kParagraphColor,
-                                ),
-                              )
-                            ],
+                            ),
                           ),
                         ),
+                        validator: (value) {
+                          if (controller.serialNumbers.contains(value)) {
+                            return "Serial No. exists";
+                          } else if (controller.serialNumbers.length >= 50) {
+                            return "Maximum number reached";
+                          }
+                          return null;
+                        },
                       ),
                     ),
-                  ),
-                  RSizedBox(height: 24),
+                    RSizedBox(height: 20),
 
-                  //Action Button
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextButton(
-                          onPressed: () {},
-                          style: AcnooButtonStyle.kTertiaryButton,
-                          child: Text('Close'),
-                        ),
+                    //Serial Number's List
+                    Container(
+                      height: 296.h,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        // border: Border.all(
+                        //   color: AcnooAppColors.kLine,
+                        //   width: 2.5,
+                        // ),
                       ),
-                      RSizedBox(width: 20),
-                      Expanded(
-                        child: TextButton(
-                          onPressed: () {},
-                          style: AcnooButtonStyle.kPrimaryTextButton,
-                          child: Text('Save'),
+                      child: controller.serialNumbers.isEmpty
+                          ? Center(
+                              child: Text(
+                                'No Serial Numbers added',
+                                style: AcnooTextStyle.kSubtitleText
+                                    .copyWith(fontSize: 16.spMax),
+                              ),
+                            )
+                          : RawScrollbar(
+                              controller: scrollController,
+                              radius: Radius.circular(16),
+                              thumbVisibility: true,
+                              trackVisibility: true,
+                              trackColor: AcnooAppColors.kLine,
+                              thumbColor: AcnooAppColors.kWhite,
+                              crossAxisMargin: 2,
+                              child: ListView.builder(
+                                controller: scrollController,
+                                padding: REdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 12),
+                                shrinkWrap: true,
+                                itemCount: controller.serialNumbers.length,
+                                itemBuilder: (context, index) => Padding(
+                                  padding: REdgeInsets.symmetric(vertical: 10),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "${controller.serialNumbers[index]}",
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 14.spMax,
+                                          fontWeight: FontWeight.w500,
+                                          color: AcnooAppColors.kParagraphColor,
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          print('called');
+                                          controller.serialNumbers.remove(
+                                              controller.serialNumbers[index]);
+                                          controller.update();
+                                        },
+                                        child: Icon(
+                                          Icons.close,
+                                          size: 16.spMax,
+                                          color: AcnooAppColors.kParagraphColor,
+                                        ),
+                                      )
+                                    ],
+                                  ).marginOnly(right: 20),
+                                ),
+                              ),
+                            ),
+                    ),
+                    RSizedBox(height: 24),
+
+                    //Action Button
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            onPressed: () {},
+                            style: AcnooButtonStyle.kTertiaryButton,
+                            child: Text('Close'),
+                          ),
                         ),
-                      )
-                    ],
-                  )
-                ],
-              ),
-            )
-          ],
+                        RSizedBox(width: 20),
+                        Expanded(
+                          child: TextButton(
+                            onPressed: () {},
+                            style: AcnooButtonStyle.kPrimaryTextButton,
+                            child: Text('Save'),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
