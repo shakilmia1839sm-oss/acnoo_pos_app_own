@@ -10,74 +10,75 @@ import '../../../controllers/home_controller.dart';
 import '../controllers/home_screen_controller.dart';
 import '../widgets/dashboard_overview.dart';
 
-class HomeScreenView extends GetView<HomeScreenController> {
+class HomeScreenView extends StatelessWidget {
   const HomeScreenView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      //AppBar
-      appBar: AppBar(
-        leading: Padding(
-          padding: REdgeInsets.only(left: 16),
-          child: Container(
-            height: 40.h,
-            width: 40.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image:
-                    AssetImage('assets/images/acnoo_assets/profile_image.jpg'),
+    return GetBuilder<HomeScreenController>(
+      init: HomeScreenController(),
+      builder: (controller) => Scaffold(
+        //AppBar
+        appBar: AppBar(
+          leading: Padding(
+            padding: REdgeInsets.only(left: 16),
+            child: Container(
+              height: 40.h,
+              width: 40.h,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: AssetImage(
+                      'assets/images/acnoo_assets/profile_image.jpg'),
+                ),
               ),
             ),
           ),
-        ),
-        titleSpacing: 16.w,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Shaidul Store',
-              style: AcnooTextStyle.kHeadingText
-                  .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
-            ),
-            Text(
-              'Free plan',
-              style: AcnooTextStyle.kSubtitleText,
-            )
-          ],
-        ),
-        actions: [
-          IconButton(
-              onPressed: () {
-                final GetStorage box = GetStorage();
-                box.erase();
-              },
-              icon: Badge(child: Icon(FeatherIcons.bell))),
-          RSizedBox(width: 12)
-        ],
-      ),
-      body: AcnooScaffoldContainer(
-        topBarBgColor: AcnooAppColors.kbg,
-        topBar: Padding(
-          padding: REdgeInsets.only(left: 24, right: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          titleSpacing: 16.w,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Dashboard Overview'),
-              Obx(
-                () => AcnooSwitch.medium(
-                  inactiveTrackColor: AcnooAppColors.kWhite,
-                  value: controller.showDashboardOverview.value,
-                  onChanged: (value) =>
-                      controller.showDashboardOverview.value = value,
-                ),
+              Text(
+                'Shaidul Store',
+                style: AcnooTextStyle.kHeadingText
+                    .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
+              ),
+              Text(
+                'Free plan',
+                style: AcnooTextStyle.kSubtitleText,
               )
             ],
           ),
+          actions: [
+            IconButton(
+                onPressed: () {
+                  final GetStorage box = GetStorage();
+                  box.erase();
+                },
+                icon: Badge(child: Icon(FeatherIcons.bell))),
+            RSizedBox(width: 12)
+          ],
         ),
-        child: Obx(
-          () => controller.showDashboardOverview.value
+        body: AcnooScaffoldContainer(
+          topBarBgColor: AcnooAppColors.kbg,
+          topBar: Padding(
+            padding: REdgeInsets.only(left: 24, right: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Dashboard Overview'),
+                AcnooSwitch.medium(
+                  inactiveTrackColor: AcnooAppColors.kWhite,
+                  value: controller.showDashboardOverview.value,
+                  onChanged: (value) {
+                    controller.showDashboardOverview.value = value;
+                    controller.update();
+                  },
+                ),
+              ],
+            ),
+          ),
+          child: controller.showDashboardOverview.value
               ? AcnooDashboardOverview()
               : SingleChildScrollView(
                   child: Column(
