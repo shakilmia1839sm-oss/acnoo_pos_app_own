@@ -165,7 +165,7 @@ class RegisterView extends GetView<RegisterController> {
                       TextSpan(
                         text: 'Already have an account? ',
                         style: AcnooTextStyle.kSubtitleText
-                            .copyWith(fontSize: 14.sp),
+                            .copyWith(fontSize: 14.spMax),
                         children: [
                           TextSpan(
                             text: 'Login',

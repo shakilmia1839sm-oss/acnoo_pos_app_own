@@ -119,8 +119,9 @@ class LoginView extends GetView<LoginController> {
                   Text.rich(
                     TextSpan(
                       text: 'Haven’t any account? ',
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.sp),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                      ),
                       children: [
                         TextSpan(
                             text: 'Register',
