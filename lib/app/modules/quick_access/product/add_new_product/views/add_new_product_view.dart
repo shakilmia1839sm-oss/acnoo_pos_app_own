@@ -1,4 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/modules/quick_access/product/add_new_product/widget/variation_tile.dart';
+import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -93,7 +95,6 @@ class AddNewProductView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //Product Images
-
                   Visibility(
                     visible: controller.productImages.isNotEmpty,
                     child: SingleChildScrollView(
@@ -695,92 +696,76 @@ class AddNewProductView extends StatelessWidget {
                         ),
 
                         //TODO:Fix this ui later
-                        // Container(
-                        //   clipBehavior: Clip.antiAlias,
-                        //   decoration: BoxDecoration(
-                        //     border: Border.all(
-                        //         color:
-                        //             AcnooAppColors.kPrimary.withOpacity(0.15),
-                        //         strokeAlign: BorderSide.strokeAlignOutside),
-                        //     borderRadius: BorderRadius.circular(4),
-                        //   ),
-                        //   child: ExpansionWidget(
-                        //     titleBuilder: (animationValue, easeInValue,
-                        //             isExpanded, toggleFunction) =>
-                        //         InkWell(
-                        //       onTap: () => toggleFunction(animated: true),
-                        //       child: Container(
-                        //         padding: REdgeInsets.symmetric(
-                        //           horizontal: 16,
-                        //           vertical: 8,
-                        //         ),
-                        //         width: double.maxFinite,
-                        //         decoration: BoxDecoration(
-                        //           color:
-                        //               AcnooAppColors.kPrimary.withOpacity(0.15),
-                        //         ),
-                        //         child: Text(
-                        //           'Do you want to add variation for this product?',
-                        //           style: AcnooTextStyle.kSubtitleText.copyWith(
-                        //             fontSize: 14.sp,
-                        //             fontWeight: FontWeight.w500,
-                        //             color: AcnooAppColors.kPrimary,
-                        //           ),
-                        //         ),
-                        //       ),
-                        //     ),
-                        //     content: Padding(
-                        //       padding: REdgeInsets.fromLTRB(16, 12, 16, 16),
-                        //       child: Column(
-                        //         children: [
-                        //           Row(
-                        //             mainAxisAlignment:
-                        //                 MainAxisAlignment.spaceBetween,
-                        //             children: [
-                        //               Text(
-                        //                 'Variation Wise Stock',
-                        //                 style: AcnooTextStyle.kSubtitleText
-                        //                     .copyWith(
-                        //                   fontSize: 14.spMax,
-                        //                   fontWeight: FontWeight.w500,
-                        //                 ),
-                        //               ),
-                        //               InkWell(
-                        //                 onTap: () {},
-                        //                 child: Icon(
-                        //                   Icons.add_circle_outline,
-                        //                   color: AcnooAppColors.kParagraphColor,
-                        //                 ),
-                        //               )
-                        //             ],
-                        //           ).marginOnly(bottom: 14.h),
-                        //           ...List.generate(
-                        //             2,
-                        //             (index) => Row(
-                        //               children: [
-                        //                 Expanded(
-                        //                   child: DropdownButtonFormField2(
-                        //                     items: [],
-                        //                   ),
-                        //                 ),
-                        //                 RSizedBox.horizontal(6),
-                        //                 Expanded(
-                        //                   child: DropdownButtonFormField2(
-                        //                     items: [],
-                        //                   ),
-                        //                 ),
-                        //                 RSizedBox.horizontal(6),
-                        //                 Expanded(
-                        //                   child: TextFormField(),
-                        //                 ),
-                        //               ],
-                        //             ).marginOnly(bottom: 14.h),
-                        //           ),
-                        //         ],
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ).marginOnly(bottom: 20.h),
+                        Container(
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                color:
+                                    AcnooAppColors.kPrimary.withOpacity(0.15),
+                                strokeAlign: BorderSide.strokeAlignOutside),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: ExpansionWidget(
+                            titleBuilder: (animationValue, easeInValue,
+                                    isExpanded, toggleFunction) =>
+                                InkWell(
+                              onTap: () => toggleFunction(animated: true),
+                              child: Container(
+                                padding: REdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
+                                ),
+                                width: double.maxFinite,
+                                decoration: BoxDecoration(
+                                  color:
+                                      AcnooAppColors.kPrimary.withOpacity(0.15),
+                                ),
+                                child: Text(
+                                  'Do you want to add variation for this product?',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w500,
+                                    color: AcnooAppColors.kPrimary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            content: Padding(
+                              padding: REdgeInsets.fromLTRB(16, 12, 16, 16),
+                              child: Column(
+                                children: [
+                                  //Title
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Variation Wise Stock',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 14.spMax,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {},
+                                        child: Icon(
+                                          Icons.add_circle_outline,
+                                          color: AcnooAppColors.kParagraphColor,
+                                        ),
+                                      )
+                                    ],
+                                  ).marginOnly(bottom: 14.h),
+
+                                  ...List.generate(
+                                    controller.variations.length,
+                                    (index) => CustomVariationFields(),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ).marginOnly(bottom: 20.h),
 
                         //Brand & Model Name
                         Visibility(

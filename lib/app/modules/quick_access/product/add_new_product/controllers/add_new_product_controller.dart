@@ -1,12 +1,14 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import 'package:electronics_pos/app/data/products/category/categories_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
@@ -143,6 +145,8 @@ class AddNewProductController extends GetxController
   final TextEditingController wholeSalePriceController =
       TextEditingController();
 
+  final TextEditingController variationQtyController = TextEditingController();
+
   //-----------Selected Options-----------//
   int? selectedCategory;
   int? selectedBrand;
@@ -164,6 +168,17 @@ class AddNewProductController extends GetxController
   }
 
   String? selectedDiscountType;
+  RxList<CustomVariation> variations = <CustomVariation>[].obs;
+  void handleAddingVariation(
+      {int? colorID, int? sizeID, required String quantity}) {
+    if (colorID == null && quantity.isEmpty ||
+        sizeID == null && quantity.isEmpty) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'Color or Size with Quantity is required',
+      );
+    }
+  }
 
   //-----------Selected Options-----------//
 
@@ -232,4 +247,9 @@ class AddNewProductController extends GetxController
   }
 }
 
-class AddNewProductValidator {}
+class CustomVariation {
+  final int? colorID;
+  final int? sizeID;
+  final int quantity;
+  CustomVariation({this.colorID, this.sizeID, required this.quantity});
+}
