@@ -38,6 +38,9 @@ class _ProductRepository {
           'Accept': 'application/json',
           'Authorization': 'Bearer $token',
         },
+      ).timeout(
+        Duration(seconds: 20),
+        onTimeout: () => http.Response('Connection timeout', 408),
       );
 
       print(response.body);
@@ -55,27 +58,49 @@ class _ProductRepository {
     }
   }
 
+  Future<Map<String, dynamic>?> addModel(
+      {required String brandID, required String modelName}) async {
+    try {
+      http.Response response = await http.post(
+        Uri.parse(_apiConf.baseUrl + '/pmodel'),
+        body: {
+          "brand_id": brandID,
+          "name": modelName,
+        },
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": jsonDecode(response.body),
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
+    }
+  }
+
   Future<Map<String, dynamic>?> addProduct({
-    required int product_category_id,
-    required int brand_id,
-    required int p_model_id,
-    required int unit_id,
-    required int warehouse_id,
-    required String name,
-    required List<String> serial_no,
-    required String sku_code,
-    required int quantity,
-    required int low_quantity,
-    required double purchase_price,
-    required double sale_price,
-    required double dealer_price,
-    required double wholesale_price,
-    required String date,
-    required String discount_type,
-    required double discount,
-    required String warranty,
-    required String manufacturer,
-    required String capacity,
+    required String productName,
+    required String productCategoryID,
+    String? brandID,
+    String? pModelID,
+    String? unitID,
+    String? warehouseID,
+    List<String>? serialNo,
+    String? skuCode,
+    String? quantity,
+    String? freeQuantity,
+    String? lowQuantity,
+    String? purchasePrice,
+    String? salePrice,
+    String? dealerPrice,
+    String? wholesalePrice,
+    String? discountType,
+    String? discount,
+    String? warranty,
+    String? manufacturer,
+    String? capacity,
     List<File?>? images,
   }) async {
     String token = await _getJWT();
@@ -85,28 +110,39 @@ class _ProductRepository {
       Uri.parse(_apiConf.baseUrl + _apiConf.productList),
     );
 
-    //Add Fields to request
-    request.fields["product_category_id"] = "$product_category_id";
-    request.fields["brand_id"] = "$brand_id";
-    request.fields["p_model_id"] = "$p_model_id";
-    request.fields["unit_id"] = "$unit_id";
-    request.fields["warehouse_id"] = "$warehouse_id";
-    request.fields["name"] = "$name";
-    request.fields["serial_no"] = serial_no.join(',');
-    request.fields["sku_code"] = "$sku_code";
-    request.fields["quantity"] = "$quantity";
-    request.fields["low_quantity"] = "$low_quantity";
-    request.fields["purchase_price"] = "$purchase_price";
-    request.fields["sale_price"] = "$sale_price";
-    request.fields["dealer_price"] = "$dealer_price";
-    request.fields["wholesale_price"] = "$wholesale_price";
-    request.fields["date"] = "$date";
-    request.fields["discount_type"] = "$discount_type";
-    request.fields["discount"] = "$discount";
-    request.fields["warranty"] = "$warranty";
-    request.fields["manufacturer"] = "$manufacturer";
-    request.fields["capacity"] = "$capacity";
+    request.fields['name'] = productName;
+    request.fields['product_category_id'] = productCategoryID;
 
+    //Optional TextFields
+    Map<String, String?> optionalFields = {
+      "brand_id": brandID,
+      "p_model_id": pModelID,
+      "unit_id": unitID,
+      "warehouse_id": warehouseID,
+      "serial_no": serialNo?.join(','),
+      "sku_code": skuCode,
+      "quantity": quantity,
+      "free_quantity": freeQuantity,
+      "low_quantity": lowQuantity,
+      "purchase_price": purchasePrice,
+      "sale_price": salePrice,
+      "dealer_price": dealerPrice,
+      "wholesale_price": wholesalePrice,
+      "discount_type": discountType,
+      "discount": discount,
+      "warranty": warranty,
+      "manufacturer": manufacturer,
+      "capacity": capacity,
+    };
+
+    optionalFields.forEach((key, value) {
+      if (value != null) {
+        request.fields[key] = value;
+        print('$key : $value');
+      }
+    });
+
+    //Product Image fields
     if (images != null && images.isNotEmpty) {
       for (int i = 0; i < images.length; i++) {
         File image = images[i]!;
@@ -115,7 +151,6 @@ class _ProductRepository {
           File(image.path).path,
         );
 
-        // Add the MultipartFile to the request
         request.files.add(productImages);
       }
     }
@@ -129,7 +164,18 @@ class _ProductRepository {
     );
 
     try {
-      var response = await http.Response.fromStream(await request.send());
+      var response =
+          await http.Response.fromStream(await request.send()).timeout(
+        Duration(seconds: 30),
+        onTimeout: () => http.Response(
+            jsonEncode(
+              {
+                "message": {"message": "Request Timeout"}
+              },
+            ),
+            408),
+      );
+      print(response.body);
 
       return {
         "statusCode": response.statusCode,

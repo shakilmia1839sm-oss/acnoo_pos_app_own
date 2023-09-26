@@ -25,6 +25,7 @@ class PricingTab extends StatelessWidget {
               children: [
                 TextFormField(
                   controller: controller.purchasePriceController,
+                  keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Purchase Price',
                     hintText: 'Ex 30',
@@ -91,6 +92,7 @@ class PricingTab extends StatelessWidget {
               children: [
                 TextFormField(
                   controller: controller.salesPriceController,
+                  keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Sale Price',
                     hintText: 'Ex 30',
@@ -157,6 +159,7 @@ class PricingTab extends StatelessWidget {
               children: [
                 TextFormField(
                   controller: controller.discountSalesPriceController,
+                  keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Discount Sales Price',
                     hintText: 'Ex 30',
@@ -177,7 +180,7 @@ class PricingTab extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                'Percentage',
+                                controller.selectedDiscountType ?? 'Percentage',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 12.spMax,
                                   fontWeight: FontWeight.w500,
@@ -194,11 +197,15 @@ class PricingTab extends StatelessWidget {
                             value: 'Percentage',
                           ),
                           DropdownMenuItem(
-                            child: Text('Cash'),
-                            value: 'Cash',
+                            child: Text('Fixed'),
+                            value: 'Fixed',
                           ),
                         ],
-                        onChanged: (value) {},
+                        value: controller.selectedDiscountType ?? 'Percentage',
+                        onChanged: (value) {
+                          controller.selectedDiscountType = value;
+                          controller.update();
+                        },
                       ),
                     ),
                   ),
@@ -216,6 +223,7 @@ class PricingTab extends StatelessWidget {
               children: [
                 TextFormField(
                   controller: controller.dealerPriceController,
+                  keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Dealer Price',
                     hintText: 'Ex 30',
@@ -276,6 +284,13 @@ class PricingTab extends StatelessWidget {
 
           //Add Wholesale Price
           InkWell(
+            onTap: () {
+              controller.drawerSettings['Items Price']!['Wholesale Price']!
+                      .value =
+                  !controller
+                      .drawerSettings['Items Price']!['Wholesale Price']!.value;
+              controller.update();
+            },
             child: Row(
               children: [
                 Icon(
@@ -306,6 +321,73 @@ class PricingTab extends StatelessWidget {
             ),
           ),
           RSizedBox(height: 20),
+
+          //Whole sales Price
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Price']!['Wholesale Price']!.value,
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: controller.wholeSalePriceController,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: 'Wholesale Price',
+                    hintText: 'Ex 30',
+                    suffixIcon: controller
+                            .drawerSettings['Taxes & Discount']![
+                                'Wholesale Price Tax']!
+                            .value
+                        ? Container(
+                            margin: REdgeInsets.all(8),
+                            width: 136.w,
+                            child: DropdownButton2(
+                              underline: SizedBox(),
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  color: AcnooAppColors.kParagraphColor),
+                              customButton: Container(
+                                padding: REdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: AcnooAppColors.k03.withOpacity(0.10),
+                                ),
+                                alignment: Alignment.center,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'Without Tax',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontSize: 12.spMax,
+                                        fontWeight: FontWeight.w500,
+                                        color: AcnooAppColors.kParagraphColor,
+                                      ),
+                                    ),
+                                    Icon(UniconsLine.angle_down)
+                                  ],
+                                ),
+                              ),
+                              items: [
+                                DropdownMenuItem(
+                                  child: Text('With Tax'),
+                                  value: 'With Tax',
+                                ),
+                                DropdownMenuItem(
+                                  child: Text('Without Tax'),
+                                  value: 'Without Tax',
+                                ),
+                              ],
+                              onChanged: (value) {},
+                            ),
+                          )
+                        : null,
+                  ),
+                ),
+                RSizedBox(height: 20),
+              ],
+            ),
+          ),
 
           //Tax Rate
           Visibility(

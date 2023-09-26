@@ -7,7 +7,6 @@ import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
@@ -135,7 +134,6 @@ class AddNewProductController extends GetxController
   final TextEditingController serialNumberController = TextEditingController();
   final TextEditingController expireDateController = TextEditingController();
   final TextEditingController manufactureController = TextEditingController();
-  final TextEditingController capacityController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController purchasePriceController = TextEditingController();
   final TextEditingController salesPriceController = TextEditingController();
@@ -155,8 +153,8 @@ class AddNewProductController extends GetxController
   bool handleAddSerialNumber(String value) {
     if (value.isNotEmpty) {
       if (serialNumbers.length <= 50) {
-        if (!serialNumbers.contains(value)) {
-          serialNumbers.add(value);
+        if (!serialNumbers.contains(value.trim())) {
+          serialNumbers.add(value.trim());
           return true;
         }
       }
@@ -165,61 +163,61 @@ class AddNewProductController extends GetxController
     return false;
   }
 
+  String? selectedDiscountType;
+
+  //-----------Selected Options-----------//
+
   Future<void> handleAddProduct({Widget? loadingWidget}) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (hasConnection) {
-      await Get.showOverlay(
-        asyncFunction: () async {
-          Map<String, dynamic>? result = await productRepo.addProduct(
-            product_category_id: selectedCategory ?? 0,
-            brand_id: selectedBrand ?? 0,
-            p_model_id: 1,
-            unit_id: selectedUnit ?? 0,
-            warehouse_id: selectedWarehouse ?? 0,
-            name: productNameController.text,
-            serial_no: serialNumbers,
-            sku_code: articleCodeController.text,
-            quantity: int.parse(productQtyController.text),
-            low_quantity: int.parse(
-              lowStockController.text.isEmpty ? '0' : lowStockController.text,
-            ),
-            purchase_price: double.parse(purchasePriceController.text),
-            sale_price: double.parse(salesPriceController.text),
-            dealer_price: double.parse(dealerPriceController.text),
-            wholesale_price: double.parse(wholeSalePriceController.text.isEmpty
-                ? '0'
-                : wholeSalePriceController.text),
-            date: DateFormat("dd/MM/yyyy").format(DateTime.now()),
-            discount_type: 'Fixed',
-            discount: double.parse(discountSalesPriceController.text),
-            warranty: selectedWarranty ?? '',
-            manufacturer: manufactureController.text,
-            capacity: capacityController.text,
-            // ignore: invalid_use_of_protected_member
-            images: productImages.value,
-          );
 
-          if (result != null) {
-            if (result['statusCode'] != 201) {
-              showScaffoldToast(
-                context: Get.context!,
-                message: result['message']['message'],
-              );
-            } else {
-              await productRepo.updateProductList().then(
-                    (value) => Get.back(),
-                  );
-            }
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
+    if (!hasConnection) {
       showScaffoldToast(
         context: Get.context!,
         message: 'No internet connection!',
       );
+      return;
     }
+    await Get.showOverlay(
+      asyncFunction: () async {
+        Map<String, dynamic>? result = await productRepo.addProduct(
+          productName: productNameController.text,
+          productCategoryID: selectedCategory!.toString(),
+          brandID: selectedBrand?.toString(),
+          pModelID: modelNameController.text,
+          unitID: selectedUnit?.toString(),
+          warehouseID: selectedWarehouse?.toString(),
+          // ignore: invalid_use_of_protected_member
+          serialNo: serialNumbers.value.isNotEmpty ? serialNumbers.value : null,
+          skuCode: articleCodeController.text,
+          quantity: productQtyController.text,
+          freeQuantity: freeQtyController.text,
+          lowQuantity: lowStockController.text,
+          purchasePrice: purchasePriceController.text,
+          salePrice: salesPriceController.text,
+          dealerPrice: dealerPriceController.text,
+          wholesalePrice: wholeSalePriceController.text,
+          discountType: selectedDiscountType,
+          discount: discountSalesPriceController.text,
+          warranty: selectedWarranty,
+          manufacturer: manufactureController.text,
+          capacity: productCapacityController.text,
+          // ignore: invalid_use_of_protected_member
+          images: productImages.value,
+        );
+
+        if (result != null) {
+          if (result['statusCode'] != 201) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result['message']!['message'],
+            );
+          } else {
+            await productRepo.updateProductList().then((value) => Get.back());
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
   }
 
   @override

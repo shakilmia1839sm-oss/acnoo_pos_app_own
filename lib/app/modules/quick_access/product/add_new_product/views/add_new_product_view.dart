@@ -661,12 +661,6 @@ class AddNewProductView extends StatelessWidget {
                                         labelText: 'Article Code*',
                                         hintText: 'Enter Code',
                                       ),
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return "Please Enter Article Code";
-                                        }
-                                        return null;
-                                      },
                                     ),
                                   ),
                                   RSizedBox(width: 14),
@@ -797,6 +791,7 @@ class AddNewProductView extends StatelessWidget {
                                   .drawerSettings['Items Section']!['Brand']!
                                   .value,
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Visibility(
                                 visible: controller
@@ -824,8 +819,8 @@ class AddNewProductView extends StatelessWidget {
                                           : 366.w,
                                       maxHeight: 300.h,
                                       decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(6)),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
                                     ),
                                     items: [
                                       //First Item
@@ -916,6 +911,13 @@ class AddNewProductView extends StatelessWidget {
                                       labelText: 'Model Name',
                                       hintText: 'Enter model',
                                     ),
+                                    validator: (value) {
+                                      if (value != null &&
+                                          controller.selectedBrand == null) {
+                                        return "Please select brand first.";
+                                      }
+                                      return null;
+                                    },
                                   ),
                                 ),
                               ),
@@ -1106,7 +1108,10 @@ class AddNewProductView extends StatelessWidget {
                                           ),
                                         )
                                         .toList(),
-                                    onChanged: (value) {},
+                                    onChanged: (value) {
+                                      controller.selectedWarranty = value;
+                                      controller.update();
+                                    },
                                   ),
                                 ),
                               ),

@@ -441,7 +441,9 @@ class QtySerialPopup extends StatelessWidget {
                           ),
                         ),
                         validator: (value) {
-                          if (controller.serialNumbers.contains(value)) {
+                          if (controller.serialNumbers.contains(
+                            value?.trim(),
+                          )) {
                             return "Serial No. exists";
                           } else if (controller.serialNumbers.length >= 50) {
                             return "Maximum number reached";
