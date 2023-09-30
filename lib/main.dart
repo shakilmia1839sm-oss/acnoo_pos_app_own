@@ -14,6 +14,7 @@ void main() async {
   // final GetStorage box = GetStorage();
 
   // bool isDarkMode = box.read('isDarkMode') ?? false;
+  //Test
   runApp(
     ScreenUtilInit(
       builder: (context, child) => ThemeProvider(
