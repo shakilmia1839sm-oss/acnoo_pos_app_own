@@ -1,6 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
+import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
+import 'package:electronics_pos/app/data/products/products/products_model.dart';
+import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -18,22 +21,55 @@ class AddNewProductController extends GetxController
     with GetTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
+  void addToList() {
+    dataList.add(CustomVariation(quantity: 0, colorID: 0, sizeID: 0));
+    update();
+  }
+
+  List<CustomVariation> dataList = [
+    CustomVariation(quantity: 0),
+  ];
+
+  bool isEditMode = false;
+  Product? editProductValue;
+
+  Future<void> checkIfEditMode(bool mode) async {
+    if (mode) {
+      // If in edit mode, try to get the value associated with the key
+      var argumentValue = Get.arguments?["editProductValue"];
+
+      // Check if the argumentValue is not null and is of type Product
+      if (argumentValue != null && argumentValue is Product) {
+        editProductValue = argumentValue;
+        productNameController.text = editProductValue?.name ?? '';
+        selectedCategory = editProductValue?.productCategoryId;
+      }
+    }
+  }
+
   //----------API Data Repo---------//
   final productRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
   final brandRepo = BrandRepositorySingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
+  final productColorRepo = ProductColorRepoSingleton.instance;
+  final productSizeRepo = ProductSizesRepoSingleton.instance;
 
   //Fetch Data From Repo
   RxBool isLoading = false.obs;
   Future<void> fetchRepoData() async {
     isLoading(true);
-    bool isComplete = await categoryRepo.getCategoryList() &&
-        await brandRepo.getBrandList() &&
-        await unitRepo.getUnitList() &&
-        await warehouseRepo.getWarehouseList();
+    bool isComplete = await categoryRepo.getCategoryList();
     isComplete ? isLoading(false) : isLoading(true);
+    update();
+
+    await brandRepo.getBrandList() &&
+        await unitRepo.getUnitList() &&
+        await warehouseRepo.getWarehouseList() &&
+        await productColorRepo.getColorList() &&
+        await productSizeRepo.getSizeList();
+
     update();
   }
 
@@ -144,7 +180,6 @@ class AddNewProductController extends GetxController
   final TextEditingController dealerPriceController = TextEditingController();
   final TextEditingController wholeSalePriceController =
       TextEditingController();
-
   final TextEditingController variationQtyController = TextEditingController();
 
   //-----------Selected Options-----------//
@@ -216,6 +251,7 @@ class AddNewProductController extends GetxController
           warranty: selectedWarranty,
           manufacturer: manufactureController.text,
           capacity: productCapacityController.text,
+          variations: dataList,
           // ignore: invalid_use_of_protected_member
           images: productImages.value,
         );
@@ -241,15 +277,17 @@ class AddNewProductController extends GetxController
     tabController.addListener(() => update());
     selectedBarcodeScannerType.value = barcodeScannerType.first;
 
+    isEditMode = Get.arguments['isEditMode'] ?? false;
+
     await fetchRepoData();
 
     super.onInit();
   }
+
+  @override
+  void onReady() async {
+    await checkIfEditMode(isEditMode).then((value) => update());
+    super.onReady();
+  }
 }
 
-class CustomVariation {
-  final int? colorID;
-  final int? sizeID;
-  final int quantity;
-  CustomVariation({this.colorID, this.sizeID, required this.quantity});
-}

@@ -264,3 +264,11 @@ class Unit {
         "updated_at": updatedAt?.toIso8601String(),
       };
 }
+
+
+class CustomVariation {
+  int? colorID;
+  int? sizeID;
+  int quantity;
+  CustomVariation({this.colorID, this.sizeID, required this.quantity});
+}

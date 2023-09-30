@@ -39,7 +39,11 @@ class ProductListView extends GetView<ProductListController> {
           padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
-            onPressed: () async => await Get.toNamed('/add-new-product')!.then(
+            onPressed: () async => await Get.toNamed(
+              '/add-new-product',
+              arguments: {"isEditMode": false},
+            )!
+                .then(
               (value) => controller.update(),
             ),
             style: AcnooButtonStyle.kPrimaryTextButton,
@@ -110,9 +114,12 @@ class ProductListView extends GetView<ProductListController> {
                       padding: REdgeInsets.only(
                           top: index == 0 ? 16 : 0, bottom: 16),
                       child: ProductCard(
-                        onTap: () => Get.toNamed(
+                        onTap: () async => await Get.toNamed(
                           '/product-details',
                           arguments: {"product": product},
+                        )!
+                            .then(
+                          (value) => controller.update(),
                         ),
                         productName: product.name ?? '',
                         articleCode: product.skuCode,

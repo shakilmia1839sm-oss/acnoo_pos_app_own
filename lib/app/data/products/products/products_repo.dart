@@ -101,6 +101,7 @@ class _ProductRepository {
     String? warranty,
     String? manufacturer,
     String? capacity,
+    List<CustomVariation>? variations,
     List<File?>? images,
   }) async {
     String token = await _getJWT();
@@ -141,6 +142,15 @@ class _ProductRepository {
         print('$key : $value');
       }
     });
+
+    //Variation Fields
+    // if (variations != null) {
+    //   for (int i = 0; i < variations.length; i++) {
+    //     request.fields["variation[$i][color_id]"] = variations[i].colorID.toString();
+    //     request.fields["variation[$i][size_id]"] = variations[i].sizeID.toString();
+    //     request.fields["variation[$i][quantity]"] = variations[i].quantity.toString();
+    //   }
+    // }
 
     //Product Image fields
     if (images != null && images.isNotEmpty) {
@@ -186,6 +196,25 @@ class _ProductRepository {
         "statusCode": -1,
         "message": e.message,
       };
+    }
+  }
+
+  Future<void> deleteProduct(int productID) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.delete(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productList + '/$productID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      updateProductList();
+
+      print(response.body);
+    } catch (e) {
+      print(e);
     }
   }
 }

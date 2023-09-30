@@ -21,7 +21,11 @@ class ProductDetailsView extends StatelessWidget {
           title: Text('Product Details'),
           actions: [
             IconButton(
-              onPressed: () {},
+              onPressed: () async =>
+                  await Get.toNamed('/add-new-product', arguments: {
+                "isEditMode": true,
+                "editProductValue": controller.product,
+              }),
               icon: Icon(IconlyBold.edit),
             ),
             IconButton(
@@ -29,6 +33,13 @@ class ProductDetailsView extends StatelessWidget {
                 ShowRemoveAlert(
                   msg: 'Are you sure you want to delete this product?',
                   onCancel: () => Get.close(1),
+                  onYes: () async {
+                    await controller
+                        .deleteProduct(controller.product!.id!)
+                        .then(
+                          (value) => Get.close(2),
+                        );
+                  },
                 ),
               ),
               icon: Icon(IconlyBold.delete),

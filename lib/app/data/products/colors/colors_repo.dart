@@ -1,0 +1,67 @@
+import 'dart:convert';
+
+import 'package:electronics_pos/app/data/products/colors/colors_model.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../../services/api_services/api_const.dart';
+
+class _ProductColorsRepository {
+ final GetStorage _box = GetStorage();
+  final _apiConf = AcnooAppApi();
+
+  List<ProductColor> productColor= <ProductColor>[];
+
+  Future<String> _getJWT() async => await _box.read('jwt');
+
+
+ Future<bool> getColorList() async {
+    bool loadingComplete = true;
+    if (productColor.isEmpty) {
+      loadingComplete = false;
+      productColor = await fetchColors();
+      loadingComplete = true;
+    }
+    return loadingComplete;
+  }
+
+  Future<void> updateColorList() async {
+    productColor = await fetchColors();
+  }
+
+  Future<List<ProductColor>> fetchColors() async {
+    try {
+      String token = await _getJWT();
+      http.Response response = await http.get(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productColor),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      print(response.body);
+
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+
+        ColorsModel colorModel = ColorsModel.fromJson(responseData);
+        return colorModel.data.colors;
+      } else {
+        return [];
+      }
+    } catch (e) {
+      throw Exception("Error fetching brands: $e");
+    }
+  }
+
+}
+
+class ProductColorRepoSingleton {
+  static _ProductColorsRepository? _instance;
+
+  static _ProductColorsRepository get instance =>
+      _instance ??= _ProductColorsRepository();
+
+  static void clearInstance() => _instance = null;
+}
