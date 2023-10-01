@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/bindings/add_warehouse_binding.dart';
-import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/views/add_warehouse_view.dart';
+import '../modules/quick_access/product/product_size_list/modules/add_new_product_size/bindings/add_new_product_size_binding.dart';
+import '../modules/quick_access/product/product_size_list/modules/add_new_product_size/views/add_new_product_size_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
@@ -36,6 +36,8 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
+import '../modules/quick_access/product/product_size_list/bindings/product_size_list_binding.dart';
+import '../modules/quick_access/product/product_size_list/views/product_size_list_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -78,6 +80,10 @@ import '../modules/quick_access/product/category_list/bindings/category_list_bin
 import '../modules/quick_access/product/category_list/modules/add_category/bindings/add_category_binding.dart';
 import '../modules/quick_access/product/category_list/modules/add_category/views/add_category_view.dart';
 import '../modules/quick_access/product/category_list/views/category_list_view.dart';
+import '../modules/quick_access/product/product_color_list/bindings/product_color_list_binding.dart';
+import '../modules/quick_access/product/product_color_list/modules/add_new_product_color/bindings/add_new_product_color_binding.dart';
+import '../modules/quick_access/product/product_color_list/modules/add_new_product_color/views/add_new_product_color_view.dart';
+import '../modules/quick_access/product/product_color_list/views/product_color_list_view.dart';
 import '../modules/quick_access/product/product_details/bindings/product_details_binding.dart';
 import '../modules/quick_access/product/product_details/views/product_details_view.dart';
 import '../modules/quick_access/product/product_list/bindings/product_list_binding.dart';
@@ -87,6 +93,8 @@ import '../modules/quick_access/product/unit_list/modules/add_unit/bindings/add_
 import '../modules/quick_access/product/unit_list/modules/add_unit/views/add_unit_view.dart';
 import '../modules/quick_access/product/unit_list/views/unit_list_view.dart';
 import '../modules/quick_access/product/warehouse_list/bindings/warehouse_list_binding.dart';
+import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/bindings/add_warehouse_binding.dart';
+import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/views/add_warehouse_view.dart';
 import '../modules/quick_access/product/warehouse_list/views/warehouse_list_view.dart';
 import '../modules/quick_access/product_warranty/bindings/product_warranty_binding.dart';
 import '../modules/quick_access/product_warranty/views/product_warranty_view.dart';
@@ -694,6 +702,26 @@ class AppPages {
       name: _Paths.ADD_WAREHOUSE,
       page: () => const AddWarehouseView(),
       binding: AddWarehouseBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_COLOR_LIST,
+      page: () => const ProductColorListView(),
+      binding: ProductColorListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_PRODUCT_COLOR,
+      page: () => const AddNewProductColorView(),
+      binding: AddNewProductColorBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_PRODUCT_SIZE,
+      page: () => const AddNewProductSizeView(),
+      binding: AddNewProductSizeBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_SIZE_LIST,
+      page: () => const ProductSizeListView(),
+      binding: ProductSizeListBinding(),
     ),
   ];
 }

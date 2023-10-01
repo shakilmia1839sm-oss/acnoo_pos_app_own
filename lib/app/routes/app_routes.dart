@@ -100,6 +100,10 @@ abstract class Routes {
   static const OTP_VERIFICATION = _Paths.OTP_VERIFICATION;
   static const WAREHOUSE_LIST = _Paths.WAREHOUSE_LIST;
   static const ADD_WAREHOUSE = _Paths.ADD_WAREHOUSE;
+  static const PRODUCT_COLOR_LIST = _Paths.PRODUCT_COLOR_LIST;
+  static const ADD_NEW_PRODUCT_COLOR = _Paths.ADD_NEW_PRODUCT_COLOR;
+  static const PRODUCT_SIZE_LIST = _Paths.PRODUCT_SIZE_LIST;
+  static const ADD_NEW_PRODUCT_SIZE = _Paths.ADD_NEW_PRODUCT_SIZE;
 }
 
 abstract class _Paths {
@@ -201,4 +205,8 @@ abstract class _Paths {
   static const OTP_VERIFICATION = '/otp-verification';
   static const WAREHOUSE_LIST = '/warehouse-list';
   static const ADD_WAREHOUSE = '/add-warehouse';
+  static const PRODUCT_COLOR_LIST = '/product-color-list';
+  static const ADD_NEW_PRODUCT_COLOR = '/add-new-product-color';
+  static const PRODUCT_SIZE_LIST = '/product-size-list';
+  static const ADD_NEW_PRODUCT_SIZE = '/add-new-product-size';
 }
