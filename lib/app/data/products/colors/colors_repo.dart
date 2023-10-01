@@ -7,15 +7,14 @@ import 'package:http/http.dart' as http;
 import '../../../../services/api_services/api_const.dart';
 
 class _ProductColorsRepository {
- final GetStorage _box = GetStorage();
+  final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
 
-  List<ProductColor> productColor= <ProductColor>[];
+  List<ProductColor> productColor = <ProductColor>[];
 
   Future<String> _getJWT() async => await _box.read('jwt');
 
-
- Future<bool> getColorList() async {
+  Future<bool> getColorList() async {
     bool loadingComplete = true;
     if (productColor.isEmpty) {
       loadingComplete = false;
@@ -55,6 +54,79 @@ class _ProductColorsRepository {
     }
   }
 
+  Future<void> deleteColor(int colorID) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.delete(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productColor + '/$colorID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      updateColorList();
+
+      print(response.body);
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<bool> createColor({
+    required String colorName,
+    String? hexCode,
+  }) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.post(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productColor),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": colorName,
+          "hex_code": hexCode,
+        },
+      );
+      if (response.statusCode == 201) {
+        return true;
+      } else {
+        return false;
+      }
+    } on http.ClientException catch (e) {
+      print(e.message);
+      return false;
+    }
+  }
+
+  Future<bool> editColor(
+      {required int colorID,
+      required String newColor,
+      String? newHexCode}) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.patch(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productColor + '/$colorID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": newColor,
+          "hex_code": newHexCode,
+        },
+      );
+      print(response.body);
+      if (response.statusCode == 426) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {}
+    return false;
+  }
 }
 
 class ProductColorRepoSingleton {
