@@ -6,7 +6,7 @@ class ProductColorListController extends GetxController {
   final productColorRepo = ProductColorRepoSingleton.instance;
   RxBool isLoading = false.obs;
 
-  Future<void> getBrands() async {
+  Future<void> getColors() async {
     isLoading(true);
     bool complete = await productColorRepo.getColorList();
     complete ? isLoading(false) : isLoading(true);
@@ -29,5 +29,11 @@ class ProductColorListController extends GetxController {
     ).then(
       (value) => update(),
     );
+  }
+
+  @override
+  void onInit() async {
+    await getColors();
+    super.onInit();
   }
 }
