@@ -29,8 +29,12 @@ class CustomVariationFields extends StatelessWidget {
               selectedItemBuilder: (context) => List.generate(
                 controller.productColorRepo.productColor.length,
                 (index) => DropdownMenuItem(
-                  child: Text(
-                    controller.productColorRepo.productColor[index].name,
+                  child: RSizedBox(
+                    width: 60,
+                    child: Text(
+                      controller.productColorRepo.productColor[index].name,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   value: controller.productColorRepo.productColor[index].id,
                 ),
