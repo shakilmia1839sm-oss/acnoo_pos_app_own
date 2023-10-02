@@ -115,7 +115,7 @@ class ProductColorListView extends StatelessWidget {
                                             'Are you sure you want to remove this brand?',
                                         onCancel: () => Get.close(1),
                                         onYes: () {
-                                          controller.deleteBrand(
+                                          controller.deleteColor(
                                             controller.productColorRepo
                                                 .productColor[index].id,
                                           );

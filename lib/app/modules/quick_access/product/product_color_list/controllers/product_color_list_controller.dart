@@ -12,7 +12,7 @@ class ProductColorListController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
-  Future<void> deleteBrand(int colorID) async {
+  Future<void> deleteColor(int colorID) async {
     await Get.showOverlay(
       asyncFunction: () async {
         try {
