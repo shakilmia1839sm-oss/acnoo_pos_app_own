@@ -53,8 +53,73 @@ class _ProductSizesRepository {
       throw Exception("Error fetching brands: $e");
     }
   }
-}
 
+  Future<void> deleteSize(int sizeID) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.delete(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productSize + '/$sizeID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      updateSizeList();
+
+      print(response.body);
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<bool> createSize({required String sizeName}) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.post(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productSize),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": sizeName,
+        },
+      );
+      if (response.statusCode == 201) {
+        return true;
+      } else {
+        return false;
+      }
+    } on http.ClientException catch (e) {
+      print(e.message);
+      return false;
+    }
+  }
+
+  Future<bool> editSize({required int sizeID, required String newSize}) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.patch(
+        Uri.parse(_apiConf.baseUrl + _apiConf.productSize + '/$sizeID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          "name": newSize,
+        },
+      );
+      print(response.body);
+      if (response.statusCode == 426) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {}
+    return false;
+  }
+}
 
 class ProductSizesRepoSingleton {
   static _ProductSizesRepository? _instance;
