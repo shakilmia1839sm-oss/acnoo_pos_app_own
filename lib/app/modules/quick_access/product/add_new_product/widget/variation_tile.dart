@@ -17,23 +17,30 @@ class CustomVariationFields extends StatelessWidget {
       init: AddNewProductController(),
       builder: (controller) => Row(
         children: [
+          //Color Dropdown
           Expanded(
             flex: 5,
             child: DropdownButtonFormField2(
               buttonStyleData: ButtonStyleData(width: 100.w),
               decoration: InputDecoration(
                 labelText: "Color",
-              ),dropdownStyleData: DropdownStyleData(maxHeight: 300.h),
+              ),
+              dropdownStyleData: DropdownStyleData(maxHeight: 300.h),
               selectedItemBuilder: (context) => List.generate(
                 controller.productColorRepo.productColor.length,
                 (index) => DropdownMenuItem(
                   child: Text(
-                      controller.productColorRepo.productColor[index].name),
+                    controller.productColorRepo.productColor[index].name,
+                  ),
                   value: controller.productColorRepo.productColor[index].id,
                 ),
-              ),
+              )..insert(
+                  0,
+                  DropdownMenuItem(child: Text('None'), value: null),
+                ),
               items: [
                 DropdownMenuItem(
+                  value: null,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -43,7 +50,10 @@ class CustomVariationFields extends StatelessWidget {
                             .copyWith(fontSize: 14.spMax),
                       ),
                       InkWell(
-                        onTap: () => print('goto add color page'),
+                        onTap: () async =>
+                            await Get.offNamed('/product-color-list')!.then(
+                          (value) => controller.update(),
+                        ),
                         child: Text(
                           '+ Add',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -60,14 +70,18 @@ class CustomVariationFields extends StatelessWidget {
                   (index) => DropdownMenuItem(
                     child: Text(
                         controller.productColorRepo.productColor[index].name),
-                    value: controller.productColorRepo.productColor[index].id,
+                    value: controller.productColorRepo.productColor[index].name,
                   ),
                 )
               ],
-              onChanged: (value) {},
+              onChanged: (value) {
+                print(value);
+              },
             ),
           ),
           RSizedBox(width: 6),
+
+          //Size Dropdown
           Expanded(
             flex: 5,
             child: DropdownButtonFormField2(
@@ -83,7 +97,13 @@ class CustomVariationFields extends StatelessWidget {
                       Text(controller.productSizeRepo.productSizes[index].name),
                   value: controller.productSizeRepo.productSizes[index].id,
                 ),
-              ),
+              )..insert(
+                  0,
+                  DropdownMenuItem(
+                    child: Text("None"),
+                    value: null,
+                  ),
+                ),
               items: [
                 DropdownMenuItem(
                   child: Row(
