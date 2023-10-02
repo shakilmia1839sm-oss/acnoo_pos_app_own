@@ -119,7 +119,10 @@ class CustomVariationFields extends StatelessWidget {
                             .copyWith(fontSize: 14.spMax),
                       ),
                       InkWell(
-                        onTap: () => print('goto add size page'),
+                        onTap: () async =>
+                            await Get.offNamed('/product-size-list')!.then(
+                          (value) => controller.update(),
+                        ),
                         child: Text(
                           '+ Add',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -144,6 +147,8 @@ class CustomVariationFields extends StatelessWidget {
             ),
           ),
           RSizedBox(width: 6),
+
+          //Quantity TextField
           Expanded(
             flex: 3,
             child: TextFormField(
@@ -156,6 +161,8 @@ class CustomVariationFields extends StatelessWidget {
             ),
           ),
           RSizedBox(width: 6),
+
+          //Add / Delete Button
           InkWell(
             onTap: () {
               controller.dataList.removeAt(index);
