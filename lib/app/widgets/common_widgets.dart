@@ -1,4 +1,5 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
-import '../data/customer_demo.dart';
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';
 
@@ -672,29 +672,29 @@ class BuildToggleRow extends StatelessWidget {
 
 //Customer Tile
 class CustomerTile extends StatelessWidget {
-  const CustomerTile({Key? key, required this.customer, this.onTap})
+  const CustomerTile({Key? key, required this.party, this.onTap})
       : super(key: key);
 
-  final AcnooDemoCustomer customer;
+  final Party party;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
-      leading: AcnooInitialsAvatar(fullName: customer.fullName),
+      leading: AcnooInitialsAvatar(fullName: party.name),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            customer.fullName,
+            party.name,
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 16.sp,
               color: Color(0xff22215B),
             ),
           ),
           Text(
-            customer.balance!.toString(),
+            party.balance.toString(),
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 16.sp,
               color: Color(0xff22215B),
@@ -706,23 +706,40 @@ class CustomerTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            customer.role,
+            _getPartyTypeText(party.partyType),
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 12.spMax,
-              color: _getRoleColor(customer.role),
+              color: _getRoleColor(_getPartyTypeText(party.partyType)),
             ),
           ),
           Text(
-            _getBalanceStatus(customer.balance!),
+            party.balanceInfo?.openingBalanceType ?? "Paid",
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 12.spMax,
-              color: _getBalanceColor(customer.balance!),
+              color: _getBalanceColor(
+                party.balanceInfo?.openingBalanceType ?? 'Paid',
+              ),
             ),
           ),
         ],
       ),
       trailing: Icon(UniconsLine.angle_right),
     );
+  }
+
+  String _getPartyTypeText(String partyType) {
+    switch (partyType) {
+      case "1":
+        return "Supplier";
+      case "2":
+        return "Dealer";
+      case "3":
+        return "Retailer";
+      case "4":
+        return "Wholesaler";
+      default:
+        return '';
+    }
   }
 
   Color _getRoleColor(String role) {
@@ -732,16 +749,14 @@ class CustomerTile extends StatelessWidget {
     return AcnooAppColors.k07;
   }
 
-  Color _getBalanceColor(double balance) {
-    if (balance < 700) return AcnooAppColors.k05;
-    if (balance >= 700 && balance <= 1000) return AcnooAppColors.k09;
-    return AcnooAppColors.k09;
-  }
-
-  String _getBalanceStatus(double balance) {
-    if (balance < 700) return 'Due';
-    if (balance >= 700 && balance <= 1000) return 'Paid';
-    return 'Advanced';
+  Color _getBalanceColor(String status) {
+    if (status == "Due") {
+      return AcnooAppColors.k06;
+    } else if (status == "Advance") {
+      return AcnooAppColors.k07;
+    } else {
+      return AcnooAppColors.k09;
+    }
   }
 }
 

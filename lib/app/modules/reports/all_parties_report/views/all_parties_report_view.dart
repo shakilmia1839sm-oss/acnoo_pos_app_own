@@ -287,15 +287,16 @@ class AllPartiesReportView extends GetView<AllPartiesReportController> {
         ),
         child: ListView.builder(
           itemCount: controller.customerList.length,
-          itemBuilder: (context, index) => CustomerTile(
-            onTap: () => Get.toNamed(
-              '/ledger-details',
-              arguments: {
-                'customer': controller.customerList[index],
-              },
-            ),
-            customer: controller.customerList[index],
-          ),
+          itemBuilder: (context, index) => SizedBox(),
+          //  CustomerTile(
+          //   onTap: () => Get.toNamed(
+          //     '/ledger-details',
+          //     arguments: {
+          //       'customer': controller.customerList[index],
+          //     },
+          //   ),
+          //   customer: controller.customerList[index],
+          // ),
         ),
       ),
     );

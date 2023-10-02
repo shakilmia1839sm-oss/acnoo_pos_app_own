@@ -1,44 +1,32 @@
+import 'package:electronics_pos/app/data/business/parties/parties_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../data/customer_demo.dart';
 
 class PartiesListController extends GetxController
     with GetSingleTickerProviderStateMixin {
-  final RxList<AcnooDemoCustomer> customerList =
-      AcnooDemoCustomerList.demoCustomers.obs;
+  final partiesRepo = PartiesRepoSingleton.instance;
 
-  //Filter By Frequency
-  List<String> filterFrequency = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-  ];
-  RxString selectedFilterFrequency = ''.obs;
+  RxBool isLoading = false.obs;
+
+  Future<void> getParties() async {
+    isLoading(true);
+    bool complete = await partiesRepo.getPartiesList();
+    complete ? isLoading(false) : isLoading(true);
+  }
 
   late TabController tabController;
-  RxList<String> roleList = <String>[].obs;
-  void extractRoles() {
-    roleList.clear();
-    for (var customer in customerList) {
-      if (!roleList.contains(customer.role)) {
-        roleList.add(customer.role);
-      }
-    }
-  }
+  List<String> roleList = <String>[
+    "Supplier",
+    "Dealer",
+    "Retailer",
+    "Wholesaler",
+  ];
 
   @override
-  void onInit() {
-    super.onInit();
-    selectedFilterFrequency.value = filterFrequency.first;
-
-    extractRoles();
+  void onInit() async {
     tabController = TabController(length: roleList.length + 1, vsync: this);
-  }
 
-  @override
-  void onClose() {
-    super.onClose();
-    tabController.dispose();
+    await getParties().then((value) => update());
+    super.onInit();
   }
 }

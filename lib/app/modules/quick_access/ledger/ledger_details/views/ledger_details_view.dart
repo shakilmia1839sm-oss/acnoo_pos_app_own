@@ -11,7 +11,7 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/ledger_details_controller.dart';
 
-class LedgerDetailsView extends GetView<LedgerDetailsController> {
+class LedgerDetailsView extends StatelessWidget {
   const LedgerDetailsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
               children: [
                 AcnooInitialsAvatar(
                   size: 40.spMax,
-                  fullName: controller.customer.fullName,
+                  fullName: controller.party.name,
                   backgroundColor: AcnooAppColors.kWhite,
                   textColor: AcnooAppColors.kPrimary,
                 ),
@@ -32,11 +32,15 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      controller.customer.fullName,
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 18.spMax,
-                        fontWeight: FontWeight.w500,
+                    RSizedBox(
+                      width: 170,
+                      child: Text(
+                        controller.party.name,
+                        overflow: TextOverflow.ellipsis,
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 18.spMax,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                     Text(
@@ -203,7 +207,7 @@ class LedgerDetailsView extends GetView<LedgerDetailsController> {
             itemCount: 30,
             itemBuilder: (context, index) => TransactionInfoWidget(
               status: index % 2 != 0 ? 'Paid' : 'Unpaid',
-              customerName: controller.customer.fullName,
+              customerName: controller.party.name,
               dateTime: DateTime.now(),
               totalAmount: 2000,
               paidAmount: 1500,

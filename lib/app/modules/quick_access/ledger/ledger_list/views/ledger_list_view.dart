@@ -107,13 +107,14 @@ class LedgerListView extends GetView<LedgerListController> {
                         .toList();
                     return ListView.builder(
                       itemCount: filteredCustomers.length,
-                      itemBuilder: (context, index) => CustomerTile(
-                        onTap: () => Get.toNamed(
-                          '/ledger-details',
-                          arguments: {'customer': filteredCustomers[index]},
-                        ),
-                        customer: filteredCustomers[index],
-                      ),
+                      itemBuilder: (context, index) => SizedBox(),
+                      //  CustomerTile(
+                      //   onTap: () => Get.toNamed(
+                      //     '/ledger-details',
+                      //     arguments: {'customer': filteredCustomers[index]},
+                      //   ),
+                      //   customer: filteredCustomers[index],
+                      // ),
                     );
                   },
                 ).toList(),

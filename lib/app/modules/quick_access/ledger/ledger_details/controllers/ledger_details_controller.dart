@@ -1,14 +1,13 @@
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-
-import '../../../../../data/customer_demo.dart';
 
 class LedgerDetailsController extends GetxController {
   final TextEditingController fromDateController = TextEditingController();
   final TextEditingController toDateController = TextEditingController();
 
-  late AcnooDemoCustomer customer;
+  late Party party;
 
   List<String> filterByFrequency = [
     "Daily",
@@ -21,7 +20,7 @@ class LedgerDetailsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    customer = Get.arguments['customer'];
+    party = Get.arguments['party'];
     selectedFilterByFrequency.value = filterByFrequency.first;
 
     fromDateController.text = DateFormat('dd MMM yyyy')
