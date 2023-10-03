@@ -682,12 +682,12 @@ class CustomerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
-      leading: AcnooInitialsAvatar(fullName: party.name),
+      leading: AcnooInitialsAvatar(fullName: party.name ?? ''),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            party.name,
+            party.name ?? '',
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 16.sp,
               color: Color(0xff22215B),
@@ -706,10 +706,10 @@ class CustomerTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            _getPartyTypeText(party.partyType),
+            _getPartyTypeText(party.partyType ?? ''),
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 12.spMax,
-              color: _getRoleColor(_getPartyTypeText(party.partyType)),
+              color: _getRoleColor(_getPartyTypeText(party.partyType ?? '')),
             ),
           ),
           Text(

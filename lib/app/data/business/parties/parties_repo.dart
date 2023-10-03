@@ -49,7 +49,7 @@ class _PartiesRepository {
         var responseData = jsonDecode(response.body);
 
         PartiesModel partiesModel = PartiesModel.fromJson(responseData);
-        return partiesModel.data.parties.data;
+        return partiesModel.data?.parties?.data ?? [];
       } else {
         return [];
       }

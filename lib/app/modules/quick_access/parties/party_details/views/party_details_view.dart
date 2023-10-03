@@ -58,7 +58,7 @@ class PartyDetailsView extends StatelessWidget {
                       Align(
                         alignment: Alignment.center,
                         child: AcnooInitialsAvatar(
-                          fullName: controller.party.name,
+                          fullName: controller.party.name ?? '',
                           size: 100.spMax,
                         ),
                       ),
@@ -76,7 +76,7 @@ class PartyDetailsView extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              controller.party.phone,
+                              controller.party.phone ?? '',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 13.spMax,
                                   color: AcnooAppColors.k03),
@@ -186,9 +186,11 @@ class PartyDetailsView extends StatelessWidget {
                             .copyWith(fontWeight: FontWeight.w600),
                       ),
                       RSizedBox(height: 8),
-                      AcnooInfoRow(title: 'Name', value: controller.party.name),
                       AcnooInfoRow(
-                          title: 'Phone Number', value: controller.party.phone),
+                          title: 'Name', value: controller.party.name ?? ''),
+                      AcnooInfoRow(
+                          title: 'Phone Number',
+                          value: controller.party.phone ?? ''),
                       AcnooInfoRow(
                           title: 'Address',
                           value: controller.party.address ?? 'N/A'),

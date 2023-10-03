@@ -10,98 +10,155 @@ PartiesModel partiesModelFromJson(String str) =>
 String partiesModelToJson(PartiesModel data) => json.encode(data.toJson());
 
 class PartiesModel {
-  Data data;
+  Data? data;
 
   PartiesModel({
-    required this.data,
+    this.data,
   });
 
   factory PartiesModel.fromJson(Map<String, dynamic> json) => PartiesModel(
-        data: Data.fromJson(json["data"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "data": data.toJson(),
+        "data": data?.toJson(),
       };
 }
 
 class Data {
-  Parties parties;
+  Parties? parties;
 
   Data({
-    required this.parties,
+    this.parties,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        parties: Parties.fromJson(json["parties"]),
+        parties:
+            json["parties"] == null ? null : Parties.fromJson(json["parties"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "parties": parties.toJson(),
+        "parties": parties?.toJson(),
       };
 }
 
 class Parties {
-  List<Party> data;
+  int? currentPage;
+  List<Party>? data;
+  String? firstPageUrl;
+  int? from;
+  int? lastPage;
+  String? lastPageUrl;
+  List<Link>? links;
+  String? nextPageUrl;
+  String? path;
+  int? perPage;
+  dynamic prevPageUrl;
+  int? to;
+  int? total;
 
   Parties({
-    required this.data,
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
   });
 
   factory Parties.fromJson(Map<String, dynamic> json) => Parties(
-        data: List<Party>.from(json["data"].map((x) => Party.fromJson(x))),
+        currentPage: json["current_page"],
+        data: json["data"] == null
+            ? []
+            : List<Party>.from(json["data"]!.map((x) => Party.fromJson(x))),
+        firstPageUrl: json["first_page_url"],
+        from: json["from"],
+        lastPage: json["last_page"],
+        lastPageUrl: json["last_page_url"],
+        links: json["links"] == null
+            ? []
+            : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
+        nextPageUrl: json["next_page_url"],
+        path: json["path"],
+        perPage: json["per_page"],
+        prevPageUrl: json["prev_page_url"],
+        to: json["to"],
+        total: json["total"],
       );
 
   Map<String, dynamic> toJson() => {
-        "data": List<dynamic>.from(data.map((x) => x.toJson())),
+        "current_page": currentPage,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "first_page_url": firstPageUrl,
+        "from": from,
+        "last_page": lastPage,
+        "last_page_url": lastPageUrl,
+        "links": links == null
+            ? []
+            : List<dynamic>.from(links!.map((x) => x.toJson())),
+        "next_page_url": nextPageUrl,
+        "path": path,
+        "per_page": perPage,
+        "prev_page_url": prevPageUrl,
+        "to": to,
+        "total": total,
       };
 }
 
 class Party {
-  int id;
-  int businessId;
-  String name;
-  String email;
-  String phone;
-  String partyType;
+  int? id;
+  int? businessId;
+  String? name;
+  String? email;
+  String? phone;
+  String? partyType;
   String? address;
-  int balance;
-  int creditLimit;
+  int? balance;
+  int? creditLimit;
   BalanceInfo? balanceInfo;
   DateTime? date;
   dynamic image;
   String? nidPassportImage;
   List<Reference>? reference;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
-  int laravelThroughKey;
-  int totalAmount;
-  int totalPaid;
-  int totalDue;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  int? laravelThroughKey;
+  int? totalAmount;
+  int? totalPaid;
+  int? totalDue;
 
   Party({
-    required this.id,
-    required this.businessId,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.partyType,
-    required this.address,
-    required this.balance,
-    required this.creditLimit,
-    required this.balanceInfo,
-    required this.date,
-    required this.image,
-    required this.nidPassportImage,
-    required this.reference,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.laravelThroughKey,
-    required this.totalAmount,
-    required this.totalPaid,
-    required this.totalDue,
+    this.id,
+    this.businessId,
+    this.name,
+    this.email,
+    this.phone,
+    this.partyType,
+    this.address,
+    this.balance,
+    this.creditLimit,
+    this.balanceInfo,
+    this.date,
+    this.image,
+    this.nidPassportImage,
+    this.reference,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.laravelThroughKey,
+    this.totalAmount,
+    this.totalPaid,
+    this.totalDue,
   });
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
@@ -125,8 +182,12 @@ class Party {
             : List<Reference>.from(
                 json["reference"]!.map((x) => Reference.fromJson(x))),
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
         laravelThroughKey: json["laravel_through_key"],
         totalAmount: json["total-amount"],
         totalPaid: json["total-paid"],
@@ -151,8 +212,8 @@ class Party {
             ? []
             : List<dynamic>.from(reference!.map((x) => x.toJson())),
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
         "laravel_through_key": laravelThroughKey,
         "total-amount": totalAmount,
         "total-paid": totalPaid,
@@ -161,12 +222,12 @@ class Party {
 }
 
 class BalanceInfo {
-  String openingBalance;
-  String openingBalanceType;
+  String? openingBalance;
+  String? openingBalanceType;
 
   BalanceInfo({
-    required this.openingBalance,
-    required this.openingBalanceType,
+    this.openingBalance,
+    this.openingBalanceType,
   });
 
   factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
@@ -181,18 +242,18 @@ class BalanceInfo {
 }
 
 class Reference {
-  String name;
-  String phone;
-  String email;
-  String address;
+  String? name;
+  String? phone;
+  String? email;
+  String? address;
   String? nidPassImage;
 
   Reference({
-    required this.name,
-    required this.phone,
-    required this.email,
-    required this.address,
-    required this.nidPassImage,
+    this.name,
+    this.phone,
+    this.email,
+    this.address,
+    this.nidPassImage,
   });
 
   factory Reference.fromJson(Map<String, dynamic> json) => Reference(
@@ -209,5 +270,29 @@ class Reference {
         "email": email,
         "address": address,
         "nid_pass_image": nidPassImage,
+      };
+}
+
+class Link {
+  String? url;
+  String? label;
+  bool? active;
+
+  Link({
+    this.url,
+    this.label,
+    this.active,
+  });
+
+  factory Link.fromJson(Map<String, dynamic> json) => Link(
+        url: json["url"],
+        label: json["label"],
+        active: json["active"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "url": url,
+        "label": label,
+        "active": active,
       };
 }

@@ -24,7 +24,7 @@ class LedgerDetailsView extends StatelessWidget {
               children: [
                 AcnooInitialsAvatar(
                   size: 40.spMax,
-                  fullName: controller.party.name,
+                  fullName: controller.party.name ?? '',
                   backgroundColor: AcnooAppColors.kWhite,
                   textColor: AcnooAppColors.kPrimary,
                 ),
@@ -35,7 +35,7 @@ class LedgerDetailsView extends StatelessWidget {
                     RSizedBox(
                       width: 170,
                       child: Text(
-                        controller.party.name,
+                        controller.party.name ?? '',
                         overflow: TextOverflow.ellipsis,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 18.spMax,
