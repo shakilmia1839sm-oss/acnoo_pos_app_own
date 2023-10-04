@@ -18,6 +18,7 @@ class ProductListController extends GetxController
   final productsRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
 
+  //-------Get Product List From Repo------//
   RxBool isLoading = false.obs;
   Future<void> getProductData() async {
     isLoading(true);
@@ -26,19 +27,55 @@ class ProductListController extends GetxController
     complete ? isLoading(false) : isLoading(true);
   }
 
+  RxList<Product> currentList = <Product>[].obs;
+  // Method for updating the product list based on the selected category
+  void updateProductList(int tabIndex) {
+    if (tabIndex == 0) {
+      currentList(productsRepo.productList);
+    } else {
+      String currentTab = productCategory[tabIndex - 1].name;
+      currentList(getSingleCategory(currentTab));
+    }
+    update();
+  }
+
+  List<Product> getSingleCategory(String categoryName) {
+    List<Product> tempList = groupedProducts[categoryName] ?? [];
+    return tempList;
+  }
+
   late TabController tabController;
   RxList<ProductCategory> productCategory = <ProductCategory>[].obs;
 
+  //--------Group Products By Category ID--------//
   Map<String, List<Product>> groupedProducts = {};
-
   void handleGroupingProducts() {
     groupedProducts.clear();
     for (var product in productsRepo.productList) {
-      String categoryID = product.productCategoryId?.toString() ?? "0";
+      String categoryID = product.productCategory?.name ?? "";
       groupedProducts.putIfAbsent(categoryID, () => <Product>[].obs);
       groupedProducts[categoryID]!.add(product);
+
       update();
     }
+  }
+
+  //---------Handle Search---------//
+  final TextEditingController searchController = TextEditingController();
+  RxList<Product> searchResults = <Product>[].obs;
+  void handleSearch({
+    required String query,
+    required List<Product> productList,
+  }) {
+    searchResults.clear();
+    if (query.isNotEmpty) {
+      productList.forEach((product) {
+        if (product.name!.toLowerCase().contains(query)) {
+          searchResults.add(product);
+        }
+      });
+    }
+    update();
   }
 
   @override
@@ -55,5 +92,15 @@ class ProductListController extends GetxController
     });
 
     super.onInit();
+  }
+
+  @override
+  void onReady() {
+    currentList(productsRepo.productList);
+    tabController.addListener(() {
+      searchResults.clear();
+      updateProductList(tabController.index);
+    });
+    super.onReady();
   }
 }

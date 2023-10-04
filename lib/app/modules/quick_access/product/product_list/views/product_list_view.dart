@@ -54,6 +54,7 @@ class ProductListView extends StatelessWidget {
             child: Text('Add New Product'),
           ),
         ),
+
         body: AcnooScaffoldContainer(
           topBar: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,33 +87,37 @@ class ProductListView extends StatelessWidget {
               Padding(
                 padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
                 child: TextFormField(
-                  decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                    prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                    hintText: 'Search here...',
-                    suffixIcon: InkResponse(
-                      child: Container(
-                        margin: REdgeInsets.all(4),
-                        height: 44.h,
-                        width: 44.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AcnooAppColors.kPrimary,
-                        ),
-                        child: Icon(
-                          IconlyBold.scan,
-                          color: AcnooAppColors.kWhite,
-                          size: 24.sp,
+                    controller: controller.searchController,
+                    decoration: AcnooInputDecoration.kSearchTextField.copyWith(
+                      prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                      hintText: 'Search here...',
+                      suffixIcon: InkResponse(
+                        child: Container(
+                          margin: REdgeInsets.all(4),
+                          height: 44.h,
+                          width: 44.h,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AcnooAppColors.kPrimary,
+                          ),
+                          child: Icon(
+                            IconlyBold.scan,
+                            color: AcnooAppColors.kWhite,
+                            size: 24.sp,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
+                    onChanged: (value) {
+                      controller.handleSearch(
+                        query: value,
+                        productList: controller.currentList,
+                      );
+                    }),
               ),
             ],
           ),
-
-          //TODO: Add TabbarView and filter products by category later with api
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.productsRepo.productList.isEmpty
@@ -120,67 +125,93 @@ class ProductListView extends StatelessWidget {
                   : TabBarView(
                       controller: controller.tabController,
                       children: [
-                        //For All Products
-                        ListView.builder(
-                          itemCount: controller.productsRepo.productList.length,
-                          // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
-                          itemBuilder: (context, index) {
-                            final product =
-                                controller.productsRepo.productList[index];
-                            return Padding(
-                              padding: REdgeInsets.only(
-                                  top: index == 0 ? 16 : 0, bottom: 16),
-                              child: ProductCard(
-                                onTap: () async => await Get.toNamed(
-                                  '/product-details',
-                                  arguments: {"product": product},
-                                )!
-                                    .then(
-                                  (value) => controller.update(),
-                                ),
-                                productName: product.name ?? '',
-                                articleCode: product.skuCode,
-                                freeQty: product.freeQuantity ?? 0,
-                                purchasePrice: double.parse(
-                                    product.purchasePrice.toString()),
-                                salesPrice:
-                                    double.parse(product.salePrice.toString()),
-                                stockQty: product.quantity ?? 0,
+                        controller.searchController.text.isNotEmpty &&
+                                controller.searchResults.isEmpty
+                            ? AcnooEmptyScreen(yourMsg: 'Product Not Found')
+                            : ListView.builder(
+                                // itemCount: controller.showableList.length,
+                                itemCount: controller.searchResults.isNotEmpty
+                                    ? controller.searchResults.length
+                                    : controller
+                                        .productsRepo.productList.length,
+                                // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
+                                itemBuilder: (context, index) {
+                                  final product =
+                                      controller.searchResults.isNotEmpty
+                                          ? controller.searchResults[index]
+                                          : controller
+                                              .productsRepo.productList[index];
+                                  // controller.showableList[index];
+                                  return Padding(
+                                    padding: REdgeInsets.only(
+                                        top: index == 0 ? 16 : 0, bottom: 16),
+                                    child: ProductCard(
+                                      onTap: () async => await Get.toNamed(
+                                        '/product-details',
+                                        arguments: {"product": product},
+                                      )!
+                                          .then(
+                                        (value) => controller.update(),
+                                      ),
+                                      productName: product.name ?? '',
+                                      articleCode: product.skuCode,
+                                      freeQty: product.freeQuantity ?? 0,
+                                      purchasePrice: double.parse(
+                                        product.purchasePrice.toString(),
+                                      ),
+                                      salesPrice: double.parse(
+                                        product.salePrice.toString(),
+                                      ),
+                                      stockQty: product.quantity ?? 0,
+                                    ),
+                                  );
+                                },
                               ),
-                            );
-                          },
-                        ),
 
-                        //Category Wise Products
+                        // Category Wise Products
                         ...controller.groupedProducts.entries.map(
                           (groupedList) {
-                            return ListView.builder(
-                              itemCount: groupedList.value.length,
-                              itemBuilder: (context, index) {
-                                final product = groupedList.value[index];
-                                return Padding(
-                                  padding: REdgeInsets.only(
-                                      top: index == 0 ? 16 : 0, bottom: 16),
-                                  child: ProductCard(
-                                    onTap: () async => await Get.toNamed(
-                                      '/product-details',
-                                      arguments: {"product": product},
-                                    )!
-                                        .then(
-                                      (value) => controller.update(),
-                                    ),
-                                    productName: product.name ?? '',
-                                    articleCode: product.skuCode,
-                                    freeQty: product.freeQuantity ?? 0,
-                                    purchasePrice: double.parse(
-                                        product.purchasePrice.toString()),
-                                    salesPrice: double.parse(
-                                        product.salePrice.toString()),
-                                    stockQty: product.quantity ?? 0,
-                                  ),
-                                );
-                              },
-                            );
+                            return controller
+                                        .searchController.text.isNotEmpty &&
+                                    controller.searchResults.isEmpty
+                                ? AcnooEmptyScreen(yourMsg: 'Product Not Found')
+                                : ListView.builder(
+                                    // itemCount: controller.showableList.length,
+                                    itemCount:
+                                        controller.searchResults.isNotEmpty
+                                            ? controller.searchResults.length
+                                            : groupedList.value.length,
+                                    itemBuilder: (context, index) {
+                                      final product =
+                                          controller.searchResults.isNotEmpty
+                                              ? controller.searchResults[index]
+                                              : groupedList.value[index];
+
+                                      // controller.showableList[index];
+                                      return Padding(
+                                        padding: REdgeInsets.only(
+                                            top: index == 0 ? 16 : 0,
+                                            bottom: 16),
+                                        child: ProductCard(
+                                          onTap: () async => await Get.toNamed(
+                                            '/product-details',
+                                            arguments: {"product": product},
+                                          )!
+                                              .then(
+                                            (value) => controller.update(),
+                                          ),
+                                          productName: product.name ?? '',
+                                          articleCode: product.skuCode,
+                                          freeQty: product.freeQuantity ?? 0,
+                                          purchasePrice: double.parse(
+                                              product.purchasePrice.toString()),
+                                          salesPrice: double.parse(
+                                              product.salePrice.toString()),
+                                          stockQty: product.quantity ?? 0,
+                                        ),
+                                      );
+                                    },
+                                  );
                           },
                         )
                       ],
