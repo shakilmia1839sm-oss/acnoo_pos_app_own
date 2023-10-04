@@ -10,7 +10,7 @@ import '../../../../../widgets/constants.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/product_card.dart';
 
-class ProductListView extends GetView<ProductListController> {
+class ProductListView extends StatelessWidget {
   const ProductListView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,10 @@ class ProductListView extends GetView<ProductListController> {
               arguments: {"isEditMode": false},
             )!
                 .then(
-              (value) => controller.update(),
+              (value) {
+                controller.handleGroupingProducts();
+                controller.update();
+              },
             ),
             style: AcnooButtonStyle.kPrimaryTextButton,
             child: Text('Add New Product'),
@@ -55,25 +58,31 @@ class ProductListView extends GetView<ProductListController> {
           topBar: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: ScreenUtil().screenWidth,
-                decoration: BoxDecoration(color: AcnooAppColors.kbg),
-                child: TabBar(
-                  controller: controller.tabController,
-                  isScrollable: true,
-                  labelColor: AcnooAppColors.kPrimary,
-                  unselectedLabelColor: AcnooAppColors.k03,
-                  indicatorColor: Color(0xFF577EF1),
-                  tabs: [
-                    Tab(text: 'All Product'),
-                    ...controller.demoCategory
-                        .map((e) => Tab(
-                              text: e,
-                            ))
-                        .toList(),
-                  ],
-                ),
-              ),
+              controller.isLoading.value
+                  ? SizedBox()
+
+                  //Product Category Tabs
+                  : Container(
+                      width: ScreenUtil().screenWidth,
+                      decoration: BoxDecoration(color: AcnooAppColors.kbg),
+                      child: TabBar(
+                        controller: controller.tabController,
+                        isScrollable: true,
+                        labelColor: AcnooAppColors.kPrimary,
+                        unselectedLabelColor: AcnooAppColors.k03,
+                        indicatorColor: Color(0xFF577EF1),
+                        tabs: [
+                          Tab(text: 'All Product'),
+                          ...controller.productCategory
+                              .map((productCategory) => Tab(
+                                    text: productCategory.name,
+                                  ))
+                              .toList(),
+                        ],
+                      ),
+                    ),
+
+              //Search Field
               Padding(
                 padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
                 child: TextFormField(
@@ -108,34 +117,73 @@ class ProductListView extends GetView<ProductListController> {
               ? Center(child: CircularProgressIndicator())
               : controller.productsRepo.productList.isEmpty
                   ? AcnooEmptyScreen(yourMsg: 'No Product Found')
-                  : ListView.builder(
-                      itemCount: controller.productsRepo.productList.length,
-                      // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
-                      itemBuilder: (context, index) {
-                        final product =
-                            controller.productsRepo.productList[index];
-                        return Padding(
-                          padding: REdgeInsets.only(
-                              top: index == 0 ? 16 : 0, bottom: 16),
-                          child: ProductCard(
-                            onTap: () async => await Get.toNamed(
-                              '/product-details',
-                              arguments: {"product": product},
-                            )!
-                                .then(
-                              (value) => controller.update(),
-                            ),
-                            productName: product.name ?? '',
-                            articleCode: product.skuCode,
-                            freeQty: product.freeQuantity ?? 0,
-                            purchasePrice:
-                                double.parse(product.purchasePrice.toString()),
-                            salesPrice:
-                                double.parse(product.salePrice.toString()),
-                            stockQty: product.quantity ?? 0,
-                          ),
-                        );
-                      },
+                  : TabBarView(
+                      controller: controller.tabController,
+                      children: [
+                        //For All Products
+                        ListView.builder(
+                          itemCount: controller.productsRepo.productList.length,
+                          // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
+                          itemBuilder: (context, index) {
+                            final product =
+                                controller.productsRepo.productList[index];
+                            return Padding(
+                              padding: REdgeInsets.only(
+                                  top: index == 0 ? 16 : 0, bottom: 16),
+                              child: ProductCard(
+                                onTap: () async => await Get.toNamed(
+                                  '/product-details',
+                                  arguments: {"product": product},
+                                )!
+                                    .then(
+                                  (value) => controller.update(),
+                                ),
+                                productName: product.name ?? '',
+                                articleCode: product.skuCode,
+                                freeQty: product.freeQuantity ?? 0,
+                                purchasePrice: double.parse(
+                                    product.purchasePrice.toString()),
+                                salesPrice:
+                                    double.parse(product.salePrice.toString()),
+                                stockQty: product.quantity ?? 0,
+                              ),
+                            );
+                          },
+                        ),
+
+                        //Category Wise Products
+                        ...controller.groupedProducts.entries.map(
+                          (groupedList) {
+                            return ListView.builder(
+                              itemCount: groupedList.value.length,
+                              itemBuilder: (context, index) {
+                                final product = groupedList.value[index];
+                                return Padding(
+                                  padding: REdgeInsets.only(
+                                      top: index == 0 ? 16 : 0, bottom: 16),
+                                  child: ProductCard(
+                                    onTap: () async => await Get.toNamed(
+                                      '/product-details',
+                                      arguments: {"product": product},
+                                    )!
+                                        .then(
+                                      (value) => controller.update(),
+                                    ),
+                                    productName: product.name ?? '',
+                                    articleCode: product.skuCode,
+                                    freeQty: product.freeQuantity ?? 0,
+                                    purchasePrice: double.parse(
+                                        product.purchasePrice.toString()),
+                                    salesPrice: double.parse(
+                                        product.salePrice.toString()),
+                                    stockQty: product.quantity ?? 0,
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        )
+                      ],
                     ),
         ),
       ),
