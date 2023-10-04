@@ -188,19 +188,7 @@ class AddNewProductController extends GetxController
   int? selectedUnit;
   int? selectedWarehouse;
   String? selectedWarranty;
-  RxList<String> serialNumbers = <String>[].obs;
-  bool handleAddSerialNumber(String value) {
-    if (value.isNotEmpty) {
-      if (serialNumbers.length <= 50) {
-        if (!serialNumbers.contains(value.trim())) {
-          serialNumbers.add(value.trim());
-          return true;
-        }
-      }
-    }
-    serialNumbers.refresh();
-    return false;
-  }
+  List<String> serialNumbers = <String>[];
 
   String? selectedDiscountType;
   RxList<CustomVariation> variations = <CustomVariation>[].obs;
@@ -237,7 +225,7 @@ class AddNewProductController extends GetxController
           unitID: selectedUnit?.toString(),
           warehouseID: selectedWarehouse?.toString(),
           // ignore: invalid_use_of_protected_member
-          serialNo: serialNumbers.value.isNotEmpty ? serialNumbers.value : null,
+          serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
           skuCode: articleCodeController.text,
           quantity: productQtyController.text,
           freeQuantity: freeQtyController.text,
@@ -290,4 +278,3 @@ class AddNewProductController extends GetxController
     super.onReady();
   }
 }
-

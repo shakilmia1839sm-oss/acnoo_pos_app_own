@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -105,33 +106,37 @@ class ProductListView extends GetView<ProductListController> {
           //TODO: Add TabbarView and filter products by category later with api
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  itemCount: controller.productsRepo.productList.length,
-                  // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
-                  itemBuilder: (context, index) {
-                    final product = controller.productsRepo.productList[index];
-                    return Padding(
-                      padding: REdgeInsets.only(
-                          top: index == 0 ? 16 : 0, bottom: 16),
-                      child: ProductCard(
-                        onTap: () async => await Get.toNamed(
-                          '/product-details',
-                          arguments: {"product": product},
-                        )!
-                            .then(
-                          (value) => controller.update(),
-                        ),
-                        productName: product.name ?? '',
-                        articleCode: product.skuCode,
-                        freeQty: product.freeQuantity ?? 0,
-                        purchasePrice:
-                            double.parse(product.purchasePrice.toString()),
-                        salesPrice: double.parse(product.salePrice.toString()),
-                        stockQty: product.quantity ?? 0,
-                      ),
-                    );
-                  },
-                ),
+              : controller.productsRepo.productList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: 'No Product Found')
+                  : ListView.builder(
+                      itemCount: controller.productsRepo.productList.length,
+                      // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
+                      itemBuilder: (context, index) {
+                        final product =
+                            controller.productsRepo.productList[index];
+                        return Padding(
+                          padding: REdgeInsets.only(
+                              top: index == 0 ? 16 : 0, bottom: 16),
+                          child: ProductCard(
+                            onTap: () async => await Get.toNamed(
+                              '/product-details',
+                              arguments: {"product": product},
+                            )!
+                                .then(
+                              (value) => controller.update(),
+                            ),
+                            productName: product.name ?? '',
+                            articleCode: product.skuCode,
+                            freeQty: product.freeQuantity ?? 0,
+                            purchasePrice:
+                                double.parse(product.purchasePrice.toString()),
+                            salesPrice:
+                                double.parse(product.salePrice.toString()),
+                            stockQty: product.quantity ?? 0,
+                          ),
+                        );
+                      },
+                    ),
         ),
       ),
     );
