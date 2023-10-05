@@ -100,6 +100,7 @@ class ProductListController extends GetxController
     tabController.addListener(() {
       searchResults.clear();
       updateProductList(tabController.index);
+      handleSearch(query: searchController.text, productList: currentList);
     });
     super.onReady();
   }
