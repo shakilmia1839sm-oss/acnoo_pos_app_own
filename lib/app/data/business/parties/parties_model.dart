@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final partiesModel = partiesModelFromJson(jsonString);
-
 import 'dart:convert';
 
 PartiesModel partiesModelFromJson(String str) =>
@@ -116,7 +112,7 @@ class Parties {
 
 class Party {
   int? id;
-  int? businessId;
+  int? PartyBusinessId;
   String? name;
   String? email;
   String? phone;
@@ -132,14 +128,18 @@ class Party {
   int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
-  int? laravelThroughKey;
-  int? totalAmount;
-  int? totalPaid;
-  int? totalDue;
+  String? openingBalance;
+  String? openingBalanceType;
+  String? nidPassportImagePath;
+  String? businessName;
+  int? businessId;
+  int? businessBusinessCategoryId;
+  String? businessCategoryName;
+  int? businessCategoryId;
 
   Party({
     this.id,
-    this.businessId,
+    this.PartyBusinessId,
     this.name,
     this.email,
     this.phone,
@@ -155,48 +155,64 @@ class Party {
     this.status,
     this.createdAt,
     this.updatedAt,
-    this.laravelThroughKey,
-    this.totalAmount,
-    this.totalPaid,
-    this.totalDue,
+    this.openingBalance,
+    this.openingBalanceType,
+    this.nidPassportImagePath,
+    this.businessName,
+    this.businessId,
+    this.businessBusinessCategoryId,
+    this.businessCategoryName,
+    this.businessCategoryId,
   });
 
-  factory Party.fromJson(Map<String, dynamic> json) => Party(
-        id: json["id"],
-        businessId: json["business_id"],
-        name: json["name"],
-        email: json["email"],
-        phone: json["phone"],
-        partyType: json["party_type"],
-        address: json["address"],
-        balance: json["balance"],
-        creditLimit: json["credit_limit"],
-        balanceInfo: json["balance_info"] == null
-            ? null
-            : BalanceInfo.fromJson(json["balance_info"]),
-        date: json["date"] == null ? null : DateTime.parse(json["date"]),
-        image: json["image"],
-        nidPassportImage: json["nid_passport_image"],
-        reference: json["reference"] == null
-            ? []
-            : List<Reference>.from(
-                json["reference"]!.map((x) => Reference.fromJson(x))),
-        status: json["status"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        updatedAt: json["updated_at"] == null
-            ? null
-            : DateTime.parse(json["updated_at"]),
-        laravelThroughKey: json["laravel_through_key"],
-        totalAmount: json["total-amount"],
-        totalPaid: json["total-paid"],
-        totalDue: json["total-due"],
-      );
+  factory Party.fromJson(Map<String, dynamic> json) {
+    var referencesJson = json['reference'];
+    List<dynamic> referencesList = jsonDecode(referencesJson);
+
+    List<Reference>? references;
+    if (referencesList != null) {
+      references = referencesList.map((x) => Reference.fromJson(x)).toList();
+    }
+
+    return Party(
+      id: json["id"],
+      PartyBusinessId: json["business_id"],
+      name: json["name"],
+      email: json["email"],
+      phone: json["phone"],
+      partyType: json["party_type"],
+      address: json["address"],
+      balance: json["balance"],
+      creditLimit: json["credit_limit"],
+      balanceInfo: json["balance_info"] == null
+          ? null
+          : BalanceInfo.fromJson(
+              jsonDecode(jsonEncode(jsonDecode(json["balance_info"])))),
+      date: json["date"] == null ? null : DateTime.parse(json["date"]),
+      image: json["image"],
+      nidPassportImage: json["nid_passport_image"],
+      reference: references,
+      status: json["status"],
+      createdAt: json["created_at"] == null
+          ? null
+          : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null
+          ? null
+          : DateTime.parse(json["updated_at"]),
+      openingBalance: json["opening_balance"],
+      openingBalanceType: json["opening_balance_type"],
+      nidPassportImagePath: json["nid_passport_image_path"],
+      businessName: json["business.name"],
+      businessId: json["business.id"],
+      businessBusinessCategoryId: json["business.business_category_id"],
+      businessCategoryName: json["business_category.name"],
+      businessCategoryId: json["business_category.id"],
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "business_id": businessId,
+        "business_id": PartyBusinessId,
         "name": name,
         "email": email,
         "phone": phone,
@@ -214,10 +230,14 @@ class Party {
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "laravel_through_key": laravelThroughKey,
-        "total-amount": totalAmount,
-        "total-paid": totalPaid,
-        "total-due": totalDue,
+        "opening_balance": openingBalance,
+        "opening_balance_type": openingBalanceType,
+        "nid_passport_image_path": nidPassportImagePath,
+        "business.name": businessName,
+        "business.id": businessId,
+        "business.business_category_id": businessBusinessCategoryId,
+        "business_category.name": businessCategoryName,
+        "business_category.id": businessCategoryId,
       };
 }
 

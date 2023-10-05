@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/data/products/products/products_model.dart';
+import 'package:electronics_pos/app/modules/quick_access/sales/add_items/widgets/search_item_widget.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 
 import 'package:flutter/material.dart';
@@ -13,471 +17,553 @@ import '../../../../../widgets/constants.dart';
 import '../controllers/add_items_controller.dart';
 import '../widgets/add_items_drawer_settings.dart';
 
-class AddItemsView extends GetView<AddItemsController> {
+class AddItemsView extends StatelessWidget {
   const AddItemsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: controller.scaffoldKey,
-      appBar: AppBar(
-        title: Text('Add Items'),
-        actions: [
-          IconButton(
-            onPressed: () =>
-                controller.scaffoldKey.currentState?.openEndDrawer(),
-            icon: Icon(
-              IconlyLight.setting,
-              size: 24.spMax,
-            ),
-          ),
-        ],
-      ),
-
-      endDrawer: AddItemsSettingsDrawer(),
-
-      //Action Button
-      bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        color: AcnooAppColors.kWhite,
-        child: Row(
-          children: [
-            Expanded(
-              child: TextButton(
-                onPressed: () => Get.back(),
-                style: AcnooButtonStyle.kTertiaryButton,
-                child: Text('Cancel'),
+    return GetBuilder<AddItemsController>(
+      init: AddItemsController(),
+      builder: (controller) => Scaffold(
+        key: controller.scaffoldKey,
+        appBar: AppBar(
+          title: Text('Add Items'),
+          actions: [
+            IconButton(
+              onPressed: () =>
+                  controller.scaffoldKey.currentState?.openEndDrawer(),
+              icon: Icon(
+                IconlyLight.setting,
+                size: 24.spMax,
               ),
             ),
-            RSizedBox.horizontal(20),
-            Expanded(
-              child: TextButton(
-                onPressed: () {},
-                style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('Save'),
-              ),
-            )
           ],
         ),
-      ),
 
-      body: GetBuilder<AddItemsController>(
-        init: AddItemsController(),
-        builder: (controller) => AcnooScaffoldContainer(
-          child: SingleChildScrollView(
-            padding: REdgeInsets.all(24),
-            child: Column(
-              children: [
-                //TODO:Add Item List from api
+        endDrawer: AddItemsSettingsDrawer(),
+        floatingActionButton: FloatingActionButton(onPressed: () {
+          print(jsonEncode(jsonDecode(
+              "[{\"name\":\"Name1\",\"phone\":\"12345698\",\"email\":\"erer@fdf.df\",\"address\":\"Address Re\",\"nid_pass_image\":\"party\\/reference\\/651ce7084e51f.jpeg\"},{\"name\":\"Name2\",\"phone\":\"12345698\",\"email\":\"erer@fdf.df\",\"address\":\"Address Re\",\"nid_pass_image\":null}]")));
+        }),
 
-                //Item Name
-                Visibility(
-                  visible: controller
-                      .drawerSettings['Items Section']!['Item Name']!.value,
-                  child: Column(
-                    children: [
-                      SearchField(
-                        // controller: controller.partyListController,
-                        searchInputDecoration: InputDecoration(
-                          labelText: 'Item Name*',
-                          hintText: 'Enter Item Name',
-                        ),
-                        maxSuggestionsInViewPort: 4,
-                        scrollbarAlwaysVisible: false,
-                        offset: Offset(0, kToolbarHeight),
-                        itemHeight: (57 + 10).h,
-                        emptyWidget: Padding(
-                          padding: REdgeInsets.symmetric(
-                              horizontal: 16, vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Party not found',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 15.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: AcnooAppColors.k02,
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.add_circle,
-                                    color: AcnooAppColors.kPrimary,
-                                    size: 20.sp,
+        //Action Button
+        bottomNavigationBar: Container(
+          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          color: AcnooAppColors.kWhite,
+          child: Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: () => Get.back(),
+                  style: AcnooButtonStyle.kTertiaryButton,
+                  child: Text('Cancel'),
+                ),
+              ),
+              RSizedBox.horizontal(20),
+              Expanded(
+                child: TextButton(
+                  onPressed: () {},
+                  style: AcnooButtonStyle.kPrimaryTextButton,
+                  child: Text('Save'),
+                ),
+              )
+            ],
+          ),
+        ),
+
+        body: AcnooScaffoldContainer(
+          child: controller.isLoading.value
+              ? Center(child: CircularProgressIndicator())
+              : SingleChildScrollView(
+                  padding: REdgeInsets.all(24),
+                  child: Obx(
+                    () => Form(
+                      key: controller.formKey,
+                      child: Column(
+                        children: [
+                          //Item Name
+                          Visibility(
+                            visible: controller
+                                .drawerSettings['Items Section']!['Item Name']!
+                                .value,
+                            child: Column(
+                              children: [
+                                SearchField<Product>(
+                                  controller: controller.itemNameController,
+                                  searchInputDecoration: InputDecoration(
+                                    labelText: 'Item Name*',
+                                    hintText: 'Enter Item Name',
                                   ),
-                                  RSizedBox(width: 4),
-                                  Text(
-                                    'Add New',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 15.sp,
-                                      fontWeight: FontWeight.w500,
-                                      color: AcnooAppColors.kPrimary,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                        suggestions: [
-                          //First Item
-                          SearchFieldListItem(
-                            '',
-                            item: null,
-                            child: Padding(
-                              padding: REdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 10),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    'Showing saved Parties',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 15.sp,
-                                      fontWeight: FontWeight.w500,
-                                      color: AcnooAppColors.k02,
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () => Get.toNamed('/sales-list'),
+                                  maxSuggestionsInViewPort: 4,
+                                  scrollbarAlwaysVisible: false,
+                                  offset: Offset(0, kToolbarHeight),
+                                  itemHeight: (57 + 10).h,
+                                  emptyWidget: Padding(
+                                    padding: REdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 10),
                                     child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Icon(
-                                          Icons.add_circle,
-                                          color: AcnooAppColors.kPrimary,
-                                          size: 20.sp,
-                                        ),
-                                        RSizedBox(width: 4),
                                         Text(
-                                          'Add New',
+                                          'Item not found',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 15.sp,
                                             fontWeight: FontWeight.w500,
-                                            color: AcnooAppColors.kPrimary,
+                                            color: AcnooAppColors.k02,
                                           ),
                                         ),
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              Icons.add_circle,
+                                              color: AcnooAppColors.kPrimary,
+                                              size: 20.sp,
+                                            ),
+                                            RSizedBox(width: 4),
+                                            Text(
+                                              'Add New',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 15.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: AcnooAppColors.kPrimary,
+                                              ),
+                                            ),
+                                          ],
+                                        )
                                       ],
                                     ),
-                                  )
-                                ],
-                              ),
+                                  ),
+                                  suggestions: [
+                                    //First Item
+                                    SearchFieldListItem(
+                                      '',
+                                      item: null,
+                                      child: Padding(
+                                        padding: REdgeInsets.symmetric(
+                                            horizontal: 16, vertical: 10),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Showing saved products',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 15.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: AcnooAppColors.k02,
+                                              ),
+                                            ),
+                                            InkWell(
+                                              onTap: () =>
+                                                  Get.toNamed('/product-list'),
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.add_circle,
+                                                    color:
+                                                        AcnooAppColors.kPrimary,
+                                                    size: 20.sp,
+                                                  ),
+                                                  RSizedBox(width: 4),
+                                                  Text(
+                                                    'Add New',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 15.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: AcnooAppColors
+                                                          .kPrimary,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+
+                                    //All Products
+                                    ...controller.productsRepo.productList
+                                        .map(
+                                          (product) => SearchFieldListItem(
+                                            product.name!,
+                                            item: product,
+                                            child: SearchDropdownItem(
+                                              product: product,
+                                            ),
+                                          ),
+                                        )
+                                        .toList()
+                                  ],
+                                  onSuggestionTap: (selected) {
+                                    controller
+                                        .handleItemChanging(selected.item);
+                                  },
+                                ),
+                                RSizedBox(height: 20),
+                              ],
                             ),
                           ),
-                        ],
-                        onSuggestionTap: (selected) {},
-                      ),
-                      RSizedBox(height: 20),
-                    ],
-                  ),
-                ),
 
-                //Quantity & Free Qty
-                Visibility(
-                  visible: controller
-                          .drawerSettings['Items Section']!['Quantity']!
-                          .value ||
-                      controller
-                          .drawerSettings['Items Section']![
-                              'Free Items Quantity']!
-                          .value,
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
+                          //Quantity & Free Qty
                           Visibility(
                             visible: controller
-                                .drawerSettings['Items Section']!['Quantity']!
-                                .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: 'Quantity*',
-                                  hintText: 'Enter quantity',
+                                    .drawerSettings['Items Section']![
+                                        'Quantity']!
+                                    .value ||
+                                controller
+                                    .drawerSettings['Items Section']![
+                                        'Free Items Quantity']!
+                                    .value,
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Visibility(
+                                      visible: controller
+                                          .drawerSettings['Items Section']![
+                                              'Quantity']!
+                                          .value,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller:
+                                              controller.quantityController,
+                                          keyboardType: TextInputType.number,
+                                          decoration: InputDecoration(
+                                            labelText: 'Quantity*',
+                                            hintText: 'Enter quantity',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Visibility(
+                                        visible: controller
+                                                .drawerSettings[
+                                                    'Items Section']![
+                                                    'Quantity']!
+                                                .value &&
+                                            controller
+                                                .drawerSettings[
+                                                    'Items Section']![
+                                                    'Free Items Quantity']!
+                                                .value,
+                                        child: RSizedBox(width: 16)),
+                                    Visibility(
+                                      visible: controller
+                                          .drawerSettings['Items Section']![
+                                              'Free Items Quantity']!
+                                          .value,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller:
+                                              controller.freeQuantityController,
+                                          keyboardType: TextInputType.number,
+                                          decoration: InputDecoration(
+                                            labelText: 'Free Items Qty',
+                                            hintText: 'Ex. 0',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
+                                RSizedBox(height: 20),
+                              ],
                             ),
                           ),
+
+                          //Purchase Price & Sales Price
                           Visibility(
-                              visible: controller
-                                      .drawerSettings['Items Section']![
-                                          'Quantity']!
-                                      .value &&
-                                  controller
-                                      .drawerSettings['Items Section']![
-                                          'Free Items Quantity']!
-                                      .value,
-                              child: RSizedBox(width: 16)),
+                            visible: controller
+                                    .drawerSettings['Items Price']![
+                                        'Purchase Price']!
+                                    .value ||
+                                controller
+                                    .drawerSettings['Items Price']![
+                                        'Sales Price']!
+                                    .value,
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Visibility(
+                                      visible: controller
+                                          .drawerSettings['Items Price']![
+                                              'Purchase Price']!
+                                          .value,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller: controller
+                                              .purchasePriceController,
+                                          keyboardType: TextInputType.number,
+                                          readOnly: true,
+                                          decoration: InputDecoration(
+                                            labelText: 'Purchase Price*',
+                                            hintText: 'Ex. 10',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Visibility(
+                                        visible: controller
+                                                .drawerSettings['Items Price']![
+                                                    'Purchase Price']!
+                                                .value &&
+                                            controller
+                                                .drawerSettings['Items Price']![
+                                                    'Sales Price']!
+                                                .value,
+                                        child: RSizedBox(width: 16)),
+                                    Visibility(
+                                      visible: controller
+                                          .drawerSettings['Items Price']![
+                                              'Sales Price']!
+                                          .value,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller:
+                                              controller.salesPriceController,
+                                          keyboardType: TextInputType.number,
+                                          decoration: InputDecoration(
+                                            labelText: 'Sales Price*',
+                                            hintText: 'Ex. 10',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                RSizedBox(height: 20),
+                              ],
+                            ),
+                          ),
+
+                          //Dealer Price & Wholesale Price
+                          Visibility(
+                            visible: controller
+                                    .drawerSettings['Items Price']![
+                                        'Dealer Price']!
+                                    .value ||
+                                controller
+                                    .drawerSettings['Items Price']![
+                                        'Wholesale Price']!
+                                    .value,
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Visibility(
+                                      visible: controller
+                                          .drawerSettings['Items Price']![
+                                              'Dealer Price']!
+                                          .value,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller:
+                                              controller.dealerPriceController,
+                                          keyboardType: TextInputType.number,
+                                          decoration: InputDecoration(
+                                            labelText: 'Dealer Price',
+                                            hintText: 'Ex. 1000',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Visibility(
+                                        visible: controller
+                                                .drawerSettings['Items Price']![
+                                                    'Dealer Price']!
+                                                .value &&
+                                            controller
+                                                .drawerSettings['Items Price']![
+                                                    'Wholesale Price']!
+                                                .value,
+                                        child: RSizedBox(width: 16)),
+                                    Visibility(
+                                      visible: controller
+                                          .drawerSettings['Items Price']![
+                                              'Wholesale Price']!
+                                          .value,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller: controller
+                                              .wholesalePriceController,
+                                          keyboardType: TextInputType.number,
+                                          decoration: InputDecoration(
+                                            labelText: 'Wholesale Price',
+                                            hintText: 'Ex. 1000',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                RSizedBox(height: 20),
+                              ],
+                            ),
+                          ),
+
+                          //Without Tax
+                          Visibility(
+                            visible: controller
+                                .drawerSettings['Items Price']!['Tax Rate']!
+                                .value,
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: DropdownButtonFormField2(
+                                        hint: Text('Select one'),
+                                        decoration: InputDecoration(
+                                          label: Text(
+                                            'Without Tax',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 18.spMax,
+                                              color: AcnooAppColors.k02,
+                                            ),
+                                          ),
+                                        ),
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 16.sp,
+                                          color: AcnooAppColors.k02,
+                                        ),
+                                        iconStyleData: IconStyleData(
+                                            icon: Icon(UniconsLine.angle_down)),
+                                        dropdownStyleData: DropdownStyleData(
+                                          width: 175.w,
+                                          maxHeight: 300.h,
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(6)),
+                                        ),
+                                        items: [
+                                          DropdownMenuItem(
+                                            child: Text('With Tax'),
+                                            value: 'With Tax',
+                                          ),
+                                          DropdownMenuItem(
+                                            child: Text('Without Tax'),
+                                            value: 'Without Tax',
+                                          )
+                                        ],
+                                        onChanged: (value) {},
+                                      ),
+                                    ),
+                                    Expanded(child: SizedBox())
+                                  ],
+                                ),
+                                RSizedBox(height: 20),
+                              ],
+                            ),
+                          ),
+
+                          //Discount Sales Price
+                          Visibility(
+                            visible: controller
+                                .drawerSettings['Items Price']![
+                                    'Discount sales price']!
+                                .value,
+                            child: Column(
+                              children: [
+                                TextFormField(
+                                  controller:
+                                      controller.discountSalesPriceController,
+                                  decoration: InputDecoration(
+                                    labelText: 'Discount Sales Price',
+                                    hintText: 'Ex 30',
+                                    suffixIcon: Container(
+                                      margin: REdgeInsets.all(8),
+                                      width: 136.w,
+                                      child: DropdownButton2(
+                                        underline: SizedBox(),
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                                color: AcnooAppColors
+                                                    .kParagraphColor),
+                                        customButton: Container(
+                                          padding: REdgeInsets.symmetric(
+                                              horizontal: 16, vertical: 8),
+                                          decoration: BoxDecoration(
+                                              color: AcnooAppColors.k03
+                                                  .withOpacity(0.10)),
+                                          alignment: Alignment.center,
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                controller
+                                                        .selectedDiscountType ??
+                                                    'Percentage',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 12.spMax,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AcnooAppColors
+                                                      .kParagraphColor,
+                                                ),
+                                              ),
+                                              Icon(UniconsLine.angle_down)
+                                            ],
+                                          ),
+                                        ),
+                                        items: [
+                                          DropdownMenuItem(
+                                            child: Text('Percentage'),
+                                            value: 'Percentage',
+                                          ),
+                                          DropdownMenuItem(
+                                            child: Text('Fixed'),
+                                            value: 'Fixed',
+                                          ),
+                                        ],
+                                        value:
+                                            controller.selectedDiscountType ??
+                                                'Percentage',
+                                        onChanged: (value) {
+                                          controller.selectedDiscountType =
+                                              value;
+                                          controller.update();
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                RSizedBox(height: 20),
+                              ],
+                            ),
+                          ),
+
+                          //Description
                           Visibility(
                             visible: controller
                                 .drawerSettings['Items Section']![
-                                    'Free Items Quantity']!
+                                    'Description']!
                                 .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                    labelText: 'Free Items Qty',
-                                    hintText: 'Ex. 0'),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      RSizedBox(height: 20),
-                    ],
-                  ),
-                ),
-
-                //Purchase Price & Sales Price
-                Visibility(
-                  visible: controller
-                          .drawerSettings['Items Price']!['Purchase Price']!
-                          .value ||
-                      controller
-                          .drawerSettings['Items Price']!['Sales Price']!.value,
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Visibility(
-                            visible: controller
-                                .drawerSettings['Items Price']![
-                                    'Purchase Price']!
-                                .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: 'Purchase Price*',
-                                  hintText: 'Ex. 10',
-                                ),
-                              ),
-                            ),
-                          ),
-                          Visibility(
-                              visible: controller
-                                      .drawerSettings['Items Price']![
-                                          'Purchase Price']!
-                                      .value &&
-                                  controller
-                                      .drawerSettings['Items Price']![
-                                          'Sales Price']!
-                                      .value,
-                              child: RSizedBox(width: 16)),
-                          Visibility(
-                            visible: controller
-                                .drawerSettings['Items Price']!['Sales Price']!
-                                .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: 'Sales Price*',
-                                  hintText: 'Ex. 10',
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      RSizedBox(height: 20),
-                    ],
-                  ),
-                ),
-
-                //Dealer Price & Wholesale Price
-                Visibility(
-                  visible: controller
-                          .drawerSettings['Items Price']!['Dealer Price']!
-                          .value ||
-                      controller
-                          .drawerSettings['Items Price']!['Wholesale Price']!
-                          .value,
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Visibility(
-                            visible: controller
-                                .drawerSettings['Items Price']!['Dealer Price']!
-                                .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: 'Dealer Price',
-                                  hintText: 'Ex. 1000',
-                                ),
-                              ),
-                            ),
-                          ),
-                          Visibility(
-                              visible: controller
-                                      .drawerSettings['Items Price']![
-                                          'Dealer Price']!
-                                      .value &&
-                                  controller
-                                      .drawerSettings['Items Price']![
-                                          'Wholesale Price']!
-                                      .value,
-                              child: RSizedBox(width: 16)),
-                          Visibility(
-                            visible: controller
-                                .drawerSettings['Items Price']![
-                                    'Wholesale Price']!
-                                .value,
-                            child: Expanded(
-                              child: TextFormField(
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: 'Wholesale Price',
-                                  hintText: 'Ex. 1000',
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      RSizedBox(height: 20),
-                    ],
-                  ),
-                ),
-
-                //Without Tax
-                Visibility(
-                  visible: controller
-                      .drawerSettings['Items Price']!['Tax Rate']!.value,
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: DropdownButtonFormField2(
-                              hint: Text('Select one'),
+                            child: TextField(
+                              maxLines: 3,
                               decoration: InputDecoration(
-                                label: Text(
-                                  'Without Tax',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 18.spMax,
-                                    color: AcnooAppColors.k02,
-                                  ),
-                                ),
+                                labelText: 'Description',
+                                hintText: 'Enter description',
                               ),
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 16.sp,
-                                color: AcnooAppColors.k02,
-                              ),
-                              iconStyleData: IconStyleData(
-                                  icon: Icon(UniconsLine.angle_down)),
-                              dropdownStyleData: DropdownStyleData(
-                                width: 175.w,
-                                maxHeight: 300.h,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(6)),
-                              ),
-                              items: [
-                                DropdownMenuItem(
-                                  child: Text('With Tax'),
-                                  value: 'With Tax',
-                                ),
-                                DropdownMenuItem(
-                                  child: Text('Without Tax'),
-                                  value: 'Without Tax',
-                                )
-                              ],
-                              onChanged: (value) {},
                             ),
-                          ),
-                          Expanded(child: SizedBox())
+                          )
                         ],
                       ),
-                      RSizedBox(height: 20),
-                    ],
-                  ),
-                ),
-
-                //Discount Sales Price
-                Visibility(
-                  visible: controller
-                      .drawerSettings['Items Price']!['Discount sales price']!
-                      .value,
-                  child: Column(
-                    children: [
-                      TextFormField(
-                        decoration: InputDecoration(
-                          labelText: 'Discount Sales Price',
-                          hintText: 'Ex 30',
-                          suffixIcon: Container(
-                            margin: REdgeInsets.all(8),
-                            width: 136.w,
-                            child: DropdownButton2(
-                              underline: SizedBox(),
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  color: AcnooAppColors.kParagraphColor),
-                              customButton: Container(
-                                padding: REdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 8),
-                                decoration: BoxDecoration(
-                                    color:
-                                        AcnooAppColors.k03.withOpacity(0.10)),
-                                alignment: Alignment.center,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'Percentage',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontSize: 12.spMax,
-                                        fontWeight: FontWeight.w500,
-                                        color: AcnooAppColors.kParagraphColor,
-                                      ),
-                                    ),
-                                    Icon(UniconsLine.angle_down)
-                                  ],
-                                ),
-                              ),
-                              items: [
-                                DropdownMenuItem(
-                                  child: Text('Percentage'),
-                                  value: 'Percentage',
-                                ),
-                                DropdownMenuItem(
-                                  child: Text('Cash'),
-                                  value: 'Cash',
-                                ),
-                              ],
-                              onChanged: (value) {},
-                            ),
-                          ),
-                        ),
-                      ),
-                      RSizedBox(height: 20),
-                    ],
-                  ),
-                ),
-
-                //Description
-                Visibility(
-                  visible: controller
-                      .drawerSettings['Items Section']!['Description']!.value,
-                  child: TextField(
-                    maxLines: 3,
-                    decoration: InputDecoration(
-                      labelText: 'Description',
-                      hintText: 'Enter description',
                     ),
                   ),
-                )
-              ],
-            ),
-          ),
+                ),
         ),
       ),
     );
