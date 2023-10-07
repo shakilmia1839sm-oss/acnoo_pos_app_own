@@ -7,37 +7,64 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../controllers/add_parties_controller.dart';
 
-class AddPartiesView extends GetView<AddPartiesController> {
+class AddPartiesView extends StatelessWidget {
   const AddPartiesView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Add Parties')),
+    return GetBuilder<AddPartiesController>(
+      builder: (controller) => Scaffold(
+        appBar: AppBar(title: Text('Add Parties')),
 
-      //Action btn
-      bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        color: AcnooAppColors.kWhite,
-        child: TextButton(
-          onPressed: () {
-            if (controller.formKey.currentState!.validate() &&
-                controller.balanceFormKey.currentState!.validate()) {
-              controller.handleAddParties();
-            }
-          },
-          style: AcnooButtonStyle.kPrimaryTextButton,
-          child: Text('Save'),
+        //Action btn
+        bottomNavigationBar: Container(
+          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          color: AcnooAppColors.kWhite,
+          child: TextButton(
+            onPressed: () {
+              if (controller.formKey.currentState!.validate()) {
+                if (controller.tabController.index == 0) {
+                  // If the current tab is 0, validate the balance form.
+                  if (controller.balanceFormKey.currentState!.validate()) {
+                    controller.handleAddParties(
+                      loadingWidget: Center(
+                        child: LoadingAnimationWidget.inkDrop(
+                          color: AcnooAppColors.kPrimary,
+                          size: 50,
+                        ),
+                      ),
+                    );
+                  }
+                } else {
+                  // If the current tab is not 0, handle according to conditions.
+                  if (controller.openingBalanceController.text.isEmpty) {
+                    // If opening balance is empty, go to index 0.
+                    controller.tabController.animateTo(0);
+                  } else {
+                    // Otherwise, call handleAddParties.
+                    controller.handleAddParties(
+                      loadingWidget: Center(
+                        child: LoadingAnimationWidget.inkDrop(
+                          color: AcnooAppColors.kPrimary,
+                          size: 50,
+                        ),
+                      ),
+                    );
+                  }
+                }
+              }
+            },
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('Save'),
+          ),
         ),
-      ),
 
-      body: GetBuilder<AddPartiesController>(
-        init: AddPartiesController(),
-        builder: (controller) => AcnooScaffoldContainer(
+        body: AcnooScaffoldContainer(
           child: Form(
             key: controller.formKey,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -131,24 +158,6 @@ class AddPartiesView extends GetView<AddPartiesController> {
                             },
                           ),
                         ),
-
-                        //Party Email Address
-                        Visibility(
-                          visible:
-                              controller.partyNameController.text.isNotEmpty &&
-                                  controller.partyPhoneNumberController.text
-                                      .isNotEmpty &&
-                                  controller.selectedPartyType != null,
-                          child: TextFormField(
-                            controller: controller.partyEmailAdressController,
-                            keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              labelText: 'Email Address',
-                              hintText: 'Enter email address',
-                            ),
-                            onChanged: (value) => controller.update(),
-                          ).marginOnly(top: 20),
-                        ),
                       ],
                     ),
                   ),
@@ -214,7 +223,7 @@ class AddPartiesView extends GetView<AddPartiesController> {
 }
 
 class BalanceTab extends StatelessWidget {
-  const BalanceTab({super.key});
+  const BalanceTab({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -225,6 +234,7 @@ class BalanceTab extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 //Opening Balance
                 Expanded(
@@ -262,10 +272,6 @@ class BalanceTab extends StatelessWidget {
                     ),
                     value: controller.selectedBalanceType,
                     items: [
-                      DropdownMenuItem(
-                        child: Text('Paid'),
-                        value: 'Paid',
-                      ),
                       DropdownMenuItem(
                         child: Text('Advance'),
                         value: 'Advance',
@@ -310,13 +316,15 @@ class BalanceTab extends StatelessWidget {
                       firstDate: DateTime(2023),
                       lastDate: DateTime(2024),
                     ).then(
-                      (selectedDate) => controller.asOfDateController.text =
-                          DateFormat('dd/MM/yyyy').format(selectedDate!),
+                      (selectedDate) {
+                        controller.selectedAsOfDate = selectedDate;
+                        controller.asOfDateController.text =
+                            DateFormat('yyyy-mm-dd').format(selectedDate!);
+                      },
                     ),
                     decoration: InputDecoration(
                       labelText: 'As of Date',
                       hintText: 'Select date',
-                      // suffixIcon: Icon(IconlyLight.calendar),
                     ),
                   ),
                 )
@@ -340,6 +348,8 @@ class AddressTab extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           TextFormField(
+            controller: controller.partyAddressController,
+            keyboardType: TextInputType.streetAddress,
             decoration: InputDecoration(
               labelText: 'Address 1',
               hintText: 'Enter balance',
@@ -347,6 +357,8 @@ class AddressTab extends StatelessWidget {
           ),
           RSizedBox(height: 20),
           TextFormField(
+            controller: controller.partyEmailController,
+            keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
               labelText: 'Email',
               hintText: 'Enter Email',
@@ -510,6 +522,8 @@ class ReferenceTab extends StatelessWidget {
             ),
             RSizedBox(height: 20),
             TextFormField(
+              controller: controller.referenceEmailController,
+              keyboardType: TextInputType.emailAddress,
               decoration: InputDecoration(
                 labelText: 'Email',
                 hintText: 'Enter email',
@@ -517,6 +531,8 @@ class ReferenceTab extends StatelessWidget {
             ),
             RSizedBox(height: 20),
             TextFormField(
+              controller: controller.referenceAddressController,
+              keyboardType: TextInputType.streetAddress,
               decoration: InputDecoration(
                 labelText: 'Address',
                 hintText: 'Enter address',
@@ -535,18 +551,40 @@ class ReferenceTab extends StatelessWidget {
               dashPattern: [5, 5, 5],
               borderType: BorderType.RRect,
               child: Container(
-                padding: REdgeInsets.symmetric(horizontal: 160, vertical: 38),
-                child: Container(
-                  height: 44.h,
-                  width: 44.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AcnooAppColors.kPrimary,
+                height: 120.h,
+                width: 366.w,
+                padding: REdgeInsets.all(38),
+                decoration: BoxDecoration(
+                  image: controller.refNidPassportImage.value != null
+                      ? DecorationImage(
+                          fit: BoxFit.cover,
+                          image: FileImage(
+                            controller.refNidPassportImage.value!,
+                          ),
+                        )
+                      : null,
+                ),
+                child: InkWell(
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (context) => AcnooImagePickerPopup(
+                      galleryImage: () => controller.addNidPassportImage(
+                        initImage: controller.refNidPassportImage,
+                      ),
+                    ),
                   ),
-                  child: Icon(
-                    BootstrapIcons.camera,
-                    size: 20.spMax,
-                    color: AcnooAppColors.kWhite,
+                  child: Container(
+                    height: 44.h,
+                    width: 44.h,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                    child: Icon(
+                      BootstrapIcons.camera,
+                      size: 20.spMax,
+                      color: AcnooAppColors.kWhite,
+                    ),
                   ),
                 ),
               ),

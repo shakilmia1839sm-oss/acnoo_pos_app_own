@@ -78,7 +78,12 @@ class PartiesListView extends StatelessWidget {
           padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
-            onPressed: () => Get.toNamed('/add-parties'),
+            onPressed: () async => await Get.toNamed('/add-parties')!.then(
+              (value) {
+                controller.handleGroupingParties();
+                controller.update();
+              },
+            ),
             style: AcnooButtonStyle.kPrimaryTextButton,
             child: Text('+ Add Parties'),
           ),
@@ -147,37 +152,51 @@ class PartiesListView extends StatelessWidget {
                               final party = controller.searchResults.isNotEmpty
                                   ? controller.searchResults[index]
                                   : controller.partiesRepo.partiesList[index];
-                              return CustomerTile(party: party);
+                              return CustomerTile(
+                                onTap: () => Get.toNamed(
+                                  '/party-details',
+                                  arguments: {'party': party},
+                                ),
+                                party: party,
+                              );
                             },
                           ),
 
                     //Parties by filter
-                    ...controller.roleList.map((role) {
-                      final currentList = controller.groupedParties[role];
-                      if (currentList != null && currentList.isNotEmpty) {
-                        return controller.searchResults.isEmpty &&
-                                controller.searchController.text.isNotEmpty
-                            ? AcnooEmptyScreen(
-                                yourMsg: 'No Party Found',
-                              )
-                            : ListView.builder(
-                                itemCount: controller.searchResults.isNotEmpty
-                                    ? controller.searchResults.length
-                                    : currentList.length,
-                                itemBuilder: (context, index) {
-                                  final party =
-                                      controller.searchResults.isNotEmpty
-                                          ? controller.searchResults[index]
-                                          : currentList[index];
-                                  return CustomerTile(party: party);
-                                },
-                              );
-                      } else {
-                        return AcnooEmptyScreen(
-                          yourMsg: 'No $role found',
-                        );
-                      }
-                    })
+                    ...controller.roleList.map(
+                      (role) {
+                        final currentList = controller.groupedParties[role];
+                        if (currentList != null && currentList.isNotEmpty) {
+                          return controller.searchResults.isEmpty &&
+                                  controller.searchController.text.isNotEmpty
+                              ? AcnooEmptyScreen(
+                                  yourMsg: 'No Party Found',
+                                )
+                              : ListView.builder(
+                                  itemCount: controller.searchResults.isNotEmpty
+                                      ? controller.searchResults.length
+                                      : currentList.length,
+                                  itemBuilder: (context, index) {
+                                    final party =
+                                        controller.searchResults.isNotEmpty
+                                            ? controller.searchResults[index]
+                                            : currentList[index];
+                                    return CustomerTile(
+                                      onTap: () => Get.toNamed(
+                                        '/party-details',
+                                        arguments: {'party': party},
+                                      ),
+                                      party: party,
+                                    );
+                                  },
+                                );
+                        } else {
+                          return AcnooEmptyScreen(
+                            yourMsg: 'No $role found',
+                          );
+                        }
+                      },
+                    )
                   ],
                 ),
         ),

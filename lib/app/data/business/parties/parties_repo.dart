@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'add_parties_model.dart';
 import 'parties_model.dart';
@@ -58,12 +57,6 @@ class _PartiesRepository {
     return [];
   }
 
-  Future<String> imageToBase64(File image) async {
-    List<int> imageBytes = await image.readAsBytes();
-    String base64Image = base64Encode(imageBytes);
-    return base64Image;
-  }
-
   Future<Map<String, dynamic>?> addParty({
     required String partyName,
     required String partyType,
@@ -74,35 +67,48 @@ class _PartiesRepository {
     String? partyAddress,
     String? creditLimit,
     DateTime? asOfDate,
-    File? nidPassportImage,
+    String? nidPassportImage,
     List<AddPartyReferenceModel>? reference,
   }) async {
     String token = await _getJWT();
     dio.Dio dioClient = dio.Dio();
-
-    //Party nid image base64
-    String? partyNidBase64;
-
-    if (nidPassportImage != null) {
-      partyNidBase64 = await imageToBase64(nidPassportImage);
-    }
 
     try {
       PartiesPostModel newParty = PartiesPostModel(
         name: partyName,
         partyType: partyType,
         phone: partyPhone,
-        email: partyEmail ?? '',
-        address: partyAddress ?? '',
         openingBalance: openingBalance,
         openingBalanceType: openingBalanceType,
         creditLimit: creditLimit ?? '',
         date: asOfDate ?? DateTime.now(),
-        nidPassportImage: partyNidBase64 ?? '',
+        address: partyAddress ?? '',
+        email: partyEmail ?? '',
+        nidPassportImage: nidPassportImage ?? '',
         reference: reference ?? [],
       );
+
+      print(newParty.nidPassportImage);
+
+      dio.Response response = await dioClient.post(
+        _apiConf.baseUrl + _apiConf.partiesList,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $token",
+            "Accept": "application/json",
+          },
+        ),
+        data: newParty.toJson(),
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
     } on dio.DioException catch (e) {
-      print(e);
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.message,
+      };
     }
   }
 }

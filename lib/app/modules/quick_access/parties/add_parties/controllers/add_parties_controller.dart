@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
@@ -6,16 +7,16 @@ import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/parties/add_parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 
 class AddPartiesController extends GetxController
     with GetSingleTickerProviderStateMixin {
   final partiesRepo = PartiesRepoSingleton.instance;
 
   final imagePickerController = Get.put(AcnooImagePickerController());
-
-  Rx<File?> partyNidPassportImage = Rx<File?>(null);
 
   Future<void> addNidPassportImage({
     bool isCamera = false,
@@ -50,8 +51,6 @@ class AddPartiesController extends GetxController
   final TextEditingController partyNameController = TextEditingController();
   final TextEditingController partyPhoneNumberController =
       TextEditingController();
-  final TextEditingController partyEmailAdressController =
-      TextEditingController();
 
   //Balance Tab
   final GlobalKey<FormState> balanceFormKey = GlobalKey<FormState>();
@@ -60,9 +59,13 @@ class AddPartiesController extends GetxController
   final TextEditingController creditLimitController = TextEditingController();
   final TextEditingController asOfDateController = TextEditingController();
 
+  //Address Tab
+  final TextEditingController partyAddressController = TextEditingController();
+  final TextEditingController partyEmailController = TextEditingController();
+  Rx<File?> partyNidPassportImage = Rx<File?>(null);
+
   //Reference Tab
   final GlobalKey<FormState> referenceFormKey = GlobalKey<FormState>();
-
   final TextEditingController referenceFullNameController =
       TextEditingController();
   final TextEditingController referencePhoneNumberController =
@@ -71,59 +74,85 @@ class AddPartiesController extends GetxController
       TextEditingController();
   final TextEditingController referenceAddressController =
       TextEditingController();
-
   Rx<File?> refNidPassportImage = Rx<File?>(null);
 
-  RxList<PartyReference> partyReferences = <PartyReference>[].obs;
-  void clearReferenceFields() {
-    referenceFullNameController.clear();
-    referencePhoneNumberController.clear();
-    referenceEmailController.clear();
-    referenceAddressController.clear();
-    refNidPassportImage(null);
+  RxList<AddPartyReferenceModel> partyReferences =
+      <AddPartyReferenceModel>[].obs;
+
+  //Handle converting image to base64 string
+  Future<String> imageToBase64(File image) async {
+    List<int> imageBytes = await image.readAsBytes();
+    String base64Image = base64Encode(imageBytes);
+    return "data:image/jpeg;base64," + base64Image;
   }
 
+  //Handle Adding Reference to post request method
   void handleAddReference({
     required String fullName,
     required String mobileNumber,
     String? email,
     String? address,
     File? nidPassportImage,
-  }) {
-    PartyReference reference = PartyReference(
-      name: fullName,
-      phoneNumber: mobileNumber,
-      email: email,
-      nidPassport: refNidPassportImage.value,
-    );
+  }) async {
+    try {
+      String? refNidBase64;
 
-    if (partyReferences.length < 3) {
-      bool alreadyAdded = partyReferences.any(
-        (element) =>
-            element.phoneNumber == mobileNumber && element.name == fullName,
+      if (nidPassportImage != null) {
+        refNidBase64 = await imageToBase64(nidPassportImage);
+      }
+
+      AddPartyReferenceModel reference = AddPartyReferenceModel(
+        name: fullName,
+        phone: mobileNumber,
+        email: email,
+        address: address,
+        nidPassImage: refNidBase64,
       );
 
-      if (!alreadyAdded) {
-        partyReferences.add(reference);
-        clearReferenceFields();
+      if (partyReferences.length < 3) {
+        bool alreadyAdded = partyReferences.any(
+          (element) =>
+              element.phone == mobileNumber && element.name == fullName,
+        );
+
+        if (!alreadyAdded) {
+          partyReferences.add(reference);
+          clearReferenceFields();
+        } else {
+          showScaffoldToast(
+            context: Get.context!,
+            message: 'Reference already added',
+          );
+        }
       } else {
         showScaffoldToast(
           context: Get.context!,
-          message: 'Reference already added',
+          message: 'Reference limit reached',
         );
       }
-    } else {
+    } catch (e) {
       showScaffoldToast(
         context: Get.context!,
-        message: 'Reference limit reached',
+        message: 'Error $e',
       );
     }
     update();
   }
 
+  //Handle clearing fields after adding 1 reference
+  void clearReferenceFields() {
+    referenceFullNameController.clear();
+    referencePhoneNumberController.clear();
+    referenceEmailController.clear();
+    referenceAddressController.clear();
+    refNidPassportImage.value = null;
+    update();
+  }
+
   //-----------Selected Options------------//
   int? selectedPartyType;
-  String? selectedBalanceType = 'Paid';
+  String? selectedBalanceType = 'Advance';
+  DateTime? selectedAsOfDate;
 
   Future<void> handleAddParties({Widget? loadingWidget}) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
@@ -135,6 +164,7 @@ class AddPartiesController extends GetxController
       );
       return;
     }
+
     await Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await partiesRepo.addParty(
@@ -142,14 +172,19 @@ class AddPartiesController extends GetxController
           partyType: selectedPartyType.toString(),
           partyPhone: partyPhoneNumberController.text,
           openingBalance: openingBalanceController.text,
-          nidPassportImage: partyNidPassportImage.value,
+          openingBalanceType: selectedBalanceType!,
+          asOfDate: selectedAsOfDate,
+          nidPassportImage: partyNidPassportImage.value != null
+              ? await imageToBase64(partyNidPassportImage.value!)
+              : null,
+          reference: partyReferences,
         );
 
         if (result != null) {
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']!['message'],
+              message: result['message']?['message'],
             );
           } else {
             await partiesRepo.updatePartiesList().then((value) => Get.back());
@@ -157,31 +192,22 @@ class AddPartiesController extends GetxController
         }
       },
       loadingWidget: loadingWidget,
+      opacity: 0.35,
+      opacityColor: AcnooAppColors.k02,
     );
   }
 
   @override
   void onInit() {
     super.onInit();
-    tabController = TabController(length: tabItems.length, vsync: this);
+    tabController = TabController(length: tabItems.length, vsync: this)
+      ..addListener(() {
+        tabController.index == 0
+            ? balanceFormKey.currentState?.validate()
+            : null;
+      });
     tabController.addListener(() => update());
 
     asOfDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
-}
-
-class PartyReference {
-  String name;
-  String phoneNumber;
-  String? address;
-  String? email;
-  File? nidPassport;
-
-  PartyReference({
-    required this.name,
-    required this.phoneNumber,
-    this.address,
-    this.email,
-    this.nidPassport,
-  });
 }
