@@ -83,7 +83,8 @@ class AddPartiesController extends GetxController
   Future<String> imageToBase64(File image) async {
     List<int> imageBytes = await image.readAsBytes();
     String base64Image = base64Encode(imageBytes);
-    return "data:image/jpeg;base64," + base64Image;
+    String fileExtension = path.extension(image.path);
+    return "data:image/$fileExtension;base64," + base64Image;
   }
 
   //Handle Adding Reference to post request method
