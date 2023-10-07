@@ -53,7 +53,7 @@ class ProductListController extends GetxController
     groupedProducts.clear();
     for (var product in productsRepo.productList) {
       String categoryID = product.productCategory?.name ?? "";
-      groupedProducts.putIfAbsent(categoryID, () => <Product>[].obs);
+      groupedProducts.putIfAbsent(categoryID, () => <Product>[]);
       groupedProducts[categoryID]!.add(product);
 
       update();
