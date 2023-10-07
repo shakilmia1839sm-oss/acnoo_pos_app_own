@@ -1,3 +1,7 @@
+// To parse this JSON data, do
+//
+//     final partiesModel = partiesModelFromJson(jsonString);
+
 import 'dart:convert';
 
 PartiesModel partiesModelFromJson(String str) =>
@@ -6,17 +10,26 @@ PartiesModel partiesModelFromJson(String str) =>
 String partiesModelToJson(PartiesModel data) => json.encode(data.toJson());
 
 class PartiesModel {
+  bool? success;
+  Message? message;
   Data? data;
 
   PartiesModel({
+    this.success,
+    this.message,
     this.data,
   });
 
   factory PartiesModel.fromJson(Map<String, dynamic> json) => PartiesModel(
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
         data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message?.toJson(),
         "data": data?.toJson(),
       };
 }
@@ -112,7 +125,7 @@ class Parties {
 
 class Party {
   int? id;
-  int? PartyBusinessId;
+  int? datumBusinessId;
   String? name;
   String? email;
   String? phone;
@@ -139,7 +152,7 @@ class Party {
 
   Party({
     this.id,
-    this.PartyBusinessId,
+    this.datumBusinessId,
     this.name,
     this.email,
     this.phone,
@@ -165,54 +178,46 @@ class Party {
     this.businessCategoryId,
   });
 
-  factory Party.fromJson(Map<String, dynamic> json) {
-    var referencesJson = json['reference'];
-    List<dynamic> referencesList = jsonDecode(referencesJson);
-
-    List<Reference>? references;
-    if (referencesList != null) {
-      references = referencesList.map((x) => Reference.fromJson(x)).toList();
-    }
-
-    return Party(
-      id: json["id"],
-      PartyBusinessId: json["business_id"],
-      name: json["name"],
-      email: json["email"],
-      phone: json["phone"],
-      partyType: json["party_type"],
-      address: json["address"],
-      balance: json["balance"],
-      creditLimit: json["credit_limit"],
-      balanceInfo: json["balance_info"] == null
-          ? null
-          : BalanceInfo.fromJson(
-              jsonDecode(jsonEncode(jsonDecode(json["balance_info"])))),
-      date: json["date"] == null ? null : DateTime.parse(json["date"]),
-      image: json["image"],
-      nidPassportImage: json["nid_passport_image"],
-      reference: references,
-      status: json["status"],
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
-      openingBalance: json["opening_balance"],
-      openingBalanceType: json["opening_balance_type"],
-      nidPassportImagePath: json["nid_passport_image_path"],
-      businessName: json["business.name"],
-      businessId: json["business.id"],
-      businessBusinessCategoryId: json["business.business_category_id"],
-      businessCategoryName: json["business_category.name"],
-      businessCategoryId: json["business_category.id"],
-    );
-  }
+  factory Party.fromJson(Map<String, dynamic> json) => Party(
+        id: json["id"],
+        datumBusinessId: json["business_id"],
+        name: json["name"],
+        email: json["email"],
+        phone: json["phone"],
+        partyType: json["party_type"],
+        address: json["address"],
+        balance: json["balance"],
+        creditLimit: json["credit_limit"],
+        balanceInfo: json["balance_info"] == null
+            ? null
+            : BalanceInfo.fromJson(jsonDecode(json["balance_info"])),
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        image: json["image"],
+        nidPassportImage: json["nid_passport_image"],
+        reference: json["reference"] == null
+            ? []
+            : List<Reference>.from(jsonDecode(json["reference"])!
+                .map((x) => Reference.fromJson(x))),
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        openingBalance: json["opening_balance"],
+        openingBalanceType: json["opening_balance_type"],
+        nidPassportImagePath: json["nid_passport_image_path"],
+        businessName: json["business.name"],
+        businessId: json["business.id"],
+        businessBusinessCategoryId: json["business.business_category_id"],
+        businessCategoryName: json["business_category.name"],
+        businessCategoryId: json["business_category.id"],
+      );
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "business_id": PartyBusinessId,
+        "business_id": datumBusinessId,
         "name": name,
         "email": email,
         "phone": phone,
@@ -314,5 +319,25 @@ class Link {
         "url": url,
         "label": label,
         "active": active,
+      };
+}
+
+class Message {
+  String? message;
+  String? alertType;
+
+  Message({
+    this.message,
+    this.alertType,
+  });
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
       };
 }

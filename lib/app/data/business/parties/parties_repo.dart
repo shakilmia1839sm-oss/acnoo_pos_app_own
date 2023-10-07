@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'add_parties_model.dart';
 import 'parties_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../../../services/api_services/api_const.dart';
 import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio;
 
 class _PartiesRepository {
   final GetStorage _box = GetStorage();
@@ -30,32 +32,30 @@ class _PartiesRepository {
   }
 
   Future<List<Party>> fetchParties() async {
+    String token = await _getJWT();
+
     try {
-      String token = await _getJWT();
       http.Response response = await http.get(
         Uri.parse(_apiConf.baseUrl + _apiConf.partiesList),
         headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          "Authorization": "Bearer $token",
+          "Accept": "application/json",
         },
-      ).timeout(
-        Duration(seconds: 15),
-        onTimeout: () => http.Response("Request Timeout", 408),
       );
 
-      print(response.body);
+      print(response.statusCode);
 
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
 
         PartiesModel partiesModel = PartiesModel.fromJson(responseData);
+
         return partiesModel.data?.parties?.data ?? [];
-      } else {
-        return [];
       }
-    } catch (e) {
-      throw Exception("Error fetching parties: $e");
+    } on http.ClientException catch (e) {
+      print(e);
     }
+    return [];
   }
 
   Future<String> imageToBase64(File image) async {
@@ -69,97 +69,40 @@ class _PartiesRepository {
     required String partyType,
     required String partyPhone,
     required String openingBalance,
+    required String openingBalanceType,
     String? partyEmail,
-    String? address,
-    String? openingBalanceType,
+    String? partyAddress,
     String? creditLimit,
-    String? asOfDate,
+    DateTime? asOfDate,
     File? nidPassportImage,
-    // List<Reference>? reference,
+    List<AddPartyReferenceModel>? reference,
   }) async {
     String token = await _getJWT();
+    dio.Dio dioClient = dio.Dio();
 
-    http.MultipartRequest request = http.MultipartRequest(
-      "POST",
-      Uri.parse(_apiConf.baseUrl + _apiConf.partiesList),
-    );
-
-    request.fields["name"] = partyName;
-    request.fields["party_type"] = partyType;
-    request.fields["phone"] = partyPhone;
-    request.fields["opening_balance"] = openingBalance;
-
-    //Optional Fields
-    Map<String, String?> optionalFields = {
-      "email": partyEmail,
-      "address": address,
-      "opening_balance_type": openingBalanceType,
-      "credit_limit": creditLimit,
-      "date": asOfDate,
-    };
-
-    optionalFields.forEach((key, value) {
-      if (value != null) {
-        request.fields[key] = value;
-        print('$key : $value');
-      }
-    });
+    //Party nid image base64
+    String? partyNidBase64;
 
     if (nidPassportImage != null) {
-      request.fields["nid_passport_image"] =
-          await imageToBase64(nidPassportImage);
+      partyNidBase64 = await imageToBase64(nidPassportImage);
     }
 
-    // For reference
-    // if (reference != null) {
-    //   List<Map<String, dynamic>> referenceList = reference.map((ref) {
-    //     Map<String, dynamic> referenceMap = {
-    //       "name": ref.name,
-    //       "phone": ref.phone,
-    //       "email": ref.email,
-    //       "address": ref.address,
-    //     };
-
-    //     if (ref.nidPassImage != null) {
-    //       referenceMap["nid_pass_image"] = ref.nidPassImage;
-    //     }
-
-    //     return referenceMap;
-    //   }).toList();
-
-    //   request.fields["reference"] = jsonEncode(referenceList);
-    // }
-
-    request.headers.addAll(
-      {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
     try {
-      var response =
-          await http.Response.fromStream(await request.send()).timeout(
-        Duration(seconds: 30),
-        onTimeout: () => http.Response(
-            jsonEncode(
-              {
-                "message": {"message": "Request Timeout"}
-              },
-            ),
-            408),
+      PartiesPostModel newParty = PartiesPostModel(
+        name: partyName,
+        partyType: partyType,
+        phone: partyPhone,
+        email: partyEmail ?? '',
+        address: partyAddress ?? '',
+        openingBalance: openingBalance,
+        openingBalanceType: openingBalanceType,
+        creditLimit: creditLimit ?? '',
+        date: asOfDate ?? DateTime.now(),
+        nidPassportImage: partyNidBase64 ?? '',
+        reference: reference ?? [],
       );
-      print(response.body);
-
-      return {
-        "statusCode": response.statusCode,
-        "message": jsonDecode(response.body),
-      };
-    } on http.ClientException catch (e) {
-      return {
-        "statusCode": -1,
-        "message": e.message,
-      };
+    } on dio.DioException catch (e) {
+      print(e);
     }
   }
 }

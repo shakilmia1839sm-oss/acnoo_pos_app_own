@@ -4,7 +4,6 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
@@ -84,6 +83,7 @@ class PartiesListView extends StatelessWidget {
             child: Text('+ Add Parties'),
           ),
         ),
+
         body: AcnooScaffoldContainer(
           topBar: Visibility(
             visible: !controller.isLoading.value,
@@ -102,45 +102,29 @@ class PartiesListView extends StatelessWidget {
                     ...List.generate(
                       controller.roleList.length,
                       (index) => Tab(
-                        child: Text(controller.roleList[index]),
+                        child: Text(
+                          controller.roleList[index],
+                        ),
                       ),
                     )
                   ],
                 ),
+
+                //Search Field
                 Padding(
-                  padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                  padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
                   child: TextFormField(
+                    controller: controller.searchController,
                     decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                       prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
                       hintText: 'Search here...',
-                      suffixIcon: InkResponse(
-                        onTap: () => Get.bottomSheet(
-                          FilterBottomSheet(),
-                          backgroundColor: AcnooAppColors.kWhite,
-                          isScrollControlled: false,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(30),
-                            ),
-                          ),
-                        ),
-                        child: Container(
-                          margin: REdgeInsets.all(4),
-                          height: 44.h,
-                          width: 44.h,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AcnooAppColors.kPrimary,
-                          ),
-                          child: Icon(
-                            MdiIcons.tuneVariant,
-                            color: AcnooAppColors.kWhite,
-                            size: 24.sp,
-                          ),
-                        ),
-                      ),
                     ),
+                    onChanged: (value) {
+                      controller.handleSearch(
+                        query: value,
+                        partyList: controller.currentList,
+                      );
+                    },
                   ),
                 ),
               ],
@@ -152,52 +136,48 @@ class PartiesListView extends StatelessWidget {
                   controller: controller.tabController,
                   children: [
                     //For All Parties
-                    ListView.builder(
-                      itemCount: controller.partiesRepo.partiesList.length,
-                      itemBuilder: (context, index) => CustomerTile(
-                        party: controller.partiesRepo.partiesList[index],
-                        onTap: () async => await Get.toNamed(
-                          '/party-details',
-                          arguments: {
-                            'party': controller.partiesRepo.partiesList[index]
-                          },
-                        ),
-                      ),
-                    ),
+                    controller.searchController.text.isNotEmpty &&
+                            controller.searchResults.isEmpty
+                        ? AcnooEmptyScreen(yourMsg: 'Party Not Found')
+                        : ListView.builder(
+                            itemCount: controller.searchResults.isNotEmpty
+                                ? controller.searchResults.length
+                                : controller.partiesRepo.partiesList.length,
+                            itemBuilder: (context, index) {
+                              final party = controller.searchResults.isNotEmpty
+                                  ? controller.searchResults[index]
+                                  : controller.partiesRepo.partiesList[index];
+                              return CustomerTile(party: party);
+                            },
+                          ),
 
                     //Parties by filter
                     ...controller.roleList.map((role) {
-                      final filteredCustomers =
-                          controller.partiesRepo.partiesList.where((party) {
-                        switch (party.partyType) {
-                          case "1":
-                            return role == "Supplier";
-                          case "2":
-                            return role == "Dealer";
-                          case "3":
-                            return role == "Retailer";
-                          case "4":
-                            return role == "Wholesaler";
-                          default:
-                            return false;
-                        }
-                      }).toList();
-
-                      if (filteredCustomers.isNotEmpty) {
-                        final party = filteredCustomers.first;
-                        return CustomerTile(
-                          party: party,
-                          onTap: () async => await Get.toNamed(
-                            '/party-details',
-                            arguments: {'party': party},
-                          ),
+                      final currentList = controller.groupedParties[role];
+                      if (currentList != null && currentList.isNotEmpty) {
+                        return controller.searchResults.isEmpty &&
+                                controller.searchController.text.isNotEmpty
+                            ? AcnooEmptyScreen(
+                                yourMsg: 'No Party Found',
+                              )
+                            : ListView.builder(
+                                itemCount: controller.searchResults.isNotEmpty
+                                    ? controller.searchResults.length
+                                    : currentList.length,
+                                itemBuilder: (context, index) {
+                                  final party =
+                                      controller.searchResults.isNotEmpty
+                                          ? controller.searchResults[index]
+                                          : currentList[index];
+                                  return CustomerTile(party: party);
+                                },
+                              );
+                      } else {
+                        return AcnooEmptyScreen(
+                          yourMsg: 'No $role found',
                         );
                       }
-
-                      return AcnooEmptyScreen(
-                        yourMsg: 'No $role found!',
-                      );
-                    }).toList(),
+                    })
                   ],
                 ),
         ),
