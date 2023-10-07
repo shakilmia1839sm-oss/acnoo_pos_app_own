@@ -153,11 +153,14 @@ class PartiesListView extends StatelessWidget {
                                   ? controller.searchResults[index]
                                   : controller.partiesRepo.partiesList[index];
                               return CustomerTile(
-                                onTap: () => Get.toNamed(
+                                party: party,
+                                onTap: () async => await Get.toNamed(
                                   '/party-details',
                                   arguments: {'party': party},
+                                )!
+                                    .then(
+                                  (value) => controller.update(),
                                 ),
-                                party: party,
                               );
                             },
                           ),
@@ -182,11 +185,14 @@ class PartiesListView extends StatelessWidget {
                                             ? controller.searchResults[index]
                                             : currentList[index];
                                     return CustomerTile(
-                                      onTap: () => Get.toNamed(
+                                      party: party,
+                                      onTap: () async => await Get.toNamed(
                                         '/party-details',
                                         arguments: {'party': party},
+                                      )!
+                                          .then(
+                                        (value) => controller.update(),
                                       ),
-                                      party: party,
                                     );
                                   },
                                 );

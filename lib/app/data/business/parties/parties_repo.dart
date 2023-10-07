@@ -111,6 +111,25 @@ class _PartiesRepository {
       };
     }
   }
+
+  Future<void> deleteParty(int partyID) async {
+    String token = await _getJWT();
+    try {
+      http.Response response = await http.delete(
+        Uri.parse(_apiConf.baseUrl + _apiConf.partiesList + '/$partyID'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      updatePartiesList();
+
+      print(response.body);
+    } catch (e) {
+      print(e);
+    }
+  }
 }
 
 class PartiesRepoSingleton {

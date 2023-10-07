@@ -21,11 +21,25 @@ class PartyDetailsView extends StatelessWidget {
           title: Text('Party Details'),
           actions: [
             IconButton(
-              onPressed: () {},
+              onPressed: () async =>
+                  await Get.toNamed('/add-parties', arguments: {
+                "isEditMode": true,
+                "editPartyValue": controller.party,
+              }),
               icon: Icon(FeatherIcons.edit2),
             ),
             IconButton(
-              onPressed: () {},
+              onPressed: () => Get.dialog(
+                ShowRemoveAlert(
+                  msg: 'Are you sure you want to delete this product?',
+                  onCancel: () => Get.close(1),
+                  onYes: () async {
+                    await controller.deleteParty(controller.party.id!).then(
+                          (value) => Get.close(2),
+                        );
+                  },
+                ),
+              ),
               icon: Icon(MdiIcons.trashCanOutline),
             ),
           ],
@@ -89,8 +103,10 @@ class PartyDetailsView extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          //Phone
                           InkWell(
-                            onTap: () {},
+                            onTap: () =>
+                                controller.handleCall(controller.party.phone),
                             child: Container(
                               height: 78.h,
                               width: 110.w,
@@ -119,7 +135,11 @@ class PartyDetailsView extends StatelessWidget {
                               ),
                             ),
                           ),
+
+                          //Message
                           InkWell(
+                            onTap: () =>
+                                controller.handleSMS(controller.party.phone),
                             child: Container(
                               height: 78.h,
                               width: 110.w,
@@ -147,7 +167,11 @@ class PartyDetailsView extends StatelessWidget {
                               ),
                             ),
                           ),
+
+                          //Email
                           InkWell(
+                            onTap: () =>
+                                controller.handleEmail(controller.party.email),
                             child: Container(
                               height: 78.h,
                               width: 110.w,

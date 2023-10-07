@@ -1,8 +1,14 @@
-import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
 
 class PartyDetailsController extends GetxController {
   late Party party;
+
+  final partiesRepo = PartiesRepoSingleton.instance;
 
   String getPartyType() {
     switch (party.partyType) {
@@ -17,6 +23,66 @@ class PartyDetailsController extends GetxController {
       default:
         return "";
     }
+  }
+
+  Future<void> handleCall(String? phoneNumber) async {
+    if (phoneNumber != null && phoneNumber.isNotEmpty) {
+      Uri uri = Uri(scheme: 'tel', path: phoneNumber);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No email address added!',
+      );
+    }
+  }
+
+  Future<void> handleSMS(String? phoneNumber) async {
+    if (phoneNumber != null && phoneNumber.isNotEmpty) {
+      Uri uri = Uri(scheme: 'sms', path: phoneNumber);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No email address added!',
+      );
+    }
+  }
+
+  Future<void> handleEmail(String? emailAddress) async {
+    if (emailAddress != null && emailAddress.isNotEmpty) {
+      Uri uri = Uri(scheme: 'mailto', path: emailAddress);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No email address added!',
+      );
+    }
+  }
+
+  Future<void> deleteParty(int partyID) async {
+    await Get.showOverlay(
+      asyncFunction: () async {
+        try {
+          await partiesRepo.deleteParty(partyID);
+          partiesRepo.partiesList.removeWhere((party) => party.id == partyID);
+        } catch (e) {
+          print("Error deleting brand: $e");
+        }
+      },
+      loadingWidget: Center(
+        child: CircularProgressIndicator(),
+      ),
+    ).then(
+      (value) => update(),
+    );
   }
 
   @override
