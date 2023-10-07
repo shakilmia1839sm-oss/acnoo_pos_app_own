@@ -91,6 +91,7 @@ class PartiesListController extends GetxController
       handleGroupingParties();
       update();
     });
+    update();
 
     super.onInit();
   }
