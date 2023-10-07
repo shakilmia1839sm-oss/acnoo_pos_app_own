@@ -173,7 +173,10 @@ class AddPartiesController extends GetxController
           partyPhone: partyPhoneNumberController.text,
           openingBalance: openingBalanceController.text,
           openingBalanceType: selectedBalanceType!,
+          creditLimit: creditLimitController.text,
           asOfDate: selectedAsOfDate,
+          partyAddress: partyAddressController.text,
+          partyEmail: partyEmailController.text,
           nidPassportImage: partyNidPassportImage.value != null
               ? await imageToBase64(partyNidPassportImage.value!)
               : null,
