@@ -3,8 +3,13 @@ import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/category/categories_model.dart';
 import '../../../../../data/products/category/categories_repo.dart';
+import '../../../../../data/products/colors/colors_repo.dart';
+import '../../../../../data/products/sizes/sizes_repo.dart';
+import '../../../../../data/products/units/units_repo.dart';
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
 
 class ProductListController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -17,13 +22,24 @@ class ProductListController extends GetxController
 
   final productsRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
+  final brandRepo = BrandRepositorySingleton.instance;
+  final unitRepo = UnitRepositorySingleton.instance;
+  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final productColorRepo = ProductColorRepoSingleton.instance;
+  final productSizeRepo = ProductSizesRepoSingleton.instance;
 
   //-------Get Product List From Repo------//
   RxBool isLoading = false.obs;
   Future<void> getProductData() async {
     isLoading(true);
     bool complete = await productsRepo.getProductList() &&
-        await categoryRepo.getCategoryList();
+        await categoryRepo.getCategoryList() &&
+        await brandRepo.getBrandList() &&
+        await unitRepo.getUnitList() &&
+        await warehouseRepo.getWarehouseList() &&
+        await productColorRepo.getColorList() &&
+        await productSizeRepo.getSizeList();
+
     complete ? isLoading(false) : isLoading(true);
   }
 
