@@ -18,72 +18,72 @@ import '../../../sales/add_sales/widgets/party_list_dropdown_tile.dart';
 import '../controllers/add_purchase_controller.dart';
 import '../widgets/add_purchase_drawer_settings.dart';
 
-class AddPurchaseView extends GetView<AddPurchaseController> {
+class AddPurchaseView extends StatelessWidget {
   const AddPurchaseView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: controller.scaffoldKey,
-      appBar: AppBar(
-        title: Text('Add Purchase'),
-        actions: [
-          Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            child: Row(
-              children: [
-                AcnooCustomToggle(
-                  values: ['Credit', 'Cash'],
-                  onValueChanged: (value) {
-                    controller.selectedMode.value = value;
-                    controller.update();
-                  },
-                ),
-                RSizedBox(width: 16),
-                InkResponse(
-                  onTap: () =>
-                      controller.scaffoldKey.currentState?.openEndDrawer(),
-                  child: Icon(
-                    IconlyLight.setting,
-                    size: 24.spMax,
+    return GetBuilder<AddPurchaseController>(
+      init: AddPurchaseController(),
+      builder: (controller) => Scaffold(
+        key: controller.scaffoldKey,
+        appBar: AppBar(
+          title: Text('Add Purchase'),
+          actions: [
+            Padding(
+              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              child: Row(
+                children: [
+                  AcnooCustomToggle(
+                    values: ['Credit', 'Cash'],
+                    onValueChanged: (value) {
+                      controller.selectedMode.value = value;
+                      controller.update();
+                    },
                   ),
-                )
-              ],
-            ),
-          )
-        ],
-      ),
-
-      //Action Buttons
-      bottomNavigationBar: Container(
-        color: AcnooAppColors.kWhite,
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        child: Row(
-          children: [
-            Expanded(
-              child: TextButton(
-                onPressed: () => Get.back(),
-                style: AcnooButtonStyle.kTertiaryButton,
-                child: Text('Cancel'),
+                  RSizedBox(width: 16),
+                  InkResponse(
+                    onTap: () =>
+                        controller.scaffoldKey.currentState?.openEndDrawer(),
+                    child: Icon(
+                      IconlyLight.setting,
+                      size: 24.spMax,
+                    ),
+                  )
+                ],
               ),
-            ),
-            RSizedBox(width: 20),
-            Expanded(
-              child: TextButton(
-                onPressed: () {},
-                style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('Save'),
-              ),
-            ),
+            )
           ],
         ),
-      ),
 
-      endDrawer: AddPurchaseDrawerSettings(),
+        //Action Buttons
+        bottomNavigationBar: Container(
+          color: AcnooAppColors.kWhite,
+          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: () => Get.back(),
+                  style: AcnooButtonStyle.kTertiaryButton,
+                  child: Text('Cancel'),
+                ),
+              ),
+              RSizedBox(width: 20),
+              Expanded(
+                child: TextButton(
+                  onPressed: () {},
+                  style: AcnooButtonStyle.kPrimaryTextButton,
+                  child: Text('Save'),
+                ),
+              ),
+            ],
+          ),
+        ),
 
-      body: AcnooScaffoldContainer(
-        child: GetBuilder<AddPurchaseController>(
-          init: AddPurchaseController(),
-          builder: (controller) => SingleChildScrollView(
+        endDrawer: AddPurchaseDrawerSettings(),
+
+        body: AcnooScaffoldContainer(
+          child: SingleChildScrollView(
             padding: REdgeInsets.only(bottom: 24),
             child: Column(
               children: [
