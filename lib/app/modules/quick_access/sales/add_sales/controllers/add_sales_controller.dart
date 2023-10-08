@@ -1,10 +1,31 @@
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
+import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
+
+import '../../../../../data/business/sales/installment_days/days_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../data/customer_demo.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
 
 class AddSalesController extends GetxController {
+  final partiesRepo = PartiesRepoSingleton.instance;
+  final installmentDaysRepo = InstallmentDaysRepoSingleton.instance;
+  final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
+
+  //--------Get API Data---------//
+  RxBool isLoading = false.obs;
+  Future<void> getAPIData() async {
+    isLoading(true);
+    bool complete = await partiesRepo.getPartiesList() &&
+        await installmentDaysRepo.getInstallmentDays() &&
+        await paymentTypeRepo.getPaymentTypes();
+    complete ? isLoading(false) : isLoading(true);
+  }
+
+  List<String> salesMode = ['Credit', 'Cash'];
+  RxString selectedMode = ''.obs;
+
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   final TextEditingController invoiceNoController = TextEditingController();
@@ -12,18 +33,7 @@ class AddSalesController extends GetxController {
   final TextEditingController timeController = TextEditingController();
   final TextEditingController partyListController = TextEditingController();
   final TextEditingController salesByController = TextEditingController();
-
   final TextEditingController installmentStartDate = TextEditingController();
-
-  List<String> salesMode = ['Credit', 'Cash'];
-  RxString selectedMode = ''.obs;
-
-  //Demo Customers
-  final List<AcnooDemoCustomer> customerList =
-      AcnooDemoCustomerList.demoCustomers;
-  Rx<AcnooDemoCustomer> selectedCustomer =
-      AcnooDemoCustomer(fullName: '', role: '', balance: 0.00, phoneNumber: '')
-          .obs;
 
   //Demo Sellers
   List<String> sellerNames = [
@@ -44,7 +54,6 @@ class AddSalesController extends GetxController {
     "Bank",
     "Cheque",
   ];
-  RxString selectedPaymentType = ''.obs;
 
   List<String> installmentFrequencies = [
     'Daily',
@@ -52,7 +61,6 @@ class AddSalesController extends GetxController {
     'Monthly',
     'Yearly',
   ];
-  RxString selectedinstallmentFrequency = ''.obs;
 
   Map<int, String> weekday = {
     1: 'Sun',
@@ -110,12 +118,18 @@ class AddSalesController extends GetxController {
     }
   };
 
+  //---------Selected Options----------//
+  Rx<Party?> selectedParty = Rx<Party?>(null);
+  RxString selectedPaymentType = ''.obs;
+  RxString selectedinstallmentFrequency = ''.obs;
+
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
     selectedMode.value = salesMode.first;
     selectedPaymentType.value = paymentType.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
+    await getAPIData().then((value) => update());
 
     dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());

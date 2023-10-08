@@ -18,4 +18,8 @@ class AcnooAppApi {
 
   //Parties
   final String partiesList = "/party";
+
+  //Sales
+  final String installmentDays = "/days";
+  final String paymentType = "/payment-type";
 }
