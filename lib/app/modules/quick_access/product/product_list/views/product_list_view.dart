@@ -74,11 +74,9 @@ class ProductListView extends StatelessWidget {
                         indicatorColor: Color(0xFF577EF1),
                         tabs: [
                           Tab(text: 'All Product'),
-                          ...controller.productCategory
-                              .map((productCategory) => Tab(
-                                    text: productCategory.name,
-                                  ))
-                              .toList(),
+                          ...controller.groupedProducts.entries
+                              .map((e) => Tab(text: e.key))
+                              .toList()
                         ],
                       ),
                     ),
@@ -129,19 +127,16 @@ class ProductListView extends StatelessWidget {
                                 controller.searchResults.isEmpty
                             ? AcnooEmptyScreen(yourMsg: 'Product Not Found')
                             : ListView.builder(
-                                // itemCount: controller.showableList.length,
                                 itemCount: controller.searchResults.isNotEmpty
                                     ? controller.searchResults.length
                                     : controller
                                         .productsRepo.productList.length,
-                                // padding: REdgeInsets.fromLTRB(24, 0, 24, 12),
                                 itemBuilder: (context, index) {
                                   final product =
                                       controller.searchResults.isNotEmpty
                                           ? controller.searchResults[index]
                                           : controller
                                               .productsRepo.productList[index];
-                                  // controller.showableList[index];
                                   return Padding(
                                     padding: REdgeInsets.only(
                                         top: index == 0 ? 16 : 0, bottom: 16),

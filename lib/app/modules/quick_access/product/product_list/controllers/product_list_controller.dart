@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/brands/brands_repo.dart';
-import '../../../../../data/products/category/categories_model.dart';
 import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
@@ -49,7 +48,7 @@ class ProductListController extends GetxController
     if (tabIndex == 0) {
       currentList(productsRepo.productList);
     } else {
-      String currentTab = productCategory[tabIndex - 1].name;
+      String currentTab = groupedProducts.keys.toList()[tabIndex - 1];
       currentList(getSingleCategory(currentTab));
     }
     update();
@@ -61,7 +60,7 @@ class ProductListController extends GetxController
   }
 
   late TabController tabController;
-  RxList<ProductCategory> productCategory = <ProductCategory>[].obs;
+  // RxList<ProductCategory> productCategory = <ProductCategory>[].obs;
 
   //--------Group Products By Category ID--------//
   Map<String, List<Product>> groupedProducts = {};
@@ -71,7 +70,7 @@ class ProductListController extends GetxController
       String categoryID = product.productCategory?.name ?? "";
       groupedProducts.putIfAbsent(categoryID, () => <Product>[]);
       groupedProducts[categoryID]!.add(product);
-
+      print(groupedProducts.keys);
       update();
     }
   }
@@ -97,13 +96,13 @@ class ProductListController extends GetxController
   @override
   void onInit() async {
     await getProductData().then((_) {
-      productCategory(categoryRepo.categories);
+      handleGroupingProducts();
 
       tabController = TabController(
-        length: productCategory.length + 1,
+        length: groupedProducts.keys.length + 1,
         vsync: this,
       );
-      handleGroupingProducts();
+
       update();
     });
 
