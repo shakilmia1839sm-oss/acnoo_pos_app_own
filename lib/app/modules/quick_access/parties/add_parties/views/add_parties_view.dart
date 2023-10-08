@@ -19,7 +19,9 @@ class AddPartiesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<AddPartiesController>(
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Add Parties')),
+        appBar: AppBar(
+          title: Text(controller.isEditMode ? 'Edit Parties' : 'Add Parties'),
+        ),
 
         //Action btn
         bottomNavigationBar: Container(
@@ -319,7 +321,7 @@ class BalanceTab extends StatelessWidget {
                       (selectedDate) {
                         controller.selectedAsOfDate = selectedDate;
                         controller.asOfDateController.text =
-                            DateFormat('yyyy-mm-dd').format(selectedDate!);
+                            DateFormat('yyyy-MM-dd').format(selectedDate!);
                       },
                     ),
                     decoration: InputDecoration(
@@ -388,7 +390,16 @@ class AddressTab extends StatelessWidget {
                           controller.partyNidPassportImage.value!,
                         ),
                       )
-                    : null,
+                    : controller.editPartyValue?.nidPassportImage != null
+                        ? DecorationImage(
+                            image: NetworkImage(
+                              controller.apiConf.imageBaseUrl +
+                                  'storage/' +
+                                  controller.editPartyValue!.nidPassportImage!,
+                            ),
+                            fit: BoxFit.cover,
+                          )
+                        : null,
               ),
               child: InkWell(
                 onTap: () => showDialog(

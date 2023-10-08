@@ -78,7 +78,11 @@ class PartiesListView extends StatelessWidget {
           padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
-            onPressed: () async => await Get.toNamed('/add-parties')!.then(
+            onPressed: () async => await Get.toNamed(
+              '/add-parties',
+              arguments: {'isEditMode': false},
+            )!
+                .then(
               (value) {
                 controller.handleGroupingParties();
                 controller.update();

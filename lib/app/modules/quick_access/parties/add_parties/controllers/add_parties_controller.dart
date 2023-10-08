@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:electronics_pos/services/api_services/api_const.dart';
+import 'package:path/path.dart' as path;
 
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,6 +20,49 @@ class AddPartiesController extends GetxController
   final partiesRepo = PartiesRepoSingleton.instance;
 
   final imagePickerController = Get.put(AcnooImagePickerController());
+
+  final apiConf = AcnooAppApi();
+
+  bool isEditMode = false;
+  Party? editPartyValue;
+
+  Future<void> checkIfEditMode(bool mode) async {
+    if (mode) {
+      // If in edit mode, try to get the value associated with the key
+      var argumentValue = Get.arguments?["editPartyValue"];
+
+      // Check if the argumentValue is not null and is of type Product
+      if (argumentValue != null && argumentValue is Party) {
+        editPartyValue = argumentValue;
+        partyNameController.text = editPartyValue?.name ?? '';
+        selectedPartyType = int.tryParse(editPartyValue!.partyType!);
+        partyPhoneNumberController.text = editPartyValue?.phone ?? '';
+        openingBalanceController.text =
+            editPartyValue?.balanceInfo?.openingBalance ?? '';
+        creditLimitController.text =
+            editPartyValue?.creditLimit.toString() ?? '';
+        selectedBalanceType =
+            editPartyValue?.balanceInfo?.openingBalanceType ?? '';
+        asOfDateController.text = DateFormat('yyyy-MM-dd').format(
+          editPartyValue?.date ?? DateTime.now(),
+        );
+        partyAddressController.text = editPartyValue?.address ?? '';
+        partyEmailController.text = editPartyValue?.email ?? '';
+
+        editPartyValue?.reference?.map(
+          (ref) => partyReferences.add(
+            AddPartyReferenceModel(
+              name: ref.name ?? '',
+              phone: ref.phone ?? '',
+              address: ref.address,
+              email: ref.email,
+              nidPassImage: ref.nidPassImage,
+            ),
+          ),
+        );
+      }
+    }
+  }
 
   Future<void> addNidPassportImage({
     bool isCamera = false,
@@ -210,8 +256,15 @@ class AddPartiesController extends GetxController
             ? balanceFormKey.currentState?.validate()
             : null;
       });
+    isEditMode = Get.arguments['isEditMode'] ?? false;
     tabController.addListener(() => update());
 
-    asOfDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    asOfDateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  }
+
+  @override
+  void onReady() async {
+    await checkIfEditMode(isEditMode).then((value) => update());
+    super.onReady();
   }
 }
