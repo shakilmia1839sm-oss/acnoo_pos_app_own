@@ -10,17 +10,25 @@ WarehouseModel warehouseModelFromJson(String str) =>
 String warehouseModelToJson(WarehouseModel data) => json.encode(data.toJson());
 
 class WarehouseModel {
+  bool success;
+  Message message;
   Data data;
 
   WarehouseModel({
+    required this.success,
+    required this.message,
     required this.data,
   });
 
   factory WarehouseModel.fromJson(Map<String, dynamic> json) => WarehouseModel(
+        success: json["success"],
+        message: Message.fromJson(json["message"]),
         data: Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message.toJson(),
         "data": data.toJson(),
       };
 }
@@ -34,11 +42,11 @@ class Data {
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         warehouse: List<Warehouse>.from(
-            json["model"].map((x) => Warehouse.fromJson(x))),
+            json["warehouse"].map((x) => Warehouse.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "model": List<dynamic>.from(warehouse.map((x) => x.toJson())),
+        "warehouse": List<dynamic>.from(warehouse.map((x) => x.toJson())),
       };
 }
 
@@ -99,5 +107,25 @@ class Warehouse {
         "created_at": createdAt.toIso8601String(),
         "updated_at": updatedAt.toIso8601String(),
         "laravel_through_key": laravelThroughKey,
+      };
+}
+
+class Message {
+  String message;
+  String alertType;
+
+  Message({
+    required this.message,
+    required this.alertType,
+  });
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
       };
 }
