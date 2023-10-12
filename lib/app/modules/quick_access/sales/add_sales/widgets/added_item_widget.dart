@@ -8,6 +8,14 @@ class AddedItemWidget extends StatelessWidget {
   const AddedItemWidget(
       {Key? key,
       required this.serialNo,
+      required this.productName,
+      required this.salePrice,
+      required this.selectedQty,
+      required this.productUnit,
+      required this.freeQty,
+      required this.discount,
+
+      //Visible Settings
       required this.showItemName,
       required this.showItemPrice,
       required this.showItemQty,
@@ -16,7 +24,16 @@ class AddedItemWidget extends StatelessWidget {
       required this.showItemTax})
       : super(key: key);
 
+  //Product Property
   final int serialNo;
+  final String productName;
+  final int salePrice;
+  final int selectedQty;
+  final String productUnit;
+  final int freeQty;
+  final int discount;
+
+  //Visible Settings
   final bool showItemName;
   final bool showItemPrice;
   final bool showItemQty;
@@ -53,7 +70,7 @@ class AddedItemWidget extends StatelessWidget {
                   Visibility(
                     visible: showItemName,
                     child: Text(
-                      'Watch',
+                      '$productName',
                       style: AcnooTextStyle.kSubtitleText
                           .copyWith(fontSize: 18.sp),
                     ),
@@ -63,7 +80,7 @@ class AddedItemWidget extends StatelessWidget {
               Visibility(
                 visible: showItemPrice,
                 child: Text(
-                  '\$2000.00',
+                  '\$${salePrice}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
@@ -88,7 +105,7 @@ class AddedItemWidget extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '10 Pc’s x 200 = \$2000.00',
+                  '${selectedQty}  ${productUnit} x ${salePrice} = \$${(selectedQty * salePrice).toStringAsFixed(2)}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.sp,
                     color: AcnooAppColors.k03,
@@ -112,7 +129,7 @@ class AddedItemWidget extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '2 Pc',
+                  '${freeQty} ${productUnit}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.sp,
                     color: AcnooAppColors.k03,

@@ -399,8 +399,10 @@ class AcnooDiscountChip extends StatelessWidget {
     this.chipUnit,
     this.prefixIcon,
     this.hintText,
+    this.maxLength,
     this.readOnly = false,
     this.onTap,
+    this.onChanged,
     this.chipController,
   }) : super(key: key);
 
@@ -411,8 +413,10 @@ class AcnooDiscountChip extends StatelessWidget {
   final String? chipUnit;
   final Widget? prefixIcon;
   final String? hintText;
+  final int? maxLength;
   final bool readOnly;
   final Function()? onTap;
+  final Function(String value)? onChanged;
   final TextEditingController? chipController;
 
   @override
@@ -450,12 +454,15 @@ class AcnooDiscountChip extends StatelessWidget {
             style: textStyle ?? AcnooTextStyle.kSubtitleText,
             decoration: InputDecoration(
               hintText: hintText ?? "0",
+              counterText: '',
               contentPadding: REdgeInsets.symmetric(horizontal: 2),
               border: InputBorder.none,
               focusedBorder: InputBorder.none,
               enabledBorder: InputBorder.none,
             ),
             onTap: onTap,
+            onChanged: onChanged,
+            maxLength: maxLength,
             keyboardType: TextInputType.number,
             inputFormatters: <TextInputFormatter>[
               FilteringTextInputFormatter.digitsOnly,

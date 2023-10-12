@@ -65,6 +65,12 @@ class AcnooInputDecoration {
     enabledBorder: const UnderlineInputBorder(
       borderSide: BorderSide(color: AcnooAppColors.k03),
     ),
+    errorBorder: const UnderlineInputBorder(
+      borderSide: BorderSide(color: AcnooAppColors.k06),
+    ),
+    focusedErrorBorder: const UnderlineInputBorder(
+      borderSide: BorderSide(color: AcnooAppColors.k06),
+    ),
   );
 }
 

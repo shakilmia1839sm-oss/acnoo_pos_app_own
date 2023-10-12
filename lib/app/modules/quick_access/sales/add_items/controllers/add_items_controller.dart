@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/products/products_repo.dart';
-import '../../../../../data/products/purchase/add_purchase_repo.dart';
+import '../../../../../data/products/purchase/purchase_repo.dart';
 
 class AddItemsController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   final productsRepo = ProductRepoSingleton.instance;
-  final addPurchaseRepo = AddPurchaseRepoSingleton.instance;
+  final purchaseRepo = PurchaseRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
   Future<void> getProducts() async {
@@ -74,12 +74,12 @@ class AddItemsController extends GetxController {
         // variation: product.
       );
 
-      final bool alreadyAdded = addPurchaseRepo.items.any((element) {
+      final bool alreadyAdded = purchaseRepo.items.any((element) {
         return element.productId == item.productId;
       });
 
       if (!alreadyAdded) {
-        addPurchaseRepo.items.add(item);
+        purchaseRepo.items.add(item);
         Get.back();
       } else {
         showScaffoldToast(

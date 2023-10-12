@@ -1,14 +1,13 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:intl/intl.dart';
+
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_model.dart';
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:electronics_pos/app/data/products/purchase/add_purchase_model.dart';
-import 'package:electronics_pos/app/data/products/purchase/add_purchase_repo.dart';
-import 'package:flutter/material.dart';
-
-import 'package:intl/intl.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
-
-import 'package:get/get.dart';
+import 'package:electronics_pos/app/data/products/purchase/purchase_repo.dart';
 
 import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
@@ -18,7 +17,7 @@ import '../../../../../widgets/common_widgets.dart';
 class AddPurchaseController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
-  final addPurchaseRepo = AddPurchaseRepoSingleton.instance;
+  final purchaseRepo = PurchaseRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
 
@@ -30,7 +29,7 @@ class AddPurchaseController extends GetxController {
   }
 
   //-----------Form Field's Controller-----------//
-  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   final TextEditingController invoiceNoController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
@@ -94,6 +93,8 @@ class AddPurchaseController extends GetxController {
   };
 
   //Drawer Settings
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Transaction Header': {
       'Invoice No': true.obs,
@@ -133,6 +134,7 @@ class AddPurchaseController extends GetxController {
   RxDouble dueAmount = RxDouble(0.0);
   RxDouble discountAmount = RxDouble(0.00);
   RxDouble totalAmount = RxDouble(0.00);
+  RxDouble paidAmount = RxDouble(0.00);
 
   int calculateSubtotalAmount() {
     return selectedProducts.fold(
@@ -197,7 +199,9 @@ class AddPurchaseController extends GetxController {
     dueAmount(tmpDueAmount);
   }
 
-  Future<void> handleAddPurchase({Widget? loadingWidget}) async {
+  Future<void> handleAddPurchase(
+      {Widget? loadingWidget, required Widget statusWidget}) async {
+    // print('called');
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     if (!hasConnection) {
@@ -209,27 +213,29 @@ class AddPurchaseController extends GetxController {
     }
     await Get.showOverlay(
       asyncFunction: () async {
-        Map<String, dynamic>? result = await addPurchaseRepo.addPurchase(
+        Map<String, dynamic>? result = await purchaseRepo.addPurchase(
           partyID: selectedParty.value?.id ?? 0,
           userID: userInfoRepo.userInfo?.id ?? 0,
           paymentTypeID: selectedPaymentType.value?.id ?? 0,
+          items: purchaseRepo.items,
           purchaseDate: dateController.text,
           dueDate: DateFormat("dd/MM/yyyy").format(DateTime.now()),
-          totalAmount: calculateTotalAmount(20).toInt(),
-          paidAmount: int.parse(
-            receivedAmountController.text.isEmpty
-                ? "0"
-                : receivedAmountController.text,
-          ),
+          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
+          paidAmount: paidAmount.toInt(),
         );
         if (result != null) {
           if (result['statusCode'] != 201) {
+            print(result["message"]);
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']!['message'],
+              message: result["message"],
             );
           } else {
-            await productRepo.updateProductList().then((value) => Get.back());
+            purchaseRepo.items.clear();
+            Get.dialog(
+              statusWidget,
+              barrierDismissible: false,
+            );
           }
         }
       },
@@ -256,7 +262,7 @@ class AddPurchaseController extends GetxController {
         .toList();
 
     //Get The added item list
-    selectedProducts(addPurchaseRepo.items);
+    selectedProducts(purchaseRepo.items);
 
     dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
@@ -264,7 +270,7 @@ class AddPurchaseController extends GetxController {
 
   @override
   void onClose() {
-    addPurchaseRepo.items.clear();
+    purchaseRepo.items.clear();
     super.onClose();
   }
 }
