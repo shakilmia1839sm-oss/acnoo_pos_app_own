@@ -13,7 +13,6 @@ import '../../../../../widgets/constants.dart';
 import '../../../../../data/business/parties/parties_model.dart';
 import '../controllers/add_sales_controller.dart';
 import '../widgets/add_sales_drawer_settings.dart';
-import '../widgets/added_item_widget.dart';
 import '../widgets/custom_toggle.dart';
 
 class AddSalesView extends StatelessWidget {
@@ -607,38 +606,38 @@ class AddSalesView extends StatelessWidget {
                                             //TODO:Fix bottom padding dynamically later
                                             bottom: index == 19 ? 0 : 4,
                                           ),
-                                          child: AddedItemWidget(
-                                            serialNo: index + 1,
-                                            showItemName: controller
-                                                .drawerSettings[
-                                                    'Items Section']![
-                                                    'Item Name']!
-                                                .value,
-                                            showItemPrice: controller
-                                                .drawerSettings[
-                                                    'Items Section']![
-                                                    'Item Price']!
-                                                .value,
-                                            showItemQty: controller
-                                                .drawerSettings[
-                                                    'Items Section']![
-                                                    'Quantity']!
-                                                .value,
-                                            showFreeQty: controller
-                                                .drawerSettings[
-                                                    'Items Section']![
-                                                    'Free Items']!
-                                                .value,
-                                            showItemDiscount: controller
-                                                .drawerSettings[
-                                                    'Items Section']![
-                                                    'Discount']!
-                                                .value,
-                                            showItemTax: controller
-                                                .drawerSettings[
-                                                    'Items Section']!['Tax']!
-                                                .value,
-                                          ),
+                                          // child: AddedItemWidget(
+                                          //   serialNo: index + 1,
+                                          //   showItemName: controller
+                                          //       .drawerSettings[
+                                          //           'Items Section']![
+                                          //           'Item Name']!
+                                          //       .value,
+                                          //   showItemPrice: controller
+                                          //       .drawerSettings[
+                                          //           'Items Section']![
+                                          //           'Item Price']!
+                                          //       .value,
+                                          //   showItemQty: controller
+                                          //       .drawerSettings[
+                                          //           'Items Section']![
+                                          //           'Quantity']!
+                                          //       .value,
+                                          //   showFreeQty: controller
+                                          //       .drawerSettings[
+                                          //           'Items Section']![
+                                          //           'Free Items']!
+                                          //       .value,
+                                          //   showItemDiscount: controller
+                                          //       .drawerSettings[
+                                          //           'Items Section']![
+                                          //           'Discount']!
+                                          //       .value,
+                                          //   showItemTax: controller
+                                          //       .drawerSettings[
+                                          //           'Items Section']!['Tax']!
+                                          //       .value,
+                                          // ),
                                         ),
                                       ),
                                     ),

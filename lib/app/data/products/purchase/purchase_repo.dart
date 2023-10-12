@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../../../services/api_services/api_const.dart';
@@ -11,9 +12,21 @@ class _PurchaseRepository {
   final _apiConf = AcnooAppApi();
 
   List<PurchaseItem> items = <PurchaseItem>[];
+  PurchaseListModel? purchaseList;
+
+  Future<bool> getPurchaseData() async {
+    bool loadingComplete = true;
+    if (purchaseList == null) {
+      loadingComplete = false;
+      purchaseList = await fetchPurchaseList();
+      loadingComplete = true;
+    }
+    return loadingComplete;
+  }
 
   Future<String> _getJWT() async => await _box.read('jwt');
 
+  dio.Dio dioClient = dio.Dio();
   Future<Map<String, dynamic>?> addPurchase({
     required int partyID,
     required int userID,
@@ -26,7 +39,6 @@ class _PurchaseRepository {
     required int paidAmount,
     int? dueAmount,
   }) async {
-    dio.Dio dioClient = dio.Dio();
     String token = await _getJWT();
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
@@ -57,7 +69,6 @@ class _PurchaseRepository {
       "is_adjustment": 1,
     };
     try {
-      print(jsonEncode(newPurchase));
       dio.Response response = await dioClient.post(
         _apiConf.baseUrl + _apiConf.purchase,
         options: dio.Options(
@@ -78,6 +89,32 @@ class _PurchaseRepository {
         "statusCode": -1,
         "message": e.response?.data['message'],
       };
+    }
+  }
+
+  Future<PurchaseListModel?> fetchPurchaseList() async {
+    String token = await _getJWT();
+    try {
+      dio.Response response = await dioClient.get(
+        _apiConf.baseUrl + _apiConf.purchase,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $token",
+            "Accept": "application/json",
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        PurchaseListModel purchaseListModel =
+            PurchaseListModel.fromJson(response.data);
+        return purchaseListModel;
+      } else {
+        return null;
+      }
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
     }
   }
 }

@@ -10,7 +10,7 @@ import 'package:electronics_pos/app/widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 
-class InvoicePrintSettingView extends GetView<InvoicePrintSettingController> {
+class InvoicePrintSettingView extends StatelessWidget {
   const InvoicePrintSettingView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
