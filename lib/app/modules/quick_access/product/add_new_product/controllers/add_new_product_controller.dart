@@ -100,10 +100,15 @@ class AddNewProductController extends GetxController
         productImages.add(image);
       }
     } else {
-      final List<File?>? images =
-          await imagePickerController.pickMultipleImages();
-      if (images != null && images.isNotEmpty) {
-        productImages.addAll(images);
+      // final List<File?>? images =
+      //     await imagePickerController.pickMultipleImages();
+
+      // if (images != null && images.isNotEmpty) {
+      //   productImages.addAll(images);
+      // }
+      final File? image = await imagePickerController.galleryImage();
+      if (image != null) {
+        productImages.add(image);
       }
     }
     update();
