@@ -1,20 +1,21 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../data/customer_demo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../../../sales/add_sales/widgets/custom_toggle.dart';
-import '../../../sales/add_sales/widgets/party_list_dropdown_tile.dart';
 import '../controllers/add_purchase_controller.dart';
 import '../widgets/add_purchase_drawer_settings.dart';
 
@@ -63,7 +64,10 @@ class AddPurchaseView extends StatelessWidget {
             children: [
               Expanded(
                 child: TextButton(
-                  onPressed: () => Get.back(),
+                  onPressed: () {
+                    controller.addPurchaseRepo.items.clear();
+                    Get.back();
+                  },
                   style: AcnooButtonStyle.kTertiaryButton,
                   child: Text('Cancel'),
                 ),
@@ -71,7 +75,14 @@ class AddPurchaseView extends StatelessWidget {
               RSizedBox(width: 20),
               Expanded(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () => controller.handleAddPurchase(
+                    loadingWidget: Center(
+                      child: LoadingAnimationWidget.inkDrop(
+                        color: AcnooAppColors.kPrimary,
+                        size: 50,
+                      ),
+                    ),
+                  ),
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Save'),
                 ),
@@ -217,7 +228,7 @@ class AddPurchaseView extends StatelessWidget {
                         ),
                       ),
 
-                      //Party Due
+                      //Party Selection
                       Visibility(
                         visible: controller
                             .drawerSettings['Transaction Header']![
@@ -225,6 +236,7 @@ class AddPurchaseView extends StatelessWidget {
                             .value,
                         child: Column(
                           children: [
+                            //Party Balance
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
@@ -236,14 +248,15 @@ class AddPurchaseView extends StatelessWidget {
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
-
-                                //TODO: Add Subtraction functionality
-                                Text(
-                                  '\$500',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    color: AcnooAppColors.k05,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
+                                Obx(
+                                  () => Text(
+                                    '\$${controller.selectedParty.value?.balance ?? 0}',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      color: AcnooAppColors.k05,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -251,7 +264,7 @@ class AddPurchaseView extends StatelessWidget {
                             RSizedBox(height: 6),
 
                             //Party List
-                            SearchField<AcnooDemoCustomer>(
+                            SearchField<Party>(
                               controller: controller.partyListController,
                               searchInputDecoration: InputDecoration(
                                 labelText: 'Parties*',
@@ -351,26 +364,86 @@ class AddPurchaseView extends StatelessWidget {
                                 ),
 
                                 //Parties List
-                                ...controller.customerList
+                                ...controller.supplierList
                                     .map(
-                                      (customer) => SearchFieldListItem<
-                                          AcnooDemoCustomer>(
-                                        customer.fullName,
-                                        item: customer,
-                                        child: PartiesListDropdownTile(
-                                          fullName: customer.fullName,
-                                          balance: customer.balance,
-                                          phoneNumber: customer.phoneNumber,
+                                      (party) => SearchFieldListItem(
+                                        party.name!,
+                                        item: party,
+                                        child: Padding(
+                                          padding: REdgeInsets.all(10),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    party.name!,
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: Color(0xff1A1A1A),
+                                                    ),
+                                                  ),
+                                                  RSizedBox(height: 4),
+                                                  Text(
+                                                    party.phone ?? '',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 13.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: AcnooAppColors.k03,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.end,
+                                                children: [
+                                                  Text(
+                                                    'Balance',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 13.sp,
+                                                      color: AcnooAppColors.k03,
+                                                    ),
+                                                  ),
+                                                  RSizedBox(height: 4),
+                                                  Text(
+                                                    "\$${party.balance}",
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 13.sp,
+                                                      color: (party.balance ??
+                                                                  0) <
+                                                              1000
+                                                          ? AcnooAppColors.k05
+                                                          : AcnooAppColors.k09,
+                                                    ),
+                                                  )
+                                                ],
+                                              )
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     )
                                     .toList(),
                               ],
                               onSuggestionTap: (selected) {
-                                if (selected.item != null) {
-                                  controller.selectedCustomer.value =
-                                      selected.item!;
-                                }
+                                controller.selectedParty(selected.item);
                               },
                             ),
                             RSizedBox(height: 20),
@@ -429,45 +502,79 @@ class AddPurchaseView extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                content: ListView.builder(
-                                  physics: NeverScrollableScrollPhysics(),
-                                  shrinkWrap: true,
-                                  itemCount: 20,
-                                  itemBuilder: (context, index) => Padding(
-                                    padding: REdgeInsets.only(
-                                      top: index == 0 ? 12 : 0,
-                                      //TODO:Fix bottom padding dynamically later
-                                      bottom: index == 19 ? 0 : 4,
-                                    ),
-                                    child: AddedItemWidget(
-                                      serialNo: index + 1,
-                                      showItemName: controller
-                                          .drawerSettings['Items Section']![
-                                              'Item Name']!
-                                          .value,
-                                      showItemPrice: controller
-                                          .drawerSettings['Items Section']![
-                                              'Item Price']!
-                                          .value,
-                                      showItemQty: controller
-                                          .drawerSettings['Items Section']![
-                                              'Quantity']!
-                                          .value,
-                                      showFreeQty: controller
-                                          .drawerSettings['Items Section']![
-                                              'Free Items']!
-                                          .value,
-                                      showItemDiscount: controller
-                                          .drawerSettings['Items Section']![
-                                              'Discount']!
-                                          .value,
-                                      showItemTax: controller
-                                          .drawerSettings['Items Section']![
-                                              'Tax']!
-                                          .value,
-                                    ),
-                                  ),
-                                ),
+                                content: controller.selectedProducts.isEmpty
+                                    ? Container(
+                                        height: 100.h,
+                                        alignment: Alignment.center,
+                                        child: Text('No item added yet!'),
+                                      )
+                                    : ListView.builder(
+                                        physics: NeverScrollableScrollPhysics(),
+                                        shrinkWrap: true,
+                                        itemCount:
+                                            controller.selectedProducts.length,
+                                        itemBuilder: (context, index) {
+                                          final product = controller
+                                              .selectedProducts[index];
+
+                                          return Padding(
+                                            padding: REdgeInsets.only(
+                                              top: index == 0 ? 12 : 0,
+                                              bottom: index + 1 ==
+                                                      controller
+                                                          .selectedProducts
+                                                          .length
+                                                  ? 0
+                                                  : 4,
+                                            ),
+                                            child: AddedItemWidget(
+                                              serialNo: index + 1,
+                                              productName: product.productName,
+                                              freeQty: int.parse(
+                                                product.freeQuantity,
+                                              ),
+                                              productUnit:
+                                                  product.unit?.name ?? '',
+                                              salePrice:
+                                                  int.parse(product.salePrice),
+                                              selectedQty:
+                                                  int.parse(product.quantity),
+                                              discount:
+                                                  product.discountInPercent ??
+                                                      0,
+                                              showItemName: controller
+                                                  .drawerSettings[
+                                                      'Items Section']![
+                                                      'Item Name']!
+                                                  .value,
+                                              showItemPrice: controller
+                                                  .drawerSettings[
+                                                      'Items Section']![
+                                                      'Item Price']!
+                                                  .value,
+                                              showItemQty: controller
+                                                  .drawerSettings[
+                                                      'Items Section']![
+                                                      'Quantity']!
+                                                  .value,
+                                              showFreeQty: controller
+                                                  .drawerSettings[
+                                                      'Items Section']![
+                                                      'Free Items']!
+                                                  .value,
+                                              showItemDiscount: controller
+                                                  .drawerSettings[
+                                                      'Items Section']![
+                                                      'Discount']!
+                                                  .value,
+                                              showItemTax: controller
+                                                  .drawerSettings[
+                                                      'Items Section']!['Tax']!
+                                                  .value,
+                                            ),
+                                          );
+                                        },
+                                      ),
                               ),
                             ),
                             RSizedBox(height: 12),
@@ -481,12 +588,14 @@ class AddPurchaseView extends StatelessWidget {
                                     color: AcnooAppColors.k03,
                                   ),
                                 ),
-                                Text(
-                                  'Total Tax Amt:af0.0',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    color: AcnooAppColors.k03,
-                                  ),
-                                ),
+
+                                //!This will be added to the next version of the app(Tax Feature)
+                                // Text(
+                                //   'Total Tax Amt:af0.0',
+                                //   style: AcnooTextStyle.kSubtitleText.copyWith(
+                                //     color: AcnooAppColors.k03,
+                                //   ),
+                                // ),
                               ],
                             ),
                             RSizedBox(height: 12),
@@ -495,12 +604,12 @@ class AddPurchaseView extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Total Qty: 20 pc’s',
+                                  'Total Qty: ${controller.calculateTotalQty()}',
                                   style: AcnooTextStyle.kSubtitleText
                                       .copyWith(color: AcnooAppColors.k03),
                                 ),
                                 Text(
-                                  'Subtotal: \$4000',
+                                  'Subtotal: \$${controller.calculateSubtotalAmount()}',
                                   style: AcnooTextStyle.kSubtitleText
                                       .copyWith(color: AcnooAppColors.k03),
                                 ),
@@ -510,7 +619,10 @@ class AddPurchaseView extends StatelessWidget {
 
                             //Add New Item Button
                             GestureDetector(
-                              onTap: () => Get.toNamed('/add-items'),
+                              onTap: () async =>
+                                  await Get.toNamed('/add-items')!.then(
+                                (value) => controller.update(),
+                              ),
                               child: Container(
                                 padding: REdgeInsets.symmetric(vertical: 10),
                                 alignment: Alignment.center,
@@ -626,13 +738,66 @@ class AddPurchaseView extends StatelessWidget {
                                                   ),
                                                   Row(
                                                     children: [
+                                                      //Discount In Percent
                                                       AcnooDiscountChip(
-                                                        height: 35,
-                                                        chipColor:
-                                                            AcnooAppColors.k05,
-                                                      ),
+                                                          chipController: controller
+                                                              .discountInPercentController,
+                                                          maxLength: 2,
+                                                          height: 35,
+                                                          chipColor:
+                                                              AcnooAppColors
+                                                                  .k05,
+                                                          onChanged: (value) {
+                                                            controller.handleDiscountField(
+                                                                subTotalAmount:
+                                                                    controller
+                                                                        .calculateSubtotalAmount());
+                                                            controller
+                                                                .calculateTotalAmount(
+                                                                    controller
+                                                                        .discountAmount
+                                                                        .value);
+                                                            controller.calculateDueAmount(
+                                                                double.parse(controller
+                                                                        .receivedAmountController
+                                                                        .text
+                                                                        .isEmpty
+                                                                    ? "0"
+                                                                    : controller
+                                                                        .receivedAmountController
+                                                                        .text));
+                                                          }),
                                                       RSizedBox(width: 10),
+
+                                                      //Discount In Cash
                                                       AcnooDiscountChip(
+                                                        chipController: controller
+                                                            .discountInCashController,
+                                                        onChanged: (value) {
+                                                          controller
+                                                              .handleDiscountField(
+                                                            isPercent: false,
+                                                            subTotalAmount:
+                                                                controller
+                                                                    .calculateSubtotalAmount(),
+                                                          );
+
+                                                          controller
+                                                              .calculateTotalAmount(
+                                                                  controller
+                                                                      .discountAmount
+                                                                      .value);
+
+                                                          controller.calculateDueAmount(
+                                                              double.parse(controller
+                                                                      .receivedAmountController
+                                                                      .text
+                                                                      .isEmpty
+                                                                  ? "0"
+                                                                  : controller
+                                                                      .receivedAmountController
+                                                                      .text));
+                                                        },
                                                         height: 35,
                                                         chipUnit: '\$',
                                                       ),
@@ -776,15 +941,16 @@ class AddPurchaseView extends StatelessWidget {
                                           textAlign: TextAlign.end,
                                           decoration: AcnooInputDecoration
                                               .kUnstyledTextField,
-                                          child: Text(
-                                            '\$2000.00',
-                                            textAlign: TextAlign.end,
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 14.spMax,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
+                                          child: Obx(() => Text(
+                                                "\$${(controller.calculateTotalAmount(controller.discountAmount.value).toStringAsFixed(2))}",
+                                                textAlign: TextAlign.end,
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 14.spMax,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              )),
                                         ),
                                       )
                                     ],
@@ -794,20 +960,56 @@ class AddPurchaseView extends StatelessWidget {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
+                                      //Received checkbox
                                       Row(
                                         children: [
                                           RSizedBox(
                                             height: 16,
                                             width: 16,
-                                            child: Checkbox(
-                                              value:
-                                                  controller.isReceived.value,
-                                              onChanged: (value) {
-                                                controller.isReceived.value =
-                                                    value!;
-                                                controller.update();
-                                              },
-                                            ),
+                                            child: Obx(() => Checkbox(
+                                                  value: controller
+                                                      .isReceived.value,
+                                                  onChanged: (value) {
+                                                    if (value != null &&
+                                                        value) {
+                                                      controller
+                                                              .receivedAmountController
+                                                              .text =
+                                                          controller
+                                                              .calculateTotalAmount(
+                                                                  controller
+                                                                      .discountAmount
+                                                                      .value)
+                                                              .toString();
+
+                                                      controller.calculateDueAmount(
+                                                          double.parse(controller
+                                                                  .receivedAmountController
+                                                                  .text
+                                                                  .isEmpty
+                                                              ? "0"
+                                                              : controller
+                                                                  .receivedAmountController
+                                                                  .text));
+                                                    } else {
+                                                      controller
+                                                          .receivedAmountController
+                                                          .clear();
+                                                      controller.calculateDueAmount(
+                                                          double.parse(controller
+                                                                  .receivedAmountController
+                                                                  .text
+                                                                  .isEmpty
+                                                              ? "0"
+                                                              : controller
+                                                                  .receivedAmountController
+                                                                  .text));
+                                                    }
+                                                    controller.isReceived
+                                                        .value = value!;
+                                                    controller.update();
+                                                  },
+                                                )),
                                           ),
                                           RSizedBox(width: 12),
                                           Text(
@@ -819,15 +1021,44 @@ class AddPurchaseView extends StatelessWidget {
                                           ),
                                         ],
                                       ),
+
+                                      //Received TextField
                                       RSizedBox(
                                         width: 178,
                                         child: TextFormField(
+                                          controller: controller
+                                              .receivedAmountController,
                                           textAlign: TextAlign.end,
+                                          keyboardType: TextInputType.number,
+                                          inputFormatters: <TextInputFormatter>[
+                                            FilteringTextInputFormatter
+                                                .digitsOnly,
+                                          ],
                                           decoration: AcnooInputDecoration
                                               .kUnstyledTextField
                                               .copyWith(
                                             hintText: '\$0',
                                           ),
+                                          onChanged: (value) {
+                                            final double received =
+                                                double.parse(value.isEmpty
+                                                    ? '0'
+                                                    : value);
+
+                                            controller
+                                                .calculateDueAmount(received);
+
+                                            controller.isReceived(
+                                              received ==
+                                                  controller
+                                                      .calculateTotalAmount(
+                                                          controller
+                                                              .discountAmount
+                                                              .value),
+                                            );
+
+                                            controller.update();
+                                          },
                                         ),
                                       )
                                     ],
@@ -842,15 +1073,15 @@ class AddPurchaseView extends StatelessWidget {
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(color: Color(0xff1a1a1a)),
                                       ),
-                                      Text(
-                                        '\$2000.00',
-                                        textAlign: TextAlign.end,
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 14.spMax,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      )
+                                      Obx(() => Text(
+                                            '\$${controller.dueAmount.value}',
+                                            textAlign: TextAlign.end,
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 14.spMax,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ))
                                     ],
                                   ),
                                 ],
@@ -906,7 +1137,10 @@ class AddPurchaseView extends StatelessWidget {
                             ),
                             child: Row(
                               children: [
-                                Text(controller.selectedPaymentType.value),
+                                Text(
+                                  controller.selectedPaymentType.value?.name ??
+                                      '',
+                                ),
                                 RSizedBox(width: 6),
                                 Icon(
                                   UniconsLine.angle_down,
@@ -926,14 +1160,17 @@ class AddPurchaseView extends StatelessWidget {
                               fontSize: 13.spMax,
                               color: AcnooAppColors.kParagraphColor),
                           value: controller.selectedPaymentType.value,
-                          items: controller.paymentType
-                              .map(
-                                (e) =>
-                                    DropdownMenuItem(child: Text(e), value: e),
-                              )
-                              .toList(),
+                          items: List.generate(
+                            controller.paymentTypeRepo.paymentTypes.length,
+                            (index) => DropdownMenuItem(
+                              child: Text(controller
+                                  .paymentTypeRepo.paymentTypes[index].name),
+                              value: controller
+                                  .paymentTypeRepo.paymentTypes[index],
+                            ),
+                          ),
                           onChanged: (value) {
-                            controller.selectedPaymentType.value = value!;
+                            controller.selectedPaymentType(value);
                             controller.update();
                           },
                         ),
@@ -945,7 +1182,7 @@ class AddPurchaseView extends StatelessWidget {
 
                 //Loan Facilities
                 Visibility(
-                  visible: controller.selectedPaymentType.value == 'Loan',
+                  visible: controller.selectedPaymentType.value?.name == 'Loan',
                   child: Container(
                     margin: REdgeInsets.fromLTRB(24, 4, 24, 12),
                     clipBehavior: Clip.antiAlias,
