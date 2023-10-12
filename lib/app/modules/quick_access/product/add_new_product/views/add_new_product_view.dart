@@ -80,6 +80,7 @@ class AddNewProductView extends StatelessWidget {
                   ),
                 );
               }
+              controller.update();
               // print(controller.dataList.length);
             },
             style: AcnooButtonStyle.kPrimaryTextButton,

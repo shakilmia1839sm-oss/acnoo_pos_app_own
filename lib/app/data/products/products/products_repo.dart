@@ -139,16 +139,19 @@ class _ProductRepository {
     optionalFields.forEach((key, value) {
       if (value != null) {
         request.fields[key] = value;
-        print('$key : $value');
+        print('$key: $value');
       }
     });
 
-    //Variation Fields
+    // Variation Fields
     // if (variations != null) {
     //   for (int i = 0; i < variations.length; i++) {
-    //     request.fields["variation[$i][color_id]"] = variations[i].colorID.toString();
-    //     request.fields["variation[$i][size_id]"] = variations[i].sizeID.toString();
-    //     request.fields["variation[$i][quantity]"] = variations[i].quantity.toString();
+    //     request.fields["variation[$i][color_id]"] =
+    //         variations[i].colorID.toString();
+    //     request.fields["variation[$i][size_id]"] =
+    //         variations[i].sizeID.toString();
+    //     request.fields["variation[$i][quantity]"] =
+    //         variations[i].quantity.toString();
     //   }
     // }
 

@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 
 import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
@@ -24,6 +23,20 @@ class AddNewProductController extends GetxController
   void addToList() {
     dataList.add(CustomVariation(quantity: 0, colorID: 0, sizeID: 0));
     update();
+  }
+
+  List<int> variationIndex = [];
+
+  bool validateVariation() {
+    variationIndex.clear();
+    for (int i = 0; i < dataList.length; i++) {
+      if (dataList[i].quantity <= 0) {
+        variationIndex.add(i);
+      }
+    }
+
+    update();
+    return variationIndex.isEmpty;
   }
 
   List<CustomVariation> dataList = [
