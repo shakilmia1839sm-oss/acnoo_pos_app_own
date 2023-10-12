@@ -76,23 +76,23 @@ class AddPurchaseView extends StatelessWidget {
                 child: TextButton(
                   onPressed: () {
                     if (controller.formKey.currentState!.validate()) {
-                      if (controller.purchaseRepo.items.isEmpty) {
-                        showScaffoldToast(
-                          context: context,
-                          message: "Please add an item",
-                        );
-                      } else {
-                        controller.handleAddPurchase(
-                          statusWidget: _StatusDialog(),
-                          loadingWidget: Center(
-                            child: LoadingAnimationWidget.inkDrop(
-                              color: AcnooAppColors.kPrimary,
-                              size: 50,
-                            ),
+                      // if (controller.purchaseRepo.items.isEmpty) {
+                      //   showScaffoldToast(
+                      //     context: context,
+                      //     message: "Please add an item",
+                      //   );
+                      // } else {
+                      controller.handleAddPurchase(
+                        statusWidget: _StatusDialog(),
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
                           ),
-                        );
-                      }
+                        ),
+                      );
                     }
+                    // }
                   },
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Save'),

@@ -68,6 +68,7 @@ class _PurchaseRepository {
         ),
         data: jsonEncode(newPurchase),
       );
+      print(response.data);
       return {
         "statusCode": response.statusCode,
         "message": jsonEncode(response.data),
@@ -75,7 +76,7 @@ class _PurchaseRepository {
     } on dio.DioException catch (e) {
       return {
         "statusCode": -1,
-        "message": e.message,
+        "message": e.response?.data['message'],
       };
     }
   }
