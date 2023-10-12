@@ -1,9 +1,4 @@
-import 'dart:convert';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/data/products/products/products_model.dart';
-import 'package:electronics_pos/app/modules/quick_access/sales/add_items/widgets/search_item_widget.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,6 +10,9 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../controllers/add_items_controller.dart';
+import '../../../../../data/products/products/products_model.dart';
+import '../widgets/search_item_widget.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../widgets/add_items_drawer_settings.dart';
 
 class AddItemsView extends StatelessWidget {
@@ -40,10 +38,6 @@ class AddItemsView extends StatelessWidget {
         ),
 
         endDrawer: AddItemsSettingsDrawer(),
-        floatingActionButton: FloatingActionButton(onPressed: () {
-          print(jsonEncode(jsonDecode(
-              "[{\"name\":\"Name1\",\"phone\":\"12345698\",\"email\":\"erer@fdf.df\",\"address\":\"Address Re\",\"nid_pass_image\":\"party\\/reference\\/651ce7084e51f.jpeg\"},{\"name\":\"Name2\",\"phone\":\"12345698\",\"email\":\"erer@fdf.df\",\"address\":\"Address Re\",\"nid_pass_image\":null}]")));
-        }),
 
         //Action Button
         bottomNavigationBar: Container(
@@ -61,7 +55,12 @@ class AddItemsView extends StatelessWidget {
               RSizedBox.horizontal(20),
               Expanded(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    if (controller.formKey.currentState!.validate()) {
+                      controller.handleAddingProduct(
+                          controller.selectedProduct.value);
+                    }
+                  },
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Save'),
                 ),
@@ -78,6 +77,7 @@ class AddItemsView extends StatelessWidget {
                   child: Obx(
                     () => Form(
                       key: controller.formKey,
+                      // autovalidateMode: AutovalidateMode.onUserInteraction,
                       child: Column(
                         children: [
                           //Item Name
@@ -93,6 +93,12 @@ class AddItemsView extends StatelessWidget {
                                     labelText: 'Item Name*',
                                     hintText: 'Enter Item Name',
                                   ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please select a product first";
+                                    }
+                                    return null;
+                                  },
                                   maxSuggestionsInViewPort: 4,
                                   scrollbarAlwaysVisible: false,
                                   offset: Offset(0, kToolbarHeight),
@@ -226,6 +232,7 @@ class AddItemsView extends StatelessWidget {
                             child: Column(
                               children: [
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Visibility(
                                       visible: controller
@@ -241,6 +248,13 @@ class AddItemsView extends StatelessWidget {
                                             labelText: 'Quantity*',
                                             hintText: 'Enter quantity',
                                           ),
+                                          validator: (value) {
+                                            if (value == null ||
+                                                value.isEmpty) {
+                                              return "Please enter quantity";
+                                            }
+                                            return null;
+                                          },
                                         ),
                                       ),
                                     ),
@@ -293,6 +307,7 @@ class AddItemsView extends StatelessWidget {
                             child: Column(
                               children: [
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Visibility(
                                       visible: controller
@@ -309,6 +324,13 @@ class AddItemsView extends StatelessWidget {
                                             labelText: 'Purchase Price*',
                                             hintText: 'Ex. 10',
                                           ),
+                                          validator: (value) {
+                                            if (value == null ||
+                                                value.isEmpty) {
+                                              return "Please enter purchase price";
+                                            }
+                                            return null;
+                                          },
                                         ),
                                       ),
                                     ),
@@ -336,6 +358,13 @@ class AddItemsView extends StatelessWidget {
                                             labelText: 'Sales Price*',
                                             hintText: 'Ex. 10',
                                           ),
+                                          validator: (value) {
+                                            if (value == null ||
+                                                value.isEmpty) {
+                                              return "Please enter sales price";
+                                            }
+                                            return null;
+                                          },
                                         ),
                                       ),
                                     ),
