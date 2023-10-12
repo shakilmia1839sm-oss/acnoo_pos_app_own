@@ -37,6 +37,7 @@ dependencies:
   cached_network_image: ^3.2.3
   url_launcher: ^6.1.14
   flutter_image_compress: ^2.0.4
+  image_cropper: ^5.0.0
   
   
 
