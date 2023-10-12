@@ -34,7 +34,14 @@ class StockTab extends StatelessWidget {
                     hintText: 'Enter Quantity',
                     suffixIcon: IconButton(
                       onPressed: () => Get.dialog(
-                        QtySerialPopup(serialNumbers: controller.serialNumbers),
+                        QtySerialPopup(
+                          productName: controller.productNameController.text,
+                          serialNumbers: controller.serialNumbers,
+                          maxLimit: int.parse(
+                              controller.productQtyController.text.isEmpty
+                                  ? '0'
+                                  : controller.productQtyController.text),
+                        ),
                       ),
                       icon: Icon(FeatherIcons.list),
                     ),
@@ -144,7 +151,6 @@ class StockTab extends StatelessWidget {
                 controller.drawerSettings['Items Stock']!['Warehouse']!.value,
             child: Column(
               children: [
-                //TODO:Fix this dropdown
                 DropdownButtonFormField2(
                   hint: Text('Select Warehouse'),
                   decoration: InputDecoration(labelText: 'Warehouse'),
@@ -316,10 +322,16 @@ class StockTab extends StatelessWidget {
 }
 
 class QtySerialPopup extends StatefulWidget {
-  const QtySerialPopup({Key? key, required this.serialNumbers})
-      : super(key: key);
+  const QtySerialPopup({
+    Key? key,
+    this.productName,
+    required this.serialNumbers,
+    required this.maxLimit,
+  }) : super(key: key);
 
+  final String? productName;
   final List<String> serialNumbers;
+  final int maxLimit;
 
   @override
   State<QtySerialPopup> createState() => _QtySerialPopupState();
@@ -333,8 +345,8 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
   List<String> tempSerialNumbers = <String>[];
 
   bool handleAddSerialNumber(String value) {
-    if (value.isNotEmpty) {
-      if (tempSerialNumbers.length <= 50) {
+    if (tempSerialNumbers.length < widget.maxLimit) {
+      if (value.isNotEmpty) {
         if (!tempSerialNumbers.contains(value.trim())) {
           tempSerialNumbers.add(value.trim());
           return true;
@@ -377,14 +389,14 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Opening Stock - 10',
+                        'Opening Stock - ${widget.maxLimit}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 18.spMax,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
-                        'Shoes',
+                        '${widget.productName ?? ''}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -419,7 +431,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                         ),
                       ),
                       Text(
-                        '${tempSerialNumbers.length}/50 Entered',
+                        '${tempSerialNumbers.length}/${widget.maxLimit} Entered',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -473,7 +485,8 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                           value?.trim(),
                         )) {
                           return "Serial No. exists";
-                        } else if (tempSerialNumbers.length >= 50) {
+                        } else if (tempSerialNumbers.length >=
+                            widget.maxLimit) {
                           return "Maximum number reached";
                         }
                         return null;
