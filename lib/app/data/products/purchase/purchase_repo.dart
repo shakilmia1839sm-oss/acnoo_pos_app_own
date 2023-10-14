@@ -24,9 +24,14 @@ class _PurchaseRepository {
     return loadingComplete;
   }
 
+  Future<void> updatePurchaseList() async {
+    purchaseList = await fetchPurchaseList();
+  }
+
   Future<String> _getJWT() async => await _box.read('jwt');
 
   dio.Dio dioClient = dio.Dio();
+
   Future<Map<String, dynamic>?> addPurchase({
     required int partyID,
     required int userID,
@@ -60,14 +65,15 @@ class _PurchaseRepository {
       "user_id": userID,
       "warehouse_id": warehouseID,
       "payment_type_id": paymentTypeID,
-      "purchase_date": purchaseDate,
-      "due_date": dueDate,
+      "purchase_date": "11/06/2023",
+      "due_date": "11/07/2023",
       "items": newItems,
-      "total_amount": totalAmount,
-      "paid_amount": paidAmount,
-      "due_amount": dueAmount ?? 0,
-      "is_adjustment": 1,
+      "total_amount": totalAmount.toString(),
+      "paid_amount": paidAmount.toString(),
+      "due_amount": dueAmount,
+      "is_adjustment": 1
     };
+    print(jsonEncode(newPurchase));
     try {
       dio.Response response = await dioClient.post(
         _apiConf.baseUrl + _apiConf.purchase,

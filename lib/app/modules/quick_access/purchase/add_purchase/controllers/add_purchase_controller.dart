@@ -48,15 +48,6 @@ class AddPurchaseController extends GetxController {
   List<String> purchaseMode = ['Credit', 'Cash'];
   RxString selectedMode = ''.obs;
 
-  //Demo Sellers
-  List<String> sellerNames = [
-    'Jessica Miller',
-    'Alex Johnson',
-    'Michael Brown',
-    'Emily Davis',
-    'David Wilson',
-  ];
-
   //if Received
   RxBool isReceived = false.obs;
 
@@ -219,9 +210,14 @@ class AddPurchaseController extends GetxController {
           paymentTypeID: selectedPaymentType.value?.id ?? 0,
           items: purchaseRepo.items,
           purchaseDate: dateController.text,
-          dueDate: DateFormat("dd/MM/yyyy").format(DateTime.now()),
+          dueDate: DateFormat("dd/MM/yyyy").format(
+            DateTime.now().add(
+              Duration(days: 15),
+            ),
+          ),
           totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
           paidAmount: paidAmount.toInt(),
+          dueAmount: dueAmount.value.toInt(),
         );
         if (result != null) {
           if (result['statusCode'] != 201) {
@@ -232,6 +228,7 @@ class AddPurchaseController extends GetxController {
             );
           } else {
             purchaseRepo.items.clear();
+            purchaseRepo.updatePurchaseList();
             Get.dialog(
               statusWidget,
               barrierDismissible: false,
@@ -264,7 +261,7 @@ class AddPurchaseController extends GetxController {
     //Get The added item list
     selectedProducts(purchaseRepo.items);
 
-    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
   }
 
