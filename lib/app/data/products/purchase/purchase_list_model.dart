@@ -202,12 +202,8 @@ class PurchaseDetails {
     id = json['id'];
     purchaseId = json['purchase_id'];
     productId = json['product_id'];
-    if (json['serial_no'] != null) {
-      serialNo = [];
-      json['serial_no'].forEach((v) {
-        serialNo?.add(v);
-      });
-    }
+    serialNo =
+        json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
     quantity = json['quantity'];
     freeQuantity = json['free_quantity'];
     purchasePrice = json['purchase_price'];
@@ -231,7 +227,7 @@ class PurchaseDetails {
   int? id;
   int? purchaseId;
   int? productId;
-  List<dynamic>? serialNo;
+  List<String>? serialNo;
   int? quantity;
   int? freeQuantity;
   int? purchasePrice;
@@ -250,9 +246,7 @@ class PurchaseDetails {
     map['id'] = id;
     map['purchase_id'] = purchaseId;
     map['product_id'] = productId;
-    if (serialNo != null) {
-      map['serial_no'] = serialNo?.map((v) => v.toJson()).toList();
-    }
+    map['serial_no'] = serialNo;
     map['quantity'] = quantity;
     map['free_quantity'] = freeQuantity;
     map['purchase_price'] = purchasePrice;
@@ -328,8 +322,12 @@ class Product {
     discount = json['discount'];
     discountPercent = json['discount_percent'];
     vat = json['vat'];
-    serialNo =
-        json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
+    if (json['serial_no'] != null) {
+      serialNo = [];
+      json['serial_no'].forEach((v) {
+        serialNo?.add(v);
+      });
+    }
     skuCode = json['sku_code'];
     warranty = json['warranty'];
     image = json['image'];
@@ -345,7 +343,7 @@ class Product {
   int? businessId;
   int? productCategoryId;
   int? brandId;
-  dynamic pModelId;
+  int? pModelId;
   int? unitId;
   int? warehouseId;
   String? name;
@@ -357,16 +355,16 @@ class Product {
   int? salePrice;
   int? wholesalePrice;
   int? dealerPrice;
-  dynamic discountType;
+  String? discountType;
   int? discount;
   int? discountPercent;
   int? vat;
-  List<String>? serialNo;
+  List<dynamic>? serialNo;
   String? skuCode;
-  dynamic warranty;
+  String? warranty;
   dynamic image;
-  dynamic manufacturer;
-  dynamic capacity;
+  String? manufacturer;
+  String? capacity;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -394,7 +392,9 @@ class Product {
     map['discount'] = discount;
     map['discount_percent'] = discountPercent;
     map['vat'] = vat;
-    map['serial_no'] = serialNo;
+    if (serialNo != null) {
+      map['serial_no'] = serialNo?.map((v) => v.toJson()).toList();
+    }
     map['sku_code'] = skuCode;
     map['warranty'] = warranty;
     map['image'] = image;
@@ -448,7 +448,12 @@ class Party {
     date = json['date'];
     image = json['image'];
     nidPassportImage = json['nid_passport_image'];
-    reference = json['reference'];
+    if (json['reference'] != null) {
+      reference = [];
+      json['reference'].forEach((v) {
+        reference?.add(Reference.fromJson(v));
+      });
+    }
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -470,7 +475,7 @@ class Party {
   String? date;
   dynamic image;
   String? nidPassportImage;
-  dynamic reference;
+  List<Reference>? reference;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -495,13 +500,49 @@ class Party {
     map['date'] = date;
     map['image'] = image;
     map['nid_passport_image'] = nidPassportImage;
-    map['reference'] = reference;
+    if (reference != null) {
+      map['reference'] = reference?.map((v) => v.toJson()).toList();
+    }
     map['status'] = status;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['total-amount'] = totalamount;
     map['total-paid'] = totalpaid;
     map['total-due'] = totaldue;
+    return map;
+  }
+}
+
+class Reference {
+  Reference({
+    this.name,
+    this.phone,
+    this.email,
+    this.address,
+    this.nidPassImage,
+  });
+
+  Reference.fromJson(dynamic json) {
+    name = json['name'];
+    phone = json['phone'];
+    email = json['email'];
+    address = json['address'];
+    nidPassImage = json['nid_pass_image'];
+  }
+
+  String? name;
+  String? phone;
+  dynamic email;
+  dynamic address;
+  String? nidPassImage;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['name'] = name;
+    map['phone'] = phone;
+    map['email'] = email;
+    map['address'] = address;
+    map['nid_pass_image'] = nidPassImage;
     return map;
   }
 }

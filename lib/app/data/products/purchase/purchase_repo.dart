@@ -112,6 +112,7 @@ class _PurchaseRepository {
       );
 
       if (response.statusCode == 200) {
+        print(response.data);
         PurchaseListModel purchaseListModel =
             PurchaseListModel.fromJson(response.data);
         return purchaseListModel;
@@ -121,6 +122,26 @@ class _PurchaseRepository {
     } on dio.DioException catch (e) {
       print(e.message);
       return null;
+    }
+  }
+
+  Future<void> deletePurchase(int purchaseID) async {
+    String token = await _getJWT();
+    try {
+      dio.Response response = await dioClient.delete(
+        _apiConf.baseUrl + _apiConf.purchase + '/$purchaseID',
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      updatePurchaseList();
+
+      print(response.data);
+    } catch (e) {
+      print(e);
     }
   }
 }

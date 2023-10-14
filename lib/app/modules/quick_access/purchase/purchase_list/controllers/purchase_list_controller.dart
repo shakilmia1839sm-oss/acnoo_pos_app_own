@@ -2,6 +2,8 @@ import 'package:electronics_pos/app/data/products/purchase/purchase_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/products/purchase/purchase_list_model.dart';
+
 class PurchaseListController extends GetxController
     with GetSingleTickerProviderStateMixin {
   final purchaseRepo = PurchaseRepoSingleton.instance;
@@ -31,12 +33,53 @@ class PurchaseListController extends GetxController
     "Return Purchase",
   ];
 
+  Map<String, List<Purchase>> groupedPurchaseList = {};
+  void handleGroupingPurchase() {
+    groupedPurchaseList.clear();
+    if (purchaseRepo.purchaseList?.data?.purchase != null &&
+        purchaseRepo.purchaseList!.data!.purchase!.isNotEmpty) {
+      for (var purchase in purchaseRepo.purchaseList!.data!.purchase!) {
+        String purchaseStatus =
+            (purchase.dueAmount ?? 0) > 0 ? "Due Purchase" : "Paid Purchase";
+        groupedPurchaseList.putIfAbsent(purchaseStatus, () => <Purchase>[]);
+        groupedPurchaseList[purchaseStatus]!.add(purchase);
+        print(groupedPurchaseList.keys);
+        update();
+      }
+    }
+  }
+
+  Future<void> deletePurchase(int purchaseID) async {
+    await Get.showOverlay(
+      asyncFunction: () async {
+        try {
+          await purchaseRepo.deletePurchase(purchaseID);
+          purchaseRepo.purchaseList?.data?.purchase
+              ?.removeWhere((product) => product.id == purchaseID);
+        } catch (e) {
+          print("Error deleting brand: $e");
+        }
+      },
+      loadingWidget: Center(
+        child: CircularProgressIndicator(),
+      ),
+    ).then(
+      (value) => update(),
+    );
+  }
+
   @override
   void onInit() async {
     selectedFilterFrequency.value = filterFrequency.first;
-    tabController = TabController(length: tabTitle.length + 1, vsync: this);
 
-    await getPurchaseData().then((value) => update());
+    await getPurchaseData().then((value) {
+      handleGroupingPurchase();
+
+      tabController = TabController(
+          length: groupedPurchaseList.keys.toList().length + 1, vsync: this);
+
+      update();
+    });
 
     super.onInit();
   }

@@ -77,26 +77,37 @@ class PurchaseListView extends StatelessWidget {
 
         //Action Button
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => Get.toNamed('/add-purchase'),
+          onPressed: () async =>
+              await Get.toNamed('/add-purchase')!.then((value) {
+            controller.handleGroupingPurchase();
+            controller.update();
+          }),
           label: Text('+ Add Purchas'),
         ),
         body: AcnooScaffoldContainer(
           topBar: Column(
             children: [
-              //Tabs
-              TabBar(
-                controller: controller.tabController,
-                labelColor: AcnooAppColors.kPrimary,
-                unselectedLabelColor: AcnooAppColors.k03,
-                isScrollable: true,
-                tabs: [
-                  //For All Parties
-                  Tab(text: 'All Parties'),
+              controller.isLoading.value
+                  ? SizedBox()
 
-                  //For Rest of the roles
-                  ...controller.tabTitle.map((e) => Tab(text: e)).toList(),
-                ],
-              ),
+                  //Tabs
+                  : Container(
+                      width: ScreenUtil().screenWidth,
+                      decoration: BoxDecoration(color: AcnooAppColors.kbg),
+                      child: TabBar(
+                        controller: controller.tabController,
+                        isScrollable: true,
+                        labelColor: AcnooAppColors.kPrimary,
+                        unselectedLabelColor: AcnooAppColors.k03,
+                        indicatorColor: Color(0xFF577EF1),
+                        tabs: [
+                          Tab(text: 'All Product'),
+                          ...controller.groupedPurchaseList.entries
+                              .map((e) => Tab(text: e.key))
+                              .toList()
+                        ],
+                      ),
+                    ),
 
               //Search Field
               Padding(
@@ -115,29 +126,93 @@ class PurchaseListView extends StatelessWidget {
               : TabBarView(
                   controller: controller.tabController,
                   children: [
-                    ListView.builder(
+                    // All Purchase
+                    (controller.purchaseRepo.purchaseList?.data?.purchase ?? [])
+                            .isEmpty
+                        ? AcnooEmptyScreen()
+                        : ListView.builder(
+                            padding: REdgeInsets.only(bottom: 80),
+                            itemCount: controller.purchaseRepo.purchaseList
+                                    ?.data?.purchase?.length ??
+                                0,
+                            itemBuilder: (context, index) {
+                              final purchaseTransaction = controller
+                                  .purchaseRepo
+                                  .purchaseList
+                                  ?.data
+                                  ?.purchase?[index];
+                              return TransactionInfoWidget(
+                                totalAmount:
+                                    purchaseTransaction?.totalAmount ?? 0,
+                                paidAmount:
+                                    purchaseTransaction?.paidAmount ?? 0,
+                                dueAmount: purchaseTransaction?.dueAmount ?? 0,
+                                dateTime: DateTime.parse(
+                                    purchaseTransaction?.purchaseDate ?? ""),
+                                transactionID:
+                                    purchaseTransaction?.invoice ?? '',
+                                status:
+                                    (purchaseTransaction?.dueAmount ?? 0) <= 0
+                                        ? "Paid"
+                                        : "Unpaid",
+                                onDelete: () => Get.dialog(
+                                  ShowRemoveAlert(
+                                    msg:
+                                        'Are you sure you want to delete this product?',
+                                    onCancel: () => Get.close(1),
+                                    onYes: () async {
+                                      await controller
+                                          .deletePurchase(
+                                              purchaseTransaction!.id!)
+                                          .then(
+                                            (value) => Get.close(1),
+                                          );
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+
+                    ...controller.groupedPurchaseList.entries
+                        .map((groupedPurchaseList) {
+                      return ListView.builder(
                         padding: REdgeInsets.only(bottom: 80),
-                        itemCount: controller.purchaseRepo.purchaseList?.data
-                                ?.purchase?.length ??
-                            0,
+                        itemCount: groupedPurchaseList.value.length,
                         itemBuilder: (context, index) {
-                          final purchaseTransaction = controller.purchaseRepo
-                              .purchaseList?.data?.purchase?[index];
+                          final purchaseTransaction =
+                              groupedPurchaseList.value[index];
                           return TransactionInfoWidget(
-                            totalAmount: purchaseTransaction?.totalAmount ?? 0,
-                            paidAmount: purchaseTransaction?.paidAmount ?? 0,
-                            dueAmount: purchaseTransaction?.dueAmount ?? 0,
+                            totalAmount: purchaseTransaction.totalAmount ?? 0,
+                            paidAmount: purchaseTransaction.paidAmount ?? 0,
+                            dueAmount: purchaseTransaction.dueAmount ?? 0,
                             dateTime: DateTime.parse(
-                                purchaseTransaction?.purchaseDate ?? ""),
-                            transactionID: purchaseTransaction?.invoice ?? '',
-                            status: (purchaseTransaction?.dueAmount ?? 0) <= 0
+                                purchaseTransaction.purchaseDate ?? ""),
+                            transactionID: purchaseTransaction.invoice ?? '',
+                            status: (purchaseTransaction.dueAmount ?? 0) <= 0
                                 ? "Paid"
                                 : "Unpaid",
+                            onDelete: () => Get.dialog(
+                              ShowRemoveAlert(
+                                msg:
+                                    'Are you sure you want to delete this product?',
+                                onCancel: () => Get.close(1),
+                                onYes: () async {
+                                  await controller
+                                      .deletePurchase(purchaseTransaction.id!)
+                                      .then(
+                                    (value) {
+                                      controller.handleGroupingPurchase();
+                                      Get.close(1);
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
                           );
-                        }),
-                    AcnooEmptyScreen(),
-                    AcnooEmptyScreen(),
-                    AcnooEmptyScreen(),
+                        },
+                      );
+                    }).toList(),
                   ],
                 ),
         ),

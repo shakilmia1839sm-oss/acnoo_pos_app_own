@@ -20,6 +20,10 @@ class TransactionInfoWidget extends StatelessWidget {
     this.totalInstallment,
     this.paidInstallment,
     this.dateTime,
+    this.onReceived,
+    this.onReturn,
+    this.onEdit,
+    this.onDelete,
   }) : super(key: key);
   final Function()? onTap;
   final String status;
@@ -34,11 +38,16 @@ class TransactionInfoWidget extends StatelessWidget {
   final int? paidInstallment;
   final DateTime? dateTime;
 
+  final void Function()? onReceived;
+  final void Function()? onReturn;
+  final void Function()? onEdit;
+  final void Function()? onDelete;
+
   @override
   Widget build(BuildContext context) {
     List<String> popupButtonActions = [
-      "Received ",
-      "Return ",
+      "Received",
+      "Return",
       "Edit",
       "Delete",
     ];
@@ -187,18 +196,35 @@ class TransactionInfoWidget extends StatelessWidget {
                       color: AcnooAppColors.k03,
                     ),
                     RSizedBox(width: 16),
-                    PopupMenuButton(
+                    PopupMenuButton<String>(
                       child: Icon(MdiIcons.dotsVertical,
                           color: AcnooAppColors.k03, size: 24.spMax),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4)),
-                      itemBuilder: (context) => popupButtonActions
-                          .map(
-                            (e) => PopupMenuItem(
-                              child: Text(e),
-                            ),
-                          )
-                          .toList(),
+                      onSelected: (String action) {
+                        switch (action) {
+                          case 'Received':
+                            onReceived?.call();
+                            break;
+                          case 'Return':
+                            onReturn?.call();
+                            break;
+                          case 'Edit':
+                            onEdit?.call();
+                            break;
+                          case 'Delete':
+                            onDelete?.call();
+                            break;
+                        }
+                      },
+                      itemBuilder: (BuildContext context) {
+                        return popupButtonActions.map((String choice) {
+                          return PopupMenuItem<String>(
+                            value: choice,
+                            child: Text(choice),
+                          );
+                        }).toList();
+                      },
                     ),
                   ],
                 )
