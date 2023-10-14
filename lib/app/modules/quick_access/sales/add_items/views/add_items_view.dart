@@ -249,9 +249,15 @@ class AddItemsView extends StatelessWidget {
                                             hintText: 'Enter quantity',
                                           ),
                                           validator: (value) {
+                                            int? quantity =
+                                                int.tryParse(value ?? "0");
+
                                             if (value == null ||
                                                 value.isEmpty) {
                                               return "Please enter quantity";
+                                            } else if (quantity == null ||
+                                                quantity <= 0) {
+                                              return "Quantity cannot be 0";
                                             }
                                             return null;
                                           },
