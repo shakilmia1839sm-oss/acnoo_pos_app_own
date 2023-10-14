@@ -19,6 +19,7 @@ class ProductListController extends GetxController
     "Warehouse List": "/warehouse-list",
   };
 
+  RxBool foundProduct = true.obs;
   final productsRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
   final brandRepo = BrandRepositorySingleton.instance;
@@ -66,12 +67,25 @@ class ProductListController extends GetxController
   Map<String, List<Product>> groupedProducts = {};
   void handleGroupingProducts() {
     groupedProducts.clear();
+    // groupedProducts.putIfAbsent("All Products", () => productsRepo.productList);
+
     for (var product in productsRepo.productList) {
       String categoryID = product.productCategory?.name ?? "";
       groupedProducts.putIfAbsent(categoryID, () => <Product>[]);
       groupedProducts[categoryID]!.add(product);
       print(groupedProducts.keys);
       update();
+    }
+  }
+
+  List<String?> productCategory = [];
+  void getProductCategories() {
+    productCategory.clear();
+    productCategory.add("All Products");
+    for (var product in productsRepo.productList) {
+      if (!productCategory.contains(product.productCategory?.name)) {
+        productCategory.add(product.productCategory?.name);
+      }
     }
   }
 
@@ -85,7 +99,7 @@ class ProductListController extends GetxController
     searchResults.clear();
     if (query.isNotEmpty) {
       productList.forEach((product) {
-        if (product.name!.toLowerCase().contains(query)) {
+        if (product.name!.toLowerCase().contains(query.toLowerCase())) {
           searchResults.add(product);
         }
       });
@@ -96,27 +110,26 @@ class ProductListController extends GetxController
   @override
   void onInit() async {
     await getProductData().then((_) {
-      handleGroupingProducts();
-
+      // handleGroupingProducts();
+      getProductCategories();
       tabController = TabController(
-        length: groupedProducts.keys.length + 1,
+        length: productCategory.length,
         vsync: this,
       );
-
       update();
     });
 
     super.onInit();
   }
 
-  @override
-  void onReady() {
-    currentList(productsRepo.productList);
-    tabController.addListener(() {
-      searchResults.clear();
-      updateProductList(tabController.index);
-      handleSearch(query: searchController.text, productList: currentList);
-    });
-    super.onReady();
-  }
+  // @override
+  // void onReady() {
+  //   currentList(productsRepo.productList);
+  //   tabController.addListener(() {
+  //     // searchResults.clear();
+  //     // updateProductList(tabController.index);
+  //     // handleSearch(query: searchController.text, productList: currentList);
+  //   });
+  //   super.onReady();
+  // }
 }

@@ -72,12 +72,20 @@ class ProductListView extends StatelessWidget {
                         labelColor: AcnooAppColors.kPrimary,
                         unselectedLabelColor: AcnooAppColors.k03,
                         indicatorColor: Color(0xFF577EF1),
-                        tabs: [
-                          Tab(text: 'All Product'),
-                          ...controller.groupedProducts.entries
-                              .map((e) => Tab(text: e.key))
-                              .toList()
-                        ],
+                        onTap: (value) {
+                          // controller.searchResults.clear();
+
+                          // controller.handleSearch(
+                          //     query: controller.searchController.text,
+                          //     productList: controller.currentList);
+                          // controller.update();
+                        },
+                        tabs: List.generate(
+                          controller.productCategory.length,
+                          (index) => Tab(
+                            child: Text(controller.productCategory[index]!),
+                          ),
+                        ),
                       ),
                     ),
 
@@ -118,99 +126,89 @@ class ProductListView extends StatelessWidget {
           ),
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
-              : controller.productsRepo.productList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: 'No Product Found')
-                  : TabBarView(
-                      controller: controller.tabController,
-                      children: [
-                        controller.searchController.text.isNotEmpty &&
-                                controller.searchResults.isEmpty
-                            ? AcnooEmptyScreen(yourMsg: 'Product Not Found')
-                            : ListView.builder(
-                                itemCount: controller.searchResults.isNotEmpty
-                                    ? controller.searchResults.length
+              : TabBarView(
+                  controller: controller.tabController,
+                  children: List.generate(
+                    controller.productCategory.length,
+                    (index) =>
+
+                        // !controller.foundProduct.value
+                        //     ? AcnooEmptyScreen(yourMsg: "No Product Found"):
+                        ListView.builder(
+                            itemCount:
+                                controller.productsRepo.productList.length,
+                            itemBuilder: (context, productIndex) {
+                              controller.foundProduct(
+                                controller.searchController.text.isEmpty
+                                    ? true
+                                    : controller.productsRepo
+                                        .productList[productIndex].name!
+                                        .toLowerCase()
+                                        .contains(
+                                          controller.searchController.text
+                                              .toLowerCase(),
+                                        ),
+                              );
+                              return Visibility(
+                                visible: controller.productCategory[index] ==
+                                        "All Products"
+                                    ? true
                                     : controller
-                                        .productsRepo.productList.length,
-                                itemBuilder: (context, index) {
-                                  final product =
-                                      controller.searchResults.isNotEmpty
-                                          ? controller.searchResults[index]
-                                          : controller
-                                              .productsRepo.productList[index];
-                                  return Padding(
+                                            .productsRepo
+                                            .productList[productIndex]
+                                            .productCategory
+                                            ?.name ==
+                                        controller.productCategory[index],
+                                child: Visibility(
+                                  visible: controller.foundProduct.value,
+                                  child: Padding(
                                     padding: REdgeInsets.only(
                                         top: index == 0 ? 16 : 0, bottom: 16),
                                     child: ProductCard(
                                       onTap: () async => await Get.toNamed(
                                         '/product-details',
-                                        arguments: {"product": product},
+                                        arguments: {
+                                          "product": controller.productsRepo
+                                              .productList[productIndex]
+                                        },
                                       )!
                                           .then(
                                         (value) => controller.update(),
                                       ),
-                                      productName: product.name ?? '',
-                                      articleCode: product.skuCode,
-                                      freeQty: product.freeQuantity ?? 0,
+                                      productName: controller.productsRepo
+                                              .productList[productIndex].name ??
+                                          '',
+                                      articleCode: controller.productsRepo
+                                          .productList[productIndex].skuCode,
+                                      freeQty: controller
+                                              .productsRepo
+                                              .productList[productIndex]
+                                              .freeQuantity ??
+                                          0,
                                       purchasePrice: double.parse(
-                                        product.purchasePrice.toString(),
+                                        controller
+                                            .productsRepo
+                                            .productList[productIndex]
+                                            .purchasePrice
+                                            .toString(),
                                       ),
                                       salesPrice: double.parse(
-                                        product.salePrice.toString(),
+                                        controller.productsRepo
+                                            .productList[productIndex].salePrice
+                                            .toString(),
                                       ),
-                                      stockQty: product.quantity ?? 0,
+                                      stockQty: controller
+                                              .productsRepo
+                                              .productList[productIndex]
+                                              .quantity ??
+                                          0,
                                     ),
-                                  );
-                                },
-                              ),
-
-                        // Category Wise Products
-                        ...controller.groupedProducts.entries.map(
-                          (groupedList) {
-                            return controller
-                                        .searchController.text.isNotEmpty &&
-                                    controller.searchResults.isEmpty
-                                ? AcnooEmptyScreen(yourMsg: 'Product Not Found')
-                                : ListView.builder(
-                                    // itemCount: controller.showableList.length,
-                                    itemCount:
-                                        controller.searchResults.isNotEmpty
-                                            ? controller.searchResults.length
-                                            : groupedList.value.length,
-                                    itemBuilder: (context, index) {
-                                      final product =
-                                          controller.searchResults.isNotEmpty
-                                              ? controller.searchResults[index]
-                                              : groupedList.value[index];
-
-                                      // controller.showableList[index];
-                                      return Padding(
-                                        padding: REdgeInsets.only(
-                                            top: index == 0 ? 16 : 0,
-                                            bottom: 16),
-                                        child: ProductCard(
-                                          onTap: () async => await Get.toNamed(
-                                            '/product-details',
-                                            arguments: {"product": product},
-                                          )!
-                                              .then(
-                                            (value) => controller.update(),
-                                          ),
-                                          productName: product.name ?? '',
-                                          articleCode: product.skuCode,
-                                          freeQty: product.freeQuantity ?? 0,
-                                          purchasePrice: double.parse(
-                                              product.purchasePrice.toString()),
-                                          salesPrice: double.parse(
-                                              product.salePrice.toString()),
-                                          stockQty: product.quantity ?? 0,
-                                        ),
-                                      );
-                                    },
-                                  );
-                          },
-                        )
-                      ],
-                    ),
+                                  ),
+                                ),
+                              );
+                            }),
+                  ),
+                ),
         ),
       ),
     );
