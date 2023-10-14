@@ -8,7 +8,6 @@ import 'package:electronics_pos/app/widgets/constants.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../product_list/widgets/product_card.dart';
 import '../controllers/product_details_controller.dart';
-import '../widgets/add_stock_popup.dart';
 
 class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({Key? key}) : super(key: key);
@@ -48,19 +47,19 @@ class ProductDetailsView extends StatelessWidget {
         ),
 
         //Action Button
-        bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          color: AcnooAppColors.kWhite,
-          child: TextButton(
-            onPressed: () => showDialog(
-              context: context,
-              //TODO:Fix Null check later
-              builder: (context) => AddProductStockDialog(),
-            ),
-            style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('+ Add Stock'),
-          ),
-        ),
+        // bottomNavigationBar: Container(
+        //   padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        //   color: AcnooAppColors.kWhite,
+        //   child: TextButton(
+        //     onPressed: () => showDialog(
+        //       context: context,
+        //       //TODO:Fix Null check later
+        //       builder: (context) => AddProductStockDialog(),
+        //     ),
+        //     style: AcnooButtonStyle.kPrimaryTextButton,
+        //     child: Text('+ Add Stock'),
+        //   ),
+        // ),
 
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
