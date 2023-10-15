@@ -545,13 +545,13 @@ class AddPurchaseView extends StatelessWidget {
                                 child: Text(controller
                                     .warehouseRepo.warehouseList[index].name),
                                 value: controller
-                                    .warehouseRepo.warehouseList[index].id,
+                                    .warehouseRepo.warehouseList[index],
                               ),
                             )
                           ],
                           value: controller.selectedWarehouse.value,
                           onChanged: (value) {
-                            controller.selectedWarehouse = value;
+                            controller.selectedWarehouse(value);
                             controller.update();
                           },
                         ),
