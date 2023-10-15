@@ -92,7 +92,15 @@ class AcnooTheme {
           ),
           borderSide: BorderSide(color: AcnooAppColors.k06, width: 1.w),
         ),
-
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(5.0),
+          ),
+          borderSide: BorderSide(
+            width: 1.w,
+            color: AcnooAppColors.kLine,
+          ),
+        ),
         //Suffix Icon Color
         suffixIconColor: AcnooAppColors.k03),
 
