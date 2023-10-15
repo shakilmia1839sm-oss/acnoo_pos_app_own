@@ -105,6 +105,13 @@ class HomeScreenView extends StatelessWidget {
                               Get.find<HomeController>().currentIndex.value = 2,
                             _ => Get.toNamed(
                                 controller.menuItems[index]["navigation"],
+
+                                //Add Other Arguments if necessary
+                                arguments: switch (controller.menuItems[index]
+                                    ["title"]) {
+                                  "Purchase" => {"isEditMode": false},
+                                  _ => null,
+                                },
                               )
                           },
                           child: Container(
