@@ -1,3 +1,6 @@
+import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
+import 'package:electronics_pos/app/data/products/warehouse/warehouse_model.dart';
+import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -9,10 +12,15 @@ import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:electronics_pos/app/data/products/purchase/add_purchase_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/purchase_repo.dart';
 
-import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../data/business/parties/parties_model.dart'
+    as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/products/units/units_model.dart';
+import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
+import 'package:electronics_pos/app/data/products/products/products_model.dart'
+    as product;
 
 class AddPurchaseController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
@@ -20,12 +28,62 @@ class AddPurchaseController extends GetxController {
   final purchaseRepo = PurchaseRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  final unitRepo = UnitRepositorySingleton.instance;
+  final warehouseRepo = WarehouseRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
     bool complete = await paymentTypeRepo.getPaymentTypes();
     complete ? isLoading(false) : isLoading(true);
+  }
+
+  bool isEditMode = false;
+  Purchase? editPurchaseValue;
+
+  Future<void> checkIfEditMode(bool mode) async {
+    if (mode) {
+      // If in edit mode, try to get the value associated with the key
+      var argumentValue = Get.arguments?["editPurchaseValue"];
+
+      // Check if the argumentValue is not null and is of type Product
+      if (argumentValue != null && argumentValue is Purchase) {
+        editPurchaseValue = argumentValue;
+        invoiceNoController.text = editPurchaseValue?.invoice ?? '';
+        partyListController.text = editPurchaseValue?.party?.name ?? '';
+
+        print(editPurchaseValue?.discount);
+        handleDiscountField(
+          subTotalAmount: editPurchaseValue!.totalAmount!,
+          isPercent: false,
+        );
+        //Retrive Added Items
+        for (var purchase in editPurchaseValue!.purchaseDetails!) {
+          //Getting the selected product's unit
+          Unit unitData = unitRepo.units
+              .singleWhere((element) => element.id == purchase.product!.unitId);
+          product.Unit? foundUnit =
+              product.Unit(id: unitData.id, name: unitData.name);
+
+          //Adding Product to list
+          purchaseRepo.items.add(
+            PurchaseItem(
+              productId: "${purchase.product?.id ?? 0}",
+              productName: purchase.product?.name ?? '',
+              quantity: "${purchase.quantity}",
+              freeQuantity: "${purchase.freeQuantity}",
+              purchasePrice: "${purchase.purchasePrice}",
+              salePrice: "${purchase.salePrice}",
+              wholesalePrice: "${purchase.wholesalePrice}",
+              dealerPrice: "${purchase.dealerPrice}",
+              serialNo: purchase.serialNo,
+              discountInPercent: purchase.product?.discountPercent,
+              unit: foundUnit,
+            ),
+          );
+        }
+      }
+    }
   }
 
   //-----------Form Field's Controller-----------//
@@ -42,7 +100,6 @@ class AddPurchaseController extends GetxController {
 
   final TextEditingController receivedAmountController =
       TextEditingController();
-
   final TextEditingController installmentStartDate = TextEditingController();
 
   List<String> purchaseMode = ['Credit', 'Cash'];
@@ -118,10 +175,11 @@ class AddPurchaseController extends GetxController {
   };
 
   //-----------Selected Option-------------//
-  List<Party> supplierList = <Party>[];
-  Rx<Party?> selectedParty = Rx<Party?>(null);
+  List<partiesModel.Party> supplierList = <partiesModel.Party>[];
+  Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
+  Rx<Warehouse?> selectedWarehouse = Rx<Warehouse?>(null);
   RxDouble dueAmount = RxDouble(0.0);
   RxDouble discountAmount = RxDouble(0.00);
   RxDouble totalAmount = RxDouble(0.00);
@@ -218,6 +276,7 @@ class AddPurchaseController extends GetxController {
           totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
           paidAmount: paidAmount.toInt(),
           dueAmount: dueAmount.value.toInt(),
+          warehouseID: selectedWarehouse.value?.id,
         );
         if (result != null) {
           if (result['statusCode'] != 201) {
@@ -245,6 +304,7 @@ class AddPurchaseController extends GetxController {
     super.onInit();
     selectedMode.value = purchaseMode.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
+    isEditMode = Get.arguments['isEditMode'] ?? false;
 
     await getAPIData().then((value) {
       print(paymentTypeRepo.paymentTypes.first.name);
@@ -263,6 +323,12 @@ class AddPurchaseController extends GetxController {
 
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+  }
+
+  @override
+  void onReady() async {
+    await checkIfEditMode(isEditMode).then((value) => update());
+    super.onReady();
   }
 
   @override

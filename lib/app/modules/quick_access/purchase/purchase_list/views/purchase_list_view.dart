@@ -77,8 +77,10 @@ class PurchaseListView extends StatelessWidget {
 
         //Action Button
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () async =>
-              await Get.toNamed('/add-purchase')!.then((value) {
+          onPressed: () async => await Get.toNamed('/add-purchase', arguments: {
+            "isEditMode": false,
+          })!
+              .then((value) {
             controller.handleGroupingPurchase();
             controller.update();
           }),
@@ -155,6 +157,14 @@ class PurchaseListView extends StatelessWidget {
                                     (purchaseTransaction?.dueAmount ?? 0) <= 0
                                         ? "Paid"
                                         : "Unpaid",
+                                onReceived: () => print("On Received"),
+                                onReturn: () => print("On Return"),
+                                onEdit: () =>
+                                    Get.toNamed('/add-purchase', arguments: {
+                                  "isEditMode": true,
+                                  "editPurchaseValue": controller.purchaseRepo
+                                      .purchaseList?.data?.purchase?[index],
+                                }),
                                 onDelete: () => Get.dialog(
                                   ShowRemoveAlert(
                                     msg:

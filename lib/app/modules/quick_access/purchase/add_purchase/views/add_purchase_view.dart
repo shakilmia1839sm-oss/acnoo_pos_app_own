@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:expansion_widget/expansion_widget.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -141,6 +142,9 @@ class AddPurchaseView extends StatelessWidget {
                                         .value,
                                     child: Expanded(
                                       child: TextFormField(
+                                        controller:
+                                            controller.invoiceNoController,
+                                        enabled: !controller.isEditMode,
                                         decoration: InputDecoration(
                                           // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
                                           labelText: 'Invoice No',
@@ -285,6 +289,7 @@ class AddPurchaseView extends StatelessWidget {
                                   labelText: 'Parties*',
                                   hintText: 'Select Parties',
                                 ),
+                                enabled: !controller.isEditMode,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return "Please select a party";
@@ -478,6 +483,80 @@ class AddPurchaseView extends StatelessWidget {
                           ),
                         ),
 
+                        DropdownButtonFormField2(
+                          hint: Text('Select Warehouse'),
+                          decoration: InputDecoration(labelText: 'Warehouse'),
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.sp,
+                            color: AcnooAppColors.k02,
+                          ),
+                          iconStyleData:
+                              IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                          dropdownStyleData: DropdownStyleData(
+                            width: 366.w,
+                            maxHeight: 300.h,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6)),
+                          ),
+                          items: [
+                            //First Item
+                            DropdownMenuItem(
+                              enabled: false,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Select Warehouse',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 16.spMax,
+                                      color: AcnooAppColors.k03,
+                                    ),
+                                  ),
+                                  Text.rich(
+                                    TextSpan(
+                                      text: '+ Add New',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontSize: 14.spMax,
+                                        color: AcnooAppColors.kPrimary,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () async {
+                                          controller.selectedWarehouse.value =
+                                              null;
+                                          controller.update();
+                                          await Get.offNamed('/warehouse-list')!
+                                              .then(
+                                            (value) => controller.update(),
+                                          );
+                                        },
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+
+                            //warehouse list
+                            ...List.generate(
+                              controller.warehouseRepo.warehouseList.length,
+                              (index) => DropdownMenuItem(
+                                child: Text(controller
+                                    .warehouseRepo.warehouseList[index].name),
+                                value: controller
+                                    .warehouseRepo.warehouseList[index].id,
+                              ),
+                            )
+                          ],
+                          value: controller.selectedWarehouse.value,
+                          onChanged: (value) {
+                            controller.selectedWarehouse = value;
+                            controller.update();
+                          },
+                        ),
+
+                        RSizedBox(height: 16),
                         //DONE:Scrolling Behavior Changed as per suggestion {24/08/2023 3:43 PM}
 
                         // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
@@ -655,7 +734,9 @@ class AddPurchaseView extends StatelessWidget {
                               GestureDetector(
                                 onTap: () async =>
                                     await Get.toNamed('/add-items')!.then(
-                                  (value) => controller.update(),
+                                  (value) {
+                                    controller.update();
+                                  },
                                 ),
                                 child: Container(
                                   padding: REdgeInsets.symmetric(vertical: 10),
