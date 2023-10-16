@@ -77,6 +77,92 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
             ],
           ),
 
+          //Stock Value
+          Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Stock Value',
+                    style: AcnooTextStyle.kSubtitleText
+                        .copyWith(fontSize: 18.sp, fontWeight: FontWeight.w500),
+                  ),
+
+                  //Filter Dropdown
+                  DropdownButtonHideUnderline(
+                    child: DropdownButton2(
+                      buttonStyleData:
+                          ButtonStyleData(padding: EdgeInsets.zero),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax, color: AcnooAppColors.k03),
+                      dropdownStyleData: DropdownStyleData(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                      customButton: Container(
+                        padding: REdgeInsets.symmetric(vertical: 16),
+                        width: 122.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              selectedlossProfitFilter.value,
+                              textAlign: TextAlign.end,
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            RSizedBox.horizontal(6),
+                            Icon(
+                              UniconsLine.angle_down,
+                              color: AcnooAppColors.k03,
+                            )
+                          ],
+                        ),
+                      ),
+                      value: selectedlossProfitFilter.value,
+                      items: filters
+                          .map(
+                            (e) => DropdownMenuItem(
+                              child: Text(e),
+                              value: e,
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (value) => setState(
+                        () => selectedlossProfitFilter.value = value!,
+                      ),
+                    ),
+                  )
+                ],
+              ),
+              // RSizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: OverviewContainer(
+                      bgColor: Color(0xffB9FDEC),
+                      amount: 55000,
+                      title: 'Total Profit',
+                    ),
+                  ),
+                  RSizedBox(width: 10),
+                  Expanded(
+                    child: OverviewContainer(
+                      bgColor: Color(0xffFFD6E2),
+                      amount: 10000,
+                      title: 'Total Loss',
+                    ),
+                  ),
+                ],
+              ),
+              RSizedBox(height: 24),
+            ],
+          ),
+
           //Sales Overview
           Column(
             children: [
