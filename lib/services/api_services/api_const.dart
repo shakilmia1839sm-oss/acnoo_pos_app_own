@@ -20,6 +20,7 @@ class AcnooAppApi {
   final String partiesList = "/party";
 
   //Sales
+  final String sale = "/sale";
   final String installmentDays = "/days";
   final String paymentType = "/payment-type";
 
