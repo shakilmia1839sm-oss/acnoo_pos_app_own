@@ -20,6 +20,8 @@ class AddItemsController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
+  bool fromPurchase = true;
+
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController itemNameController = TextEditingController();
   final TextEditingController quantityController = TextEditingController();
@@ -33,14 +35,17 @@ class AddItemsController extends GetxController {
       TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
 
+  List<String> serialNumbers = <String>[];
   void handleItemChanging(Product? product) {
+    serialNumbers.clear();
     selectedProduct(product);
+    serialNumbers.addAll(product?.serialNo ?? []);
     itemNameController.text = product?.name ?? '';
-    purchasePriceController.text = "${product?.purchasePrice ?? 0}";
-    salesPriceController.text = "${product?.salePrice ?? 0}";
-    dealerPriceController.text = "${product?.dealerPrice ?? 0}";
-    wholesalePriceController.text = "${product?.wholesalePrice ?? 0}";
-    discountSalesPriceController.text = "${product?.discount ?? 0}";
+    purchasePriceController.text = "${product?.purchasePrice ?? ""}";
+    salesPriceController.text = "${product?.salePrice ?? ""}";
+    dealerPriceController.text = "${product?.dealerPrice ?? ""}";
+    wholesalePriceController.text = "${product?.wholesalePrice ?? ""}";
+    discountSalesPriceController.text = "${product?.discount ?? ""}";
     selectedDiscountType = product?.discountType ?? 'Percentage';
   }
 
@@ -61,7 +66,7 @@ class AddItemsController extends GetxController {
         salePrice: salesPriceController.text,
         wholesalePrice: wholesalePriceController.text,
         dealerPrice: dealerPriceController.text,
-        serialNo: product.serialNo ?? [],
+        serialNo: serialNumbers,
         unit: product.unit,
         discountInPercent: int.parse(
           discountSalesPriceController.text.isEmpty
@@ -115,6 +120,7 @@ class AddItemsController extends GetxController {
 
   @override
   void onInit() async {
+    fromPurchase = Get.arguments["fromPurchase"] ?? false;
     await getProducts().then((value) => update());
     super.onInit();
   }

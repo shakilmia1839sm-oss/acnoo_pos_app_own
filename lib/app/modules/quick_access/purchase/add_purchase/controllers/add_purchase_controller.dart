@@ -260,7 +260,7 @@ class AddPurchaseController extends GetxController {
       );
       return;
     }
-    await Get.showOverlay(
+    Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.addPurchase(
           partyID: selectedParty.value?.id ?? 0,
@@ -288,6 +288,7 @@ class AddPurchaseController extends GetxController {
           } else {
             purchaseRepo.items.clear();
             purchaseRepo.updatePurchaseList();
+            productRepo.updateProductList();
             Get.dialog(
               statusWidget,
               barrierDismissible: false,

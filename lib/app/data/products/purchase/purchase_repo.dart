@@ -47,6 +47,7 @@ class _PurchaseRepository {
     String token = await _getJWT();
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
+      print(item.serialNo?.first);
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -55,7 +56,7 @@ class _PurchaseRepository {
         "sale_price": item.salePrice,
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
-        "serial_no": item.serialNo,
+        "serial_no": item.serialNo ?? [],
         "variation": item.variation ?? [],
       };
     });

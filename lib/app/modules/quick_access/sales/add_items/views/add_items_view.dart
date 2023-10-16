@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:feather_icons/feather_icons.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +10,7 @@ import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/theme/add_serial_no.dart';
 import '../controllers/add_items_controller.dart';
 import '../../../../../data/products/products/products_model.dart';
 import '../widgets/search_item_widget.dart';
@@ -93,6 +95,38 @@ class AddItemsView extends StatelessWidget {
                                     labelText: 'Item Name*',
                                     hintText: 'Enter Item Name',
                                   ),
+                                  onSearchTextChanged: (p0) {
+                                    if (p0.isEmpty) {
+                                      controller.handleItemChanging(null);
+
+                                      controller.selectedProduct(null);
+
+                                      controller.serialNumbers.clear();
+                                      controller.update();
+                                    }
+                                    final List<SearchFieldListItem<Product>>
+                                        suggestionList =
+                                        controller.productsRepo.productList
+                                            .where(
+                                              (product) => product.name!
+                                                  .toLowerCase()
+                                                  .contains(
+                                                    p0.toLowerCase(),
+                                                  ),
+                                            )
+                                            .map(
+                                              (product) => SearchFieldListItem(
+                                                product.name!,
+                                                item: product,
+                                                child: SearchDropdownItem(
+                                                  product: product,
+                                                ),
+                                              ),
+                                            )
+                                            .toList();
+
+                                    return suggestionList;
+                                  },
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
                                       return "Please select a product first";
@@ -247,6 +281,53 @@ class AddItemsView extends StatelessWidget {
                                           decoration: InputDecoration(
                                             labelText: 'Quantity*',
                                             hintText: 'Enter quantity',
+                                            suffixIcon: !controller.fromPurchase
+                                                ? null
+                                                : IconButton(
+                                                    onPressed: () {
+                                                      print(controller
+                                                          .selectedProduct
+                                                          .value
+                                                          ?.name);
+                                                      if (controller
+                                                              .selectedProduct
+                                                              .value ==
+                                                          null) {
+                                                        showScaffoldToast(
+                                                          context: context,
+                                                          message:
+                                                              "Please select a product first",
+                                                        );
+                                                      } else {
+                                                        Get.dialog(
+                                                          QtySerialPopup(
+                                                            productName: controller
+                                                                .itemNameController
+                                                                .text,
+                                                            serialNumbers:
+                                                                controller
+                                                                    .serialNumbers,
+                                                            maxLimit: controller
+                                                                    .selectedProduct
+                                                                    .value!
+                                                                    .quantity! +
+                                                                int.parse(
+                                                                  controller
+                                                                          .quantityController
+                                                                          .text
+                                                                          .isEmpty
+                                                                      ? '0'
+                                                                      : controller
+                                                                          .quantityController
+                                                                          .text,
+                                                                ),
+                                                          ),
+                                                        );
+                                                      }
+                                                    },
+                                                    icon:
+                                                        Icon(FeatherIcons.list),
+                                                  ),
                                           ),
                                           validator: (value) {
                                             int? quantity =

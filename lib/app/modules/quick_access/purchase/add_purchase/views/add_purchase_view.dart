@@ -733,7 +733,10 @@ class AddPurchaseView extends StatelessWidget {
                               //Add New Item Button
                               GestureDetector(
                                 onTap: () async =>
-                                    await Get.toNamed('/add-items')!.then(
+                                    await Get.toNamed('/add-items', arguments: {
+                                  "fromPurchase": true,
+                                })!
+                                        .then(
                                   (value) {
                                     controller.update();
                                   },
