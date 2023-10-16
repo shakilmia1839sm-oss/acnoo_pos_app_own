@@ -406,7 +406,7 @@ class AddItemsView extends StatelessWidget {
                                           controller: controller
                                               .purchasePriceController,
                                           keyboardType: TextInputType.number,
-                                          readOnly: true,
+                                          // readOnly: true,
                                           decoration: InputDecoration(
                                             labelText: 'Purchase Price*',
                                             hintText: 'Ex. 10',
