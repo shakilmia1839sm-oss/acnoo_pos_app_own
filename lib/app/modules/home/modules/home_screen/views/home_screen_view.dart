@@ -79,7 +79,7 @@ class HomeScreenView extends StatelessWidget {
             ),
           ),
           child: controller.showDashboardOverview.value
-              ? AcnooDashboardOverview()
+              ? AcnooDashboardOverview(overviewData: controller.overviewData)
               : SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

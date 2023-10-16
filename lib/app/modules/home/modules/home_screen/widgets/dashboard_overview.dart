@@ -8,13 +8,18 @@ import '../../../../../widgets/constants.dart';
 import 'overview_container.dart';
 
 class AcnooDashboardOverview extends StatefulWidget {
-  const AcnooDashboardOverview({super.key});
+  const AcnooDashboardOverview({Key? key, required this.overviewData})
+      : super(key: key);
+
+  final Map<String, dynamic> overviewData;
 
   @override
   State<AcnooDashboardOverview> createState() => _AcnooDashboardOverviewState();
 }
 
 class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
+  late Map<String, dynamic> overviewData;
+
   final List<String> filters = [
     'Daily',
     'Weekly',
@@ -29,11 +34,12 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
 
   @override
   void initState() {
-    super.initState();
+    overviewData = widget.overviewData;
     selectedSalesFilter.value = filters.first;
     selectedPurchaseFilter.value = filters.first;
     selectedlossProfitFilter.value = filters.first;
     selectedIncomeExpenseFilter.value = filters.first;
+    super.initState();
   }
 
   @override
@@ -57,7 +63,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: 50,
+                      amount: overviewData["Total Item"],
                       title: 'Total Items',
                       showDollaSign: false,
                     ),
@@ -66,7 +72,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
-                      amount: 20,
+                      amount: overviewData["Item Category"],
                       title: 'Item Category',
                       showDollaSign: false,
                     ),
@@ -145,16 +151,17 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffB9FDEC),
-                      amount: 55000,
-                      title: 'Total Profit',
+                      amount: overviewData["Stock Value"],
+                      title: 'Stock value',
                     ),
                   ),
                   RSizedBox(width: 10),
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffFFD6E2),
-                      amount: 10000,
-                      title: 'Total Loss',
+                      amount: overviewData["Low Stock"],
+                      showDollaSign: false,
+                      title: 'Low stock',
                     ),
                   ),
                 ],
@@ -233,18 +240,24 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
               ),
               // RSizedBox(height: 16),
               OverviewContainer(
-                amount: 60000,
+                amount: overviewData["Total Sales"],
                 title: 'Total Sales',
               ),
               RSizedBox(height: 10),
               Row(
                 children: [
                   Expanded(
-                    child: OverviewContainer(amount: 55000, title: 'Paid Sale'),
+                    child: OverviewContainer(
+                      amount: overviewData["Paid Sale"],
+                      title: 'Paid Sale',
+                    ),
                   ),
                   RSizedBox(width: 10),
                   Expanded(
-                    child: OverviewContainer(amount: 10000, title: 'Due Sale'),
+                    child: OverviewContainer(
+                      amount: overviewData["Due Sale"],
+                      title: 'Due Sale',
+                    ),
                   ),
                 ],
               ),
@@ -314,7 +327,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
               // RSizedBox(height: 16),
               OverviewContainer(
                 bgColor: Color(0xffD6F1E0),
-                amount: 60000,
+                amount: overviewData["Total Purchase"],
                 title: 'Total Purchase',
               ),
               RSizedBox(height: 10),
@@ -323,7 +336,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: 55000,
+                      amount: overviewData["Paid Purchase"],
                       title: 'Paid Purchase',
                     ),
                   ),
@@ -331,7 +344,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: 10000,
+                      amount: overviewData["Due Purchase"],
                       title: 'Due Purchase',
                     ),
                   ),
@@ -409,7 +422,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
-                      amount: 55000,
+                      amount: overviewData["Total Profit"],
                       title: 'Total Profit',
                     ),
                   ),
@@ -417,7 +430,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffFFDEDE),
-                      amount: 10000,
+                      amount: overviewData["Total Loss"],
                       title: 'Total Loss',
                     ),
                   ),
@@ -495,7 +508,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
-                      amount: 55000,
+                      amount: overviewData["Total Expense"],
                       title: 'Total Expense',
                     ),
                   ),
@@ -503,7 +516,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: 10000,
+                      amount: overviewData["Total Income"],
                       title: 'Total Income',
                     ),
                   ),
