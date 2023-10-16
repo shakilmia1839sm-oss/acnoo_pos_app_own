@@ -11,6 +11,7 @@ class ProductsModel {
         json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
+
   bool? success;
   Message? message;
   Data? data;
@@ -41,6 +42,7 @@ class Data {
       });
     }
   }
+
   List<Product>? products;
 
   Map<String, dynamic> toJson() {
@@ -112,14 +114,8 @@ class Product {
     discount = json['discount'];
     discountPercent = json['discount_percent'];
     vat = json['vat'];
-    // serialNo =
-    //     json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
-    if (json['serial_no'] != null) {
-      serialNo = [];
-      json['serial_no'].forEach((v) {
-        serialNo?.add(v);
-      });
-    }
+    serialNo =
+        json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
     skuCode = json['sku_code'];
     warranty = json['warranty'];
     image = json['image'];
@@ -142,11 +138,12 @@ class Product {
       });
     }
   }
+
   int? id;
   int? businessId;
   int? productCategoryId;
   int? brandId;
-  int? pModelId;
+  dynamic pModelId;
   int? unitId;
   int? warehouseId;
   String? name;
@@ -165,7 +162,7 @@ class Product {
   List<String>? serialNo;
   String? skuCode;
   String? warranty;
-  dynamic image;
+  List<dynamic>? image;
   String? manufacturer;
   String? capacity;
   int? status;
@@ -200,12 +197,12 @@ class Product {
     map['discount'] = discount;
     map['discount_percent'] = discountPercent;
     map['vat'] = vat;
-    if (serialNo != null) {
-      map['serial_no'] = serialNo?.map((v) => v).toList();
-    }
+    map['serial_no'] = serialNo;
     map['sku_code'] = skuCode;
     map['warranty'] = warranty;
-    map['image'] = image;
+    if (image != null) {
+      map['image'] = image?.map((v) => v.toJson()).toList();
+    }
     map['manufacturer'] = manufacturer;
     map['capacity'] = capacity;
     map['status'] = status;
@@ -247,6 +244,7 @@ class ProductStocks {
     color = json['color'] != null ? Color.fromJson(json['color']) : null;
     size = json['size'] != null ? Size.fromJson(json['size']) : null;
   }
+
   int? id;
   int? productId;
   int? colorId;
@@ -280,6 +278,7 @@ class Size {
     id = json['id'];
     name = json['name'];
   }
+
   int? id;
   String? name;
 
@@ -301,6 +300,7 @@ class Color {
     id = json['id'];
     name = json['name'];
   }
+
   int? id;
   String? name;
 
@@ -322,6 +322,7 @@ class Unit {
     id = json['id'];
     name = json['name'];
   }
+
   int? id;
   String? name;
 
@@ -343,6 +344,7 @@ class ProductCategory {
     id = json['id'];
     name = json['name'];
   }
+
   int? id;
   String? name;
 
@@ -364,6 +366,7 @@ class Brand {
     id = json['id'];
     name = json['name'];
   }
+
   int? id;
   String? name;
 
@@ -385,6 +388,7 @@ class Message {
     message = json['message'];
     alerttype = json['alert-type'];
   }
+
   String? message;
   String? alerttype;
 
