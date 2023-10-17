@@ -33,7 +33,8 @@ class AddNewProductView extends StatelessWidget {
             Row(
               children: [
                 Visibility(
-                  visible: controller.productImages.isEmpty,
+                  visible: controller.productImages.isEmpty &&
+                      !controller.isEditMode,
                   child: IconButton(
                     onPressed: () => Get.dialog(
                       AcnooImagePickerPopup(

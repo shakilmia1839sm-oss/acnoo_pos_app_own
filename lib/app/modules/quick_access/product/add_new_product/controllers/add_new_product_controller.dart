@@ -54,8 +54,35 @@ class AddNewProductController extends GetxController
       // Check if the argumentValue is not null and is of type Product
       if (argumentValue != null && argumentValue is Product) {
         editProductValue = argumentValue;
+
+        //Basic Product Info
         productNameController.text = editProductValue?.name ?? '';
         selectedCategory = editProductValue?.productCategoryId;
+        articleCodeController.text = editProductValue?.skuCode ?? '';
+        selectedBrand = editProductValue?.brandId;
+
+        //Product Stock Info
+        productQtyController.text = editProductValue?.quantity.toString() ?? '';
+        freeQtyController.text =
+            editProductValue?.freeQuantity.toString() ?? '';
+        serialNumbers = editProductValue?.serialNo ?? [];
+        // selectedUnit = editProductValue?.unitId;
+        print(editProductValue?.unitId);
+        selectedWarehouse = editProductValue?.warehouseId;
+        // lowStockController.text =
+        //     editProductValue?.lowQuantity.toString() ?? '';
+
+        //Product Pricing Info
+        purchasePriceController.text =
+            editProductValue?.purchasePrice.toString() ?? '';
+        salesPriceController.text =
+            editProductValue?.salePrice.toString() ?? '';
+        discountSalesPriceController.text =
+            editProductValue?.discount.toString() ?? '';
+        dealerPriceController.text =
+            editProductValue?.dealerPrice.toString() ?? '';
+        wholeSalePriceController.text =
+            editProductValue?.wholesalePrice.toString() ?? '';
       }
     }
   }
