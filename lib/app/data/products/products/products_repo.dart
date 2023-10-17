@@ -120,7 +120,6 @@ class _ProductRepository {
       "p_model_id": pModelID,
       "unit_id": unitID,
       "warehouse_id": warehouseID,
-      "serial_no": serialNo?.join(','),
       "sku_code": skuCode,
       "quantity": quantity,
       "free_quantity": freeQuantity,
@@ -142,6 +141,13 @@ class _ProductRepository {
         print('$key: $value');
       }
     });
+
+    //Serial No Field
+    if (serialNo != null) {
+      for (String serial in serialNo) {
+        request.files.add(http.MultipartFile.fromString("serial_no[]", serial));
+      }
+    }
 
     // Variation Fields
     // if (variations != null) {
