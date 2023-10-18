@@ -83,7 +83,7 @@ class AddSalesView extends StatelessWidget {
           ),
         ),
 
-        endDrawer: AddSalesSettingsDrawer(),
+        endDrawer: AddSalesSettingsDrawer(controller: controller),
 
         body: AcnooScaffoldContainer(
           child: controller.isLoading.value
