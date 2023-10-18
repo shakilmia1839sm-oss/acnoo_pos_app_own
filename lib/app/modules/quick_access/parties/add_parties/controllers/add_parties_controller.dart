@@ -212,7 +212,7 @@ class AddPartiesController extends GetxController
       return;
     }
 
-    await Get.showOverlay(
+    Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await partiesRepo.addParty(
           partyName: partyNameController.text,
@@ -234,7 +234,7 @@ class AddPartiesController extends GetxController
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']?['message'],
+              message: result['message']['message'],
             );
           } else {
             await partiesRepo.updatePartiesList().then((value) => Get.back());
