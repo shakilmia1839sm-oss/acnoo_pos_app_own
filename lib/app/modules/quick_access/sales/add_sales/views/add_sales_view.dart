@@ -689,10 +689,15 @@ class AddSalesView extends StatelessWidget {
                                   //Add New Item Button
                                   GestureDetector(
                                     onTap: () async => await Get.toNamed(
-                                      '/add-items',
-                                      arguments: {"fromPurchase": false},
-                                    )!
-                                        .then((value) => controller.update()),
+                                            '/add-items',
+                                            arguments: {
+                                          "fromPurchase": false,
+                                        })!
+                                        .then(
+                                      (value) {
+                                        controller.update();
+                                      },
+                                    ),
                                     child: Container(
                                       padding:
                                           REdgeInsets.symmetric(vertical: 10),
