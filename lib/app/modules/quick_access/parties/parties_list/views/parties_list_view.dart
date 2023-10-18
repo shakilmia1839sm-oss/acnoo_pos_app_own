@@ -148,26 +148,30 @@ class PartiesListView extends StatelessWidget {
                     controller.searchController.text.isNotEmpty &&
                             controller.searchResults.isEmpty
                         ? AcnooEmptyScreen(yourMsg: 'Party Not Found')
-                        : ListView.builder(
-                            itemCount: controller.searchResults.isNotEmpty
-                                ? controller.searchResults.length
-                                : controller.partiesRepo.partiesList.length,
-                            itemBuilder: (context, index) {
-                              final party = controller.searchResults.isNotEmpty
-                                  ? controller.searchResults[index]
-                                  : controller.partiesRepo.partiesList[index];
-                              return CustomerTile(
-                                party: party,
-                                onTap: () async => await Get.toNamed(
-                                  '/party-details',
-                                  arguments: {'party': party},
-                                )!
-                                    .then(
-                                  (value) => controller.update(),
-                                ),
-                              );
-                            },
-                          ),
+                        : controller.partiesRepo.partiesList.isEmpty
+                            ? AcnooEmptyScreen(yourMsg: 'Party Not Found')
+                            : ListView.builder(
+                                itemCount: controller.searchResults.isNotEmpty
+                                    ? controller.searchResults.length
+                                    : controller.partiesRepo.partiesList.length,
+                                itemBuilder: (context, index) {
+                                  final party =
+                                      controller.searchResults.isNotEmpty
+                                          ? controller.searchResults[index]
+                                          : controller
+                                              .partiesRepo.partiesList[index];
+                                  return CustomerTile(
+                                    party: party,
+                                    onTap: () async => await Get.toNamed(
+                                      '/party-details',
+                                      arguments: {'party': party},
+                                    )!
+                                        .then(
+                                      (value) => controller.update(),
+                                    ),
+                                  );
+                                },
+                              ),
 
                     //Parties by filter
                     ...controller.roleList.map(
