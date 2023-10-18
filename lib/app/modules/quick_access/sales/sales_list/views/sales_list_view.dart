@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -120,32 +121,39 @@ class SalesListView extends StatelessWidget {
                   controller: controller.tabController,
                   children: List.generate(
                     controller.tabTitle.length,
-                    (index) => ListView.builder(
-                      padding: REdgeInsets.only(bottom: 80),
-                      itemCount:
-                          controller.salesRepo.salesList?.data.sale.data.length,
-                      itemBuilder: (context, salesIndex) {
-                        //Single Sale Data
-                        final salesData = controller
-                            .salesRepo.salesList?.data.sale.data[salesIndex];
-                        return Visibility(
-                          visible: controller.tabTitle[index] == "All Sales"
-                              ? true
-                              : controller.tabTitle[index] == "Due Sales",
-                          child: TransactionInfoWidget(
-                            customerName: salesData?.party.name,
-                            totalAmount: salesData?.totalAmount,
-                            paidAmount: salesData?.paidAmount,
-                            dueAmount: salesData?.dueAmount,
-                            transactionID: salesData?.invoice,
-                            dateTime: salesData?.createdAt,
-                            status: (salesData?.dueAmount ?? 0) <= 0
-                                ? "Paid"
-                                : "Due",
+                    (index) => (controller.salesRepo.salesList?.data.sale.data
+                                    .length ??
+                                0) ==
+                            0
+                        ? AcnooEmptyScreen(yourMsg: 'No Data Found')
+                        : ListView.builder(
+                            padding: REdgeInsets.only(bottom: 80),
+                            itemCount: controller.salesRepo.salesList?.data.sale
+                                    .data.length ??
+                                0,
+                            itemBuilder: (context, salesIndex) {
+                              //Single Sale Data
+                              final salesData = controller.salesRepo.salesList
+                                  ?.data.sale.data[salesIndex];
+                              return Visibility(
+                                visible: controller.tabTitle[index] ==
+                                        "All Sales"
+                                    ? true
+                                    : controller.tabTitle[index] == "Due Sales",
+                                child: TransactionInfoWidget(
+                                  customerName: salesData?.party.name,
+                                  totalAmount: salesData?.totalAmount,
+                                  paidAmount: salesData?.paidAmount,
+                                  dueAmount: salesData?.dueAmount,
+                                  transactionID: salesData?.invoice,
+                                  dateTime: salesData?.createdAt,
+                                  status: (salesData?.dueAmount ?? 0) <= 0
+                                      ? "Paid"
+                                      : "Due",
+                                ),
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
                   ),
                 ),
         ),
