@@ -164,14 +164,27 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                         ),
                       ),
                       validator: (value) {
-                        if (tempSerialNumbers.contains(
-                          value?.trim(),
-                        )) {
+                        bool alreadyAdded = false;
+
+                        if (value == null || value.isEmpty) {
+                          return "Please Enter A Serial No";
+                        }
+
+                        for (var serial in tempSerialNumbers) {
+                          if (serial.toLowerCase().trim() ==
+                              value.toLowerCase().trim()) {
+                            alreadyAdded = true;
+                            break;
+                          }
+                        }
+
+                        if (alreadyAdded) {
                           return "Serial No. exists";
                         } else if (tempSerialNumbers.length >=
                             widget.maxLimit) {
                           return "Maximum number reached";
                         }
+
                         return null;
                       },
                     ),
