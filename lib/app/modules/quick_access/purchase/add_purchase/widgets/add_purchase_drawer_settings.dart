@@ -7,11 +7,12 @@ import '../../../../../widgets/constants.dart';
 import '../controllers/add_purchase_controller.dart';
 
 class AddPurchaseDrawerSettings extends StatelessWidget {
-  const AddPurchaseDrawerSettings({super.key});
+  const AddPurchaseDrawerSettings({Key? key, required this.controller})
+      : super(key: key);
+  final AddPurchaseController controller;
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put<AddPurchaseController>(AddPurchaseController());
     return SafeArea(
       child: Drawer(
         shape: RoundedRectangleBorder(

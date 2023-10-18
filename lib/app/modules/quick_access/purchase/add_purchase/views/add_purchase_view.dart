@@ -103,7 +103,9 @@ class AddPurchaseView extends StatelessWidget {
           ),
         ),
 
-        endDrawer: AddPurchaseDrawerSettings(),
+        endDrawer: AddPurchaseDrawerSettings(
+          controller: controller,
+        ),
 
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
