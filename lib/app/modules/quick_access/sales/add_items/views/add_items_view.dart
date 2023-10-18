@@ -39,7 +39,7 @@ class AddItemsView extends StatelessWidget {
           ],
         ),
 
-        endDrawer: AddItemsSettingsDrawer(),
+        endDrawer: AddItemsSettingsDrawer(controller: controller),
 
         //Action Button
         bottomNavigationBar: Container(
