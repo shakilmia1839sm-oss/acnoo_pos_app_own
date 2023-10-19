@@ -49,18 +49,33 @@ class AddPartiesController extends GetxController
         partyAddressController.text = editPartyValue?.address ?? '';
         partyEmailController.text = editPartyValue?.email ?? '';
 
-        editPartyValue?.reference?.map(
-          (ref) => partyReferences.add(
-            AddPartyReferenceModel(
-              name: ref.name ?? '',
-              phone: ref.phone ?? '',
-              address: ref.address,
-              email: ref.email,
-              nidPassImage: ref.nidPassImage,
-            ),
-          ),
-        );
-        print(partyReferences.length);
+        editPartyValue?.reference?.map((reference) => print(reference.name));
+
+        if (editPartyValue != null && editPartyValue!.reference!.isNotEmpty) {
+          for (var reference in editPartyValue!.reference!) {
+            partyReferences.add(
+              AddPartyReferenceModel(
+                name: reference.name ?? "",
+                phone: reference.phone ?? "",
+                email: reference.email,
+                address: reference.address,
+                nidPassImage: reference.nidPassImage,
+              ),
+            );
+          }
+        }
+
+        // editPartyValue?.reference?.map(
+        //   (ref) => partyReferences.add(
+        //     AddPartyReferenceModel(
+        //       name: ref.name ?? '',
+        //       phone: ref.phone ?? '',
+        //       address: ref.address,
+        //       email: ref.email,
+        //       nidPassImage: ref.nidPassImage,
+        //     ),
+        //   ),
+        // );
       }
     }
   }
