@@ -476,10 +476,12 @@ class AcnooDiscountChip extends StatelessWidget {
 
 //Scaffold Toast
 DateTime? _lastSnackbarTime;
-void showScaffoldToast(
-    {required BuildContext context,
-    required String message,
-    SnackBarAction? action}) {
+void showScaffoldToast({
+  required BuildContext context,
+  required String message,
+  Duration? duration,
+  SnackBarAction? action,
+}) {
   final scaffold = ScaffoldMessenger.of(context);
 
   // Check if the snackbar was shown within the last 3 seconds
@@ -492,7 +494,7 @@ void showScaffoldToast(
   scaffold.showSnackBar(
     SnackBar(
       backgroundColor: AcnooAppColors.kPrimary,
-      duration: const Duration(milliseconds: 2000),
+      duration: duration ?? const Duration(milliseconds: 2000),
       content: Text(
         message,
         style: AcnooTextStyle.kSubtitleText.copyWith(
