@@ -35,10 +35,12 @@ class ProductListController extends GetxController
     bool complete = await productsRepo.getProductList() &&
         await categoryRepo.getCategoryList() &&
         await brandRepo.getBrandList() &&
-        await unitRepo.getUnitList() &&
-        await warehouseRepo.getWarehouseList() &&
-        await productColorRepo.getColorList() &&
-        await productSizeRepo.getSizeList();
+        await unitRepo.getUnitList();
+
+    //Other Product Data
+    warehouseRepo.getWarehouseList();
+    productColorRepo.getColorList();
+    productSizeRepo.getSizeList();
 
     complete ? isLoading(false) : isLoading(true);
   }
