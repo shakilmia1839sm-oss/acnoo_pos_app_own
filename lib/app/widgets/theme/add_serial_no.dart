@@ -10,11 +10,15 @@ class QtySerialPopup extends StatefulWidget {
     this.productName,
     required this.serialNumbers,
     required this.maxLimit,
+    this.fromSales = false,
+    this.saleSerialNumbers,
   }) : super(key: key);
 
   final String? productName;
   final List<String> serialNumbers;
+  final List<String>? saleSerialNumbers;
   final int maxLimit;
+  final bool fromSales;
 
   @override
   State<QtySerialPopup> createState() => _QtySerialPopupState();
@@ -26,6 +30,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
   final scrollController = ScrollController();
 
   List<String> tempSerialNumbers = <String>[];
+  List<String> tempSaleSerialNumbers = <String>[];
 
   bool handleAddSerialNumber(String value) {
     if (tempSerialNumbers.length < widget.maxLimit) {
@@ -43,6 +48,9 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
   @override
   void initState() {
     tempSerialNumbers.addAll(widget.serialNumbers);
+    widget.fromSales
+        ? tempSaleSerialNumbers.addAll(widget.saleSerialNumbers ?? [])
+        : null;
     super.initState();
   }
 
@@ -58,6 +66,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            //Heading / Title
             Container(
               padding: REdgeInsets.fromLTRB(24, 11, 11, 11),
               decoration: BoxDecoration(
@@ -102,27 +111,47 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
               padding: REdgeInsets.fromLTRB(22, 16, 22, 24),
               child: Column(
                 children: [
-                  //Heading / Title
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Serial Number',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          fontWeight: FontWeight.w500,
+                  widget.fromSales
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Serial Number',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            Text(
+                              '${tempSaleSerialNumbers.length}/${tempSerialNumbers.length} Selected',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                                color: AcnooAppColors.kParagraphColor,
+                              ),
+                            )
+                          ],
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Serial Number',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            Text(
+                              '${tempSerialNumbers.length}/${widget.maxLimit} Entered',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                fontWeight: FontWeight.w500,
+                                color: AcnooAppColors.kParagraphColor,
+                              ),
+                            )
+                          ],
                         ),
-                      ),
-                      Text(
-                        '${tempSerialNumbers.length}/${widget.maxLimit} Entered',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          fontWeight: FontWeight.w500,
-                          color: AcnooAppColors.kParagraphColor,
-                        ),
-                      )
-                    ],
-                  ),
                   RSizedBox(height: 6),
 
                   //Serial Number Field
@@ -165,6 +194,9 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                       ),
                       validator: (value) {
                         bool alreadyAdded = false;
+                        if (widget.fromSales) {
+                          return "Cannot add serial no. from sales";
+                        }
 
                         if (value == null || value.isEmpty) {
                           return "Please Enter A Serial No";
@@ -239,19 +271,43 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                                         color: AcnooAppColors.kParagraphColor,
                                       ),
                                     ),
-                                    InkWell(
-                                      onTap: () {
-                                        print('called');
-                                        tempSerialNumbers
-                                            .remove(tempSerialNumbers[index]);
-                                        setState(() => tempSerialNumbers);
-                                      },
-                                      child: Icon(
-                                        Icons.close,
-                                        size: 16.spMax,
-                                        color: AcnooAppColors.kParagraphColor,
-                                      ),
-                                    )
+                                    widget.fromSales
+                                        ? Checkbox(
+                                            visualDensity: VisualDensity(
+                                                horizontal: -4, vertical: -4),
+                                            value:
+                                                tempSaleSerialNumbers.contains(
+                                                    tempSerialNumbers[index]),
+                                            onChanged: (value) {
+                                              setState(() {
+                                                if (tempSaleSerialNumbers
+                                                    .contains(tempSerialNumbers[
+                                                        index])) {
+                                                  tempSaleSerialNumbers.remove(
+                                                      tempSerialNumbers[index]);
+                                                } else {
+                                                  tempSaleSerialNumbers.add(
+                                                      tempSerialNumbers[index]);
+                                                }
+                                              });
+                                            },
+                                          )
+
+                                        //For Removing Serial No. on Purchase or Add Product
+                                        : InkWell(
+                                            onTap: () {
+                                              print('called');
+                                              tempSerialNumbers.remove(
+                                                  tempSerialNumbers[index]);
+                                              setState(() => tempSerialNumbers);
+                                            },
+                                            child: Icon(
+                                              Icons.close,
+                                              size: 16.spMax,
+                                              color: AcnooAppColors
+                                                  .kParagraphColor,
+                                            ),
+                                          )
                                   ],
                                 ).marginOnly(right: 20),
                               ),
@@ -275,8 +331,16 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                         child: TextButton(
                           onPressed: () => setState(
                             () {
-                              widget.serialNumbers.clear();
-                              widget.serialNumbers.addAll(tempSerialNumbers);
+                              if (widget.fromSales) {
+                                if (widget.saleSerialNumbers != null) {
+                                  widget.saleSerialNumbers?.clear();
+                                  widget.saleSerialNumbers!
+                                      .addAll(tempSaleSerialNumbers);
+                                }
+                              } else {
+                                widget.serialNumbers.clear();
+                                widget.serialNumbers.addAll(tempSerialNumbers);
+                              }
                               Navigator.pop(popupContext);
                             },
                           ),
