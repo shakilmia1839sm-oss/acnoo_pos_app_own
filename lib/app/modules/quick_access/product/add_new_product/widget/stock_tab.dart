@@ -39,9 +39,13 @@ class StockTab extends StatelessWidget {
                           productName: controller.productNameController.text,
                           serialNumbers: controller.serialNumbers,
                           maxLimit: int.parse(
-                              controller.productQtyController.text.isEmpty
-                                  ? '0'
-                                  : controller.productQtyController.text),
+                                  controller.productQtyController.text.isEmpty
+                                      ? '0'
+                                      : controller.productQtyController.text) +
+                              int.parse(
+                                  controller.freeQtyController.text.isEmpty
+                                      ? '0'
+                                      : controller.freeQtyController.text),
                         ),
                       ),
                       icon: Icon(FeatherIcons.list),
