@@ -88,8 +88,6 @@ class _PartiesRepository {
         reference: reference ?? [],
       );
 
-      print(newParty.nidPassportImage);
-
       dio.Response response = await dioClient.post(
         _apiConf.baseUrl + _apiConf.partiesList,
         options: dio.Options(
@@ -98,7 +96,7 @@ class _PartiesRepository {
             "Accept": "application/json",
           },
         ),
-        data: newParty.toJson(),
+        data: jsonEncode(newParty),
       );
       return {
         "statusCode": response.statusCode,

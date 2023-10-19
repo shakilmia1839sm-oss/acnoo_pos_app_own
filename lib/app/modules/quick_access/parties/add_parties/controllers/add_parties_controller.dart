@@ -60,6 +60,7 @@ class AddPartiesController extends GetxController
             ),
           ),
         );
+        print(partyReferences.length);
       }
     }
   }
@@ -234,7 +235,7 @@ class AddPartiesController extends GetxController
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']['message'],
+              message: result['message'],
             );
           } else {
             await partiesRepo.updatePartiesList().then((value) => Get.back());

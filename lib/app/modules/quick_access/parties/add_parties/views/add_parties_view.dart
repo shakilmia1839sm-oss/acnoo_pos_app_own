@@ -610,6 +610,7 @@ class ReferenceTab extends StatelessWidget {
                     fullName: controller.referenceFullNameController.text,
                     mobileNumber:
                         controller.referencePhoneNumberController.text,
+                    email: controller.referenceEmailController.text,
                     nidPassportImage: controller.refNidPassportImage.value,
                   );
                 }
