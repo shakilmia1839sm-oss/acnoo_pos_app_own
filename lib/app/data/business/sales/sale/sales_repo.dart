@@ -94,7 +94,7 @@ class _SalesRepository {
     String? note,
     File? image,
   }) async {
-    String token = await _getJWT();
+    // String token = await _getJWT();
 
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
