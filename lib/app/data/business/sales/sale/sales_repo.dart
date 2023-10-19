@@ -1,14 +1,19 @@
 import 'dart:convert';
-
+import 'dart:io';
+import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../../services/api_services/api_const.dart';
+import '../../../products/purchase/add_purchase_model.dart';
+import '../installment_days/days_model.dart';
 import 'sales_list_model.dart';
 
 class _SalesRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+
+  List<PurchaseItem> items = <PurchaseItem>[];
 
   Future<String> _getJWT() async => await _box.read('jwt');
 
@@ -52,6 +57,100 @@ class _SalesRepository {
       print(e);
       return null;
     }
+  }
+
+  //Handle converting image to base64 string
+  Future<String> imageToBase64(File image) async {
+    List<int> imageBytes = await image.readAsBytes();
+    String base64Image = base64Encode(imageBytes);
+    String fileExtension = path.extension(image.path);
+    return "data:image/$fileExtension;base64," + base64Image;
+  }
+
+  Future<Map<String, dynamic>?> addSale({
+    required String saleMode,
+    required int partyID,
+    String? buyerName,
+    String? buyerPhoneNumber,
+    required int userID,
+    int? warehouseID,
+    required String saleDate,
+    required List<PurchaseItem> items,
+    required num totalAmount,
+    required num paidAmount,
+    required num dueAmount,
+    required int paymentTypeID,
+    num? discount,
+    num? discountInPercent,
+    int? installmentTypeID,
+    String? bankName,
+    String? transactionID,
+    String? paymentAccountCard,
+    int? duePaymentStatus,
+    int? numberOfInstallments,
+    num? installmentAmount,
+    String? installmentStartDate,
+    List<Day>? daysID,
+    String? note,
+    File? image,
+  }) async {
+    String token = await _getJWT();
+
+    List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
+      final item = items[index];
+      return {
+        "product_id": item.productId,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": ((int.tryParse(item.salePrice) ?? 0) *
+                (int.tryParse(item.quantity) ?? 0))
+            .toString(),
+        "serial_no": item.serialNo ?? [],
+        "variation": item.variation ?? [],
+      };
+    });
+
+    List<int>? days = List.generate(
+      daysID?.length ?? 0,
+      (index) => daysID![index].id,
+    );
+
+    final newSales = {
+      "credit_cash": saleMode,
+      "party_id": partyID.toString(),
+      "name": buyerName ?? "",
+      "phone": buyerPhoneNumber ?? "",
+      "user_id": userID.toString(),
+      "warehouse_id": warehouseID,
+      "sale_date": saleDate,
+      "items": newItems,
+      "total_amount": totalAmount.toString(),
+      "paid_amount": paidAmount.toString(),
+      "due_amount": dueAmount.toString(),
+      "payment_type_id": paymentTypeID.toString(),
+      "discount": (discount ?? "").toString(),
+      "discount_percent": (discountInPercent ?? "").toString(),
+      "installment_type_id": installmentTypeID ?? "",
+      "bank_name": bankName ?? "",
+      "transactionid": transactionID ?? "",
+      "payment_account_card": paymentAccountCard ?? "",
+      "due_payment_status": 1, //1=duepayment,2=emi
+      // "due_collect_date":"2023-07-06",
+      "num_installment": (numberOfInstallments ?? "").toString(),
+      "installment_amount": (installmentAmount ?? "").toString(),
+      "installment_date": installmentStartDate ?? "",
+      "days_id": days,
+      "note": note ?? "",
+      "image": image != null ? imageToBase64(image) : "",
+    };
+
+    print(jsonEncode(newSales));
+    return {
+      "statusCode": -1,
+      "message": "Hello World!",
+    };
   }
 }
 

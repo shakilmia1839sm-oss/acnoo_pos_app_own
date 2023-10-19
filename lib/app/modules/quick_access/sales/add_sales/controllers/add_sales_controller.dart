@@ -1,5 +1,8 @@
-import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart'
+    as partiesModel;
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
+import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
 import 'package:flutter/material.dart';
@@ -7,11 +10,21 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
+import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 
 class AddSalesController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
+  final productRepo = ProductRepoSingleton.instance;
   final installmentDaysRepo = InstallmentDaysRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final salesRepo = SalesRepoSingleton.instance;
+  final userInfoRepo = UserInfoRepoSingleton.instance;
 
   //--------Get API Data---------//
   RxBool isLoading = false.obs;
@@ -24,16 +37,29 @@ class AddSalesController extends GetxController {
   }
 
   List<String> salesMode = ['Credit', 'Cash'];
-  RxString selectedMode = ''.obs;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  //-------------Add Sales Form Field Controlelrs--------------//
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   final TextEditingController invoiceNoController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
   final TextEditingController partyListController = TextEditingController();
+  final TextEditingController buyerNameController = TextEditingController();
+  final TextEditingController buyerPhoneController = TextEditingController();
+
   final TextEditingController salesByController = TextEditingController();
   final TextEditingController installmentStartDate = TextEditingController();
+
+  final TextEditingController receivedAmountController =
+      TextEditingController();
+  final TextEditingController discountInPercentController =
+      TextEditingController();
+
+  final TextEditingController discountInCashController =
+      TextEditingController();
 
   //Demo Sellers
   List<String> sellerNames = [
@@ -118,20 +144,159 @@ class AddSalesController extends GetxController {
     }
   };
 
+  //Salable Customer's List
+  List<partiesModel.Party> customerList = <partiesModel.Party>[];
+  void getCustomerList() {
+    customerList = partiesRepo.partiesList
+        .where((element) => element.partyType != "1")
+        .toList();
+  }
+
   //---------Selected Options----------//
-  Rx<Party?> selectedParty = Rx<Party?>(null);
-  RxString selectedPaymentType = ''.obs;
+  RxString selectedSalesMode = ''.obs;
+  Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
+
   RxString selectedinstallmentFrequency = ''.obs;
+  RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
+  int? selectedWarehouse;
+  Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
+
+  RxDouble dueAmount = RxDouble(0.0);
+  RxDouble discountAmount = RxDouble(0.00);
+  RxDouble totalAmount = RxDouble(0.00);
+  RxDouble paidAmount = RxDouble(0.00);
+
+  int calculateSubtotalAmount() {
+    return selectedProducts.fold(
+      0,
+      (previousValue, element) =>
+          previousValue +
+          (double.parse(element.salePrice) * int.parse(element.quantity))
+              .toInt(),
+    );
+  }
+
+  int calculateTotalQty() {
+    return selectedProducts.fold(
+      0,
+      (previousValue, element) => previousValue + int.parse(element.quantity),
+    );
+  }
+
+  void handleDiscountField({
+    required int subTotalAmount,
+    bool isPercent = true,
+  }) {
+    if (isPercent) {
+      double cashDiscount = double.parse(
+        discountInPercentController.text.isEmpty
+            ? "0"
+            : discountInPercentController.text,
+      );
+
+      double discountInCash = (cashDiscount * subTotalAmount) / 100;
+      discountInCashController.text = discountInCash.toString();
+      discountAmount(discountInCash);
+    } else {
+      double cashDiscount = double.parse(
+        discountInCashController.text.isEmpty
+            ? "0"
+            : discountInCashController.text,
+      );
+      if (cashDiscount > subTotalAmount) {
+        discountInPercentController.clear();
+        discountInCashController.clear();
+        showScaffoldToast(
+          context: Get.context!,
+          message: "Enter a valid discount",
+        );
+      } else {
+        double discountInPercent = (cashDiscount / subTotalAmount) * 100;
+        discountInPercentController.text = discountInPercent.toString();
+        discountAmount(cashDiscount);
+      }
+    }
+  }
+
+  double calculateTotalAmount(double discount) {
+    final double totalAmount = calculateSubtotalAmount() - discount;
+    return totalAmount;
+  }
+
+  void calculateDueAmount(double receivedAmount) {
+    final double totalAmount = calculateTotalAmount(discountAmount.value);
+    final double tmpDueAmount = totalAmount - receivedAmount;
+    dueAmount(tmpDueAmount);
+  }
+
+  Future<void> handleAddingSales({
+    Widget? loadingWidget,
+    // required Widget statusWidget,
+  }) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection!',
+      );
+      return;
+    }
+
+    // Get.showOverlay(
+    //   asyncFunction: () async {
+    Map<String, dynamic>? result = await salesRepo.addSale(
+      saleMode: selectedSalesMode.value,
+      partyID: selectedParty.value!.id!,
+      userID: userInfoRepo.userInfo!.id!,
+      saleDate: dateController.text,
+      items: salesRepo.items,
+      totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
+      paidAmount: paidAmount.value.toInt(),
+      dueAmount: dueAmount.value.toInt(),
+      paymentTypeID: selectedPaymentType.value!.id,
+      warehouseID: selectedWarehouse,
+    );
+    if (result != null) {
+      if (result['statusCode'] != 201) {
+        showScaffoldToast(
+          context: Get.context!,
+          message: result["message"],
+        );
+      } else {
+        salesRepo.items.clear();
+        salesRepo.updateSalesList();
+        productRepo.updateProductList();
+        // Get.dialog(
+        //   statusWidget,
+        //   barrierDismissible: false,
+        // );
+      }
+    }
+    // }
+    //   loadingWidget: loadingWidget,
+    // );
+  }
 
   @override
   void onInit() async {
     super.onInit();
-    selectedMode.value = salesMode.first;
-    selectedPaymentType.value = paymentType.first;
+    selectedSalesMode.value = salesMode.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
-    await getAPIData().then((value) => update());
+    selectedProducts(salesRepo.items);
+    await getAPIData().then((value) {
+      selectedPaymentType(paymentTypeRepo.paymentTypes.first);
+      getCustomerList();
+      update();
+    });
 
-    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+  }
+
+  @override
+  void onClose() {
+    salesRepo.items.clear();
+    super.onClose();
   }
 }

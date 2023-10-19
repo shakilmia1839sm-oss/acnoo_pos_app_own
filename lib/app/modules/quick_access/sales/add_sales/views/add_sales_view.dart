@@ -1,6 +1,8 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -13,6 +15,7 @@ import '../../../../../widgets/constants.dart';
 import '../../../../../data/business/parties/parties_model.dart';
 import '../controllers/add_sales_controller.dart';
 import '../widgets/add_sales_drawer_settings.dart';
+import '../widgets/added_item_widget.dart';
 import '../widgets/custom_toggle.dart';
 
 class AddSalesView extends StatelessWidget {
@@ -35,7 +38,7 @@ class AddSalesView extends StatelessWidget {
                     AcnooCustomToggle(
                       values: ['Credit', 'Cash'],
                       onValueChanged: (value) {
-                        controller.selectedMode.value = value;
+                        controller.selectedSalesMode.value = value;
                         controller.update();
                       },
                     ),
@@ -73,7 +76,11 @@ class AddSalesView extends StatelessWidget {
                 RSizedBox(width: 20),
                 Expanded(
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      if (controller.formKey.currentState!.validate()) {
+                        controller.handleAddingSales();
+                      }
+                    },
                     style: AcnooButtonStyle.kPrimaryTextButton,
                     child: Text('Save'),
                   ),
@@ -90,464 +97,513 @@ class AddSalesView extends StatelessWidget {
               ? Center(child: CircularProgressIndicator())
               : SingleChildScrollView(
                   padding: REdgeInsets.only(bottom: 24),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: REdgeInsets.all(24),
-                        child: Column(
-                          children: [
-                            //Invoice - Date - Time
-                            Visibility(
-                              visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Invoice No']!
-                                      .value ||
-                                  controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Date']!
-                                      .value ||
-                                  controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Time on Transaction']!
-                                      .value,
-                              child: Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      //Invoice Field
-                                      Visibility(
-                                        visible: controller
-                                            .drawerSettings[
-                                                'Transaction Header']![
-                                                'Invoice No']!
-                                            .value,
-                                        child: Expanded(
-                                          child: TextFormField(
-                                            decoration: InputDecoration(
-                                              // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
-                                              labelText: 'Invoice No',
-                                              hintText: 'Enter Invoice',
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Visibility(
-                                        visible: controller
-                                            .drawerSettings[
-                                                'Transaction Header']![
-                                                'Invoice No']!
-                                            .value,
-                                        child: RSizedBox(width: 20),
-                                      ),
-
-                                      //Date Field
-                                      Visibility(
-                                        visible: controller
-                                            .drawerSettings[
-                                                'Transaction Header']!['Date']!
-                                            .value,
-                                        child: Expanded(
-                                          child: TextFormField(
-                                            controller:
-                                                controller.dateController,
-                                            readOnly: true,
-                                            decoration: InputDecoration(
-                                              labelText: 'Date',
-                                              hintText: 'Enter Date',
-                                              // suffixIcon: Icon(
-                                              //   IconlyLight.calendar,
-                                              //   size: 18.sp,
-                                              // ),
-                                              // suffixIconConstraints:
-                                              //     BoxConstraints(minWidth: 16 * 1.5),
-                                            ),
-                                            onTap: () => showDatePicker(
-                                              context: context,
-                                              initialDate: DateTime.now(),
-                                              firstDate: DateTime(2000),
-                                              lastDate: DateTime(2030),
-                                            ).then(
-                                              (selectedDate) => controller
-                                                      .dateController.text =
-                                                  DateFormat('dd/MM/yyyy')
-                                                      .format(selectedDate!),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Visibility(
-                                        visible: controller
-                                                .drawerSettings[
-                                                    'Transaction Header']![
-                                                    'Date']!
-                                                .value &&
-                                            controller
-                                                .drawerSettings[
-                                                    'Transaction Header']![
-                                                    'Time on Transaction']!
-                                                .value,
-                                        child: RSizedBox(width: 20),
-                                      ),
-
-                                      //Time Field
-                                      Visibility(
-                                        visible: controller
-                                            .drawerSettings[
-                                                'Transaction Header']![
-                                                'Time on Transaction']!
-                                            .value,
-                                        child: Expanded(
-                                          child: TextFormField(
-                                            controller:
-                                                controller.timeController,
-                                            readOnly: true,
-                                            decoration: InputDecoration(
-                                              labelText: 'Time',
-                                              hintText: 'Enter Time',
-                                              // suffixIcon: Icon(
-                                              //   MdiIcons.clockOutline,
-                                              //   size: 18.sp,
-                                              // ),
-                                              // suffixIconConstraints:
-                                              //     BoxConstraints(minWidth: 16 * 1.5),
-                                            ),
-                                            onTap: () => showTimePicker(
-                                              context: context,
-                                              initialTime: TimeOfDay.now(),
-                                            ).then(
-                                              (selectedTime) => controller
-                                                      .timeController.text =
-                                                  selectedTime!.format(context),
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                  RSizedBox(height: 16),
-                                ],
-                              ),
-                            ),
-
-                            //Party Due
-                            Visibility(
-                              visible: controller
-                                  .drawerSettings['Transaction Header']![
-                                      'Parties name of billing']!
-                                  .value,
-                              child: Column(
-                                children: [
-                                  Visibility(
-                                    visible: controller.selectedMode != 'Cash',
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
+                  child: Form(
+                    key: controller.formKey,
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: REdgeInsets.all(24),
+                          child: Column(
+                            children: [
+                              //Invoice - Date - Time
+                              Visibility(
+                                visible: controller
+                                        .drawerSettings['Transaction Header']![
+                                            'Invoice No']!
+                                        .value ||
+                                    controller
+                                        .drawerSettings['Transaction Header']![
+                                            'Date']!
+                                        .value ||
+                                    controller
+                                        .drawerSettings['Transaction Header']![
+                                            'Time on Transaction']!
+                                        .value,
+                                child: Column(
+                                  children: [
+                                    Row(
                                       children: [
-                                        Text(
-                                          'Party Balance:  ',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            color: AcnooAppColors.k03,
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w500,
+                                        //Invoice Field
+                                        Visibility(
+                                          visible: controller
+                                              .drawerSettings[
+                                                  'Transaction Header']![
+                                                  'Invoice No']!
+                                              .value,
+                                          child: Expanded(
+                                            child: TextFormField(
+                                              decoration: InputDecoration(
+                                                // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
+                                                labelText: 'Invoice No',
+                                                hintText: 'Enter Invoice',
+                                              ),
+                                            ),
                                           ),
                                         ),
+                                        Visibility(
+                                          visible: controller
+                                              .drawerSettings[
+                                                  'Transaction Header']![
+                                                  'Invoice No']!
+                                              .value,
+                                          child: RSizedBox(width: 20),
+                                        ),
 
-                                        //TODO: Add Subtraction functionality
-                                        Obx(() => Text(
-                                              '\$${controller.selectedParty.value?.balance ?? 0}',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                color: AcnooAppColors.k05,
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w500,
+                                        //Date Field
+                                        Visibility(
+                                          visible: controller
+                                              .drawerSettings[
+                                                  'Transaction Header']![
+                                                  'Date']!
+                                              .value,
+                                          child: Expanded(
+                                            child: TextFormField(
+                                              controller:
+                                                  controller.dateController,
+                                              readOnly: true,
+                                              decoration: InputDecoration(
+                                                labelText: 'Date',
+                                                hintText: 'Enter Date',
+                                                // suffixIcon: Icon(
+                                                //   IconlyLight.calendar,
+                                                //   size: 18.sp,
+                                                // ),
+                                                // suffixIconConstraints:
+                                                //     BoxConstraints(minWidth: 16 * 1.5),
                                               ),
-                                            ))
-                                      ],
-                                    ),
-                                  ),
-                                  RSizedBox(height: 6),
+                                              onTap: () => showDatePicker(
+                                                context: context,
+                                                initialDate: DateTime.now(),
+                                                firstDate: DateTime(2000),
+                                                lastDate: DateTime(2030),
+                                              ).then(
+                                                (selectedDate) => controller
+                                                        .dateController.text =
+                                                    DateFormat('dd/MM/yyyy')
+                                                        .format(selectedDate!),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        Visibility(
+                                          visible: controller
+                                                  .drawerSettings[
+                                                      'Transaction Header']![
+                                                      'Date']!
+                                                  .value &&
+                                              controller
+                                                  .drawerSettings[
+                                                      'Transaction Header']![
+                                                      'Time on Transaction']!
+                                                  .value,
+                                          child: RSizedBox(width: 20),
+                                        ),
 
-                                  //Party List
-                                  controller.selectedMode.value == "Cash"
-                                      ? TextFormField(
-                                          decoration: InputDecoration(
-                                            labelText:
-                                                'Billing Name (Optional)',
-                                            hintText: 'Enter Billing Name',
+                                        //Time Field
+                                        Visibility(
+                                          visible: controller
+                                              .drawerSettings[
+                                                  'Transaction Header']![
+                                                  'Time on Transaction']!
+                                              .value,
+                                          child: Expanded(
+                                            child: TextFormField(
+                                              controller:
+                                                  controller.timeController,
+                                              readOnly: true,
+                                              decoration: InputDecoration(
+                                                labelText: 'Time',
+                                                hintText: 'Enter Time',
+                                                // suffixIcon: Icon(
+                                                //   MdiIcons.clockOutline,
+                                                //   size: 18.sp,
+                                                // ),
+                                                // suffixIconConstraints:
+                                                //     BoxConstraints(minWidth: 16 * 1.5),
+                                              ),
+                                              onTap: () => showTimePicker(
+                                                context: context,
+                                                initialTime: TimeOfDay.now(),
+                                              ).then(
+                                                (selectedTime) => controller
+                                                        .timeController.text =
+                                                    selectedTime!
+                                                        .format(context),
+                                              ),
+                                            ),
                                           ),
                                         )
-                                      : SearchField<Party>(
-                                          controller:
-                                              controller.partyListController,
-                                          searchInputDecoration:
-                                              InputDecoration(
-                                            labelText: 'Parties*',
-                                            hintText: 'Select Parties',
+                                      ],
+                                    ),
+                                    RSizedBox(height: 16),
+                                  ],
+                                ),
+                              ),
+
+                              //Party Details
+                              Visibility(
+                                visible: controller
+                                    .drawerSettings['Transaction Header']![
+                                        'Parties name of billing']!
+                                    .value,
+                                child: controller.selectedSalesMode == "Cash"
+                                    ? Column(
+                                        children: [
+                                          TextFormField(
+                                            controller:
+                                                controller.buyerNameController,
+                                            decoration: InputDecoration(
+                                                labelText: 'Buyer Name',
+                                                hintText:
+                                                    'Enter buyer\'s name'),
                                           ),
-                                          maxSuggestionsInViewPort: 4,
-                                          scrollbarAlwaysVisible: false,
-                                          offset: Offset(0, kToolbarHeight),
-                                          itemHeight: (57 + 10).h,
-                                          emptyWidget: Padding(
-                                            padding: REdgeInsets.symmetric(
-                                                horizontal: 16, vertical: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  'Party not found',
+                                          RSizedBox.vertical(20),
+                                          TextFormField(
+                                            controller:
+                                                controller.buyerPhoneController,
+                                            decoration: InputDecoration(
+                                              labelText: 'Buyer Phone Number',
+                                              hintText:
+                                                  'Enter buyer\'s phone number',
+                                            ),
+                                          ),
+                                        ],
+                                      ).marginOnly(bottom: 20)
+                                    : Column(
+                                        children: [
+                                          //Party Balance
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                'Party Balance:  ',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  color: AcnooAppColors.k03,
+                                                  fontSize: 13,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                              Obx(
+                                                () => Text(
+                                                  '\$${controller.selectedParty.value?.balance ?? 0}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
-                                                    fontSize: 15.sp,
+                                                    color: AcnooAppColors.k05,
+                                                    fontSize: 13,
                                                     fontWeight: FontWeight.w500,
-                                                    color: AcnooAppColors.k02,
                                                   ),
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.add_circle,
-                                                      color: AcnooAppColors
-                                                          .kPrimary,
-                                                      size: 20.sp,
-                                                    ),
-                                                    RSizedBox(width: 4),
-                                                    Text(
-                                                      'Add New',
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 15.sp,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color: AcnooAppColors
-                                                            .kPrimary,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          suggestions: [
-                                            //First Item
-                                            SearchFieldListItem(
-                                              '',
-                                              item: null,
-                                              child: Padding(
-                                                padding: REdgeInsets.symmetric(
-                                                    horizontal: 16,
-                                                    vertical: 10),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      'Showing saved Parties',
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 15.sp,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            AcnooAppColors.k02,
-                                                      ),
-                                                    ),
-                                                    InkWell(
-                                                      onTap: () => Get.toNamed(
-                                                          '/sales-list'),
-                                                      child: Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons.add_circle,
-                                                            color:
-                                                                AcnooAppColors
-                                                                    .kPrimary,
-                                                            size: 20.sp,
-                                                          ),
-                                                          RSizedBox(width: 4),
-                                                          Text(
-                                                            'Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 15.sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color:
-                                                                  AcnooAppColors
-                                                                      .kPrimary,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    )
-                                                  ],
                                                 ),
                                               ),
-                                            ),
+                                            ],
+                                          ),
+                                          RSizedBox(height: 6),
 
-                                            //Parties List
-                                            ...controller
-                                                .partiesRepo.partiesList
-                                                .map(
-                                                  (party) =>
-                                                      SearchFieldListItem(
-                                                    party.name!,
-                                                    item: party,
-                                                    child: Padding(
-                                                      padding:
-                                                          REdgeInsets.all(10),
-                                                      child: Row(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .spaceBetween,
-                                                        children: [
-                                                          Column(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
+                                          //Party List
+                                          SearchField<Party>(
+                                            controller:
+                                                controller.partyListController,
+                                            searchInputDecoration:
+                                                InputDecoration(
+                                              labelText: 'Parties*',
+                                              hintText: 'Select Parties',
+                                            ),
+                                            // enabled: !controller.isEditMode,
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return "Please select a party";
+                                              }
+                                              return null;
+                                            },
+                                            maxSuggestionsInViewPort: 4,
+                                            scrollbarAlwaysVisible: false,
+                                            offset: Offset(0, kToolbarHeight),
+                                            itemHeight: (57 + 10).h,
+                                            emptyWidget: Padding(
+                                              padding: REdgeInsets.symmetric(
+                                                  horizontal: 16, vertical: 10),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    'Party not found',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 15.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: AcnooAppColors.k02,
+                                                    ),
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.add_circle,
+                                                        color: AcnooAppColors
+                                                            .kPrimary,
+                                                        size: 20.sp,
+                                                      ),
+                                                      RSizedBox(width: 4),
+                                                      Text(
+                                                        'Add New',
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                          fontSize: 15.sp,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: AcnooAppColors
+                                                              .kPrimary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                            suggestions: [
+                                              //First Item
+                                              SearchFieldListItem(
+                                                '',
+                                                item: null,
+                                                child: Padding(
+                                                  padding:
+                                                      REdgeInsets.symmetric(
+                                                          horizontal: 16,
+                                                          vertical: 10),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Text(
+                                                        'Showing saved Parties',
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                          fontSize: 15.sp,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: AcnooAppColors
+                                                              .k02,
+                                                        ),
+                                                      ),
+                                                      InkWell(
+                                                        onTap: () async {
+                                                          FocusScope.of(context)
+                                                              .unfocus();
+                                                          controller
+                                                              .selectedParty(
+                                                                  null);
+                                                          controller
+                                                              .partyListController
+                                                              .clear();
+                                                          await Get.toNamed(
+                                                                  '/parties-list')!
+                                                              .then((value) {
+                                                            controller
+                                                                .getCustomerList();
+                                                            controller.update();
+                                                          });
+                                                        },
+                                                        child: Padding(
+                                                          padding: REdgeInsets
+                                                              .fromLTRB(
+                                                                  8, 12, 0, 12),
+                                                          child: Row(
                                                             children: [
-                                                              Text(
-                                                                party.name!,
-                                                                style: AcnooTextStyle
-                                                                    .kSubtitleText
-                                                                    .copyWith(
-                                                                  fontSize:
-                                                                      14.sp,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
-                                                                  color: Color(
-                                                                      0xff1A1A1A),
-                                                                ),
+                                                              Icon(
+                                                                Icons
+                                                                    .add_circle,
+                                                                color:
+                                                                    AcnooAppColors
+                                                                        .kPrimary,
+                                                                size: 20.sp,
                                                               ),
                                                               RSizedBox(
-                                                                  height: 4),
+                                                                  width: 4),
                                                               Text(
-                                                                party.phone ??
-                                                                    '',
+                                                                'Add New',
                                                                 style: AcnooTextStyle
                                                                     .kSubtitleText
                                                                     .copyWith(
                                                                   fontSize:
-                                                                      13.sp,
+                                                                      15.sp,
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w500,
-                                                                  color:
-                                                                      AcnooAppColors
-                                                                          .k03,
+                                                                  color: AcnooAppColors
+                                                                      .kPrimary,
                                                                 ),
                                                               ),
                                                             ],
                                                           ),
-                                                          Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .end,
-                                                            children: [
-                                                              Text(
-                                                                'Balance',
-                                                                style: AcnooTextStyle
-                                                                    .kSubtitleText
-                                                                    .copyWith(
-                                                                  fontSize:
-                                                                      13.sp,
-                                                                  color:
-                                                                      AcnooAppColors
-                                                                          .k03,
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+
+                                              //Parties List
+                                              ...controller.customerList
+                                                  .map(
+                                                    (party) =>
+                                                        SearchFieldListItem(
+                                                      party.name!,
+                                                      item: party,
+                                                      child: Padding(
+                                                        padding:
+                                                            REdgeInsets.all(10),
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .spaceBetween,
+                                                          children: [
+                                                            Column(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
+                                                              children: [
+                                                                Text(
+                                                                  party.name!,
+                                                                  style: AcnooTextStyle
+                                                                      .kSubtitleText
+                                                                      .copyWith(
+                                                                    fontSize:
+                                                                        14.sp,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    color: Color(
+                                                                        0xff1A1A1A),
+                                                                  ),
                                                                 ),
-                                                              ),
-                                                              RSizedBox(
-                                                                  height: 4),
-                                                              Text(
-                                                                "\$${party.balance}",
-                                                                style: AcnooTextStyle
-                                                                    .kSubtitleText
-                                                                    .copyWith(
-                                                                  fontSize:
-                                                                      13.sp,
-                                                                  color: (party.balance ??
-                                                                              0) <
-                                                                          1000
-                                                                      ? AcnooAppColors
-                                                                          .k05
-                                                                      : AcnooAppColors
-                                                                          .k09,
+                                                                RSizedBox(
+                                                                    height: 4),
+                                                                Text(
+                                                                  party.phone ??
+                                                                      '',
+                                                                  style: AcnooTextStyle
+                                                                      .kSubtitleText
+                                                                      .copyWith(
+                                                                    fontSize:
+                                                                        13.sp,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    color:
+                                                                        AcnooAppColors
+                                                                            .k03,
+                                                                  ),
                                                                 ),
-                                                              )
-                                                            ],
-                                                          )
-                                                        ],
+                                                              ],
+                                                            ),
+                                                            Column(
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .end,
+                                                              children: [
+                                                                Text(
+                                                                  'Balance',
+                                                                  style: AcnooTextStyle
+                                                                      .kSubtitleText
+                                                                      .copyWith(
+                                                                    fontSize:
+                                                                        13.sp,
+                                                                    color:
+                                                                        AcnooAppColors
+                                                                            .k03,
+                                                                  ),
+                                                                ),
+                                                                RSizedBox(
+                                                                    height: 4),
+                                                                Text(
+                                                                  "\$${party.balance}",
+                                                                  style: AcnooTextStyle
+                                                                      .kSubtitleText
+                                                                      .copyWith(
+                                                                    fontSize:
+                                                                        13.sp,
+                                                                    color: (party.balance ??
+                                                                                0) <
+                                                                            1000
+                                                                        ? AcnooAppColors
+                                                                            .k05
+                                                                        : AcnooAppColors
+                                                                            .k09,
+                                                                  ),
+                                                                )
+                                                              ],
+                                                            )
+                                                          ],
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                )
-                                                .toList(),
-                                          ],
-                                          onSuggestionTap: (selected) {
-                                            controller
-                                                .selectedParty(selected.item);
-                                          },
-                                        ),
-                                  RSizedBox(height: 20),
-                                ],
-                              ),
-                            ),
+                                                  )
+                                                  .toList(),
+                                            ],
 
-                            //Sales By
-                            Visibility(
-                              visible: controller
-                                  .drawerSettings['Transaction Header']![
-                                      'Sales By']!
-                                  .value,
-                              child: Column(
-                                children: [
-                                  DropdownButtonFormField2(
-                                    decoration: InputDecoration(
-                                      labelText: 'Sales By*',
-                                      hintText: 'Select Seller',
-                                    ),
-                                    style: AcnooTextStyle.kSubtitleText
-                                        .copyWith(color: AcnooAppColors.k02),
-                                    iconStyleData: IconStyleData(
-                                        icon: Icon(UniconsLine.angle_down)),
-                                    dropdownStyleData: DropdownStyleData(
-                                      width: 366.w,
-                                      maxHeight: 300.h,
-                                    ),
-                                    items: controller.sellerNames
-                                        .map(
-                                          (e) => DropdownMenuItem(
-                                            child: Text(e),
-                                            value: e,
+                                            onSuggestionTap: (selected) {
+                                              FocusScope.of(context).unfocus();
+                                              controller
+                                                  .selectedParty(selected.item);
+                                            },
                                           ),
-                                        )
-                                        .toList(),
-                                    onChanged: (value) {},
-                                  ),
-                                  RSizedBox(height: 20),
-                                ],
+                                          RSizedBox(height: 20),
+                                        ],
+                                      ),
                               ),
-                            ),
+                              //Sales By
+                              // Visibility(
+                              //   visible: controller
+                              //       .drawerSettings['Transaction Header']![
+                              //           'Sales By']!
+                              //       .value,
+                              //   child: Column(
+                              //     children: [
+                              //       DropdownButtonFormField2(
+                              //         decoration: InputDecoration(
+                              //           labelText: 'Sales By*',
+                              //           hintText: 'Select Seller',
+                              //         ),
+                              //         style: AcnooTextStyle.kSubtitleText
+                              //             .copyWith(color: AcnooAppColors.k02),
+                              //         iconStyleData: IconStyleData(
+                              //             icon: Icon(UniconsLine.angle_down)),
+                              //         dropdownStyleData: DropdownStyleData(
+                              //           width: 366.w,
+                              //           maxHeight: 300.h,
+                              //         ),
+                              //         items: controller.sellerNames
+                              //             .map(
+                              //               (e) => DropdownMenuItem(
+                              //                 child: Text(e),
+                              //                 value: e,
+                              //               ),
+                              //             )
+                              //             .toList(),
+                              //         onChanged: (value) {},
+                              //       ),
+                              //       RSizedBox(height: 20),
+                              //     ],
+                              //   ),
+                              // ),
 
-                            // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
+                              // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
 
-                            //Item Added
-                            Visibility(
-                              visible: controller.selectedMode.value != 'Cash',
-                              child: Column(
+                              //Item Added
+                              Column(
                                 children: [
                                   Container(
                                     // padding: REdgeInsets.symmetric(
@@ -596,50 +652,84 @@ class AddSalesView extends StatelessWidget {
                                           ),
                                         ),
                                       ),
-                                      content: ListView.builder(
-                                        physics: NeverScrollableScrollPhysics(),
-                                        shrinkWrap: true,
-                                        itemCount: 20,
-                                        itemBuilder: (context, index) =>
-                                            Padding(
-                                          padding: REdgeInsets.only(
-                                            //TODO:Fix bottom padding dynamically later
-                                            bottom: index == 19 ? 0 : 4,
-                                          ),
-                                          // child: AddedItemWidget(
-                                          //   serialNo: index + 1,
-                                          //   showItemName: controller
-                                          //       .drawerSettings[
-                                          //           'Items Section']![
-                                          //           'Item Name']!
-                                          //       .value,
-                                          //   showItemPrice: controller
-                                          //       .drawerSettings[
-                                          //           'Items Section']![
-                                          //           'Item Price']!
-                                          //       .value,
-                                          //   showItemQty: controller
-                                          //       .drawerSettings[
-                                          //           'Items Section']![
-                                          //           'Quantity']!
-                                          //       .value,
-                                          //   showFreeQty: controller
-                                          //       .drawerSettings[
-                                          //           'Items Section']![
-                                          //           'Free Items']!
-                                          //       .value,
-                                          //   showItemDiscount: controller
-                                          //       .drawerSettings[
-                                          //           'Items Section']![
-                                          //           'Discount']!
-                                          //       .value,
-                                          //   showItemTax: controller
-                                          //       .drawerSettings[
-                                          //           'Items Section']!['Tax']!
-                                          //       .value,
-                                          // ),
-                                        ),
-                                      ),
+                                      content: controller
+                                              .selectedProducts.isEmpty
+                                          ? Container(
+                                              height: 100.h,
+                                              alignment: Alignment.center,
+                                              child: Text('No item added yet!'),
+                                            )
+                                          : ListView.builder(
+                                              physics:
+                                                  NeverScrollableScrollPhysics(),
+                                              shrinkWrap: true,
+                                              itemCount: controller
+                                                  .selectedProducts.length,
+                                              itemBuilder: (context, index) {
+                                                final product = controller
+                                                    .selectedProducts[index];
+
+                                                return Padding(
+                                                  padding: REdgeInsets.only(
+                                                    top: index == 0 ? 12 : 0,
+                                                    bottom: index + 1 ==
+                                                            controller
+                                                                .selectedProducts
+                                                                .length
+                                                        ? 0
+                                                        : 4,
+                                                  ),
+                                                  child: AddedItemWidget(
+                                                    serialNo: index + 1,
+                                                    productName:
+                                                        product.productName,
+                                                    freeQty: int.parse(
+                                                      product.freeQuantity,
+                                                    ),
+                                                    productUnit:
+                                                        product.unit?.name ??
+                                                            '',
+                                                    salePrice: int.parse(
+                                                        product.salePrice),
+                                                    selectedQty: int.parse(
+                                                        product.quantity),
+                                                    discount: product
+                                                            .discountInPercent ??
+                                                        0,
+                                                    showItemName: controller
+                                                        .drawerSettings[
+                                                            'Items Section']![
+                                                            'Item Name']!
+                                                        .value,
+                                                    showItemPrice: controller
+                                                        .drawerSettings[
+                                                            'Items Section']![
+                                                            'Item Price']!
+                                                        .value,
+                                                    showItemQty: controller
+                                                        .drawerSettings[
+                                                            'Items Section']![
+                                                            'Quantity']!
+                                                        .value,
+                                                    showFreeQty: controller
+                                                        .drawerSettings[
+                                                            'Items Section']![
+                                                            'Free Items']!
+                                                        .value,
+                                                    showItemDiscount: controller
+                                                        .drawerSettings[
+                                                            'Items Section']![
+                                                            'Discount']!
+                                                        .value,
+                                                    showItemTax: controller
+                                                        .drawerSettings[
+                                                            'Items Section']![
+                                                            'Tax']!
+                                                        .value,
+                                                  ),
+                                                );
+                                              },
+                                            ),
                                     ),
                                   ),
                                   RSizedBox(height: 12),
@@ -648,20 +738,21 @@ class AddSalesView extends StatelessWidget {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        'Total Disc: 0.0',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          color: AcnooAppColors.k03,
-                                        ),
-                                      ),
-                                      Text(
-                                        'Total Tax Amt:af0.0',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          color: AcnooAppColors.k03,
-                                        ),
-                                      ),
+                                      Obx(() => Text(
+                                            'Total Disc: ${controller.discountAmount.value}',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              color: AcnooAppColors.k03,
+                                            ),
+                                          )),
+
+                                      //!This will be added to the next version of the app(Tax Feature)
+                                      // Text(
+                                      //   'Total Tax Amt:af0.0',
+                                      //   style: AcnooTextStyle.kSubtitleText.copyWith(
+                                      //     color: AcnooAppColors.k03,
+                                      //   ),
+                                      // ),
                                     ],
                                   ),
                                   RSizedBox(height: 12),
@@ -671,13 +762,13 @@ class AddSalesView extends StatelessWidget {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        'Total Qty: 20 pc’s',
+                                        'Total Qty: ${controller.calculateTotalQty()}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                                 color: AcnooAppColors.k03),
                                       ),
                                       Text(
-                                        'Subtotal: \$4000',
+                                        'Subtotal: \$${controller.calculateSubtotalAmount()}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                                 color: AcnooAppColors.k03),
@@ -735,946 +826,1190 @@ class AddSalesView extends StatelessWidget {
                                   RSizedBox(height: 24),
                                 ],
                               ),
-                            ),
 
-                            //Subtotal section
-                            Container(
-                              clipBehavior: Clip.antiAlias,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                                border: Border.all(
-                                  color: AcnooAppColors.kLine,
-                                  strokeAlign: BorderSide.strokeAlignOutside,
+                              //Warehouse
+                              DropdownButtonFormField2(
+                                hint: Text('Select Warehouse'),
+                                decoration:
+                                    InputDecoration(labelText: 'Warehouse'),
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 16.sp,
+                                  color: AcnooAppColors.k02,
                                 ),
-                              ),
-                              child: Column(
-                                children: [
-                                  //Tax & Discount
-                                  Visibility(
-                                    visible: controller
-                                            .drawerSettings[
-                                                'Taxes, Discount & Total']![
-                                                'Discount']!
-                                            .value ||
-                                        controller
-                                            .drawerSettings[
-                                                'Taxes, Discount & Total']![
-                                                'Tax']!
-                                            .value,
-                                    child: Column(
+                                iconStyleData: IconStyleData(
+                                    icon: Icon(UniconsLine.angle_down)),
+                                dropdownStyleData: DropdownStyleData(
+                                  width: 366.w,
+                                  maxHeight: 300.h,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(6)),
+                                ),
+                                items: [
+                                  //First Item
+                                  DropdownMenuItem(
+                                    enabled: false,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        //Title Section
-                                        Container(
-                                          padding: REdgeInsets.symmetric(
-                                              horizontal: 12, vertical: 8),
-                                          decoration: BoxDecoration(
-                                            color: AcnooAppColors.kbg,
-                                            borderRadius: BorderRadius.vertical(
-                                              top: Radius.circular(5),
+                                        Text(
+                                          'Select Warehouse',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 16.spMax,
+                                            color: AcnooAppColors.k03,
+                                          ),
+                                        ),
+                                        Text.rich(
+                                          TextSpan(
+                                            text: '+ Add New',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 14.spMax,
+                                              color: AcnooAppColors.kPrimary,
+                                            ),
+                                            recognizer: TapGestureRecognizer()
+                                              ..onTap = () async {
+                                                controller.selectedWarehouse =
+                                                    null;
+                                                controller.update();
+                                                await Get.offNamed(
+                                                        '/warehouse-list')!
+                                                    .then(
+                                                  (value) =>
+                                                      controller.update(),
+                                                );
+                                              },
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+
+                                  //Brand List
+                                  ...List.generate(
+                                    controller
+                                        .warehouseRepo.warehouseList.length,
+                                    (index) => DropdownMenuItem(
+                                      child: Text(controller.warehouseRepo
+                                          .warehouseList[index].name),
+                                      value: controller.warehouseRepo
+                                          .warehouseList[index].id,
+                                    ),
+                                  )
+                                ],
+                                value: controller.selectedWarehouse,
+                                onChanged: (value) {
+                                  controller.selectedWarehouse = value;
+                                  controller.update();
+                                },
+                              ).marginOnly(bottom: 20),
+
+                              //Subtotal section
+                              Container(
+                                clipBehavior: Clip.antiAlias,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(
+                                    color: AcnooAppColors.kLine,
+                                    strokeAlign: BorderSide.strokeAlignOutside,
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    //Tax & Discount
+                                    Visibility(
+                                      visible: controller
+                                              .drawerSettings[
+                                                  'Taxes, Discount & Total']![
+                                                  'Discount']!
+                                              .value ||
+                                          controller
+                                              .drawerSettings[
+                                                  'Taxes, Discount & Total']![
+                                                  'Tax']!
+                                              .value,
+                                      child: Column(
+                                        children: [
+                                          //Title Section
+                                          Container(
+                                            padding: REdgeInsets.symmetric(
+                                                horizontal: 12, vertical: 8),
+                                            decoration: BoxDecoration(
+                                              color: AcnooAppColors.kbg,
+                                              borderRadius:
+                                                  BorderRadius.vertical(
+                                                top: Radius.circular(5),
+                                              ),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Text(
+                                                  'Tax & Discount',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
-                                          child: Row(
+
+                                          //Discount & Tax
+                                          Container(
+                                            padding: REdgeInsets.fromLTRB(
+                                                10, 12, 10, 16),
+                                            color: AcnooAppColors.kWhite,
+                                            child: Column(
+                                              children: [
+                                                //Discount
+                                                Visibility(
+                                                  visible: controller
+                                                      .drawerSettings[
+                                                          'Taxes, Discount & Total']![
+                                                          'Discount']!
+                                                      .value,
+                                                  child: Column(
+                                                    children: [
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                            'Discount',
+                                                            style: AcnooTextStyle
+                                                                .kSubtitleText
+                                                                .copyWith(
+                                                                    fontSize: 14
+                                                                        .spMax),
+                                                          ),
+                                                          Row(
+                                                            children: [
+                                                              //Discount In Percent
+                                                              AcnooDiscountChip(
+                                                                  chipController:
+                                                                      controller
+                                                                          .discountInPercentController,
+                                                                  maxLength: 2,
+                                                                  height: 35,
+                                                                  chipColor:
+                                                                      AcnooAppColors
+                                                                          .k05,
+                                                                  onChanged:
+                                                                      (value) {
+                                                                    controller.handleDiscountField(
+                                                                        subTotalAmount:
+                                                                            controller.calculateSubtotalAmount());
+                                                                    controller.calculateTotalAmount(controller
+                                                                        .discountAmount
+                                                                        .value);
+                                                                    controller.calculateDueAmount(double.parse(controller
+                                                                            .receivedAmountController
+                                                                            .text
+                                                                            .isEmpty
+                                                                        ? "0"
+                                                                        : controller
+                                                                            .receivedAmountController
+                                                                            .text));
+                                                                  }),
+                                                              RSizedBox(
+                                                                  width: 10),
+
+                                                              //Discount In Cash
+                                                              AcnooDiscountChip(
+                                                                chipController:
+                                                                    controller
+                                                                        .discountInCashController,
+                                                                onChanged:
+                                                                    (value) {
+                                                                  controller
+                                                                      .handleDiscountField(
+                                                                    isPercent:
+                                                                        false,
+                                                                    subTotalAmount:
+                                                                        controller
+                                                                            .calculateSubtotalAmount(),
+                                                                  );
+
+                                                                  controller.calculateTotalAmount(
+                                                                      controller
+                                                                          .discountAmount
+                                                                          .value);
+
+                                                                  controller.calculateDueAmount(double.parse(controller
+                                                                          .receivedAmountController
+                                                                          .text
+                                                                          .isEmpty
+                                                                      ? "0"
+                                                                      : controller
+                                                                          .receivedAmountController
+                                                                          .text));
+                                                                },
+                                                                height: 35,
+                                                                chipUnit: '\$',
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      RSizedBox(height: 12),
+                                                    ],
+                                                  ),
+                                                ),
+
+                                                Visibility(
+                                                  visible: controller
+                                                      .drawerSettings[
+                                                          'Taxes, Discount & Total']![
+                                                          'Tax']!
+                                                      .value,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Text(
+                                                        'Tax',
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                                fontSize:
+                                                                    14.spMax),
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          //TODO:Fix this dropdown later
+                                                          DropdownButtonHideUnderline(
+                                                            child:
+                                                                DropdownButton2(
+                                                              style: AcnooTextStyle
+                                                                  .kSubtitleText
+                                                                  .copyWith(
+                                                                fontSize: 12.sp,
+                                                                color:
+                                                                    AcnooAppColors
+                                                                        .k03,
+                                                              ),
+                                                              customButton:
+                                                                  Container(
+                                                                height: 35.h,
+                                                                width: 84.w,
+                                                                padding:
+                                                                    REdgeInsets
+                                                                        .symmetric(
+                                                                  horizontal: 4,
+                                                                ),
+                                                                alignment:
+                                                                    Alignment
+                                                                        .center,
+                                                                decoration:
+                                                                    ShapeDecoration(
+                                                                  shape:
+                                                                      RoundedRectangleBorder(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                            6.r),
+                                                                    side:
+                                                                        BorderSide(
+                                                                      color: AcnooAppColors
+                                                                          .k03,
+                                                                      width:
+                                                                          1.5.w,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                                child: Row(
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    Text(
+                                                                      'None',
+                                                                      style: AcnooTextStyle
+                                                                          .kSubtitleText
+                                                                          .copyWith(
+                                                                        fontSize:
+                                                                            14.sp,
+                                                                      ),
+                                                                    ),
+                                                                    Icon(
+                                                                      UniconsLine
+                                                                          .angle_down,
+                                                                      color: AcnooAppColors
+                                                                          .k03,
+                                                                    )
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              items:
+                                                                  List.generate(
+                                                                5,
+                                                                (index) =>
+                                                                    DropdownMenuItem(
+                                                                  child: Text(
+                                                                      'data $index'),
+                                                                  value: index,
+                                                                ),
+                                                              ),
+                                                              onChanged:
+                                                                  (value) {},
+                                                            ),
+                                                          ),
+                                                          RSizedBox(width: 10),
+                                                          AcnooDiscountChip(
+                                                            height: 35,
+                                                            chipColor:
+                                                                AcnooAppColors
+                                                                    .k03,
+                                                            chipUnit: '\$',
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    //Paid Amount
+                                    Container(
+                                      padding:
+                                          REdgeInsets.fromLTRB(10, 12, 10, 16),
+                                      color: AcnooAppColors.kbg2,
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
-                                                'Tax & Discount',
+                                                'Total Amount',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               ),
-                                            ],
-                                          ),
-                                        ),
-
-                                        //Discount & Tax
-                                        Container(
-                                          padding: REdgeInsets.fromLTRB(
-                                              10, 12, 10, 16),
-                                          color: AcnooAppColors.kWhite,
-                                          child: Column(
-                                            children: [
-                                              //Discount
-                                              Visibility(
-                                                visible: controller
-                                                    .drawerSettings[
-                                                        'Taxes, Discount & Total']![
-                                                        'Discount']!
-                                                    .value,
-                                                child: Column(
-                                                  children: [
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          'Discount',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                                  fontSize:
-                                                                      14.spMax),
+                                              RSizedBox(
+                                                width: 178,
+                                                child: InputDecorator(
+                                                  textAlign: TextAlign.end,
+                                                  decoration:
+                                                      AcnooInputDecoration
+                                                          .kUnstyledTextField,
+                                                  child: Obx(() => Text(
+                                                        "\$${(controller.calculateTotalAmount(controller.discountAmount.value).toStringAsFixed(2))}",
+                                                        textAlign:
+                                                            TextAlign.end,
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                          fontSize: 14.spMax,
+                                                          fontWeight:
+                                                              FontWeight.w500,
                                                         ),
-                                                        Row(
-                                                          children: [
-                                                            AcnooDiscountChip(
-                                                              height: 35,
-                                                              chipColor:
-                                                                  AcnooAppColors
-                                                                      .k05,
-                                                            ),
-                                                            RSizedBox(
-                                                                width: 10),
-                                                            AcnooDiscountChip(
-                                                              height: 35,
-                                                              chipUnit: '\$',
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    RSizedBox(height: 12),
-                                                  ],
-                                                ),
-                                              ),
-
-                                              Visibility(
-                                                visible: controller
-                                                    .drawerSettings[
-                                                        'Taxes, Discount & Total']![
-                                                        'Tax']!
-                                                    .value,
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      'Tax',
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                              fontSize:
-                                                                  14.spMax),
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        //TODO:Fix this dropdown later
-                                                        DropdownButtonHideUnderline(
-                                                          child:
-                                                              DropdownButton2(
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 12.sp,
-                                                              color:
-                                                                  AcnooAppColors
-                                                                      .k03,
-                                                            ),
-                                                            customButton:
-                                                                Container(
-                                                              height: 30.h,
-                                                              width: 84.w,
-                                                              padding:
-                                                                  REdgeInsets
-                                                                      .symmetric(
-                                                                horizontal: 4,
-                                                              ),
-                                                              alignment:
-                                                                  Alignment
-                                                                      .center,
-                                                              decoration:
-                                                                  ShapeDecoration(
-                                                                shape:
-                                                                    RoundedRectangleBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              6.r),
-                                                                  side:
-                                                                      BorderSide(
-                                                                    color:
-                                                                        AcnooAppColors
-                                                                            .k03,
-                                                                    width:
-                                                                        1.5.w,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                              child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                children: [
-                                                                  Text(
-                                                                    'None',
-                                                                    style: AcnooTextStyle
-                                                                        .kSubtitleText
-                                                                        .copyWith(
-                                                                      fontSize:
-                                                                          14.sp,
-                                                                    ),
-                                                                  ),
-                                                                  Icon(
-                                                                    UniconsLine
-                                                                        .angle_down,
-                                                                    color:
-                                                                        AcnooAppColors
-                                                                            .k03,
-                                                                  )
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            items:
-                                                                List.generate(
-                                                              5,
-                                                              (index) =>
-                                                                  DropdownMenuItem(
-                                                                child: Text(
-                                                                    'data $index'),
-                                                                value: index,
-                                                              ),
-                                                            ),
-                                                            onChanged:
-                                                                (value) {},
-                                                          ),
-                                                        ),
-                                                        RSizedBox(width: 10),
-                                                        AcnooDiscountChip(
-                                                          height: 35,
-                                                          chipColor:
-                                                              AcnooAppColors
-                                                                  .k03,
-                                                          chipUnit: '\$',
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
+                                                      )),
                                                 ),
                                               )
                                             ],
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  //Paid Amount
-                                  Container(
-                                    padding:
-                                        REdgeInsets.fromLTRB(10, 12, 10, 16),
-                                    color: AcnooAppColors.kbg2,
-                                    child: Column(
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Total Amount',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                            RSizedBox(
-                                              width: 178,
-                                              child: InputDecorator(
-                                                textAlign: TextAlign.end,
-                                                decoration: AcnooInputDecoration
-                                                    .kUnstyledTextField,
-                                                child: Text(
-                                                  '\$2000.00',
-                                                  textAlign: TextAlign.end,
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 14.spMax,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                        RSizedBox(height: 16),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                RSizedBox(
-                                                  height: 16,
-                                                  width: 16,
-                                                  child: Checkbox(
-                                                    value: controller
-                                                        .isReceived.value,
-                                                    onChanged: (value) {
-                                                      controller.isReceived
-                                                          .value = value!;
-                                                      controller.update();
-                                                    },
-                                                  ),
-                                                ),
-                                                RSizedBox(width: 12),
-                                                Text(
-                                                  'Received',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: Color(0xff1A1A1A),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            RSizedBox(
-                                              width: 178,
-                                              child: TextFormField(
-                                                textAlign: TextAlign.end,
-                                                decoration: AcnooInputDecoration
-                                                    .kUnstyledTextField
-                                                    .copyWith(
-                                                  hintText: '\$0',
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                        RSizedBox(height: 16),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Balance Due',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                      color: Color(0xff1a1a1a)),
-                                            ),
-                                            Text(
-                                              '\$2000.00',
-                                              textAlign: TextAlign.end,
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 14.spMax,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      //Payment Type
-                      Container(
-                        padding: REdgeInsets.symmetric(horizontal: 24),
-                        decoration: BoxDecoration(
-                          border: Border.symmetric(
-                            horizontal: BorderSide(color: AcnooAppColors.kLine),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'Payment Type',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 14,
-                                    color: AcnooAppColors.k03,
-                                  ),
-                                ),
-                                RSizedBox(width: 6),
-                                Icon(
-                                  IconlyBold.wallet,
-                                  size: 20.sp,
-                                  color: AcnooAppColors.kPrimary,
-                                ),
-                              ],
-                            ),
-                            Obx(
-                              () => DropdownButton2(
-                                underline: SizedBox(),
-                                customButton: Container(
-                                  margin: REdgeInsets.symmetric(vertical: 14),
-                                  padding: REdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 6),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: AcnooAppColors.kLine,
-                                    ),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Text(
-                                          controller.selectedPaymentType.value),
-                                      RSizedBox(width: 6),
-                                      Icon(
-                                        UniconsLine.angle_down,
-                                        size: 16.sp,
-                                        color: AcnooAppColors.k03,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                dropdownStyleData: DropdownStyleData(
-                                  width: 135,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 13.spMax,
-                                    color: AcnooAppColors.kParagraphColor),
-                                value: controller.selectedPaymentType.value,
-                                items: controller.paymentType
-                                    .map(
-                                      (e) => DropdownMenuItem(
-                                          child: Text(e), value: e),
-                                    )
-                                    .toList(),
-                                onChanged: (value) {
-                                  controller.selectedPaymentType.value = value!;
-                                  controller.update();
-                                },
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                      RSizedBox(height: 12),
-
-                      //Loan Facilities
-                      Visibility(
-                        visible: controller.selectedPaymentType.value == 'Loan',
-                        child: Container(
-                          margin: REdgeInsets.fromLTRB(24, 4, 24, 12),
-                          clipBehavior: Clip.antiAlias,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kLine,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Column(
-                            children: [
-                              //Loan Amount
-                              Container(
-                                color: AcnooAppColors.kbg,
-                                padding: REdgeInsets.all(10),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Loan Amount',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    Text(
-                                      '\$4000.00',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-
-                              //Interest Rate
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Loan']!['Interest']!.value,
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      margin: REdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 16),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Interest',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(fontSize: 14.sp),
-                                          ),
+                                          RSizedBox(height: 16),
                                           Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
-                                              AcnooDiscountChip(
-                                                height: 37,
-                                                width: 102,
+                                              //Received checkbox
+                                              Row(
+                                                children: [
+                                                  RSizedBox(
+                                                    height: 16,
+                                                    width: 16,
+                                                    child: Obx(() => Checkbox(
+                                                          value: controller
+                                                              .isReceived.value,
+                                                          onChanged: (value) {
+                                                            if (value != null &&
+                                                                value) {
+                                                              controller.paidAmount(controller
+                                                                  .calculateTotalAmount(
+                                                                      controller
+                                                                          .discountAmount
+                                                                          .value)
+                                                                  .toDouble());
+                                                              controller
+                                                                      .receivedAmountController
+                                                                      .text =
+                                                                  controller
+                                                                      .calculateTotalAmount(controller
+                                                                          .discountAmount
+                                                                          .value)
+                                                                      .toString();
+
+                                                              controller.calculateDueAmount(double.parse(controller
+                                                                      .receivedAmountController
+                                                                      .text
+                                                                      .isEmpty
+                                                                  ? "0"
+                                                                  : controller
+                                                                      .receivedAmountController
+                                                                      .text));
+                                                            } else {
+                                                              controller
+                                                                  .paidAmount(
+                                                                      0.00);
+                                                              controller
+                                                                  .receivedAmountController
+                                                                  .clear();
+                                                              controller.calculateDueAmount(double.parse(controller
+                                                                      .receivedAmountController
+                                                                      .text
+                                                                      .isEmpty
+                                                                  ? "0"
+                                                                  : controller
+                                                                      .receivedAmountController
+                                                                      .text));
+                                                            }
+                                                            controller
+                                                                .isReceived
+                                                                .value = value!;
+                                                            controller.update();
+                                                          },
+                                                        )),
+                                                  ),
+                                                  RSizedBox(width: 12),
+                                                  Text(
+                                                    'Received',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      color: Color(0xff1A1A1A),
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                              RSizedBox(width: 12),
-                                              AcnooDiscountChip(
-                                                height: 37,
-                                                width: 102,
-                                                chipUnit: '\$',
+
+                                              //Received TextField
+                                              RSizedBox(
+                                                width: 178,
+                                                child: TextFormField(
+                                                  controller: controller
+                                                      .receivedAmountController,
+                                                  textAlign: TextAlign.end,
+                                                  keyboardType:
+                                                      TextInputType.number,
+                                                  inputFormatters: <TextInputFormatter>[
+                                                    FilteringTextInputFormatter
+                                                        .digitsOnly,
+                                                  ],
+                                                  decoration:
+                                                      AcnooInputDecoration
+                                                          .kUnstyledTextField
+                                                          .copyWith(
+                                                    hintText: '\$0',
+                                                  ),
+                                                  onChanged: (value) {
+                                                    final double received =
+                                                        double.parse(
+                                                            value.isEmpty
+                                                                ? '0'
+                                                                : value);
+
+                                                    controller
+                                                        .paidAmount(received);
+
+                                                    controller
+                                                        .calculateDueAmount(
+                                                            received);
+
+                                                    controller.isReceived(
+                                                      received ==
+                                                          controller
+                                                              .calculateTotalAmount(
+                                                                  controller
+                                                                      .discountAmount
+                                                                      .value),
+                                                    );
+
+                                                    controller.update();
+                                                  },
+                                                  validator: (value) {
+                                                    if (value == null ||
+                                                        value.isEmpty) {
+                                                      return "Please enter amount";
+                                                    }
+                                                    return null;
+                                                  },
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                          RSizedBox(height: 16),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Balance Due',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                        color:
+                                                            Color(0xff1a1a1a)),
                                               ),
+                                              Obx(() => Text(
+                                                    '\$${controller.dueAmount.value}',
+                                                    textAlign: TextAlign.end,
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14.spMax,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ))
                                             ],
                                           ),
                                         ],
                                       ),
-                                    ),
-
-                                    //Total Loan Amount
-                                    Container(
-                                      color: AcnooAppColors.kbg,
-                                      padding: REdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 14),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Total Loan Amount',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                          Text(
-                                            '\$4400',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 20.sp,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
+                                    )
                                   ],
                                 ),
                               ),
+                            ],
+                          ),
+                        ),
 
-                              //Installment
-                              Visibility(
-                                visible: controller
-                                        .drawerSettings['Loan']![
-                                            'Number of installment']!
-                                        .value ||
-                                    controller
-                                        .drawerSettings['Loan']![
-                                            'Amount of Installment']!
-                                        .value,
-                                child: Container(
-                                  padding: REdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 15,
+                        //Payment Type
+                        Container(
+                          padding: REdgeInsets.symmetric(horizontal: 24),
+                          decoration: BoxDecoration(
+                            border: Border.symmetric(
+                              horizontal:
+                                  BorderSide(color: AcnooAppColors.kLine),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Payment Type',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 14,
+                                      color: AcnooAppColors.k03,
+                                    ),
                                   ),
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(
+                                  RSizedBox(width: 6),
+                                  Icon(
+                                    IconlyBold.wallet,
+                                    size: 20.sp,
+                                    color: AcnooAppColors.kPrimary,
+                                  ),
+                                ],
+                              ),
+                              Obx(
+                                () => DropdownButton2(
+                                  underline: SizedBox(),
+                                  customButton: Container(
+                                    margin: REdgeInsets.symmetric(vertical: 14),
+                                    padding: REdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 6),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
                                         color: AcnooAppColors.kLine,
                                       ),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          controller.selectedPaymentType.value
+                                                  ?.name ??
+                                              '',
+                                        ),
+                                        RSizedBox(width: 6),
+                                        Icon(
+                                          UniconsLine.angle_down,
+                                          size: 16.sp,
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  child: Row(
-                                    children: [
-                                      //Number Of Installment
-                                      Visibility(
-                                        visible: controller
-                                            .drawerSettings['Loan']![
-                                                'Number of installment']!
-                                            .value,
-                                        child: Row(
-                                          children: [
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  'Number Of Installment',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 12.sp,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: AcnooAppColors.k03,
-                                                  ),
-                                                ),
-                                                RSizedBox(height: 8),
-                                                AcnooDiscountChip(
-                                                  height: 37,
-                                                  width: 168,
-                                                  chipUnit: 'No.',
-                                                ),
-                                              ],
-                                            ),
-                                            RSizedBox(width: 10)
-                                          ],
-                                        ),
-                                      ),
-
-                                      //Amount Of Installment
-                                      Visibility(
-                                        visible: controller
-                                            .drawerSettings['Loan']![
-                                                'Amount of Installment']!
-                                            .value,
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Amount Of Installment',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 12.sp,
-                                                fontWeight: FontWeight.w500,
-                                                color: AcnooAppColors.k03,
-                                              ),
-                                            ),
-                                            RSizedBox(height: 8),
-                                            AcnooDiscountChip(
-                                              height: 37,
-                                              width: 168,
-                                              chipUnit: 'Amount',
-                                            ),
-                                          ],
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
-
-                              //Collection
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Loan']!['Collect']!.value,
-                                child: Container(
-                                  padding: REdgeInsets.fromLTRB(10, 20, 10, 16),
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(
-                                          color: AcnooAppColors.kLine),
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: 135,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          // Text(
-                                          //   'Collect',
-                                          //   style: AcnooTextStyle.kSubtitleText
-                                          //       .copyWith(color: AcnooAppColors.k03),
-                                          // ),
-                                          Text(
-                                            'Select collection days',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                          DropdownButton2(
-                                            underline: SizedBox(),
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 14.sp,
-                                              color: AcnooAppColors.k02,
-                                            ),
-                                            customButton: Container(
-                                              padding: REdgeInsets.symmetric(
-                                                horizontal: 10,
-                                                vertical: 8,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                border: Border.all(
-                                                  color: AcnooAppColors.kLine,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              child: Row(
-                                                children: [
-                                                  Obx(
-                                                    () => Text(
-                                                      controller
-                                                          .selectedinstallmentFrequency
-                                                          .value,
-                                                    ),
-                                                  ),
-                                                  Icon(
-                                                    UniconsLine.angle_down,
-                                                    size: 16.sp,
-                                                    color: AcnooAppColors.k03,
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            dropdownStyleData:
-                                                DropdownStyleData(width: 110.w),
-                                            value: controller
-                                                .selectedinstallmentFrequency
-                                                .value,
-                                            items: controller
-                                                .installmentFrequencies
-                                                .map(
-                                                  (e) => DropdownMenuItem(
-                                                    child: Text(e),
-                                                    value: e,
-                                                  ),
-                                                )
-                                                .toList(),
-                                            onChanged: (value) {
-                                              controller
-                                                  .selectedinstallmentFrequency
-                                                  .value = value!;
-                                              controller.update();
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                      RSizedBox(height: 16),
-                                      SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          children: List.generate(
-                                            controller.selectedinstallmentFrequency
-                                                        .value ==
-                                                    'Weekly'
-                                                ? controller.weekday.length
-                                                : controller.months.length,
-                                            (index) => Padding(
-                                              padding: REdgeInsets.only(
-                                                top: 8,
-                                                right: controller
-                                                            .selectedinstallmentFrequency
-                                                            .value ==
-                                                        'Weekly'
-                                                    ? (index + 1 ==
-                                                            controller
-                                                                .weekday.length
-                                                        ? 0
-                                                        : 8)
-                                                    : (index + 1 ==
-                                                            controller
-                                                                .months.length
-                                                        ? 0
-                                                        : 8),
-                                              ),
-                                              child: Container(
-                                                height: 42.h,
-                                                width: 42.h,
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color:
-                                                      AcnooAppColors.kPrimary,
-                                                ),
-                                                child: Text(
-                                                  controller.selectedinstallmentFrequency
-                                                              .value ==
-                                                          'Weekly'
-                                                      ? "${controller.weekday.keys.toList()[index]}\n${controller.weekday.values.toList()[index]}"
-                                                      : "${controller.months.keys.toList()[index]}\n${controller.months.values.toList()[index]}",
-                                                  textAlign: TextAlign.center,
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontFamily: 'Inter',
-                                                    fontSize: 14.sp,
-                                                    fontWeight: FontWeight.w500,
-                                                    color:
-                                                        AcnooAppColors.kWhite,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 13.spMax,
+                                      color: AcnooAppColors.kParagraphColor),
+                                  value: controller.selectedPaymentType.value,
+                                  items: List.generate(
+                                    controller
+                                        .paymentTypeRepo.paymentTypes.length,
+                                    (index) => DropdownMenuItem(
+                                      child: Text(controller.paymentTypeRepo
+                                          .paymentTypes[index].name),
+                                      value: controller
+                                          .paymentTypeRepo.paymentTypes[index],
+                                    ),
                                   ),
+                                  onChanged: (value) {
+                                    controller.selectedPaymentType(value);
+                                    controller.update();
+                                  },
                                 ),
-                              ),
+                              )
+                            ],
+                          ),
+                        ),
+                        RSizedBox(height: 12),
 
-                              //Installment Date
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Loan']![
-                                        'Installment Start Date']!
-                                    .value,
-                                child: Container(
-                                  padding: REdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 14),
+                        //Loan Facilities
+                        Visibility(
+                          visible: controller.selectedPaymentType.value?.name ==
+                              'Loan',
+                          child: Container(
+                            margin: REdgeInsets.fromLTRB(24, 4, 24, 12),
+                            clipBehavior: Clip.antiAlias,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AcnooAppColors.kLine,
+                                strokeAlign: BorderSide.strokeAlignOutside,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Column(
+                              children: [
+                                //Loan Amount
+                                Container(
+                                  color: AcnooAppColors.kbg,
+                                  padding: REdgeInsets.all(10),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        'Installment Start Date',
+                                        'Loan Amount',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      Text(
+                                        '\$4000.00',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           fontSize: 14.sp,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+
+                                //Interest Rate
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Loan']!['Interest']!
+                                      .value,
+                                  child: Column(
+                                    children: [
+                                      Container(
+                                        margin: REdgeInsets.symmetric(
+                                            horizontal: 10, vertical: 16),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Interest',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(fontSize: 14.sp),
+                                            ),
+                                            Row(
+                                              children: [
+                                                AcnooDiscountChip(
+                                                  height: 37,
+                                                  width: 102,
+                                                ),
+                                                RSizedBox(width: 12),
+                                                AcnooDiscountChip(
+                                                  height: 37,
+                                                  width: 102,
+                                                  chipUnit: '\$',
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                      AcnooDiscountChip(
-                                        height: 37,
-                                        width: 167,
-                                        chipColor: Color(0xffE6E6E9),
-                                        chipController:
-                                            controller.installmentStartDate,
-                                        readOnly: true,
-                                        onTap: () => showDatePicker(
-                                          context: context,
-                                          initialDate: DateTime.now(),
-                                          firstDate: DateTime(2000),
-                                          lastDate: DateTime(2030),
-                                        ).then(
-                                          (value) => controller
-                                                  .installmentStartDate.text =
-                                              DateFormat('dd MMM yyyy')
-                                                  .format(value!),
+
+                                      //Total Loan Amount
+                                      Container(
+                                        color: AcnooAppColors.kbg,
+                                        padding: REdgeInsets.symmetric(
+                                            horizontal: 10, vertical: 14),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Total Loan Amount',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 14.sp,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            Text(
+                                              '\$4400',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 20.sp,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            )
+                                          ],
                                         ),
-                                        prefixIcon: Icon(
-                                          IconlyLight.calendar,
-                                          color: AcnooAppColors.k03,
-                                        ),
-                                        hintText: 'Select Date',
                                       ),
                                     ],
                                   ),
                                 ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
 
-                      //Mobile Banking
-                      Visibility(
-                        visible: controller.selectedPaymentType.value ==
-                            'Mobile Banking ',
-                        child: Padding(
-                          padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
-                          child: TextFormField(
-                            decoration: InputDecoration(
-                              labelText: 'Transaction ID',
-                              hintText: 'Enter Transaction ID',
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      //Bank
-                      Visibility(
-                        visible: controller.selectedPaymentType.value == 'Bank',
-                        child: Padding(
-                          padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
-                          child: TextFormField(
-                            decoration: InputDecoration(
-                              labelText: 'Bank Name',
-                              hintText: 'Enter Bank Name',
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      //Cheque
-                      Visibility(
-                        visible:
-                            controller.selectedPaymentType.value == 'Cheque',
-                        child: Padding(
-                          padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
-                          child: TextFormField(
-                            decoration: InputDecoration(
-                              labelText: 'Cheque No.',
-                              hintText: 'Enter Cheque No.',
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      //Description & Image
-                      Visibility(
-                        visible: controller
-                                .drawerSettings['Transaction Header']![
-                                    'Description']!
-                                .value ||
-                            controller
-                                .drawerSettings['Transaction Header']!['Image']!
-                                .value,
-                        child: Padding(
-                          padding: REdgeInsets.fromLTRB(24, 12, 24, 0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Transaction Header']![
-                                        'Description']!
-                                    .value,
-                                child: Expanded(
-                                  flex: 7,
-                                  child: RSizedBox(
-                                    height: 72,
-                                    child: TextFormField(
-                                      maxLines: 2,
-                                      decoration: InputDecoration(
-                                          labelText: 'Description',
-                                          hintText: 'Add note'),
+                                //Installment
+                                Visibility(
+                                  visible: controller
+                                          .drawerSettings['Loan']![
+                                              'Number of installment']!
+                                          .value ||
+                                      controller
+                                          .drawerSettings['Loan']![
+                                              'Amount of Installment']!
+                                          .value,
+                                  child: Container(
+                                    padding: REdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 15,
                                     ),
-                                  ),
-                                ),
-                              ),
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Transaction Header']![
-                                        'Image']!
-                                    .value,
-                                child: Row(
-                                  children: [
-                                    RSizedBox(width: 10),
-                                    Container(
-                                      padding: REdgeInsets.all(22),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        border: Border.all(
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        bottom: BorderSide(
                                           color: AcnooAppColors.kLine,
                                         ),
                                       ),
-                                      child: Icon(
-                                        IconlyBold.camera,
-                                        size: 24.sp,
-                                        color: AcnooAppColors.k03,
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        //Number Of Installment
+                                        Visibility(
+                                          visible: controller
+                                              .drawerSettings['Loan']![
+                                                  'Number of installment']!
+                                              .value,
+                                          child: Row(
+                                            children: [
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    'Number Of Installment',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 12.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: AcnooAppColors.k03,
+                                                    ),
+                                                  ),
+                                                  RSizedBox(height: 8),
+                                                  AcnooDiscountChip(
+                                                    height: 37,
+                                                    width: 168,
+                                                    chipUnit: 'No.',
+                                                  ),
+                                                ],
+                                              ),
+                                              RSizedBox(width: 10)
+                                            ],
+                                          ),
+                                        ),
+
+                                        //Amount Of Installment
+                                        Visibility(
+                                          visible: controller
+                                              .drawerSettings['Loan']![
+                                                  'Amount of Installment']!
+                                              .value,
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                'Amount Of Installment',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AcnooAppColors.k03,
+                                                ),
+                                              ),
+                                              RSizedBox(height: 8),
+                                              AcnooDiscountChip(
+                                                height: 37,
+                                                width: 168,
+                                                chipUnit: 'Amount',
+                                              ),
+                                            ],
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+
+                                //Collection
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Loan']!['Collect']!
+                                      .value,
+                                  child: Container(
+                                    padding:
+                                        REdgeInsets.fromLTRB(10, 20, 10, 16),
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        bottom: BorderSide(
+                                            color: AcnooAppColors.kLine),
                                       ),
                                     ),
-                                  ],
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            // Text(
+                                            //   'Collect',
+                                            //   style: AcnooTextStyle.kSubtitleText
+                                            //       .copyWith(color: AcnooAppColors.k03),
+                                            // ),
+                                            Text(
+                                              'Select collection days',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            DropdownButton2(
+                                              underline: SizedBox(),
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 14.sp,
+                                                color: AcnooAppColors.k02,
+                                              ),
+                                              customButton: Container(
+                                                padding: REdgeInsets.symmetric(
+                                                  horizontal: 10,
+                                                  vertical: 8,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    color: AcnooAppColors.kLine,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(4),
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    Obx(
+                                                      () => Text(
+                                                        controller
+                                                            .selectedinstallmentFrequency
+                                                            .value,
+                                                      ),
+                                                    ),
+                                                    Icon(
+                                                      UniconsLine.angle_down,
+                                                      size: 16.sp,
+                                                      color: AcnooAppColors.k03,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              dropdownStyleData:
+                                                  DropdownStyleData(
+                                                      width: 110.w),
+                                              value: controller
+                                                  .selectedinstallmentFrequency
+                                                  .value,
+                                              items: controller
+                                                  .installmentFrequencies
+                                                  .map(
+                                                    (e) => DropdownMenuItem(
+                                                      child: Text(e),
+                                                      value: e,
+                                                    ),
+                                                  )
+                                                  .toList(),
+                                              onChanged: (value) {
+                                                controller
+                                                    .selectedinstallmentFrequency
+                                                    .value = value!;
+                                                controller.update();
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                        RSizedBox(height: 16),
+                                        SingleChildScrollView(
+                                          scrollDirection: Axis.horizontal,
+                                          child: Row(
+                                            children: List.generate(
+                                              controller.selectedinstallmentFrequency
+                                                          .value ==
+                                                      'Weekly'
+                                                  ? controller.weekday.length
+                                                  : controller.months.length,
+                                              (index) => Padding(
+                                                padding: REdgeInsets.only(
+                                                  top: 8,
+                                                  right: controller
+                                                              .selectedinstallmentFrequency
+                                                              .value ==
+                                                          'Weekly'
+                                                      ? (index + 1 ==
+                                                              controller.weekday
+                                                                  .length
+                                                          ? 0
+                                                          : 8)
+                                                      : (index + 1 ==
+                                                              controller
+                                                                  .months.length
+                                                          ? 0
+                                                          : 8),
+                                                ),
+                                                child: Container(
+                                                  height: 42.h,
+                                                  width: 42.h,
+                                                  alignment: Alignment.center,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color:
+                                                        AcnooAppColors.kPrimary,
+                                                  ),
+                                                  child: Text(
+                                                    controller.selectedinstallmentFrequency
+                                                                .value ==
+                                                            'Weekly'
+                                                        ? "${controller.weekday.keys.toList()[index]}\n${controller.weekday.values.toList()[index]}"
+                                                        : "${controller.months.keys.toList()[index]}\n${controller.months.values.toList()[index]}",
+                                                    textAlign: TextAlign.center,
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontFamily: 'Inter',
+                                                      fontSize: 14.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color:
+                                                          AcnooAppColors.kWhite,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                              )
-                            ],
+
+                                //Installment Date
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Loan']![
+                                          'Installment Start Date']!
+                                      .value,
+                                  child: Container(
+                                    padding: REdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 14),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          'Installment Start Date',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 14.sp,
+                                          ),
+                                        ),
+                                        AcnooDiscountChip(
+                                          height: 37,
+                                          width: 167,
+                                          chipColor: Color(0xffE6E6E9),
+                                          chipController:
+                                              controller.installmentStartDate,
+                                          readOnly: true,
+                                          onTap: () => showDatePicker(
+                                            context: context,
+                                            initialDate: DateTime.now(),
+                                            firstDate: DateTime(2000),
+                                            lastDate: DateTime(2030),
+                                          ).then(
+                                            (value) => controller
+                                                    .installmentStartDate.text =
+                                                DateFormat('dd MMM yyyy')
+                                                    .format(value!),
+                                          ),
+                                          prefixIcon: Icon(
+                                            IconlyLight.calendar,
+                                            color: AcnooAppColors.k03,
+                                          ),
+                                          hintText: 'Select Date',
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
                         ),
-                      )
-                    ],
+
+                        //Mobile Banking
+                        Visibility(
+                          visible: controller.selectedPaymentType.value?.name ==
+                              'Mobile Banking',
+                          child: Padding(
+                            padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                            child: TextFormField(
+                              decoration: InputDecoration(
+                                labelText: 'Transaction ID',
+                                hintText: 'Enter Transaction ID',
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        //Bank
+                        Visibility(
+                          visible: controller.selectedPaymentType.value?.name ==
+                              'Bank',
+                          child: Padding(
+                            padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                            child: TextFormField(
+                              decoration: InputDecoration(
+                                labelText: 'Bank Name',
+                                hintText: 'Enter Bank Name',
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        //Cheque
+                        Visibility(
+                          visible: controller.selectedPaymentType.value?.name ==
+                              'Cheque',
+                          child: Padding(
+                            padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                            child: TextFormField(
+                              decoration: InputDecoration(
+                                labelText: 'Cheque No.',
+                                hintText: 'Enter Cheque No.',
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        //Description & Image
+                        Visibility(
+                          visible: controller
+                                  .drawerSettings['Transaction Header']![
+                                      'Description']!
+                                  .value ||
+                              controller
+                                  .drawerSettings['Transaction Header']![
+                                      'Image']!
+                                  .value,
+                          child: Padding(
+                            padding: REdgeInsets.fromLTRB(24, 12, 24, 0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Transaction Header']![
+                                          'Description']!
+                                      .value,
+                                  child: Expanded(
+                                    flex: 7,
+                                    child: RSizedBox(
+                                      height: 72,
+                                      child: TextFormField(
+                                        maxLines: 2,
+                                        decoration: InputDecoration(
+                                            labelText: 'Description',
+                                            hintText: 'Add note'),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Transaction Header']![
+                                          'Image']!
+                                      .value,
+                                  child: Row(
+                                    children: [
+                                      RSizedBox(width: 10),
+                                      Container(
+                                        padding: REdgeInsets.all(22),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          border: Border.all(
+                                            color: AcnooAppColors.kLine,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          IconlyBold.camera,
+                                          size: 24.sp,
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
         ),
