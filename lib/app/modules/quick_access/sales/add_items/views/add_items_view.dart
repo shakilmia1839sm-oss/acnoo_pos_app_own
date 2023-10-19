@@ -281,53 +281,62 @@ class AddItemsView extends StatelessWidget {
                                           decoration: InputDecoration(
                                             labelText: 'Quantity*',
                                             hintText: 'Enter quantity',
-                                            suffixIcon: !controller.fromPurchase
-                                                ? null
-                                                : IconButton(
-                                                    onPressed: () {
-                                                      print(controller
-                                                          .selectedProduct
-                                                          .value
-                                                          ?.name);
-                                                      if (controller
-                                                              .selectedProduct
-                                                              .value ==
-                                                          null) {
-                                                        showScaffoldToast(
-                                                          context: context,
-                                                          message:
-                                                              "Please select a product first",
-                                                        );
-                                                      } else {
-                                                        Get.dialog(
-                                                          QtySerialPopup(
-                                                            productName: controller
-                                                                .itemNameController
-                                                                .text,
-                                                            serialNumbers:
+                                            suffixIcon: IconButton(
+                                              onPressed: () {
+                                                if (controller.selectedProduct
+                                                        .value ==
+                                                    null) {
+                                                  showScaffoldToast(
+                                                    context: context,
+                                                    message:
+                                                        "Please select a product first",
+                                                  );
+                                                } else {
+                                                  Get.dialog(
+                                                    QtySerialPopup(
+                                                      productName: controller
+                                                          .itemNameController
+                                                          .text,
+                                                      serialNumbers: controller
+                                                          .serialNumbers,
+                                                      saleSerialNumbers: controller
+                                                              .fromPurchase
+                                                          ? null
+                                                          : controller
+                                                              .saleSerialNumbers,
+                                                      maxLimit: (controller
+                                                                  .selectedProduct
+                                                                  .value
+                                                                  ?.quantity ??
+                                                              0) +
+                                                          (int.parse(
                                                                 controller
-                                                                    .serialNumbers,
-                                                            maxLimit: controller
-                                                                    .selectedProduct
-                                                                    .value!
-                                                                    .quantity! +
-                                                                int.parse(
-                                                                  controller
-                                                                          .quantityController
-                                                                          .text
-                                                                          .isEmpty
-                                                                      ? '0'
-                                                                      : controller
-                                                                          .quantityController
-                                                                          .text,
-                                                                ),
-                                                          ),
-                                                        );
-                                                      }
-                                                    },
-                                                    icon:
-                                                        Icon(FeatherIcons.list),
-                                                  ),
+                                                                        .quantityController
+                                                                        .text
+                                                                        .isEmpty
+                                                                    ? '0'
+                                                                    : controller
+                                                                        .quantityController
+                                                                        .text,
+                                                              ) +
+                                                              int.parse(
+                                                                controller
+                                                                        .freeQuantityController
+                                                                        .text
+                                                                        .isEmpty
+                                                                    ? '0'
+                                                                    : controller
+                                                                        .freeQuantityController
+                                                                        .text,
+                                                              )),
+                                                      fromSales: !controller
+                                                          .fromPurchase,
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                              icon: Icon(FeatherIcons.list),
+                                            ),
                                           ),
                                           validator: (value) {
                                             int? quantity =
