@@ -81,7 +81,9 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Opening Stock - ${widget.maxLimit}',
+                        widget.fromSales
+                            ? 'Available Stock - ${widget.serialNumbers.length}'
+                            : 'Opening Stock - ${widget.maxLimit}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 18.spMax,
                           fontWeight: FontWeight.w600,
@@ -159,6 +161,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                     key: serialFormKey,
                     child: TextFormField(
                       controller: serialNumberController,
+                      enabled: !widget.fromSales,
                       decoration: InputDecoration(
                         contentPadding: REdgeInsets.fromLTRB(16, 8, 8, 8),
                         hintText: 'Enter/Scan',

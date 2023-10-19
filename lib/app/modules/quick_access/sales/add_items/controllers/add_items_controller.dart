@@ -2,7 +2,6 @@ import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/add_purchase_model.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -90,30 +89,33 @@ class AddItemsController extends GetxController {
       });
 
       if (!alreadyAdded) {
-        (fromPurchase ? purchaseRepo.items : salesRepo.items).add(item);
-        Get.back();
+        // (fromPurchase ? purchaseRepo.items : salesRepo.items).add(item);
+
+        if (fromPurchase) {
+          purchaseRepo.items.add(item);
+          Get.back();
+        } else {
+          if (item.serialNo != null || item.serialNo!.isNotEmpty) {
+            if (saleSerialNumbers.length !=
+                int.parse(quantityController.text) +
+                    (int.tryParse(freeQuantityController.text) ?? 0)) {
+              showScaffoldToast(
+                context: Get.context!,
+                message:
+                    'Please select ${int.parse(quantityController.text) + (int.tryParse(freeQuantityController.text) ?? 0)} serial numbers',
+              );
+            } else {
+              salesRepo.items.add(item);
+              Get.back();
+            }
+          }
+        }
       } else {
         showScaffoldToast(
-            context: Get.context!,
-            message: 'Product already added. Want to update?',
-            duration: Duration(seconds: 5),
-            action: SnackBarAction(
-              label: 'Yes',
-              textColor: AcnooAppColors.kPrimary,
-              backgroundColor: AcnooAppColors.kWhite,
-              onPressed: () {
-                final int index =
-                    (fromPurchase ? purchaseRepo.items : salesRepo.items)
-                        .indexWhere(
-                  (element) => element.productId == item.productId,
-                );
-                if (index != -1) {
-                  (fromPurchase ? purchaseRepo.items : salesRepo.items)[index] =
-                      item;
-                  Get.closeCurrentSnackbar().then((value) => Get.back());
-                }
-              },
-            ));
+          context: Get.context!,
+          message: 'Product already added.',
+          duration: Duration(seconds: 5),
+        );
       }
     } else {
       showScaffoldToast(

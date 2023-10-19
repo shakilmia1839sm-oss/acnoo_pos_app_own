@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
@@ -340,6 +341,10 @@ class AddItemsView extends StatelessWidget {
                                               icon: Icon(FeatherIcons.list),
                                             ),
                                           ),
+                                          inputFormatters: <TextInputFormatter>[
+                                            FilteringTextInputFormatter
+                                                .digitsOnly,
+                                          ],
                                           validator: (value) {
                                             int? quantity =
                                                 int.tryParse(value ?? "0");
@@ -401,6 +406,10 @@ class AddItemsView extends StatelessWidget {
                                             labelText: 'Free Items Qty',
                                             hintText: 'Ex. 0',
                                           ),
+                                          inputFormatters: <TextInputFormatter>[
+                                            FilteringTextInputFormatter
+                                                .digitsOnly,
+                                          ],
                                           validator: (value) {
                                             if (value != null ||
                                                 value!.isNotEmpty) {
