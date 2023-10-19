@@ -103,7 +103,7 @@ class PurchaseListView extends StatelessWidget {
                         unselectedLabelColor: AcnooAppColors.k03,
                         indicatorColor: Color(0xFF577EF1),
                         tabs: [
-                          Tab(text: 'All Product'),
+                          Tab(text: 'All Purchase'),
                           ...controller.groupedPurchaseList.entries
                               .map((e) => Tab(text: e.key))
                               .toList()
@@ -131,7 +131,7 @@ class PurchaseListView extends StatelessWidget {
                     // All Purchase
                     (controller.purchaseRepo.purchaseList?.data?.purchase ?? [])
                             .isEmpty
-                        ? AcnooEmptyScreen()
+                        ? AcnooEmptyScreen(yourMsg: "No Purchase Found")
                         : ListView.builder(
                             padding: REdgeInsets.only(bottom: 80),
                             itemCount: controller.purchaseRepo.purchaseList
