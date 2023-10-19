@@ -318,24 +318,39 @@ class AddPurchaseView extends StatelessWidget {
                                           color: AcnooAppColors.k02,
                                         ),
                                       ),
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            Icons.add_circle,
-                                            color: AcnooAppColors.kPrimary,
-                                            size: 20.sp,
-                                          ),
-                                          RSizedBox(width: 4),
-                                          Text(
-                                            'Add New',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 15.sp,
-                                              fontWeight: FontWeight.w500,
+                                      InkWell(
+                                        onTap: () async {
+                                          FocusScope.of(context).unfocus();
+                                          controller.selectedParty(null);
+                                          controller.partyListController
+                                              .clear();
+                                          await Get.toNamed('/parties-list')!
+                                              .then(
+                                            (value) {
+                                              controller.update();
+                                            },
+                                          );
+                                        },
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              Icons.add_circle,
                                               color: AcnooAppColors.kPrimary,
+                                              size: 20.sp,
                                             ),
-                                          ),
-                                        ],
+                                            RSizedBox(width: 4),
+                                            Text(
+                                              'Add New',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 15.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: AcnooAppColors.kPrimary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       )
                                     ],
                                   ),
@@ -362,8 +377,19 @@ class AddPurchaseView extends StatelessWidget {
                                             ),
                                           ),
                                           InkWell(
-                                            onTap: () =>
-                                                Get.toNamed('/sales-list'),
+                                            onTap: () async {
+                                              FocusScope.of(context).unfocus();
+                                              controller.selectedParty(null);
+                                              controller.partyListController
+                                                  .clear();
+                                              await Get.toNamed(
+                                                      '/parties-list')!
+                                                  .then(
+                                                (value) {
+                                                  controller.update();
+                                                },
+                                              );
+                                            },
                                             child: Row(
                                               children: [
                                                 Icon(
