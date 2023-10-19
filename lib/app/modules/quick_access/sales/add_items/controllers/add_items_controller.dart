@@ -1,6 +1,8 @@
+import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/add_purchase_model.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +14,7 @@ class AddItemsController extends GetxController {
 
   final productsRepo = ProductRepoSingleton.instance;
   final purchaseRepo = PurchaseRepoSingleton.instance;
+  final salesRepo = SalesRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
   Future<void> getProducts() async {
@@ -36,6 +39,8 @@ class AddItemsController extends GetxController {
   final TextEditingController descriptionController = TextEditingController();
 
   List<String> serialNumbers = <String>[];
+  List<String> saleSerialNumbers = <String>[];
+
   void handleItemChanging(Product? product) {
     serialNumbers.clear();
     selectedProduct(product);
@@ -66,7 +71,7 @@ class AddItemsController extends GetxController {
         salePrice: salesPriceController.text,
         wholesalePrice: wholesalePriceController.text,
         dealerPrice: dealerPriceController.text,
-        serialNo: serialNumbers,
+        serialNo: fromPurchase ? serialNumbers : saleSerialNumbers,
         unit: product.unit,
         discountInPercent: int.parse(
           discountSalesPriceController.text.isEmpty
@@ -79,18 +84,36 @@ class AddItemsController extends GetxController {
         // variation: product.
       );
 
-      final bool alreadyAdded = purchaseRepo.items.any((element) {
+      final bool alreadyAdded =
+          (fromPurchase ? purchaseRepo.items : salesRepo.items).any((element) {
         return element.productId == item.productId;
       });
 
       if (!alreadyAdded) {
-        purchaseRepo.items.add(item);
+        (fromPurchase ? purchaseRepo.items : salesRepo.items).add(item);
         Get.back();
       } else {
         showScaffoldToast(
-          context: Get.context!,
-          message: 'Product already added to list',
-        );
+            context: Get.context!,
+            message: 'Product already added. Want to update?',
+            duration: Duration(seconds: 5),
+            action: SnackBarAction(
+              label: 'Yes',
+              textColor: AcnooAppColors.kPrimary,
+              backgroundColor: AcnooAppColors.kWhite,
+              onPressed: () {
+                final int index =
+                    (fromPurchase ? purchaseRepo.items : salesRepo.items)
+                        .indexWhere(
+                  (element) => element.productId == item.productId,
+                );
+                if (index != -1) {
+                  (fromPurchase ? purchaseRepo.items : salesRepo.items)[index] =
+                      item;
+                  Get.closeCurrentSnackbar().then((value) => Get.back());
+                }
+              },
+            ));
       }
     } else {
       showScaffoldToast(

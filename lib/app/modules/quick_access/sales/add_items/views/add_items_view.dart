@@ -244,6 +244,7 @@ class AddItemsView extends StatelessWidget {
                                         .toList()
                                   ],
                                   onSuggestionTap: (selected) {
+                                    FocusScope.of(context).unfocus();
                                     controller
                                         .handleItemChanging(selected.item);
                                   },
@@ -268,6 +269,7 @@ class AddItemsView extends StatelessWidget {
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    //Quanity
                                     Visibility(
                                       visible: controller
                                           .drawerSettings['Items Section']![
@@ -345,15 +347,34 @@ class AddItemsView extends StatelessWidget {
                                             if (value == null ||
                                                 value.isEmpty) {
                                               return "Please enter quantity";
-                                            } else if (quantity == null ||
+                                            }
+
+                                            if (quantity == null ||
                                                 quantity <= 0) {
                                               return "Quantity cannot be 0";
                                             }
+
+                                            if (controller.selectedProduct
+                                                        .value !=
+                                                    null &&
+                                                !controller.fromPurchase) {
+                                              int productQuantity = controller
+                                                      .selectedProduct
+                                                      .value!
+                                                      .quantity ??
+                                                  0;
+                                              if (productQuantity < quantity) {
+                                                return "Invalid quantity";
+                                              }
+                                            }
+
                                             return null;
                                           },
                                         ),
                                       ),
                                     ),
+
+                                    //Free Quantity
                                     Visibility(
                                         visible: controller
                                                 .drawerSettings[
@@ -380,6 +401,31 @@ class AddItemsView extends StatelessWidget {
                                             labelText: 'Free Items Qty',
                                             hintText: 'Ex. 0',
                                           ),
+                                          validator: (value) {
+                                            if (value != null ||
+                                                value!.isNotEmpty) {
+                                              if (!controller.fromPurchase) {
+                                                int freeQty =
+                                                    int.tryParse(value) ?? 0;
+                                                if (controller.selectedProduct
+                                                            .value !=
+                                                        null &&
+                                                    !controller.fromPurchase) {
+                                                  int productFreeQuantity =
+                                                      controller
+                                                              .selectedProduct
+                                                              .value!
+                                                              .freeQuantity ??
+                                                          0;
+                                                  if (productFreeQuantity <
+                                                      freeQty) {
+                                                    return "Invalid quantity";
+                                                  }
+                                                }
+                                              }
+                                            }
+                                            return null;
+                                          },
                                         ),
                                       ),
                                     ),
