@@ -3,7 +3,6 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../controllers/home_controller.dart';
@@ -26,11 +25,25 @@ class HomeScreenView extends StatelessWidget {
               width: 40.h,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                image: DecorationImage(
-                  fit: BoxFit.cover,
-                  image: AssetImage(
-                      'assets/images/acnoo_assets/profile_image.jpg'),
-                ),
+                border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
+                image: controller.userInfoRepo.userInfo?.image != null &&
+                        controller.userInfoRepo.userInfo!.image!
+                            .split('storage/')
+                            .join('')
+                            .isNotEmpty
+                    ? DecorationImage(
+                        fit: BoxFit.cover,
+                        image: NetworkImage(
+                          controller.apiConfig.imageBaseUrl +
+                              controller.userInfoRepo.userInfo!.image!,
+                        ),
+                      )
+                    : DecorationImage(
+                        fit: BoxFit.cover,
+                        image: AssetImage(
+                          'assets/images/acnoo_assets/blank_avatar.png',
+                        ),
+                      ),
               ),
             ),
           ),
@@ -39,7 +52,7 @@ class HomeScreenView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Shaidul Store',
+                controller.userInfoRepo.userInfo?.business?.name ?? 'Shop Name',
                 style: AcnooTextStyle.kHeadingText
                     .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
               ),
@@ -51,11 +64,11 @@ class HomeScreenView extends StatelessWidget {
           ),
           actions: [
             IconButton(
-                onPressed: () {
-                  final GetStorage box = GetStorage();
-                  box.erase();
-                },
-                icon: Badge(child: Icon(FeatherIcons.bell))),
+              onPressed: () {},
+              icon: Badge(
+                child: Icon(FeatherIcons.bell),
+              ),
+            ),
             RSizedBox(width: 12)
           ],
         ),
