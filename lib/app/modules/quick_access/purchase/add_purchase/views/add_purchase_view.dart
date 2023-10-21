@@ -15,6 +15,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/success_dialog.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/add_purchase_controller.dart';
 import '../widgets/add_purchase_drawer_settings.dart';
@@ -84,7 +85,16 @@ class AddPurchaseView extends StatelessWidget {
                       //   );
                       // } else {
                       controller.handleAddPurchase(
-                        statusWidget: _StatusDialog(),
+                        statusWidget: StatusDialog(
+                          message: 'Product Added Successfully',
+                          actions: [
+                            TextButton(
+                              onPressed: () => Get.close(2),
+                              style: AcnooButtonStyle.kPrimaryTextButton,
+                              child: Text('Go Back'),
+                            ),
+                          ],
+                        ),
                         loadingWidget: Center(
                           child: LoadingAnimationWidget.inkDrop(
                             color: AcnooAppColors.kPrimary,
@@ -1808,49 +1818,6 @@ class AddPurchaseView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _StatusDialog extends StatelessWidget {
-  const _StatusDialog({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog.adaptive(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
-      insetPadding: REdgeInsets.all(24),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            height: 80.h,
-            width: 80.h,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/acnoo_assets/success_2.png'),
-              ),
-            ),
-          ),
-          RSizedBox.vertical(16),
-          Text(
-            'Purchase Added Successfully',
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 16.spMax,
-              fontWeight: FontWeight.w500,
-            ),
-          )
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Get.close(2),
-          style: AcnooButtonStyle.kPrimaryTextButton,
-          child: Text('Go Back'),
-        )
-      ],
     );
   }
 }
