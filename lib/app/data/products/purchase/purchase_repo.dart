@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../../../services/api_services/api_const.dart';
+import 'purchase_list_model.dart';
 import 'add_purchase_model.dart';
 import 'package:dio/dio.dart' as dio;
 
@@ -83,7 +83,7 @@ class _PurchaseRepository {
             "Accept": "application/json",
           },
         ),
-        data: jsonEncode(newPurchase),
+        data: newPurchase,
       );
       print(response.data);
       return {

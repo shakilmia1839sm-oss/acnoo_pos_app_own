@@ -43,7 +43,7 @@ class AddItemsController extends GetxController {
   void handleItemChanging(Product? product) {
     serialNumbers.clear();
     selectedProduct(product);
-    serialNumbers.addAll(product?.serialNo ?? []);
+    !fromPurchase ? serialNumbers.addAll(product?.serialNo ?? []) : null;
     itemNameController.text = product?.name ?? '';
     purchasePriceController.text = "${product?.purchasePrice ?? ""}";
     salesPriceController.text = "${product?.salePrice ?? ""}";

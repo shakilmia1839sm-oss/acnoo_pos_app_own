@@ -300,6 +300,11 @@ class AddItemsView extends StatelessWidget {
                                                       productName: controller
                                                           .itemNameController
                                                           .text,
+                                                      previousSLNo: controller
+                                                              .selectedProduct
+                                                              .value
+                                                              ?.serialNo ??
+                                                          [],
                                                       serialNumbers: controller
                                                           .serialNumbers,
                                                       saleSerialNumbers: controller

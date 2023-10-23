@@ -8,6 +8,7 @@ class QtySerialPopup extends StatefulWidget {
   const QtySerialPopup({
     Key? key,
     this.productName,
+    this.previousSLNo,
     required this.serialNumbers,
     required this.maxLimit,
     this.fromSales = false,
@@ -15,7 +16,10 @@ class QtySerialPopup extends StatefulWidget {
   }) : super(key: key);
 
   final String? productName;
+  final List<String>? previousSLNo;
+
   final List<String> serialNumbers;
+
   final List<String>? saleSerialNumbers;
   final int maxLimit;
   final bool fromSales;
@@ -35,11 +39,16 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
   bool handleAddSerialNumber(String value) {
     if (tempSerialNumbers.length < widget.maxLimit) {
       if (value.isNotEmpty) {
-        if (!tempSerialNumbers.contains(value.trim())) {
-          tempSerialNumbers.add(value.trim());
-          return true;
+        if (widget.previousSLNo != null || widget.previousSLNo!.isNotEmpty) {
+          if (!widget.previousSLNo!.contains(value.trim())) {
+            tempSerialNumbers.add(value.trim());
+            return true;
+          } else {
+            return false;
+          }
         }
       }
+      return false;
     }
     setState(() => tempSerialNumbers);
     return false;
@@ -47,10 +56,12 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
 
   @override
   void initState() {
+    print(widget.previousSLNo);
     tempSerialNumbers.addAll(widget.serialNumbers);
     widget.fromSales
         ? tempSaleSerialNumbers.addAll(widget.saleSerialNumbers ?? [])
         : null;
+    print(tempSerialNumbers);
     super.initState();
   }
 
@@ -171,6 +182,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                               bool isAdded = handleAddSerialNumber(
                                 serialNumberController.text,
                               );
+
                               isAdded ? serialNumberController.clear() : null;
 
                               setState(() {});
@@ -197,6 +209,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                       ),
                       validator: (value) {
                         bool alreadyAdded = false;
+
                         if (widget.fromSales) {
                           return "Cannot add serial no. from sales";
                         }
@@ -205,7 +218,10 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                           return "Please Enter A Serial No";
                         }
 
-                        for (var serial in tempSerialNumbers) {
+                        for (String serial in [
+                          ...widget.previousSLNo ?? [],
+                          ...tempSerialNumbers
+                        ]) {
                           if (serial.toLowerCase().trim() ==
                               value.toLowerCase().trim()) {
                             alreadyAdded = true;
