@@ -119,7 +119,7 @@ class SaleData {
   int businessId;
   int userId;
   int partyId;
-  int warehouseId;
+  int? warehouseId;
   String invoice;
   int totalAmount;
   int paidAmount;

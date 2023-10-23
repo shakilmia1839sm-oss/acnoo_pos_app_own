@@ -231,7 +231,7 @@ class AddSalesController extends GetxController {
 
   Future<void> handleAddingSales({
     Widget? loadingWidget,
-    // required Widget statusWidget,
+    required Widget statusWidget,
   }) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
@@ -243,39 +243,44 @@ class AddSalesController extends GetxController {
       return;
     }
 
-    // Get.showOverlay(
-    //   asyncFunction: () async {
-    Map<String, dynamic>? result = await salesRepo.addSale(
-      saleMode: selectedSalesMode.value,
-      partyID: selectedParty.value!.id!,
-      userID: userInfoRepo.userInfo!.id!,
-      saleDate: dateController.text,
-      items: salesRepo.items,
-      totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
-      paidAmount: paidAmount.value.toInt(),
-      dueAmount: dueAmount.value.toInt(),
-      paymentTypeID: selectedPaymentType.value!.id,
-      warehouseID: selectedWarehouse,
-    );
-    if (result != null) {
-      if (result['statusCode'] != 201) {
-        showScaffoldToast(
-          context: Get.context!,
-          message: result["message"],
+    Get.showOverlay(
+      asyncFunction: () async {
+        Map<String, dynamic>? result = await salesRepo.addSale(
+          saleMode: selectedSalesMode.value,
+          partyID: selectedParty.value!.id!,
+          userID: userInfoRepo.userInfo!.id!,
+          saleDate: dateController.text,
+          items: salesRepo.items,
+          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
+          discountInPercent: num.tryParse(
+            discountInPercentController.text.isEmpty
+                ? "0"
+                : discountInPercentController.text,
+          ),
+          paidAmount: paidAmount.value.toInt(),
+          dueAmount: dueAmount.value.toInt(),
+          paymentTypeID: selectedPaymentType.value!.id,
+          warehouseID: selectedWarehouse,
         );
-      } else {
-        salesRepo.items.clear();
-        salesRepo.updateSalesList();
-        productRepo.updateProductList();
-        // Get.dialog(
-        //   statusWidget,
-        //   barrierDismissible: false,
-        // );
-      }
-    }
-    // }
-    //   loadingWidget: loadingWidget,
-    // );
+        if (result != null) {
+          if (result['statusCode'] != 201) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result["message"],
+            );
+          } else {
+            salesRepo.items.clear();
+            salesRepo.updateSalesList();
+            productRepo.updateProductList();
+            Get.dialog(
+              statusWidget,
+              barrierDismissible: false,
+            );
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
   }
 
   @override

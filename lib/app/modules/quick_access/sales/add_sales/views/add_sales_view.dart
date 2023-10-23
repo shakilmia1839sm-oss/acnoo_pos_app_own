@@ -7,12 +7,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../widgets/success_dialog.dart';
 import '../controllers/add_sales_controller.dart';
 import '../widgets/add_sales_drawer_settings.dart';
 import '../widgets/added_item_widget.dart';
@@ -78,7 +80,24 @@ class AddSalesView extends StatelessWidget {
                   child: TextButton(
                     onPressed: () {
                       if (controller.formKey.currentState!.validate()) {
-                        controller.handleAddingSales();
+                        controller.handleAddingSales(
+                          loadingWidget: Center(
+                            child: LoadingAnimationWidget.inkDrop(
+                              color: AcnooAppColors.kPrimary,
+                              size: 50,
+                            ),
+                          ),
+                          statusWidget: StatusDialog(
+                            message: 'Sales Added Successfully',
+                            actions: [
+                              TextButton(
+                                onPressed: () => Get.close(2),
+                                style: AcnooButtonStyle.kPrimaryTextButton,
+                                child: Text('Go Back'),
+                              ),
+                            ],
+                          ),
+                        );
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
@@ -179,7 +198,7 @@ class AddSalesView extends StatelessWidget {
                                               ).then(
                                                 (selectedDate) => controller
                                                         .dateController.text =
-                                                    DateFormat('dd/MM/yyyy')
+                                                    DateFormat('yyyy-MM-dd')
                                                         .format(selectedDate!),
                                               ),
                                             ),
@@ -261,6 +280,7 @@ class AddSalesView extends StatelessWidget {
                                           TextFormField(
                                             controller:
                                                 controller.buyerPhoneController,
+                                            keyboardType: TextInputType.phone,
                                             decoration: InputDecoration(
                                               labelText: 'Buyer Phone Number',
                                               hintText:

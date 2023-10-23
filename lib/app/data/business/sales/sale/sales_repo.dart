@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio;
 
 import '../../../../../services/api_services/api_const.dart';
 import '../../../products/purchase/add_purchase_model.dart';
@@ -18,6 +20,7 @@ class _SalesRepository {
   Future<String> _getJWT() async => await _box.read('jwt');
 
   SalesListModel? salesList;
+  dio.Dio dioClient = dio.Dio();
 
   Future<bool> getSalesData() async {
     bool loadingComplete = true;
@@ -87,6 +90,7 @@ class _SalesRepository {
     String? transactionID,
     String? paymentAccountCard,
     int? duePaymentStatus,
+    String? dueCollectionDate,
     int? numberOfInstallments,
     num? installmentAmount,
     String? installmentStartDate,
@@ -94,7 +98,7 @@ class _SalesRepository {
     String? note,
     File? image,
   }) async {
-    // String token = await _getJWT();
+    String token = await _getJWT();
 
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
@@ -119,9 +123,9 @@ class _SalesRepository {
 
     final newSales = {
       "credit_cash": saleMode,
-      "party_id": partyID.toString(),
-      "name": buyerName ?? "",
-      "phone": buyerPhoneNumber ?? "",
+      "party_id": partyID,
+      "name": buyerName,
+      "phone": buyerPhoneNumber,
       "user_id": userID.toString(),
       "warehouse_id": warehouseID,
       "sale_date": saleDate,
@@ -130,27 +134,46 @@ class _SalesRepository {
       "paid_amount": paidAmount.toString(),
       "due_amount": dueAmount.toString(),
       "payment_type_id": paymentTypeID.toString(),
-      "discount": (discount ?? "").toString(),
-      "discount_percent": (discountInPercent ?? "").toString(),
-      "installment_type_id": installmentTypeID ?? "",
-      "bank_name": bankName ?? "",
-      "transactionid": transactionID ?? "",
-      "payment_account_card": paymentAccountCard ?? "",
-      "due_payment_status": 1, //1=duepayment,2=emi
-      // "due_collect_date":"2023-07-06",
-      "num_installment": (numberOfInstallments ?? "").toString(),
-      "installment_amount": (installmentAmount ?? "").toString(),
-      "installment_date": installmentStartDate ?? "",
+      "discount": discount.toString(),
+      "discount_percent": discountInPercent.toString(),
+      "installment_type_id": installmentTypeID,
+      "bank_name": bankName,
+      "transactionid": transactionID,
+      "payment_account_card": paymentAccountCard,
+      "due_payment_status": duePaymentStatus,
+      "due_collect_date": dueCollectionDate,
+      "num_installment": (numberOfInstallments ?? 0).toString(),
+      "installment_amount": (installmentAmount ?? 0).toString(),
+      "installment_date": installmentStartDate,
       "days_id": days,
-      "note": note ?? "",
+      "note": note,
       "image": image != null ? imageToBase64(image) : "",
     };
 
-    print(jsonEncode(newSales));
-    return {
-      "statusCode": -1,
-      "message": "Hello World!",
-    };
+    log(jsonEncode(newSales));
+    // try {
+    //   dio.Response response = await dioClient.post(
+    //     _apiConf.baseUrl + _apiConf.sale,
+    //     options: dio.Options(
+    //       headers: {
+    //         "Authorization": "Bearer $token",
+    //         "Accept": "application/json",
+    //       },
+    //     ),
+    //     data: newSales,
+    //   );
+
+    //   print(response.statusCode);
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "response": response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   return {
+    //     "statusCode": -1,
+    //     "response": e.response?.data,
+    //   };
+    // }
   }
 }
 
