@@ -201,7 +201,7 @@ class AddPurchaseView extends StatelessWidget {
                                         ).then(
                                           (selectedDate) =>
                                               controller.dateController.text =
-                                                  DateFormat('dd/MM/yyyy')
+                                                  DateFormat('yyyy-MM-dd')
                                                       .format(selectedDate!),
                                         ),
                                       ),

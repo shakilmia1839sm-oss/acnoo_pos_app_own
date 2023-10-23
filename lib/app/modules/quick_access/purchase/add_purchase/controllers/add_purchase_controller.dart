@@ -321,7 +321,7 @@ class AddPurchaseController extends GetxController {
     //Get The added item list
     selectedProducts(purchaseRepo.items);
 
-    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
   }
 
