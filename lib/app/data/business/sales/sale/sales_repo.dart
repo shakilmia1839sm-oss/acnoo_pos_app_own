@@ -151,29 +151,29 @@ class _SalesRepository {
     };
 
     log(jsonEncode(newSales));
-    // try {
-    //   dio.Response response = await dioClient.post(
-    //     _apiConf.baseUrl + _apiConf.sale,
-    //     options: dio.Options(
-    //       headers: {
-    //         "Authorization": "Bearer $token",
-    //         "Accept": "application/json",
-    //       },
-    //     ),
-    //     data: newSales,
-    //   );
+    try {
+      dio.Response response = await dioClient.post(
+        _apiConf.baseUrl + _apiConf.sale,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $token",
+            "Accept": "application/json",
+          },
+        ),
+        data: newSales,
+      );
 
-    //   print(response.statusCode);
-    //   return {
-    //     "statusCode": response.statusCode,
-    //     "response": response.data,
-    //   };
-    // } on dio.DioException catch (e) {
-    //   return {
-    //     "statusCode": -1,
-    //     "response": e.response?.data,
-    //   };
-    // }
+      print(response.statusCode);
+      return {
+        "statusCode": response.statusCode,
+        "response": response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": -1,
+        "response": e.response?.data,
+      };
+    }
   }
 }
 
