@@ -7,12 +7,13 @@ import '../../../../widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 
 class InvoicePrintDrawerSettings extends StatelessWidget {
-  const InvoicePrintDrawerSettings({super.key});
+  const InvoicePrintDrawerSettings({Key? key, required this.controller})
+      : super(key: key);
+
+  final InvoicePrintSettingController controller;
 
   @override
   Widget build(BuildContext context) {
-    final controller =
-        Get.put<InvoicePrintSettingController>(InvoicePrintSettingController());
     return SafeArea(
       child: Drawer(
         shape: RoundedRectangleBorder(

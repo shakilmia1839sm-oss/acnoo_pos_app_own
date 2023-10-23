@@ -36,7 +36,7 @@ class InvoicePrintSettingView extends StatelessWidget {
           ],
         ),
 
-        endDrawer: InvoicePrintDrawerSettings(),
+        endDrawer: InvoicePrintDrawerSettings(controller: controller),
 
         //Action Button
         bottomNavigationBar: DecoratedBox(
