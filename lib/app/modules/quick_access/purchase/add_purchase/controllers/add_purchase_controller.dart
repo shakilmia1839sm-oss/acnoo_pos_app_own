@@ -100,6 +100,9 @@ class AddPurchaseController extends GetxController {
 
   final TextEditingController receivedAmountController =
       TextEditingController();
+
+  final TextEditingController dueDateController = TextEditingController();
+
   final TextEditingController installmentStartDate = TextEditingController();
 
   List<String> purchaseMode = ['Credit', 'Cash'];
@@ -268,11 +271,7 @@ class AddPurchaseController extends GetxController {
           paymentTypeID: selectedPaymentType.value?.id ?? 0,
           items: purchaseRepo.items,
           purchaseDate: dateController.text,
-          dueDate: DateFormat("dd/MM/yyyy").format(
-            DateTime.now().add(
-              Duration(days: 15),
-            ),
-          ),
+          dueDate: dueDateController.text,
           totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
           paidAmount: paidAmount.toInt(),
           dueAmount: dueAmount.value.toInt(),
