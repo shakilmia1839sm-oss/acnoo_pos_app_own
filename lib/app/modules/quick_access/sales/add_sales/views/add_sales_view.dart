@@ -1376,25 +1376,29 @@ class AddSalesView extends StatelessWidget {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Text(
-                                                'Balance Due',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                        color:
-                                                            Color(0xff1a1a1a)),
+                                              Expanded(
+                                                child: Text(
+                                                  'Balance Due',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                          color: Color(
+                                                              0xff1a1a1a)),
+                                                ),
                                               ),
-                                              Obx(() => Text(
-                                                    '\$${controller.dueAmount.value}',
-                                                    textAlign: TextAlign.end,
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14.spMax,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ))
+                                              Expanded(
+                                                child: Obx(() => Text(
+                                                      '\$${controller.dueAmount.value}',
+                                                      textAlign: TextAlign.end,
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14.spMax,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                    )),
+                                              )
                                             ],
                                           ),
                                         ],
