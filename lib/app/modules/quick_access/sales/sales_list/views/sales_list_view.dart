@@ -43,7 +43,7 @@ class SalesListView extends StatelessWidget {
                     children: [
                       Obx(
                         () => Text(
-                          controller.selectedFilterFrequency.value,
+                          controller.selectedFilterFrequency.value?.key ?? '',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 12.spMax,
                             fontWeight: FontWeight.w500,
@@ -61,16 +61,15 @@ class SalesListView extends StatelessWidget {
                   ),
                 ),
                 dropdownStyleData: DropdownStyleData(width: 110.w),
-                items: controller.filterFrequency
-                    .map(
-                      (e) => DropdownMenuItem(
-                        child: Text(e),
-                        value: e,
-                      ),
-                    )
+                items: controller.filters.entries
+                    .map((filter) => DropdownMenuItem(
+                          child: Text(filter.key),
+                          value: filter,
+                        ))
                     .toList(),
-                onChanged: (value) =>
-                    controller.selectedFilterFrequency.value = value!,
+                onChanged: (value) {
+                  controller.selectedFilterFrequency(value);
+                },
               ),
             )
           ],
@@ -136,20 +135,26 @@ class SalesListView extends StatelessWidget {
                               final salesData = controller.salesRepo.salesList
                                   ?.data.sale.data[salesIndex];
                               return Visibility(
-                                visible: controller.tabTitle[index] ==
-                                        "All Sales"
-                                    ? true
-                                    : controller.tabTitle[index] == "Due Sales",
-                                child: TransactionInfoWidget(
-                                  customerName: salesData?.party.name,
-                                  totalAmount: salesData?.totalAmount,
-                                  paidAmount: salesData?.paidAmount,
-                                  dueAmount: salesData?.dueAmount,
-                                  transactionID: salesData?.invoice,
-                                  dateTime: salesData?.createdAt,
-                                  status: (salesData?.dueAmount ?? 0) <= 0
-                                      ? "Paid"
-                                      : "Due",
+                                // visible: ,
+                                child: Visibility(
+                                  visible: controller.tabTitle[index] ==
+                                          "All Sales"
+                                      ? true
+                                      : controller.tabTitle[salesIndex] ==
+                                          controller.groupedSalesList.entries
+                                              .toList()[index]
+                                              .key,
+                                  child: TransactionInfoWidget(
+                                    customerName: salesData?.party.name,
+                                    totalAmount: salesData?.totalAmount,
+                                    paidAmount: salesData?.paidAmount,
+                                    dueAmount: salesData?.dueAmount,
+                                    transactionID: salesData?.invoice,
+                                    dateTime: salesData?.createdAt,
+                                    status: (salesData?.dueAmount ?? 0) <= 0
+                                        ? "Paid"
+                                        : "Due",
+                                  ),
                                 ),
                               );
                             },

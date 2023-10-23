@@ -33,13 +33,15 @@ class SalesListController extends GetxController
   }
 
   //Filter By Frequency
-  List<String> filterFrequency = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-  ];
-  RxString selectedFilterFrequency = ''.obs;
+  Map<String, DateTime> filters = {
+    'Daily': DateTime.now(),
+    'Weekly': DateTime.now().subtract(Duration(days: 7)),
+    'Monthly': DateTime(DateTime.now().year, DateTime.now().month, 1),
+    'Yearly': DateTime(DateTime.now().year, 1, 1),
+  };
+
+  Rx<MapEntry<String, DateTime>?> selectedFilterFrequency =
+      Rx<MapEntry<String, DateTime>?>(null);
 
   //Tab Title
   List<String> tabTitle = [
@@ -52,7 +54,7 @@ class SalesListController extends GetxController
 
   @override
   void onInit() async {
-    selectedFilterFrequency.value = filterFrequency.first;
+    selectedFilterFrequency(filters.entries.first);
 
     tabController = TabController(length: tabTitle.length, vsync: this);
     await getSalesData().then(
