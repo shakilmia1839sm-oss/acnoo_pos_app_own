@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
-import '../../../../../widgets/common_widgets.dart';
 
 class HomeScreenController extends GetxController {
   final apiConfig = AcnooAppApi();
@@ -138,8 +137,8 @@ class HomeScreenController extends GetxController {
   void onInit() async {
     super.onInit();
     //For Subscription Popup
-    WidgetsBinding.instance
-        .addPostFrameCallback((timeStamp) => Get.dialog(AcnooSubsPopup()));
+    // WidgetsBinding.instance
+    //     .addPostFrameCallback((timeStamp) => Get.dialog(AcnooSubsPopup()));
     await userInfoRepo.getUserInfo().then((value) => update());
   }
 }
