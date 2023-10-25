@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:developer';
+
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
@@ -66,7 +66,7 @@ class _SalesRepository {
   Future<String> imageToBase64(File image) async {
     List<int> imageBytes = await image.readAsBytes();
     String base64Image = base64Encode(imageBytes);
-    String fileExtension = path.extension(image.path);
+    String fileExtension = path.extension(image.path).split('.').join();
     return "data:image/$fileExtension;base64," + base64Image;
   }
 
@@ -99,6 +99,7 @@ class _SalesRepository {
     File? image,
   }) async {
     String token = await _getJWT();
+    String? imageBase64 = image != null ? await imageToBase64(image) : null;
 
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
@@ -147,10 +148,11 @@ class _SalesRepository {
       // "installment_date": installmentStartDate,
       "days_id": days,
       "note": note,
-      "image": image != null ? imageToBase64(image) : "",
+      "image": imageBase64,
     };
 
-    log(jsonEncode(newSales));
+    // log(jsonEncode(newSales));
+
     try {
       dio.Response response = await dioClient.post(
         _apiConf.baseUrl + _apiConf.sale,
