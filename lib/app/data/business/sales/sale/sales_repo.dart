@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'dart:io';
 import 'package:path/path.dart' as path;
@@ -72,7 +73,7 @@ class _SalesRepository {
 
   Future<Map<String, dynamic>?> addSale({
     required String saleMode,
-    required int partyID,
+    int? partyID,
     String? buyerName,
     String? buyerPhoneNumber,
     required int userID,
@@ -151,7 +152,7 @@ class _SalesRepository {
       "image": imageBase64,
     };
 
-    // log(jsonEncode(newSales));
+    log(jsonEncode(newSales));
 
     try {
       dio.Response response = await dioClient.post(

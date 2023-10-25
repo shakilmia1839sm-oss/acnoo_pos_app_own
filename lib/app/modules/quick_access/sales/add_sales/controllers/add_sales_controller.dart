@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:electronics_pos/app/data/business/parties/parties_model.dart'
     as partiesModel;
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
 import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
+import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
@@ -18,6 +21,21 @@ import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class AddSalesController extends GetxController {
+  final imagePickerController =
+      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
+  Rx<File?> image = Rx<File?>(null);
+
+  void pickImage(bool isCamera) async {
+    final tempImage = isCamera
+        ? await imagePickerController.cameraImage()
+        : await imagePickerController.galleryImage();
+
+    if (tempImage != null) {
+      image(tempImage);
+      update();
+    }
+  }
+
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final installmentDaysRepo = InstallmentDaysRepoSingleton.instance;
@@ -49,17 +67,15 @@ class AddSalesController extends GetxController {
   final TextEditingController partyListController = TextEditingController();
   final TextEditingController buyerNameController = TextEditingController();
   final TextEditingController buyerPhoneController = TextEditingController();
-
   final TextEditingController salesByController = TextEditingController();
   final TextEditingController installmentStartDate = TextEditingController();
-
   final TextEditingController receivedAmountController =
       TextEditingController();
   final TextEditingController discountInPercentController =
       TextEditingController();
-
   final TextEditingController discountInCashController =
       TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
 
   //Demo Sellers
   List<String> sellerNames = [
@@ -247,7 +263,9 @@ class AddSalesController extends GetxController {
       asyncFunction: () async {
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
-          partyID: selectedParty.value!.id!,
+          partyID: selectedParty.value?.id,
+          buyerName: buyerNameController.text,
+          buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
           saleDate: dateController.text,
           items: salesRepo.items,
@@ -261,6 +279,10 @@ class AddSalesController extends GetxController {
           dueAmount: dueAmount.value.toInt(),
           paymentTypeID: selectedPaymentType.value!.id,
           warehouseID: selectedWarehouse,
+          note: descriptionController.text.isEmpty
+              ? null
+              : descriptionController.text,
+          image: image.value,
         );
         if (result != null) {
           if (result['statusCode'] != 201) {
