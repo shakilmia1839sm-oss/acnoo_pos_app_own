@@ -721,85 +721,92 @@ class AddNewProductView extends StatelessWidget {
                               ),
 
                               //TODO:Fix this ui later
-                              Container(
-                                clipBehavior: Clip.antiAlias,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                      color: AcnooAppColors.kPrimary
-                                          .withOpacity(0.15),
-                                      strokeAlign:
-                                          BorderSide.strokeAlignOutside),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: ExpansionWidget(
-                                  titleBuilder: (animationValue, easeInValue,
-                                          isExpanded, toggleFunction) =>
-                                      InkWell(
-                                    onTap: () => toggleFunction(animated: true),
-                                    child: Container(
-                                      padding: REdgeInsets.symmetric(
-                                        horizontal: 16,
-                                        vertical: 8,
-                                      ),
-                                      width: double.maxFinite,
-                                      decoration: BoxDecoration(
+                              Visibility(
+                                visible: controller
+                                    .drawerSettings['Items Variation']![
+                                        'Variation']!
+                                    .value,
+                                child: Container(
+                                  clipBehavior: Clip.antiAlias,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
                                         color: AcnooAppColors.kPrimary
                                             .withOpacity(0.15),
-                                      ),
-                                      child: Text(
-                                        'Do you want to add variation for this product?',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.w500,
-                                          color: AcnooAppColors.kPrimary,
+                                        strokeAlign:
+                                            BorderSide.strokeAlignOutside),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: ExpansionWidget(
+                                    titleBuilder: (animationValue, easeInValue,
+                                            isExpanded, toggleFunction) =>
+                                        InkWell(
+                                      onTap: () =>
+                                          toggleFunction(animated: true),
+                                      child: Container(
+                                        padding: REdgeInsets.symmetric(
+                                          horizontal: 16,
+                                          vertical: 8,
+                                        ),
+                                        width: double.maxFinite,
+                                        decoration: BoxDecoration(
+                                          color: AcnooAppColors.kPrimary
+                                              .withOpacity(0.15),
+                                        ),
+                                        child: Text(
+                                          'Do you want to add variation for this product?',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w500,
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  content: Padding(
-                                    padding:
-                                        REdgeInsets.fromLTRB(16, 12, 16, 16),
-                                    child: Column(
-                                      children: [
-                                        //Title
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Variation Wise Stock',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 14.spMax,
-                                                fontWeight: FontWeight.w500,
+                                    content: Padding(
+                                      padding:
+                                          REdgeInsets.fromLTRB(16, 12, 16, 16),
+                                      child: Column(
+                                        children: [
+                                          //Title
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Variation Wise Stock',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 14.spMax,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
                                               ),
-                                            ),
-                                            InkWell(
-                                              onTap: () {
-                                                controller.addToList();
-                                              },
-                                              child: Icon(
-                                                Icons.add_circle_outline,
-                                                color: AcnooAppColors
-                                                    .kParagraphColor,
-                                              ),
-                                            )
-                                          ],
-                                        ).marginOnly(bottom: 14.h),
+                                              InkWell(
+                                                onTap: () {
+                                                  controller.addToList();
+                                                },
+                                                child: Icon(
+                                                  Icons.add_circle_outline,
+                                                  color: AcnooAppColors
+                                                      .kParagraphColor,
+                                                ),
+                                              )
+                                            ],
+                                          ).marginOnly(bottom: 14.h),
 
-                                        ...List.generate(
-                                          controller.dataList.length,
-                                          (index) => CustomVariationFields(
-                                            index: index,
-                                          ).marginOnly(bottom: 14),
-                                        )
-                                      ],
+                                          ...List.generate(
+                                            controller.dataList.length,
+                                            (index) => CustomVariationFields(
+                                              index: index,
+                                            ).marginOnly(bottom: 14),
+                                          )
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ).marginOnly(bottom: 20.h),
+                                ).marginOnly(bottom: 20.h),
+                              ),
 
                               //Brand & Model Name
                               Visibility(
