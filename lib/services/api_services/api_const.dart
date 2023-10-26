@@ -22,6 +22,7 @@ class AcnooAppApi {
   //Sales
   final String sale = "/sale";
   final String installmentDays = "/days";
+  final String installmentType = "/installment-type";
   final String paymentType = "/payment-type";
 
   //Purchase

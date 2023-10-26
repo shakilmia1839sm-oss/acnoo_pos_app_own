@@ -133,20 +133,23 @@ class _SalesRepository {
       "sale_date": saleDate,
       "items": newItems,
       "total_amount": totalAmount.toString(),
+      "discount": discount.toString(),
+      "discount_percent": discountInPercent.toString(),
       "paid_amount": paidAmount.toString(),
       "due_amount": dueAmount.toString(),
       "payment_type_id": paymentTypeID.toString(),
-      "discount": discount.toString(),
-      "discount_percent": discountInPercent.toString(),
-      "installment_type_id": installmentTypeID,
+
+      //Due Sales Related Fields
       "bank_name": bankName,
       "transactionid": transactionID,
       "payment_account_card": paymentAccountCard,
+
+      //Loan Related Fields
+      "installment_type_id": installmentTypeID,
       "due_payment_status": duePaymentStatus,
       "due_installment_date": dueInstallmentDate,
       "num_installment": (numberOfInstallments ?? 0).toString(),
       "installment_amount": (installmentAmount ?? 0).toString(),
-      // "installment_date": installmentStartDate,
       "days_id": days,
       "note": note,
       "image": imageBase64,

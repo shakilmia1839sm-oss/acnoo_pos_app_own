@@ -1797,100 +1797,112 @@ class AddSalesView extends StatelessWidget {
                                           ],
                                         ),
                                         RSizedBox(height: 16),
-                                        (controller.selectedinstallmentType
-                                                        .value?.name ==
-                                                    "Daily" ||
-                                                controller
-                                                        .selectedinstallmentType
-                                                        .value
-                                                        ?.name ==
-                                                    "Weekly")
-                                            ? RSizedBox(
-                                                height: 42,
-                                                child: ListView.builder(
-                                                  shrinkWrap: true,
-                                                  scrollDirection:
-                                                      Axis.horizontal,
-                                                  itemCount: controller
+                                        if (controller.selectedinstallmentType
+                                                    .value?.name ==
+                                                "Daily" ||
+                                            controller.selectedinstallmentType
+                                                    .value?.name ==
+                                                "Weekly")
+                                          RSizedBox(
+                                            height: 42,
+                                            child: ListView.builder(
+                                                shrinkWrap: true,
+                                                scrollDirection:
+                                                    Axis.horizontal,
+                                                itemCount: controller
+                                                    .installmentDaysRepo
+                                                    .installmentDays
+                                                    .length,
+                                                itemBuilder: (context, index) {
+                                                  final day = controller
                                                       .installmentDaysRepo
-                                                      .installmentDays
-                                                      .length,
-                                                  itemBuilder:
-                                                      (context, index) =>
-                                                          Padding(
+                                                      .installmentDays[index];
+                                                  return Padding(
                                                     padding: REdgeInsets.only(
                                                         right: 8),
-                                                    child: Container(
-                                                      height: 42.h,
-                                                      width: 42.h,
-                                                      alignment:
-                                                          Alignment.center,
-                                                      decoration: BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        color: AcnooAppColors
-                                                            .kPrimary,
+                                                    child: InkWell(
+                                                      onTap: () => controller
+                                                          .addInstallmentDays(
+                                                        day,
                                                       ),
-                                                      child: Text(
-                                                        "${controller.installmentDaysRepo.installmentDays[index].numericNum}\n${controller.installmentDaysRepo.installmentDays[index].shortName}",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: AcnooTextStyle
-                                                            .kSubtitleText
-                                                            .copyWith(
-                                                          fontFamily: 'Inter',
-                                                          fontSize: 14.sp,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: AcnooAppColors
-                                                              .kWhite,
+                                                      child: Container(
+                                                        height: 42.h,
+                                                        width: 42.h,
+                                                        alignment:
+                                                            Alignment.center,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: controller
+                                                                  .selectedDay
+                                                                  .contains(day)
+                                                              ? AcnooAppColors
+                                                                  .k09
+                                                              : AcnooAppColors
+                                                                  .kPrimary,
+                                                        ),
+                                                        child: Text(
+                                                          "${day.numericNum}\n${day.shortName}",
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: AcnooTextStyle
+                                                              .kSubtitleText
+                                                              .copyWith(
+                                                            fontFamily: 'Inter',
+                                                            fontSize: 14.sp,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            color:
+                                                                AcnooAppColors
+                                                                    .kWhite,
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
-                                                  ),
+                                                  );
+                                                }),
+                                          )
+                                        else
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Installment Date',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 14.sp,
                                                 ),
-                                              )
-                                            : Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    'Installment Date',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14.sp,
-                                                    ),
-                                                  ),
-                                                  AcnooDiscountChip(
-                                                    height: 37,
-                                                    width: 167,
-                                                    chipColor:
-                                                        Color(0xffE6E6E9),
-                                                    chipController: controller
-                                                        .installmentDate,
-                                                    readOnly: true,
-                                                    onTap: () => showDatePicker(
-                                                      context: context,
-                                                      initialDate:
-                                                          DateTime.now(),
-                                                      firstDate: DateTime(2000),
-                                                      lastDate: DateTime(2030),
-                                                    ).then(
-                                                      (value) => controller
+                                              ),
+                                              AcnooDiscountChip(
+                                                height: 37,
+                                                width: 167,
+                                                chipColor: Color(0xffE6E6E9),
+                                                chipController:
+                                                    controller.installmentDate,
+                                                readOnly: true,
+                                                onTap: () => showDatePicker(
+                                                  context: context,
+                                                  initialDate: DateTime.now(),
+                                                  firstDate: DateTime(2000),
+                                                  lastDate: DateTime(2030),
+                                                ).then(
+                                                  (value) => controller
                                                           .installmentDate
-                                                          .text = DateFormat(
-                                                              'dd MMM yyyy')
+                                                          .text =
+                                                      DateFormat('dd MMM yyyy')
                                                           .format(value!),
-                                                    ),
-                                                    prefixIcon: Icon(
-                                                      IconlyLight.calendar,
-                                                      color: AcnooAppColors.k03,
-                                                    ),
-                                                    hintText: 'Select Date',
-                                                  ),
-                                                ],
-                                              )
+                                                ),
+                                                prefixIcon: Icon(
+                                                  IconlyLight.calendar,
+                                                  color: AcnooAppColors.k03,
+                                                ),
+                                                hintText: 'Select Date',
+                                              ),
+                                            ],
+                                          )
                                       ],
                                     ),
                                   ),

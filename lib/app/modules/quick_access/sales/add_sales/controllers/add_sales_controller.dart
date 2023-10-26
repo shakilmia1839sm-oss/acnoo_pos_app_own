@@ -331,6 +331,7 @@ class AddSalesController extends GetxController {
     } else {
       selectedDay.add(day);
     }
+    update();
   }
 
   //--------Add Sales Function--------//
@@ -348,6 +349,22 @@ class AddSalesController extends GetxController {
       return;
     }
 
+    int? installmentTypeID;
+    int? numInstallment;
+    num? installmentAmount;
+    String? dueInstallmentDate;
+    List<Day>? daysID;
+    int? duePaymentStatus = dueAmount.value > 0 ? 1 : null;
+    print(dueAmount);
+
+    if (selectedPaymentType.value?.name == "Loan") {
+      installmentTypeID = selectedinstallmentType.value?.id;
+      numInstallment = int.tryParse(numberOfInstallmentController.text);
+      installmentAmount = num.tryParse(installmentAmountController.text);
+      duePaymentStatus = 2;
+      dueInstallmentDate = installmentStartDate.text;
+      daysID = selectedDay;
+    }
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await salesRepo.addSale(
@@ -364,10 +381,20 @@ class AddSalesController extends GetxController {
                 ? "0"
                 : discountInPercentController.text,
           ),
+          discount: discountAmount.value,
           paidAmount: paidAmount.value.toInt(),
           dueAmount: dueAmount.value.toInt(),
           paymentTypeID: selectedPaymentType.value!.id,
           warehouseID: selectedWarehouse,
+
+          //Loan Related Fields
+          installmentTypeID: installmentTypeID,
+          numberOfInstallments: numInstallment,
+          installmentAmount: installmentAmount,
+          daysID: daysID,
+          dueInstallmentDate: dueInstallmentDate,
+
+          duePaymentStatus: duePaymentStatus,
           note: descriptionController.text.isEmpty
               ? null
               : descriptionController.text,
