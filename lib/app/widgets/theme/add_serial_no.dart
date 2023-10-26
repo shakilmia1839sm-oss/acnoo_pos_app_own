@@ -37,21 +37,34 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
   List<String> tempSaleSerialNumbers = <String>[];
 
   bool handleAddSerialNumber(String value) {
+    bool fromPurchase = widget.previousSLNo != null;
+
     if (tempSerialNumbers.length < widget.maxLimit) {
       if (value.isNotEmpty) {
-        if (widget.previousSLNo != null || widget.previousSLNo!.isNotEmpty) {
+        if (fromPurchase) {
           if (!widget.previousSLNo!.contains(value.trim())) {
             tempSerialNumbers.add(value.trim());
+            setState(() {});
             return true;
           } else {
-            return false;
+            return false; // value is in previousSLNo, not added
+          }
+        } else {
+          if (!tempSerialNumbers.contains(value.toLowerCase().trim())) {
+            tempSerialNumbers.add(value.trim());
+            setState(() {});
+            return true;
+          } else {
+            return false; // value already exists, not added
           }
         }
+      } else {
+        return false; // value is empty, not added
       }
-      return false;
+    } else {
+      setState(() {});
+      return false; // reached max limit
     }
-    setState(() => tempSerialNumbers);
-    return false;
   }
 
   @override
