@@ -312,31 +312,26 @@ class AddItemsView extends StatelessWidget {
                                                           ? null
                                                           : controller
                                                               .saleSerialNumbers,
-                                                      maxLimit: (controller
-                                                                  .selectedProduct
-                                                                  .value
-                                                                  ?.quantity ??
-                                                              0) +
-                                                          (int.parse(
-                                                                controller
-                                                                        .quantityController
-                                                                        .text
-                                                                        .isEmpty
-                                                                    ? '0'
-                                                                    : controller
-                                                                        .quantityController
-                                                                        .text,
-                                                              ) +
-                                                              int.parse(
-                                                                controller
-                                                                        .freeQuantityController
-                                                                        .text
-                                                                        .isEmpty
-                                                                    ? '0'
-                                                                    : controller
-                                                                        .freeQuantityController
-                                                                        .text,
-                                                              )),
+                                                      maxLimit: (int.parse(
+                                                            controller
+                                                                    .quantityController
+                                                                    .text
+                                                                    .isEmpty
+                                                                ? '0'
+                                                                : controller
+                                                                    .quantityController
+                                                                    .text,
+                                                          ) +
+                                                          int.parse(
+                                                            controller
+                                                                    .freeQuantityController
+                                                                    .text
+                                                                    .isEmpty
+                                                                ? '0'
+                                                                : controller
+                                                                    .freeQuantityController
+                                                                    .text,
+                                                          )),
                                                       fromSales: !controller
                                                           .fromPurchase,
                                                     ),
