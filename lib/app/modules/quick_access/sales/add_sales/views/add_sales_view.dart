@@ -1900,14 +1900,8 @@ class AddSalesView extends StatelessWidget {
 
                         //Description & Image
                         Visibility(
-                          visible: controller
-                                  .drawerSettings['Transaction Header']![
-                                      'Description']!
-                                  .value ||
-                              controller
-                                  .drawerSettings['Transaction Header']![
-                                      'Image']!
-                                  .value,
+                          visible: controller.selectedPaymentType.value?.name ==
+                              'Cheque',
                           child: Padding(
                             padding: REdgeInsets.fromLTRB(24, 12, 24, 0),
                             child: Row(
