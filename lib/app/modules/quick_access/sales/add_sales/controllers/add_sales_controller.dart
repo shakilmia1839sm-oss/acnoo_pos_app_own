@@ -324,12 +324,23 @@ class AddSalesController extends GetxController {
 
   RxList<Day> selectedDay = <Day>[].obs;
 
-  void addInstallmentDays(Day day) {
+  void addInstallmentDays({required Day day, required String installmentType}) {
     bool alreadySelected = selectedDay.any((element) => element.id == day.id);
-    if (alreadySelected) {
-      selectedDay.removeWhere((element) => element.id == day.id);
+
+    if (installmentType == "Weekly") {
+      if (alreadySelected) {
+        selectedDay.removeWhere((element) => element.id == day.id);
+      } else {
+        // Clear the previously selected days before adding the new one
+        selectedDay.clear();
+        selectedDay.add(day);
+      }
     } else {
-      selectedDay.add(day);
+      if (alreadySelected) {
+        selectedDay.removeWhere((element) => element.id == day.id);
+      } else {
+        selectedDay.add(day);
+      }
     }
     update();
   }

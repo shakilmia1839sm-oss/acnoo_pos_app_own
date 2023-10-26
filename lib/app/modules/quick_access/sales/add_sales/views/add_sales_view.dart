@@ -1823,7 +1823,12 @@ class AddSalesView extends StatelessWidget {
                                                     child: InkWell(
                                                       onTap: () => controller
                                                           .addInstallmentDays(
-                                                        day,
+                                                        day: day,
+                                                        installmentType: controller
+                                                                .selectedinstallmentType
+                                                                .value
+                                                                ?.name ??
+                                                            "Daily",
                                                       ),
                                                       child: Container(
                                                         height: 42.h,
@@ -1864,45 +1869,7 @@ class AddSalesView extends StatelessWidget {
                                                 }),
                                           )
                                         else
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                'Installment Date',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 14.sp,
-                                                ),
-                                              ),
-                                              AcnooDiscountChip(
-                                                height: 37,
-                                                width: 167,
-                                                chipColor: Color(0xffE6E6E9),
-                                                chipController:
-                                                    controller.installmentDate,
-                                                readOnly: true,
-                                                onTap: () => showDatePicker(
-                                                  context: context,
-                                                  initialDate: DateTime.now(),
-                                                  firstDate: DateTime(2000),
-                                                  lastDate: DateTime(2030),
-                                                ).then(
-                                                  (value) => controller
-                                                          .installmentDate
-                                                          .text =
-                                                      DateFormat('dd MMM yyyy')
-                                                          .format(value!),
-                                                ),
-                                                prefixIcon: Icon(
-                                                  IconlyLight.calendar,
-                                                  color: AcnooAppColors.k03,
-                                                ),
-                                                hintText: 'Select Date',
-                                              ),
-                                            ],
-                                          )
+                                          SizedBox.shrink()
                                       ],
                                     ),
                                   ),
