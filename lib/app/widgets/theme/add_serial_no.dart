@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
 
 import '../constants.dart';
 
@@ -180,78 +181,108 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                         ),
                   RSizedBox(height: 6),
 
-                  //Serial Number Field
-                  Form(
-                    key: serialFormKey,
-                    child: TextFormField(
-                      controller: serialNumberController,
-                      enabled: !widget.fromSales,
-                      decoration: InputDecoration(
-                        contentPadding: REdgeInsets.fromLTRB(16, 8, 8, 8),
-                        hintText: 'Enter/Scan',
-                        suffixIcon: InkWell(
-                          onTap: () {
-                            if (serialFormKey.currentState!.validate()) {
-                              bool isAdded = handleAddSerialNumber(
-                                serialNumberController.text,
-                              );
+                  //Product Serial
+                  Row(
+                    children: [
+                      //Serial Number Field
+                      Expanded(
+                        flex: 10,
+                        child: Form(
+                          key: serialFormKey,
+                          child: TextFormField(
+                            controller: serialNumberController,
+                            enabled: !widget.fromSales,
+                            decoration: InputDecoration(
+                              contentPadding: REdgeInsets.fromLTRB(16, 8, 8, 8),
+                              hintText: 'Enter/Scan',
+                              suffixIcon: InkWell(
+                                onTap: () {
+                                  if (serialFormKey.currentState!.validate()) {
+                                    bool isAdded = handleAddSerialNumber(
+                                      serialNumberController.text,
+                                    );
 
-                              isAdded ? serialNumberController.clear() : null;
+                                    isAdded
+                                        ? serialNumberController.clear()
+                                        : null;
 
-                              setState(() {});
-                            }
-                          },
-                          child: Container(
-                            width: 65.w,
-                            margin: REdgeInsets.all(5),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: AcnooAppColors.kPrimary,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            child: Text(
-                              'Add',
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w500,
-                                color: AcnooAppColors.kWhite,
+                                    setState(() {});
+                                  }
+                                },
+                                child: Container(
+                                  width: 65.w,
+                                  margin: REdgeInsets.all(5),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: AcnooAppColors.kPrimary,
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  child: Text(
+                                    'Add',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w500,
+                                      color: AcnooAppColors.kWhite,
+                                    ),
+                                  ),
+                                ),
                               ),
+                            ),
+                            validator: (value) {
+                              bool alreadyAdded = false;
+
+                              if (widget.fromSales) {
+                                return "Cannot add serial no. from sales";
+                              }
+
+                              if (value == null || value.isEmpty) {
+                                return "Please Enter A Serial No";
+                              }
+
+                              for (String serial in [
+                                ...widget.previousSLNo ?? [],
+                                ...tempSerialNumbers
+                              ]) {
+                                if (serial.toLowerCase().trim() ==
+                                    value.toLowerCase().trim()) {
+                                  alreadyAdded = true;
+                                  break;
+                                }
+                              }
+
+                              if (alreadyAdded) {
+                                return "Serial No. exists";
+                              } else if (tempSerialNumbers.length >=
+                                  widget.maxLimit) {
+                                return "Maximum number reached";
+                              }
+
+                              return null;
+                            },
+                          ),
+                        ),
+                      ),
+                      RSizedBox.horizontal(8),
+
+                      //Serial Number Scanner
+                      Flexible(
+                        flex: 2,
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AcnooAppColors.kPrimary.withOpacity(0.25),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Icon(
+                              IconlyBold.scan,
+                              color: AcnooAppColors.kPrimary,
                             ),
                           ),
                         ),
                       ),
-                      validator: (value) {
-                        bool alreadyAdded = false;
-
-                        if (widget.fromSales) {
-                          return "Cannot add serial no. from sales";
-                        }
-
-                        if (value == null || value.isEmpty) {
-                          return "Please Enter A Serial No";
-                        }
-
-                        for (String serial in [
-                          ...widget.previousSLNo ?? [],
-                          ...tempSerialNumbers
-                        ]) {
-                          if (serial.toLowerCase().trim() ==
-                              value.toLowerCase().trim()) {
-                            alreadyAdded = true;
-                            break;
-                          }
-                        }
-
-                        if (alreadyAdded) {
-                          return "Serial No. exists";
-                        } else if (tempSerialNumbers.length >=
-                            widget.maxLimit) {
-                          return "Maximum number reached";
-                        }
-
-                        return null;
-                      },
-                    ),
+                    ],
                   ),
                   RSizedBox(height: 20),
 
