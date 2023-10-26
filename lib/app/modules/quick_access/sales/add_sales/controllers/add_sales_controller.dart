@@ -89,14 +89,6 @@ class AddSalesController extends GetxController {
   //if Received
   RxBool isReceived = false.obs;
 
-  List<String> paymentType = [
-    "Cash",
-    "Loan",
-    "Mobile Banking ",
-    "Bank",
-    "Cheque",
-  ];
-
   List<String> installmentFrequencies = [
     'Daily',
     'Weekly',
