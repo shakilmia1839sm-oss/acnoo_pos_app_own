@@ -1100,82 +1100,11 @@ class AddSalesView extends StatelessWidget {
                                                       ),
                                                       Row(
                                                         children: [
-                                                          //TODO:Fix this dropdown later
-                                                          DropdownButtonHideUnderline(
-                                                            child:
-                                                                DropdownButton2(
-                                                              style: AcnooTextStyle
-                                                                  .kSubtitleText
-                                                                  .copyWith(
-                                                                fontSize: 12.sp,
-                                                                color:
-                                                                    AcnooAppColors
-                                                                        .k03,
-                                                              ),
-                                                              customButton:
-                                                                  Container(
-                                                                height: 35.h,
-                                                                width: 84.w,
-                                                                padding:
-                                                                    REdgeInsets
-                                                                        .symmetric(
-                                                                  horizontal: 4,
-                                                                ),
-                                                                alignment:
-                                                                    Alignment
-                                                                        .center,
-                                                                decoration:
-                                                                    ShapeDecoration(
-                                                                  shape:
-                                                                      RoundedRectangleBorder(
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            6.r),
-                                                                    side:
-                                                                        BorderSide(
-                                                                      color: AcnooAppColors
-                                                                          .k03,
-                                                                      width:
-                                                                          1.5.w,
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                child: Row(
-                                                                  mainAxisAlignment:
-                                                                      MainAxisAlignment
-                                                                          .spaceBetween,
-                                                                  children: [
-                                                                    Text(
-                                                                      'None',
-                                                                      style: AcnooTextStyle
-                                                                          .kSubtitleText
-                                                                          .copyWith(
-                                                                        fontSize:
-                                                                            14.sp,
-                                                                      ),
-                                                                    ),
-                                                                    Icon(
-                                                                      UniconsLine
-                                                                          .angle_down,
-                                                                      color: AcnooAppColors
-                                                                          .k03,
-                                                                    )
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              items:
-                                                                  List.generate(
-                                                                5,
-                                                                (index) =>
-                                                                    DropdownMenuItem(
-                                                                  child: Text(
-                                                                      'data $index'),
-                                                                  value: index,
-                                                                ),
-                                                              ),
-                                                              onChanged:
-                                                                  (value) {},
-                                                            ),
+                                                          AcnooDiscountChip(
+                                                            height: 35,
+                                                            chipColor:
+                                                                AcnooAppColors
+                                                                    .k03,
                                                           ),
                                                           RSizedBox(width: 10),
                                                           AcnooDiscountChip(
