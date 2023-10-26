@@ -33,22 +33,26 @@ class StockTab extends StatelessWidget {
                   decoration: InputDecoration(
                     labelText: 'Quantity*',
                     hintText: 'Enter Quantity',
-                    suffixIcon: IconButton(
-                      onPressed: () => Get.dialog(
-                        QtySerialPopup(
-                          productName: controller.productNameController.text,
-                          serialNumbers: controller.serialNumbers,
-                          maxLimit: int.parse(
-                                  controller.productQtyController.text.isEmpty
-                                      ? '0'
-                                      : controller.productQtyController.text) +
-                              int.parse(
-                                  controller.freeQtyController.text.isEmpty
-                                      ? '0'
-                                      : controller.freeQtyController.text),
+                    suffixIcon: Visibility(
+                      visible: controller
+                          .drawerSettings['Items Stock']!['Serial No']!.value,
+                      child: IconButton(
+                        onPressed: () => Get.dialog(
+                          QtySerialPopup(
+                            productName: controller.productNameController.text,
+                            serialNumbers: controller.serialNumbers,
+                            maxLimit: int.parse(controller
+                                        .productQtyController.text.isEmpty
+                                    ? '0'
+                                    : controller.productQtyController.text) +
+                                int.parse(
+                                    controller.freeQtyController.text.isEmpty
+                                        ? '0'
+                                        : controller.freeQtyController.text),
+                          ),
                         ),
+                        icon: Icon(FeatherIcons.list),
                       ),
-                      icon: Icon(FeatherIcons.list),
                     ),
                   ),
                 ),

@@ -151,6 +151,7 @@ class AddNewProductController extends GetxController
     },
     'Items Stock': {
       "Quantity": true.obs,
+      "Serial No": true.obs,
       "Free Items Qty": false.obs,
       "Product Units": false.obs,
       "Warehouse": false.obs,
