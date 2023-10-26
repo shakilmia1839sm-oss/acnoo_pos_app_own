@@ -806,6 +806,16 @@ class AddSalesView extends StatelessWidget {
                                         })!
                                         .then(
                                       (value) {
+                                        controller.calculateDueAmount(
+                                          double.parse(controller
+                                                  .receivedAmountController
+                                                  .text
+                                                  .isEmpty
+                                              ? "0"
+                                              : controller
+                                                  .receivedAmountController
+                                                  .text),
+                                        );
                                         controller.update();
                                       },
                                     ),
@@ -1311,22 +1321,24 @@ class AddSalesView extends StatelessWidget {
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
-                                                          color: Color(
-                                                              0xff1a1a1a)),
+                                                    color: Color(0xff1a1a1a),
+                                                  ),
                                                 ),
                                               ),
                                               Expanded(
-                                                child: Obx(() => Text(
-                                                      '\$${controller.dueAmount.value}',
-                                                      textAlign: TextAlign.end,
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 14.spMax,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    )),
+                                                child: Obx(
+                                                  () => Text(
+                                                    '\$${controller.dueAmount.value}',
+                                                    textAlign: TextAlign.end,
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14.spMax,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ),
                                               )
                                             ],
                                           ),
@@ -1462,7 +1474,7 @@ class AddSalesView extends StatelessWidget {
                                         ),
                                       ),
                                       Text(
-                                        '\$4000.00',
+                                        '\$${controller.dueAmount.value}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           fontSize: 14.sp,
@@ -1496,14 +1508,33 @@ class AddSalesView extends StatelessWidget {
                                             Row(
                                               children: [
                                                 AcnooDiscountChip(
+                                                  chipController: controller
+                                                      .interestInPercentController,
                                                   height: 37,
                                                   width: 102,
+                                                  onChanged: (value) {
+                                                    controller
+                                                        .handleInterestField(
+                                                      loanAmount: controller
+                                                          .dueAmount.value,
+                                                    );
+                                                  },
                                                 ),
                                                 RSizedBox(width: 12),
                                                 AcnooDiscountChip(
+                                                  chipController: controller
+                                                      .interestInCashController,
                                                   height: 37,
                                                   width: 102,
                                                   chipUnit: '\$',
+                                                  onChanged: (value) {
+                                                    controller
+                                                        .handleInterestField(
+                                                      loanAmount: controller
+                                                          .dueAmount.value,
+                                                      isPercent: false,
+                                                    );
+                                                  },
                                                 ),
                                               ],
                                             ),
@@ -1529,13 +1560,15 @@ class AddSalesView extends StatelessWidget {
                                                 fontWeight: FontWeight.w600,
                                               ),
                                             ),
-                                            Text(
-                                              '\$4400',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 20.sp,
-                                                fontWeight: FontWeight.w500,
+                                            Obx(
+                                              () => Text(
+                                                '\$${controller.dueAmount.value + controller.interestAmount.value}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 20.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
                                               ),
                                             )
                                           ],
@@ -1594,9 +1627,22 @@ class AddSalesView extends StatelessWidget {
                                                   ),
                                                   RSizedBox(height: 8),
                                                   AcnooDiscountChip(
+                                                    chipController: controller
+                                                        .numberOfInstallmentController,
                                                     height: 37,
                                                     width: 168,
                                                     chipUnit: 'No.',
+                                                    onChanged: (value) {
+                                                      controller
+                                                          .calculateInstallment(
+                                                        totalLoanAmount: controller
+                                                                .dueAmount
+                                                                .value +
+                                                            controller
+                                                                .interestAmount
+                                                                .value,
+                                                      );
+                                                    },
                                                   ),
                                                 ],
                                               ),
@@ -1627,9 +1673,22 @@ class AddSalesView extends StatelessWidget {
                                               ),
                                               RSizedBox(height: 8),
                                               AcnooDiscountChip(
+                                                chipController: controller
+                                                    .installmentAmountController,
                                                 height: 37,
                                                 width: 168,
                                                 chipUnit: 'Amount',
+                                                onChanged: (value) {
+                                                  controller
+                                                      .calculateInstallment(
+                                                    totalLoanAmount: controller
+                                                            .dueAmount.value +
+                                                        controller
+                                                            .interestAmount
+                                                            .value,
+                                                    countInstallment: false,
+                                                  );
+                                                },
                                               ),
                                             ],
                                           ),
@@ -1697,11 +1756,11 @@ class AddSalesView extends StatelessWidget {
                                                 child: Row(
                                                   children: [
                                                     Obx(
-                                                      () => Text(
-                                                        controller
-                                                            .selectedinstallmentFrequency
-                                                            .value,
-                                                      ),
+                                                      () => Text(controller
+                                                              .selectedinstallmentType
+                                                              .value
+                                                              ?.name ??
+                                                          ''),
                                                     ),
                                                     Icon(
                                                       UniconsLine.angle_down,
@@ -1715,86 +1774,123 @@ class AddSalesView extends StatelessWidget {
                                                   DropdownStyleData(
                                                       width: 110.w),
                                               value: controller
-                                                  .selectedinstallmentFrequency
+                                                  .selectedinstallmentType
                                                   .value,
                                               items: controller
-                                                  .installmentFrequencies
+                                                  .installmentTypeRepo
+                                                  .installmentType
                                                   .map(
                                                     (e) => DropdownMenuItem(
-                                                      child: Text(e),
+                                                      child: Text(e.name),
                                                       value: e,
                                                     ),
                                                   )
                                                   .toList(),
                                               onChanged: (value) {
                                                 controller
-                                                    .selectedinstallmentFrequency
-                                                    .value = value!;
+                                                    .selectedinstallmentType(
+                                                        value);
+
                                                 controller.update();
                                               },
                                             ),
                                           ],
                                         ),
                                         RSizedBox(height: 16),
-                                        SingleChildScrollView(
-                                          scrollDirection: Axis.horizontal,
-                                          child: Row(
-                                            children: List.generate(
-                                              controller.selectedinstallmentFrequency
-                                                          .value ==
-                                                      'Weekly'
-                                                  ? controller.weekday.length
-                                                  : controller.months.length,
-                                              (index) => Padding(
-                                                padding: REdgeInsets.only(
-                                                  top: 8,
-                                                  right: controller
-                                                              .selectedinstallmentFrequency
-                                                              .value ==
-                                                          'Weekly'
-                                                      ? (index + 1 ==
-                                                              controller.weekday
-                                                                  .length
-                                                          ? 0
-                                                          : 8)
-                                                      : (index + 1 ==
-                                                              controller
-                                                                  .months.length
-                                                          ? 0
-                                                          : 8),
-                                                ),
-                                                child: Container(
-                                                  height: 42.h,
-                                                  width: 42.h,
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color:
-                                                        AcnooAppColors.kPrimary,
-                                                  ),
-                                                  child: Text(
-                                                    controller.selectedinstallmentFrequency
-                                                                .value ==
-                                                            'Weekly'
-                                                        ? "${controller.weekday.keys.toList()[index]}\n${controller.weekday.values.toList()[index]}"
-                                                        : "${controller.months.keys.toList()[index]}\n${controller.months.values.toList()[index]}",
-                                                    textAlign: TextAlign.center,
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontFamily: 'Inter',
-                                                      fontSize: 14.sp,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color:
-                                                          AcnooAppColors.kWhite,
+                                        (controller.selectedinstallmentType
+                                                        .value?.name ==
+                                                    "Daily" ||
+                                                controller
+                                                        .selectedinstallmentType
+                                                        .value
+                                                        ?.name ==
+                                                    "Weekly")
+                                            ? RSizedBox(
+                                                height: 42,
+                                                child: ListView.builder(
+                                                  shrinkWrap: true,
+                                                  scrollDirection:
+                                                      Axis.horizontal,
+                                                  itemCount: controller
+                                                      .installmentDaysRepo
+                                                      .installmentDays
+                                                      .length,
+                                                  itemBuilder:
+                                                      (context, index) =>
+                                                          Padding(
+                                                    padding: REdgeInsets.only(
+                                                        right: 8),
+                                                    child: Container(
+                                                      height: 42.h,
+                                                      width: 42.h,
+                                                      alignment:
+                                                          Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        color: AcnooAppColors
+                                                            .kPrimary,
+                                                      ),
+                                                      child: Text(
+                                                        "${controller.installmentDaysRepo.installmentDays[index].numericNum}\n${controller.installmentDaysRepo.installmentDays[index].shortName}",
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                          fontFamily: 'Inter',
+                                                          fontSize: 14.sp,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: AcnooAppColors
+                                                              .kWhite,
+                                                        ),
+                                                      ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
+                                              )
+                                            : Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    'Installment Date',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14.sp,
+                                                    ),
+                                                  ),
+                                                  AcnooDiscountChip(
+                                                    height: 37,
+                                                    width: 167,
+                                                    chipColor:
+                                                        Color(0xffE6E6E9),
+                                                    chipController: controller
+                                                        .installmentDate,
+                                                    readOnly: true,
+                                                    onTap: () => showDatePicker(
+                                                      context: context,
+                                                      initialDate:
+                                                          DateTime.now(),
+                                                      firstDate: DateTime(2000),
+                                                      lastDate: DateTime(2030),
+                                                    ).then(
+                                                      (value) => controller
+                                                          .installmentDate
+                                                          .text = DateFormat(
+                                                              'dd MMM yyyy')
+                                                          .format(value!),
+                                                    ),
+                                                    prefixIcon: Icon(
+                                                      IconlyLight.calendar,
+                                                      color: AcnooAppColors.k03,
+                                                    ),
+                                                    hintText: 'Select Date',
+                                                  ),
+                                                ],
+                                              )
                                       ],
                                     ),
                                   ),

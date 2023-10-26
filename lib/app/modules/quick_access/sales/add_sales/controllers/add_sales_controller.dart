@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:electronics_pos/app/data/business/parties/parties_model.dart'
     as partiesModel;
+import 'package:electronics_pos/app/data/business/sales/installment_days/days_model.dart';
+import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_model.dart';
+import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_repo.dart';
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
 import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
 import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
@@ -39,6 +42,7 @@ class AddSalesController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final installmentDaysRepo = InstallmentDaysRepoSingleton.instance;
+  final installmentTypeRepo = InstallmentTypeRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
@@ -50,7 +54,8 @@ class AddSalesController extends GetxController {
     isLoading(true);
     bool complete = await partiesRepo.getPartiesList() &&
         await installmentDaysRepo.getInstallmentDays() &&
-        await paymentTypeRepo.getPaymentTypes();
+        await paymentTypeRepo.getPaymentTypes() &&
+        await installmentTypeRepo.getInstallmentType();
     complete ? isLoading(false) : isLoading(true);
   }
 
@@ -68,13 +73,28 @@ class AddSalesController extends GetxController {
   final TextEditingController buyerNameController = TextEditingController();
   final TextEditingController buyerPhoneController = TextEditingController();
   final TextEditingController salesByController = TextEditingController();
+
+  final TextEditingController installmentDate = TextEditingController();
+  final TextEditingController interestInPercentController =
+      TextEditingController();
+  final TextEditingController interestInCashController =
+      TextEditingController();
+
+  final TextEditingController numberOfInstallmentController =
+      TextEditingController();
+
+  final TextEditingController installmentAmountController =
+      TextEditingController();
+
   final TextEditingController installmentStartDate = TextEditingController();
+
   final TextEditingController receivedAmountController =
       TextEditingController();
   final TextEditingController discountInPercentController =
       TextEditingController();
   final TextEditingController discountInCashController =
       TextEditingController();
+
   final TextEditingController descriptionController = TextEditingController();
 
   //Demo Sellers
@@ -88,37 +108,6 @@ class AddSalesController extends GetxController {
 
   //if Received
   RxBool isReceived = false.obs;
-
-  List<String> installmentFrequencies = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-  ];
-
-  Map<int, String> weekday = {
-    1: 'Sun',
-    2: 'Mon',
-    3: 'Tue',
-    4: 'Wed',
-    5: 'Thu',
-    6: 'Fri',
-    7: 'Sat',
-  };
-  Map<int, String> months = {
-    1: 'Jan',
-    2: 'Feb',
-    3: 'Mar',
-    4: 'Apr',
-    5: 'May',
-    6: 'Jun',
-    7: 'Jul',
-    8: 'Aug',
-    9: 'Sep',
-    10: 'Oct',
-    11: 'Nov',
-    12: 'Dec',
-  };
 
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
@@ -164,7 +153,7 @@ class AddSalesController extends GetxController {
   RxString selectedSalesMode = ''.obs;
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
 
-  RxString selectedinstallmentFrequency = ''.obs;
+  Rx<InstallmentType?> selectedinstallmentType = Rx<InstallmentType?>(null);
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   int? selectedWarehouse;
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
@@ -237,6 +226,114 @@ class AddSalesController extends GetxController {
     dueAmount(tmpDueAmount);
   }
 
+  //--------Selected Loan Options--------//
+  RxDouble interestAmount = RxDouble(0.00);
+  void handleInterestField({
+    required double loanAmount,
+    bool isPercent = true,
+  }) {
+    if (isPercent) {
+      double cashInterest = double.parse(
+        interestInPercentController.text.isEmpty
+            ? "0"
+            : interestInPercentController.text,
+      );
+      if (cashInterest > 100) {
+        interestInPercentController.clear();
+        interestInCashController.clear();
+        showScaffoldToast(
+          context: Get.context!,
+          message: "Enter a valid interest percentage",
+        );
+      } else {
+        double interestInCash = (cashInterest * loanAmount) / 100;
+
+        interestInCashController.text = interestInCash.toString();
+        interestAmount(interestInCash);
+      }
+    } else {
+      double percentInterest = double.parse(
+        interestInCashController.text.isEmpty
+            ? "0"
+            : interestInCashController.text,
+      );
+
+      if (percentInterest > loanAmount) {
+        interestInPercentController.clear();
+        interestInCashController.clear();
+        showScaffoldToast(
+          context: Get.context!,
+          message: "Enter a valid interest",
+        );
+      } else {
+        double interestInPercent = (percentInterest / loanAmount) * 100;
+
+        interestInPercentController.text = interestInPercent.toString();
+        interestAmount(interestInPercent);
+      }
+    }
+  }
+
+  void calculateInstallment({
+    required double totalLoanAmount,
+    bool countInstallment = true,
+  }) {
+    double installmentAmount;
+    TextEditingController targetController;
+    String errorMessage;
+
+    if (countInstallment) {
+      targetController = numberOfInstallmentController;
+      errorMessage = "Enter a valid installment";
+    } else {
+      targetController = installmentAmountController;
+      errorMessage = "Enter a valid installment amount";
+    }
+
+    try {
+      installmentAmount = double.parse(targetController.text);
+    } catch (e) {
+      // Handle the case where the input cannot be parsed as a double
+      numberOfInstallmentController.clear();
+      installmentAmountController.clear();
+      showScaffoldToast(
+        context: Get.context!,
+        message: errorMessage,
+      );
+      return;
+    }
+
+    if (installmentAmount <= 0 || installmentAmount > totalLoanAmount) {
+      numberOfInstallmentController.clear();
+      installmentAmountController.clear();
+      showScaffoldToast(
+        context: Get.context!,
+        message: errorMessage,
+      );
+      return;
+    }
+
+    if (!countInstallment) {
+      double numOfInstallment = (totalLoanAmount / installmentAmount);
+      numberOfInstallmentController.text = (numOfInstallment.ceil()).toString();
+    } else {
+      double installmentInCash = (totalLoanAmount / installmentAmount);
+      installmentAmountController.text = installmentInCash.toStringAsFixed(2);
+    }
+  }
+
+  RxList<Day> selectedDay = <Day>[].obs;
+
+  void addInstallmentDays(Day day) {
+    bool alreadySelected = selectedDay.any((element) => element.id == day.id);
+    if (alreadySelected) {
+      selectedDay.removeWhere((element) => element.id == day.id);
+    } else {
+      selectedDay.add(day);
+    }
+  }
+
+  //--------Add Sales Function--------//
   Future<void> handleAddingSales({
     Widget? loadingWidget,
     required Widget statusWidget,
@@ -301,10 +398,10 @@ class AddSalesController extends GetxController {
   void onInit() async {
     super.onInit();
     selectedSalesMode.value = salesMode.first;
-    selectedinstallmentFrequency.value = installmentFrequencies.first;
     selectedProducts(salesRepo.items);
     await getAPIData().then((value) {
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
+      selectedinstallmentType(installmentTypeRepo.installmentType.first);
       getCustomerList();
       update();
     });
