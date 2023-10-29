@@ -1,4 +1,4 @@
-package com.acnoo.electronics_pos
+package com.acnoo.acnoo_pos
 
 import io.flutter.embedding.android.FlutterActivity
 

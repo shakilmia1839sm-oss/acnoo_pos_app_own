@@ -19,7 +19,7 @@ void main() async {
       builder: (context, child) => ThemeProvider(
         initTheme: AcnooTheme.lightTheme,
         builder: (p0, theme) => GetMaterialApp(
-          title: "Electronic POS",
+          title: "Acnoo POS",
           initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
           themeMode: ThemeMode.light,
