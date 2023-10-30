@@ -87,13 +87,13 @@ class PartyDetailsView extends StatelessWidget {
                         child: Column(
                           children: [
                             Text(
-                              "${controller.party.name} (${controller.getPartyType()})",
+                              "${controller.party.name}",
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 17.sp,
                               ),
                             ),
                             Text(
-                              controller.party.phone ?? '',
+                              "(${controller.getPartyType()})",
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 13.spMax,
                                   color: AcnooAppColors.k03),
