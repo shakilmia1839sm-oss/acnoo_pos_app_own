@@ -20,17 +20,20 @@ class ProductListView extends StatelessWidget {
           title: Text('Product List'),
           actions: [
             PopupMenuButton(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4)),
-                itemBuilder: (context) => controller.popupMenuOptions.entries
-                    .map((e) => PopupMenuItem(
-                          child: Text(e.key),
-                          onTap: () => Future.delayed(
-                            Duration.zero,
-                            () => Get.toNamed(e.value),
-                          ),
-                        ))
-                    .toList())
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4)),
+              itemBuilder: (context) => controller.popupMenuOptions.entries
+                  .map(
+                    (e) => PopupMenuItem(
+                      child: Text(e.key),
+                      onTap: () => Future.delayed(
+                        Duration.zero,
+                        () => Get.toNamed(e.value),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            )
           ],
         ),
 
@@ -45,7 +48,8 @@ class ProductListView extends StatelessWidget {
             )!
                 .then(
               (value) {
-                controller.handleGroupingProducts();
+                controller.getProductCategories();
+                controller.handleTabController();
                 controller.update();
               },
             ),
@@ -71,14 +75,6 @@ class ProductListView extends StatelessWidget {
                         labelColor: AcnooAppColors.kPrimary,
                         unselectedLabelColor: AcnooAppColors.k03,
                         indicatorColor: Color(0xFF577EF1),
-                        onTap: (value) {
-                          // controller.searchResults.clear();
-
-                          // controller.handleSearch(
-                          //     query: controller.searchController.text,
-                          //     productList: controller.currentList);
-                          // controller.update();
-                        },
                         tabs: List.generate(
                           controller.productCategory.length,
                           (index) => Tab(
