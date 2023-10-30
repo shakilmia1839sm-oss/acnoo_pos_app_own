@@ -33,8 +33,9 @@ class AddNewProductView extends StatelessWidget {
             Row(
               children: [
                 Visibility(
-                  visible: controller.productImages.isEmpty &&
-                      !controller.isEditMode,
+                  visible: controller.isEditMode
+                      ? controller.oldImages.isEmpty
+                      : controller.productImages.isEmpty,
                   child: IconButton(
                     onPressed: () => Get.dialog(
                       AcnooImagePickerPopup(
@@ -72,14 +73,23 @@ class AddNewProductView extends StatelessWidget {
           child: TextButton(
             onPressed: () {
               if (controller.formKey.currentState!.validate()) {
-                controller.handleAddProduct(
-                  loadingWidget: Center(
-                    child: LoadingAnimationWidget.inkDrop(
-                      color: AcnooAppColors.kPrimary,
-                      size: 50,
-                    ),
-                  ),
-                );
+                controller.isEditMode
+                    ? controller.handleEditing(
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
+                          ),
+                        ),
+                      )
+                    : controller.handleAddProduct(
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
+                          ),
+                        ),
+                      );
               }
               controller.update();
               // print(controller.dataList.length);
@@ -108,7 +118,10 @@ class AddNewProductView extends StatelessWidget {
                       children: [
                         //Product Images
                         Visibility(
-                          visible: controller.productImages.isNotEmpty,
+                          visible: controller.isEditMode
+                              ? controller.oldImages.isNotEmpty ||
+                                  controller.productImages.isNotEmpty
+                              : controller.productImages.isNotEmpty,
                           child: SingleChildScrollView(
                             padding: REdgeInsets.all(24),
                             reverse: true,
@@ -117,18 +130,41 @@ class AddNewProductView extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 ...List.generate(
-                                  controller.productImages.length,
-                                  (index) => Padding(
+                                    controller.isEditMode
+                                        ? (controller.oldImages.length +
+                                            controller.productImages.length)
+                                        : controller.productImages.length,
+                                    (index) {
+                                  List images = [];
+                                  if (controller.isEditMode) {
+                                    images.addAll(controller.oldImages);
+                                    images.addAll(controller.productImages);
+                                  } else {
+                                    images.addAll(controller.productImages);
+                                  }
+                                  final image = images[index];
+
+                                  return Padding(
                                     padding: REdgeInsets.only(right: 12),
                                     child: Container(
                                       height: 64.h,
                                       width: 64.h,
                                       alignment: Alignment.topRight,
                                       decoration: BoxDecoration(
-                                        image: DecorationImage(
-                                            fit: BoxFit.cover,
-                                            image: FileImage(controller
-                                                .productImages[index]!)),
+                                        image: image.runtimeType == String
+                                            ? DecorationImage(
+                                                image: NetworkImage(
+                                                  controller.apiConf
+                                                          .imageBaseUrl +
+                                                      image,
+                                                ),
+                                                fit: BoxFit.cover,
+                                              )
+                                            : DecorationImage(
+                                                fit: BoxFit.cover,
+                                                image:
+                                                    FileImage(images[index]!),
+                                              ),
                                         borderRadius: BorderRadius.circular(5),
                                         border: Border.all(
                                             color: AcnooAppColors.kPrimary
@@ -141,8 +177,14 @@ class AddNewProductView extends StatelessWidget {
                                                 'Are you sure you want to delete this photo?',
                                             onCancel: () => Get.close(1),
                                             onYes: () {
-                                              controller.productImages
-                                                  .removeAt(index);
+                                              if (image.runtimeType == String) {
+                                                controller.oldImages
+                                                    .remove(image);
+                                              } else {
+                                                controller.productImages
+                                                    .remove(image);
+                                              }
+
                                               controller.update();
                                               Get.close(1);
                                             },
@@ -155,8 +197,8 @@ class AddNewProductView extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ).reversed,
+                                  );
+                                }),
 
                                 //Add Image Button
                                 InkWell(

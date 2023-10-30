@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
+import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -18,6 +19,7 @@ import '../../../../../shared_controller/image_picker_controller.dart';
 
 class AddNewProductController extends GetxController
     with GetTickerProviderStateMixin {
+  final apiConf = AcnooAppApi();
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   void addToList() {
@@ -45,7 +47,7 @@ class AddNewProductController extends GetxController
 
   bool isEditMode = false;
   Product? editProductValue;
-
+  RxList<String> oldImages = <String>[].obs;
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
       // If in edit mode, try to get the value associated with the key
@@ -61,16 +63,22 @@ class AddNewProductController extends GetxController
         articleCodeController.text = editProductValue?.skuCode ?? '';
         selectedBrand = editProductValue?.brandId;
 
+        if (editProductValue?.image != null) {
+          for (var image in editProductValue!.image!) {
+            oldImages.add(image);
+          }
+        }
+
         //Product Stock Info
         productQtyController.text = editProductValue?.quantity.toString() ?? '';
         freeQtyController.text =
             editProductValue?.freeQuantity.toString() ?? '';
+        lowStockController.text =
+            editProductValue?.lowQuantity.toString() ?? '';
         serialNumbers = editProductValue?.serialNo ?? [];
-        // selectedUnit = editProductValue?.unitId;
-        print(editProductValue?.unitId);
+        selectedUnit = editProductValue?.unitId;
+
         selectedWarehouse = editProductValue?.warehouseId;
-        // lowStockController.text =
-        //     editProductValue?.lowQuantity.toString() ?? '';
 
         //Product Pricing Info
         purchasePriceController.text =
@@ -271,7 +279,6 @@ class AddNewProductController extends GetxController
           pModelID: modelNameController.text,
           unitID: selectedUnit?.toString(),
           warehouseID: selectedWarehouse?.toString(),
-          // ignore: invalid_use_of_protected_member
           serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
           skuCode: articleCodeController.text,
           quantity: productQtyController.text,
@@ -306,6 +313,62 @@ class AddNewProductController extends GetxController
     );
   }
 
+  Future<void> handleEditing({Widget? loadingWidget}) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection!',
+      );
+      return;
+    }
+    await Get.showOverlay(
+      asyncFunction: () async {
+        print('inage: ${oldImages.toString()}');
+        Map<String, dynamic>? result = await productRepo.editProduct(
+          productID: editProductValue!.id!,
+          productName: productNameController.text,
+          productCategoryID: selectedCategory!.toString(),
+          brandID: selectedBrand?.toString(),
+          pModelID: modelNameController.text,
+          unitID: selectedUnit?.toString(),
+          warehouseID: selectedWarehouse?.toString(),
+          serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
+          skuCode: articleCodeController.text,
+          quantity: productQtyController.text,
+          freeQuantity: freeQtyController.text,
+          lowQuantity: lowStockController.text,
+          purchasePrice: purchasePriceController.text,
+          salePrice: salesPriceController.text,
+          dealerPrice: dealerPriceController.text,
+          wholesalePrice: wholeSalePriceController.text,
+          discountType: selectedDiscountType,
+          discount: discountSalesPriceController.text,
+          warranty: selectedWarranty,
+          manufacturer: manufactureController.text,
+          capacity: productCapacityController.text,
+          variations: dataList,
+          // ignore: invalid_use_of_protected_member
+          images: productImages.value,
+          oldImages: oldImages,
+        );
+
+        if (result != null) {
+          if (result['statusCode'] != 426) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result['message']?['message'] ?? 'Something went wrong',
+            );
+          } else {
+            await productRepo.updateProductList().then((value) => Get.back());
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
+  }
+
   @override
   void onInit() async {
     tabController = TabController(length: 2, vsync: this);
@@ -313,15 +376,15 @@ class AddNewProductController extends GetxController
     selectedBarcodeScannerType.value = barcodeScannerType.first;
 
     isEditMode = Get.arguments['isEditMode'] ?? false;
+    checkIfEditMode(isEditMode).then((value) => update());
 
-    await fetchRepoData();
+    await fetchRepoData().then((value) => update());
 
     super.onInit();
   }
 
   @override
-  void onReady() async {
-    await checkIfEditMode(isEditMode).then((value) => update());
+  void onReady() {
     super.onReady();
   }
 }
