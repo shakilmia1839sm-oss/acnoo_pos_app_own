@@ -25,6 +25,9 @@ class PartyDetailsView extends StatelessWidget {
                   await Get.toNamed('/add-parties', arguments: {
                 "isEditMode": true,
                 "editPartyValue": controller.party,
+              })?.then((value) {
+                controller.assignParty();
+                controller.update();
               }),
               icon: Icon(FeatherIcons.edit2),
             ),

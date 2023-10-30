@@ -164,7 +164,7 @@ class PartiesListView extends StatelessWidget {
                                     party: party,
                                     onTap: () async => await Get.toNamed(
                                       '/party-details',
-                                      arguments: {'party': party},
+                                      arguments: {'partyID': party.id},
                                     )!
                                         .then(
                                       (value) => controller.update(),

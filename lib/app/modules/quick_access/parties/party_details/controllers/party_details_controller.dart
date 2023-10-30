@@ -6,9 +6,12 @@ import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 
 class PartyDetailsController extends GetxController {
-  late Party party;
-
   final partiesRepo = PartiesRepoSingleton.instance;
+  late Party party;
+  void assignParty() {
+    int partyID = Get.arguments['partyID'];
+    party = partiesRepo.partiesList.firstWhere((party) => party.id == partyID);
+  }
 
   String getPartyType() {
     switch (party.partyType) {
@@ -87,7 +90,7 @@ class PartyDetailsController extends GetxController {
 
   @override
   void onInit() {
+    assignParty();
     super.onInit();
-    party = Get.arguments['party'];
   }
 }
