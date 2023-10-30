@@ -54,11 +54,11 @@ class Warehouse {
   int id;
   int businessId;
   String name;
-  String phone;
-  String email;
-  String address;
-  String city;
-  String zipCode;
+  String? phone;
+  String? email;
+  String? address;
+  String? city;
+  String? zipCode;
   int status;
   DateTime createdAt;
   DateTime updatedAt;

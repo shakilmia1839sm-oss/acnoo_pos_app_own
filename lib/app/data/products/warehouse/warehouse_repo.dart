@@ -37,6 +37,7 @@ class _WarehouseRepository {
           'Authorization': 'Bearer $token',
         },
       );
+      print(response.body);
 
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
@@ -95,6 +96,8 @@ class _WarehouseRepository {
           "zip_code": zipCode,
         },
       );
+
+      print(response.body);
       if (response.statusCode == 201) {
         return true;
       } else {
