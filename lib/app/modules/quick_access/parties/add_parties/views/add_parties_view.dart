@@ -284,15 +284,13 @@ class BalanceTab extends StatelessWidget {
                   child: DropdownButton2(
                     underline: SizedBox(),
                     style: AcnooTextStyle.kSubtitleText
-                        .copyWith(color: AcnooAppColors.k03),
+                        .copyWith(color: AcnooAppColors.k02),
                     customButton: InputDecorator(
                       decoration: InputDecoration(
                         suffixIcon: Icon(UniconsLine.angle_down),
                       ),
-                      child: Text(
-                        controller.selectedBalanceType!,
-                        style: AcnooTextStyle.kSubtitleText,
-                      ),
+                      child: Text(controller.selectedBalanceType!,
+                          style: AcnooTextStyle.kSubtitleText),
                     ),
                     value: controller.selectedBalanceType,
                     items: [
