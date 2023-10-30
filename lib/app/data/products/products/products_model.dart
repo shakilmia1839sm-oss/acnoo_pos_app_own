@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class ProductsModel {
   ProductsModel({
     this.success,
@@ -118,7 +120,7 @@ class Product {
         json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
     skuCode = json['sku_code'];
     warranty = json['warranty'];
-    image = json['image'];
+    image = json['image'] != null ? json['image'].cast<String>() : [];
     manufacturer = json['manufacturer'];
     capacity = json['capacity'];
     status = json['status'];
@@ -162,7 +164,7 @@ class Product {
   List<String>? serialNo;
   String? skuCode;
   String? warranty;
-  List<dynamic>? image;
+  List<String>? image;
   String? manufacturer;
   String? capacity;
   int? status;
@@ -201,7 +203,7 @@ class Product {
     map['sku_code'] = skuCode;
     map['warranty'] = warranty;
     if (image != null) {
-      map['image'] = image?.map((v) => v.toJson()).toList();
+      map['image'] = image?.map((v) => jsonEncode(v)).toList();
     }
     map['manufacturer'] = manufacturer;
     map['capacity'] = capacity;
