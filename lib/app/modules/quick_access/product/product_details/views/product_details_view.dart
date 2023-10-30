@@ -24,7 +24,7 @@ class ProductDetailsView extends StatelessWidget {
                   await Get.toNamed('/add-new-product', arguments: {
                 "isEditMode": true,
                 "editProductValue": controller.product,
-              }),
+              })?.then((value) => controller.update()),
               icon: Icon(IconlyBold.edit),
             ),
             IconButton(
@@ -74,11 +74,14 @@ class ProductDetailsView extends StatelessWidget {
                       .copyWith(fontWeight: FontWeight.w500),
                 ),
                 RSizedBox.vertical(2),
-                Text(
-                  'Item Code: ${controller.product!.skuCode}',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 14.spMax,
-                    color: AcnooAppColors.k03,
+                Visibility(
+                  visible: controller.product?.skuCode != null,
+                  child: Text(
+                    'Item Code: ${controller.product?.skuCode}',
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 14.spMax,
+                      color: AcnooAppColors.k03,
+                    ),
                   ),
                 ),
                 RSizedBox.vertical(16),
@@ -95,27 +98,26 @@ class ProductDetailsView extends StatelessWidget {
                     ),
                   ),
                   child: Column(
-                    children: controller.demoProductDetails!.entries
-                        .map(
-                          (e) => AcnooInfoRow(
-                            title: e.key,
-                            value: e.value,
-                            titleTextStyle:
-                                AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
-                              color: AcnooAppColors.kParagraphColor,
-                            ),
-                            valueTextStyle:
-                                AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
-                              color: e.key == 'In Stock'
-                                  ? AcnooAppColors.k09
-                                  : AcnooAppColors.k02,
-                            ),
-                            width: 160,
+                    children: controller.demoProductDetails!.entries.map((e) {
+                      return Visibility(
+                        visible: e.value != null,
+                        child: AcnooInfoRow(
+                          title: e.key,
+                          value: e.value,
+                          titleTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.spMax,
+                            color: AcnooAppColors.kParagraphColor,
                           ),
-                        )
-                        .toList(),
+                          valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.spMax,
+                            color: e.key == 'In Stock'
+                                ? AcnooAppColors.k09
+                                : AcnooAppColors.k02,
+                          ),
+                          width: 160,
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ),
                 RSizedBox.vertical(24),
