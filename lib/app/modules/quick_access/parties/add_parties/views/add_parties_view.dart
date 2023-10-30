@@ -33,14 +33,25 @@ class AddPartiesView extends StatelessWidget {
                 if (controller.tabController.index == 0) {
                   // If the current tab is 0, validate the balance form.
                   if (controller.balanceFormKey.currentState!.validate()) {
-                    controller.handleAddParties(
-                      loadingWidget: Center(
-                        child: LoadingAnimationWidget.inkDrop(
-                          color: AcnooAppColors.kPrimary,
-                          size: 50,
+                    if (controller.isEditMode) {
+                      controller.handleUpdateParties(
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
+                          ),
                         ),
-                      ),
-                    );
+                      );
+                    } else {
+                      controller.handleAddParties(
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
+                          ),
+                        ),
+                      );
+                    }
                   }
                 } else {
                   // If the current tab is not 0, handle according to conditions.
@@ -49,14 +60,25 @@ class AddPartiesView extends StatelessWidget {
                     controller.tabController.animateTo(0);
                   } else {
                     // Otherwise, call handleAddParties.
-                    controller.handleAddParties(
-                      loadingWidget: Center(
-                        child: LoadingAnimationWidget.inkDrop(
-                          color: AcnooAppColors.kPrimary,
-                          size: 50,
+                    if (controller.isEditMode) {
+                      controller.handleUpdateParties(
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
+                          ),
                         ),
-                      ),
-                    );
+                      );
+                    } else {
+                      controller.handleAddParties(
+                        loadingWidget: Center(
+                          child: LoadingAnimationWidget.inkDrop(
+                            color: AcnooAppColors.kPrimary,
+                            size: 50,
+                          ),
+                        ),
+                      );
+                    }
                   }
                 }
               }

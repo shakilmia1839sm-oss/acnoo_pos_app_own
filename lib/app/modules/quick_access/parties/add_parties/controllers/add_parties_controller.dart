@@ -263,6 +263,53 @@ class AddPartiesController extends GetxController
     );
   }
 
+  Future<void> handleUpdateParties({Widget? loadingWidget}) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection!',
+      );
+      return;
+    }
+
+    Get.showOverlay(
+      asyncFunction: () async {
+        Map<String, dynamic>? result = await partiesRepo.updateParty(
+          partyID: editPartyValue!.id!,
+          partyName: partyNameController.text,
+          partyType: selectedPartyType.toString(),
+          partyPhone: partyPhoneNumberController.text,
+          openingBalance: openingBalanceController.text,
+          openingBalanceType: selectedBalanceType!,
+          creditLimit: creditLimitController.text,
+          asOfDate: selectedAsOfDate,
+          partyAddress: partyAddressController.text,
+          partyEmail: partyEmailController.text,
+          nidPassportImage: partyNidPassportImage.value != null
+              ? await imageToBase64(partyNidPassportImage.value!)
+              : null,
+          reference: partyReferences,
+        );
+
+        if (result != null) {
+          if (result['statusCode'] != 426) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result['message'],
+            );
+          } else {
+            await partiesRepo.updatePartiesList().then((value) => Get.back());
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+      opacity: 0.35,
+      opacityColor: AcnooAppColors.k02,
+    );
+  }
+
   @override
   void onInit() {
     super.onInit();

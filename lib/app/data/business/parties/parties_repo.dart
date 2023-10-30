@@ -110,6 +110,64 @@ class _PartiesRepository {
     }
   }
 
+  Future<Map<String, dynamic>?> updateParty({
+    required int partyID,
+    required String partyName,
+    required String partyType,
+    required String partyPhone,
+    required String openingBalance,
+    required String openingBalanceType,
+    String? partyEmail,
+    String? partyAddress,
+    String? creditLimit,
+    DateTime? asOfDate,
+    String? nidPassportImage,
+    List<AddPartyReferenceModel>? reference,
+  }) async {
+    print('called');
+    String token = await _getJWT();
+    dio.Dio dioClient = dio.Dio();
+
+    try {
+      PartiesPostModel newParty = PartiesPostModel(
+        name: partyName,
+        partyType: partyType,
+        phone: partyPhone,
+        openingBalance: openingBalance,
+        openingBalanceType: openingBalanceType,
+        creditLimit: creditLimit ?? '',
+        date: asOfDate ?? DateTime.now(),
+        address: partyAddress ?? '',
+        email: partyEmail ?? '',
+        nidPassportImage: nidPassportImage ?? '',
+        reference: reference ?? [],
+      );
+
+      print(jsonEncode(newParty));
+
+      dio.Response response = await dioClient.put(
+        _apiConf.baseUrl + _apiConf.partiesList + "/$partyID",
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $token",
+            "Accept": "application/json",
+          },
+        ),
+        data: jsonEncode(newParty),
+      );
+      print(response.data);
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.message,
+      };
+    }
+  }
+
   Future<void> deleteParty(int partyID) async {
     String token = await _getJWT();
     try {
