@@ -586,14 +586,14 @@ class AcnooInfoRow extends StatelessWidget {
   const AcnooInfoRow({
     Key? key,
     required this.title,
-    required this.value,
+    this.value,
     this.titleTextStyle,
     this.valueTextStyle,
     this.width = 151,
   }) : super(key: key);
   final double? width;
   final String title;
-  final String value;
+  final String? value;
   final TextStyle? titleTextStyle;
   final TextStyle? valueTextStyle;
 

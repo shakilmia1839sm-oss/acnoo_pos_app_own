@@ -29,7 +29,7 @@ class ProductCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+        padding: REdgeInsets.fromLTRB(24, 0, 24, 10),
         decoration: BoxDecoration(
           color: AcnooAppColors.kWhite,
           // borderRadius: BorderRadius.circular(8),
@@ -77,11 +77,14 @@ class ProductCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "$articleCode",
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12.spMax,
-                    color: AcnooAppColors.kParagraphColor,
+                Visibility(
+                  visible: articleCode != null,
+                  child: Text(
+                    "$articleCode",
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 12.spMax,
+                      color: AcnooAppColors.kParagraphColor,
+                    ),
                   ),
                 ),
                 freeQty <= 0
