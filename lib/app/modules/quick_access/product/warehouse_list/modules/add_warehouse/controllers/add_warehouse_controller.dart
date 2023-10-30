@@ -106,12 +106,12 @@ class AddWarehouseController extends GetxController {
         isEditMode ? Get.arguments['editWarehouseValue'] : null;
 
     if (isEditMode && editWarehouseValue != null) {
-      nameController.text = editWarehouseValue!.name;
-      phoneController.text = editWarehouseValue!.phone;
-      emailController.text = editWarehouseValue!.email;
-      addressController.text = editWarehouseValue!.address;
-      cityController.text = editWarehouseValue!.city;
-      zipCodeController.text = editWarehouseValue!.zipCode;
+      nameController.text = editWarehouseValue?.name ?? '';
+      phoneController.text = editWarehouseValue?.phone ?? '';
+      emailController.text = editWarehouseValue?.email ?? '';
+      addressController.text = editWarehouseValue?.address ?? '';
+      cityController.text = editWarehouseValue?.city ?? '';
+      zipCodeController.text = editWarehouseValue?.zipCode ?? '';
     }
     super.onReady();
   }

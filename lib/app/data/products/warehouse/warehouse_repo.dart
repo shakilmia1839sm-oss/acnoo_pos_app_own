@@ -73,11 +73,11 @@ class _WarehouseRepository {
 
   Future<bool> createWarehouse({
     required String warehouseName,
-    required String phoneNumber,
-    required String email,
-    required String address,
-    required String city,
-    required String zipCode,
+    String? phoneNumber,
+    String? email,
+    String? address,
+    String? city,
+    String? zipCode,
   }) async {
     String token = await _getJWT();
     try {
@@ -112,11 +112,11 @@ class _WarehouseRepository {
   Future<bool> editWarehouse({
     required int warehouseID,
     required String warehouseName,
-    required String phoneNumber,
-    required String email,
-    required String address,
-    required String city,
-    required String zipCode,
+    String? phoneNumber,
+    String? email,
+    String? address,
+    String? city,
+    String? zipCode,
   }) async {
     String token = await _getJWT();
     try {

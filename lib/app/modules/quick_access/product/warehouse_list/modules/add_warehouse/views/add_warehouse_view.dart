@@ -79,12 +79,12 @@ class AddWarehouseView extends StatelessWidget {
                       labelText: 'Phone',
                       hintText: 'Enter phone number',
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter phone number';
-                      }
-                      return null;
-                    },
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return 'Please enter phone number';
+                    //   }
+                    //   return null;
+                    // },
                   ),
                   RSizedBox.vertical(20),
                   TextFormField(
@@ -94,12 +94,12 @@ class AddWarehouseView extends StatelessWidget {
                       labelText: 'Email',
                       hintText: 'Enter email',
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter email';
-                      }
-                      return null;
-                    },
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return 'Please enter email';
+                    //   }
+                    //   return null;
+                    // },
                   ),
                   RSizedBox.vertical(20),
                   TextFormField(
@@ -109,12 +109,12 @@ class AddWarehouseView extends StatelessWidget {
                       labelText: 'Address',
                       hintText: 'Enter address',
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter address';
-                      }
-                      return null;
-                    },
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return 'Please enter address';
+                    //   }
+                    //   return null;
+                    // },
                   ),
                   RSizedBox.vertical(20),
                   TextFormField(
@@ -123,12 +123,12 @@ class AddWarehouseView extends StatelessWidget {
                       labelText: 'City',
                       hintText: 'Enter city',
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter city';
-                      }
-                      return null;
-                    },
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return 'Please enter city';
+                    //   }
+                    //   return null;
+                    // },
                   ),
                   RSizedBox.vertical(20),
                   TextFormField(
@@ -138,12 +138,12 @@ class AddWarehouseView extends StatelessWidget {
                       labelText: 'Zip Code',
                       hintText: 'Enter zip code',
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter zip code';
-                      }
-                      return null;
-                    },
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return 'Please enter zip code';
+                    //   }
+                    //   return null;
+                    // },
                   ),
                   RSizedBox.vertical(20),
                 ],
