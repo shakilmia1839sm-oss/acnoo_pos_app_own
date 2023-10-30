@@ -230,27 +230,27 @@ class PartyDetailsView extends StatelessWidget {
                       RSizedBox(height: 6),
 
                       //Recent Transaction
-                      Text(
-                        'Recent Transactions',
-                        style: AcnooTextStyle.kSubtitleText
-                            .copyWith(fontWeight: FontWeight.w600),
-                      ),
+                      // Text(
+                      //   'Recent Transactions',
+                      //   style: AcnooTextStyle.kSubtitleText
+                      //       .copyWith(fontWeight: FontWeight.w600),
+                      // ),
                     ],
                   ),
                 ),
 
                 //Recent Transaction
-                ...List.generate(
-                  3,
-                  (index) => TransactionInfoWidget(
-                    status: index % 2 != 0 ? 'Paid' : 'Unpaid',
-                    customerName: controller.party.name,
-                    dateTime: DateTime.now(),
-                    totalAmount: 2000,
-                    paidAmount: 1500,
-                    dueAmount: 500,
-                  ),
-                )
+                // ...List.generate(
+                //   3,
+                //   (index) => TransactionInfoWidget(
+                //     status: index % 2 != 0 ? 'Paid' : 'Unpaid',
+                //     customerName: controller.party.name,
+                //     dateTime: DateTime.now(),
+                //     totalAmount: 2000,
+                //     paidAmount: 1500,
+                //     dueAmount: 500,
+                //   ),
+                // )
               ],
             ),
           ),
