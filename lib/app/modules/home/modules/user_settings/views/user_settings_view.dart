@@ -10,7 +10,7 @@ import 'package:unicons/unicons.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/user_settings_controller.dart';
 
-class UserSettingsView extends GetView<UserSettingsController> {
+class UserSettingsView extends StatelessWidget {
   const UserSettingsView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -83,91 +83,108 @@ class UserSettingsView extends GetView<UserSettingsController> {
       },
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: REdgeInsets.only(left: 16),
-          child: Container(
-            height: 40.h,
-            width: 40.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image:
-                    AssetImage('assets/images/acnoo_assets/profile_image.jpg'),
+    return GetBuilder<UserSettingsController>(
+      init: UserSettingsController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          leading: Padding(
+            padding: REdgeInsets.only(left: 16),
+            child: Container(
+              height: 40.h,
+              width: 40.h,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
+                image: controller.userInfoRepo.userInfo?.image != null &&
+                        controller.userInfoRepo.userInfo!.image!
+                            .split('storage/')
+                            .join('')
+                            .isNotEmpty
+                    ? DecorationImage(
+                        fit: BoxFit.cover,
+                        image: NetworkImage(
+                          controller.apiConfig.imageBaseUrl +
+                              controller.userInfoRepo.userInfo!.image!,
+                        ),
+                      )
+                    : DecorationImage(
+                        fit: BoxFit.cover,
+                        image: AssetImage(
+                          'assets/images/acnoo_assets/blank_avatar.png',
+                        ),
+                      ),
               ),
             ),
           ),
+          titleSpacing: 16.w,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                controller.userInfoRepo.userInfo?.business?.name ?? 'Shop Name',
+                style: AcnooTextStyle.kHeadingText
+                    .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
+              ),
+              Text(
+                'Free plan',
+                style: AcnooTextStyle.kSubtitleText,
+              )
+            ],
+          ),
         ),
-        titleSpacing: 16.w,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Shaidul Store',
-              style: AcnooTextStyle.kHeadingText
-                  .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
-            ),
-            Text(
-              'Free plan',
-              style: AcnooTextStyle.kSubtitleText,
-            )
-          ],
-        ),
-      ),
-      body: AcnooScaffoldContainer(
-        child: ListView(
-          padding: REdgeInsets.symmetric(vertical: 16),
-          children: [
-            //Nav Items
-            ...settingsItems.map(
-              (navItem) => ListTile(
-                onTap: () => switch (navItem['title']) {
-                  'Dark Theme' => print('Dark Theme'),
-                  'Log Out' => controller.handleLogout(),
-                  _ => Get.toNamed(navItem['navigation'])
-                },
-                leading: CircleAvatar(
-                  foregroundColor: Color(navItem['color']),
-                  backgroundColor: Color(navItem['color']).withOpacity(0.10),
-                  radius: (36 / 2),
-                  child: Icon(navItem['icon'], size: 22.spMax),
-                ),
-                title: Text(
-                  navItem['title'],
-                  style:
-                      AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
-                ),
-                trailing: switch (navItem['title']) {
-                  'Dark Theme' => Obx(
-                      () => AcnooSwitch.medium(
-                        value: controller.isDarkMode.value,
-                        onChanged: (value) {
-                          controller.isDarkMode.value = value;
-                          controller.isDarkMode.value
-                              ? Get.changeThemeMode(ThemeMode.dark)
-                              : Get.changeThemeMode(ThemeMode.light);
-                        },
+        body: AcnooScaffoldContainer(
+          child: ListView(
+            padding: REdgeInsets.symmetric(vertical: 16),
+            children: [
+              //Nav Items
+              ...settingsItems.map(
+                (navItem) => ListTile(
+                  onTap: () => switch (navItem['title']) {
+                    'Dark Theme' => print('Dark Theme'),
+                    'Log Out' => controller.handleLogout(),
+                    _ => Get.toNamed(navItem['navigation'])
+                  },
+                  leading: CircleAvatar(
+                    foregroundColor: Color(navItem['color']),
+                    backgroundColor: Color(navItem['color']).withOpacity(0.10),
+                    radius: (36 / 2),
+                    child: Icon(navItem['icon'], size: 22.spMax),
+                  ),
+                  title: Text(
+                    navItem['title'],
+                    style: AcnooTextStyle.kSubtitleText
+                        .copyWith(fontSize: 16.spMax),
+                  ),
+                  trailing: switch (navItem['title']) {
+                    'Dark Theme' => Obx(
+                        () => AcnooSwitch.medium(
+                          value: controller.isDarkMode.value,
+                          onChanged: (value) {
+                            controller.isDarkMode.value = value;
+                            controller.isDarkMode.value
+                                ? Get.changeThemeMode(ThemeMode.dark)
+                                : Get.changeThemeMode(ThemeMode.light);
+                          },
+                        ),
                       ),
-                    ),
-                  _ => Icon(UniconsLine.angle_right)
-                },
-              ),
-            ),
-
-            //Copyright
-            Padding(
-              padding: REdgeInsets.all(24),
-              child: Text(
-                'Acnoo POS V-1.0',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.spMax,
-                  color: AcnooAppColors.k03,
+                    _ => Icon(UniconsLine.angle_right)
+                  },
                 ),
               ),
-            )
-          ],
+
+              //Copyright
+              Padding(
+                padding: REdgeInsets.all(24),
+                child: Text(
+                  'Acnoo POS V-1.0',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.spMax,
+                    color: AcnooAppColors.k03,
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
