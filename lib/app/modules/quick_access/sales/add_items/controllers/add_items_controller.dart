@@ -131,7 +131,8 @@ class AddItemsController extends GetxController {
       }
     }
 
-    if (product.serialNo!.isNotEmpty || editItem!.serialNo!.isNotEmpty) {
+    if (product.serialNo!.isNotEmpty ||
+        (editItem?.serialNo?.isNotEmpty ?? false)) {
       if (item.serialNo == null || item.serialNo!.isEmpty) {
         showScaffoldToast(
           context: Get.context!,
