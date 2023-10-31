@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:unicons/unicons.dart';
 
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';
@@ -703,7 +702,7 @@ class CustomerTile extends StatelessWidget {
             ),
           ),
           Text(
-            party.balance.toString(),
+            (party.balance ?? 0).abs().toString(),
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 16.sp,
               color: Color(0xff22215B),
@@ -726,13 +725,13 @@ class CustomerTile extends StatelessWidget {
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 12.spMax,
               color: _getBalanceColor(
-                party.balanceInfo?.openingBalanceType ?? 'Due',
+                party.balanceInfo?.openingBalanceType ?? 'Paid',
               ),
             ),
           ),
         ],
       ),
-      trailing: Icon(UniconsLine.angle_right),
+      // trailing: Icon(UniconsLine.angle_right),
     );
   }
 
@@ -760,9 +759,9 @@ class CustomerTile extends StatelessWidget {
 
   Color _getBalanceColor(String status) {
     if (status == "Due") {
-      return AcnooAppColors.k06;
+      return AcnooAppColors.k05;
     } else if (status == "Advance") {
-      return AcnooAppColors.k07;
+      return AcnooAppColors.k10;
     } else {
       return AcnooAppColors.k09;
     }
