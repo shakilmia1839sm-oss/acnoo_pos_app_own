@@ -202,6 +202,14 @@ class PurchaseListView extends StatelessWidget {
                             status: (purchaseTransaction.dueAmount ?? 0) <= 0
                                 ? "Paid"
                                 : "Unpaid",
+                            onReceived: () => print("On Received"),
+                            onReturn: () => print("On Return"),
+                            onEdit: () =>
+                                Get.toNamed('/add-purchase', arguments: {
+                              "isEditMode": true,
+                              "editPurchaseValue": controller.purchaseRepo
+                                  .purchaseList?.data?.purchase?[index],
+                            }),
                             onDelete: () => Get.dialog(
                               ShowRemoveAlert(
                                 msg:
@@ -211,11 +219,8 @@ class PurchaseListView extends StatelessWidget {
                                   await controller
                                       .deletePurchase(purchaseTransaction.id!)
                                       .then(
-                                    (value) {
-                                      controller.handleGroupingPurchase();
-                                      Get.close(1);
-                                    },
-                                  );
+                                        (value) => Get.close(1),
+                                      );
                                 },
                               ),
                             ),

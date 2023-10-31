@@ -40,6 +40,8 @@ class _PurchaseRepository {
     required int paymentTypeID,
     required String purchaseDate,
     String? dueDate,
+    String? discountInPercent,
+    String? discountAmount,
     required int totalAmount,
     required int paidAmount,
     int? dueAmount,
@@ -68,6 +70,8 @@ class _PurchaseRepository {
       "purchase_date": purchaseDate,
       "due_date": dueDate,
       "items": newItems,
+      "discount": discountAmount,
+      "discount_percent": discountInPercent,
       "total_amount": totalAmount.toString(),
       "paid_amount": paidAmount.toString(),
       "due_amount": dueAmount,
@@ -94,6 +98,80 @@ class _PurchaseRepository {
       return {
         "statusCode": -1,
         "message": e.response?.data['message'],
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> updatePurchase({
+    required int purchaseID,
+    required int partyID,
+    required int userID,
+    int? warehouseID,
+    required List<PurchaseItem> items,
+    required int paymentTypeID,
+    required String purchaseDate,
+    String? dueDate,
+    String? discountInPercent,
+    String? discountAmount,
+    required int totalAmount,
+    required int paidAmount,
+    int? dueAmount,
+  }) async {
+    String token = await _getJWT();
+    List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
+      final item = items[index];
+      return {
+        "product_id": item.productId,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "wholesale_price": item.wholesalePrice,
+        "dealer_price": item.dealerPrice,
+        "serial_no": item.serialNo ?? [],
+        "variation": item.variation ?? [],
+      };
+    });
+
+    final newPurchase = {
+      "party_id": partyID,
+      "user_id": userID,
+      "warehouse_id": warehouseID,
+      "payment_type_id": paymentTypeID,
+      "purchase_date": purchaseDate,
+      "due_date": dueDate,
+      "items": newItems,
+      "discount": discountAmount,
+      "discount_percent": discountInPercent,
+      "total_amount": totalAmount.toString(),
+      "paid_amount": paidAmount.toString(),
+      "due_amount": dueAmount,
+      "is_adjustment": 1
+    };
+    print(jsonEncode(newPurchase));
+    try {
+      dio.Response response = await dioClient.patch(
+        _apiConf.baseUrl + _apiConf.purchase + "/$purchaseID",
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $token",
+            "Accept": "application/json",
+          },
+        ),
+        data: newPurchase,
+      );
+      print(response.data);
+      print(response.statusCode);
+
+      return {
+        "statusCode": response.statusCode,
+        "message": jsonEncode(response.data),
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.response?.data,
       };
     }
   }

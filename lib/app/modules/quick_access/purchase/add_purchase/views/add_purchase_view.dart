@@ -1,10 +1,10 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -14,6 +14,7 @@ import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
@@ -29,7 +30,7 @@ class AddPurchaseView extends StatelessWidget {
       builder: (controller) => Scaffold(
         key: controller.scaffoldKey,
         appBar: AppBar(
-          title: Text('Add Purchase'),
+          title: Text(controller.isEditMode ? 'Edit Purchase' : 'Add Purchase'),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -84,24 +85,45 @@ class AddPurchaseView extends StatelessWidget {
                       //     message: "Please add an item",
                       //   );
                       // } else {
-                      controller.handleAddPurchase(
-                        statusWidget: StatusDialog(
-                          message: 'Product Added Successfully',
-                          actions: [
-                            TextButton(
-                              onPressed: () => Get.close(2),
-                              style: AcnooButtonStyle.kPrimaryTextButton,
-                              child: Text('Go Back'),
-                            ),
-                          ],
-                        ),
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
+                      if (controller.isEditMode) {
+                        controller.handleEditPurchase(
+                          statusWidget: StatusDialog(
+                            message: 'Purchase Updated Successfully',
+                            actions: [
+                              TextButton(
+                                onPressed: () => Get.close(2),
+                                style: AcnooButtonStyle.kPrimaryTextButton,
+                                child: Text('Go Back'),
+                              ),
+                            ],
                           ),
-                        ),
-                      );
+                          loadingWidget: Center(
+                            child: LoadingAnimationWidget.inkDrop(
+                              color: AcnooAppColors.kPrimary,
+                              size: 50,
+                            ),
+                          ),
+                        );
+                      } else {
+                        controller.handleAddPurchase(
+                          statusWidget: StatusDialog(
+                            message: 'Purchase Added Successfully',
+                            actions: [
+                              TextButton(
+                                onPressed: () => Get.close(2),
+                                style: AcnooButtonStyle.kPrimaryTextButton,
+                                child: Text('Go Back'),
+                              ),
+                            ],
+                          ),
+                          loadingWidget: Center(
+                            child: LoadingAnimationWidget.inkDrop(
+                              color: AcnooAppColors.kPrimary,
+                              size: 50,
+                            ),
+                          ),
+                        );
+                      }
                     }
                     // }
                   },
@@ -201,7 +223,7 @@ class AddPurchaseView extends StatelessWidget {
                                         ).then(
                                           (selectedDate) =>
                                               controller.dateController.text =
-                                                  DateFormat('yyyy-MM-dd')
+                                                  DateFormat('dd/MM/yyyy')
                                                       .format(selectedDate!),
                                         ),
                                       ),
@@ -657,6 +679,7 @@ class AddPurchaseView extends StatelessWidget {
                                           physics:
                                               NeverScrollableScrollPhysics(),
                                           shrinkWrap: true,
+                                          addAutomaticKeepAlives: false,
                                           itemCount: controller
                                               .selectedProducts.length,
                                           itemBuilder: (context, index) {
@@ -673,52 +696,87 @@ class AddPurchaseView extends StatelessWidget {
                                                     ? 0
                                                     : 4,
                                               ),
-                                              child: AddedItemWidget(
-                                                serialNo: index + 1,
-                                                productName:
-                                                    product.productName,
-                                                freeQty: int.parse(
-                                                  product.freeQuantity,
+                                              child: Slidable(
+                                                child: AddedItemWidget(
+                                                  onTap: () async =>
+                                                      await Get.toNamed(
+                                                    '/add-items',
+                                                    arguments: {
+                                                      "fromPurchase": true,
+                                                      "isEditMode": true,
+                                                      "item": product,
+                                                    },
+                                                  )!
+                                                          .then(
+                                                    (value) =>
+                                                        controller.update(),
+                                                  ),
+                                                  serialNo: index + 1,
+                                                  productName:
+                                                      product.productName,
+                                                  freeQty: int.parse(
+                                                    product.freeQuantity,
+                                                  ),
+                                                  productUnit:
+                                                      product.unit?.name ?? '',
+                                                  salePrice: int.parse(
+                                                      product.salePrice),
+                                                  selectedQty: int.parse(
+                                                      product.quantity),
+                                                  discount: product
+                                                          .discountInPercent ??
+                                                      0,
+                                                  showItemName: controller
+                                                      .drawerSettings[
+                                                          'Items Section']![
+                                                          'Item Name']!
+                                                      .value,
+                                                  showItemPrice: controller
+                                                      .drawerSettings[
+                                                          'Items Section']![
+                                                          'Item Price']!
+                                                      .value,
+                                                  showItemQty: controller
+                                                      .drawerSettings[
+                                                          'Items Section']![
+                                                          'Quantity']!
+                                                      .value,
+                                                  showFreeQty: controller
+                                                      .drawerSettings[
+                                                          'Items Section']![
+                                                          'Free Items']!
+                                                      .value,
+                                                  showItemDiscount: controller
+                                                      .drawerSettings[
+                                                          'Items Section']![
+                                                          'Discount']!
+                                                      .value,
+                                                  showItemTax: controller
+                                                      .drawerSettings[
+                                                          'Items Section']![
+                                                          'Tax']!
+                                                      .value,
                                                 ),
-                                                productUnit:
-                                                    product.unit?.name ?? '',
-                                                salePrice: int.parse(
-                                                    product.salePrice),
-                                                selectedQty:
-                                                    int.parse(product.quantity),
-                                                discount:
-                                                    product.discountInPercent ??
-                                                        0,
-                                                showItemName: controller
-                                                    .drawerSettings[
-                                                        'Items Section']![
-                                                        'Item Name']!
-                                                    .value,
-                                                showItemPrice: controller
-                                                    .drawerSettings[
-                                                        'Items Section']![
-                                                        'Item Price']!
-                                                    .value,
-                                                showItemQty: controller
-                                                    .drawerSettings[
-                                                        'Items Section']![
-                                                        'Quantity']!
-                                                    .value,
-                                                showFreeQty: controller
-                                                    .drawerSettings[
-                                                        'Items Section']![
-                                                        'Free Items']!
-                                                    .value,
-                                                showItemDiscount: controller
-                                                    .drawerSettings[
-                                                        'Items Section']![
-                                                        'Discount']!
-                                                    .value,
-                                                showItemTax: controller
-                                                    .drawerSettings[
-                                                        'Items Section']![
-                                                        'Tax']!
-                                                    .value,
+                                                direction: Axis.horizontal,
+                                                endActionPane: ActionPane(
+                                                  motion: ScrollMotion(),
+                                                  extentRatio: 0.18.w,
+                                                  children: [
+                                                    IconButton(
+                                                      onPressed: () {
+                                                        controller
+                                                            .purchaseRepo.items
+                                                            .remove(product);
+                                                        controller.update();
+                                                      },
+                                                      icon: Icon(
+                                                        IconlyBold.delete,
+                                                        color:
+                                                            AcnooAppColors.k06,
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
                                               ),
                                             );
                                           },
@@ -776,6 +834,15 @@ class AddPurchaseView extends StatelessWidget {
                                 })!
                                         .then(
                                   (value) {
+                                    controller.handleDiscountField(
+                                      subTotalAmount:
+                                          controller.calculateSubtotalAmount(),
+                                    );
+
+                                    controller.calculateTotalAmount(
+                                        controller.discountAmount.value);
+                                    controller.calculateDueAmount(
+                                        controller.paidAmount.value);
                                     controller.update();
                                   },
                                 ),

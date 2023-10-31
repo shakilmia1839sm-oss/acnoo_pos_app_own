@@ -49,14 +49,39 @@ class AddPurchaseController extends GetxController {
       // Check if the argumentValue is not null and is of type Product
       if (argumentValue != null && argumentValue is Purchase) {
         editPurchaseValue = argumentValue;
+
         invoiceNoController.text = editPurchaseValue?.invoice ?? '';
+
+        var purchaseDate =
+            DateTime.parse(editPurchaseValue?.purchaseDate ?? '');
+        dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
+
+        selectedParty(
+          partiesRepo.partiesList.firstWhere(
+              (element) => element.id == editPurchaseValue?.partyId),
+        );
         partyListController.text = editPurchaseValue?.party?.name ?? '';
 
-        print(editPurchaseValue?.discount);
-        handleDiscountField(
-          subTotalAmount: editPurchaseValue!.totalAmount!,
-          isPercent: false,
+        //Selected Warehouse
+        selectedWarehouse(
+          editPurchaseValue?.warehouseId != null
+              ? warehouseRepo.warehouseList.firstWhere(
+                  (element) => element.id == editPurchaseValue?.warehouseId)
+              : null,
         );
+
+        totalAmount(editPurchaseValue?.totalAmount?.toDouble());
+        receivedAmountController.text =
+            (editPurchaseValue?.paidAmount ?? 0).toString();
+        paidAmount(editPurchaseValue?.paidAmount?.toDouble());
+
+        print(paidAmount);
+
+        isReceived(
+            editPurchaseValue?.paidAmount == editPurchaseValue?.totalAmount);
+
+        dueAmount(editPurchaseValue?.dueAmount?.toDouble());
+
         //Retrive Added Items
         for (var purchase in editPurchaseValue!.purchaseDetails!) {
           //Getting the selected product's unit
@@ -86,6 +111,15 @@ class AddPurchaseController extends GetxController {
             ),
           );
         }
+
+        discountInCashController.text =
+            (editPurchaseValue?.discount ?? 0).toString();
+        discountInPercentController.text =
+            (editPurchaseValue?.discountPercent ?? 0).toString();
+        handleDiscountField(
+          subTotalAmount: calculateSubtotalAmount(),
+          isPercent: false,
+        );
       }
     }
   }
@@ -220,16 +254,29 @@ class AddPurchaseController extends GetxController {
             : discountInPercentController.text,
       );
 
-      double discountInCash = (cashDiscount * subTotalAmount) / 100;
-      discountInCashController.text = discountInCash.toString();
-      discountAmount(discountInCash);
+      if (subTotalAmount == 0) {
+        discountInCashController.text = "0";
+        discountAmount(0);
+      } else {
+        double discountInCash = (cashDiscount * subTotalAmount) / 100;
+        discountInCashController.text = discountInCash.toString();
+        discountAmount(discountInCash);
+      }
     } else {
       double cashDiscount = double.parse(
         discountInCashController.text.isEmpty
             ? "0"
             : discountInCashController.text,
       );
-      if (cashDiscount > subTotalAmount) {
+
+      if (subTotalAmount == 0) {
+        discountInPercentController.text = "0";
+        discountInCashController.text = "0";
+        showScaffoldToast(
+          context: Get.context!,
+          message: "Subtotal amount is zero. Cannot calculate discount.",
+        );
+      } else if (cashDiscount > subTotalAmount) {
         discountInPercentController.clear();
         discountInCashController.clear();
         showScaffoldToast(
@@ -276,6 +323,8 @@ class AddPurchaseController extends GetxController {
           items: purchaseRepo.items,
           purchaseDate: dateController.text,
           dueDate: dueDateController.text,
+          discountAmount: discountInCashController.text,
+          discountInPercent: discountInPercentController.text,
           totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
           paidAmount: paidAmount.toInt(),
           dueAmount: dueAmount.value.toInt(),
@@ -289,6 +338,58 @@ class AddPurchaseController extends GetxController {
               message: result["message"],
             );
           } else {
+            purchaseRepo.items.clear();
+            purchaseRepo.updatePurchaseList();
+            productRepo.updateProductList();
+            Get.dialog(
+              statusWidget,
+              barrierDismissible: false,
+            );
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
+  }
+
+  Future<void> handleEditPurchase(
+      {Widget? loadingWidget, required Widget statusWidget}) async {
+    // print('called');
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection!',
+      );
+      return;
+    }
+    Get.showOverlay(
+      asyncFunction: () async {
+        Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
+          purchaseID: editPurchaseValue!.id!,
+          partyID: selectedParty.value?.id ?? 0,
+          userID: userInfoRepo.userInfo?.id ?? 0,
+          paymentTypeID: selectedPaymentType.value?.id ?? 0,
+          items: purchaseRepo.items,
+          purchaseDate: dateController.text,
+          dueDate: dueDateController.text,
+          discountAmount: discountInCashController.text,
+          discountInPercent: discountInPercentController.text,
+          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
+          paidAmount: paidAmount.toInt(),
+          dueAmount: dueAmount.value.toInt(),
+          warehouseID: selectedWarehouse.value?.id,
+        );
+        if (result != null) {
+          print(result["statusCode"]);
+          if (result['statusCode'] != 426) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result['message']?['message'],
+            );
+          } else {
+            print(result["statusCode"]);
             purchaseRepo.items.clear();
             purchaseRepo.updatePurchaseList();
             productRepo.updateProductList();
@@ -325,13 +426,13 @@ class AddPurchaseController extends GetxController {
     //Get The added item list
     selectedProducts(purchaseRepo.items);
 
-    dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+    checkIfEditMode(isEditMode).then((value) => update());
   }
 
   @override
   void onReady() async {
-    checkIfEditMode(isEditMode).then((value) => update());
     super.onReady();
   }
 
