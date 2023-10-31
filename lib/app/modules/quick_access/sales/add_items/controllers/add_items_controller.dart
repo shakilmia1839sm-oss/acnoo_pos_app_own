@@ -15,6 +15,33 @@ class AddItemsController extends GetxController {
   final purchaseRepo = PurchaseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
 
+  bool isEditMode = false;
+  PurchaseItem? editItem;
+
+  Future<void> checkIfEditMode(bool mode) async {
+    if (mode) {
+      // If in edit mode, try to get the value associated with the key
+      editItem = Get.arguments?["item"];
+      if (editItem != null && editItem is PurchaseItem) {
+        selectedProduct(
+          productsRepo.productList.firstWhere(
+            (element) => element.id == int.parse(editItem!.productId),
+          ),
+        );
+
+        handleItemChanging(selectedProduct.value);
+        quantityController.text = editItem?.quantity ?? "";
+        freeQuantityController.text = editItem?.freeQuantity ?? "";
+        purchasePriceController.text = editItem?.purchasePrice ?? "";
+        salesPriceController.text = editItem?.salePrice ?? "";
+        dealerPriceController.text = editItem?.dealerPrice ?? "";
+        wholesalePriceController.text = editItem?.wholesalePrice ?? "";
+
+        serialNumbers = editItem?.serialNo ?? [];
+      }
+    }
+  }
+
   RxBool isLoading = false.obs;
   Future<void> getProducts() async {
     isLoading(true);
@@ -58,77 +85,79 @@ class AddItemsController extends GetxController {
   String? selectedDiscountType;
 
   void handleAddingProduct(Product? product) {
-    if (product != null) {
-      final item = PurchaseItem(
-        productId: product.id.toString(),
-        productName: product.name ?? '',
-        quantity: quantityController.text,
-        freeQuantity: freeQuantityController.text.isEmpty
-            ? "0"
-            : freeQuantityController.text,
-        purchasePrice: purchasePriceController.text,
-        salePrice: salesPriceController.text,
-        wholesalePrice: wholesalePriceController.text,
-        dealerPrice: dealerPriceController.text,
-        serialNo: fromPurchase ? serialNumbers : saleSerialNumbers,
-        unit: product.unit,
-        discountInPercent: int.parse(
-          discountSalesPriceController.text.isEmpty
-              ? "0"
-              : discountSalesPriceController.text,
-        ),
-
-        //TODO:Fix variation later
-
-        // variation: product.
+    if (product == null) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'Please select a product first',
       );
+      return;
+    }
 
-      final bool alreadyAdded =
-          (fromPurchase ? purchaseRepo.items : salesRepo.items).any((element) {
-        return element.productId == item.productId;
-      });
+    final item = PurchaseItem(
+      productId: product.id.toString(),
+      productName: product.name ?? '',
+      quantity: quantityController.text,
+      freeQuantity: freeQuantityController.text.isEmpty
+          ? "0"
+          : freeQuantityController.text,
+      purchasePrice: purchasePriceController.text,
+      salePrice: salesPriceController.text,
+      wholesalePrice: wholesalePriceController.text,
+      dealerPrice: dealerPriceController.text,
+      serialNo: fromPurchase ? serialNumbers : saleSerialNumbers,
+      unit: product.unit,
+      discountInPercent: int.parse(
+        discountSalesPriceController.text.isEmpty
+            ? "0"
+            : discountSalesPriceController.text,
+      ),
+    );
 
-      if (!alreadyAdded) {
-        if (product.serialNo!.isNotEmpty) {
-          if (item.serialNo == null || item.serialNo!.isEmpty) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Please select serial numbers.',
-            );
-            return; // Return to avoid adding the item without serial numbers
-          }
-          if (item.serialNo!.length !=
-              int.parse(quantityController.text) +
-                  (int.tryParse(freeQuantityController.text) ?? 0)) {
-            showScaffoldToast(
-              context: Get.context!,
-              message:
-                  'Please select ${int.parse(quantityController.text) + (int.tryParse(freeQuantityController.text) ?? 0)} serial numbers',
-            );
-            return; // Return to avoid adding the item with incorrect serial numbers
-          }
-        }
+    final List<PurchaseItem> itemList =
+        fromPurchase ? purchaseRepo.items : salesRepo.items;
 
-        if (fromPurchase) {
-          purchaseRepo.items.add(item);
-          Get.back();
-        } else {
-          salesRepo.items.add(item);
-          Get.back();
-        }
-      } else {
+    final bool alreadyAdded = itemList.any((element) {
+      return element.productId == item.productId;
+    });
+
+    if (!isEditMode) {
+      if (alreadyAdded) {
         showScaffoldToast(
           context: Get.context!,
           message: 'Product already added.',
           duration: Duration(seconds: 5),
         );
+        return;
       }
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'Please select a product first',
-      );
     }
+
+    if (product.serialNo!.isNotEmpty || editItem!.serialNo!.isNotEmpty) {
+      if (item.serialNo == null || item.serialNo!.isEmpty) {
+        showScaffoldToast(
+          context: Get.context!,
+          message: 'Please select serial numbers.',
+        );
+        return;
+      }
+      if (item.serialNo!.length !=
+          int.parse(quantityController.text) +
+              (int.tryParse(freeQuantityController.text) ?? 0)) {
+        showScaffoldToast(
+          context: Get.context!,
+          message:
+              'Please select ${int.parse(quantityController.text) + (int.tryParse(freeQuantityController.text) ?? 0)} serial numbers',
+        );
+        return;
+      }
+    }
+
+    if (isEditMode) {
+      int itemIndex = itemList.indexOf(editItem!);
+      itemList[itemIndex] = item;
+    } else {
+      itemList.add(item);
+    }
+    Get.back();
   }
 
   //Drawer Settings
@@ -152,7 +181,14 @@ class AddItemsController extends GetxController {
   @override
   void onInit() async {
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
+    isEditMode = Get.arguments['isEditMode'] ?? false;
     await getProducts().then((value) => update());
     super.onInit();
+  }
+
+  @override
+  void onReady() async {
+    checkIfEditMode(isEditMode).then((value) => update());
+    super.onReady();
   }
 }
