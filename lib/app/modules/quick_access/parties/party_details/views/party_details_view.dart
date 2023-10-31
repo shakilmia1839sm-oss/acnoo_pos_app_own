@@ -8,7 +8,6 @@ import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
 
 import '../controllers/party_details_controller.dart';
-import '../widgets/transaction_info.dart';
 
 class PartyDetailsView extends StatelessWidget {
   const PartyDetailsView({Key? key}) : super(key: key);
