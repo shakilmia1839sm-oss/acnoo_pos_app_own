@@ -183,6 +183,7 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
 
                   //Product Serial
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       //Serial Number Field
                       Expanded(
