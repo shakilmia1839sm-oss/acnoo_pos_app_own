@@ -60,10 +60,14 @@ class AddPurchaseController extends GetxController {
         //Retrive Added Items
         for (var purchase in editPurchaseValue!.purchaseDetails!) {
           //Getting the selected product's unit
-          Unit unitData = unitRepo.units
-              .singleWhere((element) => element.id == purchase.product!.unitId);
-          product.Unit? foundUnit =
-              product.Unit(id: unitData.id, name: unitData.name);
+          Unit? unitData = purchase.product?.unitId != null
+              ? unitRepo.units.firstWhere(
+                  (element) => element.id == purchase.product!.unitId!)
+              : null;
+
+          product.Unit? foundUnit = unitData != null
+              ? product.Unit(id: unitData.id, name: unitData.name)
+              : null;
 
           //Adding Product to list
           purchaseRepo.items.add(
@@ -327,7 +331,7 @@ class AddPurchaseController extends GetxController {
 
   @override
   void onReady() async {
-    await checkIfEditMode(isEditMode).then((value) => update());
+    checkIfEditMode(isEditMode).then((value) => update());
     super.onReady();
   }
 
