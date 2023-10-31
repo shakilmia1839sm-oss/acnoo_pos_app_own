@@ -105,7 +105,7 @@ class _PartiesRepository {
     } on dio.DioException catch (e) {
       return {
         "statusCode": e.response?.statusCode,
-        "message": e.message,
+        "message": e.response?.data,
       };
     }
   }

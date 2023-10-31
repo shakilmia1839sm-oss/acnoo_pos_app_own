@@ -250,7 +250,7 @@ class AddPartiesController extends GetxController
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message'],
+              message: result['message']?['message'],
             );
           } else {
             await partiesRepo.updatePartiesList().then((value) => Get.back());
