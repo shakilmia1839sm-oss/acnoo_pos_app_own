@@ -89,26 +89,32 @@ class AddItemsController extends GetxController {
       });
 
       if (!alreadyAdded) {
-        // (fromPurchase ? purchaseRepo.items : salesRepo.items).add(item);
+        if (product.serialNo!.isNotEmpty) {
+          if (item.serialNo == null || item.serialNo!.isEmpty) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: 'Please select serial numbers.',
+            );
+            return; // Return to avoid adding the item without serial numbers
+          }
+          if (item.serialNo!.length !=
+              int.parse(quantityController.text) +
+                  (int.tryParse(freeQuantityController.text) ?? 0)) {
+            showScaffoldToast(
+              context: Get.context!,
+              message:
+                  'Please select ${int.parse(quantityController.text) + (int.tryParse(freeQuantityController.text) ?? 0)} serial numbers',
+            );
+            return; // Return to avoid adding the item with incorrect serial numbers
+          }
+        }
 
         if (fromPurchase) {
           purchaseRepo.items.add(item);
           Get.back();
         } else {
-          if (item.serialNo != null || item.serialNo!.isNotEmpty) {
-            if (saleSerialNumbers.length !=
-                int.parse(quantityController.text) +
-                    (int.tryParse(freeQuantityController.text) ?? 0)) {
-              showScaffoldToast(
-                context: Get.context!,
-                message:
-                    'Please select ${int.parse(quantityController.text) + (int.tryParse(freeQuantityController.text) ?? 0)} serial numbers',
-              );
-            } else {
-              salesRepo.items.add(item);
-              Get.back();
-            }
-          }
+          salesRepo.items.add(item);
+          Get.back();
         }
       } else {
         showScaffoldToast(
