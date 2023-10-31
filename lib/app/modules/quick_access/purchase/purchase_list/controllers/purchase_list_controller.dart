@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 
 class PurchaseListController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+    with GetTickerProviderStateMixin {
   final purchaseRepo = PurchaseRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
@@ -16,6 +16,11 @@ class PurchaseListController extends GetxController
   }
 
   late TabController tabController;
+
+  void handleTabController() {
+    tabController = TabController(
+        length: groupedPurchaseList.keys.toList().length + 1, vsync: this);
+  }
 
   //Filter By Frequency
   List<String> filterFrequency = [
@@ -75,8 +80,7 @@ class PurchaseListController extends GetxController
     await getPurchaseData().then((value) {
       handleGroupingPurchase();
 
-      tabController = TabController(
-          length: groupedPurchaseList.keys.toList().length + 1, vsync: this);
+      handleTabController();
 
       update();
     });

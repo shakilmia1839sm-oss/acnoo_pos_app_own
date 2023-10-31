@@ -145,10 +145,14 @@ class PurchaseListView extends StatelessWidget {
                                   ?.purchase?[index];
                               return TransactionInfoWidget(
                                 totalAmount:
-                                    purchaseTransaction?.totalAmount ?? 0,
+                                    purchaseTransaction?.totalAmount?.toInt() ??
+                                        0,
                                 paidAmount:
-                                    purchaseTransaction?.paidAmount ?? 0,
-                                dueAmount: purchaseTransaction?.dueAmount ?? 0,
+                                    purchaseTransaction?.paidAmount?.toInt() ??
+                                        0,
+                                dueAmount:
+                                    purchaseTransaction?.dueAmount?.toInt() ??
+                                        0,
                                 dateTime: DateTime.parse(
                                     purchaseTransaction?.purchaseDate ?? ""),
                                 transactionID:
@@ -159,12 +163,19 @@ class PurchaseListView extends StatelessWidget {
                                         : "Unpaid",
                                 onReceived: () => print("On Received"),
                                 onReturn: () => print("On Return"),
-                                onEdit: () =>
-                                    Get.toNamed('/add-purchase', arguments: {
-                                  "isEditMode": true,
-                                  "editPurchaseValue": controller.purchaseRepo
-                                      .purchaseList?.data?.purchase?[index],
-                                }),
+                                onEdit: () async => await Get.toNamed(
+                                  '/add-purchase',
+                                  arguments: {
+                                    "isEditMode": true,
+                                    "editPurchaseValue": controller.purchaseRepo
+                                        .purchaseList?.data?.purchase?[index],
+                                  },
+                                )?.then(
+                                  (value) {
+                                    controller.handleGroupingPurchase();
+                                    controller.handleTabController();
+                                  },
+                                ),
                                 onDelete: () => Get.dialog(
                                   ShowRemoveAlert(
                                     msg:
@@ -193,9 +204,12 @@ class PurchaseListView extends StatelessWidget {
                           final purchaseTransaction =
                               groupedPurchaseList.value[index];
                           return TransactionInfoWidget(
-                            totalAmount: purchaseTransaction.totalAmount ?? 0,
-                            paidAmount: purchaseTransaction.paidAmount ?? 0,
-                            dueAmount: purchaseTransaction.dueAmount ?? 0,
+                            totalAmount:
+                                purchaseTransaction.totalAmount?.toInt() ?? 0,
+                            paidAmount:
+                                purchaseTransaction.paidAmount?.toInt() ?? 0,
+                            dueAmount:
+                                purchaseTransaction.dueAmount?.toInt() ?? 0,
                             dateTime: DateTime.parse(
                                 purchaseTransaction.purchaseDate ?? ""),
                             transactionID: purchaseTransaction.invoice ?? '',
@@ -204,12 +218,18 @@ class PurchaseListView extends StatelessWidget {
                                 : "Unpaid",
                             onReceived: () => print("On Received"),
                             onReturn: () => print("On Return"),
-                            onEdit: () =>
-                                Get.toNamed('/add-purchase', arguments: {
-                              "isEditMode": true,
-                              "editPurchaseValue": controller.purchaseRepo
-                                  .purchaseList?.data?.purchase?[index],
-                            }),
+                            onEdit: () async => await Get.toNamed(
+                              '/add-purchase',
+                              arguments: {
+                                "isEditMode": true,
+                                "editPurchaseValue": purchaseTransaction,
+                              },
+                            )?.then(
+                              (value) {
+                                controller.handleGroupingPurchase();
+                                controller.handleTabController();
+                              },
+                            ),
                             onDelete: () => Get.dialog(
                               ShowRemoveAlert(
                                 msg:
