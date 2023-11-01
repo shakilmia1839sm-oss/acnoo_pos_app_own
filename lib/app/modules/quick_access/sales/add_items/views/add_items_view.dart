@@ -300,11 +300,18 @@ class AddItemsView extends StatelessWidget {
                                                       productName: controller
                                                           .itemNameController
                                                           .text,
-                                                      previousSLNo: controller
-                                                              .selectedProduct
-                                                              .value
-                                                              ?.serialNo ??
-                                                          [],
+                                                      previousSLNo: (controller
+                                                                  .isEditMode &&
+                                                              !controller
+                                                                  .fromPurchase)
+                                                          ? (controller.editItem
+                                                                  ?.serialNo ??
+                                                              [])
+                                                          : (controller
+                                                                  .selectedProduct
+                                                                  .value
+                                                                  ?.serialNo ??
+                                                              []),
                                                       serialNumbers: controller
                                                           .serialNumbers,
                                                       saleSerialNumbers: controller
@@ -334,6 +341,8 @@ class AddItemsView extends StatelessWidget {
                                                           )),
                                                       fromSales: !controller
                                                           .fromPurchase,
+                                                      isEditMode:
+                                                          controller.isEditMode,
                                                     ),
                                                   );
                                                 }

@@ -37,7 +37,9 @@ class AddItemsController extends GetxController {
         dealerPriceController.text = editItem?.dealerPrice ?? "";
         wholesalePriceController.text = editItem?.wholesalePrice ?? "";
 
-        serialNumbers = editItem?.serialNo ?? [];
+        serialNumbers = fromPurchase
+            ? (editItem?.serialNo ?? [])
+            : (selectedProduct.value?.serialNo ?? []);
       }
     }
   }
