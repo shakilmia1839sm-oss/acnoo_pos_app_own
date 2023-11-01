@@ -122,6 +122,7 @@ class HomeScreenView extends StatelessWidget {
                                 //Add Other Arguments if necessary
                                 arguments: switch (controller.menuItems[index]
                                     ["title"]) {
+                                  "Sales" => {"isEditMode": false},
                                   "Purchase" => {"isEditMode": false},
                                   _ => null,
                                 },
