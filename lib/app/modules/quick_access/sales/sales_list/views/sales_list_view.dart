@@ -120,45 +120,58 @@ class SalesListView extends StatelessWidget {
                   controller: controller.tabController,
                   children: List.generate(
                     controller.tabTitle.length,
-                    (index) => (controller.salesRepo.salesList?.data.sale.data
-                                    .length ??
-                                0) ==
-                            0
-                        ? AcnooEmptyScreen(yourMsg: 'No Data Found')
-                        : ListView.builder(
-                            padding: REdgeInsets.only(bottom: 80),
-                            itemCount: controller.salesRepo.salesList?.data.sale
-                                    .data.length ??
-                                0,
-                            itemBuilder: (context, salesIndex) {
-                              //Single Sale Data
-                              final salesData = controller.salesRepo.salesList
-                                  ?.data.sale.data[salesIndex];
-                              return Visibility(
-                                // visible: ,
-                                child: Visibility(
-                                  visible: controller.tabTitle[index] ==
-                                          "All Sales"
-                                      ? true
-                                      : controller.tabTitle[salesIndex] ==
-                                          controller.groupedSalesList.entries
-                                              .toList()[index]
-                                              .key,
-                                  child: TransactionInfoWidget(
-                                    customerName: salesData?.party.name,
-                                    totalAmount: salesData?.totalAmount,
-                                    paidAmount: salesData?.paidAmount,
-                                    dueAmount: salesData?.dueAmount,
-                                    transactionID: salesData?.invoice,
-                                    dateTime: salesData?.createdAt,
-                                    status: (salesData?.dueAmount ?? 0) <= 0
-                                        ? "Paid"
-                                        : "Due",
+                    (tabIndex) {
+                      final salesList =
+                          controller.salesRepo.salesList?.data.sale.data;
+
+                      return (salesList?.isEmpty ?? true)
+                          ? AcnooEmptyScreen(yourMsg: 'No Sales Data Found')
+                          : ListView.builder(
+                              itemCount: salesList?.length,
+                              itemBuilder: (context, index) {
+                                final salesData = salesList?[index];
+                                return Visibility(
+                                  // visible:
+                                  //     controller.tabTitle[index] == "All Sales"
+                                  //         ? true
+                                  //         : controller.tabTitle[index] ==
+                                  //             switch (salesData?.dueAmount) {
+                                  //               0 => "Paid Sales",
+                                  //               _ => "Due Sales",
+                                  //             },
+                                  child: Visibility(
+                                    // visible: salesData!.dueAmount > 0,
+                                    child: TransactionInfoWidget(
+                                      customerName: salesData?.party.name,
+                                      totalAmount: salesData?.totalAmount,
+                                      paidAmount: salesData?.paidAmount,
+                                      dueAmount: salesData?.dueAmount,
+                                      transactionID: salesData?.invoice,
+                                      dateTime: salesData?.createdAt,
+                                      status: (salesData?.dueAmount ?? 0) <= 0
+                                          ? "Paid"
+                                          : "Due",
+                                      onEdit: () => print('object'),
+                                      onDelete: () => Get.dialog(
+                                        ShowRemoveAlert(
+                                          msg:
+                                              'Are you sure you want to delete this product?',
+                                          onCancel: () => Get.close(1),
+                                          onYes: () async {
+                                            await controller
+                                                .deleteSales(salesData!.id)
+                                                .then(
+                                                  (value) => Get.close(1),
+                                                );
+                                          },
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
-                          ),
+                                );
+                              },
+                            );
+                    },
                   ),
                 ),
         ),

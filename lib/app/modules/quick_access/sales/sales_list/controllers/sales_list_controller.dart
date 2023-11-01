@@ -1,11 +1,10 @@
-import 'package:electronics_pos/app/data/business/sales/sale/sales_list_model.dart';
 import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
 class SalesListController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+    with GetTickerProviderStateMixin {
   late TabController tabController;
 
   final salesRepo = SalesRepoSingleton.instance;
@@ -17,19 +16,8 @@ class SalesListController extends GetxController
     complete ? isLoading(false) : isLoading(true);
   }
 
-  Map<String, List<SaleData>> groupedSalesList = {};
-  void handleGroupingSale() {
-    groupedSalesList.clear();
-    if (salesRepo.salesList?.data.sale != null &&
-        salesRepo.salesList!.data.sale.data.isNotEmpty) {
-      for (var sale in salesRepo.salesList!.data.sale.data) {
-        String saleStatus = sale.dueAmount <= 0 ? "Paid Sales" : "Due Sales";
-        groupedSalesList.putIfAbsent(saleStatus, () => <SaleData>[]);
-        groupedSalesList[saleStatus]!.add(sale);
-        print(groupedSalesList.keys);
-        update();
-      }
-    }
+  void handleTabController() {
+    tabController = TabController(length: tabTitle.length, vsync: this);
   }
 
   //Filter By Frequency
@@ -52,14 +40,33 @@ class SalesListController extends GetxController
     "Loan Sales",
   ];
 
+  Future<void> deleteSales(int salesID) async {
+    Get.showOverlay(
+      asyncFunction: () async {
+        try {
+          await salesRepo.deleteSales(salesID);
+          salesRepo.salesList?.data.sale.data
+              .removeWhere((sale) => sale.id == salesID);
+        } catch (e) {
+          print("Error deleting brand: $e");
+        }
+      },
+      loadingWidget: Center(
+        child: CircularProgressIndicator(),
+      ),
+    ).then(
+      (value) => update(),
+    );
+  }
+
   @override
   void onInit() async {
     selectedFilterFrequency(filters.entries.first);
+    handleTabController();
 
-    tabController = TabController(length: tabTitle.length, vsync: this);
     await getSalesData().then(
       (value) {
-        handleGroupingSale();
+        handleTabController();
         update();
       },
     );

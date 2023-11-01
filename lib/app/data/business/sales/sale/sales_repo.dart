@@ -181,6 +181,26 @@ class _SalesRepository {
       };
     }
   }
+
+  Future<void> deleteSales(int salesID) async {
+    String token = await _getJWT();
+    try {
+      dio.Response response = await dioClient.delete(
+        _apiConf.baseUrl + _apiConf.sale + '/$salesID',
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      updateSalesList();
+
+      print(response.data);
+    } catch (e) {
+      print(e);
+    }
+  }
 }
 
 class SalesRepoSingleton {
