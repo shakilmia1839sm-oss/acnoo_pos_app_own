@@ -308,11 +308,21 @@ class AddSalesView extends StatelessWidget {
                                               ),
                                               Obx(
                                                 () => Text(
-                                                  '\$${controller.selectedParty.value?.balance ?? 0}',
+                                                  '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
-                                                    color: AcnooAppColors.k05,
+                                                    color: switch (controller
+                                                        .selectedParty
+                                                        .value
+                                                        ?.balanceInfo
+                                                        ?.openingBalanceType) {
+                                                      "Advance" =>
+                                                        AcnooAppColors.k10,
+                                                      "Due" =>
+                                                        AcnooAppColors.k05,
+                                                      _ => AcnooAppColors.k05
+                                                    },
                                                     fontSize: 13,
                                                     fontWeight: FontWeight.w500,
                                                   ),
@@ -326,6 +336,7 @@ class AddSalesView extends StatelessWidget {
                                           SearchField<Party>(
                                             controller:
                                                 controller.partyListController,
+                                            inputType: TextInputType.name,
                                             searchInputDecoration:
                                                 InputDecoration(
                                               labelText: 'Parties*',
@@ -549,19 +560,25 @@ class AddSalesView extends StatelessWidget {
                                                                 RSizedBox(
                                                                     height: 4),
                                                                 Text(
-                                                                  "\$${party.balance}",
+                                                                  "\$${(party.balance ?? 0).abs()}",
                                                                   style: AcnooTextStyle
                                                                       .kSubtitleText
                                                                       .copyWith(
                                                                     fontSize:
                                                                         13.sp,
-                                                                    color: (party.balance ??
-                                                                                0) <
-                                                                            1000
-                                                                        ? AcnooAppColors
+                                                                    color: switch (party
+                                                                        .balanceInfo
+                                                                        ?.openingBalanceType) {
+                                                                      "Advance" =>
+                                                                        AcnooAppColors
+                                                                            .k10,
+                                                                      "Due" =>
+                                                                        AcnooAppColors
+                                                                            .k05,
+                                                                      _ =>
+                                                                        AcnooAppColors
                                                                             .k05
-                                                                        : AcnooAppColors
-                                                                            .k09,
+                                                                    },
                                                                   ),
                                                                 )
                                                               ],
