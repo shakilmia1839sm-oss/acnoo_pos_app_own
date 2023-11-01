@@ -158,7 +158,7 @@ class ProductListView extends StatelessWidget {
                                   visible: controller.foundProduct.value,
                                   child: Padding(
                                     padding: REdgeInsets.only(
-                                        top: index == 0 ? 16 : 0),
+                                        top: index == 0 ? 16 : 8),
                                     child: ProductCard(
                                       onTap: () async => await Get.toNamed(
                                         '/product-details',
