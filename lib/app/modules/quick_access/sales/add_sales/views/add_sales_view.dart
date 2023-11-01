@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -716,53 +717,90 @@ class AddSalesView extends StatelessWidget {
                                                         ? 0
                                                         : 4,
                                                   ),
-                                                  child: AddedItemWidget(
-                                                    serialNo: index + 1,
-                                                    productName:
-                                                        product.productName,
-                                                    freeQty: int.parse(
-                                                      product.freeQuantity,
+                                                  child: Slidable(
+                                                    child: AddedItemWidget(
+                                                      onTap: () async =>
+                                                          await Get.toNamed(
+                                                        '/add-items',
+                                                        arguments: {
+                                                          "fromPurchase": false,
+                                                          "isEditMode": true,
+                                                          "item": product,
+                                                        },
+                                                      )!
+                                                              .then(
+                                                        (value) =>
+                                                            controller.update(),
+                                                      ),
+                                                      serialNo: index + 1,
+                                                      productName:
+                                                          product.productName,
+                                                      freeQty: int.parse(
+                                                        product.freeQuantity,
+                                                      ),
+                                                      productUnit:
+                                                          product.unit?.name ??
+                                                              '',
+                                                      salePrice: int.parse(
+                                                          product.salePrice),
+                                                      selectedQty: int.parse(
+                                                          product.quantity),
+                                                      discount: product
+                                                              .discountInPercent ??
+                                                          0,
+                                                      showItemName: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Item Name']!
+                                                          .value,
+                                                      showItemPrice: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Item Price']!
+                                                          .value,
+                                                      showItemQty: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Quantity']!
+                                                          .value,
+                                                      showFreeQty: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Free Items']!
+                                                          .value,
+                                                      showItemDiscount: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Discount']!
+                                                          .value,
+                                                      showItemTax: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Tax']!
+                                                          .value,
                                                     ),
-                                                    productUnit:
-                                                        product.unit?.name ??
-                                                            '',
-                                                    salePrice: int.parse(
-                                                        product.salePrice),
-                                                    selectedQty: int.parse(
-                                                        product.quantity),
-                                                    discount: product
-                                                            .discountInPercent ??
-                                                        0,
-                                                    showItemName: controller
-                                                        .drawerSettings[
-                                                            'Items Section']![
-                                                            'Item Name']!
-                                                        .value,
-                                                    showItemPrice: controller
-                                                        .drawerSettings[
-                                                            'Items Section']![
-                                                            'Item Price']!
-                                                        .value,
-                                                    showItemQty: controller
-                                                        .drawerSettings[
-                                                            'Items Section']![
-                                                            'Quantity']!
-                                                        .value,
-                                                    showFreeQty: controller
-                                                        .drawerSettings[
-                                                            'Items Section']![
-                                                            'Free Items']!
-                                                        .value,
-                                                    showItemDiscount: controller
-                                                        .drawerSettings[
-                                                            'Items Section']![
-                                                            'Discount']!
-                                                        .value,
-                                                    showItemTax: controller
-                                                        .drawerSettings[
-                                                            'Items Section']![
-                                                            'Tax']!
-                                                        .value,
+                                                    direction: Axis.horizontal,
+                                                    endActionPane: ActionPane(
+                                                      motion: ScrollMotion(),
+                                                      extentRatio: 0.18.w,
+                                                      children: [
+                                                        IconButton(
+                                                          onPressed: () {
+                                                            controller
+                                                                .salesRepo.items
+                                                                .remove(
+                                                                    product);
+                                                            controller.update();
+                                                          },
+                                                          icon: Icon(
+                                                            IconlyBold.delete,
+                                                            color:
+                                                                AcnooAppColors
+                                                                    .k06,
+                                                          ),
+                                                        )
+                                                      ],
+                                                    ),
                                                   ),
                                                 );
                                               },
