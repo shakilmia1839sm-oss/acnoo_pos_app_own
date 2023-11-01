@@ -122,7 +122,7 @@ class SalesListView extends StatelessWidget {
                     controller.tabTitle.length,
                     (tabIndex) {
                       final salesList =
-                          controller.salesRepo.salesList?.data.sale.data;
+                          controller.salesRepo.salesList?.data?.sale?.data;
 
                       return (salesList?.isEmpty ?? true)
                           ? AcnooEmptyScreen(yourMsg: 'No Sales Data Found')
@@ -142,16 +142,27 @@ class SalesListView extends StatelessWidget {
                                   child: Visibility(
                                     // visible: salesData!.dueAmount > 0,
                                     child: TransactionInfoWidget(
-                                      customerName: salesData?.party.name,
+                                      customerName: salesData?.party?.name,
                                       totalAmount: salesData?.totalAmount,
                                       paidAmount: salesData?.paidAmount,
                                       dueAmount: salesData?.dueAmount,
                                       transactionID: salesData?.invoice,
-                                      dateTime: salesData?.createdAt,
+                                      dateTime: DateTime.tryParse(
+                                          salesData?.createdAt ?? ''),
                                       status: (salesData?.dueAmount ?? 0) <= 0
                                           ? "Paid"
                                           : "Due",
-                                      onEdit: () => print('object'),
+                                      onEdit: () async => await Get.toNamed(
+                                        '/add-sales',
+                                        arguments: {
+                                          "isEditMode": true,
+                                          "editSalesValue": salesData,
+                                        },
+                                      )?.then(
+                                        (value) {
+                                          controller.handleTabController();
+                                        },
+                                      ),
                                       onDelete: () => Get.dialog(
                                         ShowRemoveAlert(
                                           msg:
@@ -159,7 +170,7 @@ class SalesListView extends StatelessWidget {
                                           onCancel: () => Get.close(1),
                                           onYes: () async {
                                             await controller
-                                                .deleteSales(salesData!.id)
+                                                .deleteSales(salesData!.id!)
                                                 .then(
                                                   (value) => Get.close(1),
                                                 );

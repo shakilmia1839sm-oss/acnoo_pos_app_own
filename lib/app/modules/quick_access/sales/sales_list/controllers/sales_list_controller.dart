@@ -41,11 +41,11 @@ class SalesListController extends GetxController
   ];
 
   Future<void> deleteSales(int salesID) async {
-    Get.showOverlay(
+    await Get.showOverlay(
       asyncFunction: () async {
         try {
           await salesRepo.deleteSales(salesID);
-          salesRepo.salesList?.data.sale.data
+          salesRepo.salesList?.data?.sale?.data!
               .removeWhere((sale) => sale.id == salesID);
         } catch (e) {
           print("Error deleting brand: $e");
