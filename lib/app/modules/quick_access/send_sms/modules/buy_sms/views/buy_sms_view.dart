@@ -51,7 +51,7 @@ class BuySmsView extends GetView<BuySmsController> {
                 child: InkWell(
                   onTap: () {},
                   child: Padding(
-                    padding: REdgeInsets.only(right: 24),
+                    padding: REdgeInsets.only(right: 20),
                     child: Text.rich(
                       TextSpan(
                         children: [
@@ -77,7 +77,7 @@ class BuySmsView extends GetView<BuySmsController> {
       ),
       bottomNavigationBar: Container(
         color: AcnooAppColors.kWhite,
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: TextButton(
           onPressed: () => Get.toNamed('/confirm-payment'),
           style: AcnooButtonStyle.kPrimaryTextButton,
@@ -88,7 +88,7 @@ class BuySmsView extends GetView<BuySmsController> {
           child: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         child: Padding(
-          padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
+          padding: REdgeInsets.fromLTRB(20, 24, 20, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

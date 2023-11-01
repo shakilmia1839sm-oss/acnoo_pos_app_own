@@ -79,7 +79,7 @@ class HomeScreenView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           topBarBgColor: AcnooAppColors.kbg,
           topBar: Padding(
-            padding: REdgeInsets.only(left: 24, right: 12),
+            padding: REdgeInsets.only(left: 20, right: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -103,7 +103,7 @@ class HomeScreenView extends StatelessWidget {
                     children: [
                       //--------Grid Menus--------//
                       GridView.builder(
-                        padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                        padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
                         physics: NeverScrollableScrollPhysics(),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           childAspectRatio: 114 / 97,
@@ -169,7 +169,7 @@ class HomeScreenView extends StatelessWidget {
 
                       //What's New
                       Padding(
-                        padding: REdgeInsets.fromLTRB(24, 12, 0, 12),
+                        padding: REdgeInsets.fromLTRB(20, 12, 0, 12),
                         child: Text(
                           'What’s new',
                           style: AcnooTextStyle.kHeadingText.copyWith(
@@ -188,7 +188,7 @@ class HomeScreenView extends StatelessWidget {
                             padding: REdgeInsets.only(
                                 left: index == controller.bannerAds.length - 1
                                     ? 0
-                                    : 24,
+                                    : 20,
                                 right: index == controller.bannerAds.length - 1
                                     ? 0
                                     : 18),

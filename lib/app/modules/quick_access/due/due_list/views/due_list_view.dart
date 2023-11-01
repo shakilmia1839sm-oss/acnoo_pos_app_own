@@ -20,7 +20,7 @@ class DueListView extends GetView<DueListController> {
         title: Text('Due List'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
             child: DropdownButton2(
               underline: SizedBox(),
               style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -97,7 +97,7 @@ class DueListView extends GetView<DueListController> {
 
               //Overview
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 height: 60.h,
                 decoration: BoxDecoration(
                   color: AcnooAppColors.kbg,
@@ -133,7 +133,7 @@ class DueListView extends GetView<DueListController> {
               ),
               //Search Field
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 16, 24, 8),
+                padding: REdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: TextFormField(
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(FeatherIcons.search, size: 24.sp),

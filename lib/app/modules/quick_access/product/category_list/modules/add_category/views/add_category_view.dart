@@ -23,7 +23,7 @@ class AddCategoryView extends StatelessWidget {
           child: Form(
             key: controller.formKey,
             child: SingleChildScrollView(
-              padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
+              padding: REdgeInsets.fromLTRB(20, 24, 20, 0),
               child: Column(
                 children: [
                   TextFormField(

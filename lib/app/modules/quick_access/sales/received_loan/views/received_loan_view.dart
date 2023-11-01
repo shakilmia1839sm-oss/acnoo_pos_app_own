@@ -21,7 +21,7 @@ class ReceivedLoanView extends GetView<ReceivedLoanController> {
 
       //Action Button
       bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: Row(
           children: [
@@ -374,7 +374,7 @@ class ReceivedLoanView extends GetView<ReceivedLoanController> {
 
               //Payment Type
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24),
+                padding: REdgeInsets.symmetric(horizontal: 20),
                 decoration: BoxDecoration(
                   border: Border.symmetric(
                     horizontal: BorderSide(color: AcnooAppColors.kLine),

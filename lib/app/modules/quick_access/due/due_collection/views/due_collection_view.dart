@@ -23,7 +23,7 @@ class DueCollectionView extends GetView<DueCollectionController> {
 
       //Action Button
       bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: Row(
           children: [
@@ -349,7 +349,7 @@ class DueCollectionView extends GetView<DueCollectionController> {
 
                 //Payment Type
                 Container(
-                  padding: REdgeInsets.symmetric(horizontal: 24),
+                  padding: REdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
                     border: Border.symmetric(
                       horizontal: BorderSide(color: AcnooAppColors.kLine),
@@ -432,7 +432,7 @@ class DueCollectionView extends GetView<DueCollectionController> {
                       labelText: 'Transaction ID',
                       hintText: 'Enter Transaction ID',
                     ),
-                  ).marginSymmetric(horizontal: 24.w, vertical: 20.h),
+                  ).marginSymmetric(horizontal: 20.w, vertical: 20.h),
                 ),
 
                 //Bank

@@ -332,7 +332,7 @@ class ShowZeroBalance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: REdgeInsets.all(24),
+      margin: REdgeInsets.all(20),
       height: 274,
       padding: REdgeInsets.fromLTRB(44, 16, 44, 24),
       alignment: Alignment.center,

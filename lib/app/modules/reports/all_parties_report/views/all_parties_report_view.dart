@@ -21,7 +21,7 @@ class AllPartiesReportView extends GetView<AllPartiesReportController> {
         title: Text('All Parties Ledger'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -219,7 +219,7 @@ class AllPartiesReportView extends GetView<AllPartiesReportController> {
                   Container(
                     height: 54.h,
                     width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    margin: REdgeInsets.symmetric(horizontal: 20),
                     color: AcnooAppColors.kLine,
                   ),
                   Column(
@@ -317,7 +317,7 @@ class AllPartiesReportBottomSheet extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),

@@ -75,7 +75,7 @@ class PartiesListView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () async => await Get.toNamed(
@@ -121,7 +121,7 @@ class PartiesListView extends StatelessWidget {
 
                 //Search Field
                 Padding(
-                  padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
+                  padding: REdgeInsets.fromLTRB(20, 16, 20, 0),
                   child: TextFormField(
                     controller: controller.searchController,
                     decoration: AcnooInputDecoration.kSearchTextField.copyWith(
@@ -233,7 +233,7 @@ class FilterBottomSheet extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
@@ -257,7 +257,7 @@ class FilterBottomSheet extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: REdgeInsets.all(24),
+          padding: REdgeInsets.all(20),
           child: GetBuilder<PartiesListController>(
             init: PartiesListController(),
             builder: (controller) {
@@ -302,7 +302,7 @@ class FilterBottomSheet extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: REdgeInsets.fromLTRB(24, 0, 24, 24),
+          padding: REdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Row(
             children: [
               Expanded(

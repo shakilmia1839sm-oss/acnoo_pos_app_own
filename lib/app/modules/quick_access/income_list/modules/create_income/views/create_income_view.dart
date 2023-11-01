@@ -16,7 +16,7 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
     return Scaffold(
       appBar: AppBar(title: Text('Create Income')),
       bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
           onPressed: () {},
@@ -26,7 +26,7 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
       ),
       body: AcnooScaffoldContainer(
         child: SingleChildScrollView(
-          padding: REdgeInsets.all(24),
+          padding: REdgeInsets.all(20),
           child: Column(
             children: [
               Row(

@@ -55,7 +55,7 @@ class AllOnlineStoreItemView extends GetView<AllOnlineStoreItemController> {
           ),
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
@@ -77,7 +77,7 @@ class AllOnlineStoreItemBottomSheet extends StatelessWidget {
       builder: (controller) => Column(
         children: [
           Container(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),

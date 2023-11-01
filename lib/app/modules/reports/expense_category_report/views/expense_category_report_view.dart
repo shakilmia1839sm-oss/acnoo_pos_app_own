@@ -21,7 +21,7 @@ class ExpenseCategoryReportView
         title: Text('Expense Category'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -208,7 +208,7 @@ class ExpenseCategoryReportView
                   Container(
                     height: 54.h,
                     width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    margin: REdgeInsets.symmetric(horizontal: 20),
                     color: AcnooAppColors.kLine,
                   ),
                   Text(
@@ -224,7 +224,7 @@ class ExpenseCategoryReportView
 
             //Search Field
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: TextFormField(
                 decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                   prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
@@ -235,7 +235,7 @@ class ExpenseCategoryReportView
           ],
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(

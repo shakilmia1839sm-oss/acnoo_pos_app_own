@@ -18,7 +18,7 @@ class AddNewStoreView extends GetView<AddNewStoreController> {
 
       //Action Button
       bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
           onPressed: () => controller.handleSave(),
@@ -30,7 +30,7 @@ class AddNewStoreView extends GetView<AddNewStoreController> {
         init: AddNewStoreController(),
         builder: (controller) => AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.all(24),
+            padding: REdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

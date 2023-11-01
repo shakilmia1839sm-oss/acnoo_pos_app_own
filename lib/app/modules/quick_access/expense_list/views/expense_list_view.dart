@@ -22,7 +22,7 @@ class ExpenseListView extends GetView<ExpenseListController> {
           title: Text('Expense'),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: DropdownButton2(
                 underline: SizedBox(),
                 style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -90,7 +90,7 @@ class ExpenseListView extends GetView<ExpenseListController> {
                 ),
               ),
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(color: AcnooAppColors.kLine),
@@ -126,7 +126,7 @@ class ExpenseListView extends GetView<ExpenseListController> {
 
               //SeachField
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 24),
+                padding: REdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(UniconsLine.search),
@@ -173,7 +173,7 @@ class AllExpenseTab extends StatelessWidget {
                   // borderRadius: BorderRadius.circular(8),
                 ),
                 child: ListTile(
-                  contentPadding: REdgeInsets.symmetric(horizontal: 24),
+                  contentPadding: REdgeInsets.symmetric(horizontal: 20),
                   title: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -288,7 +288,7 @@ class AllExpenseTab extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
             onPressed: () => Get.toNamed('/create-expense'),
             style: AcnooButtonStyle.kPrimaryTextButton,
@@ -306,7 +306,7 @@ class ExpenseInfoDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: REdgeInsets.all(24),
+      insetPadding: REdgeInsets.all(20),
       child: Padding(
         padding: REdgeInsets.fromLTRB(16, 12, 16, 20),
         child: Column(
@@ -422,13 +422,13 @@ class ExpenseCategoryTab extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ListView.builder(
-                      padding: REdgeInsets.symmetric(horizontal: 24),
+                      padding: REdgeInsets.symmetric(horizontal: 20),
                       itemCount: controller.expenseCategory.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(
                             top: index == 0 ? 16 : 0, bottom: 16),
                         child: Container(
-                          padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
+                          padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(color: AcnooAppColors.kLine),
@@ -491,7 +491,7 @@ class ExpenseCategoryTab extends StatelessWidget {
                   ),
                   Padding(
                     padding:
-                        REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextButton(
                       onPressed: () => Get.toNamed(
                         '/create-expense-category',

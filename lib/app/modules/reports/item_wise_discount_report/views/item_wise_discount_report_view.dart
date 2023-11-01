@@ -22,7 +22,7 @@ class ItemWiseDiscountReportView
         title: Text('Item Wise Discount'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -193,7 +193,7 @@ class ItemWiseDiscountReportView
 
             //Search Field
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: TextFormField(
                 decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                   prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
@@ -204,7 +204,7 @@ class ItemWiseDiscountReportView
           ],
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),

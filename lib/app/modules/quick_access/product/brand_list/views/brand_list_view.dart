@@ -21,7 +21,7 @@ class BrandListView extends GetView<BrandListController> {
         builder: (controller) {
           return AcnooScaffoldContainer(
             topBar: Padding(
-              padding: REdgeInsets.all(24),
+              padding: REdgeInsets.all(20),
               child: Row(
                 children: [
                   Expanded(
@@ -70,7 +70,7 @@ class BrandListView extends GetView<BrandListController> {
                       : ListView.builder(
                           itemCount: controller.brandsRepo.brands.length,
                           itemBuilder: (context, index) => Container(
-                            padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
+                            padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
                             decoration: BoxDecoration(
                               border: Border(
                                 bottom: BorderSide(color: AcnooAppColors.kLine),

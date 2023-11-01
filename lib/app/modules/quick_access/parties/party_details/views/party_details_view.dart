@@ -49,7 +49,7 @@ class PartyDetailsView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () => Get.toNamed(

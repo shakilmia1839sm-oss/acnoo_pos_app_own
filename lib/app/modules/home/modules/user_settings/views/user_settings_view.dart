@@ -174,7 +174,7 @@ class UserSettingsView extends StatelessWidget {
 
               //Copyright
               Padding(
-                padding: REdgeInsets.all(24),
+                padding: REdgeInsets.all(20),
                 child: Text(
                   'Acnoo POS V-1.0',
                   style: AcnooTextStyle.kSubtitleText.copyWith(

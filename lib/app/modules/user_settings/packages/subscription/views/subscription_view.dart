@@ -34,7 +34,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
         //Buy Now Button
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
             //TODO:Add Navigation to payment screen
             onPressed: () => Get.toNamed('/'),
@@ -69,7 +69,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
                 ),
               ),
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 14),
                 decoration: BoxDecoration(
                   color: AcnooAppColors.kbg,
                   border: Border(

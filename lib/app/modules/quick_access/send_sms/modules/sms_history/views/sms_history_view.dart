@@ -43,7 +43,7 @@ class SMSHistory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
+      padding: REdgeInsets.fromLTRB(20, 16, 20, 0),
       itemCount: 5,
       itemBuilder: (context, index) => Container(
         padding: REdgeInsets.fromLTRB(16, 10, 12, 10),
@@ -123,7 +123,7 @@ class ShowSMSDetailsPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     final index = Get.arguments;
     return Dialog(
-      insetPadding: REdgeInsets.all(24),
+      insetPadding: REdgeInsets.all(20),
       child: Padding(
         padding: REdgeInsets.fromLTRB(14, 0, 14, 20),
         child: Column(
@@ -220,7 +220,7 @@ class TransactionHistory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
+      padding: REdgeInsets.fromLTRB(20, 16, 20, 0),
       itemCount: 5,
       itemBuilder: (context, index) => Container(
         padding: REdgeInsets.fromLTRB(16, 10, 12, 10),
@@ -300,7 +300,7 @@ class ShowTransactionDetailsPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     final index = Get.arguments;
     return Dialog(
-      insetPadding: REdgeInsets.all(24),
+      insetPadding: REdgeInsets.all(20),
       child: Padding(
         padding: REdgeInsets.fromLTRB(14, 16, 14, 20),
         child: Column(

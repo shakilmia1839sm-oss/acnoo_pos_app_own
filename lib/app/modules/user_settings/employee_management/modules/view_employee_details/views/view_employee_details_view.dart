@@ -16,7 +16,7 @@ class ViewEmployeeDetailsView extends GetView<ViewEmployeeDetailsController> {
 
       //Action Button
       bottomNavigationBar: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: Row(
           children: [

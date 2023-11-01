@@ -32,7 +32,7 @@ class OnboardView extends GetView<OnboardController> {
 
       //Next / Use Acnoo POS Button
       bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: Obx(() => TextButton(
             onPressed: () => controller.nextPage(),
             style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
@@ -58,7 +58,7 @@ class OnboardView extends GetView<OnboardController> {
               itemBuilder: (context, index) => Column(
                 children: [
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 44.w),
+                    padding: REdgeInsets.symmetric(horizontal: 44),
                     child: Container(
                       height: 288.h,
                       decoration: BoxDecoration(
@@ -72,7 +72,7 @@ class OnboardView extends GetView<OnboardController> {
                   ),
                   RSizedBox(height: 70),
                   Padding(
-                    padding: REdgeInsets.symmetric(horizontal: 24),
+                    padding: REdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       children: [
                         Text(controller.onboardItems[index].title,

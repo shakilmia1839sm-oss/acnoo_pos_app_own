@@ -20,7 +20,7 @@ class ChangeOrderStatusBottomSheet extends StatelessWidget {
         children: [
           //Headers
           Container(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),

@@ -19,7 +19,7 @@ class AddBrandView extends StatelessWidget {
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.all(24),
+            padding: REdgeInsets.all(20),
             child: Form(
               key: controller.formKey,
               child: Column(

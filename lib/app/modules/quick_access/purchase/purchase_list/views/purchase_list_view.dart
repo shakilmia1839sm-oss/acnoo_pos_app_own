@@ -23,7 +23,7 @@ class PurchaseListView extends StatelessWidget {
           title: Text('Purchase List'),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: DropdownButton2(
                 underline: SizedBox(),
                 style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -113,7 +113,7 @@ class PurchaseListView extends StatelessWidget {
 
               //Search Field
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
                 child: TextFormField(
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(FeatherIcons.search, size: 24.sp),

@@ -39,7 +39,7 @@ class ProductListView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () async => await Get.toNamed(
@@ -86,7 +86,7 @@ class ProductListView extends StatelessWidget {
 
               //Search Field
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
+                padding: REdgeInsets.fromLTRB(20, 16, 20, 0),
                 child: TextFormField(
                     controller: controller.searchController,
                     decoration: AcnooInputDecoration.kSearchTextField.copyWith(

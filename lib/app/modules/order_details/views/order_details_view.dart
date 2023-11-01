@@ -21,7 +21,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
           title: Text('Order Details'),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: InkWell(
                 onTap: () => Get.bottomSheet(
                   ChangeOrderStatusBottomSheet(),

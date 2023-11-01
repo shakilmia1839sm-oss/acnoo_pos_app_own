@@ -18,7 +18,7 @@ class CongratulationView extends GetView<CongratulationController> {
       //Continue button
       bottomNavigationBar: Container(
         color: AcnooAppColors.kWhite,
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: TextButton(
           onPressed: () => controller.goToHome(),
           style: AcnooButtonStyle.kPrimaryTextButton.copyWith(

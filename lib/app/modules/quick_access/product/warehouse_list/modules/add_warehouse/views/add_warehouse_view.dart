@@ -20,7 +20,7 @@ class AddWarehouseView extends StatelessWidget {
               controller.isEditMode ? 'Edit Warehouse' : 'Add New Warehouse'),
         ),
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () {
@@ -53,7 +53,7 @@ class AddWarehouseView extends StatelessWidget {
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.all(24),
+            padding: REdgeInsets.all(20),
             child: Form(
               key: controller.formKey,
               child: Column(

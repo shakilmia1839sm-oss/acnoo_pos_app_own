@@ -23,7 +23,7 @@ class WarehouseListView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           //Search Field
           topBar: Padding(
-            padding: REdgeInsets.all(24),
+            padding: REdgeInsets.all(20),
             child: Row(
               children: [
                 Expanded(
@@ -67,7 +67,7 @@ class WarehouseListView extends StatelessWidget {
                       yourMsg: 'No Category Added',
                     )
                   : ListView.builder(
-                      padding: REdgeInsets.symmetric(horizontal: 24),
+                      padding: REdgeInsets.symmetric(horizontal: 20),
                       itemCount: controller.warehouseRepo.warehouseList.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(bottom: 6),

@@ -19,7 +19,7 @@ class ManageStoreOrderView extends GetView<ManageStoreOrderController> {
         title: Text('Mange Orders'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
             child: DropdownButton2(
               underline: SizedBox(),
               style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -92,7 +92,7 @@ class ManageStoreOrderView extends GetView<ManageStoreOrderController> {
           ),
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),

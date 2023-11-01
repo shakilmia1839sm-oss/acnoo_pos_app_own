@@ -26,7 +26,7 @@ class LoginView extends GetView<LoginController> {
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
             padding: REdgeInsets.fromLTRB(
-                24, controller.logoSize.spacing.value, 24, 0),
+                20, controller.logoSize.spacing.value, 20, 0),
             child: Form(
               key: controller.loginFormKey,
               child: Column(

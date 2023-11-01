@@ -17,7 +17,7 @@ class ProductWarrantyView extends GetView<ProductWarrantyController> {
       appBar: AppBar(title: Text('Check Product Warranty')),
       body: AcnooScaffoldContainer(
         topBar: Padding(
-          padding: REdgeInsets.all(24),
+          padding: REdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -39,7 +39,7 @@ class ProductWarrantyView extends GetView<ProductWarrantyController> {
           ),
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),

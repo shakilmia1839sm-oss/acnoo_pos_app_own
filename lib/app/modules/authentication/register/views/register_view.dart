@@ -26,7 +26,7 @@ class RegisterView extends GetView<RegisterController> {
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
               padding: REdgeInsets.fromLTRB(
-                  24, controller.logoSize.spacing.value, 24, 16),
+                  20, controller.logoSize.spacing.value, 20, 16),
               child: Form(
                 key: controller.regFormKey,
                 child: Column(

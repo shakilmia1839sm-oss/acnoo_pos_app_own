@@ -63,7 +63,7 @@ class ProductDetailsView extends StatelessWidget {
 
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.fromLTRB(24, 20, 24, 12),
+            padding: REdgeInsets.fromLTRB(20, 20, 20, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

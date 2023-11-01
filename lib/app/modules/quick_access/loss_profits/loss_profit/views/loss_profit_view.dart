@@ -29,7 +29,7 @@ class LossProfitView extends GetView<LossProfitController> {
 
         body: AcnooScaffoldContainer(
           topBar: Padding(
-            padding: REdgeInsets.fromLTRB(24, 24, 24, 8),
+            padding: REdgeInsets.fromLTRB(20, 24, 20, 8),
             child: Column(
               children: [
                 //Filters

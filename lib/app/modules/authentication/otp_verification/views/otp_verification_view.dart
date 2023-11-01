@@ -21,7 +21,7 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
         child: Form(
           key: controller.formKey,
           child: SingleChildScrollView(
-            padding: REdgeInsets.fromLTRB(24, 20, 24, 12),
+            padding: REdgeInsets.fromLTRB(20, 20, 20, 12),
             child: Column(
               children: [
                 Text.rich(

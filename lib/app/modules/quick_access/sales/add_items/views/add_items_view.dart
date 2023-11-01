@@ -44,7 +44,7 @@ class AddItemsView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: Row(
             children: [
@@ -76,7 +76,7 @@ class AddItemsView extends StatelessWidget {
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : SingleChildScrollView(
-                  padding: REdgeInsets.all(24),
+                  padding: REdgeInsets.all(20),
                   child: Obx(
                     () => Form(
                       key: controller.formKey,

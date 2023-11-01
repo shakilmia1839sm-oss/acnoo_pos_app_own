@@ -22,7 +22,7 @@ class EditProfileView extends StatelessWidget {
         //Next / Use Acnoo POS Button
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
           child: TextButton(
             onPressed: () => controller.handleSubmit(
               loadingWidget: Center(

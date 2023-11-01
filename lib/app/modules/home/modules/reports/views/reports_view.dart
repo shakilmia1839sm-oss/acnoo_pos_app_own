@@ -17,12 +17,12 @@ class ReportsView extends GetView<ReportsController> {
     return Scaffold(
       appBar: AppBar(
         leading: SizedBox(),
-        leadingWidth: 24.w,
+        leadingWidth: 20.w,
         title: Text('Reports'),
       ),
       body: AcnooScaffoldContainer(
         child: SingleChildScrollView(
-          padding: REdgeInsets.all(24),
+          padding: REdgeInsets.all(20),
           child: Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(

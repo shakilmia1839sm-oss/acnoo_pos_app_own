@@ -78,7 +78,7 @@ class ConfirmTopupView extends GetView<ConfirmTopupController> {
           ),
         ),
         child: Padding(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           child: Container(
             decoration: BoxDecoration(
               color: AcnooAppColors.kWhite,

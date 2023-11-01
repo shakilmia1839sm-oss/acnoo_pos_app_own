@@ -58,7 +58,7 @@ class SendSmsView extends GetView<SendSmsController> {
                           constraints: BoxConstraints(minWidth: 55.w)),
                       Center(
                         child: Padding(
-                          padding: REdgeInsets.only(right: 24),
+                          padding: REdgeInsets.only(right: 20),
                           child: Text.rich(
                             TextSpan(
                               children: [
@@ -85,7 +85,7 @@ class SendSmsView extends GetView<SendSmsController> {
         body: !controller.isIDVerified.value
             ? AcnooScaffoldContainer(
                 child: Padding(
-                padding: REdgeInsets.all(24),
+                padding: REdgeInsets.all(20),
                 child: IDVerifyView(),
               ))
             : AcnooScaffoldContainer(
@@ -103,7 +103,7 @@ class SendSmsView extends GetView<SendSmsController> {
                                 child: Container(
                                   margin: REdgeInsets.only(
                                       left: controller.tabTitle.first == title
-                                          ? 24
+                                          ? 20
                                           : 0,
                                       right: 12),
                                   padding: REdgeInsets.symmetric(
@@ -136,7 +136,7 @@ class SendSmsView extends GetView<SendSmsController> {
                   ),
                 ),
                 child: ListView(
-                  padding: REdgeInsets.fromLTRB(24, 0, 24, 0),
+                  padding: REdgeInsets.fromLTRB(20, 0, 20, 0),
                   children: [
                     TextFormField(
                         keyboardType: TextInputType.number,
@@ -262,10 +262,10 @@ class SendSmsView extends GetView<SendSmsController> {
                         child: Text('Send Message')),
                     RSizedBox(height: 24),
                     Padding(
-                      padding: REdgeInsets.symmetric(horizontal: 24),
+                      padding: REdgeInsets.symmetric(horizontal: 20),
                       child: Container(
                         height: 54.h,
-                        padding: REdgeInsets.fromLTRB(24, 6, 6, 6),
+                        padding: REdgeInsets.fromLTRB(20, 6, 6, 6),
                         decoration: BoxDecoration(
                           shape: BoxShape.rectangle,
                           borderRadius: BorderRadius.circular(68),

@@ -18,7 +18,7 @@ class LanguagesView extends GetView<LanguagesController> {
       appBar: AppBar(title: Text('Language')),
       body: AcnooScaffoldContainer(
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: controller.supportedLanguage.length,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(

@@ -33,7 +33,7 @@ class EmployeeManagementView extends GetView<EmployeeManagementController> {
                     ]),
               ),
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(color: AcnooAppColors.kLine),
@@ -74,7 +74,7 @@ class EmployeeManagementView extends GetView<EmployeeManagementController> {
 
               //SeachField
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 24),
+                padding: REdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(UniconsLine.search),
@@ -106,7 +106,7 @@ class EmployeeListTab extends StatelessWidget {
       children: [
         Expanded(
           child: ListView.builder(
-            padding: REdgeInsets.symmetric(horizontal: 24),
+            padding: REdgeInsets.symmetric(horizontal: 20),
             itemCount: 15,
             itemBuilder: (context, index) => Padding(
               padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
@@ -162,7 +162,7 @@ class EmployeeListTab extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
             onPressed: () => Get.toNamed(
               '/add-employee',
@@ -191,7 +191,7 @@ class DesignationListTab extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ListView.builder(
-                      padding: REdgeInsets.symmetric(horizontal: 24),
+                      padding: REdgeInsets.symmetric(horizontal: 20),
                       itemCount: controller.designationList.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(
@@ -260,7 +260,7 @@ class DesignationListTab extends StatelessWidget {
                   ),
                   Padding(
                     padding:
-                        REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextButton(
                       onPressed: () => Get.toNamed(
                         '/add-designation',

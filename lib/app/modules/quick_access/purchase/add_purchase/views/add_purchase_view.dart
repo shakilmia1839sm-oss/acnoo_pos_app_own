@@ -33,7 +33,7 @@ class AddPurchaseView extends StatelessWidget {
           title: Text(controller.isEditMode ? 'Edit Purchase' : 'Add Purchase'),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
                 children: [
                   // AcnooCustomToggle(
@@ -61,7 +61,7 @@ class AddPurchaseView extends StatelessWidget {
         //Action Buttons
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Row(
             children: [
               Expanded(
@@ -145,7 +145,7 @@ class AddPurchaseView extends StatelessWidget {
             child: Column(
               children: [
                 Padding(
-                  padding: REdgeInsets.all(24),
+                  padding: REdgeInsets.all(20),
                   child: Form(
                     key: controller.formKey,
                     child: Column(
@@ -1294,7 +1294,7 @@ class AddPurchaseView extends StatelessWidget {
 
                 //Payment Type
                 Container(
-                  padding: REdgeInsets.symmetric(horizontal: 24),
+                  padding: REdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
                     border: Border.symmetric(
                       horizontal: BorderSide(color: AcnooAppColors.kLine),
@@ -1382,7 +1382,7 @@ class AddPurchaseView extends StatelessWidget {
                 Visibility(
                   visible: controller.selectedPaymentType.value?.name == 'Loan',
                   child: Container(
-                    margin: REdgeInsets.fromLTRB(24, 4, 24, 12),
+                    margin: REdgeInsets.fromLTRB(20, 4, 20, 12),
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       border: Border.all(
@@ -1777,7 +1777,7 @@ class AddPurchaseView extends StatelessWidget {
                   visible:
                       controller.selectedPaymentType.value?.name == 'Cheque',
                   child: Padding(
-                    padding: REdgeInsets.fromLTRB(24, 12, 24, 0),
+                    padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

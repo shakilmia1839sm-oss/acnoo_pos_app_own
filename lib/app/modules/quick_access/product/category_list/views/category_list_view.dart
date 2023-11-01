@@ -20,7 +20,7 @@ class CategoryListView extends GetView<CategoryListController> {
         appBar: AppBar(title: Text('Category List')),
         body: AcnooScaffoldContainer(
           topBar: Padding(
-            padding: REdgeInsets.all(24),
+            padding: REdgeInsets.all(20),
             child: Row(
               children: [
                 Expanded(
@@ -64,7 +64,7 @@ class CategoryListView extends GetView<CategoryListController> {
                       yourMsg: 'No Category Added',
                     )
                   : ListView.builder(
-                      padding: REdgeInsets.symmetric(horizontal: 24),
+                      padding: REdgeInsets.symmetric(horizontal: 20),
                       itemCount: controller.categoryRepo.categories.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(bottom: 6),

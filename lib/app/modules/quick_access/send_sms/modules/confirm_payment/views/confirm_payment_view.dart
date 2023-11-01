@@ -16,7 +16,7 @@ class ConfirmPaymentView extends GetView<ConfirmPaymentController> {
     return Scaffold(
       appBar: AppBar(title: const Text('Confirm Your Payment')),
       bottomNavigationBar: Container(
-        padding: REdgeInsets.all(24),
+        padding: REdgeInsets.all(20),
         color: AcnooAppColors.kWhite,
         child: ActionSlider.standard(
           height: 56.h,
@@ -36,7 +36,7 @@ class ConfirmPaymentView extends GetView<ConfirmPaymentController> {
             showDialog(
               context: context,
               builder: (popupContext) => Dialog(
-                  insetPadding: REdgeInsets.all(24),
+                  insetPadding: REdgeInsets.all(20),
                   child: Padding(
                     padding: REdgeInsets.fromLTRB(16, 16, 16, 17),
                     child: Column(
@@ -151,7 +151,7 @@ class ConfirmPaymentView extends GetView<ConfirmPaymentController> {
       ),
       body: AcnooScaffoldContainer(
           child: Padding(
-        padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
+        padding: REdgeInsets.fromLTRB(20, 24, 20, 0),
         child: Column(
           children: [
             Container(

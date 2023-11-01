@@ -69,7 +69,7 @@ class FAQTab extends GetView<SupportHelpdeskController> {
         ).marginOnly(top: 20.h, left: 24.w, right: 24.w, bottom: 0.h),
         Expanded(
           child: ListView.builder(
-            padding: REdgeInsets.symmetric(horizontal: 24),
+            padding: REdgeInsets.symmetric(horizontal: 20),
             itemCount: controller.faqs.length,
             itemBuilder: (context, index) => Padding(
               padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
@@ -125,7 +125,7 @@ class TutorialsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: REdgeInsets.symmetric(horizontal: 24),
+      padding: REdgeInsets.symmetric(horizontal: 20),
       itemCount: 10,
       itemBuilder: (context, index) => Padding(
         padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),

@@ -20,7 +20,7 @@ class StockListView extends GetView<StockListController> {
         title: Text('Stock List'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -90,7 +90,7 @@ class StockListView extends GetView<StockListController> {
             children: [
               //Filters
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 24, 24, 16),
+                padding: REdgeInsets.fromLTRB(20, 24, 20, 16),
                 child: Row(
                   children: [
                     //From Date
@@ -198,7 +198,7 @@ class StockListView extends GetView<StockListController> {
 
               //Overview
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 decoration: BoxDecoration(
                   color: AcnooAppColors.kbg3,
                   border: Border(
@@ -294,7 +294,7 @@ class StockListView extends GetView<StockListController> {
 
               //Search Field
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: TextFormField(
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
@@ -366,7 +366,7 @@ class StockCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
           color: AcnooAppColors.kWhite,
           // borderRadius: BorderRadius.circular(8),

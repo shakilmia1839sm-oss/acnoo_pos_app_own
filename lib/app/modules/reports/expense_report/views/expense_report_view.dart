@@ -21,7 +21,7 @@ class ExpenseReportView extends GetView<ExpenseReportController> {
         title: Text('Expense Report'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -208,7 +208,7 @@ class ExpenseReportView extends GetView<ExpenseReportController> {
                   Container(
                     height: 54.h,
                     width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    margin: REdgeInsets.symmetric(horizontal: 20),
                     color: AcnooAppColors.kLine,
                   ),
                   Text(
@@ -225,7 +225,7 @@ class ExpenseReportView extends GetView<ExpenseReportController> {
 
             //Search Field
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: TextFormField(
                 decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                   prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
@@ -236,7 +236,7 @@ class ExpenseReportView extends GetView<ExpenseReportController> {
           ],
         ),
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 24),
+          padding: REdgeInsets.symmetric(horizontal: 20),
           itemCount: 15,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(

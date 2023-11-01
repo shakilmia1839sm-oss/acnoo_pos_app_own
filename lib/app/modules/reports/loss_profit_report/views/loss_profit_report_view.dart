@@ -22,7 +22,7 @@ class LossProfitReportView extends GetView<LossProfitReportController> {
         title: Text('Loss/Profit Report'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -219,7 +219,7 @@ class LossProfitReportView extends GetView<LossProfitReportController> {
                   Container(
                     height: 54.h,
                     width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    margin: REdgeInsets.symmetric(horizontal: 20),
                     color: AcnooAppColors.kLine,
                   ),
                   Column(
@@ -317,7 +317,7 @@ class LossProfitReportBottomSheet extends StatelessWidget {
       children: [
         //Heading
         Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),

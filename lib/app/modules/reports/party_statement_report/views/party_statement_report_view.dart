@@ -22,7 +22,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
         title: Text('Party Statement'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -220,7 +220,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
                   Container(
                     height: 54.h,
                     width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    margin: REdgeInsets.symmetric(horizontal: 20),
                     color: AcnooAppColors.kLine,
                   ),
                   Column(
@@ -287,7 +287,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
 
             //Heading
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24),
+              padding: REdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 'All Transactions',
                 style: AcnooTextStyle.kSubtitleText.copyWith(

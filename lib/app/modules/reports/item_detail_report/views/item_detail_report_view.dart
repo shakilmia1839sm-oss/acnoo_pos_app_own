@@ -20,7 +20,7 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
         title: Text('Item Detail Report'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -190,7 +190,7 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
 
             //Search Field
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: TextFormField(
                 decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                   prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
@@ -245,7 +245,7 @@ class ItemDetailCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
           color: AcnooAppColors.kWhite,
           // borderRadius: BorderRadius.circular(8),

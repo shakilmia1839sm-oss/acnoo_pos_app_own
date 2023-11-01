@@ -24,7 +24,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
       // Continue Btn
       bottomNavigationBar: Container(
         color: AcnooAppColors.kWhite,
-        padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: TextButton(
           onPressed: () => controller.handleSubmit(
             loadingWidget: Center(
@@ -48,7 +48,7 @@ class ProfileSetupView extends GetView<ProfileSetupController> {
           child: Form(
             key: controller.formKey,
             child: ListView(
-              padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
+              padding: REdgeInsets.fromLTRB(20, 24, 20, 0),
               children: [
                 //Profile Image
                 Text(

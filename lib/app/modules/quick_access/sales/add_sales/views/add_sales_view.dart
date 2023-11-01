@@ -35,7 +35,7 @@ class AddSalesView extends StatelessWidget {
             Visibility(
               visible: !controller.isLoading.value,
               child: Padding(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: Row(
                   children: [
                     AcnooCustomToggle(
@@ -66,7 +66,7 @@ class AddSalesView extends StatelessWidget {
           visible: !controller.isLoading.value,
           child: Container(
             color: AcnooAppColors.kWhite,
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 Expanded(
@@ -122,7 +122,7 @@ class AddSalesView extends StatelessWidget {
                     child: Column(
                       children: [
                         Padding(
-                          padding: REdgeInsets.all(24),
+                          padding: REdgeInsets.all(20),
                           child: Column(
                             children: [
                               //Invoice - Date - Time
@@ -1409,7 +1409,7 @@ class AddSalesView extends StatelessWidget {
 
                         //Payment Type
                         Container(
-                          padding: REdgeInsets.symmetric(horizontal: 24),
+                          padding: REdgeInsets.symmetric(horizontal: 20),
                           decoration: BoxDecoration(
                             border: Border.symmetric(
                               horizontal:
@@ -1502,7 +1502,7 @@ class AddSalesView extends StatelessWidget {
                           visible: controller.selectedPaymentType.value?.name ==
                               'Loan',
                           child: Container(
-                            margin: REdgeInsets.fromLTRB(24, 4, 24, 12),
+                            margin: REdgeInsets.fromLTRB(20, 4, 20, 12),
                             clipBehavior: Clip.antiAlias,
                             decoration: BoxDecoration(
                               border: Border.all(
@@ -1988,7 +1988,7 @@ class AddSalesView extends StatelessWidget {
                           visible: controller.selectedPaymentType.value?.name ==
                               'Mobile Banking',
                           child: Padding(
-                            padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                            padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                             child: TextFormField(
                               decoration: InputDecoration(
                                 labelText: 'Transaction ID',
@@ -2003,7 +2003,7 @@ class AddSalesView extends StatelessWidget {
                           visible: controller.selectedPaymentType.value?.name ==
                               'Bank',
                           child: Padding(
-                            padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                            padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                             child: TextFormField(
                               decoration: InputDecoration(
                                 labelText: 'Bank Name',
@@ -2018,7 +2018,7 @@ class AddSalesView extends StatelessWidget {
                           visible: controller.selectedPaymentType.value?.name ==
                               'Cheque',
                           child: Padding(
-                            padding: REdgeInsets.fromLTRB(24, 12, 24, 12),
+                            padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                             child: TextFormField(
                               decoration: InputDecoration(
                                 labelText: 'Cheque No.',
@@ -2033,7 +2033,7 @@ class AddSalesView extends StatelessWidget {
                           visible: controller.selectedPaymentType.value?.name ==
                               'Cheque',
                           child: Padding(
-                            padding: REdgeInsets.fromLTRB(24, 12, 24, 0),
+                            padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [

@@ -188,7 +188,7 @@ class YourPackageView extends GetView<YourPackageController> {
             ).paddingOnly(left: 24),
             Expanded(
               child: ListView.builder(
-                padding: REdgeInsets.symmetric(horizontal: 24),
+                padding: REdgeInsets.symmetric(horizontal: 20),
                 itemCount: 3,
                 itemBuilder: (context, index) => PackagePurchaseHistoryCard(
                   packageStatus: index == 0

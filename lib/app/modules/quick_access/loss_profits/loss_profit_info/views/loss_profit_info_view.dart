@@ -16,7 +16,7 @@ class LossProfitInfoView extends GetView<LossProfitInfoController> {
         title: Text(controller.customer.fullName),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -85,7 +85,7 @@ class LossProfitInfoView extends GetView<LossProfitInfoController> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
             color: AcnooAppColors.kbg3,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -114,7 +114,7 @@ class LossProfitInfoView extends GetView<LossProfitInfoController> {
             ),
           ),
           Container(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
             color: AcnooAppColors.kbg3,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -133,7 +133,7 @@ class LossProfitInfoView extends GetView<LossProfitInfoController> {
             ),
           ),
           Container(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
             color: AcnooAppColors.kbg3,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

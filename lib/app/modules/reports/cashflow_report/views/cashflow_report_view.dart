@@ -18,7 +18,7 @@ class CashflowReportView extends GetView<CashflowReportController> {
         title: Text('Cashflow Report'),
         actions: [
           Padding(
-            padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
                 InkWell(
@@ -216,7 +216,7 @@ class CashflowReportView extends GetView<CashflowReportController> {
                   Container(
                     height: 54.h,
                     width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 24),
+                    margin: REdgeInsets.symmetric(horizontal: 20),
                     color: AcnooAppColors.kLine,
                   ),
                   Column(
@@ -308,7 +308,7 @@ class CashFlowCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+      padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
         color: AcnooAppColors.kWhite,
 

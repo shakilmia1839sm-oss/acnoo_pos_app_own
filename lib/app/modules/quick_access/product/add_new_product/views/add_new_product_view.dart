@@ -68,7 +68,7 @@ class AddNewProductView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () {
@@ -123,7 +123,7 @@ class AddNewProductView extends StatelessWidget {
                                   controller.productImages.isNotEmpty
                               : controller.productImages.isNotEmpty,
                           child: SingleChildScrollView(
-                            padding: REdgeInsets.all(24),
+                            padding: REdgeInsets.all(20),
                             reverse: true,
                             scrollDirection: Axis.horizontal,
                             child: Row(
@@ -232,8 +232,8 @@ class AddNewProductView extends StatelessWidget {
 
                         //Basic Info
                         Padding(
-                          padding: REdgeInsets.fromLTRB(24,
-                              controller.productImages.isEmpty ? 24 : 0, 24, 0),
+                          padding: REdgeInsets.fromLTRB(20,
+                              controller.productImages.isEmpty ? 24 : 0, 20, 0),
                           child: Column(
                             children: [
                               // Product Name
@@ -1236,7 +1236,7 @@ class AddNewProductView extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: REdgeInsets.all(24),
+                          padding: REdgeInsets.all(20),
                           child: controller.tabController.index == 0
                               ? StockTab()
                               : PricingTab(),

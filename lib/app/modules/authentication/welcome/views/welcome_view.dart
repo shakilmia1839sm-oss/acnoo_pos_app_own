@@ -16,7 +16,7 @@ class WelcomeView extends GetView<WelcomeController> {
       appBar: AppBar(),
       body: AcnooScaffoldContainer(
           child: Padding(
-        padding: REdgeInsets.fromLTRB(24, 80, 24, 0),
+        padding: REdgeInsets.fromLTRB(20, 80, 20, 0),
         child: Column(
           children: [
             Container(

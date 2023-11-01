@@ -52,7 +52,7 @@ class SelectOperatorBottomSheet extends StatelessWidget {
             mainAxisSpacing: 16.h,
             crossAxisSpacing: 16.w,
           ),
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           shrinkWrap: true,
           itemCount: operators.length,
           itemBuilder: (context, index) => InkWell(

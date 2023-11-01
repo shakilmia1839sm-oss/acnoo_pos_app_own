@@ -23,7 +23,7 @@ class IncomeListView extends GetView<IncomeListController> {
           title: Text('Income'),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
+              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: DropdownButton2(
                 underline: SizedBox(),
                 style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -91,7 +91,7 @@ class IncomeListView extends GetView<IncomeListController> {
                 ),
               ),
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(color: AcnooAppColors.kLine),
@@ -127,7 +127,7 @@ class IncomeListView extends GetView<IncomeListController> {
 
               //SeachField
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 24),
+                padding: REdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(UniconsLine.search),
@@ -170,7 +170,7 @@ class AllIncomeTab extends StatelessWidget {
                   // borderRadius: BorderRadius.circular(8),
                 ),
                 child: ListTile(
-                  contentPadding: REdgeInsets.symmetric(horizontal: 24),
+                  contentPadding: REdgeInsets.symmetric(horizontal: 20),
                   title: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -285,7 +285,7 @@ class AllIncomeTab extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
             onPressed: () => Get.toNamed('/create-income'),
             style: AcnooButtonStyle.kPrimaryTextButton,
@@ -303,7 +303,7 @@ class IncomeInfoDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: REdgeInsets.all(24),
+      insetPadding: REdgeInsets.all(20),
       child: Padding(
         padding: REdgeInsets.fromLTRB(16, 12, 16, 20),
         child: Column(
@@ -419,13 +419,13 @@ class IncomeCategoryTab extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ListView.builder(
-                      padding: REdgeInsets.symmetric(horizontal: 24),
+                      padding: REdgeInsets.symmetric(horizontal: 20),
                       itemCount: controller.incomeCategory.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(
                             top: index == 0 ? 16 : 0, bottom: 16),
                         child: Container(
-                          padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
+                          padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(color: AcnooAppColors.kLine),
@@ -488,7 +488,7 @@ class IncomeCategoryTab extends StatelessWidget {
                   ),
                   Padding(
                     padding:
-                        REdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextButton(
                       onPressed: () => Get.toNamed(
                         '/create-income-category',
