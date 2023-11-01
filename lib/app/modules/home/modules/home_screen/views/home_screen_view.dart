@@ -53,8 +53,12 @@ class HomeScreenView extends StatelessWidget {
             children: [
               Text(
                 controller.userInfoRepo.userInfo?.business?.name ?? 'Shop Name',
-                style: AcnooTextStyle.kHeadingText
-                    .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AcnooTextStyle.kHeadingText.copyWith(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               Text(
                 'Free plan',
