@@ -53,8 +53,10 @@ class AcnooTheme {
         floatingLabelStyle:
             AcnooTextStyle.kSubtitleText.copyWith(fontSize: 18.spMax),
         isDense: true,
-        labelStyle: AcnooTextStyle.kSubtitleText
-            .copyWith(color: AcnooAppColors.k02, fontSize: 16.spMax),
+        labelStyle: AcnooTextStyle.kSubtitleText.copyWith(
+          color: AcnooAppColors.k02.withOpacity(0.65),
+          fontSize: 14.spMax,
+        ),
 
         //Enabled Border
         enabledBorder: OutlineInputBorder(
