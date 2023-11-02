@@ -938,12 +938,20 @@ class AddNewProductView extends StatelessWidget {
                                                                   null;
                                                               controller
                                                                   .update();
-                                                              await Get.offNamed(
-                                                                      '/brand-list')!
+                                                              await Get
+                                                                      .offNamed(
+                                                                '/brand-list',
+                                                                //Sending blank object to trigger !=null condition on CategoryListView
+                                                                arguments: {},
+                                                              )!
                                                                   .then(
-                                                                (value) =>
-                                                                    controller
-                                                                        .update(),
+                                                                (value) {
+                                                                  controller
+                                                                          .selectedBrand =
+                                                                      value;
+                                                                  controller
+                                                                      .update();
+                                                                },
                                                               );
                                                             },
                                                     ),

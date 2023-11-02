@@ -69,70 +69,80 @@ class BrandListView extends GetView<BrandListController> {
                         )
                       : ListView.builder(
                           itemCount: controller.brandsRepo.brands.length,
-                          itemBuilder: (context, index) => Container(
-                            padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(color: AcnooAppColors.kLine),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  controller.brandsRepo.brands[index].name,
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 16.spMax,
-                                    color: AcnooAppColors.k02,
+                          itemBuilder: (context, index) {
+                            final brand = controller.brandsRepo.brands[index];
+
+                            return InkWell(
+                              onTap: () => Get.arguments == null
+                                  ? null
+                                  : Get.back(result: brand.id),
+                              child: Container(
+                                padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom:
+                                        BorderSide(color: AcnooAppColors.kLine),
                                   ),
                                 ),
-                                Row(
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    InkWell(
-                                      onTap: () async => await Get.toNamed(
-                                        '/add-brand',
-                                        arguments: {
-                                          'isEditMode': true,
-                                          'editValue': controller
-                                              .brandsRepo.brands[index],
-                                        },
-                                      )!
-                                          .then(
-                                        (value) => controller.update(),
-                                      ),
-                                      child: Icon(
-                                        IconlyLight.edit,
-                                        size: 20.spMax,
-                                        color: AcnooAppColors.k09,
+                                    Text(
+                                      brand.name,
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontSize: 16.spMax,
+                                        color: AcnooAppColors.k02,
                                       ),
                                     ),
-                                    RSizedBox.horizontal(16),
-                                    InkWell(
-                                      onTap: () => Get.dialog(
-                                        ShowRemoveAlert(
-                                          msg:
-                                              'Are you sure you want to remove this brand?',
-                                          onCancel: () => Get.close(1),
-                                          onYes: () {
-                                            controller.deleteBrand(
-                                              controller
-                                                  .brandsRepo.brands[index].id,
-                                            );
-                                            Get.close(1);
-                                          },
+                                    Row(
+                                      children: [
+                                        InkWell(
+                                          onTap: () async => await Get.toNamed(
+                                            '/add-brand',
+                                            arguments: {
+                                              'isEditMode': true,
+                                              'editValue': brand,
+                                            },
+                                          )!
+                                              .then(
+                                            (value) => controller.update(),
+                                          ),
+                                          child: Icon(
+                                            IconlyLight.edit,
+                                            size: 20.spMax,
+                                            color: AcnooAppColors.k09,
+                                          ),
                                         ),
-                                      ),
-                                      child: Icon(
-                                        IconlyLight.delete,
-                                        size: 20.spMax,
-                                        color: AcnooAppColors.k06,
-                                      ),
+                                        RSizedBox.horizontal(16),
+                                        InkWell(
+                                          onTap: () => Get.dialog(
+                                            ShowRemoveAlert(
+                                              msg:
+                                                  'Are you sure you want to remove this brand?',
+                                              onCancel: () => Get.close(1),
+                                              onYes: () {
+                                                controller.deleteBrand(
+                                                  brand.id,
+                                                );
+                                                Get.close(1);
+                                              },
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            IconlyLight.delete,
+                                            size: 20.spMax,
+                                            color: AcnooAppColors.k06,
+                                          ),
+                                        )
+                                      ],
                                     )
                                   ],
-                                )
-                              ],
-                            ),
-                          ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
             ),
           );
