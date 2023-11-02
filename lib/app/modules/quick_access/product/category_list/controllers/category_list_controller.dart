@@ -1,12 +1,9 @@
-import 'package:electronics_pos/app/data/products/category/categories_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../data/category_model.dart';
+import '../../../../../data/products/category/categories_repo.dart';
 
 class CategoryListController extends GetxController {
-  RxList<AcnooCategoryModel> categoryList = <AcnooCategoryModel>[].obs;
-
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
