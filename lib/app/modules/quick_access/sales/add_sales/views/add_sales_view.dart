@@ -959,10 +959,16 @@ class AddSalesView extends StatelessWidget {
                                                     null;
                                                 controller.update();
                                                 await Get.offNamed(
-                                                        '/warehouse-list')!
-                                                    .then(
-                                                  (value) =>
-                                                      controller.update(),
+                                                  '/warehouse-list',
+                                                  //Sending blank object to trigger !=null condition on CategoryListView
+                                                  arguments: {},
+                                                )?.then(
+                                                  (value) {
+                                                    controller
+                                                            .selectedWarehouse =
+                                                        value;
+                                                    controller.update();
+                                                  },
                                                 );
                                               },
                                           ),
