@@ -80,7 +80,7 @@ class ProductCard extends StatelessWidget {
                 Visibility(
                   visible: articleCode != null,
                   child: Text(
-                    "$articleCode",
+                    "Item Code: $articleCode",
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 12.spMax,
                       color: AcnooAppColors.kParagraphColor,
