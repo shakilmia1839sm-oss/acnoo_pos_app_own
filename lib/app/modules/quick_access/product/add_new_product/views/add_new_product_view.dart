@@ -639,7 +639,7 @@ class AddNewProductView extends StatelessWidget {
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
-                                                  fontSize: 16.spMax,
+                                                  fontSize: 14.spMax,
                                                   color: AcnooAppColors.k03,
                                                 ),
                                               ),
@@ -916,7 +916,7 @@ class AddNewProductView extends StatelessWidget {
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
-                                                      fontSize: 16.spMax,
+                                                      fontSize: 14.spMax,
                                                       color: AcnooAppColors.k03,
                                                     ),
                                                   ),
