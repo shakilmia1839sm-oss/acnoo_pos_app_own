@@ -68,68 +68,78 @@ class UnitListView extends StatelessWidget {
                       )
                     : ListView.builder(
                         itemCount: controller.unitsRepo.units.length,
-                        itemBuilder: (context, index) => Container(
-                          padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: AcnooAppColors.kLine),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                controller.unitsRepo.units[index].name,
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 16.spMax,
-                                  color: AcnooAppColors.k02,
+                        itemBuilder: (context, index) {
+                          final unit = controller.unitsRepo.units[index];
+
+                          return InkWell(
+                            onTap: () => Get.arguments == null
+                                ? null
+                                : Get.back(result: unit.id),
+                            child: Container(
+                              padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom:
+                                      BorderSide(color: AcnooAppColors.kLine),
                                 ),
                               ),
-                              Row(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  InkWell(
-                                    onTap: () async => await Get.toNamed(
-                                      '/add-unit',
-                                      arguments: {
-                                        'isEditMode': true,
-                                        'editValue':
-                                            controller.unitsRepo.units[index],
-                                      },
-                                    )!
-                                        .then(
-                                      (value) => controller.update(),
-                                    ),
-                                    child: Icon(
-                                      IconlyLight.edit,
-                                      size: 20.spMax,
-                                      color: AcnooAppColors.k09,
+                                  Text(
+                                    unit.name,
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 16.spMax,
+                                      color: AcnooAppColors.k02,
                                     ),
                                   ),
-                                  RSizedBox.horizontal(16),
-                                  InkWell(
-                                    onTap: () => Get.dialog(
-                                      ShowRemoveAlert(
-                                        msg:
-                                            'Are you sure you want to remove this brand?',
-                                        onCancel: () => Get.close(1),
-                                        onYes: () {
-                                          controller.deleteUnit(controller
-                                              .unitsRepo.units[index].id);
-                                          Get.close(1);
-                                        },
+                                  Row(
+                                    children: [
+                                      InkWell(
+                                        onTap: () async => await Get.toNamed(
+                                          '/add-unit',
+                                          arguments: {
+                                            'isEditMode': true,
+                                            'editValue': unit,
+                                          },
+                                        )!
+                                            .then(
+                                          (value) => controller.update(),
+                                        ),
+                                        child: Icon(
+                                          IconlyLight.edit,
+                                          size: 20.spMax,
+                                          color: AcnooAppColors.k09,
+                                        ),
                                       ),
-                                    ),
-                                    child: Icon(
-                                      IconlyLight.delete,
-                                      size: 20.spMax,
-                                      color: AcnooAppColors.k06,
-                                    ),
+                                      RSizedBox.horizontal(16),
+                                      InkWell(
+                                        onTap: () => Get.dialog(
+                                          ShowRemoveAlert(
+                                            msg:
+                                                'Are you sure you want to remove this brand?',
+                                            onCancel: () => Get.close(1),
+                                            onYes: () {
+                                              controller.deleteUnit(unit.id);
+                                              Get.close(1);
+                                            },
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          IconlyLight.delete,
+                                          size: 20.spMax,
+                                          color: AcnooAppColors.k06,
+                                        ),
+                                      )
+                                    ],
                                   )
                                 ],
-                              )
-                            ],
-                          ),
-                        ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
           ),
         ),

@@ -111,7 +111,7 @@ class StockTab extends StatelessWidget {
                           Text(
                             'Select Unit',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
+                              fontSize: 14.spMax,
                               color: AcnooAppColors.k03,
                             ),
                           ),
@@ -125,8 +125,16 @@ class StockTab extends StatelessWidget {
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () async {
                                   controller.selectedUnit = null;
-                                  await Get.offNamed('/unit-list')!.then(
-                                    (value) => controller.update(),
+                                  await Get.offNamed(
+                                    '/unit-list',
+                                    //Sending blank object to trigger !=null condition on CategoryListView
+                                    arguments: {},
+                                  )!
+                                      .then(
+                                    (value) {
+                                      controller.selectedUnit = value;
+                                      controller.update();
+                                    },
                                   );
                                 },
                             ),
