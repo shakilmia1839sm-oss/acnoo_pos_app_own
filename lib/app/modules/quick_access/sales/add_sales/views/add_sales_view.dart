@@ -199,7 +199,7 @@ class AddSalesView extends StatelessWidget {
                                               ).then(
                                                 (selectedDate) => controller
                                                         .dateController.text =
-                                                    DateFormat('yyyy-MM-dd')
+                                                    DateFormat('dd/MM/yyyy')
                                                         .format(selectedDate!),
                                               ),
                                             ),

@@ -434,7 +434,8 @@ class AddSalesController extends GetxController {
 
   @override
   void onInit() async {
-    super.onInit();
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     selectedSalesMode.value = salesMode.first;
     selectedProducts(salesRepo.items);
     await getAPIData().then((value) {
@@ -444,8 +445,7 @@ class AddSalesController extends GetxController {
       update();
     });
 
-    dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+    super.onInit();
   }
 
   @override
