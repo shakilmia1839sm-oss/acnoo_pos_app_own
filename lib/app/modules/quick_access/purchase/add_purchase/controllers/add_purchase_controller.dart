@@ -155,6 +155,7 @@ class AddPurchaseController extends GetxController {
     'Monthly',
     'Yearly',
   ];
+
   RxString selectedinstallmentFrequency = ''.obs;
 
   Map<int, String> weekday = {
@@ -406,7 +407,9 @@ class AddPurchaseController extends GetxController {
 
   @override
   void onInit() async {
-    super.onInit();
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+
     selectedMode.value = purchaseMode.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
     isEditMode = Get.arguments['isEditMode'] ?? false;
@@ -426,9 +429,9 @@ class AddPurchaseController extends GetxController {
     //Get The added item list
     selectedProducts(purchaseRepo.items);
 
-    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
-    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     checkIfEditMode(isEditMode).then((value) => update());
+
+    super.onInit();
   }
 
   @override
