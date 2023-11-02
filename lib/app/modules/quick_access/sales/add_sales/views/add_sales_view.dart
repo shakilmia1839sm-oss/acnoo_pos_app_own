@@ -941,7 +941,7 @@ class AddSalesView extends StatelessWidget {
                                           'Select Warehouse',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
-                                            fontSize: 16.spMax,
+                                            fontSize: 14.spMax,
                                             color: AcnooAppColors.k03,
                                           ),
                                         ),
