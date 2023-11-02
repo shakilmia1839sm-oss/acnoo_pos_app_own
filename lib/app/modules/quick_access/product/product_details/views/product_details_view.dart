@@ -76,11 +76,21 @@ class ProductDetailsView extends StatelessWidget {
                 RSizedBox.vertical(2),
                 Visibility(
                   visible: controller.product?.skuCode != null,
-                  child: Text(
-                    'Item Code: ${controller.product?.skuCode}',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 14.spMax,
-                      color: AcnooAppColors.k03,
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'Item Code: ',
+                      children: [
+                        TextSpan(
+                          text: '${controller.product?.skuCode}',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        )
+                      ],
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        color: AcnooAppColors.k03,
+                      ),
                     ),
                   ),
                 ),
