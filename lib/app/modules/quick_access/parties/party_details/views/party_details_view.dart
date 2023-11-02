@@ -226,6 +226,15 @@ class PartyDetailsView extends StatelessWidget {
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.spMax, color: AcnooAppColors.k05),
                       ),
+                      Visibility(
+                        visible: controller.party.partyType != "1",
+                        child: AcnooInfoRow(
+                          title: 'Credit Limit',
+                          value: (controller.party.creditLimit ?? 0).toString(),
+                          valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14.spMax, color: AcnooAppColors.k05),
+                        ),
+                      ),
                       RSizedBox(height: 6),
 
                       //Recent Transaction
