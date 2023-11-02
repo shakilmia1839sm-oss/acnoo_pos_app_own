@@ -568,7 +568,8 @@ class AddPurchaseView extends StatelessWidget {
                             width: 366.w,
                             maxHeight: 300.h,
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(6)),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
                           ),
                           items: [
                             //First Item
@@ -582,7 +583,7 @@ class AddPurchaseView extends StatelessWidget {
                                     'Select Warehouse',
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 16.spMax,
+                                      fontSize: 14.spMax,
                                       color: AcnooAppColors.k03,
                                     ),
                                   ),
@@ -599,9 +600,22 @@ class AddPurchaseView extends StatelessWidget {
                                           controller.selectedWarehouse.value =
                                               null;
                                           controller.update();
-                                          await Get.offNamed('/warehouse-list')!
-                                              .then(
-                                            (value) => controller.update(),
+                                          await Get.offNamed(
+                                            '/warehouse-list',
+                                            //Sending blank object to trigger !=null condition on CategoryListView
+                                            arguments: {},
+                                          )?.then(
+                                            (value) {
+                                              controller.selectedWarehouse(
+                                                controller
+                                                    .warehouseRepo.warehouseList
+                                                    .firstWhere(
+                                                  (element) =>
+                                                      element.id == value,
+                                                ),
+                                              );
+                                              controller.update();
+                                            },
                                           );
                                         },
                                     ),
