@@ -99,7 +99,7 @@ class AddNewProductView extends StatelessWidget {
           ),
         ),
 
-        endDrawer: ProductSettingsDrawer(),
+        endDrawer: ProductSettingsDrawer(controller: controller),
 
         body: AcnooScaffoldContainer(
           child: controller.isLoading.value
