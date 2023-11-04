@@ -271,24 +271,38 @@ class AddSalesController extends GetxController {
     bool isPercent = true,
   }) {
     if (isPercent) {
-      double cashDiscount = double.parse(
+      double percentDiscount = double.parse(
         discountInPercentController.text.isEmpty
             ? "0"
             : discountInPercentController.text,
       );
 
-      double discountInCash = (cashDiscount * subTotalAmount) / 100;
-      discountInCashController.text = discountInCash.toString();
-      discountAmount(discountInCash);
+      if (subTotalAmount == 0) {
+        discountInCashController.text = "0";
+        discountAmount(0);
+      } else {
+        double discountInCash = (percentDiscount * subTotalAmount) / 100;
+        discountInCashController.text = discountInCash.toString();
+        discountAmount(discountInCash);
+      }
     } else {
       double cashDiscount = double.parse(
         discountInCashController.text.isEmpty
             ? "0"
             : discountInCashController.text,
       );
-      if (cashDiscount > subTotalAmount) {
+
+      if (subTotalAmount == 0) {
+        discountInPercentController.text = "0";
+        discountInCashController.text = "0";
+        showScaffoldToast(
+          context: Get.context!,
+          message: "Subtotal amount is zero. Cannot calculate discount.",
+        );
+      } else if (cashDiscount > subTotalAmount) {
         discountInPercentController.clear();
         discountInCashController.clear();
+        discountAmount(0);
         showScaffoldToast(
           context: Get.context!,
           message: "Enter a valid discount",
