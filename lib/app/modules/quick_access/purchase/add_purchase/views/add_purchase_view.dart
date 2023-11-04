@@ -861,6 +861,10 @@ class AddPurchaseView extends StatelessWidget {
                                         .then(
                                   (value) {
                                     controller.handleDiscountField(
+                                      subTotalAmount:
+                                          controller.calculateSubtotalAmount(),
+                                    );
+                                    controller.handleDiscountField(
                                       isPercent: false,
                                       subTotalAmount:
                                           controller.calculateSubtotalAmount(),
@@ -1258,13 +1262,13 @@ class AddPurchaseView extends StatelessWidget {
 
                                               controller.update();
                                             },
-                                            validator: (value) {
-                                              if (value == null ||
-                                                  value.isEmpty) {
-                                                return "Please enter amount";
-                                              }
-                                              return null;
-                                            },
+                                            // validator: (value) {
+                                            //   if (value == null ||
+                                            //       value.isEmpty) {
+                                            //     return "Please enter amount";
+                                            //   }
+                                            //   return null;
+                                            // },
                                           ),
                                         )
                                       ],
