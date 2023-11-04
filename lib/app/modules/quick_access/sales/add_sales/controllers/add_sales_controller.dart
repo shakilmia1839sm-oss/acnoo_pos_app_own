@@ -421,6 +421,7 @@ class AddSalesController extends GetxController {
             salesRepo.items.clear();
             salesRepo.updateSalesList();
             productRepo.updateProductList();
+            partiesRepo.updatePartiesList();
             Get.dialog(
               statusWidget,
               barrierDismissible: false,
