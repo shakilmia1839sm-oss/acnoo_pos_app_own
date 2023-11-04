@@ -137,6 +137,9 @@ class OtpVerificationController extends GetxController {
             if (fromResetPassword) {
               Get.offNamed(
                 '/new-password',
+                arguments: {
+                  "otp": otpController.text,
+                },
               );
             } else {
               Get.dialog(
