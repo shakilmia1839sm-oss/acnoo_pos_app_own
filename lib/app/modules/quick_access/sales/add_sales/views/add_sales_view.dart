@@ -273,9 +273,16 @@ class AddSalesView extends StatelessWidget {
                                             controller:
                                                 controller.buyerNameController,
                                             decoration: InputDecoration(
-                                                labelText: 'Buyer Name',
-                                                hintText:
-                                                    'Enter buyer\'s name'),
+                                              labelText: 'Buyer Name',
+                                              hintText: 'Enter buyer\'s name',
+                                            ),
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return "Please enter buyer's name";
+                                              }
+                                              return null;
+                                            },
                                           ),
                                           RSizedBox.vertical(20),
                                           TextFormField(
@@ -287,6 +294,13 @@ class AddSalesView extends StatelessWidget {
                                               hintText:
                                                   'Enter buyer\'s phone number',
                                             ),
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return "Please enter phone number";
+                                              }
+                                              return null;
+                                            },
                                           ),
                                         ],
                                       ).marginOnly(bottom: 20)
