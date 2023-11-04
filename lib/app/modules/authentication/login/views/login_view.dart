@@ -10,7 +10,7 @@ import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/login_controller.dart';
 
-class LoginView extends GetView<LoginController> {
+class LoginView extends StatelessWidget {
   const LoginView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
