@@ -1360,13 +1360,13 @@ class AddSalesView extends StatelessWidget {
 
                                                     controller.update();
                                                   },
-                                                  validator: (value) {
-                                                    if (value == null ||
-                                                        value.isEmpty) {
-                                                      return "Please enter amount";
-                                                    }
-                                                    return null;
-                                                  },
+                                                  // validator: (value) {
+                                                  //   if (value == null ||
+                                                  //       value.isEmpty) {
+                                                  //     return "Please enter amount";
+                                                  //   }
+                                                  //   return null;
+                                                  // },
                                                 ),
                                               )
                                             ],
