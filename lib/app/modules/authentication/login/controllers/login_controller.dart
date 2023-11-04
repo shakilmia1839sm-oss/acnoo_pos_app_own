@@ -25,6 +25,14 @@ class LoginController extends GetxController {
       InternetConnectionChecker();
   final apiConf = AcnooAppApi();
 
+  RxBool savePassword = false.obs;
+  Future<void> handleSavePassword() async {
+    if (savePassword.value) {
+      await box.write('savedEmail', emailController.text);
+      await box.write('savedPassword', passwordController.text);
+    }
+  }
+
   Future<Map<String, dynamic>?> handleLogin(
       {required String email, required String password}) async {
     try {
@@ -37,6 +45,7 @@ class LoginController extends GetxController {
         },
       );
       if (response.statusCode == 200) {
+        await handleSavePassword();
         responseData = jsonDecode(response.body);
       }
 
@@ -77,8 +86,12 @@ class LoginController extends GetxController {
   }
 
   Future<void> retriveSavedPassword() async {
-    String? savedEmail = await box.read('savedEmail') ?? '';
-    String? savedPassword = await box.read('savedPassword') ?? '';
+    String savedEmail = await box.read('savedEmail') ?? '';
+    String savedPassword = await box.read('savedPassword') ?? '';
+
+    if (savedEmail.isNotEmpty && savedPassword.isNotEmpty) {
+      savePassword(true);
+    }
 
     if (savedEmail.isNotEmpty && savedPassword.isNotEmpty) {
       emailController.text = savedEmail;
@@ -144,15 +157,10 @@ class LoginController extends GetxController {
   }
 
   @override
-  void onInit() {
+  void onInit() async {
     logoSize.changeSize();
+    await retriveSavedPassword();
 
     super.onInit();
-  }
-
-  @override
-  void onReady() async {
-    await retriveSavedPassword();
-    super.onReady();
   }
 }

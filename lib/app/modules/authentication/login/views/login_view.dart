@@ -79,18 +79,43 @@ class LoginView extends GetView<LoginController> {
                       ),
                     ),
                   ),
-                  RSizedBox(height: 10),
+                  RSizedBox(height: 16),
 
-                  //Forgot Password
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: InkResponse(
-                      child: Text(
-                        'Forgot Password?',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.sp, color: Color(0xff757575)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          RSizedBox(
+                            height: 16,
+                            width: 16,
+                            child: Checkbox(
+                              value: controller.savePassword.value,
+                              onChanged: (value) {
+                                controller.savePassword(value);
+                              },
+                            ),
+                          ),
+                          RSizedBox.horizontal(12),
+                          Text(
+                            'Save Password?',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 12.spMax,
+                              color: AcnooAppColors.kParagraphColor,
+                            ),
+                          )
+                        ],
                       ),
-                    ),
+                      //Forgot Password
+                      InkResponse(
+                        onTap: () => Get.toNamed('/forgot-password'),
+                        child: Text(
+                          'Forgot Password?',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14.sp, color: Color(0xff757575)),
+                        ),
+                      ),
+                    ],
                   ),
                   RSizedBox(height: 24),
 
