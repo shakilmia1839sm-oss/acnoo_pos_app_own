@@ -105,6 +105,7 @@ abstract class Routes {
   static const PRODUCT_SIZE_LIST = _Paths.PRODUCT_SIZE_LIST;
   static const ADD_NEW_PRODUCT_SIZE = _Paths.ADD_NEW_PRODUCT_SIZE;
   static const FORGOT_PASSWORD = _Paths.FORGOT_PASSWORD;
+  static const NEW_PASSWORD = _Paths.NEW_PASSWORD;
 }
 
 abstract class _Paths {
@@ -211,4 +212,5 @@ abstract class _Paths {
   static const PRODUCT_SIZE_LIST = '/product-size-list';
   static const ADD_NEW_PRODUCT_SIZE = '/add-new-product-size';
   static const FORGOT_PASSWORD = '/forgot-password';
+  static const NEW_PASSWORD = '/new-password';
 }
