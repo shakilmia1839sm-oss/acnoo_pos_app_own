@@ -109,7 +109,7 @@ class NewPasswordView extends StatelessWidget {
                           ),
                         ),
                         statusWidget: _StatusWidget(
-                          onPress: () => Get.offAllNamed('/login'),
+                          onPress: () => Get.offAllNamed('/welcome'),
                         ),
                       );
                     },

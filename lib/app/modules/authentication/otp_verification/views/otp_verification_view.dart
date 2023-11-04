@@ -145,7 +145,7 @@ class OtpVerificationView extends StatelessWidget {
                   RSizedBox.vertical(30),
                   TextButton(
                     onPressed: () => controller.handleVerify(
-                      popupWidget: OtpConfirmDialog(
+                      popupWidget: _OtpConfirmDialog(
                         onPress: () {
                           Get.offAllNamed('/welcome');
                         },
@@ -170,8 +170,8 @@ class OtpVerificationView extends StatelessWidget {
   }
 }
 
-class OtpConfirmDialog extends StatelessWidget {
-  const OtpConfirmDialog({Key? key, this.onPress}) : super(key: key);
+class _OtpConfirmDialog extends StatelessWidget {
+  const _OtpConfirmDialog({Key? key, this.onPress}) : super(key: key);
 
   final VoidCallback? onPress;
 
