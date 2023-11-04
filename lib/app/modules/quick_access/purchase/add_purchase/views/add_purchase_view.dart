@@ -367,6 +367,7 @@ class AddPurchaseView extends StatelessWidget {
                                           await Get.toNamed('/parties-list')!
                                               .then(
                                             (value) {
+                                              controller.getSupplierList();
                                               controller.update();
                                             },
                                           );
@@ -426,6 +427,7 @@ class AddPurchaseView extends StatelessWidget {
                                                       '/parties-list')!
                                                   .then(
                                                 (value) {
+                                                  controller.getSupplierList();
                                                   controller.update();
                                                 },
                                               );

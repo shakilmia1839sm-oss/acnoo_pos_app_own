@@ -216,8 +216,15 @@ class AddPurchaseController extends GetxController {
     }
   };
 
-  //-----------Selected Option-------------//
   List<partiesModel.Party> supplierList = <partiesModel.Party>[];
+  void getSupplierList() {
+    //Filtering only the suppliers from all party list
+    supplierList = partiesRepo.partiesList
+        .where((element) => element.partyType == '1')
+        .toList();
+  }
+
+  //-----------Selected Option-------------//
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
@@ -249,7 +256,7 @@ class AddPurchaseController extends GetxController {
     bool isPercent = true,
   }) {
     if (isPercent) {
-      double cashDiscount = double.parse(
+      double percentDiscount = double.parse(
         discountInPercentController.text.isEmpty
             ? "0"
             : discountInPercentController.text,
@@ -259,7 +266,7 @@ class AddPurchaseController extends GetxController {
         discountInCashController.text = "0";
         discountAmount(0);
       } else {
-        double discountInCash = (cashDiscount * subTotalAmount) / 100;
+        double discountInCash = (percentDiscount * subTotalAmount) / 100;
         discountInCashController.text = discountInCash.toString();
         discountAmount(discountInCash);
       }
@@ -280,6 +287,7 @@ class AddPurchaseController extends GetxController {
       } else if (cashDiscount > subTotalAmount) {
         discountInPercentController.clear();
         discountInCashController.clear();
+        discountAmount(0);
         showScaffoldToast(
           context: Get.context!,
           message: "Enter a valid discount",
@@ -421,10 +429,7 @@ class AddPurchaseController extends GetxController {
       update();
     });
 
-    //Filtering only the suppliers from all party list
-    supplierList = partiesRepo.partiesList
-        .where((element) => element.partyType == '1')
-        .toList();
+    getSupplierList();
 
     //Get The added item list
     selectedProducts(purchaseRepo.items);
@@ -432,11 +437,6 @@ class AddPurchaseController extends GetxController {
     checkIfEditMode(isEditMode).then((value) => update());
 
     super.onInit();
-  }
-
-  @override
-  void onReady() async {
-    super.onReady();
   }
 
   @override
