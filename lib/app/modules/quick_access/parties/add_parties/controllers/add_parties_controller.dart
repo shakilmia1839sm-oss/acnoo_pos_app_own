@@ -38,11 +38,11 @@ class AddPartiesController extends GetxController
         selectedPartyType = int.tryParse(editPartyValue!.partyType!);
         partyPhoneNumberController.text = editPartyValue?.phone ?? '';
         openingBalanceController.text =
-            editPartyValue?.balanceInfo?.openingBalance ?? '';
+            editPartyValue?.balanceInfo?.openingBalance ?? '0';
         creditLimitController.text =
             editPartyValue?.creditLimit.toString() ?? '';
         selectedBalanceType =
-            editPartyValue?.balanceInfo?.openingBalanceType ?? '';
+            editPartyValue?.balanceInfo?.openingBalanceType ?? 'Due';
         asOfDateController.text = DateFormat('yyyy-MM-dd').format(
           editPartyValue?.date ?? DateTime.now(),
         );
