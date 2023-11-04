@@ -861,6 +861,7 @@ class AddPurchaseView extends StatelessWidget {
                                         .then(
                                   (value) {
                                     controller.handleDiscountField(
+                                      isPercent: false,
                                       subTotalAmount:
                                           controller.calculateSubtotalAmount(),
                                     );
