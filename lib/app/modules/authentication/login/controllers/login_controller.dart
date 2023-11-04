@@ -89,11 +89,11 @@ class LoginController extends GetxController {
     String savedEmail = await box.read('savedEmail') ?? '';
     String savedPassword = await box.read('savedPassword') ?? '';
 
-    if (savedEmail.isNotEmpty && savedPassword.isNotEmpty) {
+    if (savedEmail.isNotEmpty || savedPassword.isNotEmpty) {
       savePassword(true);
     }
 
-    if (savedEmail.isNotEmpty && savedPassword.isNotEmpty) {
+    if (savedEmail.isNotEmpty || savedPassword.isNotEmpty) {
       emailController.text = savedEmail;
       passwordController.text = savedPassword;
     }
