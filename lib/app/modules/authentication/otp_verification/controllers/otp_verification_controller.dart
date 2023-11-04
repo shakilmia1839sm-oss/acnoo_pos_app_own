@@ -18,7 +18,7 @@ class OtpVerificationController extends GetxController {
   RxString userEmail = RxString('');
   final apiConf = AcnooAppApi();
 
-  Future<Map<String, dynamic>?> handleOtpVerification(
+  Future<Map<String, dynamic>?> handleUserVerification(
       {required String email, required String otpCode}) async {
     try {
       http.Response response = await http.post(
@@ -29,6 +29,27 @@ class OtpVerificationController extends GetxController {
         },
       );
       print(response.statusCode);
+      return {
+        "statusCode": response.statusCode,
+        "responseData": jsonDecode(response.body),
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": e.message,
+        "responseData": null,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> handleResetVerification(
+      {required String otpCode}) async {
+    try {
+      http.Response response = await http.post(
+        Uri.parse(apiConf.baseUrl + "/verify-reset-otp"),
+        body: {
+          "otp": otpCode,
+        },
+      );
       return {
         "statusCode": response.statusCode,
         "responseData": jsonDecode(response.body),
@@ -88,13 +109,24 @@ class OtpVerificationController extends GetxController {
   void handleVerify(
       {Widget? loadingWidget, required Widget popupWidget}) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
+    bool fromResetPassword = Get.arguments['resetPassword'] ?? false;
+    print(fromResetPassword);
+
     if (formKey.currentState!.validate()) {
       if (hasConnection) {
         Map<String, dynamic>? result = await Get.showOverlay(
-          asyncFunction: () async => await handleOtpVerification(
-            email: userEmail.value,
-            otpCode: otpController.text,
-          ),
+          asyncFunction: () async {
+            if (fromResetPassword) {
+              return await handleResetVerification(
+                otpCode: otpController.text,
+              );
+            } else {
+              return await handleUserVerification(
+                email: userEmail.value,
+                otpCode: otpController.text,
+              );
+            }
+          },
           loadingWidget: loadingWidget,
           opacity: 0.35,
           opacityColor: AcnooAppColors.k02,
@@ -102,10 +134,16 @@ class OtpVerificationController extends GetxController {
         if (result != null) {
           int statusCode = result['statusCode'];
           if (statusCode == 200) {
-            Get.dialog(
-              popupWidget,
-              barrierDismissible: false,
-            );
+            if (fromResetPassword) {
+              Get.offNamed(
+                '/new-password',
+              );
+            } else {
+              Get.dialog(
+                popupWidget,
+                barrierDismissible: false,
+              );
+            }
           } else if (statusCode == 401) {
             showScaffoldToast(
               context: Get.context!,
