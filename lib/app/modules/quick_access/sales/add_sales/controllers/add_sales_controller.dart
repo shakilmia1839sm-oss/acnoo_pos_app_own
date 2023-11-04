@@ -6,6 +6,7 @@ import 'package:electronics_pos/app/data/business/sales/installment_days/days_mo
 import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_model.dart';
 import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_repo.dart';
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
+import 'package:electronics_pos/app/data/business/sales/sale/sales_list_model.dart';
 import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
 import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -57,6 +58,91 @@ class AddSalesController extends GetxController {
         await paymentTypeRepo.getPaymentTypes() &&
         await installmentTypeRepo.getInstallmentType();
     complete ? isLoading(false) : isLoading(true);
+  }
+
+  bool isEditMode = false;
+  SaleData? editSaleValue;
+
+  Future<void> checkIfEditMode(bool mode) async {
+    if (mode) {
+      // If in edit mode, try to get the value associated with the key
+      var argumentValue = Get.arguments?["editSalesValue"];
+
+      // Check if the argumentValue is not null and is of type Product
+      if (argumentValue != null && argumentValue is SaleData) {
+        editSaleValue = argumentValue;
+
+        selectedSalesMode(editSaleValue?.creditCash);
+        if (editSaleValue?.creditCash == "Cash") {
+          buyerNameController.text = editSaleValue?.party?.name ?? '';
+          buyerPhoneController.text = editSaleValue?.party?.phone ?? '';
+        }
+
+        invoiceNoController.text = editSaleValue?.invoice ?? '';
+
+        var purchaseDate = DateTime.parse(editSaleValue?.saleDate ?? '');
+        dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
+
+        selectedParty(
+          partiesRepo.partiesList
+              .firstWhere((element) => element.id == editSaleValue?.partyId),
+        );
+        partyListController.text = editSaleValue?.party?.name ?? '';
+
+        //Selected Warehouse
+        selectedWarehouse = editSaleValue?.warehouseId;
+
+        totalAmount(editSaleValue?.totalAmount?.toDouble());
+        receivedAmountController.text =
+            (editSaleValue?.paidAmount ?? 0).toString();
+        paidAmount(editSaleValue?.paidAmount?.toDouble());
+
+        isReceived(editSaleValue?.paidAmount == editSaleValue?.totalAmount);
+
+        dueAmount(editSaleValue?.dueAmount?.toDouble());
+
+        //Retrive Added Items
+        for (var sale in editSaleValue!.saleDetails!) {
+          //Getting the selected product's unit
+          // Unit? unitData = purchase.product?.unitId != null
+          //     ? unitRepo.units.firstWhere(
+          //         (element) => element.id == purchase.product!.unitId!)
+          //     : null;
+
+          // product.Unit? foundUnit = unitData != null
+          //     ? product.Unit(id: unitData.id, name: unitData.name)
+          //     : null;
+
+          //Adding Product to list
+          salesRepo.items.add(
+            PurchaseItem(
+              productId: "${sale.product?.id ?? 0}",
+              productName: sale.product?.name ?? '',
+              quantity: "${sale.quantity}",
+              freeQuantity: "${sale.freeQuantity}",
+              purchasePrice: "${sale.purchasePrice}",
+              salePrice: "${sale.salePrice}",
+
+              //TODO:Need to fix this after api update
+              wholesalePrice: "0", //"${sale}",
+              dealerPrice: "0", //"${sale.dealerPrice}",
+              serialNo: sale.serialNo,
+              discountInPercent: null,
+              unit: null,
+            ),
+          );
+        }
+
+        discountInPercentController.text =
+            (editSaleValue?.discountPercent ?? 0).toString();
+        discountInCashController.text =
+            (editSaleValue?.discount ?? 0).toString();
+        handleDiscountField(
+          subTotalAmount: calculateSubtotalAmount(),
+          isPercent: true,
+        );
+      }
+    }
   }
 
   List<String> salesMode = ['Credit', 'Cash'];
@@ -366,8 +452,6 @@ class AddSalesController extends GetxController {
     String? dueInstallmentDate;
     List<Day>? daysID;
     int? duePaymentStatus = dueAmount.value > 0 ? 1 : null;
-    print(dueAmount);
-
     if (selectedPaymentType.value?.name == "Loan") {
       installmentTypeID = selectedinstallmentType.value?.id;
       numInstallment = int.tryParse(numberOfInstallmentController.text);
@@ -433,18 +517,110 @@ class AddSalesController extends GetxController {
     );
   }
 
+  //--------Edit Sales Function--------//
+  Future<void> handleEditingSales({
+    Widget? loadingWidget,
+    required Widget statusWidget,
+  }) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No internet connection!',
+      );
+      return;
+    }
+
+    int? installmentTypeID;
+    int? numInstallment;
+    num? installmentAmount;
+    String? dueInstallmentDate;
+    List<Day>? daysID;
+    int? duePaymentStatus = dueAmount.value > 0 ? 1 : null;
+    if (selectedPaymentType.value?.name == "Loan") {
+      installmentTypeID = selectedinstallmentType.value?.id;
+      numInstallment = int.tryParse(numberOfInstallmentController.text);
+      installmentAmount = num.tryParse(installmentAmountController.text);
+      duePaymentStatus = 2;
+      dueInstallmentDate = installmentStartDate.text;
+      daysID = selectedDay;
+    }
+    Get.showOverlay(
+      asyncFunction: () async {
+        Map<String, dynamic>? result = await salesRepo.updateSale(
+          saleID: editSaleValue!.id!,
+          saleMode: selectedSalesMode.value,
+          partyID: selectedParty.value?.id,
+          buyerName: buyerNameController.text,
+          buyerPhoneNumber: buyerPhoneController.text,
+          userID: userInfoRepo.userInfo!.id!,
+          saleDate: dateController.text,
+          items: salesRepo.items,
+          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
+          discountInPercent: num.tryParse(
+            discountInPercentController.text.isEmpty
+                ? "0"
+                : discountInPercentController.text,
+          ),
+          discount: discountAmount.value,
+          paidAmount: paidAmount.value.toInt(),
+          dueAmount: dueAmount.value.toInt(),
+          paymentTypeID: selectedPaymentType.value!.id,
+          warehouseID: selectedWarehouse,
+
+          //Loan Related Fields
+          installmentTypeID: installmentTypeID,
+          numberOfInstallments: numInstallment,
+          installmentAmount: installmentAmount,
+          daysID: daysID,
+          dueInstallmentDate: dueInstallmentDate,
+
+          duePaymentStatus: duePaymentStatus,
+          note: descriptionController.text.isEmpty
+              ? null
+              : descriptionController.text,
+          image: image.value,
+        );
+        if (result != null) {
+          if (result['statusCode'] != 426) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result["message"],
+            );
+          } else {
+            salesRepo.items.clear();
+            salesRepo.updateSalesList();
+            productRepo.updateProductList();
+            partiesRepo.updatePartiesList();
+            Get.dialog(
+              statusWidget,
+              barrierDismissible: false,
+            );
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
+  }
+
   @override
   void onInit() async {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     selectedSalesMode.value = salesMode.first;
     selectedProducts(salesRepo.items);
+
+    isEditMode = Get.arguments['isEditMode'] ?? false;
+
     await getAPIData().then((value) {
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
       selectedinstallmentType(installmentTypeRepo.installmentType.first);
       getCustomerList();
       update();
     });
+
+    checkIfEditMode(isEditMode).then((value) => update());
 
     super.onInit();
   }

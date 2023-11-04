@@ -30,7 +30,7 @@ class AddSalesView extends StatelessWidget {
       builder: (controller) => Scaffold(
         key: controller.scaffoldKey,
         appBar: AppBar(
-          title: Text('Add Sales'),
+          title: Text(controller.isEditMode ? 'Edit Sales' : 'Add Sales'),
           actions: [
             Visibility(
               visible: !controller.isLoading.value,
@@ -40,6 +40,7 @@ class AddSalesView extends StatelessWidget {
                   children: [
                     AcnooCustomToggle(
                       values: ['Credit', 'Cash'],
+                      selectedValue: controller.selectedSalesMode.value,
                       onValueChanged: (value) {
                         controller.selectedSalesMode.value = value;
                         controller.update();
@@ -81,24 +82,45 @@ class AddSalesView extends StatelessWidget {
                   child: TextButton(
                     onPressed: () {
                       if (controller.formKey.currentState!.validate()) {
-                        controller.handleAddingSales(
-                          loadingWidget: Center(
-                            child: LoadingAnimationWidget.inkDrop(
-                              color: AcnooAppColors.kPrimary,
-                              size: 50,
-                            ),
-                          ),
-                          statusWidget: StatusDialog(
-                            message: 'Sales Added Successfully',
-                            actions: [
-                              TextButton(
-                                onPressed: () => Get.close(2),
-                                style: AcnooButtonStyle.kPrimaryTextButton,
-                                child: Text('Go Back'),
+                        if (controller.isEditMode) {
+                          controller.handleEditingSales(
+                            loadingWidget: Center(
+                              child: LoadingAnimationWidget.inkDrop(
+                                color: AcnooAppColors.kPrimary,
+                                size: 50,
                               ),
-                            ],
-                          ),
-                        );
+                            ),
+                            statusWidget: StatusDialog(
+                              message: 'Sales Added Successfully',
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Get.close(2),
+                                  style: AcnooButtonStyle.kPrimaryTextButton,
+                                  child: Text('Go Back'),
+                                ),
+                              ],
+                            ),
+                          );
+                        } else {
+                          controller.handleAddingSales(
+                            loadingWidget: Center(
+                              child: LoadingAnimationWidget.inkDrop(
+                                color: AcnooAppColors.kPrimary,
+                                size: 50,
+                              ),
+                            ),
+                            statusWidget: StatusDialog(
+                              message: 'Sales Added Successfully',
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Get.close(2),
+                                  style: AcnooButtonStyle.kPrimaryTextButton,
+                                  child: Text('Go Back'),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,

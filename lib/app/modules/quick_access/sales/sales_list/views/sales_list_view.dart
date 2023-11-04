@@ -161,6 +161,7 @@ class SalesListView extends StatelessWidget {
                                       )?.then(
                                         (value) {
                                           controller.handleTabController();
+                                          controller.update();
                                         },
                                       ),
                                       onDelete: () => Get.dialog(
