@@ -7,10 +7,12 @@ class AcnooCustomToggle extends StatefulWidget {
   const AcnooCustomToggle({
     Key? key,
     required this.values,
+    required this.selectedValue,
     required this.onValueChanged,
   }) : super(key: key);
 
   final List<String> values;
+  final String selectedValue;
   final Function(String) onValueChanged;
 
   @override
@@ -23,7 +25,7 @@ class _AcnooCustomToggleState extends State<AcnooCustomToggle> {
   @override
   void initState() {
     super.initState();
-    selectedValue = widget.values.first;
+    selectedValue = widget.selectedValue;
   }
 
   @override
