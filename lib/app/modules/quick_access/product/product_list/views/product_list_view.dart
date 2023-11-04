@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -125,8 +126,9 @@ class ProductListView extends StatelessWidget {
                   controller: controller.tabController,
                   children: List.generate(
                     controller.productCategory.length,
-                    (index) =>
-
+                    (index) => controller.productsRepo.productList.isEmpty
+                        ? AcnooEmptyScreen(yourMsg: 'No Product Found')
+                        :
                         // !controller.foundProduct.value
                         //     ? AcnooEmptyScreen(yourMsg: "No Product Found"):
                         ListView.builder(
