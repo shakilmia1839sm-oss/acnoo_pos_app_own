@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BrandListController extends GetxController {
-  final TextEditingController searchController = TextEditingController();
-
   final brandsRepo = BrandRepositorySingleton.instance;
 
   RxBool isLoading = false.obs;
@@ -32,6 +30,9 @@ class BrandListController extends GetxController {
       (value) => update(),
     );
   }
+
+  RxBool foundBrand = RxBool(false);
+  final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
