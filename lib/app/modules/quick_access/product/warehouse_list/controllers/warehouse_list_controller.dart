@@ -31,6 +31,9 @@ class WarehouseListController extends GetxController {
     );
   }
 
+  RxBool foundWarehouse = RxBool(false);
+  final TextEditingController searchController = TextEditingController();
+
   @override
   void onInit() async {
     await getWarehouse().then((value) => update());

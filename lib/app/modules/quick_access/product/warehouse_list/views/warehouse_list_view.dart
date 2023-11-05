@@ -28,10 +28,12 @@ class WarehouseListView extends StatelessWidget {
               children: [
                 Expanded(
                   child: TextFormField(
+                    controller: controller.searchController,
                     decoration: InputDecoration(
                       prefixIcon: Icon(FeatherIcons.search),
                       hintText: 'Search here...',
                     ),
+                    onChanged: (value) => controller.update(),
                   ),
                 ),
                 RSizedBox(width: 16),
@@ -70,85 +72,95 @@ class WarehouseListView extends StatelessWidget {
                       padding: REdgeInsets.symmetric(horizontal: 20),
                       itemCount: controller.warehouseRepo.warehouseList.length,
                       itemBuilder: (context, index) {
+                        controller.foundWarehouse(
+                          controller.warehouseRepo.warehouseList[index].name
+                              .toLowerCase()
+                              .contains(
+                                controller.searchController.text.toLowerCase(),
+                              ),
+                        );
                         final warehouse =
                             controller.warehouseRepo.warehouseList[index];
 
-                        return Padding(
-                          padding: REdgeInsets.only(bottom: 6),
-                          child: InkWell(
-                            onTap: () => Get.arguments == null
-                                ? null
-                                : Get.back(result: warehouse.id),
-                            child: Container(
-                              padding: REdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                border: Border(
-                                  bottom:
-                                      BorderSide(color: AcnooAppColors.kLine),
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        //Category Title
-                                        Text(
-                                          warehouse.name,
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontSize: 16.spMax,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        RSizedBox.vertical(4),
-                                      ],
-                                    ),
+                        return Visibility(
+                          visible: controller.foundWarehouse.value,
+                          child: Padding(
+                            padding: REdgeInsets.only(bottom: 6),
+                            child: InkWell(
+                              onTap: () => Get.arguments == null
+                                  ? null
+                                  : Get.back(result: warehouse.id),
+                              child: Container(
+                                padding: REdgeInsets.symmetric(vertical: 12),
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom:
+                                        BorderSide(color: AcnooAppColors.kLine),
                                   ),
-                                  Row(
-                                    children: [
-                                      InkWell(
-                                        onTap: () async => await Get.toNamed(
-                                          '/add-warehouse',
-                                          arguments: {
-                                            'isEditMode': true,
-                                            'editWarehouseValue': warehouse,
-                                          },
-                                        )?.then(
-                                          (value) => controller.update(),
-                                        ),
-                                        child: Icon(
-                                          IconlyLight.edit,
-                                          size: 20.spMax,
-                                          color: AcnooAppColors.k09,
-                                        ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          //Category Title
+                                          Text(
+                                            warehouse.name,
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 16.spMax,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          RSizedBox.vertical(4),
+                                        ],
                                       ),
-                                      RSizedBox.horizontal(16),
-                                      InkWell(
-                                        onTap: () => Get.dialog(
-                                          ShowRemoveAlert(
-                                            msg:
-                                                'Are you sure you want to remove this brand?',
-                                            onCancel: () => Get.close(1),
-                                            onYes: () {
-                                              controller.deleteWarehouse(
-                                                warehouse.id,
-                                              );
-                                              Get.close(1);
+                                    ),
+                                    Row(
+                                      children: [
+                                        InkWell(
+                                          onTap: () async => await Get.toNamed(
+                                            '/add-warehouse',
+                                            arguments: {
+                                              'isEditMode': true,
+                                              'editWarehouseValue': warehouse,
                                             },
+                                          )?.then(
+                                            (value) => controller.update(),
+                                          ),
+                                          child: Icon(
+                                            IconlyLight.edit,
+                                            size: 20.spMax,
+                                            color: AcnooAppColors.k09,
                                           ),
                                         ),
-                                        child: Icon(
-                                          IconlyLight.delete,
-                                          size: 20.spMax,
-                                          color: AcnooAppColors.k06,
-                                        ),
-                                      )
-                                    ],
-                                  )
-                                ],
+                                        RSizedBox.horizontal(16),
+                                        InkWell(
+                                          onTap: () => Get.dialog(
+                                            ShowRemoveAlert(
+                                              msg:
+                                                  'Are you sure you want to remove this brand?',
+                                              onCancel: () => Get.close(1),
+                                              onYes: () {
+                                                controller.deleteWarehouse(
+                                                  warehouse.id,
+                                                );
+                                                Get.close(1);
+                                              },
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            IconlyLight.delete,
+                                            size: 20.spMax,
+                                            color: AcnooAppColors.k06,
+                                          ),
+                                        )
+                                      ],
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                           ),
