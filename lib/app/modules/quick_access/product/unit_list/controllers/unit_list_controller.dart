@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class UnitListController extends GetxController {
-  final TextEditingController searchController = TextEditingController();
-
   final unitsRepo = UnitRepositorySingleton.instance;
 
   RxBool isLoading = false.obs;
@@ -32,6 +30,9 @@ class UnitListController extends GetxController {
       (value) => update(),
     );
   }
+
+  RxBool foundUnit = RxBool(false);
+  final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
