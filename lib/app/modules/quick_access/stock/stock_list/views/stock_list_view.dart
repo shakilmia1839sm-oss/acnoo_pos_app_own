@@ -4,7 +4,6 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
@@ -345,9 +344,9 @@ class StockListView extends StatelessWidget {
                       controller: controller.searchController,
                       decoration:
                           AcnooInputDecoration.kSearchTextField.copyWith(
-                        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                        suffixIcon: Icon(FeatherIcons.search, size: 24.sp),
                         hintText: 'Search here...',
-                        suffixIcon: InkResponse(
+                        /* suffixIcon: InkResponse(
                           child: Container(
                             margin: REdgeInsets.all(4),
                             height: 44.h,
@@ -363,7 +362,7 @@ class StockListView extends StatelessWidget {
                               size: 24.sp,
                             ),
                           ),
-                        ),
+                        ), */
                       ),
                       onChanged: (value) => controller.update(),
                     ),
