@@ -467,7 +467,8 @@ class AddPurchaseView extends StatelessWidget {
                                           party.name!,
                                           item: party,
                                           child: Padding(
-                                            padding: REdgeInsets.all(10),
+                                            padding: REdgeInsets.symmetric(
+                                                horizontal: 10),
                                             child: Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
