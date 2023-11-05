@@ -342,6 +342,7 @@ class StockListView extends StatelessWidget {
                     padding:
                         REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextFormField(
+                      controller: controller.searchController,
                       decoration:
                           AcnooInputDecoration.kSearchTextField.copyWith(
                         prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
@@ -364,6 +365,7 @@ class StockListView extends StatelessWidget {
                           ),
                         ),
                       ),
+                      onChanged: (value) => controller.update(),
                     ),
                   ),
                 ],
@@ -374,34 +376,44 @@ class StockListView extends StatelessWidget {
                 : ListView.builder(
                     itemCount: controller.productsRepo.productList.length,
                     itemBuilder: (context, index) {
+                      controller.foundStock(
+                        controller.searchController.text.isEmpty
+                            ? true
+                            : controller.productsRepo.productList[index].name!
+                                .toLowerCase()
+                                .contains(
+                                  controller.searchController.text
+                                      .toLowerCase(),
+                                ),
+                      );
                       final productInfo =
                           controller.productsRepo.productList[index];
-                      if (controller.selectedFilterByCategory.value ==
-                          "All Categories") {
-                        controller.foundStock(true);
-                      } else {
-                        controller.foundStock(
-                          productInfo.productCategory?.name ==
-                              controller.selectedFilterByCategory.value,
-                        );
-                      }
+
                       return Visibility(
-                        visible: controller.foundStock.value,
-                        child: Padding(
-                          padding: REdgeInsets.only(bottom: 16),
-                          child: StockCard(
-                            productName: productInfo.name ?? "",
-                            stockValue: ((productInfo.salePrice ?? 0) *
-                                (productInfo.quantity ?? 0)),
-                            category: productInfo.productCategory?.name,
-                            purchasePrice:
-                                (productInfo.purchasePrice ?? 0).toDouble(),
-                            salesPrice: (productInfo.salePrice ?? 0).toDouble(),
-                            stockQty: productInfo.quantity ?? 0,
-                            onTap: () =>
-                                Get.toNamed('/product-details', arguments: {
-                              "productID": productInfo.id,
-                            }),
+                        visible: controller.selectedFilterByCategory.value ==
+                                "All Categories"
+                            ? true
+                            : controller.selectedFilterByCategory.value ==
+                                productInfo.productCategory?.name,
+                        child: Visibility(
+                          visible: controller.foundStock.value,
+                          child: Padding(
+                            padding: REdgeInsets.only(bottom: 16),
+                            child: StockCard(
+                              productName: productInfo.name ?? "",
+                              stockValue: ((productInfo.salePrice ?? 0) *
+                                  (productInfo.quantity ?? 0)),
+                              category: productInfo.productCategory?.name,
+                              purchasePrice:
+                                  (productInfo.purchasePrice ?? 0).toDouble(),
+                              salesPrice:
+                                  (productInfo.salePrice ?? 0).toDouble(),
+                              stockQty: productInfo.quantity ?? 0,
+                              onTap: () =>
+                                  Get.toNamed('/product-details', arguments: {
+                                "productID": productInfo.id,
+                              }),
+                            ),
                           ),
                         ),
                       );

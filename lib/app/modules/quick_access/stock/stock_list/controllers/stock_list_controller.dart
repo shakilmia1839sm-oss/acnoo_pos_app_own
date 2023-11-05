@@ -24,6 +24,7 @@ class StockListController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
+  late final TextEditingController searchController = TextEditingController();
   RxBool foundStock = RxBool(false);
 
   RxInt lowStockValue = RxInt(0);
