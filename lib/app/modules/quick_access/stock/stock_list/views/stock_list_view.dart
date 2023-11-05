@@ -1,9 +1,9 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/modules/home/modules/home_screen/widgets/overview_container.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
 
@@ -11,330 +11,402 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/stock_list_controller.dart';
 
-class StockListView extends GetView<StockListController> {
+class StockListView extends StatelessWidget {
   const StockListView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Stock List'),
-        actions: [
-          Padding(
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              children: [
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      // color: AcnooAppColors.kWhite.withOpacity(0.22),
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
+    return GetBuilder<StockListController>(
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text('Stock List'),
+          actions: [
+            Padding(
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Row(
+                children: [
+                  InkWell(
+                    child: Container(
+                      height: 30.h,
+                      width: 30.h,
+                      padding: REdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        // color: AcnooAppColors.kWhite.withOpacity(0.22),
+                        border: Border.all(
+                          color: AcnooAppColors.kWhite,
+                          width: 1.2,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
                       ),
-                      borderRadius: BorderRadius.circular(4),
+                      child: Image.asset(
+                          'assets/images/acnoo_assets/sheet_icon.png'),
                     ),
-                    child: Image.asset(
-                        'assets/images/acnoo_assets/sheet_icon.png'),
                   ),
-                ),
-                RSizedBox.horizontal(16),
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
+                  RSizedBox.horizontal(16),
+                  InkWell(
+                    child: Container(
+                      height: 30.h,
+                      width: 30.h,
+                      padding: REdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AcnooAppColors.kWhite,
+                          width: 1.2,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
                       ),
-                      borderRadius: BorderRadius.circular(4),
+                      child: Image.asset(
+                          'assets/images/acnoo_assets/pdf_icon.png'),
                     ),
-                    child:
-                        Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
                   ),
-                ),
-                RSizedBox.horizontal(16),
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
+                  RSizedBox.horizontal(16),
+                  InkWell(
+                    child: Container(
+                      height: 30.h,
+                      width: 30.h,
+                      padding: REdgeInsets.all(5),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AcnooAppColors.kWhite,
+                          width: 1.2,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
                       ),
-                      borderRadius: BorderRadius.circular(4),
+                      child: Image.asset(
+                          'assets/images/acnoo_assets/printer_icon.png'),
                     ),
-                    child: Image.asset(
-                        'assets/images/acnoo_assets/printer_icon.png'),
                   ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-      body: GetBuilder<StockListController>(
-        init: StockListController(),
-        builder: (controller) => AcnooScaffoldContainer(
-          topBar: Column(
-            children: [
-              //Filters
-              Padding(
-                padding: REdgeInsets.fromLTRB(20, 24, 20, 16),
-                child: Row(
-                  children: [
-                    //From Date
-                    Expanded(
-                      child: TextFormField(
-                        controller: controller.fromDateController,
-                        readOnly: true,
-                        style: AcnooTextStyle.kSubtitleText
-                            .copyWith(fontSize: 14.spMax),
-                        decoration: InputDecoration(
-                          labelText: 'From Date',
-                          hintText: 'Select Date',
-                          contentPadding: REdgeInsets.symmetric(
-                              horizontal: 8, vertical: 14),
-                        ),
-                        onTap: () => showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime(2023),
-                          lastDate: DateTime(2024),
-                        ).then(
-                          (value) => controller.fromDateController.text =
-                              DateFormat('dd MMM yyyy').format(value!),
-                        ),
-                      ),
-                    ),
-                    RSizedBox(width: 12),
-
-                    //To Date Selector
-                    Expanded(
-                      child: TextFormField(
-                        controller: controller.toDateController,
-                        readOnly: true,
-                        style: AcnooTextStyle.kSubtitleText
-                            .copyWith(fontSize: 14.spMax),
-                        decoration: InputDecoration(
-                          labelText: 'To Date',
-                          hintText: 'Select Date',
-                          contentPadding: REdgeInsets.symmetric(
-                              horizontal: 8, vertical: 14),
-                        ),
-                        onTap: () => showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime(2023),
-                          lastDate: DateTime(2024),
-                        ).then(
-                          (value) => controller.toDateController.text =
-                              DateFormat('dd MMM yyyy').format(value!),
-                        ),
-                      ),
-                    ),
-                    RSizedBox(width: 12),
-
-                    // Category Selector
-                    Expanded(
-                      child: DropdownButton2(
-                        underline: SizedBox(),
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          color: AcnooAppColors.k03,
-                        ),
-                        dropdownStyleData: DropdownStyleData(width: 100),
-                        customButton: InputDecorator(
-                          decoration: InputDecoration(
-                            label: Text(
-                              'Category',
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 20.sp,
-                                color: AcnooAppColors.k02,
-                              ),
+                ],
+              ),
+            )
+          ],
+        ),
+        body: GetBuilder<StockListController>(
+          init: StockListController(),
+          builder: (controller) => AcnooScaffoldContainer(
+            topBar: Visibility(
+              visible: !controller.isLoading.value,
+              child: Column(
+                children: [
+                  //Filters
+                  Padding(
+                    padding: REdgeInsets.fromLTRB(20, 24, 20, 16),
+                    child: Row(
+                      children: [
+                        /*
+                        //From Date
+                        Expanded(
+                          child: TextFormField(
+                            controller: controller.fromDateController,
+                            readOnly: true,
+                            style: AcnooTextStyle.kSubtitleText
+                                .copyWith(fontSize: 14.spMax),
+                            decoration: InputDecoration(
+                              labelText: 'From Date',
+                              hintText: 'Select Date',
+                              contentPadding: REdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 14),
+                            ),
+                            onTap: () => showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(2023),
+                              lastDate: DateTime(2024),
+                            ).then(
+                              (value) => controller.fromDateController.text =
+                                  DateFormat('dd MMM yyyy').format(value!),
                             ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  controller.selectedFilterByCategory.value,
-                                  overflow: TextOverflow.ellipsis,
-                                  style:
-                                      AcnooTextStyle.kSubtitleText.copyWith(),
+                        ),
+                        RSizedBox(width: 12),
+
+                        //To Date Selector
+                        Expanded(
+                          child: TextFormField(
+                            controller: controller.toDateController,
+                            readOnly: true,
+                            style: AcnooTextStyle.kSubtitleText
+                                .copyWith(fontSize: 14.spMax),
+                            decoration: InputDecoration(
+                              labelText: 'To Date',
+                              hintText: 'Select Date',
+                              contentPadding: REdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 14),
+                            ),
+                            onTap: () => showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(2023),
+                              lastDate: DateTime(2024),
+                            ).then(
+                              (value) => controller.toDateController.text =
+                                  DateFormat('dd MMM yyyy').format(value!),
+                            ),
+                          ),
+                        ),
+                        RSizedBox(width: 12),
+                        */
+                        // Category Selector
+                        Expanded(
+                          child: DropdownButton2(
+                            underline: SizedBox(),
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14.spMax,
+                              color: AcnooAppColors.k03,
+                            ),
+                            dropdownStyleData: DropdownStyleData(
+                              maxHeight: 300,
+                            ),
+                            customButton: InputDecorator(
+                              decoration: InputDecoration(
+                                label: Text(
+                                  'Category',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 20.sp,
+                                    color: AcnooAppColors.k02,
+                                  ),
                                 ),
                               ),
-                              Icon(UniconsLine.angle_down,
-                                  color: AcnooAppColors.k03)
-                            ],
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      controller.selectedFilterByCategory.value,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AcnooTextStyle.kSubtitleText
+                                          .copyWith(),
+                                    ),
+                                  ),
+                                  Icon(
+                                    UniconsLine.angle_down,
+                                    color: AcnooAppColors.k03,
+                                  )
+                                ],
+                              ),
+                            ),
+                            items: controller.filterByCategory
+                                .map((category) => DropdownMenuItem(
+                                      child: Text(category),
+                                      value: category,
+                                    ))
+                                .toList(),
+                            onChanged: (value) {
+                              controller.selectedFilterByCategory(value);
+                              controller.update();
+                            },
                           ),
                         ),
-                        items: [
-                          ...controller.filterByCategory
-                              .map((e) =>
-                                  DropdownMenuItem(child: Text(e), value: e))
-                              .toList(),
-                        ],
-                        onChanged: (value) {
-                          controller.selectedFilterByCategory.value = value!;
-                          controller.update();
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              //Overview
-              Container(
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                decoration: BoxDecoration(
-                  color: AcnooAppColors.kbg3,
-                  border: Border(
-                    top: BorderSide(
-                      color: AcnooAppColors.kLine,
+                      ],
                     ),
                   ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                  //Overview
+                  //New Design
+                  Padding(
+                    padding: REdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
                       children: [
-                        Text(
-                          '50',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
-                            fontWeight: FontWeight.w600,
-                            color: AcnooAppColors.k09,
+                        Expanded(
+                          child: OverviewContainer(
+                            showDollaSign: false,
+                            amount: controller.productsRepo.productList.length,
+                            title: 'Items Qty',
+                            bgColor: Color(0xffFFECD7),
                           ),
                         ),
-                        RSizedBox.vertical(4),
-                        Text(
-                          'Total Items',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.spMax,
-                            color: AcnooAppColors.kParagraphColor,
+                        RSizedBox.horizontal(8),
+                        Expanded(
+                          child: OverviewContainer(
+                            amount: controller.stockValue.value.toInt(),
+                            title: "Stock Value",
+                            bgColor: Color(0xffD7FFEE),
+                          ),
+                        ),
+                        RSizedBox.horizontal(8),
+                        Expanded(
+                          child: OverviewContainer(
+                            showDollaSign: false,
+                            amount: controller.lowStockValue.value,
+                            title: "Low Stock",
+                            bgColor: Color(0xffFFD9D9),
                           ),
                         )
                       ],
                     ),
+                  ),
 
-                    Container(
-                      height: 54.h,
-                      width: 2.5,
-                      color: AcnooAppColors.kLine,
-                    ),
-
-                    //Low Stock
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '15',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
-                            fontWeight: FontWeight.w600,
-                            color: AcnooAppColors.k06,
-                          ),
-                        ),
-                        RSizedBox.vertical(4),
-                        Text(
-                          'Low Stock',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.spMax,
-                            color: AcnooAppColors.kParagraphColor,
-                          ),
-                        )
-                      ],
-                    ),
-                    Container(
-                      height: 54.h,
-                      width: 2.5,
-                      color: AcnooAppColors.kLine,
-                    ),
-
-                    //Stock value
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '\$500,0000.00',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
-                            fontWeight: FontWeight.w600,
-                            color: AcnooAppColors.k09,
-                          ),
-                        ),
-                        RSizedBox.vertical(4),
-                        Text(
-                          'Stock Value',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.spMax,
-                            color: AcnooAppColors.kParagraphColor,
-                          ),
-                        )
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-
-              //Search Field
-              Padding(
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                child: TextFormField(
-                  decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                    prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                    hintText: 'Search here...',
-                    suffixIcon: InkResponse(
-                      child: Container(
-                        margin: REdgeInsets.all(4),
-                        height: 44.h,
-                        width: 44.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AcnooAppColors.kPrimary,
-                        ),
-                        child: Icon(
-                          MdiIcons.tuneVariant,
-                          color: AcnooAppColors.kWhite,
-                          size: 24.sp,
+                  //Old Design
+                  /*   Container(
+                    padding:
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: AcnooAppColors.kbg3,
+                      border: Border(
+                        top: BorderSide(
+                          color: AcnooAppColors.kLine,
                         ),
                       ),
                     ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '50',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 16.spMax,
+                                fontWeight: FontWeight.w600,
+                                color: AcnooAppColors.k09,
+                              ),
+                            ),
+                            RSizedBox.vertical(4),
+                            Text(
+                              'Total Items',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                color: AcnooAppColors.kParagraphColor,
+                              ),
+                            )
+                          ],
+                        ),
+
+                        Container(
+                          height: 54.h,
+                          width: 2.5,
+                          color: AcnooAppColors.kLine,
+                        ),
+
+                        //Low Stock
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '15',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 16.spMax,
+                                fontWeight: FontWeight.w600,
+                                color: AcnooAppColors.k06,
+                              ),
+                            ),
+                            RSizedBox.vertical(4),
+                            Text(
+                              'Low Stock',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                color: AcnooAppColors.kParagraphColor,
+                              ),
+                            )
+                          ],
+                        ),
+                        Container(
+                          height: 54.h,
+                          width: 2.5,
+                          color: AcnooAppColors.kLine,
+                        ),
+
+                        //Stock value
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '\$500,0000.00',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 16.spMax,
+                                fontWeight: FontWeight.w600,
+                                color: AcnooAppColors.k09,
+                              ),
+                            ),
+                            RSizedBox.vertical(4),
+                            Text(
+                              'Stock Value',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14.spMax,
+                                color: AcnooAppColors.kParagraphColor,
+                              ),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),*/
+
+                  //Search Field
+                  Padding(
+                    padding:
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    child: TextFormField(
+                      decoration:
+                          AcnooInputDecoration.kSearchTextField.copyWith(
+                        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                        hintText: 'Search here...',
+                        suffixIcon: InkResponse(
+                          child: Container(
+                            margin: REdgeInsets.all(4),
+                            height: 44.h,
+                            width: 44.h,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AcnooAppColors.kPrimary,
+                            ),
+                            child: Icon(
+                              MdiIcons.tuneVariant,
+                              color: AcnooAppColors.kWhite,
+                              size: 24.sp,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ],
-          ),
-          child: ListView.builder(
-            // padding: REdgeInsets.symmetric(horizontal: 24),
-            itemCount: 15,
-            itemBuilder: (context, index) => Padding(
-              padding: REdgeInsets.only(bottom: 16),
-              child: StockCard(
-                productName: 'Ball',
-                stockValue: 1000,
-                date: DateTime.now(),
-                purchasePrice: 100,
-                salesPrice: 150,
-                stockQty: 100,
+                ],
               ),
             ),
+            child: controller.isLoading.value
+                ? Center(child: CircularProgressIndicator())
+                : ListView.builder(
+                    itemCount: controller.productsRepo.productList.length,
+                    itemBuilder: (context, index) {
+                      final productInfo =
+                          controller.productsRepo.productList[index];
+                      if (controller.selectedFilterByCategory.value ==
+                          "All Categories") {
+                        controller.foundStock(true);
+                      } else {
+                        controller.foundStock(
+                          productInfo.productCategory?.name ==
+                              controller.selectedFilterByCategory.value,
+                        );
+                      }
+                      return Visibility(
+                        visible: controller.foundStock.value,
+                        child: Padding(
+                          padding: REdgeInsets.only(bottom: 16),
+                          child: StockCard(
+                            productName: productInfo.name ?? "",
+                            stockValue: ((productInfo.salePrice ?? 0) *
+                                (productInfo.quantity ?? 0)),
+                            category: productInfo.productCategory?.name,
+                            purchasePrice:
+                                (productInfo.purchasePrice ?? 0).toDouble(),
+                            salesPrice: (productInfo.salePrice ?? 0).toDouble(),
+                            stockQty: productInfo.quantity ?? 0,
+                            onTap: () =>
+                                Get.toNamed('/product-details', arguments: {
+                              "productID": productInfo.id,
+                            }),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
           ),
         ),
       ),
@@ -348,7 +420,7 @@ class StockCard extends StatelessWidget {
     this.onTap,
     required this.productName,
     required this.stockValue,
-    required this.date,
+    this.category,
     required this.purchasePrice,
     required this.salesPrice,
     required this.stockQty,
@@ -356,7 +428,7 @@ class StockCard extends StatelessWidget {
   final Function()? onTap;
   final String productName;
   final int stockValue;
-  final DateTime date;
+  final String? category;
   final double purchasePrice;
   final double salesPrice;
   final int stockQty;
@@ -396,7 +468,7 @@ class StockCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '\$$stockValue',
+                  '\$${AcnooUtils.numberFormatter(inputNumber: stockValue)}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.spMax,
                     color: AcnooAppColors.k09,
@@ -410,7 +482,7 @@ class StockCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  DateFormat('dd MMM yyyy').format(date),
+                  category ?? '',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 12.spMax,
                     color: AcnooAppColors.kParagraphColor,
@@ -441,7 +513,7 @@ class StockCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${purchasePrice.toStringAsFixed(0)}',
+                      '\$${AcnooUtils.numberFormatter(inputNumber: purchasePrice)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -461,7 +533,7 @@ class StockCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${salesPrice.toStringAsFixed(0)}',
+                      '\$${AcnooUtils.numberFormatter(inputNumber: salesPrice)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -481,7 +553,7 @@ class StockCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      stockQty <= 0 ? "0" : '$stockQty',
+                      '$stockQty',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,

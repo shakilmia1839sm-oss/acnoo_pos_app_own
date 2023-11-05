@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class AcnooAppColors {
   static const k01 = Color(0xff567DF4);
@@ -147,5 +148,14 @@ class AcnooLogo {
         }
       },
     );
+  }
+}
+
+class AcnooUtils {
+  static String numberFormatter({
+    String locale = "en_US",
+    required num inputNumber,
+  }) {
+    return NumberFormat.decimalPattern(locale).format(inputNumber);
   }
 }
