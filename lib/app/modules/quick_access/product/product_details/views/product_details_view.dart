@@ -24,7 +24,12 @@ class ProductDetailsView extends StatelessWidget {
                   await Get.toNamed('/add-new-product', arguments: {
                 "isEditMode": true,
                 "editProductValue": controller.product,
-              })?.then((value) => controller.update()),
+              })?.then(
+                (value) {
+                  controller.assignProduct();
+                  controller.update();
+                },
+              ),
               icon: Icon(IconlyBold.edit),
             ),
             IconButton(
@@ -33,9 +38,7 @@ class ProductDetailsView extends StatelessWidget {
                   msg: 'Are you sure you want to delete this product?',
                   onCancel: () => Get.close(1),
                   onYes: () async {
-                    await controller
-                        .deleteProduct(controller.product!.id!)
-                        .then(
+                    await controller.deleteProduct(controller.product.id!).then(
                           (value) => Get.close(2),
                         );
                   },
@@ -69,19 +72,19 @@ class ProductDetailsView extends StatelessWidget {
               children: [
                 //Product Title
                 Text(
-                  controller.product?.name ?? '',
+                  controller.product.name ?? '',
                   style: AcnooTextStyle.kHeadingText
                       .copyWith(fontWeight: FontWeight.w500),
                 ),
                 RSizedBox.vertical(2),
                 Visibility(
-                  visible: controller.product?.skuCode != null,
+                  visible: controller.product.skuCode != null,
                   child: Text.rich(
                     TextSpan(
                       text: 'Item Code: ',
                       children: [
                         TextSpan(
-                          text: '${controller.product?.skuCode}',
+                          text: '${controller.product.skuCode}',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontWeight: FontWeight.w600,
                           ),

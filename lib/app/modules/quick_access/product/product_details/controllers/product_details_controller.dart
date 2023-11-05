@@ -1,7 +1,7 @@
-import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/products/products/products_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
 
 class ProductDetailsController extends GetxController {
@@ -10,10 +10,30 @@ class ProductDetailsController extends GetxController {
   final TextEditingController purchasePriceController = TextEditingController();
   final TextEditingController salesPriceController = TextEditingController();
 
-  Product? product;
+  late Product product;
   Map<String, String?>? demoProductDetails;
 
   final productsRepo = ProductRepoSingleton.instance;
+
+  void assignProduct() {
+    int productID = Get.arguments['productID'];
+    product = productsRepo.productList
+        .firstWhere((element) => element.id == productID);
+
+    int stockValue = ((product.quantity ?? 0) * (product.salePrice ?? 0));
+    demoProductDetails = {
+      "Category": product.productCategory?.name,
+      "Brand": product.brand?.name,
+      // "Sizes": "30, 31, 32, 35, 38, 40",
+      // "Colors": "Black, White, Red",
+      "Unit": product.unit?.name,
+      "Purchase Price": "\$${product.purchasePrice}",
+      "Sales Price": "\$${product.salePrice}",
+      "In Stock": "${product.quantity}",
+      "Free Qty": "${product.freeQuantity}",
+      "Stock value": "\$${stockValue}",
+    };
+  }
 
   Future<void> deleteProduct(int productID) async {
     await Get.showOverlay(
@@ -36,24 +56,7 @@ class ProductDetailsController extends GetxController {
 
   @override
   void onInit() {
-    product = Get.arguments['product'];
-
-    if (product != null) {
-      int stockValue = ((product?.quantity ?? 0) * (product?.salePrice ?? 0));
-      print(stockValue);
-      demoProductDetails = {
-        "Category": product?.productCategory?.name,
-        "Brand": product?.brand?.name,
-        // "Sizes": "30, 31, 32, 35, 38, 40",
-        // "Colors": "Black, White, Red",
-        "Unit": product?.unit?.name,
-        "Purchase Price": "\$${product?.purchasePrice}",
-        "Sales Price": "\$${product?.salePrice}",
-        "In Stock": "${product?.quantity}",
-        "Free Qty": "${product?.freeQuantity}",
-        "Stock value": "\$${stockValue}",
-      };
-    }
+    assignProduct();
 
     super.onInit();
   }
