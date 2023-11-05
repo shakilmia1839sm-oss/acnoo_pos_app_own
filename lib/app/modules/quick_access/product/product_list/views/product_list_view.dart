@@ -165,11 +165,10 @@ class ProductListView extends StatelessWidget {
                                       onTap: () async => await Get.toNamed(
                                         '/product-details',
                                         arguments: {
-                                          "product": controller.productsRepo
-                                              .productList[productIndex]
+                                          "productID": controller.productsRepo
+                                              .productList[productIndex].id
                                         },
-                                      )!
-                                          .then(
+                                      )?.then(
                                         (value) => controller.update(),
                                       ),
                                       productName: controller.productsRepo
