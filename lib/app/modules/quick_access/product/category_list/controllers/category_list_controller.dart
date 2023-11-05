@@ -34,6 +34,8 @@ class CategoryListController extends GetxController {
     );
   }
 
+  late final TextEditingController searchController = TextEditingController();
+  RxBool foundCategory = RxBool(false);
   @override
   void onInit() async {
     await getCategories().then((value) => update());
