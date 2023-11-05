@@ -764,10 +764,34 @@ class AddSalesView extends StatelessWidget {
                                                           "isEditMode": true,
                                                           "item": product,
                                                         },
-                                                      )!
-                                                              .then(
-                                                        (value) =>
-                                                            controller.update(),
+                                                      )?.then(
+                                                        (value) {
+                                                          controller
+                                                              .handleDiscountField(
+                                                            isPercent: false,
+                                                            subTotalAmount:
+                                                                controller
+                                                                    .calculateSubtotalAmount(),
+                                                          );
+                                                          controller
+                                                              .handleDiscountField(
+                                                            subTotalAmount:
+                                                                controller
+                                                                    .calculateSubtotalAmount(),
+                                                          );
+                                                          controller
+                                                              .calculateDueAmount(
+                                                            double.parse(controller
+                                                                    .receivedAmountController
+                                                                    .text
+                                                                    .isEmpty
+                                                                ? "0"
+                                                                : controller
+                                                                    .receivedAmountController
+                                                                    .text),
+                                                          );
+                                                          controller.update();
+                                                        },
                                                       ),
                                                       serialNo: index + 1,
                                                       productName:
@@ -898,6 +922,15 @@ class AddSalesView extends StatelessWidget {
                                         })!
                                         .then(
                                       (value) {
+                                        controller.handleDiscountField(
+                                          isPercent: false,
+                                          subTotalAmount: controller
+                                              .calculateSubtotalAmount(),
+                                        );
+                                        controller.handleDiscountField(
+                                          subTotalAmount: controller
+                                              .calculateSubtotalAmount(),
+                                        );
                                         controller.calculateDueAmount(
                                           double.parse(controller
                                                   .receivedAmountController

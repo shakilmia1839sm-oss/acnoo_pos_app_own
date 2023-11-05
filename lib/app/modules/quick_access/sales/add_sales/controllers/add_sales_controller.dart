@@ -309,7 +309,7 @@ class AddSalesController extends GetxController {
         );
       } else {
         double discountInPercent = (cashDiscount / subTotalAmount) * 100;
-        discountInPercentController.text = discountInPercent.toString();
+        discountInPercentController.text = discountInPercent.toStringAsFixed(2);
         discountAmount(cashDiscount);
       }
     }
