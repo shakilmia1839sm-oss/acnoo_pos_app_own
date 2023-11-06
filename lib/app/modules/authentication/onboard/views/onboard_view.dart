@@ -49,7 +49,7 @@ class OnboardView extends GetView<OnboardController> {
         children: [
           //Onboard Items
           RSizedBox(
-            height: 490,
+            height: ScreenUtil().screenHeight / 1.5,
             child: PageView.builder(
               controller: controller.pageController,
               physics: const BouncingScrollPhysics(),
