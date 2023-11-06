@@ -17,177 +17,181 @@ class SalesListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<SalesListController>(
       init: SalesListController(),
-      builder: (controller) => Scaffold(
-        appBar: AppBar(
-          leading: SizedBox(),
-          leadingWidth: 24.w,
-          title: Text('Sales List'),
-          actions: [
-            Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-              child: DropdownButton2(
-                underline: SizedBox(),
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                  color: AcnooAppColors.k02,
-                ),
-                customButton: Container(
-                  padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AcnooAppColors.kLine,
-                    ),
-                    borderRadius: BorderRadius.circular(4),
+      builder: (controller) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: Scaffold(
+          appBar: AppBar(
+            leading: SizedBox(),
+            leadingWidth: 24.w,
+            title: Text('Sales List'),
+            actions: [
+              Padding(
+                padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                child: DropdownButton2(
+                  underline: SizedBox(),
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 12.spMax,
+                    color: AcnooAppColors.k02,
                   ),
-                  child: Row(
-                    children: [
-                      Obx(
-                        () => Text(
-                          controller.selectedFilterFrequency.value?.key ?? '',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12.spMax,
-                            fontWeight: FontWeight.w500,
-                            color: AcnooAppColors.kWhite,
+                  customButton: Container(
+                    padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: AcnooAppColors.kLine,
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Row(
+                      children: [
+                        Obx(
+                          () => Text(
+                            controller.selectedFilterFrequency.value?.key ?? '',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 12.spMax,
+                              fontWeight: FontWeight.w500,
+                              color: AcnooAppColors.kWhite,
+                            ),
                           ),
                         ),
-                      ),
-                      RSizedBox(width: 6),
-                      Icon(
-                        UniconsLine.angle_down,
-                        size: 16.sp,
-                        color: AcnooAppColors.kWhite,
-                      ),
-                    ],
+                        RSizedBox(width: 6),
+                        Icon(
+                          UniconsLine.angle_down,
+                          size: 16.sp,
+                          color: AcnooAppColors.kWhite,
+                        ),
+                      ],
+                    ),
                   ),
+                  dropdownStyleData: DropdownStyleData(width: 110.w),
+                  items: controller.filters.entries
+                      .map((filter) => DropdownMenuItem(
+                            child: Text(filter.key),
+                            value: filter,
+                          ))
+                      .toList(),
+                  onChanged: (value) {
+                    controller.selectedFilterFrequency(value);
+                  },
                 ),
-                dropdownStyleData: DropdownStyleData(width: 110.w),
-                items: controller.filters.entries
-                    .map((filter) => DropdownMenuItem(
-                          child: Text(filter.key),
-                          value: filter,
-                        ))
-                    .toList(),
-                onChanged: (value) {
-                  controller.selectedFilterFrequency(value);
-                },
-              ),
-            )
-          ],
-        ),
-
-        //Action Button
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () async =>
-              await Get.toNamed('/add-sales', arguments: {"isEditMode": false})
-                  ?.then(
-            (value) => controller.update(),
+              )
+            ],
           ),
-          label: Text('+ Add Sale'),
-        ),
 
-        body: AcnooScaffoldContainer(
-          topBar: Column(
-            children: [
-              //Tabs
-              TabBar(
-                controller: controller.tabController,
-                labelColor: AcnooAppColors.kPrimary,
-                unselectedLabelColor: AcnooAppColors.k03,
-                isScrollable: true,
-                tabs: List.generate(
-                  controller.tabTitle.length,
-                  (index) => Tab(
-                    child: Text(
-                      controller.tabTitle[index],
+          //Action Button
+          floatingActionButton: FloatingActionButton.extended(
+            onPressed: () async => await Get.toNamed('/add-sales',
+                arguments: {"isEditMode": false})?.then(
+              (value) => controller.update(),
+            ),
+            label: Text('+ Add Sale'),
+          ),
+
+          body: AcnooScaffoldContainer(
+            topBar: Column(
+              children: [
+                //Tabs
+                TabBar(
+                  controller: controller.tabController,
+                  labelColor: AcnooAppColors.kPrimary,
+                  unselectedLabelColor: AcnooAppColors.k03,
+                  isScrollable: true,
+                  tabs: List.generate(
+                    controller.tabTitle.length,
+                    (index) => Tab(
+                      child: Text(
+                        controller.tabTitle[index],
+                      ),
                     ),
                   ),
                 ),
-              ),
 
-              //Search Field
-              Padding(
-                padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
-                child: TextFormField(
-                  decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                    prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                    hintText: 'Search here...',
+                //Search Field
+                Padding(
+                  padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
+                  child: TextFormField(
+                    decoration: AcnooInputDecoration.kSearchTextField.copyWith(
+                      prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                      hintText: 'Search here...',
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          child: controller.isLoading.value
-              ? Center(child: CircularProgressIndicator())
-              : TabBarView(
-                  controller: controller.tabController,
-                  children: List.generate(
-                    controller.tabTitle.length,
-                    (tabIndex) {
-                      final salesList =
-                          controller.salesRepo.salesList?.data?.sale?.data;
+              ],
+            ),
+            child: controller.isLoading.value
+                ? Center(child: CircularProgressIndicator())
+                : TabBarView(
+                    controller: controller.tabController,
+                    children: List.generate(
+                      controller.tabTitle.length,
+                      (tabIndex) {
+                        final salesList =
+                            controller.salesRepo.salesList?.data?.sale?.data;
 
-                      return (salesList?.isEmpty ?? true)
-                          ? AcnooEmptyScreen(yourMsg: 'No Sales Data Found')
-                          : ListView.builder(
-                              itemCount: salesList?.length,
-                              itemBuilder: (context, index) {
-                                final salesData = salesList?[index];
-                                return Visibility(
-                                  // visible:
-                                  //     controller.tabTitle[index] == "All Sales"
-                                  //         ? true
-                                  //         : controller.tabTitle[index] ==
-                                  //             switch (salesData?.dueAmount) {
-                                  //               0 => "Paid Sales",
-                                  //               _ => "Due Sales",
-                                  //             },
-                                  child: Visibility(
-                                    // visible: salesData!.dueAmount > 0,
-                                    child: TransactionInfoWidget(
-                                      customerName: salesData?.party?.name,
-                                      totalAmount: salesData?.totalAmount,
-                                      paidAmount: salesData?.paidAmount,
-                                      dueAmount: salesData?.dueAmount,
-                                      transactionID: salesData?.invoice,
-                                      dateTime: DateTime.tryParse(
-                                          salesData?.createdAt ?? ''),
-                                      status: (salesData?.dueAmount ?? 0) <= 0
-                                          ? "Paid"
-                                          : "Due",
-                                      onEdit: () async => await Get.toNamed(
-                                        '/add-sales',
-                                        arguments: {
-                                          "isEditMode": true,
-                                          "editSalesValue": salesData,
-                                        },
-                                      )?.then(
-                                        (value) {
-                                          controller.handleTabController();
-                                          controller.update();
-                                        },
-                                      ),
-                                      onDelete: () => Get.dialog(
-                                        ShowRemoveAlert(
-                                          msg:
-                                              'Are you sure you want to delete this product?',
-                                          onCancel: () => Get.close(1),
-                                          onYes: () async {
-                                            await controller
-                                                .deleteSales(salesData!.id!)
-                                                .then(
-                                                  (value) => Get.close(1),
-                                                );
+                        return (salesList?.isEmpty ?? true)
+                            ? AcnooEmptyScreen(yourMsg: 'No Sales Data Found')
+                            : ListView.builder(
+                                keyboardDismissBehavior:
+                                    ScrollViewKeyboardDismissBehavior.onDrag,
+                                itemCount: salesList?.length,
+                                itemBuilder: (context, index) {
+                                  final salesData = salesList?[index];
+                                  return Visibility(
+                                    // visible:
+                                    //     controller.tabTitle[index] == "All Sales"
+                                    //         ? true
+                                    //         : controller.tabTitle[index] ==
+                                    //             switch (salesData?.dueAmount) {
+                                    //               0 => "Paid Sales",
+                                    //               _ => "Due Sales",
+                                    //             },
+                                    child: Visibility(
+                                      // visible: salesData!.dueAmount > 0,
+                                      child: TransactionInfoWidget(
+                                        customerName: salesData?.party?.name,
+                                        totalAmount: salesData?.totalAmount,
+                                        paidAmount: salesData?.paidAmount,
+                                        dueAmount: salesData?.dueAmount,
+                                        transactionID: salesData?.invoice,
+                                        dateTime: DateTime.tryParse(
+                                            salesData?.createdAt ?? ''),
+                                        status: (salesData?.dueAmount ?? 0) <= 0
+                                            ? "Paid"
+                                            : "Due",
+                                        onEdit: () async => await Get.toNamed(
+                                          '/add-sales',
+                                          arguments: {
+                                            "isEditMode": true,
+                                            "editSalesValue": salesData,
                                           },
+                                        )?.then(
+                                          (value) {
+                                            controller.handleTabController();
+                                            controller.update();
+                                          },
+                                        ),
+                                        onDelete: () => Get.dialog(
+                                          ShowRemoveAlert(
+                                            msg:
+                                                'Are you sure you want to delete this product?',
+                                            onCancel: () => Get.close(1),
+                                            onYes: () async {
+                                              await controller
+                                                  .deleteSales(salesData!.id!)
+                                                  .then(
+                                                    (value) => Get.close(1),
+                                                  );
+                                            },
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                );
-                              },
-                            );
-                    },
+                                  );
+                                },
+                              );
+                      },
+                    ),
                   ),
-                ),
+          ),
         ),
       ),
     );

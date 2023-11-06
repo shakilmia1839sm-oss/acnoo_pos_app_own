@@ -36,7 +36,7 @@ class UnitListController extends GetxController {
 
   @override
   void onInit() async {
-    await getUnits();
+    await getUnits().then((value) => update());
     super.onInit();
   }
 }

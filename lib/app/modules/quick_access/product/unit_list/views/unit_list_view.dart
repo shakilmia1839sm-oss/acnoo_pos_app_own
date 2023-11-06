@@ -16,59 +16,62 @@ class UnitListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<UnitListController>(
       init: UnitListController(),
-      builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Unit List')),
-        body: AcnooScaffoldContainer(
-          topBar: Padding(
-            padding: REdgeInsets.all(24),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.searchController,
-                    decoration: InputDecoration(
-                      prefixIcon: Icon(FeatherIcons.search),
-                      hintText: 'Search here...',
+      builder: (controller) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: Scaffold(
+          appBar: AppBar(title: Text('Unit List')),
+          body: AcnooScaffoldContainer(
+            topBar: Padding(
+              padding: REdgeInsets.all(24),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: controller.searchController,
+                      decoration: InputDecoration(
+                        prefixIcon: Icon(FeatherIcons.search),
+                        hintText: 'Search here...',
+                      ),
+                      onChanged: (value) => controller.update(),
                     ),
-                    onChanged: (value) => controller.update(),
                   ),
-                ),
-                RSizedBox(width: 16),
-                InkWell(
-                  onTap: () async => await Get.toNamed(
-                    '/add-unit',
-                    arguments: {'isEditMode': false},
-                  )!
-                      .then(
-                    (value) => controller.update(),
-                  ),
-                  child: Container(
-                    height: 50.h,
-                    width: 50.h,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      border: Border.all(
+                  RSizedBox(width: 16),
+                  InkWell(
+                    onTap: () async => await Get.toNamed(
+                      '/add-unit',
+                      arguments: {'isEditMode': false},
+                    )!
+                        .then(
+                      (value) => controller.update(),
+                    ),
+                    child: Container(
+                      height: 50.h,
+                      width: 50.h,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(
+                          color: AcnooAppColors.kPrimary,
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.add,
                         color: AcnooAppColors.kPrimary,
                       ),
                     ),
-                    child: Icon(
-                      Icons.add,
-                      color: AcnooAppColors.kPrimary,
-                    ),
-                  ),
-                )
-              ],
+                  )
+                ],
+              ),
             ),
-          ),
-          child: Obx(
-            () => controller.isLoading.value
+            child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
                 : controller.unitsRepo.units.isEmpty
                     ? AcnooEmptyScreen(
                         yourMsg: 'No Unit Added Yet',
                       )
                     : ListView.builder(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
                         itemCount: controller.unitsRepo.units.length,
                         itemBuilder: (context, index) {
                           controller.foundUnit(
