@@ -348,27 +348,24 @@ class AddSalesView extends StatelessWidget {
                                                     fontWeight: FontWeight.w500,
                                                   ),
                                                 ),
-                                                Obx(
-                                                  () => Text(
-                                                    '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      color: switch (controller
-                                                          .selectedParty
-                                                          .value
-                                                          ?.balanceInfo
-                                                          ?.openingBalanceType) {
-                                                        "Advance" =>
-                                                          AcnooAppColors.k10,
-                                                        "Due" =>
-                                                          AcnooAppColors.k05,
-                                                        _ => AcnooAppColors.k05
-                                                      },
-                                                      fontSize: 13,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
+                                                Text(
+                                                  '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    color: switch (controller
+                                                        .selectedParty
+                                                        .value
+                                                        ?.balanceInfo
+                                                        ?.openingBalanceType) {
+                                                      "Advance" =>
+                                                        AcnooAppColors.k10,
+                                                      "Due" =>
+                                                        AcnooAppColors.k05,
+                                                      _ => AcnooAppColors.k05
+                                                    },
+                                                    fontSize: 13,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
                                                 ),
                                               ],
@@ -652,44 +649,6 @@ class AddSalesView extends StatelessWidget {
                                           ],
                                         ),
                                 ),
-                                //Sales By
-                                // Visibility(
-                                //   visible: controller
-                                //       .drawerSettings['Transaction Header']![
-                                //           'Sales By']!
-                                //       .value,
-                                //   child: Column(
-                                //     children: [
-                                //       DropdownButtonFormField2(
-                                //         decoration: InputDecoration(
-                                //           labelText: 'Sales By*',
-                                //           hintText: 'Select Seller',
-                                //         ),
-                                //         style: AcnooTextStyle.kSubtitleText
-                                //             .copyWith(color: AcnooAppColors.k02),
-                                //         iconStyleData: IconStyleData(
-                                //             icon: Icon(UniconsLine.angle_down)),
-                                //         dropdownStyleData: DropdownStyleData(
-                                //           width: 366.w,
-                                //           maxHeight: 300.h,
-                                //         ),
-                                //         items: controller.sellerNames
-                                //             .map(
-                                //               (e) => DropdownMenuItem(
-                                //                 child: Text(e),
-                                //                 value: e,
-                                //               ),
-                                //             )
-                                //             .toList(),
-                                //         onChanged: (value) {},
-                                //       ),
-                                //       RSizedBox(height: 20),
-                                //     ],
-                                //   ),
-                                // ),
-
-                                // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
-
                                 //Item Added
                                 Column(
                                   children: [
@@ -782,28 +741,11 @@ class AddSalesView extends StatelessWidget {
                                                         )?.then(
                                                           (value) {
                                                             controller
-                                                                .handleDiscountField(
-                                                              isPercent: false,
-                                                              subTotalAmount:
+                                                                .handleUpdatingValues(
+                                                              receivedAmount:
                                                                   controller
-                                                                      .calculateSubtotalAmount(),
-                                                            );
-                                                            controller
-                                                                .handleDiscountField(
-                                                              subTotalAmount:
-                                                                  controller
-                                                                      .calculateSubtotalAmount(),
-                                                            );
-                                                            controller
-                                                                .calculateDueAmount(
-                                                              double.parse(controller
                                                                       .receivedAmountController
-                                                                      .text
-                                                                      .isEmpty
-                                                                  ? "0"
-                                                                  : controller
-                                                                      .receivedAmountController
-                                                                      .text),
+                                                                      .text,
                                                             );
                                                             controller.update();
                                                           },
@@ -867,7 +809,15 @@ class AddSalesView extends StatelessWidget {
                                                                   .salesRepo
                                                                   .items
                                                                   .remove(
-                                                                      product);
+                                                                product,
+                                                              );
+                                                              controller
+                                                                  .handleUpdatingValues(
+                                                                receivedAmount:
+                                                                    controller
+                                                                        .receivedAmountController
+                                                                        .text,
+                                                              );
                                                               controller
                                                                   .update();
                                                             },
@@ -892,14 +842,13 @@ class AddSalesView extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Obx(() => Text(
-                                              'Total Disc: ${controller.discountAmount.value}',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                color: AcnooAppColors.k03,
-                                              ),
-                                            )),
+                                        Text(
+                                          'Total Disc: ${controller.discountAmount}',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            color: AcnooAppColors.k03,
+                                          ),
+                                        ),
 
                                         //!This will be added to the next version of the app(Tax Feature)
                                         // Text(
@@ -923,7 +872,7 @@ class AddSalesView extends StatelessWidget {
                                                   color: AcnooAppColors.k03),
                                         ),
                                         Text(
-                                          'Subtotal: \$${controller.calculateSubtotalAmount()}',
+                                          'Subtotal: \$${controller.subtotalAmount}',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                                   color: AcnooAppColors.k03),
@@ -935,30 +884,14 @@ class AddSalesView extends StatelessWidget {
                                     //Add New Item Button
                                     GestureDetector(
                                       onTap: () async => await Get.toNamed(
-                                              '/add-items',
-                                              arguments: {
+                                          '/add-items',
+                                          arguments: {
                                             "fromPurchase": false,
-                                          })!
-                                          .then(
+                                          })?.then(
                                         (value) {
-                                          controller.handleDiscountField(
-                                            isPercent: false,
-                                            subTotalAmount: controller
-                                                .calculateSubtotalAmount(),
-                                          );
-                                          controller.handleDiscountField(
-                                            subTotalAmount: controller
-                                                .calculateSubtotalAmount(),
-                                          );
-                                          controller.calculateDueAmount(
-                                            double.parse(controller
-                                                    .receivedAmountController
-                                                    .text
-                                                    .isEmpty
-                                                ? "0"
-                                                : controller
-                                                    .receivedAmountController
-                                                    .text),
+                                          controller.handleUpdatingValues(
+                                            receivedAmount: controller
+                                                .receivedAmountController.text,
                                           );
                                           controller.update();
                                         },
@@ -1174,32 +1107,38 @@ class AddSalesView extends StatelessWidget {
                                                               children: [
                                                                 //Discount In Percent
                                                                 AcnooDiscountChip(
-                                                                    chipController:
-                                                                        controller
-                                                                            .discountInPercentController,
-                                                                    maxLength:
-                                                                        2,
-                                                                    height: 35,
-                                                                    chipColor:
-                                                                        AcnooAppColors
-                                                                            .k05,
-                                                                    onChanged:
-                                                                        (value) {
-                                                                      controller.handleDiscountField(
-                                                                          subTotalAmount:
-                                                                              controller.calculateSubtotalAmount());
-                                                                      controller.calculateTotalAmount(controller
-                                                                          .discountAmount
-                                                                          .value);
-                                                                      controller.calculateDueAmount(double.parse(controller
-                                                                              .receivedAmountController
-                                                                              .text
-                                                                              .isEmpty
-                                                                          ? "0"
-                                                                          : controller
-                                                                              .receivedAmountController
-                                                                              .text));
-                                                                    }),
+                                                                  chipController:
+                                                                      controller
+                                                                          .discountInPercentController,
+                                                                  maxLength: 2,
+                                                                  height: 35,
+                                                                  chipColor:
+                                                                      AcnooAppColors
+                                                                          .k05,
+                                                                  onChanged:
+                                                                      (value) {
+                                                                    controller
+                                                                        .handleDiscountAmount(
+                                                                      subtotal:
+                                                                          controller
+                                                                              .subtotalAmount,
+                                                                      isPercent:
+                                                                          true,
+                                                                    );
+
+                                                                    controller
+                                                                        .handleUpdatingValues(
+                                                                      receivedAmount: controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                      isPercentDiscount:
+                                                                          true,
+                                                                    );
+
+                                                                    controller
+                                                                        .update();
+                                                                  },
+                                                                ),
                                                                 RSizedBox(
                                                                     width: 10),
 
@@ -1211,26 +1150,19 @@ class AddSalesView extends StatelessWidget {
                                                                   onChanged:
                                                                       (value) {
                                                                     controller
-                                                                        .handleDiscountField(
-                                                                      isPercent:
-                                                                          false,
-                                                                      subTotalAmount:
+                                                                        .handleDiscountAmount(
+                                                                      subtotal:
                                                                           controller
-                                                                              .calculateSubtotalAmount(),
+                                                                              .subtotalAmount,
                                                                     );
-
-                                                                    controller.calculateTotalAmount(controller
-                                                                        .discountAmount
-                                                                        .value);
-
-                                                                    controller.calculateDueAmount(double.parse(controller
-                                                                            .receivedAmountController
-                                                                            .text
-                                                                            .isEmpty
-                                                                        ? "0"
-                                                                        : controller
-                                                                            .receivedAmountController
-                                                                            .text));
+                                                                    controller
+                                                                        .handleUpdatingValues(
+                                                                      receivedAmount: controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                    );
+                                                                    controller
+                                                                        .update();
                                                                   },
                                                                   height: 35,
                                                                   chipUnit:
@@ -1266,20 +1198,68 @@ class AddSalesView extends StatelessWidget {
                                                         ),
                                                         Row(
                                                           children: [
+                                                            //Tax In Percent
                                                             AcnooDiscountChip(
+                                                              maxLength: 2,
+                                                              chipController:
+                                                                  controller
+                                                                      .vatInPercentController,
                                                               height: 35,
                                                               chipColor:
                                                                   AcnooAppColors
                                                                       .k03,
+                                                              onChanged:
+                                                                  (value) {
+                                                                controller
+                                                                    .handleVatAmount(
+                                                                  total: controller
+                                                                      .totalAmount,
+                                                                  isPercent:
+                                                                      true,
+                                                                );
+                                                                controller
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                  isPercentTax:
+                                                                      true,
+                                                                );
+                                                                controller
+                                                                    .update();
+                                                              },
                                                             ),
                                                             RSizedBox(
                                                                 width: 10),
+
+                                                            //Tax In Cash
                                                             AcnooDiscountChip(
+                                                              chipController:
+                                                                  controller
+                                                                      .vatInCashController,
                                                               height: 35,
                                                               chipColor:
                                                                   AcnooAppColors
                                                                       .k03,
                                                               chipUnit: '\$',
+                                                              onChanged:
+                                                                  (value) {
+                                                                controller
+                                                                    .handleVatAmount(
+                                                                  total: controller
+                                                                      .totalAmount,
+                                                                );
+                                                                controller
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                );
+                                                                controller
+                                                                    .update();
+                                                              },
                                                             ),
                                                           ],
                                                         ),
@@ -1320,18 +1300,17 @@ class AddSalesView extends StatelessWidget {
                                                     decoration:
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField,
-                                                    child: Obx(() => Text(
-                                                          "\$${(controller.calculateTotalAmount(controller.discountAmount.value).toStringAsFixed(2))}",
-                                                          textAlign:
-                                                              TextAlign.end,
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 14.spMax,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                          ),
-                                                        )),
+                                                    child: Text(
+                                                      "\$${controller.grandTotal}",
+                                                      textAlign: TextAlign.end,
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14.spMax,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                    ),
                                                   ),
                                                 )
                                               ],
@@ -1350,61 +1329,45 @@ class AddSalesView extends StatelessWidget {
                                                     RSizedBox(
                                                       height: 16,
                                                       width: 16,
-                                                      child: Obx(() => Checkbox(
-                                                            value: controller
-                                                                .isReceived
-                                                                .value,
-                                                            onChanged: (value) {
-                                                              if (value !=
-                                                                      null &&
-                                                                  value) {
-                                                                controller.paidAmount(controller
-                                                                    .calculateTotalAmount(
-                                                                        controller
-                                                                            .discountAmount
-                                                                            .value)
-                                                                    .toDouble());
-                                                                controller
-                                                                        .receivedAmountController
-                                                                        .text =
-                                                                    controller
-                                                                        .calculateTotalAmount(controller
-                                                                            .discountAmount
-                                                                            .value)
-                                                                        .toString();
+                                                      child: Obx(
+                                                        () => Checkbox(
+                                                          value: controller
+                                                              .isReceived.value,
+                                                          onChanged: (value) {
+                                                            if (value != null &&
+                                                                value) {
+                                                              controller
+                                                                      .paidAmount =
+                                                                  controller
+                                                                      .grandTotal;
+                                                              controller
+                                                                      .receivedAmountController
+                                                                      .text =
+                                                                  controller
+                                                                      .paidAmount
+                                                                      .toString();
+                                                            } else {
+                                                              controller
+                                                                  .paidAmount = 0;
+                                                              controller
+                                                                  .receivedAmountController
+                                                                  .clear();
+                                                            }
+                                                            controller
+                                                                .handleUpdatingValues(
+                                                              receivedAmount:
+                                                                  controller
+                                                                      .receivedAmountController
+                                                                      .text,
+                                                            );
+                                                            controller
+                                                                .isReceived(
+                                                                    value);
 
-                                                                controller.calculateDueAmount(double.parse(controller
-                                                                        .receivedAmountController
-                                                                        .text
-                                                                        .isEmpty
-                                                                    ? "0"
-                                                                    : controller
-                                                                        .receivedAmountController
-                                                                        .text));
-                                                              } else {
-                                                                controller
-                                                                    .paidAmount(
-                                                                        0.00);
-                                                                controller
-                                                                    .receivedAmountController
-                                                                    .clear();
-                                                                controller.calculateDueAmount(double.parse(controller
-                                                                        .receivedAmountController
-                                                                        .text
-                                                                        .isEmpty
-                                                                    ? "0"
-                                                                    : controller
-                                                                        .receivedAmountController
-                                                                        .text));
-                                                              }
-                                                              controller
-                                                                      .isReceived
-                                                                      .value =
-                                                                  value!;
-                                                              controller
-                                                                  .update();
-                                                            },
-                                                          )),
+                                                            controller.update();
+                                                          },
+                                                        ),
+                                                      ),
                                                     ),
                                                     RSizedBox(width: 12),
                                                     Text(
@@ -1439,28 +1402,23 @@ class AddSalesView extends StatelessWidget {
                                                       hintText: '\$0',
                                                     ),
                                                     onChanged: (value) {
-                                                      final double received =
-                                                          double.parse(
-                                                              value.isEmpty
-                                                                  ? '0'
-                                                                  : value);
-
+                                                      final num _received =
+                                                          num.tryParse(value) ??
+                                                              0;
+                                                      controller.paidAmount =
+                                                          _received;
                                                       controller
-                                                          .paidAmount(received);
-
-                                                      controller
-                                                          .calculateDueAmount(
-                                                              received);
-
-                                                      controller.isReceived(
-                                                        received ==
-                                                            controller
-                                                                .calculateTotalAmount(
-                                                                    controller
-                                                                        .discountAmount
-                                                                        .value),
+                                                          .handleUpdatingValues(
+                                                        receivedAmount: value,
                                                       );
-
+                                                      controller.isReceived(
+                                                        controller.calculateGrandTotalAmount(
+                                                                discount: controller
+                                                                    .discountAmount,
+                                                                vat: controller
+                                                                    .vatAmount) ==
+                                                            _received,
+                                                      );
                                                       controller.update();
                                                     },
                                                     // validator: (value) {
@@ -1491,17 +1449,15 @@ class AddSalesView extends StatelessWidget {
                                                   ),
                                                 ),
                                                 Expanded(
-                                                  child: Obx(
-                                                    () => Text(
-                                                      '\$${controller.dueAmount.value}',
-                                                      textAlign: TextAlign.end,
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 14.spMax,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
+                                                  child: Text(
+                                                    '\$${controller.dueAmount}',
+                                                    textAlign: TextAlign.end,
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14.spMax,
+                                                      fontWeight:
+                                                          FontWeight.w500,
                                                     ),
                                                   ),
                                                 )
@@ -1643,7 +1599,7 @@ class AddSalesView extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          '\$${controller.dueAmount.value}',
+                                          '\$${controller.dueAmount}',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 14.sp,
@@ -1683,10 +1639,12 @@ class AddSalesView extends StatelessWidget {
                                                     width: 102,
                                                     onChanged: (value) {
                                                       controller
-                                                          .handleInterestField(
+                                                          .handleInterestAmount(
                                                         loanAmount: controller
-                                                            .dueAmount.value,
+                                                            .dueAmount,
+                                                        isPercent: true,
                                                       );
+                                                      controller.update();
                                                     },
                                                   ),
                                                   RSizedBox(width: 12),
@@ -1698,11 +1656,13 @@ class AddSalesView extends StatelessWidget {
                                                     chipUnit: '\$',
                                                     onChanged: (value) {
                                                       controller
-                                                          .handleInterestField(
+                                                          .handleInterestAmount(
                                                         loanAmount: controller
-                                                            .dueAmount.value,
-                                                        isPercent: false,
+                                                            .dueAmount,
                                                       );
+                                                      controller.update();
+                                                      print(controller
+                                                          .totalLoanAmount);
                                                     },
                                                   ),
                                                 ],
@@ -1729,17 +1689,15 @@ class AddSalesView extends StatelessWidget {
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              Obx(
-                                                () => Text(
-                                                  '\$${controller.dueAmount.value + controller.interestAmount.value}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 20.sp,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
+                                              Text(
+                                                '\$${controller.dueAmount + controller.interestAmount}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 20.sp,
+                                                  fontWeight: FontWeight.w500,
                                                 ),
-                                              )
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -1807,12 +1765,9 @@ class AddSalesView extends StatelessWidget {
                                                             .calculateInstallment(
                                                           totalLoanAmount:
                                                               controller
-                                                                      .dueAmount
-                                                                      .value +
-                                                                  controller
-                                                                      .interestAmount
-                                                                      .value,
+                                                                  .totalLoanAmount,
                                                         );
+                                                        controller.update();
                                                       },
                                                     ),
                                                   ],
@@ -1852,13 +1807,12 @@ class AddSalesView extends StatelessWidget {
                                                   onChanged: (value) {
                                                     controller
                                                         .calculateInstallment(
-                                                      totalLoanAmount: controller
-                                                              .dueAmount.value +
+                                                      totalLoanAmount:
                                                           controller
-                                                              .interestAmount
-                                                              .value,
+                                                              .totalLoanAmount,
                                                       countInstallment: false,
                                                     );
+                                                    controller.update();
                                                   },
                                                 ),
                                               ],

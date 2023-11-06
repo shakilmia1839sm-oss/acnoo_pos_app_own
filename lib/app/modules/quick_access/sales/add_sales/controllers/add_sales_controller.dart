@@ -1,45 +1,33 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/data/business/parties/parties_model.dart'
-    as partiesModel;
-import 'package:electronics_pos/app/data/business/sales/installment_days/days_model.dart';
-import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_model.dart';
-import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_repo.dart';
-import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
-import 'package:electronics_pos/app/data/business/sales/sale/sales_list_model.dart';
-import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
-import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
-
-import '../../../../../data/business/sales/installment_days/days_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/parties/parties_model.dart'
+    as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/sales/installment_days/days_model.dart';
+import '../../../../../data/business/sales/installment_days/days_repo.dart';
+import '../../../../../data/business/sales/installment_type/installment_type_model.dart';
+import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
+import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/purchase/add_purchase_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class AddSalesController extends GetxController {
-  final imagePickerController =
-      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
-  Rx<File?> image = Rx<File?>(null);
+  //-----------Add Sales Drawer Key----------//
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  //-----------Add Sales Drawer Key----------//
 
-  void pickImage(bool isCamera) async {
-    final tempImage = isCamera
-        ? await imagePickerController.cameraImage()
-        : await imagePickerController.galleryImage();
-
-    if (tempImage != null) {
-      image(tempImage);
-      update();
-    }
-  }
-
+  //-----------Api Repos------------//
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final installmentDaysRepo = InstallmentDaysRepoSingleton.instance;
@@ -48,6 +36,7 @@ class AddSalesController extends GetxController {
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  //-----------Api Repos------------//
 
   //--------Get API Data---------//
   RxBool isLoading = false.obs;
@@ -59,12 +48,29 @@ class AddSalesController extends GetxController {
         await installmentTypeRepo.getInstallmentType();
     complete ? isLoading(false) : isLoading(true);
   }
+  //--------Get API Data---------//
 
+  //-----------Image Picker Functions----------//
+  final imagePickerController =
+      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
+  Rx<File?> image = Rx<File?>(null);
+  void pickImage(bool isCamera) async {
+    final tempImage = isCamera
+        ? await imagePickerController.cameraImage()
+        : await imagePickerController.galleryImage();
+
+    if (tempImage != null) {
+      image(tempImage);
+      update();
+    }
+  }
+  //-----------Image Picker Functions----------//
+
+  //-----------Sales Editing Functions----------//
   bool isEditMode = false;
   SaleData? editSaleValue;
-
   Future<void> checkIfEditMode(bool mode) async {
-    if (mode) {
+    /*  if (mode) {
       // If in edit mode, try to get the value associated with the key
       var argumentValue = Get.arguments?["editSalesValue"];
 
@@ -92,7 +98,7 @@ class AddSalesController extends GetxController {
         //Selected Warehouse
         selectedWarehouse = editSaleValue?.warehouseId;
 
-        totalAmount(editSaleValue?.totalAmount?.toDouble());
+        totalAmount = editSaleValue?.totalAmount;
         receivedAmountController.text =
             (editSaleValue?.paidAmount ?? 0).toString();
         paidAmount(editSaleValue?.paidAmount?.toDouble());
@@ -142,25 +148,53 @@ class AddSalesController extends GetxController {
           isPercent: true,
         );
       }
-    }
+    }*/
   }
 
-  List<String> salesMode = ['Credit', 'Cash'];
-
-  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  //-----------Sales Editing Functions----------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
+  //------Basic Info------//
   final TextEditingController invoiceNoController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
   final TextEditingController partyListController = TextEditingController();
   final TextEditingController buyerNameController = TextEditingController();
   final TextEditingController buyerPhoneController = TextEditingController();
-  final TextEditingController salesByController = TextEditingController();
+  //------Basic Info------//
 
-  final TextEditingController installmentDate = TextEditingController();
+  //------Sale Amounts------//
+  final TextEditingController discountInPercentController =
+      TextEditingController();
+  final TextEditingController discountInCashController =
+      TextEditingController();
+
+  final TextEditingController vatInPercentController = TextEditingController();
+  final TextEditingController vatInCashController = TextEditingController();
+
+  final TextEditingController receivedAmountController =
+      TextEditingController();
+  //------Sale Amounts------//
+
+  //------Bank Payment Info------//
+  //TODO:Fix Bank Payment after api upgrade
+  final TextEditingController bankNameController = TextEditingController();
+  final TextEditingController bankAccountNumberController =
+      TextEditingController();
+  //------Bank Payment Info------//
+
+  //------Cheque Payment Info------//
+  final TextEditingController chequeNumberController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+  //------Cheque Payment Info------//
+
+  //------Mobile Banking Info------//
+  final TextEditingController transactionIDController = TextEditingController();
+  //------Mobile Banking Info------//
+
+  //------Loan Payment Info------//
   final TextEditingController interestInPercentController =
       TextEditingController();
   final TextEditingController interestInCashController =
@@ -168,32 +202,13 @@ class AddSalesController extends GetxController {
 
   final TextEditingController numberOfInstallmentController =
       TextEditingController();
-
   final TextEditingController installmentAmountController =
       TextEditingController();
 
   final TextEditingController installmentStartDate = TextEditingController();
+  //------Loan Payment Info------//
 
-  final TextEditingController receivedAmountController =
-      TextEditingController();
-  final TextEditingController discountInPercentController =
-      TextEditingController();
-  final TextEditingController discountInCashController =
-      TextEditingController();
-
-  final TextEditingController descriptionController = TextEditingController();
-
-  //Demo Sellers
-  List<String> sellerNames = [
-    'Jessica Miller',
-    'Alex Johnson',
-    'Michael Brown',
-    'Emily Davis',
-    'David Wilson',
-  ];
-
-  //if Received
-  RxBool isReceived = false.obs;
+  //-------------Add Sales Form Field Controlelrs--------------//
 
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
@@ -227,158 +242,243 @@ class AddSalesController extends GetxController {
     }
   };
 
-  //Salable Customer's List
+  //--------Get Salable Customer's List---------//
   List<partiesModel.Party> customerList = <partiesModel.Party>[];
   void getCustomerList() {
     customerList = partiesRepo.partiesList
         .where((element) => element.partyType != "1")
         .toList();
   }
+  //--------Get Salable Customer's List---------//
 
   //---------Selected Options----------//
+  List<String> salesMode = ['Credit', 'Cash'];
   RxString selectedSalesMode = ''.obs;
+
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
 
-  Rx<InstallmentType?> selectedinstallmentType = Rx<InstallmentType?>(null);
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   int? selectedWarehouse;
+
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
+  Rx<InstallmentType?> selectedinstallmentType = Rx<InstallmentType?>(null);
 
-  RxDouble dueAmount = RxDouble(0.0);
-  RxDouble discountAmount = RxDouble(0.00);
-  RxDouble totalAmount = RxDouble(0.00);
-  RxDouble paidAmount = RxDouble(0.00);
+  //if Received
+  RxBool isReceived = false.obs;
+  //---------Selected Options----------//
 
-  int calculateSubtotalAmount() {
-    return selectedProducts.fold(
-      0,
-      (previousValue, element) =>
-          previousValue +
-          (double.parse(element.salePrice) * int.parse(element.quantity))
-              .toInt(),
+  //---------Amount Calculations----------//
+  num subtotalAmount = 0.00;
+  num discountAmount = 0.00;
+  num totalAmount = 0.0;
+  num vatAmount = 0.0;
+  num grandTotal = 0.00;
+  num paidAmount = 0.00;
+  num dueAmount = 0.0;
+
+  void handleUpdatingValues({
+    required String receivedAmount,
+    bool isPercentDiscount = false,
+    bool isPercentTax = false,
+  }) {
+    num _receivedAmount = num.tryParse(receivedAmount) ?? 0;
+    num _subtotal = calculateSubtotalAmount();
+    num _discountAmount = handleDiscountAmount(
+      subtotal: _subtotal,
+      isPercent: isPercentDiscount,
     );
+    num _totalAmount = calculateTotalAmount(
+      subtotal: _subtotal,
+      discount: _discountAmount,
+    );
+
+    num _vatAmount = handleVatAmount(
+      total: _totalAmount,
+      isPercent: isPercentTax,
+    );
+
+    num _grandTotal =
+        calculateGrandTotalAmount(discount: _discountAmount, vat: _vatAmount);
+
+    num _dueAmount = calculateDueAmount(
+        receivedAmount: _receivedAmount, grandTtl: _grandTotal);
+
+    subtotalAmount = _subtotal;
+    discountAmount = _discountAmount;
+    totalAmount = _totalAmount;
+    vatAmount = _vatAmount;
+    grandTotal = _grandTotal;
+    paidAmount = _receivedAmount;
+    dueAmount = _dueAmount;
   }
 
+  //-----Calculate Subtotal-----//
+  num calculateSubtotalAmount() {
+    num _subtotalAmount = selectedProducts.fold(0, (previousValue, element) {
+      num _salePrice = num.tryParse(element.salePrice) ?? 0;
+      int _quantity = int.tryParse(element.quantity) ?? 0;
+      return previousValue + (_salePrice * _quantity);
+    });
+    subtotalAmount = _subtotalAmount;
+    return _subtotalAmount;
+  }
+  //-----Calculate Subtotal-----//
+
+  //-----Calculate Item Qty-----//
   int calculateTotalQty() {
     return selectedProducts.fold(
       0,
       (previousValue, element) => previousValue + int.parse(element.quantity),
     );
   }
+  //-----Calculate Item Qty-----//
 
-  void handleDiscountField({
-    required int subTotalAmount,
-    bool isPercent = true,
+  //-----Calculate Discount Amount-----//
+  num handleDiscountAmount({
+    bool isPercent = false,
+    required num subtotal,
   }) {
+    num _discountAmount = 0;
     if (isPercent) {
-      double percentDiscount = double.parse(
-        discountInPercentController.text.isEmpty
-            ? "0"
-            : discountInPercentController.text,
-      );
-
-      if (subTotalAmount == 0) {
-        discountInCashController.text = "0";
-        discountAmount(0);
+      num _percentDiscount =
+          num.tryParse(discountInPercentController.text) ?? 0;
+      if (subtotal == 0) {
+        _discountAmount = 0;
+        discountInCashController.text = _discountAmount.toString();
+        discountInPercentController.text = _discountAmount.toString();
       } else {
-        double discountInCash = (percentDiscount * subTotalAmount) / 100;
-        discountInCashController.text = discountInCash.toString();
-        discountAmount(discountInCash);
+        num _discountInCash = (_percentDiscount * subtotal) / 100;
+        discountInCashController.text = _discountInCash.toString();
+        _discountAmount = _discountInCash;
       }
     } else {
-      double cashDiscount = double.parse(
-        discountInCashController.text.isEmpty
-            ? "0"
-            : discountInCashController.text,
-      );
-
-      if (subTotalAmount == 0) {
-        discountInPercentController.text = "0";
-        discountInCashController.text = "0";
-        showScaffoldToast(
-          context: Get.context!,
-          message: "Subtotal amount is zero. Cannot calculate discount.",
-        );
-      } else if (cashDiscount > subTotalAmount) {
-        discountInPercentController.clear();
+      num _cashDiscount = num.tryParse(discountInCashController.text) ?? 0;
+      if (subtotal == 0) {
+        _discountAmount = 0;
+        discountInCashController.text = _discountAmount.toString();
+        discountInPercentController.text = _discountAmount.toString();
+      } else if (_cashDiscount > subtotal) {
+        _discountAmount = 0;
         discountInCashController.clear();
-        discountAmount(0);
+        discountInPercentController.clear();
         showScaffoldToast(
           context: Get.context!,
-          message: "Enter a valid discount",
+          message: "Enter valid discount amount",
         );
       } else {
-        double discountInPercent = (cashDiscount / subTotalAmount) * 100;
-        discountInPercentController.text = discountInPercent.toStringAsFixed(2);
-        discountAmount(cashDiscount);
+        num _discountInPercent = (_cashDiscount / subtotal) * 100;
+        discountInPercentController.text =
+            _discountInPercent.toStringAsFixed(2);
+        _discountAmount = _cashDiscount;
       }
     }
-  }
 
-  double calculateTotalAmount(double discount) {
-    final double totalAmount = calculateSubtotalAmount() - discount;
-    return totalAmount;
+    discountAmount = _discountAmount;
+    return _discountAmount;
   }
+  //-----Calculate Discount Amount-----//
 
-  void calculateDueAmount(double receivedAmount) {
-    final double totalAmount = calculateTotalAmount(discountAmount.value);
-    final double tmpDueAmount = totalAmount - receivedAmount;
-    dueAmount(tmpDueAmount);
+  //-----Calculate Total Amount-----//
+  num calculateTotalAmount({required num subtotal, required num discount}) {
+    num _totalAmount = subtotalAmount - discountAmount;
+    return _totalAmount;
   }
+  //-----Calculate Total Amount-----//
+
+  //-----Calculate VAT Amount-----//
+  num handleVatAmount({bool isPercent = false, required num total}) {
+    num _totalVatAmount = 0;
+    if (isPercent) {
+      num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
+      if (total == 0) {
+        _totalVatAmount = 0;
+        vatInCashController.text = _totalVatAmount.toString();
+        vatInPercentController.text = _totalVatAmount.toString();
+      } else {
+        num _vatInCash = (_percentVAT * total) / 100;
+        vatInCashController.text = _vatInCash.toString();
+        _totalVatAmount = _vatInCash;
+      }
+    } else {
+      num _cashVAT = num.tryParse(vatInCashController.text) ?? 0;
+      if (total == 0) {
+        _totalVatAmount = 0;
+        vatInCashController.text = _totalVatAmount.toString();
+        vatInPercentController.text = _totalVatAmount.toString();
+      } else {
+        num _vatInPercent = (_cashVAT / total) * 100;
+        vatInPercentController.text = _vatInPercent.toString();
+        _totalVatAmount = _cashVAT;
+      }
+    }
+
+    vatAmount = _totalVatAmount;
+    return _totalVatAmount;
+  }
+  //-----Calculate VAT Amount-----//
+
+  //-----Calculate Grand Total Amount-----//
+  num calculateGrandTotalAmount({required num discount, required num vat}) {
+    num _grandTotalAmount = (calculateSubtotalAmount() - discount) + vat;
+    grandTotal = _grandTotalAmount;
+    return _grandTotalAmount;
+  }
+  //-----Calculate Grand Total Amount-----//
+
+  //-----Calculate Due Amount-----//
+  num calculateDueAmount({required num receivedAmount, required num grandTtl}) {
+    final num _dueAmount = grandTtl - receivedAmount;
+
+    dueAmount = _dueAmount;
+
+    return _dueAmount;
+  }
+  //-----Calculate Due Amount-----//
 
   //--------Selected Loan Options--------//
-  RxDouble interestAmount = RxDouble(0.00);
-  void handleInterestField({
-    required double loanAmount,
-    bool isPercent = true,
+  num interestAmount = 0;
+  num totalLoanAmount = 0;
+  num handleInterestAmount({
+    bool isPercent = false,
+    required num loanAmount,
   }) {
+    num _totalInterest = 0;
     if (isPercent) {
-      double cashInterest = double.parse(
-        interestInPercentController.text.isEmpty
-            ? "0"
-            : interestInPercentController.text,
-      );
-      if (cashInterest > 100) {
-        interestInPercentController.clear();
-        interestInCashController.clear();
-        showScaffoldToast(
-          context: Get.context!,
-          message: "Enter a valid interest percentage",
-        );
+      num _interestPercent =
+          num.tryParse(interestInPercentController.text) ?? 0;
+      if (loanAmount == 0) {
+        _totalInterest = 0;
+        interestInCashController.text = _totalInterest.toString();
+        interestInPercentController.text = _totalInterest.toString();
       } else {
-        double interestInCash = (cashInterest * loanAmount) / 100;
-
-        interestInCashController.text = interestInCash.toString();
-        interestAmount(interestInCash);
+        num _interestInCash = (loanAmount * _interestPercent) / 100;
+        interestInCashController.text = _interestInCash.toString();
+        _totalInterest = _interestInCash;
       }
     } else {
-      double percentInterest = double.parse(
-        interestInCashController.text.isEmpty
-            ? "0"
-            : interestInCashController.text,
-      );
-
-      if (percentInterest > loanAmount) {
-        interestInPercentController.clear();
-        interestInCashController.clear();
-        showScaffoldToast(
-          context: Get.context!,
-          message: "Enter a valid interest",
-        );
+      num _cashInterest = num.tryParse(interestInCashController.text) ?? 0;
+      if (loanAmount == 0) {
+        _totalInterest = 0;
+        interestInCashController.text = _totalInterest.toString();
+        interestInPercentController.text = _totalInterest.toString();
       } else {
-        double interestInPercent = (percentInterest / loanAmount) * 100;
-
-        interestInPercentController.text = interestInPercent.toString();
-        interestAmount(interestInPercent);
+        num _interestInPercent = (_cashInterest / loanAmount) * 100;
+        interestInPercentController.text =
+            _interestInPercent.toStringAsFixed(2);
+        _totalInterest = _cashInterest;
       }
     }
+
+    interestAmount = _totalInterest;
+    totalLoanAmount = loanAmount + _totalInterest;
+    return _totalInterest;
   }
 
   void calculateInstallment({
-    required double totalLoanAmount,
+    required num totalLoanAmount,
     bool countInstallment = true,
   }) {
-    double installmentAmount;
+    num installmentAmount;
     TextEditingController targetController;
     String errorMessage;
 
@@ -391,9 +491,9 @@ class AddSalesController extends GetxController {
     }
 
     try {
-      installmentAmount = double.parse(targetController.text);
+      installmentAmount = num.parse(targetController.text);
     } catch (e) {
-      // Handle the case where the input cannot be parsed as a double
+      // Handle the case where the input cannot be parsed as a num
       numberOfInstallmentController.clear();
       installmentAmountController.clear();
       showScaffoldToast(
@@ -414,13 +514,17 @@ class AddSalesController extends GetxController {
     }
 
     if (!countInstallment) {
-      double numOfInstallment = (totalLoanAmount / installmentAmount);
+      num numOfInstallment = totalLoanAmount ~/ installmentAmount;
       numberOfInstallmentController.text = (numOfInstallment.ceil()).toString();
     } else {
-      double installmentInCash = (totalLoanAmount / installmentAmount);
+      num installmentInCash = totalLoanAmount / installmentAmount;
       installmentAmountController.text = installmentInCash.toStringAsFixed(2);
     }
   }
+
+  //--------Selected Loan Options--------//
+
+  //---------Amount Calculations----------//
 
   RxList<Day> selectedDay = <Day>[].obs;
 
@@ -450,7 +554,7 @@ class AddSalesController extends GetxController {
     Widget? loadingWidget,
     required Widget statusWidget,
   }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+    /*  bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     if (!hasConnection) {
       showScaffoldToast(
@@ -460,75 +564,40 @@ class AddSalesController extends GetxController {
       return;
     }
 
-    int? installmentTypeID;
-    int? numInstallment;
-    num? installmentAmount;
-    String? dueInstallmentDate;
-    List<Day>? daysID;
-    int? duePaymentStatus = dueAmount.value > 0 ? 1 : null;
+    //For Loan Sales
+    int? _installmentTypeID;
+    int? _numInstallment;
+    num? _installmentAmount;
+    String? _dueInstallmentDate;
+    List<Day>? _daysID;
+    int? _duePaymentStatus = dueAmount > 0 ? 1 : null;
+
     if (selectedPaymentType.value?.name == "Loan") {
-      installmentTypeID = selectedinstallmentType.value?.id;
-      numInstallment = int.tryParse(numberOfInstallmentController.text);
-      installmentAmount = num.tryParse(installmentAmountController.text);
-      duePaymentStatus = 2;
-      dueInstallmentDate = installmentStartDate.text;
-      daysID = selectedDay;
+      _installmentTypeID = selectedinstallmentType.value?.id;
+      _numInstallment = int.tryParse(numberOfInstallmentController.text);
+      _installmentAmount = num.tryParse(installmentAmountController.text);
+      _duePaymentStatus = 2;
+      _dueInstallmentDate = installmentStartDate.text;
+      _daysID = selectedDay;
     }
+
+    //Loading Overlay
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
-          partyID: selectedParty.value?.id,
-          buyerName: buyerNameController.text,
-          buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
           saleDate: dateController.text,
           items: salesRepo.items,
-          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
-          discountInPercent: num.tryParse(
-            discountInPercentController.text.isEmpty
-                ? "0"
-                : discountInPercentController.text,
-          ),
-          discount: discountAmount.value,
-          paidAmount: paidAmount.value.toInt(),
-          dueAmount: dueAmount.value.toInt(),
+          totalAmount: totalAmount.value,
+          grandTotal: 0,
+          paidAmount: paidAmount.value,
+          dueAmount: dueAmount.value,
           paymentTypeID: selectedPaymentType.value!.id,
-          warehouseID: selectedWarehouse,
-
-          //Loan Related Fields
-          installmentTypeID: installmentTypeID,
-          numberOfInstallments: numInstallment,
-          installmentAmount: installmentAmount,
-          daysID: daysID,
-          dueInstallmentDate: dueInstallmentDate,
-
-          duePaymentStatus: duePaymentStatus,
-          note: descriptionController.text.isEmpty
-              ? null
-              : descriptionController.text,
-          image: image.value,
         );
-        if (result != null) {
-          if (result['statusCode'] != 201) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: result["message"],
-            );
-          } else {
-            salesRepo.items.clear();
-            salesRepo.updateSalesList();
-            productRepo.updateProductList();
-            partiesRepo.updatePartiesList();
-            Get.dialog(
-              statusWidget,
-              barrierDismissible: false,
-            );
-          }
-        }
       },
       loadingWidget: loadingWidget,
-    );
+    );*/
   }
 
   //--------Edit Sales Function--------//
@@ -536,7 +605,7 @@ class AddSalesController extends GetxController {
     Widget? loadingWidget,
     required Widget statusWidget,
   }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+    /*   bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     if (!hasConnection) {
       showScaffoldToast(
@@ -616,6 +685,8 @@ class AddSalesController extends GetxController {
       },
       loadingWidget: loadingWidget,
     );
+
+    */
   }
 
   @override

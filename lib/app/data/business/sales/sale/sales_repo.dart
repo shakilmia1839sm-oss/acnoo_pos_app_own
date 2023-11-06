@@ -71,6 +71,7 @@ class _SalesRepository {
     return "data:image/$fileExtension;base64," + base64Image;
   }
 
+  /*
   Future<Map<String, dynamic>?> addSale({
     required String saleMode,
     int? partyID,
@@ -81,21 +82,29 @@ class _SalesRepository {
     required String saleDate,
     required List<PurchaseItem> items,
     required num totalAmount,
+    num? discount,
+    num? discountInPercent,
+    num? vatAmount,
+    num? vatPercent,
+    required num grandTotal,
     required num paidAmount,
     required num dueAmount,
     required int paymentTypeID,
-    num? discount,
-    num? discountInPercent,
-    int? installmentTypeID,
-    String? bankName,
-    String? transactionID,
-    String? paymentAccountCard,
     int? duePaymentStatus,
-    String? dueInstallmentDate,
-    int? numberOfInstallments,
+
+    //Loan Field (if PaymentTypeID ==Loan)
+    int? installmentTypeID,
     num? installmentAmount,
-    // String? installmentStartDate,
+    int? numberOfInstallments,
+    String? dueInstallmentDate,
     List<Day>? daysID,
+
+    //Bank Field
+    String? bankName,
+    String? paymentAccountCard,
+
+    //Mobile Banking
+    String? transactionID,
     String? note,
     File? image,
   }) async {
@@ -180,6 +189,106 @@ class _SalesRepository {
         "response": e.response?.data,
       };
     }
+  }
+  */
+  Future<Map<String, dynamic>?> addSale({
+    required String saleMode,
+    int? partyID,
+    String? buyerName,
+    String? buyerPhoneNumber,
+    required int userID,
+    int? warehouseID,
+    required String saleDate,
+    required List<PurchaseItem> items,
+    required num totalAmount,
+    num? discountAmount,
+    num? discountInPercent,
+    num? vatAmount,
+    num? vatInPercent,
+    required num grandTotal,
+    required num paidAmount,
+    required num dueAmount,
+    required int paymentTypeID,
+    num? payableDueAmount,
+    int? duePaymentStatus,
+    String? dueInstallmentDate,
+
+    //Loan Payment
+    num? interestRate,
+    num? interestAmount,
+    int? installmentTypeID,
+    int? numberOfInstallment,
+    num? installmentAmount,
+    List<Day>? daysID,
+
+    //Bank Payment
+    //TODO: Add Bank Info Later
+
+    File? image,
+    String? note,
+  }) async {
+    String token = await _getJWT();
+    String? imageBase64 = image != null ? await imageToBase64(image) : null;
+
+    //Item Conversion
+    List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
+      final item = items[index];
+
+      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
+          (num.tryParse(item.quantity) ?? 0);
+      return {
+        "product_id": item.productId,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": _totalPrice,
+        "serial_no": item.serialNo ?? [],
+        "variation": item.variation ?? [],
+      };
+    });
+
+    //Selected Loan Installment Days
+    List<int>? _daysID =
+        List.generate(daysID?.length ?? 0, (index) => daysID![index].id);
+
+    final Map<String, dynamic> newSale = {
+      "credit_cash": saleMode,
+      "party_id": partyID,
+      "name": buyerName,
+      "phone": buyerPhoneNumber,
+      "user_id": userID,
+      "warehouse_id": warehouseID,
+      "sale_date": saleDate,
+      "items": newItems,
+      "total_amount": totalAmount,
+      "discount": discountAmount,
+      "discount_percent": discountInPercent,
+      "vat_amount": vatAmount,
+      "vat_percent": vatInPercent,
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "dueAmount": dueAmount,
+      "payment_type_id": paymentTypeID,
+      "payable_due_amount": payableDueAmount,
+      "due_payment_status": duePaymentStatus,
+      "due_installment_date": dueInstallmentDate,
+
+      //Loan Payment
+      "interest_rate": interestRate,
+      "interest_amount": interestAmount,
+      "installment_type_id": installmentTypeID,
+      "num_installment": numberOfInstallment,
+      "installment_amount": installmentAmount,
+      "days_id": _daysID,
+
+      //Bank Payment
+      //TODO: Add Bank Info Later
+
+      "note": note,
+      "image": imageBase64,
+    };
+    log(jsonEncode(newSale));
   }
 
   Future<Map<String, dynamic>?> updateSale({
