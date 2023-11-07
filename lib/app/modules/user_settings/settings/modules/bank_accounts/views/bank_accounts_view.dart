@@ -58,7 +58,10 @@ class BankAccountsView extends StatelessWidget {
           color: AcnooAppColors.kWhite,
           padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
-            onPressed: () async => await Get.toNamed("/add-bank-account")?.then(
+            onPressed: () async =>
+                await Get.toNamed("/add-bank-account", arguments: {
+              "isEditMode": false,
+            })?.then(
               (value) => controller.update(),
             ),
             style: AcnooButtonStyle.kPrimaryTextButton,
@@ -134,13 +137,23 @@ class BankAccountsView extends StatelessWidget {
                             ),
                             PopupMenuButton(
                               iconSize: 24,
-                              onSelected: (value) {
+                              onSelected: (value) async {
                                 switch (value) {
                                   case "View":
                                     showDialog(
                                       context: context,
                                       builder: (context) =>
                                           _BankDetails(bankData: bank),
+                                    );
+                                    break;
+
+                                  case "Edit":
+                                    await Get.toNamed("/add-bank-account",
+                                        arguments: {
+                                          "isEditMode": true,
+                                          "editBankValue": bank,
+                                        })?.then(
+                                      (value) => controller.update(),
                                     );
                                     break;
 
