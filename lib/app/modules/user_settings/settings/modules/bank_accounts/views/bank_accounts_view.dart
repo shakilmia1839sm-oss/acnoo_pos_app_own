@@ -114,15 +114,19 @@ class BankAccountsView extends StatelessWidget {
                                     ),
                                     Gap(4),
                                     Text(
-                                      bank.account
-                                          .replaceRange(
-                                              0,
-                                              bank.account.length - 4,
-                                              '*' * (bank.account.length - 4))
-                                          .replaceAllMapped(
-                                            RegExp(r'.{4}'),
-                                            (match) => '${match.group(0)} ',
-                                          ),
+                                      bank.account == null
+                                          ? "No account number"
+                                          : bank.account!
+                                              .replaceRange(
+                                                0,
+                                                bank.account!.length - 4,
+                                                '*' *
+                                                    (bank.account!.length - 4),
+                                              )
+                                              .replaceAllMapped(
+                                                RegExp(r'.{4}'),
+                                                (match) => '${match.group(0)} ',
+                                              ),
                                     ),
                                   ],
                                 ),
@@ -224,13 +228,13 @@ class _BankDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print(bankData.name);
-    Map<String, String> details = {
+    Map<String, String?> details = {
       "Holder Name": bankData.holder,
       "Bank Name": bankData.name,
       "Account Number": bankData.account,
-      "Branch Name": "",
-      "Routing/Swift Number": "",
-      "Balance": "",
+      "Branch Name": null,
+      "Routing/Swift Number": null,
+      "Balance": null,
     };
     return Dialog(
       insetPadding: REdgeInsets.all(20),
@@ -282,7 +286,7 @@ class _BankDetails extends StatelessWidget {
             ...details.entries
                 .map(
                   (bankInfo) => Visibility(
-                    visible: bankInfo.value.isNotEmpty,
+                    visible: bankInfo.value != null,
                     child: AcnooInfoRow(
                       width: 180,
                       title: bankInfo.key,

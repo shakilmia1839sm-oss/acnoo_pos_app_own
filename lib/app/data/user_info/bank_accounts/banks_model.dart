@@ -53,8 +53,8 @@ class Bank {
   int id;
   int businessId;
   String name;
-  String holder;
-  String account;
+  String? holder;
+  String? account;
   String type;
   int status;
   DateTime createdAt;
