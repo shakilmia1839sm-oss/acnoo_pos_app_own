@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/parties/parties_model.dart'
@@ -554,51 +555,99 @@ class AddSalesController extends GetxController {
     Widget? loadingWidget,
     required Widget statusWidget,
   }) async {
-    /*  bool hasConnection = await InternetConnectionChecker().hasConnection;
-
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
     if (!hasConnection) {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No internet connection!',
+        message: "No internet Connection",
       );
       return;
     }
 
-    //For Loan Sales
+    //Loan Payment Data
+    num? _interestRate;
+    num? _interestAmount;
     int? _installmentTypeID;
-    int? _numInstallment;
+    int? _numberOfInstallment;
     num? _installmentAmount;
-    String? _dueInstallmentDate;
     List<Day>? _daysID;
-    int? _duePaymentStatus = dueAmount > 0 ? 1 : null;
 
-    if (selectedPaymentType.value?.name == "Loan") {
-      _installmentTypeID = selectedinstallmentType.value?.id;
-      _numInstallment = int.tryParse(numberOfInstallmentController.text);
-      _installmentAmount = num.tryParse(installmentAmountController.text);
-      _duePaymentStatus = 2;
-      _dueInstallmentDate = installmentStartDate.text;
-      _daysID = selectedDay;
+    //Check Payment id
+    switch (selectedPaymentType.value!.name) {
+      //Loan Sale
+      case "Loan":
+        {
+          _interestRate = num.tryParse(interestInPercentController.text) ?? 0;
+          _interestAmount = interestAmount;
+          _installmentTypeID = selectedinstallmentType.value!.id;
+          _numberOfInstallment =
+              int.tryParse(numberOfInstallmentController.text);
+          _installmentAmount =
+              num.tryParse(installmentAmountController.text) ?? 0;
+          // ignore: invalid_use_of_protected_member
+          _daysID = selectedDay.value;
+        }
+      default:
     }
 
-    //Loading Overlay
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
+          partyID: selectedParty.value!.id,
+          buyerName: buyerNameController.text,
+          buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
+          warehouseID: selectedWarehouse,
           saleDate: dateController.text,
           items: salesRepo.items,
-          totalAmount: totalAmount.value,
-          grandTotal: 0,
-          paidAmount: paidAmount.value,
-          dueAmount: dueAmount.value,
+          totalAmount: totalAmount,
+          discountInPercent:
+              num.tryParse(discountInPercentController.text) ?? 0,
+          discountAmount: discountAmount,
+          vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
+          vatAmount: vatAmount,
+          grandTotal: grandTotal,
+          paidAmount: paidAmount,
+          dueAmount: dueAmount,
           paymentTypeID: selectedPaymentType.value!.id,
+
+          //Loan Fields
+          interestRate: _interestRate,
+          interestAmount: _interestAmount,
+          installmentTypeID: _installmentTypeID,
+          numberOfInstallment: _numberOfInstallment,
+          installmentAmount: _installmentAmount,
+          dueInstallmentDate: DateFormat("dd/MM/yyyy").format(
+              DateTime.tryParse(installmentStartDate.text) ?? DateTime.now()),
+          daysID: _daysID,
+
+          note: descriptionController.text,
+          image: image.value,
         );
+
+        if (result != null) {
+          if (result["statusCode"] != 426) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result["message"],
+            );
+          } else {
+            salesRepo.items.clear();
+            salesRepo.updateSalesList();
+            productRepo.updateProductList();
+            partiesRepo.updatePartiesList();
+            Get.dialog(
+              statusWidget,
+              barrierDismissible: false,
+            );
+          }
+        }
       },
       loadingWidget: loadingWidget,
-    );*/
+    );
   }
+  //--------Add Sales Function--------//
 
   //--------Edit Sales Function--------//
   Future<void> handleEditingSales({

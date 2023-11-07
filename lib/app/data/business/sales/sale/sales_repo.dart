@@ -242,53 +242,58 @@ class _SalesRepository {
         "free_quantity": item.freeQuantity,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
-        "total_price": _totalPrice,
+        "total_price": "$_totalPrice",
         "serial_no": item.serialNo ?? [],
         "variation": item.variation ?? [],
       };
     });
 
     //Selected Loan Installment Days
-    List<int>? _daysID =
-        List.generate(daysID?.length ?? 0, (index) => daysID![index].id);
+    List<String>? _daysID = List.generate(
+      daysID?.length ?? 0,
+      (index) => daysID![index].id.toString(),
+    );
 
-    final Map<String, dynamic> newSale = {
+    final Map<String, dynamic> sale = {
       "credit_cash": saleMode,
-      "party_id": partyID,
+      "party_id": "$partyID",
       "name": buyerName,
       "phone": buyerPhoneNumber,
-      "user_id": userID,
-      "warehouse_id": warehouseID,
-      "sale_date": saleDate,
+      "user_id": "$userID",
+      "warehouse_id": "$warehouseID",
+      "sale_date": "$saleDate",
       "items": newItems,
-      "total_amount": totalAmount,
-      "discount": discountAmount,
-      "discount_percent": discountInPercent,
-      "vat_amount": vatAmount,
-      "vat_percent": vatInPercent,
-      "grand_total": grandTotal,
-      "paid_amount": paidAmount,
-      "dueAmount": dueAmount,
-      "payment_type_id": paymentTypeID,
-      "payable_due_amount": payableDueAmount,
-      "due_payment_status": duePaymentStatus,
-      "due_installment_date": dueInstallmentDate,
+      "total_amount": "$totalAmount",
+      "discount": "$discountAmount",
+      "discount_percent": "$discountInPercent",
+      "vat_amount": "$vatInPercent",
+      "vat_percent": "$vatAmount",
+      "grand_total": "$grandTotal",
+      "paid_amount": "$paidAmount",
+      "due_amount": "$dueAmount",
+      "payment_type_id": "$paymentTypeID",
 
-      //Loan Payment
-      "interest_rate": interestRate,
-      "interest_amount": interestAmount,
+      //Loan Related Fields
+      "interest_amount": "$interestAmount",
+      "interest_rate": "$interestRate",
+      "payable_due_amount":
+          "${dueAmount + (interestAmount ?? 0)}", //due_amount + interest_amount
       "installment_type_id": installmentTypeID,
-      "num_installment": numberOfInstallment,
-      "installment_amount": installmentAmount,
+      "installment_amount": "$installmentAmount",
+      "num_installment": "$numberOfInstallment",
       "days_id": _daysID,
+      "due_installment_date": "${dueInstallmentDate}",
+      // "due_payment_status": 1, //1=duepayment,2=emi
 
-      //Bank Payment
-      //TODO: Add Bank Info Later
+      // "bank_id": 1,
+      // "transactionid": "jlk5445",
+      //"payment_account_card":"56564654",
 
       "note": note,
-      "image": imageBase64,
+      "image": imageBase64
     };
-    log(jsonEncode(newSale));
+
+    log(jsonEncode(sale));
   }
 
   Future<Map<String, dynamic>?> updateSale({
