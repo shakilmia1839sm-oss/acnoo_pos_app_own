@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/common_widgets.dart';
@@ -22,6 +23,21 @@ class SettingsView extends GetView<SettingsController> {
             padding: REdgeInsets.fromLTRB(24, 16, 24, 0),
             child: Column(
               children: [
+                //Bank Account
+                ListTile(
+                    onTap: () => Get.toNamed('/bank-accounts'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: CircleAvatar(
+                        foregroundColor: const Color(0xffF60000),
+                        backgroundColor:
+                            const Color(0xffF60000).withOpacity(0.1),
+                        child: Icon(IconlyLight.wallet, size: 24.sp)),
+                    title: Text('Bank Account',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 16.sp, color: AcnooAppColors.kMenuTitle)),
+                    trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
+                SizedBox(height: 4.h),
+
                 //Notification
                 ListTile(
                     onTap: () => Get.toNamed('/notification'),
