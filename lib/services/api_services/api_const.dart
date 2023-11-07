@@ -29,4 +29,7 @@ class AcnooAppApi {
 
   //Purchase
   final String purchase = "/purchase";
+
+  //Banks
+  final String banks = "/bank";
 }
