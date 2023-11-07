@@ -48,8 +48,79 @@ class _BanksRepository {
       } else {
         return [];
       }
-    } catch (e) {
-      throw Exception("Error fetching categories: $e");
+    } on http.ClientException catch (e) {
+      throw Exception("Error fetching bank accounts: $e");
+    }
+  }
+
+  Future<Map<String, dynamic>?> addBankAccount({
+    required String accountHolderName,
+    required String bankName,
+    required String accountNumber,
+    required String type,
+  }) async {
+    final String _token = await _getJWT();
+    final Map<String, dynamic> _accountInfo = {
+      "name": bankName,
+      "holder": accountHolderName,
+      "account": accountNumber,
+      "type": type,
+    };
+
+    try {
+      http.Response response = await http.post(
+        Uri.parse(_apiConf.baseUrl + _apiConf.banks),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $_token',
+        },
+        body: _accountInfo,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": jsonDecode(response.body),
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> updateBankAccount({
+    required int bankID,
+    required String accountHolderName,
+    required String bankName,
+    required String accountNumber,
+    required String type,
+  }) async {
+    final String _token = await _getJWT();
+    final Map<String, dynamic> _accountInfo = {
+      "name": bankName,
+      "holder": accountHolderName,
+      "account": accountNumber,
+      "type": type,
+    };
+
+    try {
+      http.Response response = await http.put(
+        Uri.parse(_apiConf.baseUrl + _apiConf.banks + "/$bankID"),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $_token',
+        },
+        body: _accountInfo,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": jsonDecode(response.body),
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
     }
   }
 
