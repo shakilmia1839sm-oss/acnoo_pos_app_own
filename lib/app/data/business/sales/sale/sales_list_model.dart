@@ -1,9 +1,18 @@
 class SalesListModel {
+  bool? success;
+  Message? message;
   Data? data;
 
-  SalesListModel({this.data});
+  SalesListModel({this.success, this.message, this.data});
 
   SalesListModel.fromJson(Map<String, dynamic> json) {
+    if (json["success"] is bool) {
+      success = json["success"];
+    }
+    if (json["message"] is Map) {
+      message =
+          json["message"] == null ? null : Message.fromJson(json["message"]);
+    }
     if (json["data"] is Map) {
       data = json["data"] == null ? null : Data.fromJson(json["data"]);
     }
@@ -11,6 +20,10 @@ class SalesListModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["success"] = success;
+    if (message != null) {
+      _data["message"] = message?.toJson();
+    }
     if (data != null) {
       _data["data"] = data?.toJson();
     }
@@ -46,7 +59,7 @@ class Sale {
   int? lastPage;
   String? lastPageUrl;
   List<Links>? links;
-  dynamic nextPageUrl;
+  String? nextPageUrl;
   String? path;
   int? perPage;
   dynamic prevPageUrl;
@@ -94,7 +107,9 @@ class Sale {
           ? null
           : (json["links"] as List).map((e) => Links.fromJson(e)).toList();
     }
-    nextPageUrl = json["next_page_url"];
+    if (json["next_page_url"] is String) {
+      nextPageUrl = json["next_page_url"];
+    }
     if (json["path"] is String) {
       path = json["path"];
     }
@@ -164,22 +179,25 @@ class SaleData {
   int? businessId;
   int? userId;
   int? partyId;
-  int? warehouseId;
+  dynamic warehouseId;
   String? invoice;
-  int? totalAmount;
-  int? paidAmount;
-  int? dueAmount;
-  int? paymentTypeId;
-  dynamic bankName;
-  dynamic transactionid;
-  dynamic paymentAccountCard;
-  int? discount;
+  double? totalAmount;
   int? discountPercent;
+  double? discount;
   int? vatPercent;
   int? vatAmount;
+  int? grandTotal;
+  int? paidAmount;
+  double? dueAmount;
+  int? interestRate;
+  double? interestAmount;
+  double? payableDueAmount;
+  double? dueInstallmentAmount;
+  int? paymentTypeId;
+  dynamic bankId;
+  dynamic transactionid;
   String? saleDate;
   String? dueInstallmentDate;
-  int? dueInstallmentAmount;
   int? numInstallment;
   int? installmentAmount;
   int? installmentTypeId;
@@ -187,6 +205,8 @@ class SaleData {
   dynamic image;
   String? saleStatus;
   String? creditCash;
+  String? paidStatus;
+  double? reward;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -204,19 +224,22 @@ class SaleData {
       this.warehouseId,
       this.invoice,
       this.totalAmount,
-      this.paidAmount,
-      this.dueAmount,
-      this.paymentTypeId,
-      this.bankName,
-      this.transactionid,
-      this.paymentAccountCard,
-      this.discount,
       this.discountPercent,
+      this.discount,
       this.vatPercent,
       this.vatAmount,
+      this.grandTotal,
+      this.paidAmount,
+      this.dueAmount,
+      this.interestRate,
+      this.interestAmount,
+      this.payableDueAmount,
+      this.dueInstallmentAmount,
+      this.paymentTypeId,
+      this.bankId,
+      this.transactionid,
       this.saleDate,
       this.dueInstallmentDate,
-      this.dueInstallmentAmount,
       this.numInstallment,
       this.installmentAmount,
       this.installmentTypeId,
@@ -224,6 +247,8 @@ class SaleData {
       this.image,
       this.saleStatus,
       this.creditCash,
+      this.paidStatus,
+      this.reward,
       this.status,
       this.createdAt,
       this.updatedAt,
@@ -246,32 +271,18 @@ class SaleData {
     if (json["party_id"] is int) {
       partyId = json["party_id"];
     }
-    if (json["warehouse_id"] is int) {
-      warehouseId = json["warehouse_id"];
-    }
+    warehouseId = json["warehouse_id"];
     if (json["invoice"] is String) {
       invoice = json["invoice"];
     }
-    if (json["total_amount"] is int) {
+    if (json["total_amount"] is double) {
       totalAmount = json["total_amount"];
-    }
-    if (json["paid_amount"] is int) {
-      paidAmount = json["paid_amount"];
-    }
-    if (json["due_amount"] is int) {
-      dueAmount = json["due_amount"];
-    }
-    if (json["payment_type_id"] is int) {
-      paymentTypeId = json["payment_type_id"];
-    }
-    bankName = json["bank_name"];
-    transactionid = json["transactionid"];
-    paymentAccountCard = json["payment_account_card"];
-    if (json["discount"] is int) {
-      discount = json["discount"];
     }
     if (json["discount_percent"] is int) {
       discountPercent = json["discount_percent"];
+    }
+    if (json["discount"] is double) {
+      discount = json["discount"];
     }
     if (json["vat_percent"] is int) {
       vatPercent = json["vat_percent"];
@@ -279,14 +290,37 @@ class SaleData {
     if (json["vat_amount"] is int) {
       vatAmount = json["vat_amount"];
     }
+    if (json["grand_total"] is int) {
+      grandTotal = json["grand_total"];
+    }
+    if (json["paid_amount"] is int) {
+      paidAmount = json["paid_amount"];
+    }
+    if (json["due_amount"] is double) {
+      dueAmount = json["due_amount"];
+    }
+    if (json["interest_rate"] is int) {
+      interestRate = json["interest_rate"];
+    }
+    if (json["interest_amount"] is double) {
+      interestAmount = json["interest_amount"];
+    }
+    if (json["payable_due_amount"] is double) {
+      payableDueAmount = json["payable_due_amount"];
+    }
+    if (json["due_installment_amount"] is double) {
+      dueInstallmentAmount = json["due_installment_amount"];
+    }
+    if (json["payment_type_id"] is int) {
+      paymentTypeId = json["payment_type_id"];
+    }
+    bankId = json["bank_id"];
+    transactionid = json["transactionid"];
     if (json["sale_date"] is String) {
       saleDate = json["sale_date"];
     }
     if (json["due_installment_date"] is String) {
       dueInstallmentDate = json["due_installment_date"];
-    }
-    if (json["due_installment_amount"] is int) {
-      dueInstallmentAmount = json["due_installment_amount"];
     }
     if (json["num_installment"] is int) {
       numInstallment = json["num_installment"];
@@ -304,6 +338,12 @@ class SaleData {
     }
     if (json["credit_cash"] is String) {
       creditCash = json["credit_cash"];
+    }
+    if (json["paid_status"] is String) {
+      paidStatus = json["paid_status"];
+    }
+    if (json["reward"] is double) {
+      reward = json["reward"];
     }
     if (json["status"] is int) {
       status = json["status"];
@@ -346,19 +386,22 @@ class SaleData {
     _data["warehouse_id"] = warehouseId;
     _data["invoice"] = invoice;
     _data["total_amount"] = totalAmount;
-    _data["paid_amount"] = paidAmount;
-    _data["due_amount"] = dueAmount;
-    _data["payment_type_id"] = paymentTypeId;
-    _data["bank_name"] = bankName;
-    _data["transactionid"] = transactionid;
-    _data["payment_account_card"] = paymentAccountCard;
-    _data["discount"] = discount;
     _data["discount_percent"] = discountPercent;
+    _data["discount"] = discount;
     _data["vat_percent"] = vatPercent;
     _data["vat_amount"] = vatAmount;
+    _data["grand_total"] = grandTotal;
+    _data["paid_amount"] = paidAmount;
+    _data["due_amount"] = dueAmount;
+    _data["interest_rate"] = interestRate;
+    _data["interest_amount"] = interestAmount;
+    _data["payable_due_amount"] = payableDueAmount;
+    _data["due_installment_amount"] = dueInstallmentAmount;
+    _data["payment_type_id"] = paymentTypeId;
+    _data["bank_id"] = bankId;
+    _data["transactionid"] = transactionid;
     _data["sale_date"] = saleDate;
     _data["due_installment_date"] = dueInstallmentDate;
-    _data["due_installment_amount"] = dueInstallmentAmount;
     _data["num_installment"] = numInstallment;
     _data["installment_amount"] = installmentAmount;
     _data["installment_type_id"] = installmentTypeId;
@@ -366,6 +409,8 @@ class SaleData {
     _data["image"] = image;
     _data["sale_status"] = saleStatus;
     _data["credit_cash"] = creditCash;
+    _data["paid_status"] = paidStatus;
+    _data["reward"] = reward;
     _data["status"] = status;
     _data["created_at"] = createdAt;
     _data["updated_at"] = updatedAt;
@@ -389,11 +434,13 @@ class SaleDetails {
   int? id;
   int? saleId;
   int? productId;
-  List<String>? serialNo;
+  List<dynamic>? serialNo;
   int? quantity;
   int? freeQuantity;
   int? purchasePrice;
   int? salePrice;
+  int? discount;
+  dynamic discountType;
   int? totalPrice;
   int? loseProfit;
   List<dynamic>? variation;
@@ -411,6 +458,8 @@ class SaleDetails {
       this.freeQuantity,
       this.purchasePrice,
       this.salePrice,
+      this.discount,
+      this.discountType,
       this.totalPrice,
       this.loseProfit,
       this.variation,
@@ -430,9 +479,7 @@ class SaleDetails {
       productId = json["product_id"];
     }
     if (json["serial_no"] is List) {
-      serialNo = json["serial_no"] == null
-          ? null
-          : List<String>.from(json["serial_no"]);
+      serialNo = json["serial_no"] ?? [];
     }
     if (json["quantity"] is int) {
       quantity = json["quantity"];
@@ -446,6 +493,10 @@ class SaleDetails {
     if (json["sale_price"] is int) {
       salePrice = json["sale_price"];
     }
+    if (json["discount"] is int) {
+      discount = json["discount"];
+    }
+    discountType = json["discount_type"];
     if (json["total_price"] is int) {
       totalPrice = json["total_price"];
     }
@@ -480,6 +531,8 @@ class SaleDetails {
     _data["free_quantity"] = freeQuantity;
     _data["purchase_price"] = purchasePrice;
     _data["sale_price"] = salePrice;
+    _data["discount"] = discount;
+    _data["discount_type"] = discountType;
     _data["total_price"] = totalPrice;
     _data["lose_profit"] = loseProfit;
     if (variation != null) {
@@ -641,17 +694,17 @@ class Party {
   int? id;
   int? businessId;
   String? name;
-  String? email;
+  dynamic email;
   String? phone;
   String? partyType;
-  String? address;
+  dynamic address;
   int? balance;
   int? creditLimit;
-  BalanceInfo? balanceInfo;
-  String? date;
+  dynamic balanceInfo;
+  dynamic date;
   dynamic image;
   String? nidPassportImage;
-  List<Reference>? reference;
+  dynamic reference;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -691,43 +744,27 @@ class Party {
     if (json["name"] is String) {
       name = json["name"];
     }
-    if (json["email"] is String) {
-      email = json["email"];
-    }
+    email = json["email"];
     if (json["phone"] is String) {
       phone = json["phone"];
     }
     if (json["party_type"] is String) {
       partyType = json["party_type"];
     }
-    if (json["address"] is String) {
-      address = json["address"];
-    }
+    address = json["address"];
     if (json["balance"] is int) {
       balance = json["balance"];
     }
     if (json["credit_limit"] is int) {
       creditLimit = json["credit_limit"];
     }
-    if (json["balance_info"] is Map) {
-      balanceInfo = json["balance_info"] == null
-          ? null
-          : BalanceInfo.fromJson(json["balance_info"]);
-    }
-    if (json["date"] is String) {
-      date = json["date"];
-    }
+    balanceInfo = json["balance_info"];
+    date = json["date"];
     image = json["image"];
     if (json["nid_passport_image"] is String) {
       nidPassportImage = json["nid_passport_image"];
     }
-    if (json["reference"] is List) {
-      reference = json["reference"] == null
-          ? null
-          : (json["reference"] as List)
-              .map((e) => Reference.fromJson(e))
-              .toList();
-    }
+    reference = json["reference"];
     if (json["status"] is int) {
       status = json["status"];
     }
@@ -759,15 +796,11 @@ class Party {
     _data["address"] = address;
     _data["balance"] = balance;
     _data["credit_limit"] = creditLimit;
-    if (balanceInfo != null) {
-      _data["balance_info"] = balanceInfo?.toJson();
-    }
+    _data["balance_info"] = balanceInfo;
     _data["date"] = date;
     _data["image"] = image;
     _data["nid_passport_image"] = nidPassportImage;
-    if (reference != null) {
-      _data["reference"] = reference?.map((e) => e.toJson()).toList();
-    }
+    _data["reference"] = reference;
     _data["status"] = status;
     _data["created_at"] = createdAt;
     _data["updated_at"] = updatedAt;
@@ -778,62 +811,25 @@ class Party {
   }
 }
 
-class Reference {
-  String? name;
-  String? phone;
-  String? email;
-  dynamic address;
-  String? nidPassImage;
+class Message {
+  String? message;
+  String? alertType;
 
-  Reference(
-      {this.name, this.phone, this.email, this.address, this.nidPassImage});
+  Message({this.message, this.alertType});
 
-  Reference.fromJson(Map<String, dynamic> json) {
-    if (json["name"] is String) {
-      name = json["name"];
+  Message.fromJson(Map<String, dynamic> json) {
+    if (json["message"] is String) {
+      message = json["message"];
     }
-    if (json["phone"] is String) {
-      phone = json["phone"];
-    }
-    if (json["email"] is String) {
-      email = json["email"];
-    }
-    address = json["address"];
-    if (json["nid_pass_image"] is String) {
-      nidPassImage = json["nid_pass_image"];
+    if (json["alert-type"] is String) {
+      alertType = json["alert-type"];
     }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["name"] = name;
-    _data["phone"] = phone;
-    _data["email"] = email;
-    _data["address"] = address;
-    _data["nid_pass_image"] = nidPassImage;
-    return _data;
-  }
-}
-
-class BalanceInfo {
-  String? openingBalance;
-  String? openingBalanceType;
-
-  BalanceInfo({this.openingBalance, this.openingBalanceType});
-
-  BalanceInfo.fromJson(Map<String, dynamic> json) {
-    if (json["opening_balance"] is String) {
-      openingBalance = json["opening_balance"];
-    }
-    if (json["opening_balance_type"] is String) {
-      openingBalanceType = json["opening_balance_type"];
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["opening_balance"] = openingBalance;
-    _data["opening_balance_type"] = openingBalanceType;
+    _data["message"] = message;
+    _data["alert-type"] = alertType;
     return _data;
   }
 }
