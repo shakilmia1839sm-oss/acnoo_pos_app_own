@@ -1902,12 +1902,15 @@ class AddSalesView extends StatelessWidget {
                                                   ),
                                                   child: Row(
                                                     children: [
-                                                      Obx(
-                                                        () => Text(controller
-                                                                .selectedinstallmentType
-                                                                .value
-                                                                ?.name ??
-                                                            ''),
+                                                      Text(
+                                                        controller
+                                                            .installmentTypeRepo
+                                                            .installmentType
+                                                            .firstWhere((element) =>
+                                                                element.id ==
+                                                                controller
+                                                                    .selectedinstallmentType)
+                                                            .name,
                                                       ),
                                                       Icon(
                                                         UniconsLine.angle_down,
@@ -1922,22 +1925,21 @@ class AddSalesView extends StatelessWidget {
                                                     DropdownStyleData(
                                                         width: 110.w),
                                                 value: controller
-                                                    .selectedinstallmentType
-                                                    .value,
+                                                    .selectedinstallmentType,
                                                 items: controller
                                                     .installmentTypeRepo
                                                     .installmentType
                                                     .map(
                                                       (e) => DropdownMenuItem(
                                                         child: Text(e.name),
-                                                        value: e,
+                                                        value: e.id,
                                                       ),
                                                     )
                                                     .toList(),
                                                 onChanged: (value) {
                                                   controller
-                                                      .selectedinstallmentType(
-                                                          value);
+                                                          .selectedinstallmentType =
+                                                      value;
 
                                                   controller.update();
                                                 },
@@ -1945,12 +1947,12 @@ class AddSalesView extends StatelessWidget {
                                             ],
                                           ),
                                           RSizedBox(height: 16),
-                                          if (controller.selectedinstallmentType
-                                                      .value?.name ==
-                                                  "Daily" ||
-                                              controller.selectedinstallmentType
-                                                      .value?.name ==
-                                                  "Weekly")
+                                          if (controller
+                                                      .selectedinstallmentType ==
+                                                  1 ||
+                                              controller
+                                                      .selectedinstallmentType ==
+                                                  2)
                                             RSizedBox(
                                               height: 42,
                                               child: ListView.builder(
@@ -1973,12 +1975,17 @@ class AddSalesView extends StatelessWidget {
                                                         onTap: () => controller
                                                             .addInstallmentDays(
                                                           day: day,
-                                                          installmentType:
-                                                              controller
-                                                                      .selectedinstallmentType
-                                                                      .value
-                                                                      ?.name ??
-                                                                  "Daily",
+                                                          installmentType: controller
+                                                              .installmentTypeRepo
+                                                              .installmentType
+                                                              .firstWhere(
+                                                                (element) =>
+                                                                    element
+                                                                        .id ==
+                                                                    controller
+                                                                        .selectedinstallmentType,
+                                                              )
+                                                              .name,
                                                         ),
                                                         child: Container(
                                                           height: 42.h,

@@ -11,8 +11,7 @@ import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
-import '../../../../../data/business/sales/installment_type/installment_type_model.dart'
-    as installmentTypeModel;
+
 import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
 
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
@@ -186,6 +185,7 @@ class AddSalesController extends GetxController {
                   );
                 }
               }
+              selectedinstallmentType = editSaleValue?.installmentTypeId;
 
               var _installmentStartDate =
                   DateTime.tryParse(editSaleValue?.dueInstallmentDate ?? '');
@@ -309,8 +309,7 @@ class AddSalesController extends GetxController {
   int? selectedWarehouse;
   int? selectedPaymentType;
 
-  Rx<installmentTypeModel.InstallmentType?> selectedinstallmentType =
-      Rx<installmentTypeModel.InstallmentType?>(null);
+  int? selectedinstallmentType;
 
   //if Received
   RxBool isReceived = false.obs;
@@ -448,11 +447,11 @@ class AddSalesController extends GetxController {
       num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
       if (total == 0) {
         _totalVatAmount = 0;
-        vatInCashController.text = _totalVatAmount.toStringAsFixed(2);
-        vatInPercentController.text = _totalVatAmount.toStringAsFixed(2);
+        vatInCashController.text = _totalVatAmount.toString();
+        vatInPercentController.text = _totalVatAmount.toString();
       } else {
         num _vatInCash = (_percentVAT * total) / 100;
-        vatInCashController.text = _vatInCash.toString();
+        vatInCashController.text = _vatInCash.toStringAsFixed(2);
         _totalVatAmount = _vatInCash;
       }
     } else {
@@ -508,7 +507,7 @@ class AddSalesController extends GetxController {
         interestInPercentController.text = _totalInterest.toString();
       } else {
         num _interestInCash = (loanAmount * _interestPercent) / 100;
-        interestInCashController.text = _interestInCash.toString();
+        interestInCashController.text = _interestInCash.toStringAsFixed(2);
         _totalInterest = _interestInCash;
       }
     } else {
@@ -526,7 +525,8 @@ class AddSalesController extends GetxController {
     }
 
     interestAmount = _totalInterest;
-    totalLoanAmount = loanAmount + _totalInterest;
+    String _tempTotal = (loanAmount + _totalInterest).toStringAsFixed(2);
+    totalLoanAmount = num.tryParse(_tempTotal) ?? 0;
     return _totalInterest;
   }
 
@@ -635,14 +635,13 @@ class AddSalesController extends GetxController {
         {
           _interestRate = num.tryParse(interestInPercentController.text) ?? 0;
           _interestAmount = interestAmount;
-          _installmentTypeID = selectedinstallmentType.value!.id;
+          _installmentTypeID = selectedinstallmentType;
           _numberOfInstallment =
               int.tryParse(numberOfInstallmentController.text);
           _installmentAmount =
               num.tryParse(installmentAmountController.text) ?? 0;
 
-          if (selectedinstallmentType.value!.name == "Daily" ||
-              selectedinstallmentType.value!.name == "Weekly") {
+          if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
             if (selectedDay.isEmpty) {
               showScaffoldToast(
                 context: Get.context!,
@@ -746,14 +745,13 @@ class AddSalesController extends GetxController {
         {
           _interestRate = num.tryParse(interestInPercentController.text) ?? 0;
           _interestAmount = interestAmount;
-          _installmentTypeID = selectedinstallmentType.value!.id;
+          // _installmentTypeID = selectedinstallmentType.value!.id;
           _numberOfInstallment =
               int.tryParse(numberOfInstallmentController.text);
           _installmentAmount =
               num.tryParse(installmentAmountController.text) ?? 0;
 
-          if (selectedinstallmentType.value!.name == "Daily" ||
-              selectedinstallmentType.value!.name == "Weekly") {
+          if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
             if (selectedDay.isEmpty) {
               showScaffoldToast(
                 context: Get.context!,
@@ -839,7 +837,7 @@ class AddSalesController extends GetxController {
 
     await getAPIData().then((value) {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
-      selectedinstallmentType(installmentTypeRepo.installmentType.first);
+      selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
       getCustomerList();
       update();
     });
