@@ -109,10 +109,12 @@ class SalesListView extends StatelessWidget {
                 Padding(
                   padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
                   child: TextFormField(
+                    controller: controller.searchController,
                     decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                       prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
                       hintText: 'Search here...',
                     ),
+                    onChanged: (value) => controller.update(),
                   ),
                 ),
               ],
@@ -134,29 +136,49 @@ class SalesListView extends StatelessWidget {
                                     ScrollViewKeyboardDismissBehavior.onDrag,
                                 itemCount: salesList?.length,
                                 itemBuilder: (context, index) {
+                                  controller.foundSale(
+                                    controller.searchController.text.isEmpty
+                                        ? true
+                                        : salesList?[index]
+                                            .party
+                                            ?.name!
+                                            .toLowerCase()
+                                            .contains(
+                                              controller.searchController.text
+                                                  .toLowerCase(),
+                                            ),
+                                  );
                                   final salesData = salesList?[index];
+
                                   return Visibility(
-                                    // visible:
-                                    //     controller.tabTitle[index] == "All Sales"
-                                    //         ? true
-                                    //         : controller.tabTitle[index] ==
-                                    //             switch (salesData?.dueAmount) {
-                                    //               0 => "Paid Sales",
-                                    //               _ => "Due Sales",
-                                    //             },
+                                    visible: controller.tabTitle[tabIndex] ==
+                                            "All Sales"
+                                        ? true
+                                        : controller.tabTitle[tabIndex]
+                                            .contains(
+                                            salesData?.paidStatus ?? '',
+                                          ),
                                     child: Visibility(
-                                      // visible: salesData!.dueAmount > 0,
+                                      visible: controller.foundSale.value,
                                       child: TransactionInfoWidget(
                                         customerName: salesData?.party?.name,
-                                        totalAmount: salesData?.totalAmount,
-                                        paidAmount: salesData?.paidAmount,
-                                        dueAmount: salesData?.dueAmount,
+                                        totalAmount: ((salesData?.grandTotal ??
+                                                    0) +
+                                                (salesData?.interestAmount ??
+                                                    0))
+                                            .toInt(),
+                                        paidAmount:
+                                            salesData?.paidAmount?.round(),
+                                        dueAmount:
+                                            salesData?.dueAmount?.round(),
                                         transactionID: salesData?.invoice,
                                         dateTime: DateTime.tryParse(
                                             salesData?.createdAt ?? ''),
                                         status: (salesData?.dueAmount ?? 0) <= 0
                                             ? "Paid"
                                             : "Due",
+                                        onReceived: () => print(
+                                            "Paid Amount: ${salesData?.paidAmount}"),
                                         onEdit: () async => await Get.toNamed(
                                           '/add-sales',
                                           arguments: {

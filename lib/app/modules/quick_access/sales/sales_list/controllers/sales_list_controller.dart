@@ -59,6 +59,9 @@ class SalesListController extends GetxController
     );
   }
 
+  RxBool foundSale = RxBool(false);
+  TextEditingController searchController = TextEditingController();
+
   @override
   void onInit() async {
     selectedFilterFrequency(filters.entries.first);
