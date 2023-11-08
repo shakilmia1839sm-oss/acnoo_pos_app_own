@@ -570,7 +570,7 @@ class AddSalesController extends GetxController {
     }
 
     if (!countInstallment) {
-      num numOfInstallment = totalLoanAmount ~/ installmentAmount;
+      num numOfInstallment = totalLoanAmount / installmentAmount;
       numberOfInstallmentController.text = (numOfInstallment.ceil()).toString();
     } else {
       num installmentInCash = totalLoanAmount / installmentAmount;
