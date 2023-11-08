@@ -79,10 +79,17 @@ class SalesListView extends StatelessWidget {
 
           //Action Button
           floatingActionButton: FloatingActionButton.extended(
-            onPressed: () async => await Get.toNamed('/add-sales',
-                arguments: {"isEditMode": false})?.then(
-              (value) => controller.update(),
-            ),
+            // onPressed: () async => await Get.toNamed('/add-sales',
+            //     arguments: {"isEditMode": false})?.then(
+            //   (value) => controller.update(),
+            // ),
+
+            onPressed: () {
+              for (var sale
+                  in controller.salesRepo.salesList!.data!.sale!.data!) {
+                print("Paid Status: ${sale.paidStatus}");
+              }
+            },
             label: Text('+ Add Sale'),
           ),
 
@@ -156,7 +163,7 @@ class SalesListView extends StatelessWidget {
                                         ? true
                                         : controller.tabTitle[tabIndex]
                                             .contains(
-                                            salesData?.paidStatus ?? '',
+                                            salesData?.paidStatus ?? 'Paid',
                                           ),
                                     child: Visibility(
                                       visible: controller.foundSale.value,
@@ -198,7 +205,8 @@ class SalesListView extends StatelessWidget {
                                             onCancel: () => Get.close(1),
                                             onYes: () async {
                                               await controller
-                                                  .deleteSales(salesData!.id!)
+                                                  .deleteSales(
+                                                      salesData!.id!.toInt())
                                                   .then(
                                                     (value) => Get.close(1),
                                                   );
