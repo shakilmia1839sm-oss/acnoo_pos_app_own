@@ -466,8 +466,8 @@ class AcnooDiscountChip extends StatelessWidget {
             onChanged: onChanged,
             maxLength: maxLength,
             keyboardType: TextInputType.number,
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[.0-9]'))
             ],
           ),
         ),
