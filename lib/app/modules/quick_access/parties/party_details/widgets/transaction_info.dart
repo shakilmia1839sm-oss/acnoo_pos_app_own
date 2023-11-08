@@ -30,12 +30,12 @@ class TransactionInfoWidget extends StatelessWidget {
   final String? customerName;
   final String? transactionID;
   final String salesType;
-  final int? totalAmount;
-  final int? paidAmount;
-  final int? dueAmount;
-  final int? returnAmount;
-  final int? totalInstallment;
-  final int? paidInstallment;
+  final num? totalAmount;
+  final num? paidAmount;
+  final num? dueAmount;
+  final num? returnAmount;
+  final num? totalInstallment;
+  final num? paidInstallment;
   final DateTime? dateTime;
 
   final void Function()? onReceived;
