@@ -9,7 +9,7 @@ import 'package:dio/dio.dart' as dio;
 
 import '../../../../../services/api_services/api_const.dart';
 import '../../../products/purchase/add_purchase_model.dart';
-import '../installment_days/days_model.dart';
+import '../installment_days/days_model.dart' as daysModel;
 import 'sales_list_model.dart';
 
 class _SalesRepository {
@@ -71,126 +71,6 @@ class _SalesRepository {
     return "data:image/$fileExtension;base64," + base64Image;
   }
 
-  /*
-  Future<Map<String, dynamic>?> addSale({
-    required String saleMode,
-    int? partyID,
-    String? buyerName,
-    String? buyerPhoneNumber,
-    required int userID,
-    int? warehouseID,
-    required String saleDate,
-    required List<PurchaseItem> items,
-    required num totalAmount,
-    num? discount,
-    num? discountInPercent,
-    num? vatAmount,
-    num? vatPercent,
-    required num grandTotal,
-    required num paidAmount,
-    required num dueAmount,
-    required int paymentTypeID,
-    int? duePaymentStatus,
-
-    //Loan Field (if PaymentTypeID ==Loan)
-    int? installmentTypeID,
-    num? installmentAmount,
-    int? numberOfInstallments,
-    String? dueInstallmentDate,
-    List<Day>? daysID,
-
-    //Bank Field
-    String? bankName,
-    String? paymentAccountCard,
-
-    //Mobile Banking
-    String? transactionID,
-    String? note,
-    File? image,
-  }) async {
-    String token = await _getJWT();
-    String? imageBase64 = image != null ? await imageToBase64(image) : null;
-
-    List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
-      final item = items[index];
-      return {
-        "product_id": item.productId,
-        "quantity": item.quantity,
-        "free_quantity": item.freeQuantity,
-        "purchase_price": item.purchasePrice,
-        "sale_price": item.salePrice,
-        "total_price": ((int.tryParse(item.salePrice) ?? 0) *
-                (int.tryParse(item.quantity) ?? 0))
-            .toString(),
-        "serial_no": item.serialNo ?? [],
-        "variation": item.variation ?? [],
-      };
-    });
-
-    List<int>? days = List.generate(
-      daysID?.length ?? 0,
-      (index) => daysID![index].id,
-    );
-
-    final newSales = {
-      "credit_cash": saleMode,
-      "party_id": partyID,
-      "name": buyerName,
-      "phone": buyerPhoneNumber,
-      "user_id": userID.toString(),
-      "warehouse_id": warehouseID,
-      "sale_date": saleDate,
-      "items": newItems,
-      "total_amount": totalAmount.toString(),
-      "discount": discount.toString(),
-      "discount_percent": discountInPercent.toString(),
-      "paid_amount": paidAmount.toString(),
-      "due_amount": dueAmount.toString(),
-      "payment_type_id": paymentTypeID.toString(),
-
-      //Due Sales Related Fields
-      "bank_name": bankName,
-      "transactionid": transactionID,
-      "payment_account_card": paymentAccountCard,
-
-      //Loan Related Fields
-      "installment_type_id": installmentTypeID,
-      "due_payment_status": duePaymentStatus,
-      "due_installment_date": dueInstallmentDate,
-      "num_installment": (numberOfInstallments ?? 0).toString(),
-      "installment_amount": (installmentAmount ?? 0).toString(),
-      "days_id": days,
-      "note": note,
-      "image": imageBase64,
-    };
-
-    log(jsonEncode(newSales));
-
-    try {
-      dio.Response response = await dioClient.post(
-        _apiConf.baseUrl + _apiConf.sale,
-        options: dio.Options(
-          headers: {
-            "Authorization": "Bearer $token",
-            "Accept": "application/json",
-          },
-        ),
-        data: newSales,
-      );
-      print(response.data);
-      return {
-        "statusCode": response.statusCode,
-        "response": response.data,
-      };
-    } on dio.DioException catch (e) {
-      print(e.response?.data);
-      return {
-        "statusCode": -1,
-        "response": e.response?.data,
-      };
-    }
-  }
-  */
   Future<Map<String, dynamic>?> addSale({
     required String saleMode,
     int? partyID,
@@ -219,7 +99,7 @@ class _SalesRepository {
     int? installmentTypeID,
     int? numberOfInstallment,
     num? installmentAmount,
-    List<Day>? daysID,
+    List<daysModel.Day>? daysID,
 
     //Bank Payment
     //TODO: Add Bank Info Later
@@ -254,13 +134,13 @@ class _SalesRepository {
       (index) => daysID![index].id.toString(),
     );
 
-    final Map<String, dynamic> sale = {
+    final Map<String, dynamic> newSale = {
       "credit_cash": saleMode,
       "party_id": "$partyID",
       "name": buyerName,
       "phone": buyerPhoneNumber,
       "user_id": "$userID",
-      "warehouse_id": "$warehouseID",
+      "warehouse_id": warehouseID == null ? null : "$warehouseID",
       "sale_date": "$saleDate",
       "items": newItems,
       "total_amount": "$totalAmount",
@@ -274,13 +154,12 @@ class _SalesRepository {
       "payment_type_id": "$paymentTypeID",
 
       //Loan Related Fields
-      "interest_amount": "$interestAmount",
-      "interest_rate": "$interestRate",
-      "payable_due_amount":
-          "${dueAmount + (interestAmount ?? 0)}", //due_amount + interest_amount
+      "interest_amount": "${interestAmount ?? 0}",
+      "interest_rate": "${interestRate ?? 0}",
+      "payable_due_amount": "${dueAmount + (interestAmount ?? 0)}",
       "installment_type_id": installmentTypeID,
-      "installment_amount": "$installmentAmount",
-      "num_installment": "$numberOfInstallment",
+      "installment_amount": "${installmentAmount ?? 0}",
+      "num_installment": "${numberOfInstallment ?? 0}",
       "days_id": _daysID,
       "due_installment_date": "${dueInstallmentDate}",
       // "due_payment_status": 1, //1=duepayment,2=emi
@@ -293,7 +172,29 @@ class _SalesRepository {
       "image": imageBase64
     };
 
-    log(jsonEncode(sale));
+    try {
+      dio.Response response = await dioClient.post(
+        _apiConf.baseUrl + _apiConf.sale,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $token",
+            "Accept": "application/json",
+          },
+        ),
+        data: newSale,
+      );
+      print(response.data);
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
+    }
   }
 
   Future<Map<String, dynamic>?> updateSale({
@@ -321,7 +222,7 @@ class _SalesRepository {
     int? numberOfInstallments,
     num? installmentAmount,
     // String? installmentStartDate,
-    List<Day>? daysID,
+    List<daysModel.Day>? daysID,
     String? note,
     File? image,
   }) async {
@@ -344,7 +245,7 @@ class _SalesRepository {
       };
     });
 
-    List<int>? days = List.generate(
+    List<int?>? days = List.generate(
       daysID?.length ?? 0,
       (index) => daysID![index].id,
     );
