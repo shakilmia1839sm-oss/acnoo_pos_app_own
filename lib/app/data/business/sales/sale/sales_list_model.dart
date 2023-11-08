@@ -429,7 +429,7 @@ class SaleDetails {
   int? id;
   int? saleId;
   int? productId;
-  List<dynamic>? serialNo;
+  List<String>? serialNo;
   int? quantity;
   int? freeQuantity;
   int? purchasePrice;
@@ -473,7 +473,7 @@ class SaleDetails {
     if (json["product_id"] is num) {
       productId = (json["product_id"] as num).toInt();
     }
-    if (json["serial_no"] is List) {
+    if (json["serial_no"] is List<String>) {
       serialNo = json["serial_no"] ?? [];
     }
     if (json["quantity"] is num) {
