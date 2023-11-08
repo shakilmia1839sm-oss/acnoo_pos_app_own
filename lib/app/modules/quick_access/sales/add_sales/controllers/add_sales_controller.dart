@@ -8,11 +8,13 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
-import '../../../../../data/business/sales/installment_days/days_model.dart';
+import '../../../../../data/business/sales/installment_days/days_model.dart'
+    as daysModel;
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
-import '../../../../../data/business/sales/installment_type/installment_type_model.dart';
+import '../../../../../data/business/sales/installment_type/installment_type_model.dart'
+    as installmentTypeModel;
 import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
-import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
+
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
@@ -71,7 +73,7 @@ class AddSalesController extends GetxController {
   bool isEditMode = false;
   SaleData? editSaleValue;
   Future<void> checkIfEditMode(bool mode) async {
-    /*  if (mode) {
+    if (mode) {
       // If in edit mode, try to get the value associated with the key
       var argumentValue = Get.arguments?["editSalesValue"];
 
@@ -79,47 +81,44 @@ class AddSalesController extends GetxController {
       if (argumentValue != null && argumentValue is SaleData) {
         editSaleValue = argumentValue;
 
-        selectedSalesMode(editSaleValue?.creditCash);
-        if (editSaleValue?.creditCash == "Cash") {
-          buyerNameController.text = editSaleValue?.party?.name ?? '';
-          buyerPhoneController.text = editSaleValue?.party?.phone ?? '';
+        //Change Party Data based on Sale Mode
+        switch (editSaleValue?.creditCash) {
+          case "Cash":
+            {
+              buyerNameController.text = editSaleValue?.party?.name ?? '';
+              buyerPhoneController.text = editSaleValue?.party?.phone ?? '';
+            }
+            break;
+          case "Credit":
+            {
+              selectedParty(
+                partiesRepo.partiesList.firstWhere(
+                    (element) => element.id == editSaleValue?.partyId),
+              );
+              partyListController.text = editSaleValue?.party?.name ?? '';
+            }
+            break;
+
+          default:
         }
 
+        // Set Basic Info
         invoiceNoController.text = editSaleValue?.invoice ?? '';
-
         var purchaseDate = DateTime.parse(editSaleValue?.saleDate ?? '');
         dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
-
-        selectedParty(
-          partiesRepo.partiesList
-              .firstWhere((element) => element.id == editSaleValue?.partyId),
-        );
-        partyListController.text = editSaleValue?.party?.name ?? '';
-
-        //Selected Warehouse
         selectedWarehouse = editSaleValue?.warehouseId;
 
-        totalAmount = editSaleValue?.totalAmount;
+        //Sale Amounts
+        totalAmount = editSaleValue?.totalAmount ?? 0;
+        paidAmount = editSaleValue?.paidAmount ?? 0;
         receivedAmountController.text =
             (editSaleValue?.paidAmount ?? 0).toString();
-        paidAmount(editSaleValue?.paidAmount?.toDouble());
-
-        isReceived(editSaleValue?.paidAmount == editSaleValue?.totalAmount);
-
-        dueAmount(editSaleValue?.dueAmount?.toDouble());
+        dueAmount = editSaleValue?.dueAmount ?? 0;
+        isReceived(
+            editSaleValue?.paidAmount == editSaleValue?.payableDueAmount);
 
         //Retrive Added Items
         for (var sale in editSaleValue!.saleDetails!) {
-          //Getting the selected product's unit
-          // Unit? unitData = purchase.product?.unitId != null
-          //     ? unitRepo.units.firstWhere(
-          //         (element) => element.id == purchase.product!.unitId!)
-          //     : null;
-
-          // product.Unit? foundUnit = unitData != null
-          //     ? product.Unit(id: unitData.id, name: unitData.name)
-          //     : null;
-
           //Adding Product to list
           salesRepo.items.add(
             PurchaseItem(
@@ -140,18 +139,66 @@ class AddSalesController extends GetxController {
           );
         }
 
+        //Discount & VAT
         discountInPercentController.text =
             (editSaleValue?.discountPercent ?? 0).toString();
         discountInCashController.text =
             (editSaleValue?.discount ?? 0).toString();
-        handleDiscountField(
-          subTotalAmount: calculateSubtotalAmount(),
-          isPercent: true,
-        );
-      }
-    }*/
-  }
 
+        vatInPercentController.text =
+            (editSaleValue?.vatPercent ?? 0).toString();
+        vatInCashController.text = (editSaleValue?.vatAmount ?? 0).toString();
+        handleUpdatingValues(
+          receivedAmount: editSaleValue?.paidAmount?.toString() ?? "0",
+          isPercentDiscount: true,
+          isPercentTax: true,
+        );
+
+        //Payment Type Fields
+        selectedPaymentType = editSaleValue?.paymentTypeId;
+
+        switch (selectedPaymentType) {
+          //Loan Sale
+          case 5:
+            {
+              interestInPercentController.text =
+                  (editSaleValue?.interestRate ?? 0).toString();
+              interestInCashController.text =
+                  (editSaleValue?.interestAmount ?? 0).toString();
+
+              totalLoanAmount = editSaleValue?.dueInstallmentAmount ?? 0;
+
+              numberOfInstallmentController.text =
+                  (editSaleValue?.numInstallment ?? 0).toString();
+              installmentAmountController.text =
+                  (editSaleValue?.installmentAmount ?? 0).toString();
+
+              //Retrive selected days
+              if (editSaleValue?.installmentTypeId == 1 ||
+                  editSaleValue?.installmentTypeId == 2) {
+                for (var _installment in editSaleValue!.dueInstallments!) {
+                  selectedDay.addIf(
+                    !selectedDay.contains(installmentDaysRepo.installmentDays
+                        .firstWhere(
+                            (element) => element.id == _installment.dayId)),
+                    installmentDaysRepo.installmentDays.firstWhere(
+                        (element) => element.id == _installment.dayId),
+                  );
+                }
+              }
+
+              var _installmentStartDate =
+                  DateTime.tryParse(editSaleValue?.dueInstallmentDate ?? '');
+              if (_installmentStartDate is DateTime) {
+                installmentStartDate.text =
+                    DateFormat("dd MMM yyyy").format(_installmentStartDate);
+              }
+              break;
+            }
+        }
+      }
+    }
+  }
   //-----------Sales Editing Functions----------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
@@ -260,9 +307,10 @@ class AddSalesController extends GetxController {
 
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   int? selectedWarehouse;
+  int? selectedPaymentType;
 
-  Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
-  Rx<InstallmentType?> selectedinstallmentType = Rx<InstallmentType?>(null);
+  Rx<installmentTypeModel.InstallmentType?> selectedinstallmentType =
+      Rx<installmentTypeModel.InstallmentType?>(null);
 
   //if Received
   RxBool isReceived = false.obs;
@@ -304,6 +352,12 @@ class AddSalesController extends GetxController {
     num _dueAmount = calculateDueAmount(
         receivedAmount: _receivedAmount, grandTtl: _grandTotal);
 
+    num _totalLoanAmount = (handleInterestAmount(
+          loanAmount: _dueAmount,
+          isPercent: true,
+        ) +
+        _dueAmount);
+
     subtotalAmount = _subtotal;
     discountAmount = _discountAmount;
     totalAmount = _totalAmount;
@@ -311,6 +365,7 @@ class AddSalesController extends GetxController {
     grandTotal = _grandTotal;
     paidAmount = _receivedAmount;
     dueAmount = _dueAmount;
+    totalLoanAmount = _totalLoanAmount;
   }
 
   //-----Calculate Subtotal-----//
@@ -349,7 +404,7 @@ class AddSalesController extends GetxController {
         discountInPercentController.text = _discountAmount.toString();
       } else {
         num _discountInCash = (_percentDiscount * subtotal) / 100;
-        discountInCashController.text = _discountInCash.toString();
+        discountInCashController.text = _discountInCash.toStringAsFixed(2);
         _discountAmount = _discountInCash;
       }
     } else {
@@ -393,8 +448,8 @@ class AddSalesController extends GetxController {
       num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
       if (total == 0) {
         _totalVatAmount = 0;
-        vatInCashController.text = _totalVatAmount.toString();
-        vatInPercentController.text = _totalVatAmount.toString();
+        vatInCashController.text = _totalVatAmount.toStringAsFixed(2);
+        vatInPercentController.text = _totalVatAmount.toStringAsFixed(2);
       } else {
         num _vatInCash = (_percentVAT * total) / 100;
         vatInCashController.text = _vatInCash.toString();
@@ -408,7 +463,7 @@ class AddSalesController extends GetxController {
         vatInPercentController.text = _totalVatAmount.toString();
       } else {
         num _vatInPercent = (_cashVAT / total) * 100;
-        vatInPercentController.text = _vatInPercent.toString();
+        vatInPercentController.text = _vatInPercent.toStringAsFixed(2);
         _totalVatAmount = _cashVAT;
       }
     }
@@ -527,9 +582,10 @@ class AddSalesController extends GetxController {
 
   //---------Amount Calculations----------//
 
-  RxList<Day> selectedDay = <Day>[].obs;
+  RxList<daysModel.Day> selectedDay = <daysModel.Day>[].obs;
 
-  void addInstallmentDays({required Day day, required String installmentType}) {
+  void addInstallmentDays(
+      {required daysModel.Day day, required String installmentType}) {
     bool alreadySelected = selectedDay.any((element) => element.id == day.id);
 
     if (installmentType == "Weekly") {
@@ -570,12 +626,12 @@ class AddSalesController extends GetxController {
     int? _installmentTypeID;
     int? _numberOfInstallment;
     num? _installmentAmount;
-    List<Day>? _daysID;
+    List<daysModel.Day>? _daysID;
 
     //Check Payment id
-    switch (selectedPaymentType.value!.name) {
+    switch (selectedPaymentType) {
       //Loan Sale
-      case "Loan":
+      case 5:
         {
           _interestRate = num.tryParse(interestInPercentController.text) ?? 0;
           _interestAmount = interestAmount;
@@ -584,8 +640,20 @@ class AddSalesController extends GetxController {
               int.tryParse(numberOfInstallmentController.text);
           _installmentAmount =
               num.tryParse(installmentAmountController.text) ?? 0;
-          // ignore: invalid_use_of_protected_member
-          _daysID = selectedDay.value;
+
+          if (selectedinstallmentType.value!.name == "Daily" ||
+              selectedinstallmentType.value!.name == "Weekly") {
+            if (selectedDay.isEmpty) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: "Please select installment days",
+              );
+              return;
+            } else {
+              // ignore: invalid_use_of_protected_member
+              _daysID = selectedDay.value;
+            }
+          }
         }
       default:
     }
@@ -610,7 +678,7 @@ class AddSalesController extends GetxController {
           grandTotal: grandTotal,
           paidAmount: paidAmount,
           dueAmount: dueAmount,
-          paymentTypeID: selectedPaymentType.value!.id,
+          paymentTypeID: selectedPaymentType!,
 
           //Loan Fields
           interestRate: _interestRate,
@@ -627,10 +695,10 @@ class AddSalesController extends GetxController {
         );
 
         if (result != null) {
-          if (result["statusCode"] != 426) {
+          if (result["statusCode"] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: "Hello", //result["message"],
             );
           } else {
             salesRepo.items.clear();
@@ -654,71 +722,95 @@ class AddSalesController extends GetxController {
     Widget? loadingWidget,
     required Widget statusWidget,
   }) async {
-    /*   bool hasConnection = await InternetConnectionChecker().hasConnection;
-
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
     if (!hasConnection) {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No internet connection!',
+        message: "No internet Connection",
       );
       return;
     }
 
-    int? installmentTypeID;
-    int? numInstallment;
-    num? installmentAmount;
-    String? dueInstallmentDate;
-    List<Day>? daysID;
-    int? duePaymentStatus = dueAmount.value > 0 ? 1 : null;
-    if (selectedPaymentType.value?.name == "Loan") {
-      installmentTypeID = selectedinstallmentType.value?.id;
-      numInstallment = int.tryParse(numberOfInstallmentController.text);
-      installmentAmount = num.tryParse(installmentAmountController.text);
-      duePaymentStatus = 2;
-      dueInstallmentDate = installmentStartDate.text;
-      daysID = selectedDay;
+    //Loan Payment Data
+    num? _interestRate;
+    num? _interestAmount;
+    int? _installmentTypeID;
+    int? _numberOfInstallment;
+    num? _installmentAmount;
+    List<daysModel.Day>? _daysID;
+
+    //Check Payment id
+    switch (selectedPaymentType) {
+      //Loan Sale
+      case 5:
+        {
+          _interestRate = num.tryParse(interestInPercentController.text) ?? 0;
+          _interestAmount = interestAmount;
+          _installmentTypeID = selectedinstallmentType.value!.id;
+          _numberOfInstallment =
+              int.tryParse(numberOfInstallmentController.text);
+          _installmentAmount =
+              num.tryParse(installmentAmountController.text) ?? 0;
+
+          if (selectedinstallmentType.value!.name == "Daily" ||
+              selectedinstallmentType.value!.name == "Weekly") {
+            if (selectedDay.isEmpty) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: "Please select installment days",
+              );
+              return;
+            } else {
+              // ignore: invalid_use_of_protected_member
+              _daysID = selectedDay.value;
+            }
+          }
+        }
+      default:
     }
+
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await salesRepo.updateSale(
           saleID: editSaleValue!.id!,
           saleMode: selectedSalesMode.value,
-          partyID: selectedParty.value?.id,
+          partyID: selectedParty.value!.id,
           buyerName: buyerNameController.text,
           buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
+          warehouseID: selectedWarehouse,
           saleDate: dateController.text,
           items: salesRepo.items,
-          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
-          discountInPercent: num.tryParse(
-            discountInPercentController.text.isEmpty
-                ? "0"
-                : discountInPercentController.text,
-          ),
-          discount: discountAmount.value,
-          paidAmount: paidAmount.value.toInt(),
-          dueAmount: dueAmount.value.toInt(),
-          paymentTypeID: selectedPaymentType.value!.id,
-          warehouseID: selectedWarehouse,
+          totalAmount: totalAmount,
+          discountInPercent:
+              num.tryParse(discountInPercentController.text) ?? 0,
+          discountAmount: discountAmount,
+          vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
+          vatAmount: vatAmount,
+          grandTotal: grandTotal,
+          paidAmount: paidAmount,
+          dueAmount: dueAmount,
+          paymentTypeID: selectedPaymentType!,
 
-          //Loan Related Fields
-          installmentTypeID: installmentTypeID,
-          numberOfInstallments: numInstallment,
-          installmentAmount: installmentAmount,
-          daysID: daysID,
-          dueInstallmentDate: dueInstallmentDate,
+          //Loan Fields
+          interestRate: _interestRate,
+          interestAmount: _interestAmount,
+          installmentTypeID: _installmentTypeID,
+          numberOfInstallment: _numberOfInstallment,
+          installmentAmount: _installmentAmount,
+          dueInstallmentDate: DateFormat("dd/MM/yyyy").format(
+              DateTime.tryParse(installmentStartDate.text) ?? DateTime.now()),
+          daysID: _daysID,
 
-          duePaymentStatus: duePaymentStatus,
-          note: descriptionController.text.isEmpty
-              ? null
-              : descriptionController.text,
+          note: descriptionController.text,
           image: image.value,
         );
+
         if (result != null) {
-          if (result['statusCode'] != 426) {
+          if (result["statusCode"] != 426) {
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: "Hello", //result["message"],
             );
           } else {
             salesRepo.items.clear();
@@ -734,8 +826,6 @@ class AddSalesController extends GetxController {
       },
       loadingWidget: loadingWidget,
     );
-
-    */
   }
 
   @override
@@ -748,7 +838,7 @@ class AddSalesController extends GetxController {
     isEditMode = Get.arguments['isEditMode'] ?? false;
 
     await getAPIData().then((value) {
-      selectedPaymentType(paymentTypeRepo.paymentTypes.first);
+      selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType(installmentTypeRepo.installmentType.first);
       getCustomerList();
       update();

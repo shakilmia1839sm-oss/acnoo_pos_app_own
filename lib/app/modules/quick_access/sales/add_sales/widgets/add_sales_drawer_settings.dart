@@ -186,8 +186,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
 
                           //Loan
                           Visibility(
-                            visible:
-                                controller.selectedPaymentType.value == 'Loan',
+                            visible: controller.selectedPaymentType == 5,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

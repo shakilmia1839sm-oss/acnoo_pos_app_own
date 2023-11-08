@@ -1110,7 +1110,7 @@ class AddSalesView extends StatelessWidget {
                                                                   chipController:
                                                                       controller
                                                                           .discountInPercentController,
-                                                                  maxLength: 2,
+                                                                  maxLength: 3,
                                                                   height: 35,
                                                                   chipColor:
                                                                       AcnooAppColors
@@ -1200,7 +1200,7 @@ class AddSalesView extends StatelessWidget {
                                                           children: [
                                                             //Tax In Percent
                                                             AcnooDiscountChip(
-                                                              maxLength: 2,
+                                                              maxLength: 3,
                                                               chipController:
                                                                   controller
                                                                       .vatInPercentController,
@@ -1503,64 +1503,63 @@ class AddSalesView extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                Obx(
-                                  () => DropdownButton2(
-                                    underline: SizedBox(),
-                                    customButton: Container(
-                                      margin:
-                                          REdgeInsets.symmetric(vertical: 14),
-                                      padding: REdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 6),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                          color: AcnooAppColors.kLine,
+                                DropdownButton2(
+                                  underline: SizedBox(),
+                                  customButton: Container(
+                                    margin: REdgeInsets.symmetric(vertical: 14),
+                                    padding: REdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 6),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: AcnooAppColors.kLine,
+                                      ),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          controller
+                                              .paymentTypeRepo.paymentTypes
+                                              .firstWhere((element) =>
+                                                  element.id ==
+                                                  controller
+                                                      .selectedPaymentType)
+                                              .name,
                                         ),
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            controller.selectedPaymentType.value
-                                                    ?.name ??
-                                                '',
-                                          ),
-                                          RSizedBox(width: 6),
-                                          Icon(
-                                            UniconsLine.angle_down,
-                                            size: 16.sp,
-                                            color: AcnooAppColors.k03,
-                                          ),
-                                        ],
-                                      ),
+                                        RSizedBox(width: 6),
+                                        Icon(
+                                          UniconsLine.angle_down,
+                                          size: 16.sp,
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ],
                                     ),
-                                    dropdownStyleData: DropdownStyleData(
-                                      width: 135,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    style: AcnooTextStyle.kSubtitleText
-                                        .copyWith(
-                                            fontSize: 13.spMax,
-                                            color:
-                                                AcnooAppColors.kParagraphColor),
-                                    value: controller.selectedPaymentType.value,
-                                    items: List.generate(
-                                      controller
-                                          .paymentTypeRepo.paymentTypes.length,
-                                      (index) => DropdownMenuItem(
-                                        child: Text(controller.paymentTypeRepo
-                                            .paymentTypes[index].name),
-                                        value: controller.paymentTypeRepo
-                                            .paymentTypes[index],
-                                      ),
-                                    ),
-                                    onChanged: (value) {
-                                      controller.selectedPaymentType(value);
-                                      controller.update();
-                                    },
                                   ),
-                                )
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: 135,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 13.spMax,
+                                      color: AcnooAppColors.kParagraphColor),
+                                  value: controller.selectedPaymentType,
+                                  items: List.generate(
+                                    controller
+                                        .paymentTypeRepo.paymentTypes.length,
+                                    (index) => DropdownMenuItem(
+                                      child: Text(controller.paymentTypeRepo
+                                          .paymentTypes[index].name),
+                                      value: controller.paymentTypeRepo
+                                          .paymentTypes[index].id,
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    controller.selectedPaymentType = value;
+                                    controller.update();
+                                  },
+                                ),
                               ],
                             ),
                           ),
@@ -1568,9 +1567,7 @@ class AddSalesView extends StatelessWidget {
 
                           //Loan Facilities
                           Visibility(
-                            visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Loan',
+                            visible: controller.selectedPaymentType == 5,
                             child: Container(
                               margin: REdgeInsets.fromLTRB(20, 4, 20, 12),
                               clipBehavior: Clip.antiAlias,
@@ -1690,7 +1687,7 @@ class AddSalesView extends StatelessWidget {
                                                 ),
                                               ),
                                               Text(
-                                                '\$${controller.dueAmount + controller.interestAmount}',
+                                                '\$${controller.totalLoanAmount}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -1760,6 +1757,17 @@ class AddSalesView extends StatelessWidget {
                                                       height: 37,
                                                       width: 168,
                                                       chipUnit: 'No.',
+                                                      validator: (value) {
+                                                        if (value == null ||
+                                                            value.isEmpty) {
+                                                          showScaffoldToast(
+                                                            context: context,
+                                                            message:
+                                                                "Please enter installment number",
+                                                          );
+                                                        }
+                                                        return null;
+                                                      },
                                                       onChanged: (value) {
                                                         controller
                                                             .calculateInstallment(
@@ -1804,6 +1812,17 @@ class AddSalesView extends StatelessWidget {
                                                   height: 37,
                                                   width: 168,
                                                   chipUnit: 'Amount',
+                                                  validator: (value) {
+                                                    if (value == null ||
+                                                        value.isEmpty) {
+                                                      showScaffoldToast(
+                                                        context: context,
+                                                        message:
+                                                            "Please enter installment amount",
+                                                      );
+                                                    }
+                                                    return null;
+                                                  },
                                                   onChanged: (value) {
                                                     controller
                                                         .calculateInstallment(
@@ -2048,6 +2067,17 @@ class AddSalesView extends StatelessWidget {
                                                   DateFormat('dd MMM yyyy')
                                                       .format(value!),
                                             ),
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                showScaffoldToast(
+                                                  context: context,
+                                                  message:
+                                                      "Please select installment date",
+                                                );
+                                              }
+                                              return null;
+                                            },
                                             prefixIcon: Icon(
                                               IconlyLight.calendar,
                                               color: AcnooAppColors.k03,
@@ -2065,9 +2095,7 @@ class AddSalesView extends StatelessWidget {
 
                           //Mobile Banking
                           Visibility(
-                            visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Mobile Banking',
+                            visible: controller.selectedPaymentType == 4,
                             child: Padding(
                               padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                               child: TextFormField(
@@ -2081,9 +2109,7 @@ class AddSalesView extends StatelessWidget {
 
                           //Bank
                           Visibility(
-                            visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Bank',
+                            visible: controller.selectedPaymentType == 2,
                             child: Padding(
                               padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                               child: TextFormField(
@@ -2097,9 +2123,7 @@ class AddSalesView extends StatelessWidget {
 
                           //Cheque
                           Visibility(
-                            visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Cheque',
+                            visible: controller.selectedPaymentType == 3,
                             child: Padding(
                               padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                               child: TextFormField(
@@ -2113,9 +2137,7 @@ class AddSalesView extends StatelessWidget {
 
                           //Description & Image
                           Visibility(
-                            visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Cheque',
+                            visible: controller.selectedPaymentType == 3,
                             child: Padding(
                               padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
                               child: Row(
