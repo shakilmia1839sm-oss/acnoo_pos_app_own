@@ -402,6 +402,7 @@ class AcnooDiscountChip extends StatelessWidget {
     this.readOnly = false,
     this.onTap,
     this.onChanged,
+    this.validator,
     this.chipController,
   }) : super(key: key);
 
@@ -416,6 +417,7 @@ class AcnooDiscountChip extends StatelessWidget {
   final bool readOnly;
   final Function()? onTap;
   final Function(String value)? onChanged;
+  final String? Function(String?)? validator;
   final TextEditingController? chipController;
 
   @override
@@ -460,6 +462,7 @@ class AcnooDiscountChip extends StatelessWidget {
               enabledBorder: InputBorder.none,
             ),
             onTap: onTap,
+            validator: validator,
             onChanged: onChanged,
             maxLength: maxLength,
             keyboardType: TextInputType.number,
