@@ -105,7 +105,7 @@ class AddSalesController extends GetxController {
         invoiceNoController.text = editSaleValue?.invoice ?? '';
         var purchaseDate = DateTime.parse(editSaleValue?.saleDate ?? '');
         dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
-        selectedWarehouse = editSaleValue?.warehouseId;
+        selectedWarehouse = editSaleValue?.warehouseId?.toInt();
 
         //Sale Amounts
         totalAmount = editSaleValue?.totalAmount ?? 0;
@@ -154,7 +154,7 @@ class AddSalesController extends GetxController {
         );
 
         //Payment Type Fields
-        selectedPaymentType = editSaleValue?.paymentTypeId;
+        selectedPaymentType = editSaleValue?.paymentTypeId?.toInt();
 
         switch (selectedPaymentType) {
           //Loan Sale
@@ -185,7 +185,8 @@ class AddSalesController extends GetxController {
                   );
                 }
               }
-              selectedinstallmentType = editSaleValue?.installmentTypeId;
+              selectedinstallmentType =
+                  editSaleValue?.installmentTypeId?.toInt();
 
               var _installmentStartDate =
                   DateTime.tryParse(editSaleValue?.dueInstallmentDate ?? '');
@@ -770,7 +771,7 @@ class AddSalesController extends GetxController {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await salesRepo.updateSale(
-          saleID: editSaleValue!.id!,
+          saleID: editSaleValue!.id!.toInt(),
           saleMode: selectedSalesMode.value,
           partyID: selectedParty.value!.id,
           buyerName: buyerNameController.text,
