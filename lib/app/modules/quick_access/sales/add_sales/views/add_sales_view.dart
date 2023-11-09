@@ -1757,17 +1757,6 @@ class AddSalesView extends StatelessWidget {
                                                       height: 37,
                                                       width: 168,
                                                       chipUnit: 'No.',
-                                                      validator: (value) {
-                                                        if (value == null ||
-                                                            value.isEmpty) {
-                                                          showScaffoldToast(
-                                                            context: context,
-                                                            message:
-                                                                "Please enter installment number",
-                                                          );
-                                                        }
-                                                        return null;
-                                                      },
                                                       onChanged: (value) {
                                                         controller
                                                             .calculateInstallment(
@@ -1812,17 +1801,6 @@ class AddSalesView extends StatelessWidget {
                                                   height: 37,
                                                   width: 168,
                                                   chipUnit: 'Amount',
-                                                  validator: (value) {
-                                                    if (value == null ||
-                                                        value.isEmpty) {
-                                                      showScaffoldToast(
-                                                        context: context,
-                                                        message:
-                                                            "Please enter installment amount",
-                                                      );
-                                                    }
-                                                    return null;
-                                                  },
                                                   onChanged: (value) {
                                                     controller
                                                         .calculateInstallment(
@@ -1940,7 +1918,8 @@ class AddSalesView extends StatelessWidget {
                                                   controller
                                                           .selectedinstallmentType =
                                                       value;
-
+                                                  controller.selectedDay
+                                                      .clear();
                                                   controller.update();
                                                 },
                                               ),
