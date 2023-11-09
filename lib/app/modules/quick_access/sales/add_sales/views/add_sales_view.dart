@@ -1450,7 +1450,7 @@ class AddSalesView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${controller.dueAmount}',
+                                                    '\$${controller.dueAmount.toStringAsFixed(2)}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
@@ -1596,7 +1596,7 @@ class AddSalesView extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          '\$${controller.dueAmount}',
+                                          '\$${controller.dueAmount.toStringAsFixed(2)}',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 14.sp,
@@ -1687,7 +1687,7 @@ class AddSalesView extends StatelessWidget {
                                                 ),
                                               ),
                                               Text(
-                                                '\$${controller.totalLoanAmount}',
+                                                '\$${controller.totalLoanAmount.toStringAsFixed(2)}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -2068,11 +2068,15 @@ class AddSalesView extends StatelessWidget {
                                               firstDate: DateTime(2000),
                                               lastDate: DateTime(2030),
                                             ).then(
-                                              (value) => controller
-                                                      .installmentStartDate
-                                                      .text =
-                                                  DateFormat('dd MMM yyyy')
-                                                      .format(value!),
+                                              (value) {
+                                                if (value != null) {
+                                                  controller
+                                                          .installmentStartDate
+                                                          .text =
+                                                      DateFormat('dd MMM yyyy')
+                                                          .format(value);
+                                                }
+                                              },
                                             ),
                                             validator: (value) {
                                               if (value == null ||
