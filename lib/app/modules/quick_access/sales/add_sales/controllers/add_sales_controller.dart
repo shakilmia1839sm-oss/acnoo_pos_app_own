@@ -161,9 +161,9 @@ class AddSalesController extends GetxController {
           case 5:
             {
               interestInPercentController.text =
-                  (editSaleValue?.interestRate ?? 0).toString();
+                  (editSaleValue?.interestRate ?? 0).toStringAsFixed(2);
               interestInCashController.text =
-                  (editSaleValue?.interestAmount ?? 0).toString();
+                  (editSaleValue?.interestAmount ?? 0).toStringAsFixed(2);
 
               totalLoanAmount = editSaleValue?.dueInstallmentAmount ?? 0;
 
