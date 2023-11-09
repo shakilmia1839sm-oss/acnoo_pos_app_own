@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'dart:io';
+import 'package:get/get.dart';
 import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -33,16 +34,58 @@ class _SalesRepository {
     return loadingComplete;
   }
 
-  Future<void> updateSalesList() async {
-    salesList = await _fetchSalesList();
+  Future<bool> updateSalesList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+  }) async {
+    bool _loading = false;
+    try {
+      _loading = true;
+      var _data = await _fetchSalesList(
+        fromDate: fromDate,
+        toDate: toDate,
+        filter: filter,
+        searchQuery: searchQuery,
+      );
+
+      salesList = _data;
+
+      _loading = false;
+    } catch (e) {}
+
+    return _loading;
   }
 
-  Future<SalesListModel?> _fetchSalesList() async {
+  Future<SalesListModel?> _fetchSalesList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+  }) async {
     String token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "search": searchQuery,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.sale).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
+
+    print(_uri);
 
     try {
       http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.sale),
+        _uri,
         headers: {
           "Authorization": "Bearer $token",
           "Accept": "application/json",
@@ -71,6 +114,7 @@ class _SalesRepository {
     return "data:image/$fileExtension;base64," + base64Image;
   }
 
+  //------Add Sale-------//
   Future<Map<String, dynamic>?> addSale({
     required String saleMode,
     int? partyID,
@@ -196,7 +240,9 @@ class _SalesRepository {
       };
     }
   }
+  //------Add Sale-------//
 
+  //------Edit Sale-------//
   Future<Map<String, dynamic>?> updateSale({
     required int saleID,
     required String saleMode,
@@ -324,7 +370,9 @@ class _SalesRepository {
       };
     }
   }
+  //------Edit Sale-------//
 
+  //------Delete Sale-------//
   Future<void> deleteSales(int salesID) async {
     String token = await _getJWT();
     try {
@@ -344,6 +392,7 @@ class _SalesRepository {
       print(e);
     }
   }
+  //------Delete Sale-------//
 }
 
 class SalesRepoSingleton {

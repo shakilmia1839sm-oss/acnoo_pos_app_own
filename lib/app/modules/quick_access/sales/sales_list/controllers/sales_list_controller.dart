@@ -1,7 +1,7 @@
-import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
+
+import '../../../../../data/business/sales/sale/sales_repo.dart';
 
 class SalesListController extends GetxController
     with GetTickerProviderStateMixin {
@@ -21,15 +21,22 @@ class SalesListController extends GetxController
   }
 
   //Filter By Frequency
-  Map<String, DateTime> filters = {
-    'Daily': DateTime.now(),
-    'Weekly': DateTime.now().subtract(Duration(days: 7)),
-    'Monthly': DateTime(DateTime.now().year, DateTime.now().month, 1),
-    'Yearly': DateTime(DateTime.now().year, 1, 1),
-  };
+  List<String> filters = <String>[
+    'Daily',
+    'Weekly',
+    'Monthly',
+    'Yearly',
+    'Custom',
+  ];
+  Rx<String?> selectedFilterFrequency = Rx<String?>(null);
 
-  Rx<MapEntry<String, DateTime>?> selectedFilterFrequency =
-      Rx<MapEntry<String, DateTime>?>(null);
+  Future<void> handleFilter(String? value) async {
+    isLoading(true);
+    bool _complete = await salesRepo.updateSalesList(
+      searchQuery: value,
+    );
+    isLoading(_complete);
+  }
 
   //Tab Title
   List<String> tabTitle = [
@@ -64,7 +71,7 @@ class SalesListController extends GetxController
 
   @override
   void onInit() async {
-    selectedFilterFrequency(filters.entries.first);
+    selectedFilterFrequency(filters.first);
     handleTabController();
 
     await getSalesData().then(
