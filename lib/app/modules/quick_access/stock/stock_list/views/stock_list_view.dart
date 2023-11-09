@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/modules/home/modules/home_screen/widgets/overview_container.dart';
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +8,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../controllers/stock_list_controller.dart';
 
 class StockListView extends StatelessWidget {
@@ -95,59 +96,6 @@ class StockListView extends StatelessWidget {
                     padding: REdgeInsets.fromLTRB(20, 24, 20, 16),
                     child: Row(
                       children: [
-                        /*
-                          //From Date
-                          Expanded(
-                            child: TextFormField(
-                              controller: controller.fromDateController,
-                              readOnly: true,
-                              style: AcnooTextStyle.kSubtitleText
-                                  .copyWith(fontSize: 14.spMax),
-                              decoration: InputDecoration(
-                                labelText: 'From Date',
-                                hintText: 'Select Date',
-                                contentPadding: REdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 14),
-                              ),
-                              onTap: () => showDatePicker(
-                                context: context,
-                                initialDate: DateTime.now(),
-                                firstDate: DateTime(2023),
-                                lastDate: DateTime(2024),
-                              ).then(
-                                (value) => controller.fromDateController.text =
-                                    DateFormat('dd MMM yyyy').format(value!),
-                              ),
-                            ),
-                          ),
-                          RSizedBox(width: 12),
-      
-                          //To Date Selector
-                          Expanded(
-                            child: TextFormField(
-                              controller: controller.toDateController,
-                              readOnly: true,
-                              style: AcnooTextStyle.kSubtitleText
-                                  .copyWith(fontSize: 14.spMax),
-                              decoration: InputDecoration(
-                                labelText: 'To Date',
-                                hintText: 'Select Date',
-                                contentPadding: REdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 14),
-                              ),
-                              onTap: () => showDatePicker(
-                                context: context,
-                                initialDate: DateTime.now(),
-                                firstDate: DateTime(2023),
-                                lastDate: DateTime(2024),
-                              ).then(
-                                (value) => controller.toDateController.text =
-                                    DateFormat('dd MMM yyyy').format(value!),
-                              ),
-                            ),
-                          ),
-                          RSizedBox(width: 12),
-                          */
                         // Category Selector
                         Expanded(
                           child: DropdownButton2(
@@ -195,6 +143,9 @@ class StockListView extends StatelessWidget {
                                     ))
                                 .toList(),
                             onChanged: (value) {
+                              controller.handleCurrentList(value);
+                              controller.handleOverviewCalculation(
+                                  controller.showableList);
                               controller.selectedFilterByCategory(value);
                               controller.update();
                             },
@@ -213,7 +164,7 @@ class StockListView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             showDollaSign: false,
-                            amount: controller.productsRepo.productList.length,
+                            amount: controller.showableList.length,
                             title: 'Items Qty',
                             bgColor: Color(0xffFFECD7),
                           ),
@@ -372,54 +323,58 @@ class StockListView extends StatelessWidget {
             ),
             child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
-                : ListView.builder(
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    itemCount: controller.productsRepo.productList.length,
-                    itemBuilder: (context, index) {
-                      controller.foundStock(
-                        controller.searchController.text.isEmpty
-                            ? true
-                            : controller.productsRepo.productList[index].name!
-                                .toLowerCase()
-                                .contains(
-                                  controller.searchController.text
-                                      .toLowerCase(),
-                                ),
-                      );
-                      final productInfo =
-                          controller.productsRepo.productList[index];
+                : controller.showableList.isEmpty
+                    ? AcnooEmptyScreen(yourMsg: "No Product Found")
+                    : ListView.builder(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        itemCount: controller.showableList.length,
+                        itemBuilder: (context, index) {
+                          controller.foundStock(
+                            controller.searchController.text.isEmpty
+                                ? true
+                                : controller.showableList[index].name!
+                                    .toLowerCase()
+                                    .contains(
+                                      controller.searchController.text
+                                          .toLowerCase(),
+                                    ),
+                          );
+                          final productInfo = controller.showableList[index];
 
-                      return Visibility(
-                        visible: controller.selectedFilterByCategory.value ==
-                                "All Categories"
-                            ? true
-                            : controller.selectedFilterByCategory.value ==
-                                productInfo.productCategory?.name,
-                        child: Visibility(
-                          visible: controller.foundStock.value,
-                          child: Padding(
-                            padding: REdgeInsets.only(bottom: 16),
-                            child: StockCard(
-                              productName: productInfo.name ?? "",
-                              stockValue: ((productInfo.salePrice ?? 0) *
-                                  (productInfo.quantity ?? 0)),
-                              category: productInfo.productCategory?.name,
-                              purchasePrice:
-                                  (productInfo.purchasePrice ?? 0).toDouble(),
-                              salesPrice:
-                                  (productInfo.salePrice ?? 0).toDouble(),
-                              stockQty: productInfo.quantity ?? 0,
-                              onTap: () async =>
-                                  Get.toNamed('/product-details', arguments: {
-                                "productID": productInfo.id,
-                              })?.then((value) => controller.update()),
+                          return Visibility(
+                            visible: controller
+                                        .selectedFilterByCategory.value ==
+                                    "All Categories"
+                                ? true
+                                : controller.selectedFilterByCategory.value ==
+                                    productInfo.productCategory?.name,
+                            child: Visibility(
+                              visible: controller.foundStock.value,
+                              child: Padding(
+                                padding: REdgeInsets.only(bottom: 16),
+                                child: StockCard(
+                                  productName: productInfo.name ?? "",
+                                  stockValue: ((productInfo.salePrice ?? 0) *
+                                      (productInfo.quantity ?? 0)),
+                                  category: productInfo.productCategory?.name,
+                                  purchasePrice:
+                                      (productInfo.purchasePrice ?? 0)
+                                          .toDouble(),
+                                  salesPrice:
+                                      (productInfo.salePrice ?? 0).toDouble(),
+                                  stockQty: productInfo.quantity ?? 0,
+                                  onTap: () async => Get.toNamed(
+                                      '/product-details',
+                                      arguments: {
+                                        "productID": productInfo.id,
+                                      })?.then((value) => controller.update()),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                          );
+                        },
+                      ),
           ),
         ),
       ),

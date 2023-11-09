@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/products/category/categories_repo.dart';
+import '../../../../../data/products/products/products_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
 
 class StockListController extends GetxController {
@@ -14,6 +15,21 @@ class StockListController extends GetxController {
 
   List<String> filterByCategory = [];
   RxString selectedFilterByCategory = ''.obs;
+
+  List<Product> showableList = [];
+  void handleCurrentList(String? category) {
+    showableList.clear();
+    if (category != null) {
+      if (category == "All Categories") {
+        showableList.addAll(productsRepo.productList);
+      } else {
+        for (var product in productsRepo.productList) {
+          showableList.addIf(
+              product.productCategory?.name?.contains(category), product);
+        }
+      }
+    }
+  }
 
   //-------Get Product List From Repo------//
   RxBool isLoading = false.obs;
@@ -30,11 +46,11 @@ class StockListController extends GetxController {
   RxInt lowStockValue = RxInt(0);
   RxDouble stockValue = RxDouble(0);
 
-  void handleOverviewCalculation() {
+  void handleOverviewCalculation(List<Product> currentList) {
     List<int> lowStockProducts = [];
     List<double> productPrices = [];
 
-    for (var product in productsRepo.productList) {
+    for (var product in showableList) {
       if (product.lowQuantity! >= product.quantity!) {
         lowStockProducts.add(product.id!);
       }
@@ -66,7 +82,9 @@ class StockListController extends GetxController {
         }
       }
       selectedFilterByCategory(filterByCategory.first);
-      handleOverviewCalculation();
+
+      handleCurrentList(selectedFilterByCategory.value);
+      handleOverviewCalculation(showableList);
       update();
     });
     super.onInit();
