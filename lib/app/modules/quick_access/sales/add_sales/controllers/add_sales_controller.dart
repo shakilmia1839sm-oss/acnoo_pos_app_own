@@ -188,6 +188,8 @@ class AddSalesController extends GetxController {
               selectedinstallmentType =
                   editSaleValue?.installmentTypeId?.toInt();
 
+              print(selectedinstallmentType);
+
               var _installmentStartDate =
                   DateTime.tryParse(editSaleValue?.dueInstallmentDate ?? '');
               if (_installmentStartDate is DateTime) {
@@ -642,6 +644,7 @@ class AddSalesController extends GetxController {
           _installmentAmount =
               num.tryParse(installmentAmountController.text) ?? 0;
 
+          //Check if installment days are selected
           if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
             if (selectedDay.isEmpty) {
               showScaffoldToast(
@@ -654,12 +657,42 @@ class AddSalesController extends GetxController {
               _daysID = selectedDay.value;
             }
           }
+
+          //Check if installment amount is entered
+          if (installmentAmountController.text.isEmpty) {
+            num _installmentAmount =
+                num.tryParse(installmentAmountController.text) ?? 0;
+
+            String? _installmentError;
+            if (_installmentAmount <= 0) {
+              _installmentError = "Please enter installment amount";
+            }
+            showScaffoldToast(
+              context: Get.context!,
+              message: _installmentError ?? '',
+            );
+            return;
+          }
+
+          //Check if installment start date is selected
+          if (installmentStartDate.text.isEmpty) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: "Please select installment start date",
+            );
+            return;
+          }
         }
       default:
     }
 
     Get.showOverlay(
       asyncFunction: () async {
+        DateTime _installmentStartDateRaw =
+            DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
+        String _formatedDate =
+            DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
           partyID: selectedParty.value!.id,
@@ -686,8 +719,7 @@ class AddSalesController extends GetxController {
           installmentTypeID: _installmentTypeID,
           numberOfInstallment: _numberOfInstallment,
           installmentAmount: _installmentAmount,
-          dueInstallmentDate: DateFormat("dd/MM/yyyy").format(
-              DateTime.tryParse(installmentStartDate.text) ?? DateTime.now()),
+          dueInstallmentDate: _formatedDate,
           daysID: _daysID,
 
           note: descriptionController.text,
@@ -698,7 +730,7 @@ class AddSalesController extends GetxController {
           if (result["statusCode"] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: "Hello", //result["message"],
+              message: result["message"],
             );
           } else {
             salesRepo.items.clear();
@@ -746,12 +778,13 @@ class AddSalesController extends GetxController {
         {
           _interestRate = num.tryParse(interestInPercentController.text) ?? 0;
           _interestAmount = interestAmount;
-          // _installmentTypeID = selectedinstallmentType.value!.id;
+          _installmentTypeID = selectedinstallmentType;
           _numberOfInstallment =
               int.tryParse(numberOfInstallmentController.text);
           _installmentAmount =
               num.tryParse(installmentAmountController.text) ?? 0;
 
+          //Check if installment days are selected
           if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
             if (selectedDay.isEmpty) {
               showScaffoldToast(
@@ -764,12 +797,42 @@ class AddSalesController extends GetxController {
               _daysID = selectedDay.value;
             }
           }
+
+          //Check if installment amount is entered
+          if (installmentAmountController.text.isEmpty) {
+            num _installmentAmount =
+                num.tryParse(installmentAmountController.text) ?? 0;
+
+            String? _installmentError;
+            if (_installmentAmount <= 0) {
+              _installmentError = "Please enter installment amount";
+            }
+            showScaffoldToast(
+              context: Get.context!,
+              message: _installmentError ?? '',
+            );
+            return;
+          }
+
+          //Check if installment start date is selected
+          if (installmentStartDate.text.isEmpty) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: "Please select installment start date",
+            );
+            return;
+          }
         }
       default:
     }
 
     Get.showOverlay(
       asyncFunction: () async {
+        DateTime _installmentStartDateRaw =
+            DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
+        String _formatedDate =
+            DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+
         Map<String, dynamic>? result = await salesRepo.updateSale(
           saleID: editSaleValue!.id!.toInt(),
           saleMode: selectedSalesMode.value,
@@ -797,8 +860,7 @@ class AddSalesController extends GetxController {
           installmentTypeID: _installmentTypeID,
           numberOfInstallment: _numberOfInstallment,
           installmentAmount: _installmentAmount,
-          dueInstallmentDate: DateFormat("dd/MM/yyyy").format(
-              DateTime.tryParse(installmentStartDate.text) ?? DateTime.now()),
+          dueInstallmentDate: _formatedDate,
           daysID: _daysID,
 
           note: descriptionController.text,
@@ -809,7 +871,7 @@ class AddSalesController extends GetxController {
           if (result["statusCode"] != 426) {
             showScaffoldToast(
               context: Get.context!,
-              message: "Hello", //result["message"],
+              message: result["message"],
             );
           } else {
             salesRepo.items.clear();
