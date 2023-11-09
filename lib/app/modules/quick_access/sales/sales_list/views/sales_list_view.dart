@@ -1,13 +1,14 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_list_controller.dart';
 
@@ -69,9 +70,84 @@ class SalesListView extends StatelessWidget {
                             value: filter,
                           ))
                       .toList(),
-                  onChanged: (value) {
+                  onChanged: (value) async {
                     if (value != null) {
                       switch (value) {
+                        case 'Daily':
+                          {
+                            DateTime _fromDate = DateTime.now();
+                            DateTime _toDate = DateTime.now();
+
+                            controller.isLoading(true);
+                            await controller.salesRepo
+                                .updateSalesList(
+                                    fromDate: DateFormat("dd/MM/yyyy")
+                                        .format(_fromDate),
+                                    toDate: DateFormat("dd/MM/yyyy")
+                                        .format(_toDate))
+                                .then((value) => controller.isLoading(false));
+
+                            controller.update();
+                            break;
+                          }
+
+                        case "Weekly":
+                          {
+                            DateTime _fromDate =
+                                DateTime.now().subtract(Duration(days: 7));
+                            DateTime _toDate = DateTime.now();
+
+                            controller.isLoading(true);
+                            await controller.salesRepo
+                                .updateSalesList(
+                                    fromDate: DateFormat("dd/MM/yyyy")
+                                        .format(_fromDate),
+                                    toDate: DateFormat("dd/MM/yyyy")
+                                        .format(_toDate))
+                                .then((value) => controller.isLoading(false));
+
+                            controller.update();
+                            break;
+                          }
+
+                        case "Monthly":
+                          {
+                            DateTime _fromDate =
+                                DateTime.now().subtract(Duration(days: 30));
+                            DateTime _toDate = DateTime.now();
+
+                            controller.isLoading(true);
+                            await controller.salesRepo
+                                .updateSalesList(
+                                    fromDate: DateFormat("dd/MM/yyyy")
+                                        .format(_fromDate),
+                                    toDate: DateFormat("dd/MM/yyyy")
+                                        .format(_toDate))
+                                .then((value) => controller.isLoading(false));
+
+                            controller.update();
+                            break;
+                          }
+
+                        case "Yearly":
+                          {
+                            DateTime _fromDate =
+                                DateTime.now().subtract(Duration(days: 365));
+                            DateTime _toDate = DateTime.now();
+
+                            controller.isLoading(true);
+                            await controller.salesRepo
+                                .updateSalesList(
+                                    fromDate: DateFormat("dd/MM/yyyy")
+                                        .format(_fromDate),
+                                    toDate: DateFormat("dd/MM/yyyy")
+                                        .format(_toDate))
+                                .then((value) => controller.isLoading(false));
+
+                            controller.update();
+                            break;
+                          }
+
                         case "Custom":
                           showDateRangePicker(
                             context: context,
@@ -79,10 +155,28 @@ class SalesListView extends StatelessWidget {
                             lastDate: DateTime.now(),
                             cancelText: "Cancel",
                             confirmText: "Select",
-                          );
-                          break;
-                        default:
-                          controller.handleFilter(value);
+                            builder: (context, child) => Theme(
+                              data: ThemeData.light(),
+                              child: child!,
+                            ),
+                          ).then((value) async {
+                            if (value != null) {
+                              DateTime _fromDate = value.start;
+                              DateTime _toDate = value.end;
+
+                              controller.isLoading(true);
+                              await controller.salesRepo
+                                  .updateSalesList(
+                                    fromDate: DateFormat("dd/MM/yyyy")
+                                        .format(_fromDate),
+                                    toDate: DateFormat("dd/MM/yyyy")
+                                        .format(_toDate),
+                                  )
+                                  .then((value) => controller.isLoading(false));
+
+                              controller.update();
+                            }
+                          });
                           break;
                       }
                     }
@@ -104,145 +198,158 @@ class SalesListView extends StatelessWidget {
           ),
 
           body: AcnooScaffoldContainer(
-            topBar: Column(
-              children: [
-                //Tabs
-                TabBar(
-                  controller: controller.tabController,
-                  labelColor: AcnooAppColors.kPrimary,
-                  unselectedLabelColor: AcnooAppColors.k03,
-                  isScrollable: true,
-                  tabs: List.generate(
-                    controller.tabTitle.length,
-                    (index) => Tab(
-                      child: Text(
-                        controller.tabTitle[index],
+              topBar: Column(
+                children: [
+                  //Tabs
+                  TabBar(
+                    controller: controller.tabController,
+                    labelColor: AcnooAppColors.kPrimary,
+                    unselectedLabelColor: AcnooAppColors.k03,
+                    isScrollable: true,
+                    tabs: List.generate(
+                      controller.tabTitle.length,
+                      (index) => Tab(
+                        child: Text(
+                          controller.tabTitle[index],
+                        ),
                       ),
                     ),
                   ),
-                ),
 
-                //Search Field
-                Padding(
-                  padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
-                  child: TextFormField(
-                    controller: controller.searchController,
-                    decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                      prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                      hintText: 'Search here...',
-                    ),
-                    onChanged: (value) {
-                      controller
-                          .handleFilter(value)
-                          .then((value) => controller.update());
-                    },
-                  ),
-                ),
-              ],
-            ),
-            child: controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
-                : TabBarView(
-                    controller: controller.tabController,
-                    children: List.generate(
-                      controller.tabTitle.length,
-                      (tabIndex) {
-                        final salesList =
-                            controller.salesRepo.salesList?.data?.sale?.data;
-
-                        return (salesList?.isEmpty ?? true)
-                            ? AcnooEmptyScreen(yourMsg: 'No Sales Data Found')
-                            : ListView.builder(
-                                addAutomaticKeepAlives: false,
-                                padding: REdgeInsets.only(
-                                    bottom: kToolbarHeight + 24),
-                                keyboardDismissBehavior:
-                                    ScrollViewKeyboardDismissBehavior.onDrag,
-                                itemCount: salesList?.length,
-                                itemBuilder: (context, index) {
-                                  // controller.foundSale(
-                                  //   controller.searchController.text.isEmpty
-                                  //       ? true
-                                  //       : salesList?[index]
-                                  //           .party
-                                  //           ?.name!
-                                  //           .toLowerCase()
-                                  //           .contains(
-                                  //             controller.searchController.text
-                                  //                 .toLowerCase(),
-                                  //           ),
-                                  // );
-                                  final salesData = salesList?[index];
-
-                                  return Visibility(
-                                    child: Visibility(
-                                      visible: controller.tabTitle[tabIndex] ==
-                                              "All Sales"
-                                          ? true
-                                          : controller.tabTitle[tabIndex]
-                                              .contains(
-                                              salesData?.paidStatus ?? 'Paid',
-                                            ),
-                                      child: Visibility(
-                                        visible: controller.foundSale.value,
-                                        child: TransactionInfoWidget(
-                                          customerName: salesData?.party?.name,
-                                          totalAmount: ((salesData
-                                                          ?.grandTotal ??
-                                                      0) +
-                                                  (salesData?.interestAmount ??
-                                                      0))
-                                              .toInt(),
-                                          paidAmount:
-                                              salesData?.paidAmount?.round(),
-                                          dueAmount:
-                                              salesData?.dueAmount?.round(),
-                                          transactionID: salesData?.invoice,
-                                          dateTime: DateTime.tryParse(
-                                              salesData?.createdAt ?? ''),
-                                          status:
-                                              (salesData?.dueAmount ?? 0) <= 0
-                                                  ? "Paid"
-                                                  : "Due",
-                                          onReceived: () => print(
-                                              "Paid Amount: ${salesData?.paidAmount}"),
-                                          onEdit: () async => await Get.toNamed(
-                                            '/add-sales',
-                                            arguments: {
-                                              "isEditMode": true,
-                                              "editSalesValue": salesData,
-                                            },
-                                          )?.then(
-                                            (value) {
-                                              controller.handleTabController();
-                                              controller.update();
-                                            },
-                                          ),
-                                          onDelete: () => Get.dialog(
-                                            ShowRemoveAlert(
-                                              msg:
-                                                  'Are you sure you want to delete this product?',
-                                              onCancel: () => Get.close(1),
-                                              onYes: () async {
-                                                await controller
-                                                    .deleteSales(
-                                                        salesData!.id!.toInt())
-                                                    .then(
-                                                      (value) => Get.close(1),
-                                                    );
-                                              },
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              );
+                  //Search Field
+                  Padding(
+                    padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
+                    child: TextFormField(
+                      controller: controller.searchController,
+                      decoration:
+                          AcnooInputDecoration.kSearchTextField.copyWith(
+                        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                        hintText: 'Search here...',
+                      ),
+                      onChanged: (value) {
+                        controller.handleFilter(value).then(
+                              (value) => controller.update(),
+                            );
                       },
                     ),
                   ),
-          ),
+                ],
+              ),
+              child: Obx(
+                () => controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : TabBarView(
+                        controller: controller.tabController,
+                        children: List.generate(
+                          controller.tabTitle.length,
+                          (tabIndex) {
+                            final salesList = controller
+                                .salesRepo.salesList?.data?.sale?.data;
+
+                            return (salesList?.isEmpty ?? true)
+                                ? AcnooEmptyScreen(
+                                    yourMsg: 'No Sales Data Found')
+                                : ListView.builder(
+                                    addAutomaticKeepAlives: false,
+                                    padding: REdgeInsets.only(
+                                        bottom: kToolbarHeight + 24),
+                                    keyboardDismissBehavior:
+                                        ScrollViewKeyboardDismissBehavior
+                                            .onDrag,
+                                    itemCount: salesList?.length,
+                                    itemBuilder: (context, index) {
+                                      // controller.foundSale(
+                                      //   controller.searchController.text.isEmpty
+                                      //       ? true
+                                      //       : salesList?[index]
+                                      //           .party
+                                      //           ?.name!
+                                      //           .toLowerCase()
+                                      //           .contains(
+                                      //             controller.searchController.text
+                                      //                 .toLowerCase(),
+                                      //           ),
+                                      // );
+                                      final salesData = salesList?[index];
+
+                                      return Visibility(
+                                        child: Visibility(
+                                          visible: controller
+                                                      .tabTitle[tabIndex] ==
+                                                  "All Sales"
+                                              ? true
+                                              : controller.tabTitle[tabIndex]
+                                                  .contains(
+                                                  salesData?.paidStatus ??
+                                                      'Paid',
+                                                ),
+                                          child: Visibility(
+                                            // visible: controller.foundSale.value,
+                                            child: TransactionInfoWidget(
+                                              customerName:
+                                                  salesData?.party?.name,
+                                              totalAmount: ((salesData
+                                                              ?.grandTotal ??
+                                                          0) +
+                                                      (salesData
+                                                              ?.interestAmount ??
+                                                          0))
+                                                  .toInt(),
+                                              paidAmount: salesData?.paidAmount
+                                                  ?.round(),
+                                              dueAmount:
+                                                  salesData?.dueAmount?.round(),
+                                              transactionID: salesData?.invoice,
+                                              dateTime: DateTime.tryParse(
+                                                  salesData?.saleDate ?? ''),
+                                              status:
+                                                  (salesData?.dueAmount ?? 0) <=
+                                                          0
+                                                      ? "Paid"
+                                                      : "Due",
+                                              onReceived: () => print(
+                                                  "Paid Amount: ${salesData?.paidAmount}"),
+                                              onEdit: () async =>
+                                                  await Get.toNamed(
+                                                '/add-sales',
+                                                arguments: {
+                                                  "isEditMode": true,
+                                                  "editSalesValue": salesData,
+                                                },
+                                              )?.then(
+                                                (value) {
+                                                  controller
+                                                      .handleTabController();
+                                                  controller.update();
+                                                },
+                                              ),
+                                              onDelete: () => Get.dialog(
+                                                ShowRemoveAlert(
+                                                  msg:
+                                                      'Are you sure you want to delete this product?',
+                                                  onCancel: () => Get.close(1),
+                                                  onYes: () async {
+                                                    await controller
+                                                        .deleteSales(salesData!
+                                                            .id!
+                                                            .toInt())
+                                                        .then(
+                                                          (value) =>
+                                                              Get.close(1),
+                                                        );
+                                                  },
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+                          },
+                        ),
+                      ),
+              )),
         ),
       ),
     );

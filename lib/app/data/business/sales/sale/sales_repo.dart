@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'dart:io';
-import 'package:get/get.dart';
 import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
