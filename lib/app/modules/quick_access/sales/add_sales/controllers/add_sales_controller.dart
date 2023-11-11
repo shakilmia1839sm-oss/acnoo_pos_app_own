@@ -285,8 +285,8 @@ class AddSalesController extends GetxController {
     },
     'Items Section': {
       'Item Name': true.obs,
-      'Item Price': true.obs,
-      'Quantity': false.obs,
+      'Item Price': false.obs,
+      'Quantity': true.obs,
       'Free Items': false.obs,
       'Discount': true.obs,
       'Tax': true.obs,

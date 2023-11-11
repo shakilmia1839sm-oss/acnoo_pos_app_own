@@ -842,11 +842,24 @@ class AddSalesView extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          'Total Disc: ${controller.discountAmount}',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            color: AcnooAppColors.k03,
+                                        Text.rich(
+                                          TextSpan(
+                                            text: 'Total Disc: ',
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    '\$${controller.discountAmount}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ],
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              color: AcnooAppColors.k03,
+                                            ),
                                           ),
                                         ),
 
@@ -865,14 +878,41 @@ class AddSalesView extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          'Total Qty: ${controller.calculateTotalQty()}',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                                  color: AcnooAppColors.k03),
+                                        Text.rich(
+                                          TextSpan(
+                                            text: 'Total Qty: ',
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    '${controller.calculateTotalQty()}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ],
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              color: AcnooAppColors.k03,
+                                            ),
+                                          ),
                                         ),
-                                        Text(
-                                          'Subtotal: \$${controller.subtotalAmount}',
+                                        Text.rich(
+                                          TextSpan(
+                                            text: 'Subtotal: ',
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    '\$${controller.subtotalAmount}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              )
+                                            ],
+                                          ),
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                                   color: AcnooAppColors.k03),
