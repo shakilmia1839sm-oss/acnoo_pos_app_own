@@ -119,9 +119,9 @@ class AddedItemWidget extends StatelessWidget {
               ).marginOnly(bottom: 8.h),
             ),
 
-            //Item Subtotal
+            //Item Free Qty
             Visibility(
-              visible: showItemQty,
+              visible: showFreeQty,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
