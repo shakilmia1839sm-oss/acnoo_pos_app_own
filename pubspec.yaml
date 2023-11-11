@@ -40,6 +40,7 @@ dependencies:
   image_cropper: ^5.0.0
   flutter_slidable: ^3.0.0
   gap: ^3.0.1
+  loadmore: ^2.1.0
   
   
 
