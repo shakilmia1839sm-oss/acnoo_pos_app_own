@@ -1411,15 +1411,15 @@ class AddPurchaseView extends StatelessWidget {
                                 fontSize: 13.spMax,
                                 color: AcnooAppColors.kParagraphColor),
                             value: controller.selectedPaymentType.value,
-                            items: List.generate(
-                              controller.paymentTypeRepo.paymentTypes.length,
-                              (index) => DropdownMenuItem(
-                                child: Text(controller
-                                    .paymentTypeRepo.paymentTypes[index].name),
-                                value: controller
-                                    .paymentTypeRepo.paymentTypes[index],
-                              ),
-                            ),
+                            items: controller.paymentTypeRepo.paymentTypes
+                                .where((element) => element.name != "Loan")
+                                .map(
+                                  (paymentType) => DropdownMenuItem(
+                                    child: Text(paymentType.name),
+                                    value: paymentType,
+                                  ),
+                                )
+                                .toList(),
                             onChanged: (value) {
                               controller.selectedPaymentType(value);
                               controller.update();
