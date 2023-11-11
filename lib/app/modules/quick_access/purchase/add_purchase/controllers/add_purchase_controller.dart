@@ -523,9 +523,11 @@ class AddPurchaseController extends GetxController {
   }
   //---------Add Purchase Function----------//
 
-  Future<void> handleEditPurchase(
-      {Widget? loadingWidget, required Widget statusWidget}) async {
-    // print('called');
+  //---------Edit Purchase Function----------//
+  Future<void> handleEditPurchase({
+    Widget? loadingWidget,
+    required Widget statusWidget,
+  }) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     if (!hasConnection) {
@@ -535,32 +537,36 @@ class AddPurchaseController extends GetxController {
       );
       return;
     }
-    /*   Get.showOverlay(
+
+    Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
           purchaseID: editPurchaseValue!.id!,
-          partyID: selectedParty.value?.id ?? 0,
-          userID: userInfoRepo.userInfo?.id ?? 0,
-          paymentTypeID: selectedPaymentType.value?.id ?? 0,
-          items: purchaseRepo.items,
+          partyID: selectedParty.value!.id!,
+          userID: userInfoRepo.userInfo!.id!,
+          warehouseID: selectedWarehouse.value?.id,
           purchaseDate: dateController.text,
           dueDate: dueDateController.text,
-          discountAmount: discountInCashController.text,
-          discountInPercent: discountInPercentController.text,
-          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
-          paidAmount: paidAmount.toInt(),
-          dueAmount: dueAmount.value.toInt(),
-          warehouseID: selectedWarehouse.value?.id,
+          items: purchaseRepo.items,
+          totalAmount: totalAmount,
+          discountInPercent:
+              num.tryParse(discountInPercentController.text) ?? 0,
+          discountAmount: discountAmount,
+          paidAmount: paidAmount,
+          dueAmount: dueAmount,
+          paymentTypeID: selectedPaymentType.value!.id,
+          isAdjustment: 1,
+          image: image.value,
+          note: descriptionController.text,
         );
+
         if (result != null) {
-          print(result["statusCode"]);
           if (result['statusCode'] != 426) {
             showScaffoldToast(
               context: Get.context!,
               message: result['message']?['message'],
             );
           } else {
-            print(result["statusCode"]);
             purchaseRepo.items.clear();
             purchaseRepo.updatePurchaseList();
             productRepo.updateProductList();
@@ -572,8 +578,9 @@ class AddPurchaseController extends GetxController {
         }
       },
       loadingWidget: loadingWidget,
-    );*/
+    );
   }
+  //---------Edit Purchase Function----------//
 
   @override
   void onInit() async {
