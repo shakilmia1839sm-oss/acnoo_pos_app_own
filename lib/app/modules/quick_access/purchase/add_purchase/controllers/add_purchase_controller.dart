@@ -1,28 +1,65 @@
-import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_model.dart';
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
-import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_model.dart';
-import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
-import 'package:electronics_pos/app/data/products/products/products_repo.dart';
-import 'package:electronics_pos/app/data/products/purchase/add_purchase_model.dart';
-import 'package:electronics_pos/app/data/products/purchase/purchase_repo.dart';
-
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
-import '../../../../../data/products/units/units_model.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
+import '../../../../../data/products/products/products_model.dart' as product;
+import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
+import '../../../../../data/products/warehouse/warehouse_model.dart';
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
-import 'package:electronics_pos/app/data/products/products/products_model.dart'
-    as product;
 
 class AddPurchaseController extends GetxController {
+  //-----------Add Purchase Drawer Key----------//
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  //Drawer Settings
+  Map<String, Map<String, RxBool>> drawerSettings = {
+    'Transaction Header': {
+      'Invoice No': true.obs,
+      'Date': true.obs,
+      'Time on Transaction': false.obs,
+      'Parties name of billing': true.obs,
+      'Sales By': true.obs,
+      'Description': true.obs,
+      'Image': true.obs,
+    },
+    'Items Section': {
+      'Item Name': true.obs,
+      'Item Price': true.obs,
+      'Quantity': false.obs,
+      'Free Items': false.obs,
+      'Discount': true.obs,
+      'Tax': true.obs,
+    },
+    'Taxes, Discount & Total': {
+      'Discount': true.obs,
+      'Tax': true.obs,
+    },
+    'Loan': {
+      "Interest": true.obs,
+      "Number of installment": true.obs,
+      "Amount of Installment": true.obs,
+      "Collect": true.obs,
+      "Installment Start Date": true.obs,
+    }
+  };
+  //-----------Add Purchase Drawer Key----------//
+
+  //-----------Api Repos------------//
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final purchaseRepo = PurchaseRepoSingleton.instance;
@@ -30,18 +67,38 @@ class AddPurchaseController extends GetxController {
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
+  //-----------Api Repos------------//
 
+  //--------Get API Data---------//
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
     bool complete = await paymentTypeRepo.getPaymentTypes();
     complete ? isLoading(false) : isLoading(true);
   }
+  //--------Get API Data---------//
 
+  //-----------Image Picker Functions----------//
+  final imagePickerController =
+      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
+  Rx<File?> image = Rx<File?>(null);
+  void pickImage(bool isCamera) async {
+    final tempImage = isCamera
+        ? await imagePickerController.cameraImage()
+        : await imagePickerController.galleryImage();
+
+    if (tempImage != null) {
+      image(tempImage);
+      update();
+    }
+  }
+  //-----------Image Picker Functions----------//
+
+  //-----------Purchase Editing Functions----------//
   bool isEditMode = false;
   Purchase? editPurchaseValue;
-
   Future<void> checkIfEditMode(bool mode) async {
+    /*
     if (mode) {
       // If in edit mode, try to get the value associated with the key
       var argumentValue = Get.arguments?["editPurchaseValue"];
@@ -121,33 +178,66 @@ class AddPurchaseController extends GetxController {
           isPercent: false,
         );
       }
-    }
+    } */
   }
+  //-----------Purchase Editing Functions----------//
 
-  //-----------Form Field's Controller-----------//
+  //-------------Add Purchase Form Field Controlelrs--------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
+  //------Basic Info------//
   final TextEditingController invoiceNoController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
   final TextEditingController partyListController = TextEditingController();
-  final TextEditingController discountInCashController =
-      TextEditingController();
+  //------Basic Info------//
+
+  //------Purchase Amounts------//
   final TextEditingController discountInPercentController =
       TextEditingController();
+  final TextEditingController discountInCashController =
+      TextEditingController();
+
+  final TextEditingController vatInPercentController = TextEditingController();
+  final TextEditingController vatInCashController = TextEditingController();
 
   final TextEditingController receivedAmountController =
       TextEditingController();
+  //------Purchase Amounts------//
+
+  //------Bank Payment Info------//
+  //TODO:Fix Bank Payment after api upgrade
+  final TextEditingController bankNameController = TextEditingController();
+  final TextEditingController bankAccountNumberController =
+      TextEditingController();
+  //------Bank Payment Info------//
+
+  //------Cheque Payment Info------//
+  final TextEditingController chequeNumberController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+  //------Cheque Payment Info------//
+
+  //------Mobile Banking Info------//
+  final TextEditingController transactionIDController = TextEditingController();
+  //------Mobile Banking Info------//
 
   final TextEditingController dueDateController = TextEditingController();
-
   final TextEditingController installmentStartDate = TextEditingController();
 
-  List<String> purchaseMode = ['Credit', 'Cash'];
-  RxString selectedMode = ''.obs;
+  void clearIfZero(TextEditingController targetController) {
+    num? _value = num.tryParse(targetController.text);
+    if (_value != null) {
+      if (_value <= 0) {
+        targetController.clear();
+        return;
+      }
+    }
+    return;
+  }
+  //-------------Add Purchase Form Field Controlelrs--------------//
 
-  //if Received
-  RxBool isReceived = false.obs;
+  // List<String> purchaseMode = ['Credit', 'Cash'];
+  // RxString selectedMode = ''.obs;
 
   List<String> installmentFrequencies = [
     'Daily',
@@ -182,40 +272,7 @@ class AddPurchaseController extends GetxController {
     12: 'Dec',
   };
 
-  //Drawer Settings
-  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Transaction Header': {
-      'Invoice No': true.obs,
-      'Date': true.obs,
-      'Time on Transaction': false.obs,
-      'Parties name of billing': true.obs,
-      'Sales By': true.obs,
-      'Description': true.obs,
-      'Image': true.obs,
-    },
-    'Items Section': {
-      'Item Name': true.obs,
-      'Item Price': true.obs,
-      'Quantity': false.obs,
-      'Free Items': false.obs,
-      'Discount': true.obs,
-      'Tax': true.obs,
-    },
-    'Taxes, Discount & Total': {
-      'Discount': true.obs,
-      'Tax': true.obs,
-    },
-    'Loan': {
-      "Interest": true.obs,
-      "Number of installment": true.obs,
-      "Amount of Installment": true.obs,
-      "Collect": true.obs,
-      "Installment Start Date": true.obs,
-    }
-  };
-
+  //--------Get Supplier's List---------//
   List<partiesModel.Party> supplierList = <partiesModel.Party>[];
   void getSupplierList() {
     //Filtering only the suppliers from all party list
@@ -223,97 +280,193 @@ class AddPurchaseController extends GetxController {
         .where((element) => element.partyType == '1')
         .toList();
   }
+  //--------Get Supplier's List---------//
 
   //-----------Selected Option-------------//
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
   Rx<Warehouse?> selectedWarehouse = Rx<Warehouse?>(null);
-  RxDouble dueAmount = RxDouble(0.0);
-  RxDouble discountAmount = RxDouble(0.00);
-  RxDouble totalAmount = RxDouble(0.00);
-  RxDouble paidAmount = RxDouble(0.00);
 
-  int calculateSubtotalAmount() {
-    return selectedProducts.fold(
-      0,
-      (previousValue, element) =>
-          previousValue +
-          (double.parse(element.salePrice) * int.parse(element.quantity))
-              .toInt(),
+  //if Received
+  RxBool isReceived = false.obs;
+  //-----------Selected Option-------------//
+
+  //---------Amount Calculations----------//
+  num subtotalAmount = 0.00;
+  num discountAmount = 0.00;
+  num totalAmount = 0.0;
+  num vatAmount = 0.0;
+  num grandTotal = 0.00;
+  num paidAmount = 0.00;
+  num dueAmount = 0.0;
+
+  void handleUpdatingValues({
+    required String receivedAmount,
+    bool isPercentDiscount = false,
+    bool isPercentTax = false,
+  }) {
+    num _receivedAmount = num.tryParse(receivedAmount) ?? 0;
+    num _subtotal = calculateSubtotalAmount();
+    num _discountAmount = handleDiscountAmount(
+      subtotal: _subtotal,
+      isPercent: isPercentDiscount,
     );
+    num _totalAmount = calculateTotalAmount(
+      subtotal: _subtotal,
+      discount: _discountAmount,
+    );
+
+    num _vatAmount = handleVatAmount(
+      total: _totalAmount,
+      isPercent: isPercentTax,
+    );
+
+    num _grandTotal =
+        calculateGrandTotalAmount(discount: _discountAmount, vat: _vatAmount);
+
+    num _dueAmount = calculateDueAmount(
+        receivedAmount: _receivedAmount, grandTtl: _grandTotal);
+
+    subtotalAmount = _subtotal;
+    discountAmount = _discountAmount;
+    totalAmount = _totalAmount;
+    vatAmount = _vatAmount;
+    grandTotal = _grandTotal;
+    paidAmount = _receivedAmount;
+    dueAmount = _dueAmount;
   }
 
+  //-----Calculate Subtotal-----//
+  num calculateSubtotalAmount() {
+    num _subtotalAmount = selectedProducts.fold(0, (previousValue, element) {
+      num _salePrice = num.tryParse(element.salePrice) ?? 0;
+      int _quantity = int.tryParse(element.quantity) ?? 0;
+      return previousValue + (_salePrice * _quantity);
+    });
+    subtotalAmount = _subtotalAmount;
+    return _subtotalAmount;
+  }
+  //-----Calculate Subtotal-----//
+
+  //-----Calculate Item Qty-----//
   int calculateTotalQty() {
     return selectedProducts.fold(
       0,
       (previousValue, element) => previousValue + int.parse(element.quantity),
     );
   }
+  //-----Calculate Item Qty-----//
 
-  void handleDiscountField({
-    required int subTotalAmount,
-    bool isPercent = true,
+  //-----Calculate Discount Amount-----//
+  num handleDiscountAmount({
+    bool isPercent = false,
+    required num subtotal,
   }) {
+    num _discountAmount = 0;
     if (isPercent) {
-      double percentDiscount = double.parse(
-        discountInPercentController.text.isEmpty
-            ? "0"
-            : discountInPercentController.text,
-      );
-
-      if (subTotalAmount == 0) {
-        discountInCashController.text = "0";
-        discountAmount(0);
+      num _percentDiscount =
+          num.tryParse(discountInPercentController.text) ?? 0;
+      if (subtotal == 0) {
+        _discountAmount = 0;
+        discountInCashController.text = _discountAmount.toString();
+        discountInPercentController.text = _discountAmount.toString();
       } else {
-        double discountInCash = (percentDiscount * subTotalAmount) / 100;
-        discountInCashController.text = discountInCash.toString();
-        discountAmount(discountInCash);
+        num _discountInCash = (_percentDiscount * subtotal) / 100;
+        discountInCashController.text = _discountInCash.toStringAsFixed(2);
+        _discountAmount = _discountInCash;
       }
     } else {
-      double cashDiscount = double.parse(
-        discountInCashController.text.isEmpty
-            ? "0"
-            : discountInCashController.text,
-      );
-
-      if (subTotalAmount == 0) {
-        discountInPercentController.text = "0";
-        discountInCashController.text = "0";
-        showScaffoldToast(
-          context: Get.context!,
-          message: "Subtotal amount is zero. Cannot calculate discount.",
-        );
-      } else if (cashDiscount > subTotalAmount) {
-        discountInPercentController.clear();
+      num _cashDiscount = num.tryParse(discountInCashController.text) ?? 0;
+      if (subtotal == 0) {
+        _discountAmount = 0;
+        discountInCashController.text = _discountAmount.toString();
+        discountInPercentController.text = _discountAmount.toString();
+      } else if (_cashDiscount > subtotal) {
+        _discountAmount = 0;
         discountInCashController.clear();
-        discountAmount(0);
+        discountInPercentController.clear();
         showScaffoldToast(
           context: Get.context!,
-          message: "Enter a valid discount",
+          message: "Enter valid discount amount",
         );
       } else {
-        double discountInPercent = (cashDiscount / subTotalAmount) * 100;
-        discountInPercentController.text = discountInPercent.toString();
-        discountAmount(cashDiscount);
+        num _discountInPercent = (_cashDiscount / subtotal) * 100;
+        discountInPercentController.text =
+            _discountInPercent.toStringAsFixed(2);
+        _discountAmount = _cashDiscount;
       }
     }
-  }
 
-  double calculateTotalAmount(double discount) {
-    final double totalAmount = calculateSubtotalAmount() - discount;
-    return totalAmount;
+    discountAmount = _discountAmount;
+    return _discountAmount;
   }
+  //-----Calculate Discount Amount-----//
 
-  void calculateDueAmount(double receivedAmount) {
-    final double totalAmount = calculateTotalAmount(discountAmount.value);
-    final double tmpDueAmount = totalAmount - receivedAmount;
-    dueAmount(tmpDueAmount);
+  //-----Calculate Total Amount-----//
+  num calculateTotalAmount({required num subtotal, required num discount}) {
+    num _totalAmount = subtotalAmount - discountAmount;
+    return _totalAmount;
   }
+  //-----Calculate Total Amount-----//
 
-  Future<void> handleAddPurchase(
-      {Widget? loadingWidget, required Widget statusWidget}) async {
-    // print('called');
+  //-----Calculate VAT Amount-----//
+  num handleVatAmount({bool isPercent = false, required num total}) {
+    num _totalVatAmount = 0;
+    if (isPercent) {
+      num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
+      if (total == 0) {
+        _totalVatAmount = 0;
+        vatInCashController.text = _totalVatAmount.toString();
+        vatInPercentController.text = _totalVatAmount.toString();
+      } else {
+        num _vatInCash = (_percentVAT * total) / 100;
+        vatInCashController.text = _vatInCash.toStringAsFixed(2);
+        _totalVatAmount = _vatInCash;
+      }
+    } else {
+      num _cashVAT = num.tryParse(vatInCashController.text) ?? 0;
+      if (total == 0) {
+        _totalVatAmount = 0;
+        vatInCashController.text = _totalVatAmount.toString();
+        vatInPercentController.text = _totalVatAmount.toString();
+      } else {
+        num _vatInPercent = (_cashVAT / total) * 100;
+        vatInPercentController.text = _vatInPercent.toStringAsFixed(2);
+        _totalVatAmount = _cashVAT;
+      }
+    }
+
+    vatAmount = _totalVatAmount;
+    return _totalVatAmount;
+  }
+  //-----Calculate VAT Amount-----//
+
+  //-----Calculate Grand Total Amount-----//
+  num calculateGrandTotalAmount({required num discount, required num vat}) {
+    num _grandTotalAmount = (calculateSubtotalAmount() - discount) + vat;
+    grandTotal = _grandTotalAmount;
+    return _grandTotalAmount;
+  }
+  //-----Calculate Grand Total Amount-----//
+
+  //-----Calculate Due Amount-----//
+  num calculateDueAmount({required num receivedAmount, required num grandTtl}) {
+    final num _dueAmount = grandTtl - receivedAmount;
+
+    dueAmount = _dueAmount;
+
+    return _dueAmount;
+  }
+  //-----Calculate Due Amount-----//
+
+  //---------Amount Calculations----------//
+
+  //---------Add Purchase Function----------//
+  Future<void> handleAddPurchase({
+    Widget? loadingWidget,
+    required Widget statusWidget,
+  }) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     if (!hasConnection) {
@@ -323,28 +476,33 @@ class AddPurchaseController extends GetxController {
       );
       return;
     }
+
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.addPurchase(
-          partyID: selectedParty.value?.id ?? 0,
-          userID: userInfoRepo.userInfo?.id ?? 0,
-          paymentTypeID: selectedPaymentType.value?.id ?? 0,
-          items: purchaseRepo.items,
+          partyID: selectedParty.value!.id!,
+          userID: userInfoRepo.userInfo!.id!,
+          warehouseID: selectedWarehouse.value?.id,
           purchaseDate: dateController.text,
           dueDate: dueDateController.text,
-          discountAmount: discountInCashController.text,
-          discountInPercent: discountInPercentController.text,
-          totalAmount: calculateTotalAmount(discountAmount.value).toInt(),
-          paidAmount: paidAmount.toInt(),
-          dueAmount: dueAmount.value.toInt(),
-          warehouseID: selectedWarehouse.value?.id,
+          items: purchaseRepo.items,
+          totalAmount: totalAmount,
+          discountInPercent:
+              num.tryParse(discountInPercentController.text) ?? 0,
+          discountAmount: discountAmount,
+          paidAmount: paidAmount,
+          dueAmount: dueAmount,
+          paymentTypeID: selectedPaymentType.value!.id,
+          isAdjustment: 1,
+          image: image.value,
+          note: descriptionController.text,
         );
+
         if (result != null) {
           if (result['statusCode'] != 201) {
-            print(result["message"]);
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: result['message']?['message'],
             );
           } else {
             purchaseRepo.items.clear();
@@ -360,6 +518,7 @@ class AddPurchaseController extends GetxController {
       loadingWidget: loadingWidget,
     );
   }
+  //---------Add Purchase Function----------//
 
   Future<void> handleEditPurchase(
       {Widget? loadingWidget, required Widget statusWidget}) async {
@@ -373,7 +532,7 @@ class AddPurchaseController extends GetxController {
       );
       return;
     }
-    Get.showOverlay(
+    /*   Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
           purchaseID: editPurchaseValue!.id!,
@@ -410,7 +569,7 @@ class AddPurchaseController extends GetxController {
         }
       },
       loadingWidget: loadingWidget,
-    );
+    );*/
   }
 
   @override
@@ -418,7 +577,6 @@ class AddPurchaseController extends GetxController {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
 
-    selectedMode.value = purchaseMode.first;
     selectedinstallmentFrequency.value = installmentFrequencies.first;
     isEditMode = Get.arguments['isEditMode'] ?? false;
 
