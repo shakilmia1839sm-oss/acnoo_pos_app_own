@@ -699,10 +699,14 @@ class AddSalesController extends GetxController {
 
     Get.showOverlay(
       asyncFunction: () async {
-        DateTime _installmentStartDateRaw =
-            DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
-        String _formatedDate =
-            DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+        //Format Installment Start Date
+        String _formatedDate = "";
+        if (installmentStartDate.text.isNotEmpty) {
+          DateTime _installmentStartDateRaw =
+              DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
+          _formatedDate =
+              DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+        }
 
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
@@ -839,10 +843,14 @@ class AddSalesController extends GetxController {
 
     Get.showOverlay(
       asyncFunction: () async {
-        DateTime _installmentStartDateRaw =
-            DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
-        String _formatedDate =
-            DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+        //Format Installment Start Date
+        String _formatedDate = "";
+        if (installmentStartDate.text.isNotEmpty) {
+          DateTime _installmentStartDateRaw =
+              DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
+          _formatedDate =
+              DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+        }
 
         Map<String, dynamic>? result = await salesRepo.updateSale(
           saleID: editSaleValue!.id!.toInt(),
