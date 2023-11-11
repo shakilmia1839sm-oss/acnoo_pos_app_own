@@ -10,9 +10,8 @@ import '../../../../../data/business/parties/parties_model.dart'
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
-import '../../../../../data/products/products/products_model.dart' as product;
-import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
@@ -25,8 +24,6 @@ import '../../../../../widgets/common_widgets.dart';
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
-  //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Transaction Header': {
       'Invoice No': true.obs,
@@ -39,8 +36,8 @@ class AddPurchaseController extends GetxController {
     },
     'Items Section': {
       'Item Name': true.obs,
-      'Item Price': true.obs,
-      'Quantity': false.obs,
+      'Item Price': false.obs,
+      'Quantity': true.obs,
       'Free Items': false.obs,
       'Discount': true.obs,
       'Tax': true.obs,
@@ -57,6 +54,7 @@ class AddPurchaseController extends GetxController {
       "Installment Start Date": true.obs,
     }
   };
+
   //-----------Add Purchase Drawer Key----------//
 
   //-----------Api Repos------------//
@@ -98,7 +96,6 @@ class AddPurchaseController extends GetxController {
   bool isEditMode = false;
   Purchase? editPurchaseValue;
   Future<void> checkIfEditMode(bool mode) async {
-    /*
     if (mode) {
       // If in edit mode, try to get the value associated with the key
       var argumentValue = Get.arguments?["editPurchaseValue"];
@@ -107,50 +104,36 @@ class AddPurchaseController extends GetxController {
       if (argumentValue != null && argumentValue is Purchase) {
         editPurchaseValue = argumentValue;
 
-        invoiceNoController.text = editPurchaseValue?.invoice ?? '';
-
-        var purchaseDate =
-            DateTime.parse(editPurchaseValue?.purchaseDate ?? '');
-        dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
-
+        //Change Party Data based
         selectedParty(
           partiesRepo.partiesList.firstWhere(
               (element) => element.id == editPurchaseValue?.partyId),
         );
         partyListController.text = editPurchaseValue?.party?.name ?? '';
 
-        //Selected Warehouse
+        // Set Basic Info
+        invoiceNoController.text = editPurchaseValue?.invoice ?? '';
+        var purchaseDate =
+            DateTime.parse(editPurchaseValue?.purchaseDate ?? '');
+        dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
         selectedWarehouse(
-          editPurchaseValue?.warehouseId != null
-              ? warehouseRepo.warehouseList.firstWhere(
-                  (element) => element.id == editPurchaseValue?.warehouseId)
-              : null,
+          warehouseRepo.warehouseList.firstWhere(
+            (element) => element.id == editPurchaseValue?.warehouseId,
+          ),
         );
 
-        totalAmount(editPurchaseValue?.totalAmount?.toDouble());
+        //purchase Amounts
+        totalAmount = editPurchaseValue?.totalAmount ?? 0;
+        paidAmount = editPurchaseValue?.paidAmount ?? 0;
         receivedAmountController.text =
             (editPurchaseValue?.paidAmount ?? 0).toString();
-        paidAmount(editPurchaseValue?.paidAmount?.toDouble());
-
-        print(paidAmount);
-
+        dueAmount = editPurchaseValue?.dueAmount ?? 0;
         isReceived(
-            editPurchaseValue?.paidAmount == editPurchaseValue?.totalAmount);
-
-        dueAmount(editPurchaseValue?.dueAmount?.toDouble());
+          editPurchaseValue?.paidAmount == editPurchaseValue?.totalAmount,
+        );
 
         //Retrive Added Items
         for (var purchase in editPurchaseValue!.purchaseDetails!) {
-          //Getting the selected product's unit
-          Unit? unitData = purchase.product?.unitId != null
-              ? unitRepo.units.firstWhere(
-                  (element) => element.id == purchase.product!.unitId!)
-              : null;
-
-          product.Unit? foundUnit = unitData != null
-              ? product.Unit(id: unitData.id, name: unitData.name)
-              : null;
-
           //Adding Product to list
           purchaseRepo.items.add(
             PurchaseItem(
@@ -160,25 +143,45 @@ class AddPurchaseController extends GetxController {
               freeQuantity: "${purchase.freeQuantity}",
               purchasePrice: "${purchase.purchasePrice}",
               salePrice: "${purchase.salePrice}",
-              wholesalePrice: "${purchase.wholesalePrice}",
-              dealerPrice: "${purchase.dealerPrice}",
+
+              //TODO:Need to fix this after api update
+              wholesalePrice: "0", //"${sale}",
+              dealerPrice: "0", //"${sale.dealerPrice}",
               serialNo: purchase.serialNo,
-              discountInPercent: purchase.product?.discountPercent,
-              unit: foundUnit,
+              discountInPercent: null,
+              unit: null,
             ),
           );
         }
 
-        discountInCashController.text =
-            (editPurchaseValue?.discount ?? 0).toString();
+        //Discount & VAT
         discountInPercentController.text =
             (editPurchaseValue?.discountPercent ?? 0).toString();
-        handleDiscountField(
-          subTotalAmount: calculateSubtotalAmount(),
-          isPercent: false,
+        discountInCashController.text =
+            (editPurchaseValue?.discount ?? 0).toString();
+
+        vatInPercentController.text =
+            (editPurchaseValue?.vatPercent ?? 0).toString();
+        vatInCashController.text =
+            (editPurchaseValue?.vatAmount ?? 0).toString();
+        handleUpdatingValues(
+          receivedAmount: editPurchaseValue?.paidAmount?.toString() ?? "0",
+          isPercentDiscount: true,
+          isPercentTax: true,
         );
+
+        //Payment Type Fields
+        selectedPaymentType(
+          paymentTypeRepo.paymentTypes.firstWhere(
+            (element) => element.id == editPurchaseValue?.paymentTypeId,
+          ),
+        );
+
+        /* switch (selectedPaymentType) {
+          //Loan Sale
+        } */
       }
-    } */
+    }
   }
   //-----------Purchase Editing Functions----------//
 
@@ -340,9 +343,9 @@ class AddPurchaseController extends GetxController {
   //-----Calculate Subtotal-----//
   num calculateSubtotalAmount() {
     num _subtotalAmount = selectedProducts.fold(0, (previousValue, element) {
-      num _salePrice = num.tryParse(element.salePrice) ?? 0;
+      num _purchasePrice = num.tryParse(element.purchasePrice) ?? 0;
       int _quantity = int.tryParse(element.quantity) ?? 0;
-      return previousValue + (_salePrice * _quantity);
+      return previousValue + (_purchasePrice * _quantity);
     });
     subtotalAmount = _subtotalAmount;
     return _subtotalAmount;
@@ -591,7 +594,6 @@ class AddPurchaseController extends GetxController {
 
     //Get The added item list
     selectedProducts(purchaseRepo.items);
-
     checkIfEditMode(isEditMode).then((value) => update());
 
     super.onInit();
