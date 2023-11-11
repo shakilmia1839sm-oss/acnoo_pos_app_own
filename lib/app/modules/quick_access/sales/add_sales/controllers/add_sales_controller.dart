@@ -259,6 +259,17 @@ class AddSalesController extends GetxController {
   final TextEditingController installmentStartDate = TextEditingController();
   //------Loan Payment Info------//
 
+  void clearIfZero(TextEditingController targetController) {
+    num? _value = num.tryParse(targetController.text);
+    if (_value != null) {
+      if (_value <= 0) {
+        targetController.clear();
+        return;
+      }
+    }
+    return;
+  }
+
   //-------------Add Sales Form Field Controlelrs--------------//
 
   //Drawer Settings

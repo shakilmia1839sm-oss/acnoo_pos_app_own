@@ -1115,6 +1115,10 @@ class AddSalesView extends StatelessWidget {
                                                                   chipColor:
                                                                       AcnooAppColors
                                                                           .k05,
+                                                                  onTap: () => controller
+                                                                      .clearIfZero(
+                                                                          controller
+                                                                              .discountInPercentController),
                                                                   onChanged:
                                                                       (value) {
                                                                     controller
@@ -1164,6 +1168,10 @@ class AddSalesView extends StatelessWidget {
                                                                     controller
                                                                         .update();
                                                                   },
+                                                                  onTap: () => controller
+                                                                      .clearIfZero(
+                                                                          controller
+                                                                              .discountInCashController),
                                                                   height: 35,
                                                                   chipUnit:
                                                                       '\$',
@@ -1229,6 +1237,10 @@ class AddSalesView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
+                                                              onTap: () => controller
+                                                                  .clearIfZero(
+                                                                      controller
+                                                                          .vatInPercentController),
                                                             ),
                                                             RSizedBox(
                                                                 width: 10),
@@ -1260,6 +1272,10 @@ class AddSalesView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
+                                                              onTap: () => controller
+                                                                  .clearIfZero(
+                                                                      controller
+                                                                          .vatInCashController),
                                                             ),
                                                           ],
                                                         ),
@@ -1629,6 +1645,7 @@ class AddSalesView extends StatelessWidget {
                                               ),
                                               Row(
                                                 children: [
+                                                  //Interest In Percent
                                                   AcnooDiscountChip(
                                                     chipController: controller
                                                         .interestInPercentController,
@@ -1643,8 +1660,13 @@ class AddSalesView extends StatelessWidget {
                                                       );
                                                       controller.update();
                                                     },
+                                                    onTap: () => controller
+                                                        .clearIfZero(controller
+                                                            .interestInPercentController),
                                                   ),
                                                   RSizedBox(width: 12),
+
+                                                  //Interest In Cash
                                                   AcnooDiscountChip(
                                                     chipController: controller
                                                         .interestInCashController,
@@ -1658,9 +1680,10 @@ class AddSalesView extends StatelessWidget {
                                                             .dueAmount,
                                                       );
                                                       controller.update();
-                                                      print(controller
-                                                          .totalLoanAmount);
                                                     },
+                                                    onTap: () => controller
+                                                        .clearIfZero(controller
+                                                            .interestInCashController),
                                                   ),
                                                 ],
                                               ),
@@ -1751,6 +1774,8 @@ class AddSalesView extends StatelessWidget {
                                                       ),
                                                     ),
                                                     RSizedBox(height: 8),
+
+                                                    //Installment Count
                                                     AcnooDiscountChip(
                                                       chipController: controller
                                                           .numberOfInstallmentController,
@@ -1766,6 +1791,9 @@ class AddSalesView extends StatelessWidget {
                                                         );
                                                         controller.update();
                                                       },
+                                                      onTap: () => controller
+                                                          .clearIfZero(controller
+                                                              .numberOfInstallmentController),
                                                     ),
                                                   ],
                                                 ),
@@ -1795,6 +1823,8 @@ class AddSalesView extends StatelessWidget {
                                                   ),
                                                 ),
                                                 RSizedBox(height: 8),
+
+                                                //Installment Amount
                                                 AcnooDiscountChip(
                                                   chipController: controller
                                                       .installmentAmountController,
@@ -1811,6 +1841,9 @@ class AddSalesView extends StatelessWidget {
                                                     );
                                                     controller.update();
                                                   },
+                                                  onTap: () => controller
+                                                      .clearIfZero(controller
+                                                          .installmentAmountController),
                                                 ),
                                               ],
                                             ),
