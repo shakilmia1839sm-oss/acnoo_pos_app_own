@@ -1237,7 +1237,7 @@ class AddSalesView extends StatelessWidget {
                                                               .spaceBetween,
                                                       children: [
                                                         Text(
-                                                          'Tax',
+                                                          'VAT',
                                                           style: AcnooTextStyle
                                                               .kSubtitleText
                                                               .copyWith(
