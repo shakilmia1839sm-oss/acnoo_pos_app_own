@@ -334,11 +334,12 @@ class AddPurchaseView extends StatelessWidget {
                                 //Party List
                                 SearchField<Party>(
                                   controller: controller.partyListController,
+                                  inputType: TextInputType.name,
                                   searchInputDecoration: InputDecoration(
                                     labelText: 'Parties*',
                                     hintText: 'Select Parties',
                                   ),
-                                  enabled: !controller.isEditMode,
+                                  // enabled: !controller.isEditMode,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
                                       return "Please select a party";
@@ -365,41 +366,25 @@ class AddPurchaseView extends StatelessWidget {
                                             color: AcnooAppColors.k02,
                                           ),
                                         ),
-                                        InkWell(
-                                          onTap: () async {
-                                            FocusScope.of(context).unfocus();
-                                            controller.selectedParty(null);
-                                            controller.partyListController
-                                                .clear();
-                                            await Get.toNamed('/parties-list')!
-                                                .then(
-                                              (value) {
-                                                controller.getSupplierList();
-                                                controller.update();
-                                              },
-                                            );
-                                          },
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.add_circle,
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              Icons.add_circle,
+                                              color: AcnooAppColors.kPrimary,
+                                              size: 20.sp,
+                                            ),
+                                            RSizedBox(width: 4),
+                                            Text(
+                                              'Add New',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 15.sp,
+                                                fontWeight: FontWeight.w500,
                                                 color: AcnooAppColors.kPrimary,
-                                                size: 20.sp,
                                               ),
-                                              RSizedBox(width: 4),
-                                              Text(
-                                                'Add New',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 15.sp,
-                                                  fontWeight: FontWeight.w500,
-                                                  color:
-                                                      AcnooAppColors.kPrimary,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
+                                            ),
+                                          ],
                                         )
                                       ],
                                     ),
@@ -435,36 +420,37 @@ class AddPurchaseView extends StatelessWidget {
                                                     .clear();
                                                 await Get.toNamed(
                                                         '/parties-list')!
-                                                    .then(
-                                                  (value) {
-                                                    controller
-                                                        .getSupplierList();
-                                                    controller.update();
-                                                  },
-                                                );
+                                                    .then((value) {
+                                                  controller.getSupplierList();
+                                                  controller.update();
+                                                });
                                               },
-                                              child: Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.add_circle,
-                                                    color:
-                                                        AcnooAppColors.kPrimary,
-                                                    size: 20.sp,
-                                                  ),
-                                                  RSizedBox(width: 4),
-                                                  Text(
-                                                    'Add New',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 15.sp,
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                              child: Padding(
+                                                padding: REdgeInsets.fromLTRB(
+                                                    8, 12, 0, 12),
+                                                child: Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons.add_circle,
                                                       color: AcnooAppColors
                                                           .kPrimary,
+                                                      size: 20.sp,
                                                     ),
-                                                  ),
-                                                ],
+                                                    RSizedBox(width: 4),
+                                                    Text(
+                                                      'Add New',
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 15.sp,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color: AcnooAppColors
+                                                            .kPrimary,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                             )
                                           ],
@@ -565,7 +551,9 @@ class AddPurchaseView extends StatelessWidget {
                                         )
                                         .toList(),
                                   ],
+
                                   onSuggestionTap: (selected) {
+                                    FocusScope.of(context).unfocus();
                                     controller.selectedParty(selected.item);
                                   },
                                 ),
