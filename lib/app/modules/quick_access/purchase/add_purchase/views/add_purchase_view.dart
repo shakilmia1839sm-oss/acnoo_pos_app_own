@@ -838,13 +838,29 @@ class AddPurchaseView extends StatelessWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Obx(() => Text(
-                                          'Total Disc: ${controller.discountAmount.value}',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            color: AcnooAppColors.k03,
-                                          ),
-                                        )),
+                                    //Total Discount Amount
+                                    Obx(
+                                      () => Text.rich(
+                                        TextSpan(
+                                          text: 'Total Disc: ',
+                                          children: [
+                                            TextSpan(
+                                              text:
+                                                  '\$${controller.discountAmount.value}',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ),
+                                    ),
 
                                     //!This will be added to the next version of the app(Tax Feature)
                                     // Text(
@@ -861,15 +877,46 @@ class AddPurchaseView extends StatelessWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      'Total Qty: ${controller.calculateTotalQty()}',
-                                      style: AcnooTextStyle.kSubtitleText
-                                          .copyWith(color: AcnooAppColors.k03),
+                                    //Total Qty
+                                    Text.rich(
+                                      TextSpan(
+                                        text: 'Total Qty: ',
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                '${controller.calculateTotalQty()}',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          )
+                                        ],
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ),
                                     ),
-                                    Text(
-                                      'Subtotal: \$${controller.calculateSubtotalAmount()}',
-                                      style: AcnooTextStyle.kSubtitleText
-                                          .copyWith(color: AcnooAppColors.k03),
+
+                                    //Subtotal Amount
+                                    Text.rich(
+                                      TextSpan(
+                                        text: 'Subtotal: ',
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                '\$${controller.calculateSubtotalAmount()}',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          )
+                                        ],
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          color: AcnooAppColors.k03,
+                                        ),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -1105,7 +1152,7 @@ class AddPurchaseView extends StatelessWidget {
                                                         .spaceBetween,
                                                 children: [
                                                   Text(
-                                                    'Tax',
+                                                    'VAT',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
