@@ -21,6 +21,8 @@ class _SalesRepository {
   Future<String> _getJWT() async => await _box.read('jwt');
 
   SalesListModel? salesList;
+
+  List<SaleData> saleList = <SaleData>[];
   dio.Dio dioClient = dio.Dio();
 
   Future<bool> getSalesData() async {

@@ -27,6 +27,9 @@ class AcnooAppApi {
   final String installmentType = "/installment-type";
   final String paymentType = "/payment-type";
 
+  //Due List
+  final String dueList = '/due-list';
+
   //Purchase
   final String purchase = "/purchase";
 

@@ -254,6 +254,7 @@ class SalesListView extends StatelessWidget {
                                     onLoadMore: () async {
                                       return false;
                                     },
+                                    delegate: _CustomLoadMoreDelegate(),
                                     child: ListView.builder(
                                       addAutomaticKeepAlives: false,
                                       padding: REdgeInsets.only(
@@ -362,5 +363,26 @@ class SalesListView extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _CustomLoadMoreDelegate extends LoadMoreDelegate {
+  @override
+  Widget buildChild(LoadMoreStatus status,
+      {LoadMoreTextBuilder builder = DefaultLoadMoreTextBuilder.english}) {
+    switch (status) {
+      case LoadMoreStatus.loading:
+        return CircularProgressIndicator();
+
+      case LoadMoreStatus.nomore:
+        return Text("No More Data");
+
+      case LoadMoreStatus.fail:
+        return Icon(Icons.error_outline);
+
+      default:
+        break;
+    }
+    return SizedBox();
   }
 }
