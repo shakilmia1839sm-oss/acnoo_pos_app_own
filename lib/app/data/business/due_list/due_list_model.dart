@@ -47,11 +47,11 @@ class DueData {
   int? vatAmount;
   int? grandTotal;
   int? paidAmount;
-  int? dueAmount;
+  double? dueAmount;
   int? interestRate;
   int? interestAmount;
-  int? payableDueAmount;
-  int? dueInstallmentAmount;
+  double? payableDueAmount;
+  double? dueInstallmentAmount;
   int? paymentTypeId;
   dynamic bankId;
   dynamic transactionid;
@@ -72,6 +72,7 @@ class DueData {
   String? updatedAt;
   dynamic deletedAt;
   int? laravelThroughKey;
+  int? totalPaid;
   Party? party;
 
   DueData(
@@ -113,6 +114,7 @@ class DueData {
       this.updatedAt,
       this.deletedAt,
       this.laravelThroughKey,
+      this.totalPaid,
       this.party});
 
   DueData.fromJson(Map<String, dynamic> json) {
@@ -156,7 +158,7 @@ class DueData {
       paidAmount = (json["paid_amount"] as num).toInt();
     }
     if (json["due_amount"] is num) {
-      dueAmount = (json["due_amount"] as num).toInt();
+      dueAmount = (json["due_amount"] as num).toDouble();
     }
     if (json["interest_rate"] is num) {
       interestRate = (json["interest_rate"] as num).toInt();
@@ -165,10 +167,10 @@ class DueData {
       interestAmount = (json["interest_amount"] as num).toInt();
     }
     if (json["payable_due_amount"] is num) {
-      payableDueAmount = (json["payable_due_amount"] as num).toInt();
+      payableDueAmount = (json["payable_due_amount"] as num).toDouble();
     }
     if (json["due_installment_amount"] is num) {
-      dueInstallmentAmount = (json["due_installment_amount"] as num).toInt();
+      dueInstallmentAmount = (json["due_installment_amount"] as num).toDouble();
     }
     if (json["payment_type_id"] is num) {
       paymentTypeId = (json["payment_type_id"] as num).toInt();
@@ -215,6 +217,9 @@ class DueData {
     deletedAt = json["deleted_at"];
     if (json["laravel_through_key"] is num) {
       laravelThroughKey = (json["laravel_through_key"] as num).toInt();
+    }
+    if (json["total-paid"] is num) {
+      totalPaid = (json["total-paid"] as num).toInt();
     }
     if (json["party"] is Map) {
       party = json["party"] == null ? null : Party.fromJson(json["party"]);
@@ -263,6 +268,7 @@ class DueData {
     _data["updated_at"] = updatedAt;
     _data["deleted_at"] = deletedAt;
     _data["laravel_through_key"] = laravelThroughKey;
+    _data["total-paid"] = totalPaid;
     if (party != null) {
       _data["party"] = party?.toJson();
     }
@@ -280,8 +286,8 @@ class Party {
   dynamic address;
   int? balance;
   int? creditLimit;
-  dynamic balanceInfo;
-  dynamic date;
+  BalanceInfo? balanceInfo;
+  String? date;
   dynamic image;
   String? nidPassportImage;
   dynamic reference;
@@ -338,8 +344,14 @@ class Party {
     if (json["credit_limit"] is num) {
       creditLimit = (json["credit_limit"] as num).toInt();
     }
-    balanceInfo = json["balance_info"];
-    date = json["date"];
+    if (json["balance_info"] is Map) {
+      balanceInfo = json["balance_info"] == null
+          ? null
+          : BalanceInfo.fromJson(json["balance_info"]);
+    }
+    if (json["date"] is String) {
+      date = json["date"];
+    }
     image = json["image"];
     if (json["nid_passport_image"] is String) {
       nidPassportImage = json["nid_passport_image"];
@@ -376,7 +388,9 @@ class Party {
     _data["address"] = address;
     _data["balance"] = balance;
     _data["credit_limit"] = creditLimit;
-    _data["balance_info"] = balanceInfo;
+    if (balanceInfo != null) {
+      _data["balance_info"] = balanceInfo?.toJson();
+    }
     _data["date"] = date;
     _data["image"] = image;
     _data["nid_passport_image"] = nidPassportImage;
@@ -387,6 +401,29 @@ class Party {
     _data["total-amount"] = totalAmount;
     _data["total-paid"] = totalPaid;
     _data["total-due"] = totalDue;
+    return _data;
+  }
+}
+
+class BalanceInfo {
+  String? openingBalance;
+  String? openingBalanceType;
+
+  BalanceInfo({this.openingBalance, this.openingBalanceType});
+
+  BalanceInfo.fromJson(Map<String, dynamic> json) {
+    if (json["opening_balance"] is String) {
+      openingBalance = json["opening_balance"];
+    }
+    if (json["opening_balance_type"] is String) {
+      openingBalanceType = json["opening_balance_type"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["opening_balance"] = openingBalance;
+    _data["opening_balance_type"] = openingBalanceType;
     return _data;
   }
 }

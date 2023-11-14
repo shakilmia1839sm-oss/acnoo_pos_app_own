@@ -230,7 +230,7 @@ class DueCollectionView extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          '\$${controller.partyDueData.fold(0, (previousValue, element) => previousValue + (element.payableDueAmount ?? 0))}',
+                                          '\$${controller.partyDueData.fold<num>(0, (previousValue, element) => previousValue + (element.payableDueAmount ?? 0))}',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             color: switch (controller

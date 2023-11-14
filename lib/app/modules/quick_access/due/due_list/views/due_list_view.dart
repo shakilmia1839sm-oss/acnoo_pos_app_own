@@ -195,7 +195,7 @@ class DueListView extends StatelessWidget {
                                   customerName: transactionInfo.party?.name,
                                   transactionID: transactionInfo.invoice ?? '',
                                   totalAmount: transactionInfo.grandTotal ?? 0,
-                                  paidAmount: transactionInfo.paidAmount ?? 0,
+                                  paidAmount: transactionInfo.totalPaid ?? 0,
                                   dueAmount:
                                       transactionInfo.payableDueAmount ?? 0,
                                   dateTime: DateTime.tryParse(
