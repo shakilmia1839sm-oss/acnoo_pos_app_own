@@ -194,9 +194,10 @@ class DueListView extends StatelessWidget {
                                 child: TransactionInfoWidget(
                                   customerName: transactionInfo.party?.name,
                                   transactionID: transactionInfo.invoice ?? '',
-                                  totalAmount: transactionInfo.totalAmount ?? 0,
+                                  totalAmount: transactionInfo.grandTotal ?? 0,
                                   paidAmount: transactionInfo.paidAmount ?? 0,
-                                  dueAmount: transactionInfo.dueAmount ?? 0,
+                                  dueAmount:
+                                      transactionInfo.payableDueAmount ?? 0,
                                   dateTime: DateTime.tryParse(
                                       transactionInfo.saleDate!),
                                   status: "Due",
@@ -204,9 +205,17 @@ class DueListView extends StatelessWidget {
                                   paidInstallment: 5,
                                   customOptions: ["Collect"],
                                   customAction: (value) async =>
-                                      await Get.toNamed('/due-collection')
-                                          ?.then(
-                                    (value) => controller.update(),
+                                      await Get.toNamed('/due-collection',
+                                          arguments: {
+                                        'singleCollect': true,
+                                        'dueData': transactionInfo,
+                                      })?.then(
+                                    (value) {
+                                      controller.handleGroupingParties();
+                                      controller
+                                          .handleCalculate(controller.tabIndex);
+                                      controller.update();
+                                    },
                                   ),
                                 ),
                               );

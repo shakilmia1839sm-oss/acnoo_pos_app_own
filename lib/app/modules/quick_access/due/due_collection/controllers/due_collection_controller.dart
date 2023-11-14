@@ -1,7 +1,10 @@
 import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_model.dart';
+import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
+import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/parties/parties_model.dart' as partyModel;
@@ -13,10 +16,14 @@ import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 
 class DueCollectionController extends GetxController {
   GlobalKey<FormFieldState> invoiceDropdownKey = GlobalKey<FormFieldState>();
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   //---------Api Repos----------//
   final partiesRepo = PartiesRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   final dueListRepo = DueListRepoSingleton.instance;
+  final userInfoRepo = UserInfoRepoSingleton.instance;
+  final saleRepo = SalesRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
   Future<void> getApiData() async {
@@ -36,6 +43,27 @@ class DueCollectionController extends GetxController {
   //------------TextFormField Controller------------//
 
   //-----------Selected Data-----------//
+
+  //Get Single Due data from Due List
+  bool singleCollect = false;
+  void handleSingleCollect() {
+    singleCollect = Get.arguments?['singleCollect'] ?? false;
+
+    if (!singleCollect) return;
+    var _data = Get.arguments?['dueData'];
+    if (_data != null && _data is DueData) {
+      partyListController.text = _data.party?.name ?? '';
+
+      final _party = partiesRepo.partiesList
+          .firstWhere((element) => element.id == _data.partyId);
+
+      getPartyDue(_party);
+      invoiceDueAmount(_data.payableDueAmount);
+      dueAmount(_data.payableDueAmount);
+      dueData(_data);
+    }
+  }
+
   //Due Data
   Rx<DueData?> dueData = Rx<DueData?>(null);
 
@@ -89,14 +117,65 @@ class DueCollectionController extends GetxController {
   }
   //-------Party Due Data--------//
 
+  //-------Handle Due Collection--------//
+  Future<void> handleDueCollect({
+    Widget? loadingWidget,
+    Widget? statusWidget,
+  }) async {
+    bool hasConnection = await InternetConnectionChecker().hasConnection;
+
+    //Check If internet is available
+    if (!hasConnection) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: "No internet connection",
+      );
+      return;
+    }
+
+    Get.showOverlay(
+      asyncFunction: () async {
+        Map<String, dynamic>? result = await dueListRepo.collectDue(
+          saleID: dueData.value!.id!,
+          userID: userInfoRepo.userInfo!.id!,
+          paidAmount: num.tryParse(paidAmountController.text) ?? 0,
+          collectDate: dateController.text,
+          paymentTypeID: selectedPaymentType.value!.id,
+        );
+
+        if (result != null) {
+          int statusCode = result["statusCode"];
+
+          if (statusCode != 201) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result["message"],
+            );
+          } else {
+            await dueListRepo.updateDueList();
+            await saleRepo.updateSalesList();
+            await partiesRepo.updatePartiesList();
+            Get.dialog(
+              statusWidget!,
+              barrierDismissible: false,
+            );
+          }
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
+  }
+
   @override
   void onInit() async {
-    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
 
     await getApiData().then((value) {
       getDuePartyList();
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
+
+      handleSingleCollect();
       update();
     });
 

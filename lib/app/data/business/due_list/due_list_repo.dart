@@ -55,6 +55,48 @@ class _DueListRepository {
       return null;
     }
   }
+
+  Future<Map<String, dynamic>?> collectDue({
+    required int saleID,
+    required int userID,
+    required num paidAmount,
+    required String collectDate,
+    required int paymentTypeID,
+    String? note,
+  }) async {
+    String _token = await _getJWT();
+    print('wyetuywegyhwghdgb');
+    final Map<String, dynamic> _dueData = {
+      "sale_id": "$saleID",
+      "user_id": "$userID",
+      "amount": "$paidAmount",
+      "collect_date": "$collectDate",
+      "payment_type_id": "$paymentTypeID",
+      "note": "$note",
+    };
+
+    try {
+      http.Response response = await http.post(
+        Uri.parse(_apiConf.baseUrl + _apiConf.dueCollect),
+        headers: {
+          "Authorization": "Bearer $_token",
+          "Accept": "application/json",
+        },
+        body: _dueData,
+      );
+      print('Due status${response.statusCode}');
+      print(response.body);
+      return {
+        "statusCode": response.statusCode,
+        "message": response.body,
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
+    }
+  }
 }
 
 class DueListRepoSingleton {

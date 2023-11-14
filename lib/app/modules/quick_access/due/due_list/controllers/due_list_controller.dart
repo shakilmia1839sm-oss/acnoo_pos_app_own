@@ -69,8 +69,8 @@ class DueListController extends GetxController
   int tabIndex = 0;
 
   num totalDueAmount = 0;
-  void handleCalculate() {
-    var _currentList = groupedDueList[partyRoles[tabIndex]];
+  void handleCalculate(int index) {
+    var _currentList = groupedDueList[partyRoles[index]];
 
     num _dueAmount = _currentList?.fold(
             0,
@@ -90,13 +90,13 @@ class DueListController extends GetxController
       vsync: this,
     )..addListener(() {
         tabIndex = tabController.index;
-        handleCalculate();
+        handleCalculate(tabIndex);
         update();
       });
 
     await getSalesData().then((value) {
       handleGroupingParties();
-      handleCalculate();
+      handleCalculate(tabIndex);
 
       update();
     });
