@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/data/business/due_list/due_list_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -38,6 +39,7 @@ class AddSalesController extends GetxController {
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  final dueListRepo = DueListRepoSingleton.instance;
   //-----------Api Repos------------//
 
   //--------Get API Data---------//
@@ -752,6 +754,7 @@ class AddSalesController extends GetxController {
             salesRepo.updateSalesList();
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
+            dueListRepo.updateDueList();
             Get.dialog(
               statusWidget,
               barrierDismissible: false,
@@ -897,6 +900,7 @@ class AddSalesController extends GetxController {
             salesRepo.updateSalesList();
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
+            dueListRepo.updateDueList();
             Get.dialog(
               statusWidget,
               barrierDismissible: false,
