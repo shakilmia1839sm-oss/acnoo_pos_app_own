@@ -758,11 +758,30 @@ class DueCollectionView extends StatelessWidget {
                                     'Bank',
                             child: Padding(
                               padding: REdgeInsets.fromLTRB(24, 24, 24, 12),
-                              child: TextFormField(
+                              child: DropdownButtonFormField2(
+                                buttonStyleData: ButtonStyleData(width: 0),
+                                iconStyleData: IconStyleData(
+                                    icon: Icon(FeatherIcons.chevronDown)),
+                                dropdownStyleData:
+                                    DropdownStyleData(maxHeight: 250),
                                 decoration: InputDecoration(
-                                  labelText: 'Bank Name',
-                                  hintText: 'Enter Bank Name',
+                                  labelText: 'Bank',
+                                  hintText: 'Select Bank',
                                 ),
+                                items: controller.bankRepo.bankList
+                                    .map(
+                                      (e) => DropdownMenuItem(
+                                          child: Text(e.name), value: e.id),
+                                    )
+                                    .toList(),
+                                onChanged: (value) =>
+                                    controller.selectedBankID = value,
+                                validator: (value) {
+                                  if (value == null || value.isNegative) {
+                                    return 'Please Select Bank Account';
+                                  }
+                                  return null;
+                                },
                               ),
                             ),
                           ),

@@ -10,6 +10,7 @@ import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 
@@ -23,11 +24,14 @@ class DueCollectionController extends GetxController {
   final dueListRepo = DueListRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final saleRepo = SalesRepoSingleton.instance;
+  final bankRepo = BanksRepoSingleton.instance;
 
   RxBool isLoading = false.obs;
   Future<void> getApiData() async {
     isLoading(true);
-    bool _completed = await paymentTypeRepo.getPaymentTypes();
+    bool _completed =
+        await paymentTypeRepo.getPaymentTypes() && await bankRepo.getBankList();
+
     isLoading(!_completed);
   }
   //---------Api Repos----------//
@@ -38,6 +42,8 @@ class DueCollectionController extends GetxController {
   late final TextEditingController partyListController =
       TextEditingController();
   late final TextEditingController paidAmountController =
+      TextEditingController();
+  late final TextEditingController descriptionController =
       TextEditingController();
   //------------TextFormField Controller------------//
 
@@ -71,6 +77,8 @@ class DueCollectionController extends GetxController {
 
   //Selected Payment Type
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
+
+  int? selectedBankID;
 
   RxNum invoiceDueAmount = RxNum(0);
   RxNum dueAmount = RxNum(0);
@@ -140,6 +148,8 @@ class DueCollectionController extends GetxController {
           paidAmount: num.tryParse(paidAmountController.text) ?? 0,
           collectDate: dateController.text,
           paymentTypeID: selectedPaymentType.value!.id,
+          bankID: selectedBankID,
+          note: descriptionController.text,
         );
 
         if (result != null) {

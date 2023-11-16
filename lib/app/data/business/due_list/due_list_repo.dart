@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio;
 
 import '../../../../services/api_services/api_const.dart';
 import 'due_list_model.dart';
@@ -13,6 +14,8 @@ class _DueListRepository {
   DueListModel? dueListModel;
 
   Future<String> _getJWT() async => await _box.read('jwt');
+
+  dio.Dio dioClient = dio.Dio();
 
   Future<void> updateDueList() async {
     dueListModel = await _fetchDueData();
@@ -62,35 +65,40 @@ class _DueListRepository {
     required num paidAmount,
     required String collectDate,
     required int paymentTypeID,
+
+    //Bank Payment
+    int? bankID,
     String? note,
   }) async {
     String _token = await _getJWT();
-    print('wyetuywegyhwghdgb');
     final Map<String, dynamic> _dueData = {
-      "sale_id": "$saleID",
-      "user_id": "$userID",
-      "amount": "$paidAmount",
-      "collect_date": "$collectDate",
-      "payment_type_id": "$paymentTypeID",
-      "note": "$note",
+      "sale_id": saleID,
+      "user_id": userID,
+      "amount": paidAmount,
+      "collect_date": collectDate,
+      "payment_type_id": paymentTypeID,
+      "bank_id": bankID,
+      "note": note,
     };
 
     try {
-      http.Response response = await http.post(
-        Uri.parse(_apiConf.baseUrl + _apiConf.dueCollect),
-        headers: {
-          "Authorization": "Bearer $_token",
-          "Accept": "application/json",
-        },
-        body: _dueData,
+      dio.Response response = await dioClient.post(
+        _apiConf.baseUrl + _apiConf.dueCollect,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $_token",
+            "Accept": "application/json",
+          },
+        ),
+        data: _dueData,
       );
       print('Due status${response.statusCode}');
-      print(response.body);
+      print(response.data);
       return {
         "statusCode": response.statusCode,
-        "message": response.body,
+        "message": response.data,
       };
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       return {
         "statusCode": -1,
         "message": e.message,
