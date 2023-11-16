@@ -29,7 +29,7 @@ class AddItemsView extends StatelessWidget {
         child: Scaffold(
           key: controller.scaffoldKey,
           appBar: AppBar(
-            title: Text('Add Items'),
+            title: Text(controller.isEditMode ? 'Edit Items' : 'Add Items'),
             actions: [
               IconButton(
                 onPressed: () =>
