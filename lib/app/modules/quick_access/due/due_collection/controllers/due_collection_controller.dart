@@ -1,18 +1,17 @@
-import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_model.dart';
-import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
-import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../data/business/parties/parties_model.dart' as partyModel;
-
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
+import '../../../../../data/business/parties/parties_model.dart' as partyModel;
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
+import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 
 class DueCollectionController extends GetxController {
   GlobalKey<FormFieldState> invoiceDropdownKey = GlobalKey<FormFieldState>();
