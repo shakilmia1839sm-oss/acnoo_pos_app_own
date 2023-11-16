@@ -30,48 +30,52 @@ class DueCollectionView extends StatelessWidget {
           appBar: AppBar(title: Text('Due Collection')),
 
           //Action Button
-          bottomNavigationBar: Container(
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            color: AcnooAppColors.kWhite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => Get.back(),
-                    style: AcnooButtonStyle.kTertiaryButton,
-                    child: Text('Cancel'),
+          bottomNavigationBar: Visibility(
+            visible: !controller.isLoading.value,
+            child: Container(
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              color: AcnooAppColors.kWhite,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Get.back(),
+                      style: AcnooButtonStyle.kTertiaryButton,
+                      child: Text('Cancel'),
+                    ),
                   ),
-                ),
-                RSizedBox.horizontal(20),
-                Expanded(
-                  child: TextButton(
-                    onPressed: () {
-                      if (controller.formKey.currentState!.validate()) {
-                        controller.handleDueCollect(
-                          statusWidget: StatusDialog(
-                            message: 'Due Collect Successfull',
-                            actions: [
-                              TextButton(
-                                onPressed: () => Get.back(closeOverlays: true),
-                                style: AcnooButtonStyle.kPrimaryTextButton,
-                                child: Text('Go Back'),
-                              ),
-                            ],
-                          ),
-                          loadingWidget: Center(
-                            child: LoadingAnimationWidget.inkDrop(
-                              color: AcnooAppColors.kPrimary,
-                              size: 50,
+                  RSizedBox.horizontal(20),
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () {
+                        if (controller.formKey.currentState!.validate()) {
+                          controller.handleDueCollect(
+                            statusWidget: StatusDialog(
+                              message: 'Due Collect Successfull',
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Get.back(closeOverlays: true),
+                                  style: AcnooButtonStyle.kPrimaryTextButton,
+                                  child: Text('Go Back'),
+                                ),
+                              ],
                             ),
-                          ),
-                        );
-                      }
-                    },
-                    style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text('Save'),
+                            loadingWidget: Center(
+                              child: LoadingAnimationWidget.inkDrop(
+                                color: AcnooAppColors.kPrimary,
+                                size: 50,
+                              ),
+                            ),
+                          );
+                        }
+                      },
+                      style: AcnooButtonStyle.kPrimaryTextButton,
+                      child: Text('Save'),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
 
