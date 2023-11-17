@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:path/path.dart' as path;
 
 class AcnooAppColors {
   static const k01 = Color(0xff567DF4);
@@ -157,5 +160,13 @@ class AcnooUtils {
     required num inputNumber,
   }) {
     return NumberFormat.decimalPattern(locale).format(inputNumber);
+  }
+
+  //Handle converting image to base64 string
+  Future<String> imageToBase64(File image) async {
+    List<int> imageBytes = await image.readAsBytes();
+    String base64Image = base64Encode(imageBytes);
+    String fileExtension = path.extension(image.path).split('.').join();
+    return "data:image/$fileExtension;base64," + base64Image;
   }
 }

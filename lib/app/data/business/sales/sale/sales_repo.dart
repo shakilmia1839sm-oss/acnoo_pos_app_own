@@ -59,6 +59,25 @@ class _SalesRepository {
     return _loading;
   }
 
+  Future<Map<String, dynamic>?> searchSalesList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+  }) async {
+    bool _loading = true;
+
+    var _data = await _fetchSalesList(
+      fromDate: fromDate,
+      toDate: toDate,
+      filter: filter,
+      searchQuery: searchQuery,
+    );
+    _loading = false;
+
+    return {"loading": _loading, "data": _data?.data?.sale?.data};
+  }
+
   Future<SalesListModel?> _fetchSalesList({
     String? fromDate,
     String? toDate,
