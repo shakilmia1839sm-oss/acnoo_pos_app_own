@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 
 class SalesListController extends GetxController
     with GetTickerProviderStateMixin {
   late TabController tabController;
+
+  RxList<SaleData> salesList = <SaleData>[].obs;
 
   final salesRepo = SalesRepoSingleton.instance;
 
@@ -30,12 +33,27 @@ class SalesListController extends GetxController
   ];
   Rx<String?> selectedFilterFrequency = Rx<String?>(null);
 
-  Future<void> handleFilter(String? value) async {
+  Future<void> handleFilter({
+    String? fromDate,
+    String? toDate,
+    String? searchString,
+    String? status,
+  }) async {
     isLoading(true);
-    bool _complete = await salesRepo.updateSalesList(
-      searchQuery: value,
+    Map<String, dynamic>? result = await salesRepo.searchSalesList(
+      fromDate: fromDate,
+      toDate: toDate,
+      searchQuery: searchString,
+      filter: status,
     );
-    isLoading(_complete);
+    if (result != null) {
+      salesList.clear();
+      bool _complete = result["loading"];
+      salesList(result["data"] ?? []);
+
+      isLoading(_complete);
+    }
+    update();
   }
 
   //Tab Title
@@ -76,6 +94,7 @@ class SalesListController extends GetxController
 
     await getSalesData().then(
       (value) {
+        salesList.value = salesRepo.salesList?.data?.sale?.data ?? [];
         handleTabController();
         update();
       },

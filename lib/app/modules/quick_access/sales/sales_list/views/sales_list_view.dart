@@ -80,8 +80,8 @@ class SalesListView extends StatelessWidget {
                             DateTime _toDate = DateTime.now();
 
                             controller.isLoading(true);
-                            await controller.salesRepo
-                                .updateSalesList(
+                            await controller
+                                .handleFilter(
                                     fromDate: DateFormat("dd/MM/yyyy")
                                         .format(_fromDate),
                                     toDate: DateFormat("dd/MM/yyyy")
@@ -99,8 +99,8 @@ class SalesListView extends StatelessWidget {
                             DateTime _toDate = DateTime.now();
 
                             controller.isLoading(true);
-                            await controller.salesRepo
-                                .updateSalesList(
+                            await controller
+                                .handleFilter(
                                     fromDate: DateFormat("dd/MM/yyyy")
                                         .format(_fromDate),
                                     toDate: DateFormat("dd/MM/yyyy")
@@ -118,8 +118,8 @@ class SalesListView extends StatelessWidget {
                             DateTime _toDate = DateTime.now();
 
                             controller.isLoading(true);
-                            await controller.salesRepo
-                                .updateSalesList(
+                            await controller
+                                .handleFilter(
                                     fromDate: DateFormat("dd/MM/yyyy")
                                         .format(_fromDate),
                                     toDate: DateFormat("dd/MM/yyyy")
@@ -137,8 +137,8 @@ class SalesListView extends StatelessWidget {
                             DateTime _toDate = DateTime.now();
 
                             controller.isLoading(true);
-                            await controller.salesRepo
-                                .updateSalesList(
+                            await controller
+                                .handleFilter(
                                     fromDate: DateFormat("dd/MM/yyyy")
                                         .format(_fromDate),
                                     toDate: DateFormat("dd/MM/yyyy")
@@ -162,17 +162,15 @@ class SalesListView extends StatelessWidget {
                             ),
                           ).then((value) async {
                             if (value != null) {
-                              DateTime _fromDate = value.start;
-                              DateTime _toDate = value.end;
-
+                              DateTime? _fromDate = value.start;
+                              DateTime? _toDate = value.end;
                               controller.isLoading(true);
-                              await controller.salesRepo
-                                  .updateSalesList(
-                                    fromDate: DateFormat("dd/MM/yyyy")
-                                        .format(_fromDate),
-                                    toDate: DateFormat("dd/MM/yyyy")
-                                        .format(_toDate),
-                                  )
+                              await controller
+                                  .handleFilter(
+                                      fromDate: DateFormat("dd/MM/yyyy")
+                                          .format(_fromDate),
+                                      toDate: DateFormat("dd/MM/yyyy")
+                                          .format(_toDate))
                                   .then((value) => controller.isLoading(false));
 
                               controller.update();
@@ -228,7 +226,7 @@ class SalesListView extends StatelessWidget {
                         hintText: 'Search here...',
                       ),
                       onChanged: (value) {
-                        controller.handleFilter(value).then(
+                        controller.handleFilter(searchString: value).then(
                               (value) => controller.update(),
                             );
                       },
@@ -244,10 +242,9 @@ class SalesListView extends StatelessWidget {
                         children: List.generate(
                           controller.tabTitle.length,
                           (tabIndex) {
-                            final salesList = controller
-                                .salesRepo.salesList?.data?.sale?.data;
+                            final salesList = controller.salesList;
 
-                            return (salesList?.isEmpty ?? true)
+                            return salesList.isEmpty
                                 ? AcnooEmptyScreen(
                                     yourMsg: 'No Sales Data Found')
                                 : LoadMore(
@@ -262,7 +259,7 @@ class SalesListView extends StatelessWidget {
                                       keyboardDismissBehavior:
                                           ScrollViewKeyboardDismissBehavior
                                               .onDrag,
-                                      itemCount: salesList?.length,
+                                      itemCount: salesList.length,
                                       itemBuilder: (context, index) {
                                         // controller.foundSale(
                                         //   controller.searchController.text.isEmpty
@@ -276,7 +273,7 @@ class SalesListView extends StatelessWidget {
                                         //                 .toLowerCase(),
                                         //           ),
                                         // );
-                                        final salesData = salesList?[index];
+                                        final salesData = salesList[index];
 
                                         return Visibility(
                                           child: Visibility(
@@ -286,37 +283,36 @@ class SalesListView extends StatelessWidget {
                                                 ? true
                                                 : controller.tabTitle[tabIndex]
                                                     .contains(
-                                                    salesData?.paidStatus ??
+                                                    salesData.paidStatus ??
                                                         'Paid',
                                                   ),
                                             child: Visibility(
                                               // visible: controller.foundSale.value,
                                               child: TransactionInfoWidget(
                                                 customerName:
-                                                    salesData?.party?.name,
+                                                    salesData.party?.name,
                                                 totalAmount: ((salesData
-                                                                ?.grandTotal ??
+                                                                .grandTotal ??
                                                             0) +
                                                         (salesData
-                                                                ?.interestAmount ??
+                                                                .interestAmount ??
                                                             0))
                                                     .toInt(),
-                                                paidAmount: salesData
-                                                    ?.paidAmount
+                                                paidAmount: salesData.paidAmount
                                                     ?.round(),
-                                                dueAmount: salesData?.dueAmount
+                                                dueAmount: salesData.dueAmount
                                                     ?.round(),
                                                 transactionID:
-                                                    salesData?.invoice,
+                                                    salesData.invoice,
                                                 dateTime: DateTime.tryParse(
-                                                    salesData?.saleDate ?? ''),
-                                                status: (salesData?.dueAmount ??
+                                                    salesData.saleDate ?? ''),
+                                                status: (salesData.dueAmount ??
                                                             0) <=
                                                         0
                                                     ? "Paid"
                                                     : "Due",
                                                 onReceived: () => print(
-                                                    "Paid Amount: ${salesData?.paidAmount}"),
+                                                    "Paid Amount: ${salesData.paidAmount}"),
                                                 onEdit: () async =>
                                                     await Get.toNamed(
                                                   '/add-sales',
@@ -339,9 +335,9 @@ class SalesListView extends StatelessWidget {
                                                         Get.close(1),
                                                     onYes: () async {
                                                       await controller
-                                                          .deleteSales(
-                                                              salesData!.id!
-                                                                  .toInt())
+                                                          .deleteSales(salesData
+                                                              .id!
+                                                              .toInt())
                                                           .then(
                                                             (value) =>
                                                                 Get.close(1),
