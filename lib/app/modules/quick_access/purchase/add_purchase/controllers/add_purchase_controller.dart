@@ -94,14 +94,14 @@ class AddPurchaseController extends GetxController {
 
   //-----------Purchase Editing Functions----------//
   bool isEditMode = false;
-  Purchase? editPurchaseValue;
+  PurchaseData? editPurchaseValue;
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
       // If in edit mode, try to get the value associated with the key
       var argumentValue = Get.arguments?["editPurchaseValue"];
 
       // Check if the argumentValue is not null and is of type Product
-      if (argumentValue != null && argumentValue is Purchase) {
+      if (argumentValue != null && argumentValue is PurchaseData) {
         editPurchaseValue = argumentValue;
 
         //Change Party Data based

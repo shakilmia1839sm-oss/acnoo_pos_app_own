@@ -32,30 +32,152 @@ class PurchaseListModel {
 }
 
 class Data {
-  List<Purchase>? purchase;
+  Purchase? purchase;
 
   Data({this.purchase});
 
   Data.fromJson(Map<String, dynamic> json) {
-    if (json["purchase"] is List) {
-      purchase = json["purchase"] == null
-          ? null
-          : (json["purchase"] as List)
-              .map((e) => Purchase.fromJson(e))
-              .toList();
+    if (json["purchase"] is Map) {
+      purchase =
+          json["purchase"] == null ? null : Purchase.fromJson(json["purchase"]);
     }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> _data = <String, dynamic>{};
     if (purchase != null) {
-      _data["purchase"] = purchase?.map((e) => e.toJson()).toList();
+      _data["purchase"] = purchase?.toJson();
     }
     return _data;
   }
 }
 
 class Purchase {
+  int? currentPage;
+  List<PurchaseData>? data;
+  String? firstPageUrl;
+  int? from;
+  int? lastPage;
+  String? lastPageUrl;
+  List<Links>? links;
+  String? nextPageUrl;
+  String? path;
+  int? perPage;
+  dynamic prevPageUrl;
+  int? to;
+  int? total;
+
+  Purchase(
+      {this.currentPage,
+      this.data,
+      this.firstPageUrl,
+      this.from,
+      this.lastPage,
+      this.lastPageUrl,
+      this.links,
+      this.nextPageUrl,
+      this.path,
+      this.perPage,
+      this.prevPageUrl,
+      this.to,
+      this.total});
+
+  Purchase.fromJson(Map<String, dynamic> json) {
+    if (json["current_page"] is num) {
+      currentPage = (json["current_page"] as num).toInt();
+    }
+    if (json["data"] is List) {
+      data = json["data"] == null
+          ? null
+          : (json["data"] as List)
+              .map((e) => PurchaseData.fromJson(e))
+              .toList();
+    }
+    if (json["first_page_url"] is String) {
+      firstPageUrl = json["first_page_url"];
+    }
+    if (json["from"] is num) {
+      from = (json["from"] as num).toInt();
+    }
+    if (json["last_page"] is num) {
+      lastPage = (json["last_page"] as num).toInt();
+    }
+    if (json["last_page_url"] is String) {
+      lastPageUrl = json["last_page_url"];
+    }
+    if (json["links"] is List) {
+      links = json["links"] == null
+          ? null
+          : (json["links"] as List).map((e) => Links.fromJson(e)).toList();
+    }
+    if (json["next_page_url"] is String) {
+      nextPageUrl = json["next_page_url"];
+    }
+    if (json["path"] is String) {
+      path = json["path"];
+    }
+    if (json["per_page"] is num) {
+      perPage = (json["per_page"] as num).toInt();
+    }
+    prevPageUrl = json["prev_page_url"];
+    if (json["to"] is num) {
+      to = (json["to"] as num).toInt();
+    }
+    if (json["total"] is num) {
+      total = (json["total"] as num).toInt();
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["current_page"] = currentPage;
+    if (data != null) {
+      _data["data"] = data?.map((e) => e.toJson()).toList();
+    }
+    _data["first_page_url"] = firstPageUrl;
+    _data["from"] = from;
+    _data["last_page"] = lastPage;
+    _data["last_page_url"] = lastPageUrl;
+    if (links != null) {
+      _data["links"] = links?.map((e) => e.toJson()).toList();
+    }
+    _data["next_page_url"] = nextPageUrl;
+    _data["path"] = path;
+    _data["per_page"] = perPage;
+    _data["prev_page_url"] = prevPageUrl;
+    _data["to"] = to;
+    _data["total"] = total;
+    return _data;
+  }
+}
+
+class Links {
+  dynamic url;
+  String? label;
+  bool? active;
+
+  Links({this.url, this.label, this.active});
+
+  Links.fromJson(Map<String, dynamic> json) {
+    url = json["url"];
+    if (json["label"] is String) {
+      label = json["label"];
+    }
+    if (json["active"] is bool) {
+      active = json["active"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["url"] = url;
+    _data["label"] = label;
+    _data["active"] = active;
+    return _data;
+  }
+}
+
+class PurchaseData {
   int? id;
   int? businessId;
   int? userId;
@@ -84,7 +206,7 @@ class Purchase {
   Party? party;
   List<PurchaseDetails>? purchaseDetails;
 
-  Purchase(
+  PurchaseData(
       {this.id,
       this.businessId,
       this.userId,
@@ -113,7 +235,7 @@ class Purchase {
       this.party,
       this.purchaseDetails});
 
-  Purchase.fromJson(Map<String, dynamic> json) {
+  PurchaseData.fromJson(Map<String, dynamic> json) {
     if (json["id"] is num) {
       id = (json["id"] as num).toInt();
     }
@@ -275,7 +397,7 @@ class PurchaseDetails {
     if (json["product_id"] is num) {
       productId = (json["product_id"] as num).toInt();
     }
-    if (json["serial_no"] is List<String>) {
+    if (json["serial_no"] is List<String>?) {
       serialNo = json["serial_no"] ?? [];
     }
     if (json["quantity"] is num) {
@@ -367,7 +489,7 @@ class Product {
   List<dynamic>? serialNo;
   dynamic skuCode;
   dynamic warranty;
-  dynamic image;
+  List<dynamic>? image;
   dynamic manufacturer;
   dynamic capacity;
   int? status;
@@ -463,7 +585,9 @@ class Product {
     }
     skuCode = json["sku_code"];
     warranty = json["warranty"];
-    image = json["image"];
+    if (json["image"] is List) {
+      image = json["image"] ?? [];
+    }
     manufacturer = json["manufacturer"];
     capacity = json["capacity"];
     if (json["status"] is num) {
@@ -505,7 +629,9 @@ class Product {
     }
     _data["sku_code"] = skuCode;
     _data["warranty"] = warranty;
-    _data["image"] = image;
+    if (image != null) {
+      _data["image"] = image;
+    }
     _data["manufacturer"] = manufacturer;
     _data["capacity"] = capacity;
     _data["status"] = status;

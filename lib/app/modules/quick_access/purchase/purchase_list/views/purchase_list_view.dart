@@ -132,7 +132,8 @@ class PurchaseListView extends StatelessWidget {
                     controller: controller.tabController,
                     children: [
                       // All Purchase
-                      (controller.purchaseRepo.purchaseList?.data?.purchase ??
+                      (controller.purchaseRepo.purchaseList?.data?.purchase
+                                      ?.data ??
                                   [])
                               .isEmpty
                           ? AcnooEmptyScreen(yourMsg: "No Purchase Found")
@@ -141,14 +142,15 @@ class PurchaseListView extends StatelessWidget {
                                   ScrollViewKeyboardDismissBehavior.onDrag,
                               padding: REdgeInsets.only(bottom: 80),
                               itemCount: controller.purchaseRepo.purchaseList
-                                      ?.data?.purchase?.length ??
+                                      ?.data?.purchase?.data?.length ??
                                   0,
                               itemBuilder: (context, index) {
                                 final purchaseTransaction = controller
                                     .purchaseRepo
                                     .purchaseList
                                     ?.data
-                                    ?.purchase?[index];
+                                    ?.purchase
+                                    ?.data?[index];
                                 return TransactionInfoWidget(
                                   totalAmount: purchaseTransaction?.totalAmount
                                           ?.toInt() ??
@@ -177,7 +179,8 @@ class PurchaseListView extends StatelessWidget {
                                           .purchaseRepo
                                           .purchaseList
                                           ?.data
-                                          ?.purchase?[index],
+                                          ?.purchase
+                                          ?.data?[index],
                                     },
                                   )?.then(
                                     (value) {

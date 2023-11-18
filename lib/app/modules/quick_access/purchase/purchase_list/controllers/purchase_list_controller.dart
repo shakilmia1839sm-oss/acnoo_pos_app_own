@@ -38,15 +38,15 @@ class PurchaseListController extends GetxController
     "Return Purchase",
   ];
 
-  Map<String, List<Purchase>> groupedPurchaseList = {};
+  Map<String, List<PurchaseData>> groupedPurchaseList = {};
   void handleGroupingPurchase() {
     groupedPurchaseList.clear();
-    if (purchaseRepo.purchaseList?.data?.purchase != null &&
-        purchaseRepo.purchaseList!.data!.purchase!.isNotEmpty) {
-      for (var purchase in purchaseRepo.purchaseList!.data!.purchase!) {
+    if (purchaseRepo.purchaseList?.data?.purchase?.data != null &&
+        purchaseRepo.purchaseList!.data!.purchase!.data!.isNotEmpty) {
+      for (var purchase in purchaseRepo.purchaseList!.data!.purchase!.data!) {
         String purchaseStatus =
             (purchase.dueAmount ?? 0) > 0 ? "Due Purchase" : "Paid Purchase";
-        groupedPurchaseList.putIfAbsent(purchaseStatus, () => <Purchase>[]);
+        groupedPurchaseList.putIfAbsent(purchaseStatus, () => <PurchaseData>[]);
         groupedPurchaseList[purchaseStatus]!.add(purchase);
         print(groupedPurchaseList.keys);
         update();
@@ -59,7 +59,7 @@ class PurchaseListController extends GetxController
       asyncFunction: () async {
         try {
           await purchaseRepo.deletePurchase(purchaseID);
-          purchaseRepo.purchaseList?.data?.purchase
+          purchaseRepo.purchaseList?.data?.purchase?.data
               ?.removeWhere((product) => product.id == purchaseID);
         } catch (e) {
           print("Error deleting brand: $e");
