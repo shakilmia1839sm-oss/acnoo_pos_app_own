@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -112,12 +113,8 @@ class SalesReportView extends StatelessWidget {
                           if (selectedDate != null) {
                             controller.fromDateController.text =
                                 DateFormat('dd MMM yyyy').format(selectedDate);
-                            controller.handleFilter(
-                              fromDate: selectedDate,
-                              toDate: DateTime.tryParse(
-                                      controller.toDateController.text) ??
-                                  DateTime.now(),
-                            );
+                            controller.fromDate = selectedDate;
+                            controller.handleFilter();
                           }
                         }),
                       ),
@@ -146,11 +143,8 @@ class SalesReportView extends StatelessWidget {
                               controller.toDateController.text =
                                   DateFormat('dd MMM yyyy')
                                       .format(selectedDate);
-                              controller.handleFilter(
-                                fromDate: DateTime.tryParse(
-                                    controller.fromDateController.text),
-                                toDate: selectedDate,
-                              );
+                              controller.toDate = selectedDate;
+                              controller.handleFilter();
                             }
                           },
                         ),
@@ -271,7 +265,7 @@ class SalesReportView extends StatelessWidget {
                     hintText: 'Search here...',
                     suffixIcon: InkResponse(
                       onTap: () => Get.bottomSheet(
-                        SalesReportBottomSheet(),
+                        SalesReportBottomSheet(controller: controller),
                         backgroundColor: AcnooAppColors.kWhite,
                         isScrollControlled: false,
                         shape: RoundedRectangleBorder(
@@ -297,6 +291,11 @@ class SalesReportView extends StatelessWidget {
                       ),
                     ),
                   ),
+                  onChanged: (value) {
+                    controller.handleFilter(searchString: value).then(
+                          (value) => controller.update(),
+                        );
+                  },
                 ),
               ),
             ],
@@ -304,21 +303,23 @@ class SalesReportView extends StatelessWidget {
           child: ObxValue(
             (isLoading) => isLoading.value
                 ? Center(child: CircularProgressIndicator())
-                : ListView.builder(
-                    itemCount: controller.salesList.length,
-                    itemBuilder: (context, index) {
-                      final saleData = controller
-                          .salesRepo.salesList?.data?.sale?.data?[index];
-                      return TransactionInfoWidget(
-                        status: saleData?.paidStatus ?? 'Paid',
-                        customerName: saleData?.party?.name,
-                        totalAmount: saleData?.grandTotal,
-                        paidAmount: saleData?.paidAmount,
-                        dueAmount: saleData?.dueAmount,
-                        transactionID: saleData?.invoice,
-                        dateTime: DateTime.tryParse(saleData?.saleDate ?? ''),
-                      );
-                    }),
+                : controller.salesList.isEmpty
+                    ? AcnooEmptyScreen(yourMsg: 'No Date Found')
+                    : ListView.builder(
+                        itemCount: controller.salesList.length,
+                        itemBuilder: (context, index) {
+                          final saleData = controller.salesList[index];
+                          return TransactionInfoWidget(
+                            status: saleData.paidStatus ?? 'Paid',
+                            customerName: saleData.party?.name,
+                            totalAmount: saleData.grandTotal,
+                            paidAmount: saleData.paidAmount,
+                            dueAmount: saleData.dueAmount,
+                            transactionID: saleData.invoice,
+                            dateTime:
+                                DateTime.tryParse(saleData.saleDate ?? ''),
+                          );
+                        }),
             controller.isLoading,
           ),
         ),
@@ -328,10 +329,13 @@ class SalesReportView extends StatelessWidget {
 }
 
 class SalesReportBottomSheet extends StatelessWidget {
-  const SalesReportBottomSheet({super.key});
+  const SalesReportBottomSheet({super.key, required this.controller});
+
+  final SalesReportController controller;
 
   @override
   Widget build(BuildContext context) {
+    String? _tempFilter;
     List<String> status = [
       "Due",
       "Paid",
@@ -369,7 +373,7 @@ class SalesReportBottomSheet extends StatelessWidget {
           padding: REdgeInsets.all(24),
           child: Column(
             children: [
-              DropdownButtonFormField2(
+              DropdownButtonFormField2<String>(
                 dropdownStyleData: DropdownStyleData(width: 366.w),
                 decoration: InputDecoration(
                   labelText: 'Status*',
@@ -383,7 +387,8 @@ class SalesReportBottomSheet extends StatelessWidget {
                       ),
                     )
                     .toList(),
-                onChanged: (value) {},
+                value: controller.selectedFilter,
+                onChanged: (value) => _tempFilter = value,
               ),
             ],
           ),
@@ -417,7 +422,11 @@ class SalesReportBottomSheet extends StatelessWidget {
               RSizedBox(width: 18),
               Expanded(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    controller.selectedFilter = _tempFilter;
+                    Get.close(1);
+                    controller.handleFilter(status: _tempFilter);
+                  },
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Apply'),
                 ),
