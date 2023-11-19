@@ -10,6 +10,7 @@ import 'package:unicons/unicons.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
+import '../../../../../widgets/helper_widgets/loadmore_delegate.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_list_controller.dart';
 
@@ -256,7 +257,7 @@ class SalesListView extends StatelessWidget {
                                               0),
                                       onLoadMore: () =>
                                           controller.loadMoreSale(),
-                                      delegate: _CustomLoadMoreDelegate(),
+                                      delegate: CustomLoadMoreDelegate(),
                                       child: ListView.builder(
                                         itemBuilder:
                                             (BuildContext context, int index) {
@@ -340,26 +341,5 @@ class SalesListView extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class _CustomLoadMoreDelegate extends LoadMoreDelegate {
-  @override
-  Widget buildChild(LoadMoreStatus status,
-      {LoadMoreTextBuilder builder = DefaultLoadMoreTextBuilder.english}) {
-    switch (status) {
-      case LoadMoreStatus.loading:
-        return CircularProgressIndicator();
-
-      case LoadMoreStatus.nomore:
-        return Text("No More Data");
-
-      case LoadMoreStatus.fail:
-        return Text("No More Data");
-
-      default:
-        break;
-    }
-    return SizedBox();
   }
 }
