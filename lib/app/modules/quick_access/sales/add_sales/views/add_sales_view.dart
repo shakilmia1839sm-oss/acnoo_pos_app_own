@@ -844,23 +844,29 @@ class AddSalesView extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text.rich(
-                                          TextSpan(
-                                            text: 'Total Disc: ',
-                                            children: [
-                                              TextSpan(
-                                                text:
-                                                    '\$${controller.discountAmount}',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontWeight: FontWeight.w600,
+                                        Visibility(
+                                          visible:
+                                              controller.discountAmount > 0,
+                                          child: Text.rich(
+                                            TextSpan(
+                                              text: 'Total Disc: ',
+                                              children: [
+                                                TextSpan(
+                                                  text:
+                                                      '\$${controller.discountAmount}',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    color: AcnooAppColors.k02,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
                                                 ),
+                                              ],
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                color: AcnooAppColors.k03,
                                               ),
-                                            ],
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              color: AcnooAppColors.k03,
                                             ),
                                           ),
                                         ),
@@ -876,50 +882,57 @@ class AddSalesView extends StatelessWidget {
                                     ),
                                     RSizedBox(height: 12),
 
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text.rich(
-                                          TextSpan(
-                                            text: 'Total Qty: ',
-                                            children: [
-                                              TextSpan(
-                                                text:
-                                                    '${controller.calculateTotalQty()}',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontWeight: FontWeight.w600,
+                                    Visibility(
+                                      visible:
+                                          controller.salesRepo.items.isNotEmpty,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text.rich(
+                                            TextSpan(
+                                              text: 'Total Qty: ',
+                                              children: [
+                                                TextSpan(
+                                                  text:
+                                                      '${controller.calculateTotalQty()}',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    color: AcnooAppColors.k02,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
                                                 ),
+                                              ],
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                color: AcnooAppColors.k03,
                                               ),
-                                            ],
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              color: AcnooAppColors.k03,
                                             ),
                                           ),
-                                        ),
-                                        Text.rich(
-                                          TextSpan(
-                                            text: 'Subtotal: ',
-                                            children: [
-                                              TextSpan(
-                                                text:
-                                                    '\$${controller.subtotalAmount}',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              )
-                                            ],
+                                          Text.rich(
+                                            TextSpan(
+                                              text: 'Subtotal: ',
+                                              children: [
+                                                TextSpan(
+                                                  text:
+                                                      '\$${controller.subtotalAmount}',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    color: AcnooAppColors.k02,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                                    color: AcnooAppColors.k03),
                                           ),
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                                  color: AcnooAppColors.k03),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                     RSizedBox(height: 16),
 
