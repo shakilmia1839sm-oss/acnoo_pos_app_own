@@ -178,6 +178,9 @@ class AddSalesView extends StatelessWidget {
                                                 .value,
                                             child: Expanded(
                                               child: TextFormField(
+                                                readOnly: true,
+                                                controller: controller
+                                                    .invoiceNoController,
                                                 decoration: InputDecoration(
                                                   // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
                                                   labelText: 'Invoice No',
