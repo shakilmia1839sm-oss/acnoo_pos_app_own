@@ -13,10 +13,15 @@ class SalesListController extends GetxController
   final salesRepo = SalesRepoSingleton.instance;
 
   int? pageNumber = 1;
-  Future<bool> loadMoreSale() async {
+  Future<bool> loadMoreSale({bool loadNew = false}) async {
     print("GetDataCall$pageNumber");
 
     try {
+      if (loadNew) {
+        salesList.clear();
+        pageNumber = 1;
+      }
+
       final result = await salesRepo.searchSalesList(
         nextPage: pageNumber?.toString(),
         searchQuery: searchController.text,

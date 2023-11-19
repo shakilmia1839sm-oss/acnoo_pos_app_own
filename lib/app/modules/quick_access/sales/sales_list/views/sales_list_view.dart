@@ -193,6 +193,7 @@ class SalesListView extends StatelessWidget {
                 arguments: {"isEditMode": false})?.then(
               (value) => controller.update(),
             ),
+            // onPressed: () async => await controller.loadMoreSale(loadNew: true),
             label: Text('+ Add Sale'),
           ),
 
