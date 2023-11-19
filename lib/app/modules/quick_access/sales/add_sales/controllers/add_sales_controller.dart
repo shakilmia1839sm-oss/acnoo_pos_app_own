@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:electronics_pos/app/data/business/due_list/due_list_repo.dart';
 import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
+import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -934,6 +935,9 @@ class AddSalesController extends GetxController {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
       getCustomerList();
+      var invoiceNumber = salesRepo.salesList?.data?.sale?.data?.first.invoice;
+      invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
+
       update();
     });
 

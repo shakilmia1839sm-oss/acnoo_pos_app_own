@@ -169,4 +169,23 @@ class AcnooUtils {
     String fileExtension = path.extension(image.path).split('.').join();
     return "data:image/$fileExtension;base64," + base64Image;
   }
+
+  static String? getNextInvoice(String? previousInvoice) {
+    if (previousInvoice != null && previousInvoice.length >= 2) {
+      var lastTwoChars = previousInvoice.substring(previousInvoice.length - 2);
+      var d = int.tryParse(lastTwoChars);
+
+      if (d != null) {
+        // Increment the value of d by 1
+        d = (d + 1) % 100; // Ensure it stays within two digits
+
+        // Replace the last two digits in the previous invoice number
+        var newInvoiceNumber =
+            '${previousInvoice.substring(0, previousInvoice.length - 2)}${d.toString().padLeft(2, '0')}';
+        return newInvoiceNumber;
+      }
+    }
+
+    return null;
+  }
 }
