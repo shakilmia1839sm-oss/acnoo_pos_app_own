@@ -116,11 +116,12 @@ class AddPurchaseController extends GetxController {
         var purchaseDate =
             DateTime.parse(editPurchaseValue?.purchaseDate ?? '');
         dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
-        selectedWarehouse(
-          warehouseRepo.warehouseList.firstWhere(
-            (element) => element.id == editPurchaseValue?.warehouseId,
-          ),
-        );
+
+        var warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+            (element) => element.id == editPurchaseValue?.warehouseId);
+        if (warehouse != null) {
+          selectedWarehouse(warehouse);
+        }
 
         //purchase Amounts
         totalAmount = editPurchaseValue?.totalAmount ?? 0;
