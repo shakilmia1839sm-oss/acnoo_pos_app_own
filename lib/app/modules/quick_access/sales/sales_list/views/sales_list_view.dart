@@ -189,11 +189,10 @@ class SalesListView extends StatelessWidget {
 
           //Action Button
           floatingActionButton: FloatingActionButton.extended(
-            // onPressed: () async => await Get.toNamed('/add-sales',
-            //     arguments: {"isEditMode": false})?.then(
-            //   (value) => controller.update(),
-            // ),
-            onPressed: () async => await controller.loadMoreSale(),
+            onPressed: () async => await Get.toNamed('/add-sales',
+                arguments: {"isEditMode": false})?.then(
+              (value) => controller.update(),
+            ),
             label: Text('+ Add Sale'),
           ),
 
