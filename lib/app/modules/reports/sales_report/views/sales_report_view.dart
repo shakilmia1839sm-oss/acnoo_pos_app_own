@@ -1,14 +1,16 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:loadmore/loadmore.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/empty_view.dart';
+import '../../../../widgets/helper_widgets/loadmore_delegate.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_report_controller.dart';
 
@@ -305,21 +307,29 @@ class SalesReportView extends StatelessWidget {
                 ? Center(child: CircularProgressIndicator())
                 : controller.salesList.isEmpty
                     ? AcnooEmptyScreen(yourMsg: 'No Date Found')
-                    : ListView.builder(
-                        itemCount: controller.salesList.length,
-                        itemBuilder: (context, index) {
-                          final saleData = controller.salesList[index];
-                          return TransactionInfoWidget(
-                            status: saleData.paidStatus ?? 'Paid',
-                            customerName: saleData.party?.name,
-                            totalAmount: saleData.grandTotal,
-                            paidAmount: saleData.paidAmount,
-                            dueAmount: saleData.dueAmount,
-                            transactionID: saleData.invoice,
-                            dateTime:
-                                DateTime.tryParse(saleData.saleDate ?? ''),
-                          );
-                        }),
+                    : LoadMore(
+                        isFinish: controller.salesList.length >
+                            (controller
+                                    .salesRepo.salesList?.data?.sale?.total ??
+                                0),
+                        onLoadMore: () => controller.loadMoreSale(),
+                        delegate: CustomLoadMoreDelegate(),
+                        child: ListView.builder(
+                            itemCount: controller.salesList.length,
+                            itemBuilder: (context, index) {
+                              final saleData = controller.salesList[index];
+                              return TransactionInfoWidget(
+                                status: saleData.paidStatus ?? 'Paid',
+                                customerName: saleData.party?.name,
+                                totalAmount: saleData.grandTotal,
+                                paidAmount: saleData.paidAmount,
+                                dueAmount: saleData.dueAmount,
+                                transactionID: saleData.invoice,
+                                dateTime:
+                                    DateTime.tryParse(saleData.saleDate ?? ''),
+                              );
+                            }),
+                      ),
             controller.isLoading,
           ),
         ),
@@ -337,6 +347,7 @@ class SalesReportBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     String? _tempFilter;
     List<String> status = [
+      "All",
       "Due",
       "Paid",
       "Advanced",
@@ -388,7 +399,10 @@ class SalesReportBottomSheet extends StatelessWidget {
                     )
                     .toList(),
                 value: controller.selectedFilter,
-                onChanged: (value) => _tempFilter = value,
+                onChanged: (value) => switch (value) {
+                  "All" => _tempFilter = null,
+                  _ => _tempFilter = value,
+                },
               ),
             ],
           ),
@@ -425,7 +439,9 @@ class SalesReportBottomSheet extends StatelessWidget {
                   onPressed: () {
                     controller.selectedFilter = _tempFilter;
                     Get.close(1);
-                    controller.handleFilter(status: _tempFilter);
+                    controller.loadMoreSale(loadNew: true).then(
+                          (value) => controller.update(),
+                        );
                   },
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Apply'),
