@@ -904,6 +904,9 @@ class AddSalesController extends GetxController {
           } else {
             salesRepo.items.clear();
             salesRepo.updateSalesList();
+            var _salesListController = Get.find<SalesListController>();
+            _salesListController.loadMoreSale(loadNew: true);
+            _salesListController.update();
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
