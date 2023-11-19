@@ -759,9 +759,8 @@ class AddSalesView extends StatelessWidget {
                                                         freeQty: int.parse(
                                                           product.freeQuantity,
                                                         ),
-                                                        productUnit: product
-                                                                .unit?.name ??
-                                                            '',
+                                                        productUnit:
+                                                            product.unit?.name,
                                                         salePrice: int.parse(
                                                             product.salePrice),
                                                         selectedQty: int.parse(

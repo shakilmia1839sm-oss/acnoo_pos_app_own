@@ -31,7 +31,7 @@ class AddedItemWidget extends StatelessWidget {
   final String productName;
   final int salePrice;
   final int selectedQty;
-  final String productUnit;
+  final String? productUnit;
   final int freeQty;
   final int discount;
 
@@ -109,7 +109,7 @@ class AddedItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${selectedQty}  ${productUnit} x ${salePrice} = \$${(selectedQty * salePrice).toStringAsFixed(2)}',
+                    '${selectedQty}${productUnit != null ? " ${productUnit}" : ''} x ${salePrice} = \$${(selectedQty * salePrice).toStringAsFixed(2)}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,

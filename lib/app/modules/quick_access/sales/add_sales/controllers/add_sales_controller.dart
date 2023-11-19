@@ -120,6 +120,8 @@ class AddSalesController extends GetxController {
 
         //Retrive Added Items
         for (var sale in editSaleValue!.saleDetails!) {
+          var _d = productRepo.productList
+              .firstWhere((element) => element.id == sale.productId);
           //Adding Product to list
           salesRepo.items.add(
             PurchaseItem(
@@ -135,7 +137,7 @@ class AddSalesController extends GetxController {
               dealerPrice: "0", //"${sale.dealerPrice}",
               serialNo: sale.serialNo,
               discountInPercent: null,
-              unit: null,
+              unit: _d.unit,
             ),
           );
         }
