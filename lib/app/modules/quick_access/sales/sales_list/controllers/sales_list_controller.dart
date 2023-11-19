@@ -19,6 +19,7 @@ class SalesListController extends GetxController
     try {
       final result = await salesRepo.searchSalesList(
         nextPage: pageNumber?.toString(),
+        searchQuery: searchController.text,
       );
 
       final data = result?['data'];
@@ -67,6 +68,7 @@ class SalesListController extends GetxController
     String? status,
   }) async {
     isLoading(true);
+    salesList.clear();
     Map<String, dynamic>? result = await salesRepo.searchSalesList(
       fromDate: fromDate,
       toDate: toDate,
@@ -74,7 +76,6 @@ class SalesListController extends GetxController
       filter: status,
     );
     if (result != null) {
-      salesList.clear();
       bool _complete = result["loading"];
       if (result['data'] is SalesListModel) {
         final SalesListModel _data = result['data'];
