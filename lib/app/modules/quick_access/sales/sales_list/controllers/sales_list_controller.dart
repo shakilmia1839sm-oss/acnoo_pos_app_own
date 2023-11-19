@@ -12,6 +12,33 @@ class SalesListController extends GetxController
 
   final salesRepo = SalesRepoSingleton.instance;
 
+  int? pageNumber = 1;
+  Future<bool> loadMoreSale() async {
+    print("GetDataCall$pageNumber");
+
+    try {
+      final result = await salesRepo.searchSalesList(
+        nextPage: pageNumber?.toString(),
+      );
+
+      final data = result?['data'];
+      salesList.addAll(data?.data?.sale?.data ?? []);
+
+      pageNumber = (data?.data?.sale?.currentPage ?? 0) + 1;
+
+      if ((data?.data?.sale?.lastPage ?? 0) < pageNumber!) {
+        pageNumber = null;
+        return false;
+      }
+
+      update();
+      return true; // More items can be loaded
+    } catch (error) {
+      print("Error loading more data: $error");
+      return false; // An error occurred
+    }
+  }
+
   RxBool isLoading = false.obs;
   Future<void> getSalesData() async {
     isLoading(true);
@@ -49,7 +76,10 @@ class SalesListController extends GetxController
     if (result != null) {
       salesList.clear();
       bool _complete = result["loading"];
-      salesList(result["data"] ?? []);
+      if (result['data'] is SalesListModel) {
+        final SalesListModel _data = result['data'];
+        salesList(_data.data?.sale?.data ?? []);
+      }
 
       isLoading(_complete);
     }
@@ -94,7 +124,7 @@ class SalesListController extends GetxController
 
     await getSalesData().then(
       (value) {
-        salesList.value = salesRepo.salesList?.data?.sale?.data ?? [];
+        loadMoreSale();
         handleTabController();
         update();
       },

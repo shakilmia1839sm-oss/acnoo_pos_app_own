@@ -64,6 +64,7 @@ class _SalesRepository {
     String? toDate,
     String? filter,
     String? searchQuery,
+    String? nextPage,
   }) async {
     bool _loading = true;
 
@@ -72,10 +73,11 @@ class _SalesRepository {
       toDate: toDate,
       filter: filter,
       searchQuery: searchQuery,
+      nextPage: nextPage,
     );
     _loading = false;
 
-    return {"loading": _loading, "data": _data?.data?.sale?.data};
+    return {"loading": _loading, "data": _data};
   }
 
   Future<SalesListModel?> _fetchSalesList({
@@ -83,6 +85,7 @@ class _SalesRepository {
     String? toDate,
     String? filter,
     String? searchQuery,
+    String? nextPage,
   }) async {
     String token = await _getJWT();
     Map<String, dynamic> queryParam = {
@@ -90,6 +93,7 @@ class _SalesRepository {
       "to_date": toDate,
       "filter": filter,
       "search": searchQuery,
+      "page": nextPage,
     };
 
     Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.sale).replace(
