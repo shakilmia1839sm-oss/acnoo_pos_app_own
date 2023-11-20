@@ -664,6 +664,7 @@ class AddSalesView extends StatelessWidget {
                                         ),
                                       ),
                                       child: ExpansionWidget(
+                                        initiallyExpanded: true,
                                         titleBuilder: (animationValue,
                                                 easeInValue,
                                                 isExpanded,

@@ -667,6 +667,7 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 ),
                                 child: ExpansionWidget(
+                                  initiallyExpanded: true,
                                   titleBuilder: (animationValue, easeInValue,
                                           isExpanded, toggleFunction) =>
                                       //Tittle Widget
