@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -439,6 +440,13 @@ class InvoicePrintSettingView extends StatelessWidget {
                 //Thank you message
                 Text(
                   'Thank you for your purchase',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 12.spMax,
+                  ),
+                ),
+                const Gap(10),
+                Text(
+                  'Powered By: Acnoo.com',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 12.spMax,
                   ),
