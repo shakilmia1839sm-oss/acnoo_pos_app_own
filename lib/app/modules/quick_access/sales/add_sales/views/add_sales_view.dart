@@ -98,7 +98,7 @@ class AddSalesView extends StatelessWidget {
                                   TextButton(
                                     onPressed: () => Get.close(2),
                                     style: AcnooButtonStyle.kPrimaryTextButton,
-                                    child: Text('Go Back'),
+                                    child: Text('Show Invoice'),
                                   ),
                                 ],
                               ),

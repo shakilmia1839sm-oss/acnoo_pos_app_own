@@ -251,7 +251,6 @@ class _SalesRepository {
         ),
         data: newSale,
       );
-      print(response.data);
       return {
         "statusCode": response.statusCode,
         "message": response.data,
