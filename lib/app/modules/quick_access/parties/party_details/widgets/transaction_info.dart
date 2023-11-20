@@ -20,12 +20,15 @@ class TransactionInfoWidget extends StatelessWidget {
     this.totalInstallment,
     this.paidInstallment,
     this.dateTime,
+    this.showOptions = true,
     this.onReceived,
     this.onReturn,
     this.onEdit,
     this.onDelete,
     this.customOptions,
     this.customAction,
+    this.onPrintTap,
+    this.onShareTap,
   }) : super(key: key);
   final Function()? onTap;
   final String status;
@@ -39,6 +42,7 @@ class TransactionInfoWidget extends StatelessWidget {
   final num? totalInstallment;
   final num? paidInstallment;
   final DateTime? dateTime;
+  final bool showOptions;
   final List<String>? customOptions;
   final void Function(String value)? customAction;
 
@@ -46,6 +50,9 @@ class TransactionInfoWidget extends StatelessWidget {
   final void Function()? onReturn;
   final void Function()? onEdit;
   final void Function()? onDelete;
+
+  final void Function()? onPrintTap;
+  final void Function()? onShareTap;
 
   @override
   Widget build(BuildContext context) {
@@ -189,51 +196,59 @@ class TransactionInfoWidget extends StatelessWidget {
                 //Action Buttons
                 Row(
                   children: [
-                    Icon(
-                      Icons.print,
-                      size: 24.spMax,
-                      color: AcnooAppColors.k03,
+                    InkWell(
+                      onTap: onPrintTap,
+                      child: Icon(
+                        Icons.print,
+                        size: 24.spMax,
+                        color: AcnooAppColors.k03,
+                      ),
                     ),
                     RSizedBox(width: 20),
-                    Icon(
-                      MdiIcons.share,
-                      size: 24.spMax,
-                      color: AcnooAppColors.k03,
+                    InkWell(
+                      onTap: onShareTap,
+                      child: Icon(
+                        MdiIcons.share,
+                        size: 24.spMax,
+                        color: AcnooAppColors.k03,
+                      ),
                     ),
                     RSizedBox(width: 16),
-                    PopupMenuButton<String>(
-                      child: Icon(MdiIcons.dotsVertical,
-                          color: AcnooAppColors.k03, size: 24.spMax),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4)),
-                      onSelected: customAction ??
-                          (String action) {
-                            switch (action) {
-                              case 'Received':
-                                onReceived?.call();
-                                break;
-                              case 'Return':
-                                onReturn?.call();
-                                break;
-                              case 'Edit':
-                                onEdit?.call();
-                                break;
-                              case 'Delete':
-                                onDelete?.call();
-                                break;
-                            }
-                          },
-                      itemBuilder: (BuildContext context) {
-                        return (customOptions ?? popupButtonActions)
-                            .map(
-                              (String choice) => PopupMenuItem<String>(
-                                value: choice,
-                                child: Text(choice),
-                              ),
-                            )
-                            .toList();
-                      },
-                    ),
+                    !showOptions
+                        ? SizedBox.shrink()
+                        : PopupMenuButton<String>(
+                            child: Icon(MdiIcons.dotsVertical,
+                                color: AcnooAppColors.k03, size: 24.spMax),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4)),
+                            onSelected: customAction ??
+                                (String action) {
+                                  switch (action) {
+                                    case 'Received':
+                                      onReceived?.call();
+                                      break;
+                                    case 'Return':
+                                      onReturn?.call();
+                                      break;
+                                    case 'Edit':
+                                      onEdit?.call();
+                                      break;
+                                    case 'Delete':
+                                      onDelete?.call();
+                                      break;
+                                  }
+                                },
+                            itemBuilder: (BuildContext context) {
+                              return (customOptions ?? popupButtonActions)
+                                  .map(
+                                    (String choice) => PopupMenuItem<String>(
+                                      value: choice,
+                                      child: Text(choice),
+                                    ),
+                                  )
+                                  .toList();
+                            },
+                          ),
                   ],
                 )
               ],
