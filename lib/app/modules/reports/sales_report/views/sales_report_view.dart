@@ -113,10 +113,14 @@ class SalesReportView extends StatelessWidget {
                           lastDate: DateTime(2024),
                         ).then((selectedDate) {
                           if (selectedDate != null) {
+                            controller.fromDate =
+                                DateFormat("dd/MM/yyyy").format(selectedDate);
                             controller.fromDateController.text =
-                                DateFormat('dd MMM yyyy').format(selectedDate);
-                            controller.fromDate = selectedDate;
-                            controller.handleFilter();
+                                controller.fromDate ?? '';
+                            controller.isLoading(true);
+                            controller
+                                .loadMoreSale(loadNew: true)
+                                .then((value) => controller.isLoading(false));
                           }
                         }),
                       ),
@@ -142,11 +146,14 @@ class SalesReportView extends StatelessWidget {
                         ).then(
                           (selectedDate) {
                             if (selectedDate != null) {
+                              controller.toDate =
+                                  DateFormat("dd/MM/yyyy").format(selectedDate);
                               controller.toDateController.text =
-                                  DateFormat('dd MMM yyyy')
-                                      .format(selectedDate);
-                              controller.toDate = selectedDate;
-                              controller.handleFilter();
+                                  controller.toDate ?? '';
+                              controller.isLoading(true);
+                              controller
+                                  .loadMoreSale(loadNew: true)
+                                  .then((value) => controller.isLoading(false));
                             }
                           },
                         ),
@@ -262,6 +269,7 @@ class SalesReportView extends StatelessWidget {
               Padding(
                 padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
                 child: TextFormField(
+                  controller: controller.searchController,
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
                     hintText: 'Search here...',
@@ -315,20 +323,25 @@ class SalesReportView extends StatelessWidget {
                         onLoadMore: () => controller.loadMoreSale(),
                         delegate: CustomLoadMoreDelegate(),
                         child: ListView.builder(
-                            itemCount: controller.salesList.length,
-                            itemBuilder: (context, index) {
-                              final saleData = controller.salesList[index];
-                              return TransactionInfoWidget(
-                                status: saleData.paidStatus ?? 'Paid',
-                                customerName: saleData.party?.name,
-                                totalAmount: saleData.grandTotal,
-                                paidAmount: saleData.paidAmount,
-                                dueAmount: saleData.dueAmount,
-                                transactionID: saleData.invoice,
-                                dateTime:
-                                    DateTime.tryParse(saleData.saleDate ?? ''),
-                              );
-                            }),
+                          itemBuilder: (BuildContext context, int index) {
+                            final salesData = controller.salesList[index];
+                            return TransactionInfoWidget(
+                              customerName: salesData.party?.name,
+                              totalAmount: ((salesData.grandTotal ?? 0) +
+                                      (salesData.interestAmount ?? 0))
+                                  .toInt(),
+                              paidAmount: salesData.paidAmount?.round(),
+                              dueAmount: salesData.dueAmount?.round(),
+                              transactionID: salesData.invoice,
+                              dateTime:
+                                  DateTime.tryParse(salesData.saleDate ?? ''),
+                              status: (salesData.dueAmount ?? 0) <= 0
+                                  ? "Paid"
+                                  : "Due",
+                            );
+                          },
+                          itemCount: controller.salesList.length,
+                        ),
                       ),
             controller.isLoading,
           ),

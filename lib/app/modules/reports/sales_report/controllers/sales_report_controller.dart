@@ -8,7 +8,7 @@ import '../../../../data/business/sales/sale/sales_repo.dart';
 class SalesReportController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
 
-  List<SaleData> salesList = [];
+  RxList<SaleData> salesList = <SaleData>[].obs;
 
   RxBool isLoading = false.obs;
   Future<void> getSalesData() async {
@@ -18,6 +18,8 @@ class SalesReportController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
+  String? fromDate;
+  String? toDate;
   int? pageNumber = 1;
   Future<bool> loadMoreSale({bool loadNew = false}) async {
     print("GetDataCall$pageNumber");
@@ -27,10 +29,12 @@ class SalesReportController extends GetxController {
         salesList.clear();
         pageNumber = 1;
       }
+
       final result = await salesRepo.searchSalesList(
         nextPage: pageNumber?.toString(),
         searchQuery: searchController.text,
-        filter: selectedFilter,
+        fromDate: fromDate,
+        toDate: toDate,
       );
 
       final data = result?['data'];
@@ -42,8 +46,8 @@ class SalesReportController extends GetxController {
         pageNumber = null;
         return false;
       }
-      update();
 
+      update();
       return true; // More items can be loaded
     } catch (error) {
       print("Error loading more data: $error");
@@ -51,11 +55,10 @@ class SalesReportController extends GetxController {
     }
   }
 
-  DateTime? fromDate;
-  DateTime? toDate;
   String? selectedFilter;
 
   late final TextEditingController searchController = TextEditingController();
+
   Future<void> handleFilter({
     String? fromDate,
     String? toDate,
@@ -74,7 +77,7 @@ class SalesReportController extends GetxController {
       bool _complete = result["loading"];
       if (result['data'] is SalesListModel) {
         final SalesListModel _data = result['data'];
-        salesList = _data.data?.sale?.data ?? [];
+        salesList(_data.data?.sale?.data ?? []);
       }
 
       isLoading(_complete);
@@ -87,11 +90,11 @@ class SalesReportController extends GetxController {
 
   @override
   void onInit() async {
-    fromDateController.text = DateFormat('dd MMM yyyy')
+    fromDate = DateFormat('dd/MM/yyyy')
         .format(DateTime.now().subtract(Duration(days: 7)));
-    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
-    fromDate = DateTime.now().subtract(Duration(days: 7));
-    toDate = DateTime.now();
+    toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    fromDateController.text = fromDate ?? '';
+    toDateController.text = toDate ?? '';
 
     await getSalesData().then((value) {
       update();
