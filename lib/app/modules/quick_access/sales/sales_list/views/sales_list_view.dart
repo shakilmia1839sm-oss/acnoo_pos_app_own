@@ -335,6 +335,11 @@ class SalesListView extends StatelessWidget {
                                                           0
                                                       ? "Paid"
                                                       : "Due",
+                                              onPrintTap: () => Get.toNamed(
+                                                  'invoice-print-setting',
+                                                  arguments: {
+                                                    'invoiceData': salesData
+                                                  }),
                                               onReceived: () => print(
                                                   "Paid Amount: ${salesData.paidAmount}"),
                                               onEdit: () async =>
