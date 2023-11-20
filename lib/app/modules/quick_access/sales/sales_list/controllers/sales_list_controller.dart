@@ -12,6 +12,8 @@ class SalesListController extends GetxController
 
   final salesRepo = SalesRepoSingleton.instance;
 
+  String? fromDate;
+  String? toDate;
   int? pageNumber = 1;
   Future<bool> loadMoreSale({bool loadNew = false}) async {
     print("GetDataCall$pageNumber");
@@ -25,6 +27,8 @@ class SalesListController extends GetxController
       final result = await salesRepo.searchSalesList(
         nextPage: pageNumber?.toString(),
         searchQuery: searchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
       );
 
       final data = result?['data'];
@@ -130,7 +134,7 @@ class SalesListController extends GetxController
 
     await getSalesData().then(
       (value) {
-        loadMoreSale();
+        loadMoreSale(loadNew: true);
         handleTabController();
         update();
       },

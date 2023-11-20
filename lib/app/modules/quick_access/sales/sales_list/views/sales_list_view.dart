@@ -79,14 +79,21 @@ class SalesListView extends StatelessWidget {
                           {
                             DateTime _fromDate = DateTime.now();
                             DateTime _toDate = DateTime.now();
+                            controller.fromDate =
+                                DateFormat("dd/MM/yyyy").format(_fromDate);
+                            controller.toDate =
+                                DateFormat("dd/MM/yyyy").format(_toDate);
 
                             controller.isLoading(true);
+                            // await controller
+                            //     .handleFilter(
+                            //         fromDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_fromDate),
+                            //         toDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_toDate))
+
                             await controller
-                                .handleFilter(
-                                    fromDate: DateFormat("dd/MM/yyyy")
-                                        .format(_fromDate),
-                                    toDate: DateFormat("dd/MM/yyyy")
-                                        .format(_toDate))
+                                .loadMoreSale(loadNew: true)
                                 .then((value) => controller.isLoading(false));
 
                             controller.update();
@@ -99,13 +106,22 @@ class SalesListView extends StatelessWidget {
                                 DateTime.now().subtract(Duration(days: 7));
                             DateTime _toDate = DateTime.now();
 
+                            controller.fromDate =
+                                DateFormat("dd/MM/yyyy").format(_fromDate);
+
+                            controller.toDate =
+                                DateFormat("dd/MM/yyyy").format(_toDate);
+
                             controller.isLoading(true);
+                            // await controller
+                            //     .handleFilter(
+                            //         fromDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_fromDate),
+                            //         toDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_toDate))
+
                             await controller
-                                .handleFilter(
-                                    fromDate: DateFormat("dd/MM/yyyy")
-                                        .format(_fromDate),
-                                    toDate: DateFormat("dd/MM/yyyy")
-                                        .format(_toDate))
+                                .loadMoreSale(loadNew: true)
                                 .then((value) => controller.isLoading(false));
 
                             controller.update();
@@ -117,14 +133,22 @@ class SalesListView extends StatelessWidget {
                             DateTime _fromDate =
                                 DateTime.now().subtract(Duration(days: 30));
                             DateTime _toDate = DateTime.now();
+                            controller.fromDate =
+                                DateFormat("dd/MM/yyyy").format(_fromDate);
+
+                            controller.toDate =
+                                DateFormat("dd/MM/yyyy").format(_toDate);
 
                             controller.isLoading(true);
+                            // await controller
+                            //     .handleFilter(
+                            //         fromDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_fromDate),
+                            //         toDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_toDate))
+
                             await controller
-                                .handleFilter(
-                                    fromDate: DateFormat("dd/MM/yyyy")
-                                        .format(_fromDate),
-                                    toDate: DateFormat("dd/MM/yyyy")
-                                        .format(_toDate))
+                                .loadMoreSale(loadNew: true)
                                 .then((value) => controller.isLoading(false));
 
                             controller.update();
@@ -137,13 +161,21 @@ class SalesListView extends StatelessWidget {
                                 DateTime.now().subtract(Duration(days: 365));
                             DateTime _toDate = DateTime.now();
 
+                            controller.fromDate =
+                                DateFormat("dd/MM/yyyy").format(_fromDate);
+
+                            controller.toDate =
+                                DateFormat("dd/MM/yyyy").format(_toDate);
+
                             controller.isLoading(true);
+                            // await controller
+                            //     .handleFilter(
+                            //         fromDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_fromDate),
+                            //         toDate: DateFormat("dd/MM/yyyy")
+                            //             .format(_toDate))
                             await controller
-                                .handleFilter(
-                                    fromDate: DateFormat("dd/MM/yyyy")
-                                        .format(_fromDate),
-                                    toDate: DateFormat("dd/MM/yyyy")
-                                        .format(_toDate))
+                                .loadMoreSale(loadNew: true)
                                 .then((value) => controller.isLoading(false));
 
                             controller.update();
@@ -165,13 +197,22 @@ class SalesListView extends StatelessWidget {
                             if (value != null) {
                               DateTime? _fromDate = value.start;
                               DateTime? _toDate = value.end;
+
+                              controller.fromDate =
+                                  DateFormat("dd/MM/yyyy").format(_fromDate);
+
+                              controller.toDate =
+                                  DateFormat("dd/MM/yyyy").format(_toDate);
                               controller.isLoading(true);
+                              // await controller
+                              //     .handleFilter(
+                              //         fromDate: DateFormat("dd/MM/yyyy")
+                              //             .format(_fromDate),
+                              //         toDate: DateFormat("dd/MM/yyyy")
+                              //             .format(_toDate))
+
                               await controller
-                                  .handleFilter(
-                                      fromDate: DateFormat("dd/MM/yyyy")
-                                          .format(_fromDate),
-                                      toDate: DateFormat("dd/MM/yyyy")
-                                          .format(_toDate))
+                                  .loadMoreSale(loadNew: true)
                                   .then((value) => controller.isLoading(false));
 
                               controller.update();
