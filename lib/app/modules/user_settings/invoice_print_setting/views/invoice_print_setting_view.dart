@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
+import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
@@ -19,11 +20,14 @@ class InvoicePrintSettingView extends StatelessWidget {
       builder: (controller) => Scaffold(
         key: controller.scaffoldKey,
         appBar: AppBar(
-          title: Text('Preview'),
+          title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
           actions: [
-            IconButton(
-              onPressed: () {},
-              icon: Icon(MdiIcons.storefrontOutline),
+            Visibility(
+              visible: !controller.fromTransaction,
+              child: IconButton(
+                onPressed: () {},
+                icon: Icon(MdiIcons.storefrontOutline),
+              ),
             ),
             IconButton(
               onPressed: () =>
@@ -152,7 +156,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                                 'Company Name ']!
                             .value,
                         child: Text(
-                          'Maan Technology',
+                          controller.userInfo?.business?.name ??
+                              'Business Name',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 16.spMax,
                             fontWeight: FontWeight.w500,
@@ -167,7 +172,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                                 'Mobile number']!
                             .value,
                         child: Text(
-                          'Mobile: 01991122666',
+                          'Mobile: ${controller.userInfo?.phone ?? '12345678'}',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 12.spMax,
                             color: AcnooAppColors.kParagraphColor,
@@ -181,7 +186,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                             .drawerSettings['Print Company Info']!['Address']!
                             .value,
                         child: Text(
-                          'RH Home Cener, 2nd floor',
+                          controller.userInfo?.address ?? 'No Address Found',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 12.spMax,
                             color: AcnooAppColors.kParagraphColor,
@@ -205,14 +210,14 @@ class InvoicePrintSettingView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Name: sahidul islam',
+                      'Name: ${controller.saleInvoice?.party?.name ?? controller.purchaseInvoice?.party?.name ?? 'John Doe'}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     Text(
-                      'Inv# 15462',
+                      "#${controller.saleInvoice?.invoice ?? controller.purchaseInvoice?.invoice ?? '01INV20'}",
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -225,13 +230,16 @@ class InvoicePrintSettingView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Mobile: 01991122666',
+                      'Mobile: ${controller.saleInvoice?.party?.phone ?? controller.purchaseInvoice?.party?.phone ?? '+1 212 5462 1826'}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 12.spMax,
                       ),
                     ),
                     Text(
-                      'Nov 2, 2022',
+                      DateFormat('dd MMM yyyy').format(DateTime.tryParse(
+                          controller.saleInvoice?.saleDate ??
+                              controller.purchaseInvoice?.purchaseDate ??
+                              '20230110 242000')!),
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 12.spMax,
                       ),
@@ -243,13 +251,20 @@ class InvoicePrintSettingView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Payment : Cash',
+                      'Payment : ${switch (controller.saleInvoice?.paymentTypeId ?? controller.purchaseInvoice?.paymentTypeId) {
+                        1 => "Cash",
+                        2 => "Bank",
+                        3 => "Cheque",
+                        4 => "Mobile Banking",
+                        5 => "Loan",
+                        _ => "Cash"
+                      }}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 12.spMax,
                       ),
                     ),
                     Text(
-                      'Time: 20:30',
+                      'Time: ${DateFormat('hh:mm a').format(DateTime.tryParse(controller.saleInvoice?.saleDate ?? controller.purchaseInvoice?.purchaseDate ?? '20230110 242000')!)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 12.spMax,
                       ),
@@ -260,9 +275,15 @@ class InvoicePrintSettingView extends StatelessWidget {
 
                 //Item Overview
                 CustomTable(
-                  productName: 'Pen',
-                  quantity: 20,
-                  unitPrice: 500,
+                  productNames: controller.saleInvoice?.saleDetails
+                      ?.map((sale) => sale.product?.name)
+                      .toList(),
+                  quantities: controller.saleInvoice?.saleDetails
+                      ?.map((sale) => sale.quantity ?? 0)
+                      .toList(),
+                  unitPrices: controller.saleInvoice?.saleDetails
+                      ?.map((sale) => sale.salePrice ?? 0)
+                      .toList(),
                 ),
 
                 //Divider
@@ -287,7 +308,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
                         Text(
-                          'Discount 30%',
+                          'Discount ${controller.saleInvoice?.discountPercent ?? controller.purchaseInvoice?.discountPercent ?? 0}%',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
@@ -312,23 +333,24 @@ class InvoicePrintSettingView extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
+                        //Subtotal Amount
                         Text(
-                          '\$3000.00',
+                          '\$${(controller.saleInvoice?.totalAmount ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
                         Text(
-                          '\$500.00',
+                          '\$${controller.saleInvoice?.discount ?? controller.purchaseInvoice?.discount ?? 0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
                         Text(
-                          '\$100.00',
+                          '\$${controller.saleInvoice?.vatAmount ?? controller.purchaseInvoice?.vatAmount ?? 0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
                         Text(
-                          '\$400.00',
+                          '\$${0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ),
@@ -379,20 +401,25 @@ class InvoicePrintSettingView extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
+                        //Total Payble Amount
                         Text(
-                          '\$3000.00',
+                          '\$${(controller.saleInvoice?.grandTotal ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 12.spMax,
                             fontWeight: FontWeight.w500,
                           ),
                         ).marginOnly(bottom: 4.h),
+
+                        //Paid Amount
                         Text(
-                          '\$500.00',
+                          '\$${(controller.saleInvoice?.paidAmount ?? controller.purchaseInvoice?.paidAmount)?.toStringAsFixed(2) ?? 0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
+
+                        //Due Amount
                         Text(
-                          '\$100.00',
+                          '\$${(controller.saleInvoice?.dueAmount?.round() ?? controller.purchaseInvoice?.dueAmount?.round())?.toStringAsFixed(2) ?? 0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
@@ -408,6 +435,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                   margin: REdgeInsets.symmetric(vertical: 30),
                   color: AcnooAppColors.kLine,
                 ),
+
+                //Thank you message
                 Text(
                   'Thank you for your purchase',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -425,19 +454,18 @@ class InvoicePrintSettingView extends StatelessWidget {
 
 class CustomTable extends StatelessWidget {
   const CustomTable({
-    Key? key,
-    required this.productName,
-    required this.quantity,
-    required this.unitPrice,
-    this.itemCount = 5,
-  }) : super(key: key);
-  final String productName;
-  final int quantity;
-  final double unitPrice;
-  final int itemCount;
+    super.key,
+    this.productNames,
+    this.quantities,
+    this.unitPrices,
+  });
+  final List<String?>? productNames;
+  final List<num>? quantities;
+  final List<num>? unitPrices;
 
   @override
   Widget build(BuildContext context) {
+    int itemCount = productNames?.length ?? 2;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -485,7 +513,7 @@ class CustomTable extends StatelessWidget {
             ...List.generate(
               itemCount,
               (index) => Text(
-                productName,
+                productNames?[index] ?? "Pen",
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 12.spMax,
                 ),
@@ -509,7 +537,7 @@ class CustomTable extends StatelessWidget {
             ...List.generate(
               itemCount,
               (index) => Text(
-                "$quantity",
+                "${quantities?[index] ?? '0'}",
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 12.spMax,
                 ),
@@ -534,7 +562,7 @@ class CustomTable extends StatelessWidget {
             ...List.generate(
               itemCount,
               (index) => Text(
-                '\$${unitPrice}',
+                '\$${unitPrices?[index].toStringAsFixed(2) ?? "0"}',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 12.spMax,
                   color: AcnooAppColors.kParagraphColor,
@@ -562,7 +590,7 @@ class CustomTable extends StatelessWidget {
             ...List.generate(
               itemCount,
               (index) => Text(
-                '\$${(unitPrice * quantity).toStringAsFixed(2)}',
+                '\$${((unitPrices?[index] ?? 0) * (quantities?[index] ?? 0)).toStringAsFixed(2)}',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 12.spMax,
                   fontWeight: FontWeight.w500,
