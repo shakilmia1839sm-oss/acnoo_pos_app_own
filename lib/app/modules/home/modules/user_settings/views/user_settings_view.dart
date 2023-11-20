@@ -20,66 +20,77 @@ class UserSettingsView extends StatelessWidget {
         'icon': FeatherIcons.user,
         'color': 0xff567DF4,
         'navigation': '/my-profile',
+        'arguments': null,
       },
       {
         'title': 'Your Package',
         'icon': UniconsLine.gift,
         'color': 0xffFF722C,
         'navigation': '/your-package',
+        'arguments': null,
       },
       {
         'title': 'Dashboard',
         'icon': FeatherIcons.grid,
         'color': 0xffB218C9,
         'navigation': '/dashboard',
+        'arguments': null,
       },
       {
         'title': 'Employee',
         'icon': FeatherIcons.users,
         'color': 0xff5D1BEA,
         'navigation': '/employee-management',
+        'arguments': null,
       },
       {
         'title': 'Settings',
         'icon': FeatherIcons.tool,
         'color': 0xff04D0F8,
         'navigation': '/settings',
+        'arguments': null,
       },
       {
         'title': 'Invoice Print',
         'icon': FeatherIcons.fileText,
         'color': 0xff567DF4,
         'navigation': '/invoice-print-setting',
+        'arguments': {'fromTransaction': false},
       },
       {
         'title': 'Dark Theme',
         'icon': UniconsLine.brightness_half,
         'color': 0xffFF8243,
         'navigation': '',
+        'arguments': null,
       },
       {
         'title': 'Support & Helpdesk',
         'icon': IconlyLight.chat,
         'color': 0xff5D1BEA,
         'navigation': '/support-helpdesk',
+        'arguments': null,
       },
       {
         'title': 'Terms & Conditions',
         'icon': FeatherIcons.helpCircle,
         'color': 0xffB218C9,
         'navigation': '/terms-conditions',
+        'arguments': null,
       },
       {
         'title': 'About Us',
         'icon': FeatherIcons.alertCircle,
         'color': 0xff04D0F8,
         'navigation': '/about-us',
+        'arguments': null,
       },
       {
         'title': 'Log Out',
         'icon': FeatherIcons.logOut,
         'color': 0xffFF722C,
         'navigation': '',
+        'arguments': null,
       },
     ];
 
@@ -142,7 +153,10 @@ class UserSettingsView extends StatelessWidget {
                   onTap: () => switch (navItem['title']) {
                     'Dark Theme' => print('Dark Theme'),
                     'Log Out' => controller.handleLogout(),
-                    _ => Get.toNamed(navItem['navigation'])
+                    _ => Get.toNamed(
+                        navItem['navigation'],
+                        arguments: navItem['arguments'],
+                      )
                   },
                   leading: CircleAvatar(
                     foregroundColor: Color(navItem['color']),
