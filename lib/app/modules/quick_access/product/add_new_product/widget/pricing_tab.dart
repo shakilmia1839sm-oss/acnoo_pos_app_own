@@ -214,8 +214,8 @@ class PricingTab extends StatelessWidget {
 
         //Dealer Price
         Visibility(
-          visible: controller
-              .drawerSettings['Items Price']!['Discount Sales Price']!.value,
+          visible:
+              controller.drawerSettings['Items Price']!['Dealer Price']!.value,
           child: Column(
             children: [
               TextFormField(
