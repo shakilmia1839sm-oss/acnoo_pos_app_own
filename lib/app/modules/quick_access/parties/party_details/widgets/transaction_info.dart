@@ -124,8 +124,8 @@ class TransactionInfoWidget extends StatelessWidget {
                 Text(
                   'Total  : \$' +
                       (salesType.contains('Loan')
-                          ? '$totalAmount, $totalInstallment Installment'
-                          : '$totalAmount'),
+                          ? '${totalAmount?.toStringAsFixed(2)}, $totalInstallment Installment'
+                          : '${totalAmount?.toStringAsFixed(2)}'),
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 13.spMax,
                     fontWeight: FontWeight.w500,
@@ -138,8 +138,8 @@ class TransactionInfoWidget extends StatelessWidget {
                 Text(
                   'Paid : \$' +
                       (salesType.contains('Loan')
-                          ? '$paidAmount, $paidInstallment Installment'
-                          : '$paidAmount'),
+                          ? '${paidAmount?.toStringAsFixed(2)}, $paidInstallment Installment'
+                          : '${paidAmount?.toStringAsFixed(2)}'),
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 13.spMax,
                     fontWeight: FontWeight.w500,
@@ -151,8 +151,8 @@ class TransactionInfoWidget extends StatelessWidget {
                 //Due / Return Amount
                 Text(
                   status == 'Return'
-                      ? 'Return: \$${returnAmount ?? ''}'
-                      : 'Due: \$${dueAmount ?? ''}',
+                      ? 'Return: \$${returnAmount?.toStringAsFixed(2) ?? ''}'
+                      : 'Due: \$${dueAmount?.toStringAsFixed(2) ?? ''}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 13.spMax,
                     fontWeight: FontWeight.w500,
