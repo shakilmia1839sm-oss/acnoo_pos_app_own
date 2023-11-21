@@ -421,7 +421,7 @@ class InvoicePrintSettingView extends StatelessWidget {
 
                         //Due Amount
                         Text(
-                          '\$${(controller.saleInvoice?.dueAmount?.round() ?? controller.purchaseInvoice?.dueAmount?.round())?.toStringAsFixed(2) ?? 0}',
+                          '\$${(controller.saleInvoice?.dueAmount ?? controller.purchaseInvoice?.dueAmount)?.toStringAsFixed(2) ?? 0}',
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
