@@ -1283,8 +1283,8 @@ class AddNewProductView extends StatelessWidget {
                           Padding(
                             padding: REdgeInsets.all(20),
                             child: controller.tabController.index == 0
-                                ? StockTab()
-                                : PricingTab(),
+                                ? StockTab(controller: controller)
+                                : PricingTab(controller: controller),
                           ),
                         ],
                       ),
