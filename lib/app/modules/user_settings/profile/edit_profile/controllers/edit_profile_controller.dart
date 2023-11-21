@@ -83,7 +83,7 @@ class EditProfileController extends GetxController {
     selectedBusinessCategory = userInfo.business?.businessCategoryId;
     businessNameController.text = userInfo.business?.name ?? '';
     businessPhoneNumberController.text = userInfo.phone ?? '';
-    businessAddressController.text = userInfo.address ?? '';
+    businessAddressController.text = userInfo.business?.businessAddress ?? '';
     selectedLanguage = userInfo.lang ?? '';
     businessOpeningBalanceController.text =
         userInfo.business?.balance.toString() ?? '';
