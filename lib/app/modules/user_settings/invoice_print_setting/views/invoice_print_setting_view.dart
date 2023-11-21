@@ -187,7 +187,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                             .drawerSettings['Print Company Info']!['Address']!
                             .value,
                         child: Text(
-                          controller.userInfo?.address ?? 'No Address Found',
+                          controller.userInfo?.business?.businessAddress ??
+                              'No Address Found',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 12.spMax,
                             color: AcnooAppColors.kParagraphColor,
