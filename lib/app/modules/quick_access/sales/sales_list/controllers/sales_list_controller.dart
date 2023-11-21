@@ -52,8 +52,9 @@ class SalesListController extends GetxController
   RxBool isLoading = false.obs;
   Future<void> getSalesData() async {
     isLoading(true);
-    bool complete = await salesRepo.getSalesData();
-    complete ? isLoading(false) : isLoading(true);
+    bool complete =
+        await loadMoreSale(loadNew: true); //salesRepo.getSalesData();
+    !complete ? isLoading(false) : isLoading(true);
   }
 
   void handleTabController() {
