@@ -85,6 +85,7 @@ class ProfileSetupController extends GetxController {
     request.fields["phone"] = phoneNumber;
     request.fields["balance"] = openingBalance.toString();
     request.fields["lang"] = lang;
+    request.fields["business_address"] = companyAddress;
 
     // Add image to the request if available
     if (profileImage.value != null) {
