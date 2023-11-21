@@ -93,12 +93,12 @@ class AddSalesView extends StatelessWidget {
                                 ),
                               ),
                               statusWidget: StatusDialog(
-                                message: 'Sales Added Successfully',
+                                message: 'Sales Updated Successfully',
                                 actions: [
                                   TextButton(
                                     onPressed: () => Get.close(2),
                                     style: AcnooButtonStyle.kPrimaryTextButton,
-                                    child: Text('Show Invoice'),
+                                    child: Text('Go Back'),
                                   ),
                                 ],
                               ),

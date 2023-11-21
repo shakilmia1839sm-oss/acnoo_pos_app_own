@@ -928,6 +928,16 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
+
+            /* var _saleInvoiceJson = result['message']['data']['sale'];
+            SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
+
+            //TODO:Fix argument passing later
+            Get.offNamed(
+              'invoice-print-setting',
+              arguments: {'invoiceData': saleInvoiceModel},
+            ); */
+
             Get.dialog(
               statusWidget,
               barrierDismissible: false,
