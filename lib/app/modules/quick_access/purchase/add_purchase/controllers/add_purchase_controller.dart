@@ -20,6 +20,7 @@ import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//
@@ -71,7 +72,8 @@ class AddPurchaseController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
-    bool complete = await paymentTypeRepo.getPaymentTypes();
+    bool complete = await paymentTypeRepo.getPaymentTypes() &&
+        await purchaseRepo.getPurchaseData();
     complete ? isLoading(false) : isLoading(true);
   }
   //--------Get API Data---------//
@@ -594,7 +596,9 @@ class AddPurchaseController extends GetxController {
     await getAPIData().then((value) {
       print(paymentTypeRepo.paymentTypes.first.name);
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
-
+      var invoiceNumber =
+          purchaseRepo.purchaseList?.data?.purchase?.data?.first.invoice;
+      invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       update();
     });
 
