@@ -639,6 +639,13 @@ class AddSalesController extends GetxController {
       );
       return;
     }
+    if (salesRepo.items.isEmpty) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: "Please add an item first",
+      );
+      return;
+    }
 
     //Loan Payment Data
     num? _interestRate;
