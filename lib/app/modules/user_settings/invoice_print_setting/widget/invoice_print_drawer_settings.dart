@@ -147,7 +147,7 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                 color: Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Items Price',
+                                  'Actions',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
