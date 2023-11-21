@@ -730,7 +730,7 @@ class AddSalesController extends GetxController {
           warehouseID: selectedWarehouse,
           saleDate: dateController.text,
           items: salesRepo.items,
-          totalAmount: totalAmount,
+          subtotalAmount: subtotalAmount,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,
           discountAmount: discountAmount,
@@ -889,7 +889,7 @@ class AddSalesController extends GetxController {
           warehouseID: selectedWarehouse,
           saleDate: dateController.text,
           items: salesRepo.items,
-          totalAmount: totalAmount,
+          subtotalAmount: subtotalAmount,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,
           discountAmount: discountAmount,
