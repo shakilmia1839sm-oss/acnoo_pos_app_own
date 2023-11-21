@@ -60,7 +60,7 @@ class TransactionInfoWidget extends StatelessWidget {
       "Received",
       "Return",
       "Edit",
-      "Delete",
+      // "Delete",
     ];
 
     return InkWell(
