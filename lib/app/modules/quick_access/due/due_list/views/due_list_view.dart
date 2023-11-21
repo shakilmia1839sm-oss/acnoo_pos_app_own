@@ -76,7 +76,13 @@ class DueListView extends StatelessWidget {
 
         //Action Button
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => Get.toNamed('/due-collection'),
+          onPressed: () async => await Get.toNamed('/due-collection')?.then(
+            (value) {
+              controller.handleGroupingParties();
+              controller.handleCalculate(controller.tabIndex);
+              controller.update();
+            },
+          ),
           label: Text('+ Payment'),
         ),
 
