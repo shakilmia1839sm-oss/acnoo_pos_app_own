@@ -849,19 +849,25 @@ class AddSalesController extends GetxController {
           }
 
           //Check if installment amount is entered
-          if (installmentAmountController.text.isEmpty) {
-            num _installmentAmount =
-                num.tryParse(installmentAmountController.text) ?? 0;
+          if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
+            String? _collectionError;
 
-            String? _installmentError;
-            if (_installmentAmount <= 0) {
-              _installmentError = "Please enter installment amount";
+            if (selectedDay.isEmpty) {
+              _collectionError = "Please select installment days";
+            } else if (selectedinstallmentType == 1 && selectedDay.length < 2) {
+              _collectionError = "Daily collection must have at least 2 days";
+            } else {
+              // ignore: invalid_use_of_protected_member
+              _daysID = selectedDay.value;
             }
-            showScaffoldToast(
-              context: Get.context!,
-              message: _installmentError ?? '',
-            );
-            return;
+
+            if (_collectionError != null) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: _collectionError,
+              );
+              return;
+            }
           }
 
           //Check if installment start date is selected
