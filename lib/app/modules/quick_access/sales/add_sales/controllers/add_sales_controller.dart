@@ -670,15 +670,23 @@ class AddSalesController extends GetxController {
 
           //Check if installment days are selected
           if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
+            String? _collectionError;
+
             if (selectedDay.isEmpty) {
-              showScaffoldToast(
-                context: Get.context!,
-                message: "Please select installment days",
-              );
-              return;
+              _collectionError = "Please select installment days";
+            } else if (selectedinstallmentType == 1 && selectedDay.length < 2) {
+              _collectionError = "Daily collection must have at least 2 days";
             } else {
               // ignore: invalid_use_of_protected_member
               _daysID = selectedDay.value;
+            }
+
+            if (_collectionError != null) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: _collectionError,
+              );
+              return;
             }
           }
 
@@ -758,7 +766,7 @@ class AddSalesController extends GetxController {
           if (result["statusCode"] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: "watch error", //result["message"],
             );
           } else {
             salesRepo.items.clear();
