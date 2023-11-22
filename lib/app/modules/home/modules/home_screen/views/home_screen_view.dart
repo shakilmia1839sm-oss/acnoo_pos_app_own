@@ -3,6 +3,7 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:reorderable_grid/reorderable_grid.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../controllers/home_controller.dart';
@@ -102,69 +103,82 @@ class HomeScreenView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       //--------Grid Menus--------//
-                      GridView.builder(
-                        padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
-                        physics: NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          childAspectRatio: 114 / 97,
-                          mainAxisSpacing: 12.h,
-                          crossAxisSpacing: 12.w,
-                          crossAxisCount: 3,
-                        ),
-                        shrinkWrap: true,
-                        itemCount: controller.menuItems.length,
-                        itemBuilder: (context, index) => InkResponse(
-                          onTap: () =>
-                              switch (controller.menuItems[index]['title']) {
-                            'Sales List' =>
-                              Get.find<HomeController>().currentIndex.value = 1,
-                            'Reports' =>
-                              Get.find<HomeController>().currentIndex.value = 2,
-                            _ => Get.toNamed(
-                                controller.menuItems[index]["navigation"],
+                      ObxValue(
+                        (menuItems) => ReorderableGridView.builder(
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            childAspectRatio: 114 / 97,
+                            mainAxisSpacing: 12.h,
+                            crossAxisSpacing: 12.w,
+                            crossAxisCount: 3,
+                          ),
+                          physics: NeverScrollableScrollPhysics(),
+                          padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
+                          shrinkWrap: true,
+                          itemCount: menuItems.length,
+                          onReorder: (oldIndex, newIndex) =>
+                              controller.onReorder(oldIndex, newIndex),
+                          itemBuilder: (context, index) {
+                            final _menuItem = menuItems[index];
 
-                                //Add Other Arguments if necessary
-                                arguments: switch (controller.menuItems[index]
-                                    ["title"]) {
-                                  "Sales" => {"isEditMode": false},
-                                  "Purchase" => {"isEditMode": false},
-                                  _ => null,
-                                },
-                              )
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color: controller.menuItems[index]["color"],
-                                borderRadius: BorderRadius.circular(6)),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  height: 46.h,
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      fit: BoxFit.fitHeight,
-                                      image: AssetImage(
-                                        controller.menuItems[index]["image"],
+                            return InkResponse(
+                              key: ValueKey(_menuItem),
+                              onTap: () => switch (_menuItem['title']) {
+                                'Sales List' => Get.find<HomeController>()
+                                    .currentIndex
+                                    .value = 1,
+                                'Reports' => Get.find<HomeController>()
+                                    .currentIndex
+                                    .value = 2,
+                                _ => Get.toNamed(
+                                    _menuItem["navigation"],
+
+                                    //Add Other Arguments if necessary
+                                    arguments: switch (
+                                        controller.menuItems[index]["title"]) {
+                                      "Sales" => {"isEditMode": false},
+                                      "Purchase" => {"isEditMode": false},
+                                      _ => null,
+                                    },
+                                  )
+                              },
+                              child: Container(
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    color: Color(_menuItem["color"]),
+                                    borderRadius: BorderRadius.circular(6)),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: 46.h,
+                                      decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          fit: BoxFit.fitHeight,
+                                          image: AssetImage(
+                                            _menuItem["image"],
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
+                                    RSizedBox(height: 4),
+                                    Text(
+                                      _menuItem["title"],
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontSize: 14.sp,
+                                        color: AcnooAppColors.k02,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    )
+                                  ],
                                 ),
-                                RSizedBox(height: 4),
-                                Text(
-                                  controller.menuItems[index]["title"],
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 14.sp,
-                                    color: AcnooAppColors.k02,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
+                              ),
+                            );
+                          },
                         ),
+                        controller.menuItems,
                       ),
 
                       //What's New
