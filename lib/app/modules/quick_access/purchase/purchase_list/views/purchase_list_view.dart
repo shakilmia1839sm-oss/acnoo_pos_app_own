@@ -169,6 +169,7 @@ class PurchaseListView extends StatelessWidget {
                                       (purchaseTransaction?.dueAmount ?? 0) <= 0
                                           ? "Paid"
                                           : "Unpaid",
+                                  customOptions: ["Return", "Edit"],
                                   onReceived: () => print("On Received"),
                                   onReturn: () => print("On Return"),
                                   onEdit: () async => await Get.toNamed(
@@ -188,7 +189,7 @@ class PurchaseListView extends StatelessWidget {
                                       controller.handleTabController();
                                     },
                                   ),
-                                  onDelete: () => Get.dialog(
+                                  /* onDelete: () => Get.dialog(
                                     ShowRemoveAlert(
                                       msg:
                                           'Are you sure you want to delete this product?',
@@ -202,7 +203,7 @@ class PurchaseListView extends StatelessWidget {
                                             );
                                       },
                                     ),
-                                  ),
+                                  ), */
                                 );
                               },
                             ),
