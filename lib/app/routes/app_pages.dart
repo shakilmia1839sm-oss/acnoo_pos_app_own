@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../modules/user_settings/settings/modules/add_bank_account/bindings/add_bank_account_binding.dart';
-import '../modules/user_settings/settings/modules/add_bank_account/views/add_bank_account_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -176,6 +174,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/quick_access/return/bindings/return_binding.dart';
+import '../modules/quick_access/return/views/return_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -199,6 +199,8 @@ import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.da
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
 import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
 import '../modules/user_settings/settings/bindings/settings_binding.dart';
+import '../modules/user_settings/settings/modules/add_bank_account/bindings/add_bank_account_binding.dart';
+import '../modules/user_settings/settings/modules/add_bank_account/views/add_bank_account_view.dart';
 import '../modules/user_settings/settings/modules/bank_accounts/bindings/bank_accounts_binding.dart';
 import '../modules/user_settings/settings/modules/bank_accounts/views/bank_accounts_view.dart';
 import '../modules/user_settings/settings/modules/languages/bindings/languages_binding.dart';
@@ -750,6 +752,11 @@ class AppPages {
       name: _Paths.ADD_BANK_ACCOUNT,
       page: () => const AddBankAccountView(),
       binding: AddBankAccountBinding(),
+    ),
+    GetPage(
+      name: _Paths.RETURN,
+      page: () => const ReturnView(),
+      binding: ReturnBinding(),
     ),
   ];
 }

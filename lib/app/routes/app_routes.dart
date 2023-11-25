@@ -108,6 +108,7 @@ abstract class Routes {
   static const NEW_PASSWORD = _Paths.NEW_PASSWORD;
   static const BANK_ACCOUNTS = _Paths.BANK_ACCOUNTS;
   static const ADD_BANK_ACCOUNT = _Paths.ADD_BANK_ACCOUNT;
+  static const RETURN = _Paths.RETURN;
 }
 
 abstract class _Paths {
@@ -217,4 +218,5 @@ abstract class _Paths {
   static const NEW_PASSWORD = '/new-password';
   static const BANK_ACCOUNTS = '/bank-accounts';
   static const ADD_BANK_ACCOUNT = '/add-bank-account';
+  static const RETURN = '/return';
 }

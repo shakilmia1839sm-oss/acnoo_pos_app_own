@@ -342,6 +342,13 @@ class SalesListView extends StatelessWidget {
                                                   }),
                                               onReceived: () => print(
                                                   "Paid Amount: ${salesData.paidAmount}"),
+                                              onReturn: () async =>
+                                                  await Get.toNamed('/return',
+                                                      arguments: {
+                                                    'returnData': salesData,
+                                                  })?.then(
+                                                (value) => controller.update(),
+                                              ),
                                               onEdit: () async =>
                                                   await Get.toNamed(
                                                 '/add-sales',

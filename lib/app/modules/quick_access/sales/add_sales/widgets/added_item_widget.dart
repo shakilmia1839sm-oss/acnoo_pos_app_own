@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widgets/constants.dart';
 
-class AddedItemWidget extends StatelessWidget {
+class AddedItemWidget extends StatefulWidget {
   const AddedItemWidget(
       {Key? key,
       this.onTap,
@@ -15,6 +16,14 @@ class AddedItemWidget extends StatelessWidget {
       required this.productUnit,
       required this.freeQty,
       required this.discount,
+      this.fromReturn = false,
+      this.prefixIcon,
+      this.suffixIcon,
+      this.returnQtyController,
+      this.onPrefixTap,
+      this.onSuffixTap,
+      this.returnQty,
+      this.onReturnChange,
 
       //Visible Settings
       required this.showItemName,
@@ -34,6 +43,15 @@ class AddedItemWidget extends StatelessWidget {
   final String? productUnit;
   final int freeQty;
   final int discount;
+  final bool fromReturn;
+  final TextEditingController? returnQtyController;
+  final Icon? suffixIcon;
+  final Icon? prefixIcon;
+  final int? returnQty;
+
+  final void Function(int value)? onSuffixTap;
+  final void Function(int value)? onPrefixTap;
+  final void Function(int value)? onReturnChange;
 
   //Visible Settings
   final bool showItemName;
@@ -44,9 +62,22 @@ class AddedItemWidget extends StatelessWidget {
   final bool showItemTax;
 
   @override
+  State<AddedItemWidget> createState() => _AddedItemWidgetState();
+}
+
+class _AddedItemWidgetState extends State<AddedItemWidget> {
+  int _returnqty = 0;
+
+  @override
+  void initState() {
+    _returnqty = widget.returnQty ?? 0;
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: widget.onTap,
       child: Container(
         padding: REdgeInsets.all(8),
         color: AcnooAppColors.kbg,
@@ -65,16 +96,16 @@ class AddedItemWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        '#$serialNo',
+                        '#${widget.serialNo}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp, fontWeight: FontWeight.w500),
                       ),
                     ),
                     RSizedBox(width: 4),
                     Visibility(
-                      visible: showItemName,
+                      visible: widget.showItemName,
                       child: Text(
-                        '$productName',
+                        '${widget.productName}',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(fontSize: 18.sp),
                       ),
@@ -82,9 +113,9 @@ class AddedItemWidget extends StatelessWidget {
                   ],
                 ),
                 Visibility(
-                  visible: showItemPrice,
+                  visible: widget.showItemPrice,
                   child: Text(
-                    '\$${salePrice}',
+                    '\$${widget.salePrice}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
@@ -97,7 +128,7 @@ class AddedItemWidget extends StatelessWidget {
 
             //Item Subtotal
             Visibility(
-              visible: showItemQty,
+              visible: widget.showItemQty,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -109,7 +140,7 @@ class AddedItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${selectedQty}${productUnit != null ? " ${productUnit}" : ''} x ${salePrice} = \$${(selectedQty * salePrice).toStringAsFixed(2)}',
+                    '${_returnqty}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${widget.salePrice} = \$${(_returnqty * widget.salePrice).toStringAsFixed(2)}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
@@ -119,9 +150,104 @@ class AddedItemWidget extends StatelessWidget {
               ).marginOnly(bottom: 8.h),
             ),
 
+            //Return QTY
+            Visibility(
+              visible: widget.fromReturn,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Return QTY',
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 14.sp,
+                      color: AcnooAppColors.k03,
+                    ),
+                  ),
+                  TextFormField(
+                    keyboardType: TextInputType.number,
+                    // controller: TextEditingController(
+                    //   text: _returnqty.toString(),
+                    // ),
+                    initialValue: _returnqty.toString(),
+                    decoration:
+                        AcnooInputDecoration.kUnstyledTextField.copyWith(
+                      hintText: '0',
+                      constraints: BoxConstraints.tight(Size(92, 30)),
+                      prefixIcon: widget.prefixIcon == null
+                          ? null
+                          : InkWell(
+                              onTap: () => setState(() {
+                                _returnqty--;
+                                widget.onPrefixTap != null
+                                    ? widget.onPrefixTap!(_returnqty)
+                                    : null;
+                              }),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: AcnooAppColors.kPrimary,
+                                  borderRadius: BorderRadius.horizontal(
+                                    left: Radius.circular(6),
+                                  ),
+                                ),
+                                child: widget.prefixIcon,
+                              ),
+                            ),
+                      suffixIcon: widget.suffixIcon == null
+                          ? null
+                          : InkWell(
+                              onTap: () => setState(() {
+                                _returnqty++;
+                                widget.onSuffixTap != null
+                                    ? widget.onSuffixTap!(_returnqty)
+                                    : null;
+                              }),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: AcnooAppColors.kPrimary,
+                                  borderRadius: BorderRadius.horizontal(
+                                    right: Radius.circular(6),
+                                  ),
+                                ),
+                                child: widget.suffixIcon,
+                              ),
+                            ),
+                      prefixIconConstraints: BoxConstraints.tight(
+                        Size(24, 30),
+                      ),
+                      suffixIconConstraints: BoxConstraints.tight(
+                        Size(24, 30),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AcnooAppColors.kPrimary,
+                          width: 1.75,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AcnooAppColors.kPrimary,
+                          width: 1.75,
+                        ),
+                      ),
+                    ),
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
+                    textAlign: TextAlign.center,
+                    onChanged: (value) => setState(() {
+                      int _enteredQty = int.tryParse(value) ?? 0;
+                      widget.onReturnChange != null
+                          ? widget.onReturnChange!(_enteredQty)
+                          : null;
+                      _returnqty = _enteredQty;
+                    }),
+                  )
+                ],
+              ).marginOnly(bottom: 8),
+            ),
             //Item Free Qty
             Visibility(
-              visible: showFreeQty,
+              visible: widget.showFreeQty,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -133,7 +259,7 @@ class AddedItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${freeQty} ${productUnit}',
+                    '${widget.freeQty} ${widget.productUnit != null ? " ${widget.productUnit}" : ''}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
@@ -145,7 +271,7 @@ class AddedItemWidget extends StatelessWidget {
 
             //Discount
             Visibility(
-              visible: showItemDiscount,
+              visible: widget.showItemDiscount,
               child: Column(
                 children: [
                   Row(
@@ -174,7 +300,7 @@ class AddedItemWidget extends StatelessWidget {
 
             //Tax
             Visibility(
-              visible: showItemTax,
+              visible: widget.showItemTax,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
