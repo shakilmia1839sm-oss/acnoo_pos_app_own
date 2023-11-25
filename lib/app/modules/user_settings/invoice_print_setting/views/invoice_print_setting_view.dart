@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -8,6 +9,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
@@ -112,26 +114,37 @@ class InvoicePrintSettingView extends StatelessWidget {
               Visibility(
                 visible: controller.drawerSettings['Action']!['Share']!.value,
                 child: Expanded(
-                  child: Container(
-                    height: 87.h,
-                    color: AcnooAppColors.k05.withOpacity(0.15),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          MdiIcons.share,
-                          color: AcnooAppColors.k05,
-                          size: 32.spMax,
-                        ),
-                        RSizedBox.vertical(5),
-                        Text(
-                          'Share',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
+                  child: InkWell(
+                    onTap: () async {
+                      var paths = await generateSaleDocument(saleInvoice: controller.saleInvoice!, userInfo: controller.userInfo!);
+                      final result = await Share.shareXFiles([XFile(paths)], text: 'Invoice');
+
+                      if (result.status == ShareResultStatus.success) {
+                        print('Thank you for sharing the picture!');
+                      }
+                      print(paths);
+                    },
+                    child: Container(
+                      height: 87.h,
+                      color: AcnooAppColors.k05.withOpacity(0.15),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            MdiIcons.share,
                             color: AcnooAppColors.k05,
+                            size: 32.spMax,
                           ),
-                        ),
-                      ],
+                          RSizedBox.vertical(5),
+                          Text(
+                            'Share',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16.spMax,
+                              color: AcnooAppColors.k05,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
