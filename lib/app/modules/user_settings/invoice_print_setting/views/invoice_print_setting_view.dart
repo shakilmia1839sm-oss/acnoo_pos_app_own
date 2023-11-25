@@ -184,11 +184,18 @@ class InvoicePrintSettingView extends StatelessWidget {
                       //Address
                       Visibility(
                         visible: controller
-                            .drawerSettings['Print Company Info']!['Address']!
-                            .value,
+                                .drawerSettings['Print Company Info']![
+                                    'Address']!
+                                .value &&
+                            controller.userInfo?.business?.businessAddress !=
+                                null,
                         child: Text(
-                          controller.userInfo?.business?.businessAddress ??
-                              'No Address Found',
+                          controller.saleInvoice == null &&
+                                  controller.purchaseInvoice == null
+                              ? 'Business Address'
+                              : (controller
+                                      .userInfo?.business?.businessAddress ??
+                                  ""),
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 12.spMax,
                             color: AcnooAppColors.kParagraphColor,
@@ -351,6 +358,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                           style: AcnooTextStyle.kSubtitleText
                               .copyWith(fontSize: 12.spMax),
                         ).marginOnly(bottom: 4.h),
+
+                        //Delivery Charge
                         Text(
                           '\$${0}',
                           style: AcnooTextStyle.kSubtitleText
