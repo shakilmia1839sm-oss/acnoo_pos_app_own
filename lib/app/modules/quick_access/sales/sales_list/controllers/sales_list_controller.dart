@@ -32,7 +32,13 @@ class SalesListController extends GetxController
       );
 
       final data = result?['data'];
-      salesList.addAll(data?.data?.sale?.data ?? []);
+      final newData = data?.data?.sale?.data ?? [];
+
+      // Check for duplicates and only add new data
+      final uniqueData = newData.where((newItem) =>
+          !salesList.any((existingItem) => existingItem.id == newItem.id));
+
+      salesList.addAll(uniqueData);
 
       pageNumber = (data?.data?.sale?.currentPage ?? 0) + 1;
 
