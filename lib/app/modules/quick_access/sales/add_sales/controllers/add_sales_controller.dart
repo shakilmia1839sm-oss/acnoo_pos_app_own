@@ -766,7 +766,7 @@ class AddSalesController extends GetxController {
           if (result["statusCode"] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: "watch error", //result["message"],
+              message: result["message"],
             );
           } else {
             salesRepo.items.clear();
