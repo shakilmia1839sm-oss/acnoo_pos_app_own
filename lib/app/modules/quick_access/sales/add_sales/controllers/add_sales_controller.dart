@@ -976,7 +976,7 @@ class AddSalesController extends GetxController {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
       getCustomerList();
-      var invoiceNumber = salesRepo.salesList?.data?.sale?.data?.first.invoice;
+      var invoiceNumber = salesRepo.saleList.first.invoice ?? '';
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
 
       update();

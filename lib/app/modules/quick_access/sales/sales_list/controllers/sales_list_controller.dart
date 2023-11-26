@@ -39,6 +39,7 @@ class SalesListController extends GetxController
           !salesList.any((existingItem) => existingItem.id == newItem.id));
 
       salesList.addAll(uniqueData);
+      salesRepo.saleList = salesList;
 
       pageNumber = (data?.data?.sale?.currentPage ?? 0) + 1;
 
