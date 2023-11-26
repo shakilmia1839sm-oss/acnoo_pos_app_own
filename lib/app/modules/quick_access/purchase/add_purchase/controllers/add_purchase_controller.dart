@@ -596,8 +596,7 @@ class AddPurchaseController extends GetxController {
     await getAPIData().then((value) {
       print(paymentTypeRepo.paymentTypes.first.name);
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
-      var invoiceNumber =
-          purchaseRepo.purchaseList?.data?.purchase?.data?.first.invoice;
+      var invoiceNumber = purchaseRepo.purchaseLists.first.invoice;
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       update();
     });
