@@ -140,7 +140,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     ),
                   ),
                   Text(
-                    '${_returnqty}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${widget.salePrice} = \$${(_returnqty * widget.salePrice).toStringAsFixed(2)}',
+                    '${widget.fromReturn ? _returnqty : widget.selectedQty}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${widget.salePrice} = \$${((widget.fromReturn ? _returnqty : widget.selectedQty) * widget.salePrice).toStringAsFixed(2)}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
