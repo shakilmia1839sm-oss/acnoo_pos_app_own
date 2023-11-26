@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../data/business/parties/parties_model.dart' as partiesModel;
 import '../../../../data/business/parties/parties_repo.dart';
@@ -18,7 +19,7 @@ class ReturnController extends GetxController {
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
 
-  void getInvData() {
+  void getInvData() async {
     var _data = Get.arguments?['returnData'];
     if (_data != null) {
       if (_data is SaleData) {
@@ -28,6 +29,27 @@ class ReturnController extends GetxController {
         purchaseInvoice = _data;
       }
     }
+  }
+
+  void setInvoiceData() {
+    //Return Invoice
+    invoiceNoController.text =
+        saleInvoice?.invoice ?? purchaseInvoice?.invoice ?? '';
+
+    //Return Date
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    //Selected Party
+    partyListController.text =
+        saleInvoice?.party?.name ?? purchaseInvoice?.party?.name ?? '';
+    selectedParty(
+      partiesRepo.partiesList.firstWhere(
+        (element) =>
+            element.id == (saleInvoice?.partyId ?? purchaseInvoice?.partyId),
+      ),
+    );
+
+    paidAmount = saleInvoice?.paidAmount ?? purchaseInvoice?.paidAmount ?? 0;
   }
 
   //--------Form Controller---------//
@@ -52,18 +74,34 @@ class ReturnController extends GetxController {
   }
 
   RxList<PurchaseItem> addedItems = <PurchaseItem>[].obs;
+  List<PurchaseItem> refItems = <PurchaseItem>[];
 
   int calculateTotalQty() {
-    return addedItems.fold(
+    int currQTY = addedItems.fold(
       0,
       (previousValue, element) => previousValue + int.parse(element.quantity),
     );
+    return currQTY;
+  }
+
+  num calculcateSubtotal() {
+    num total = addedItems.fold(0, (previousValue, element) {
+      int _qty = int.tryParse(element.quantity) ?? 0;
+      num _salePrice = num.tryParse(element.salePrice) ?? 0;
+      num _itemPrice = _qty * _salePrice;
+
+      return previousValue + _itemPrice;
+    });
+
+    return total;
   }
 
   void retriveAddedItems({
     SaleData? saleData,
     PurchaseData? purchaseData,
   }) {
+    addedItems.clear();
+    refItems.clear();
     var _selectedData = saleData ?? purchaseData;
     if (_selectedData is SaleData) {
       for (var _item in _selectedData.saleDetails!) {
@@ -71,6 +109,23 @@ class ReturnController extends GetxController {
             .firstWhere((element) => element.id == _item.productId);
         //Adding Product to list
         addedItems.add(
+          PurchaseItem(
+            productId: "${_item.product?.id ?? 0}",
+            productName: _item.product?.name ?? '',
+            quantity: "0", //"${_item.quantity}",
+            freeQuantity: "${_item.freeQuantity}",
+            purchasePrice: "${_item.purchasePrice}",
+            salePrice: "${_item.salePrice}",
+
+            //TODO:Need to fix this after api update
+            wholesalePrice: "0", //"${sale}",
+            dealerPrice: "0", //"${sale.dealerPrice}",
+            serialNo: _item.serialNo,
+            discountInPercent: null,
+            unit: _d.unit,
+          ),
+        );
+        refItems.add(
           PurchaseItem(
             productId: "${_item.product?.id ?? 0}",
             productName: _item.product?.name ?? '',
@@ -91,14 +146,15 @@ class ReturnController extends GetxController {
     }
   }
 
-  int paidAmount = 0;
-  int dueBalance = 0;
+  num paidAmount = 0;
+  num dueBalance = 0;
   RxString selectedPayment = RxString('Cash');
   //-------Selected Options--------//
 
   @override
   void onInit() {
     getInvData();
+    setInvoiceData();
     super.onInit();
   }
 }
