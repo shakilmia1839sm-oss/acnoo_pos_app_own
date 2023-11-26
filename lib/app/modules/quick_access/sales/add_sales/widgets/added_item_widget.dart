@@ -19,7 +19,6 @@ class AddedItemWidget extends StatefulWidget {
       this.fromReturn = false,
       this.prefixIcon,
       this.suffixIcon,
-      this.returnQtyController,
       this.onPrefixTap,
       this.onSuffixTap,
       this.returnQty,
@@ -44,7 +43,6 @@ class AddedItemWidget extends StatefulWidget {
   final int freeQty;
   final int discount;
   final bool fromReturn;
-  final TextEditingController? returnQtyController;
   final Icon? suffixIcon;
   final Icon? prefixIcon;
   final int? returnQty;
@@ -66,11 +64,16 @@ class AddedItemWidget extends StatefulWidget {
 }
 
 class _AddedItemWidgetState extends State<AddedItemWidget> {
+  late TextEditingController? _returnQTYCtrl;
   int _returnqty = 0;
+
+  void setQty() =>
+      _returnQTYCtrl = TextEditingController(text: _returnqty.toString());
 
   @override
   void initState() {
     _returnqty = widget.returnQty ?? 0;
+    setQty();
     super.initState();
   }
 
@@ -165,10 +168,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                   ),
                   TextFormField(
                     keyboardType: TextInputType.number,
-                    // controller: TextEditingController(
-                    //   text: _returnqty.toString(),
-                    // ),
-                    initialValue: _returnqty.toString(),
+                    controller: _returnQTYCtrl,
                     decoration:
                         AcnooInputDecoration.kUnstyledTextField.copyWith(
                       hintText: '0',
@@ -181,6 +181,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                 widget.onPrefixTap != null
                                     ? widget.onPrefixTap!(_returnqty)
                                     : null;
+                                setQty();
                               }),
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
@@ -200,6 +201,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                 widget.onSuffixTap != null
                                     ? widget.onSuffixTap!(_returnqty)
                                     : null;
+                                setQty();
                               }),
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
@@ -234,13 +236,17 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                       FilteringTextInputFormatter.digitsOnly,
                     ],
                     textAlign: TextAlign.center,
-                    onChanged: (value) => setState(() {
+                    onChanged: (value) {
                       int _enteredQty = int.tryParse(value) ?? 0;
                       widget.onReturnChange != null
                           ? widget.onReturnChange!(_enteredQty)
                           : null;
                       _returnqty = _enteredQty;
-                    }),
+
+                      setQty();
+                    },
+                    onEditingComplete: () =>
+                        setState(() => FocusScope.of(context).unfocus()),
                   )
                 ],
               ).marginOnly(bottom: 8),
