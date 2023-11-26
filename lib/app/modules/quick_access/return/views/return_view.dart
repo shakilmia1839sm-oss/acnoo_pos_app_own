@@ -450,6 +450,8 @@ class ReturnView extends StatelessWidget {
                                         addAutomaticKeepAlives: false,
                                         itemCount: controller.addedItems.length,
                                         itemBuilder: (context, index) {
+                                          final refItem =
+                                              controller.refItems[index];
                                           final item = addedItems[index];
 
                                           return Padding(
@@ -458,30 +460,17 @@ class ReturnView extends StatelessWidget {
                                                 bottom: 10),
                                             child: AddedItemWidget(
                                               serialNo: index + 1,
-                                              productName: item.productName,
+                                              productName: refItem.productName,
                                               salePrice:
-                                                  int.parse(item.salePrice),
+                                                  int.parse(refItem.salePrice),
                                               selectedQty:
-                                                  int.parse(item.quantity),
-                                              productUnit: item.unit?.name,
-                                              freeQty:
-                                                  int.parse(item.freeQuantity),
+                                                  int.parse(refItem.quantity),
+                                              productUnit: refItem.unit?.name,
+                                              freeQty: int.parse(
+                                                  refItem.freeQuantity),
                                               discount:
-                                                  item.discountInPercent ?? 0,
-                                              prefixIcon: Icon(
-                                                Icons.remove,
-                                                color:
-                                                    int.parse(item.quantity) <=
-                                                            0
-                                                        ? Colors.grey[400]
-                                                        : Colors.white,
-                                              ),
-                                              suffixIcon: Icon(
-                                                Icons.add,
-                                                color: Colors.white,
-                                              ),
-                                              returnQty:
-                                                  int.parse(item.quantity),
+                                                  refItem.discountInPercent ??
+                                                      0,
                                               onSuffixTap: (value) {
                                                 FocusScope.of(context)
                                                     .unfocus();
@@ -545,7 +534,8 @@ class ReturnView extends StatelessWidget {
                                     text: 'Subtotal: ',
                                     children: [
                                       TextSpan(
-                                        text: '\$${20}',
+                                        text:
+                                            '\$${controller.calculcateSubtotal().toStringAsFixed(2)}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           color: AcnooAppColors.k02,
