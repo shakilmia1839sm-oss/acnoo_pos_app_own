@@ -483,13 +483,24 @@ class ReturnView extends StatelessWidget {
                                               returnQty:
                                                   int.parse(item.quantity),
                                               onSuffixTap: (value) {
+                                                FocusScope.of(context)
+                                                    .unfocus();
                                                 addedItems[index].quantity =
                                                     value.toString();
-
-                                                print(
-                                                    addedItems[index].quantity);
+                                                controller.update();
                                               },
-                                              onReturnChange: (value) {},
+                                              onPrefixTap: (value) {
+                                                FocusScope.of(context)
+                                                    .unfocus();
+                                                addedItems[index].quantity =
+                                                    value.toString();
+                                                controller.update();
+                                              },
+                                              onReturnChange: (value) {
+                                                item.quantity =
+                                                    value.toString();
+                                                print(value);
+                                              },
                                               showItemName: true,
                                               showItemPrice: true,
                                               showItemQty: true,
@@ -751,7 +762,57 @@ class ReturnView extends StatelessWidget {
                           )
                         ],
                       ),
-                    )
+                    ),
+                    const Gap(24),
+
+                    Row(
+                      children: [
+                        //Description
+                        Expanded(
+                          child: TextFormField(
+                            decoration: InputDecoration(
+                              labelText: 'Description',
+                              hintText: 'Add Note',
+                            ),
+                            maxLines: 2,
+                          ),
+                        ),
+                        const Gap(10),
+
+                        //Image Picker
+                        InkWell(
+                          onTap: () => showDialog(
+                            context: context,
+                            builder: (context) => AcnooImagePickerPopup(
+                                // galleryImage: () => controller.pickImage(false),
+                                // cameraImage: () => controller.pickImage(true),
+                                ),
+                          ),
+                          child: Container(
+                            padding: REdgeInsets.all(22),
+                            decoration: BoxDecoration(
+                              // image: controller.image.value != null
+                              //     ? DecorationImage(
+                              //         fit: BoxFit.cover,
+                              //         image: FileImage(
+                              //           controller.image.value!,
+                              //         ),
+                              //       )
+                              //     : null,
+                              borderRadius: BorderRadius.circular(5),
+                              border: Border.all(
+                                color: AcnooAppColors.kLine,
+                              ),
+                            ),
+                            child: Icon(
+                              IconlyBold.camera,
+                              size: 24.sp,
+                              color: AcnooAppColors.k03,
+                            ),
+                          ),
+                        )
+                      ],
+                    ).paddingSymmetric(horizontal: 20)
                   ],
                 ),
               ),
