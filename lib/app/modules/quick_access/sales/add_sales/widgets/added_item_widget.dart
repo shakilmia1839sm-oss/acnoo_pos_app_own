@@ -22,7 +22,6 @@ class AddedItemWidget extends StatefulWidget {
       this.suffixIcon,
       this.onPrefixTap,
       this.onSuffixTap,
-      this.returnQty,
       this.onReturnChange,
 
       //Visible Settings
@@ -46,7 +45,6 @@ class AddedItemWidget extends StatefulWidget {
   final bool fromReturn;
   final Icon? suffixIcon;
   final Icon? prefixIcon;
-  final int? returnQty;
 
   final void Function(int value)? onSuffixTap;
   final void Function(int value)? onPrefixTap;
@@ -73,7 +71,6 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
 
   @override
   void initState() {
-    _returnqty = widget.returnQty ?? 0;
     setQty();
     super.initState();
   }
@@ -144,7 +141,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     ),
                   ),
                   Text(
-                    '${widget.fromReturn ? _returnqty : widget.selectedQty}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${widget.salePrice} = \$${((widget.fromReturn ? _returnqty : widget.selectedQty) * widget.salePrice).toStringAsFixed(2)}',
+                    '${widget.fromReturn ? widget.selectedQty - _returnqty : widget.selectedQty}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${widget.salePrice} = \$${((widget.fromReturn ? (widget.selectedQty - _returnqty) : widget.selectedQty) * widget.salePrice).toStringAsFixed(2)}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
@@ -174,47 +171,53 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                           AcnooInputDecoration.kUnstyledTextField.copyWith(
                         hintText: '0',
                         constraints: BoxConstraints.tight(Size(92, 30)),
-                        prefixIcon: widget.prefixIcon == null
-                            ? null
-                            : InkWell(
-                                onTap: () => setState(() {
-                                  if (!(_returnqty <= 0)) _returnqty--;
-                                  widget.onPrefixTap != null
-                                      ? widget.onPrefixTap!(_returnqty)
-                                      : null;
-                                  setQty();
-                                }),
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: AcnooAppColors.kPrimary,
-                                    borderRadius: BorderRadius.horizontal(
-                                      left: Radius.circular(6),
-                                    ),
-                                  ),
-                                  child: widget.prefixIcon,
-                                ),
+                        prefixIcon: InkWell(
+                          onTap: () => setState(() {
+                            if (!(_returnqty <= 0)) _returnqty--;
+                            widget.onPrefixTap != null
+                                ? widget.onPrefixTap!(_returnqty)
+                                : null;
+                            setQty();
+                          }),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: AcnooAppColors.kPrimary,
+                              borderRadius: BorderRadius.horizontal(
+                                left: Radius.circular(6),
                               ),
-                        suffixIcon: widget.suffixIcon == null
-                            ? null
-                            : InkWell(
-                                onTap: () => setState(() {
-                                  if (!(widget.selectedQty <= _returnqty))
-                                    _returnqty++;
-                                  widget.onSuffixTap != null
-                                      ? widget.onSuffixTap!(_returnqty)
-                                      : null;
-                                  setQty();
-                                }),
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: AcnooAppColors.kPrimary,
-                                    borderRadius: BorderRadius.horizontal(
-                                      right: Radius.circular(6),
-                                    ),
-                                  ),
-                                  child: widget.suffixIcon,
-                                ),
+                            ),
+                            child: Icon(
+                              Icons.remove,
+                              color: _returnqty <= 0
+                                  ? Colors.grey[400]
+                                  : Colors.white,
+                            ),
+                          ),
+                        ),
+                        suffixIcon: InkWell(
+                          onTap: () => setState(() {
+                            if (!(widget.selectedQty <= _returnqty))
+                              _returnqty++;
+                            widget.onSuffixTap != null
+                                ? widget.onSuffixTap!(_returnqty)
+                                : null;
+                            setQty();
+                          }),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: AcnooAppColors.kPrimary,
+                              borderRadius: BorderRadius.horizontal(
+                                right: Radius.circular(6),
                               ),
+                            ),
+                            child: Icon(
+                              Icons.add,
+                              color: widget.selectedQty == _returnqty
+                                  ? Colors.grey[400]
+                                  : Colors.white,
+                            ),
+                          ),
+                        ),
                         prefixIconConstraints: BoxConstraints.tight(
                           Size(24, 30),
                         ),
