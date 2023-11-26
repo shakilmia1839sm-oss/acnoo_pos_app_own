@@ -7,10 +7,8 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
-import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../data/business/parties/parties_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../sales/add_sales/widgets/added_item_widget.dart';
@@ -117,7 +115,7 @@ class ReturnView extends StatelessWidget {
                             //Invoice Field
                             Expanded(
                               child: TextFormField(
-                                readOnly: true,
+                                enabled: false,
                                 controller: controller.invoiceNoController,
                                 decoration: InputDecoration(
                                   // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
@@ -160,6 +158,7 @@ class ReturnView extends StatelessWidget {
                           ],
                         ),
                         const Gap(20),
+
                         //Party Balance
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
@@ -190,208 +189,10 @@ class ReturnView extends StatelessWidget {
                         RSizedBox(height: 6),
 
                         //Party List
-                        SearchField<Party>(
+                        TextFormField(
+                          enabled: false,
                           controller: controller.partyListController,
-                          inputType: TextInputType.name,
-                          searchInputDecoration: InputDecoration(
-                            labelText: 'Parties*',
-                            hintText: 'Select Parties',
-                          ),
-                          // enabled: !controller.isEditMode,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return "Please select a party";
-                            }
-                            return null;
-                          },
-                          maxSuggestionsInViewPort: 4,
-                          scrollbarAlwaysVisible: false,
-                          offset: Offset(0, kToolbarHeight),
-                          itemHeight: (57 + 10).h,
-                          emptyWidget: Padding(
-                            padding: REdgeInsets.symmetric(
-                                horizontal: 16, vertical: 10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Party not found',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 15.sp,
-                                    fontWeight: FontWeight.w500,
-                                    color: AcnooAppColors.k02,
-                                  ),
-                                ),
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.add_circle,
-                                      color: AcnooAppColors.kPrimary,
-                                      size: 20.sp,
-                                    ),
-                                    RSizedBox(width: 4),
-                                    Text(
-                                      'Add New',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontSize: 15.sp,
-                                        fontWeight: FontWeight.w500,
-                                        color: AcnooAppColors.kPrimary,
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                          suggestions: [
-                            //First Item
-                            SearchFieldListItem(
-                              '',
-                              item: null,
-                              child: Padding(
-                                padding: REdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 10),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Showing saved Parties',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontSize: 15.sp,
-                                        fontWeight: FontWeight.w500,
-                                        color: AcnooAppColors.k02,
-                                      ),
-                                    ),
-                                    InkWell(
-                                      onTap: () async {
-                                        FocusScope.of(context).unfocus();
-                                        controller.selectedParty(null);
-                                        controller.partyListController.clear();
-                                        await Get.toNamed('/parties-list')!
-                                            .then((value) {
-                                          // controller.getCustomerList();
-                                          controller.update();
-                                        });
-                                      },
-                                      child: Padding(
-                                        padding:
-                                            REdgeInsets.fromLTRB(8, 12, 0, 12),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.add_circle,
-                                              color: AcnooAppColors.kPrimary,
-                                              size: 20.sp,
-                                            ),
-                                            RSizedBox(width: 4),
-                                            Text(
-                                              'Add New',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 15.sp,
-                                                fontWeight: FontWeight.w500,
-                                                color: AcnooAppColors.kPrimary,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ),
-
-                            //Parties List
-                            ...controller.customerList
-                                .map(
-                                  (party) => SearchFieldListItem(
-                                    party.name!,
-                                    item: party,
-                                    child: Padding(
-                                      padding:
-                                          REdgeInsets.symmetric(horizontal: 10),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                party.name!,
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 14.sp,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Color(0xff1A1A1A),
-                                                ),
-                                              ),
-                                              RSizedBox(height: 4),
-                                              Text(
-                                                party.phone ?? '',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 13.sp,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: AcnooAppColors.k03,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.end,
-                                            children: [
-                                              Text(
-                                                'Balance',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 13.sp,
-                                                  color: AcnooAppColors.k03,
-                                                ),
-                                              ),
-                                              RSizedBox(height: 4),
-                                              Text(
-                                                "\$${(party.balance ?? 0).abs()}",
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 13.sp,
-                                                  color: switch (party
-                                                      .balanceInfo
-                                                      ?.openingBalanceType) {
-                                                    "Advance" =>
-                                                      AcnooAppColors.k10,
-                                                    "Due" => AcnooAppColors.k05,
-                                                    _ => AcnooAppColors.k05
-                                                  },
-                                                ),
-                                              )
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                          ],
-
-                          onSuggestionTap: (selected) {
-                            FocusScope.of(context).unfocus();
-                            controller.selectedParty(selected.item);
-                          },
+                          decoration: InputDecoration(labelText: 'Parties*'),
                         ),
                         const Gap(24),
 
@@ -456,8 +257,12 @@ class ReturnView extends StatelessWidget {
 
                                           return Padding(
                                             padding: REdgeInsets.only(
-                                                top: index == 0 ? 12 : 0,
-                                                bottom: 10),
+                                              top: index == 0 ? 12 : 0,
+                                              bottom: index + 1 ==
+                                                      controller.refItems.length
+                                                  ? 0
+                                                  : 4,
+                                            ),
                                             child: AddedItemWidget(
                                               serialNo: index + 1,
                                               productName: refItem.productName,
