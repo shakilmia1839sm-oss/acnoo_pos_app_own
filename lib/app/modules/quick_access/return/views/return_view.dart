@@ -706,7 +706,7 @@ class ReturnView extends StatelessWidget {
                               underline: SizedBox(),
                               dropdownStyleData: DropdownStyleData(width: 130),
                               customButton: Container(
-                                margin: REdgeInsets.symmetric(vertical: 14),
+                                margin: REdgeInsets.symmetric(vertical: 10),
                                 padding: REdgeInsets.symmetric(
                                     horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
