@@ -469,9 +469,9 @@ class Product {
   int? id;
   int? businessId;
   int? productCategoryId;
-  dynamic brandId;
+  int? brandId;
   dynamic pModelId;
-  dynamic unitId;
+  int? unitId;
   dynamic warehouseId;
   String? name;
   int? quantity;
@@ -489,7 +489,7 @@ class Product {
   List<dynamic>? serialNo;
   dynamic skuCode;
   dynamic warranty;
-  List<dynamic>? image;
+  List<String>? image;
   dynamic manufacturer;
   dynamic capacity;
   int? status;
@@ -539,9 +539,13 @@ class Product {
     if (json["product_category_id"] is num) {
       productCategoryId = (json["product_category_id"] as num).toInt();
     }
-    brandId = json["brand_id"];
+    if (json["brand_id"] is num) {
+      brandId = (json["brand_id"] as num).toInt();
+    }
     pModelId = json["p_model_id"];
-    unitId = json["unit_id"];
+    if (json["unit_id"] is num) {
+      unitId = (json["unit_id"] as num).toInt();
+    }
     warehouseId = json["warehouse_id"];
     if (json["name"] is String) {
       name = json["name"];
@@ -586,7 +590,7 @@ class Product {
     skuCode = json["sku_code"];
     warranty = json["warranty"];
     if (json["image"] is List) {
-      image = json["image"] ?? [];
+      image = json["image"] == null ? null : List<String>.from(json["image"]);
     }
     manufacturer = json["manufacturer"];
     capacity = json["capacity"];
