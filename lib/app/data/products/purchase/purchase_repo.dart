@@ -1,14 +1,15 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+
+import 'package:dio/dio.dart' as dio;
+import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 
-import 'package:get_storage/get_storage.dart';
-
 import '../../../../services/api_services/api_const.dart';
-import 'purchase_list_model.dart';
 import 'add_purchase_model.dart';
-import 'package:dio/dio.dart' as dio;
+import 'purchase_list_model.dart';
 
 class _PurchaseRepository {
   final GetStorage _box = GetStorage();
@@ -16,6 +17,8 @@ class _PurchaseRepository {
 
   List<PurchaseItem> items = <PurchaseItem>[];
   PurchaseListModel? purchaseList;
+
+  List<PurchaseData> purchaseLists = <PurchaseData>[];
 
   //Handle converting image to base64 string
   Future<String> _imageToBase64(File image) async {
@@ -29,14 +32,14 @@ class _PurchaseRepository {
     bool loadingComplete = true;
     if (purchaseList == null) {
       loadingComplete = false;
-      purchaseList = await fetchPurchaseList();
+      purchaseList = await _fetchPurchaseList();
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
   Future<void> updatePurchaseList() async {
-    purchaseList = await fetchPurchaseList();
+    purchaseList = await _fetchPurchaseList();
   }
 
   Future<String> _getJWT() async => await _box.read('jwt');
@@ -212,29 +215,73 @@ class _PurchaseRepository {
     }
   }
 
-  Future<PurchaseListModel?> fetchPurchaseList() async {
+  Future<Map<String, dynamic>?> searchPurchaseList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    bool _loading = true;
+
+    var _data = await _fetchPurchaseList(
+      fromDate: fromDate,
+      toDate: toDate,
+      filter: filter,
+      searchQuery: searchQuery,
+      nextPage: nextPage,
+    );
+    _loading = false;
+
+    return {"loading": _loading, "data": _data};
+  }
+
+  Future<PurchaseListModel?> _fetchPurchaseList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
     String token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "search": searchQuery,
+      "page": nextPage,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.purchase).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
+
+    print(_uri);
+
     try {
-      dio.Response response = await dioClient.get(
-        _apiConf.baseUrl + _apiConf.purchase,
-        options: dio.Options(
-          headers: {
-            "Authorization": "Bearer $token",
-            "Accept": "application/json",
-          },
-        ),
+      http.Response response = await http.get(
+        _uri,
+        headers: {
+          "Authorization": "Bearer $token",
+          "Accept": "application/json",
+        },
       );
 
       if (response.statusCode == 200) {
-        print(response.data);
         PurchaseListModel purchaseListModel =
-            PurchaseListModel.fromJson(response.data);
+            PurchaseListModel.fromJson(jsonDecode(response.body));
+
         return purchaseListModel;
       } else {
         return null;
       }
-    } on dio.DioException catch (e) {
-      print(e.message);
+    } on http.ClientException catch (e) {
+      print(e);
       return null;
     }
   }

@@ -1,15 +1,16 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/modules/quick_access/parties/party_details/widgets/transaction_info.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/empty_view.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
+import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/purchase_list_controller.dart';
 
 class PurchaseListView extends StatelessWidget {
@@ -84,112 +85,112 @@ class PurchaseListView extends StatelessWidget {
               "isEditMode": false,
             })!
                     .then((value) {
-              controller.handleGroupingPurchase();
               controller.update();
             }),
             label: Text('+ Add Purchas'),
           ),
           body: AcnooScaffoldContainer(
-            topBar: Column(
-              children: [
-                controller.isLoading.value
-                    ? SizedBox()
+              topBar: Column(
+                children: [
+                  controller.isLoading.value
+                      ? SizedBox()
 
-                    //Tabs
-                    : Container(
-                        width: ScreenUtil().screenWidth,
-                        decoration: BoxDecoration(color: AcnooAppColors.kbg),
-                        child: TabBar(
-                          controller: controller.tabController,
-                          isScrollable: true,
-                          labelColor: AcnooAppColors.kPrimary,
-                          unselectedLabelColor: AcnooAppColors.k03,
-                          indicatorColor: Color(0xFF577EF1),
-                          tabs: [
-                            Tab(text: 'All Purchase'),
-                            ...controller.groupedPurchaseList.entries
-                                .map((e) => Tab(text: e.key))
-                                .toList()
-                          ],
+                      //Tabs
+                      : Container(
+                          width: ScreenUtil().screenWidth,
+                          decoration: BoxDecoration(color: AcnooAppColors.kbg),
+                          child: TabBar(
+                            controller: controller.tabController,
+                            isScrollable: true,
+                            labelColor: AcnooAppColors.kPrimary,
+                            unselectedLabelColor: AcnooAppColors.k03,
+                            indicatorColor: Color(0xFF577EF1),
+                            tabs: List.generate(
+                              controller.tabTitle.length,
+                              (index) => Tab(
+                                child: Text(
+                                  controller.tabTitle[index],
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
 
-                //Search Field
-                Padding(
-                  padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
-                  child: TextFormField(
-                    decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                      prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                      hintText: 'Search here...',
-                    ),
+                  //Search Field
+                  Padding(
+                    padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
+                    child: AcnooSearchInputField(onChanged: (value) {
+                      controller.searchController.text = value;
+                      controller.pagingController.refresh();
+                    }),
+
+                    /*  TextFormField(
+                      controller: controller.searchController,
+                      decoration:
+                          AcnooInputDecoration.kSearchTextField.copyWith(
+                        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+                        hintText: 'Search here...',
+                      ),
+                      onChanged: (value) {
+                        controller.pagingController.refresh();
+                      },
+                    ), */
                   ),
-                ),
-              ],
-            ),
-            child: controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
-                : TabBarView(
-                    controller: controller.tabController,
-                    children: [
-                      // All Purchase
-                      (controller.purchaseRepo.purchaseList?.data?.purchase
-                                      ?.data ??
-                                  [])
-                              .isEmpty
-                          ? AcnooEmptyScreen(yourMsg: "No Purchase Found")
-                          : ListView.builder(
-                              keyboardDismissBehavior:
-                                  ScrollViewKeyboardDismissBehavior.onDrag,
-                              padding: REdgeInsets.only(bottom: 80),
-                              itemCount: controller.purchaseRepo.purchaseList
-                                      ?.data?.purchase?.data?.length ??
-                                  0,
-                              itemBuilder: (context, index) {
-                                final purchaseTransaction = controller
-                                    .purchaseRepo
-                                    .purchaseList
-                                    ?.data
-                                    ?.purchase
-                                    ?.data?[index];
-                                return TransactionInfoWidget(
-                                  totalAmount: purchaseTransaction?.totalAmount
-                                          ?.toInt() ??
-                                      0,
-                                  paidAmount: purchaseTransaction?.paidAmount
-                                          ?.toInt() ??
-                                      0,
-                                  dueAmount:
-                                      purchaseTransaction?.dueAmount?.toInt() ??
-                                          0,
-                                  dateTime: DateTime.parse(
-                                      purchaseTransaction?.purchaseDate ?? ""),
-                                  transactionID:
-                                      purchaseTransaction?.invoice ?? '',
-                                  status:
-                                      (purchaseTransaction?.dueAmount ?? 0) <= 0
-                                          ? "Paid"
-                                          : "Unpaid",
-                                  customOptions: ["Return", "Edit"],
-                                  onReceived: () => print("On Received"),
-                                  onReturn: () => print("On Return"),
-                                  onEdit: () async => await Get.toNamed(
-                                    '/add-purchase',
-                                    arguments: {
-                                      "isEditMode": true,
-                                      "editPurchaseValue": controller
-                                          .purchaseRepo
-                                          .purchaseList
-                                          ?.data
-                                          ?.purchase
-                                          ?.data?[index],
-                                    },
-                                  )?.then(
-                                    (value) {
-                                      controller.handleGroupingPurchase();
-                                      controller.handleTabController();
-                                    },
-                                  ),
-                                  /* onDelete: () => Get.dialog(
+                ],
+              ),
+              child: Obx(
+                () => controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : TabBarView(
+                        controller: controller.tabController,
+                        children: List.generate(
+                          controller.tabTitle.length,
+                          (tabIndex) {
+                            final purchaseList =
+                                controller.purchaseRepo.purchaseLists;
+
+                            return
+
+                                // purchaseList.isEmpty
+                                //     ? AcnooEmptyScreen(
+                                //         yourMsg: 'No Sales Data Found')
+                                //     :
+
+                                Container(
+                              child: PagedListView(
+                                pagingController: controller.pagingController,
+                                keyboardDismissBehavior:
+                                    ScrollViewKeyboardDismissBehavior.onDrag,
+                                builderDelegate:
+                                    PagedChildBuilderDelegate<PurchaseData>(
+                                  itemBuilder: (context, item, index) =>
+                                      TransactionInfoWidget(
+                                    onTap: () => print(item.id),
+                                    customerName: item.party?.name,
+                                    totalAmount: item.totalAmount?.toInt() ?? 0,
+                                    paidAmount: item.paidAmount?.toInt() ?? 0,
+                                    dueAmount: item.dueAmount?.toInt() ?? 0,
+                                    dateTime:
+                                        DateTime.parse(item.purchaseDate ?? ""),
+                                    transactionID: item.invoice ?? '',
+                                    status: (item.dueAmount ?? 0) <= 0
+                                        ? "Paid"
+                                        : "Unpaid",
+                                    customOptions: ["Return", "Edit"],
+                                    onReceived: () => print("On Received"),
+                                    onReturn: () => print("On Return"),
+                                    onEdit: () async => await Get.toNamed(
+                                      '/add-purchase',
+                                      arguments: {
+                                        "isEditMode": true,
+                                        "editPurchaseValue": item,
+                                      },
+                                    )?.then(
+                                      (value) {
+                                        controller.handleTabController();
+                                      },
+                                    ),
+                                    /* onDelete: () => Get.dialog(
                                     ShowRemoveAlert(
                                       msg:
                                           'Are you sure you want to delete this product?',
@@ -204,66 +205,24 @@ class PurchaseListView extends StatelessWidget {
                                       },
                                     ),
                                   ), */
-                                );
-                              },
-                            ),
-
-                      ...controller.groupedPurchaseList.entries
-                          .map((groupedPurchaseList) {
-                        return ListView.builder(
-                          padding: REdgeInsets.only(bottom: 80),
-                          itemCount: groupedPurchaseList.value.length,
-                          itemBuilder: (context, index) {
-                            final purchaseTransaction =
-                                groupedPurchaseList.value[index];
-                            return TransactionInfoWidget(
-                              totalAmount:
-                                  purchaseTransaction.totalAmount?.toInt() ?? 0,
-                              paidAmount:
-                                  purchaseTransaction.paidAmount?.toInt() ?? 0,
-                              dueAmount:
-                                  purchaseTransaction.dueAmount?.toInt() ?? 0,
-                              dateTime: DateTime.parse(
-                                  purchaseTransaction.purchaseDate ?? ""),
-                              transactionID: purchaseTransaction.invoice ?? '',
-                              status: (purchaseTransaction.dueAmount ?? 0) <= 0
-                                  ? "Paid"
-                                  : "Unpaid",
-                              onReceived: () => print("On Received"),
-                              onReturn: () => print("On Return"),
-                              onEdit: () async => await Get.toNamed(
-                                '/add-purchase',
-                                arguments: {
-                                  "isEditMode": true,
-                                  "editPurchaseValue": purchaseTransaction,
-                                },
-                              )?.then(
-                                (value) {
-                                  controller.handleGroupingPurchase();
-                                  controller.handleTabController();
-                                },
-                              ),
-                              onDelete: () => Get.dialog(
-                                ShowRemoveAlert(
-                                  msg:
-                                      'Are you sure you want to delete this product?',
-                                  onCancel: () => Get.close(1),
-                                  onYes: () async {
-                                    await controller
-                                        .deletePurchase(purchaseTransaction.id!)
-                                        .then(
-                                          (value) => Get.close(1),
-                                        );
-                                  },
+                                  ),
+                                  noMoreItemsIndicatorBuilder: (context) =>
+                                      Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        20, 20, 20, 40 * 2),
+                                    child: Center(
+                                      child: Text('No More Data Found'),
+                                    ),
+                                  ),
+                                  noItemsFoundIndicatorBuilder: (context) =>
+                                      CircleAvatar(),
                                 ),
                               ),
                             );
                           },
-                        );
-                      }).toList(),
-                    ],
-                  ),
-          ),
+                        ),
+                      ),
+              )),
         ),
       ),
     );
