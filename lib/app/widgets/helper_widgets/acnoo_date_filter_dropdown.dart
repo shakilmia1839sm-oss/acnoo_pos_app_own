@@ -97,7 +97,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
           ],
         ),
       ),
-      dropdownStyleData: DropdownStyleData(width: 110.w),
+      dropdownStyleData: DropdownStyleData(width: 100.w),
       items: filters
           .map(
             (e) => DropdownMenuItem(
