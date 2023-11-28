@@ -1,0 +1,151 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
+import 'package:unicons/unicons.dart';
+
+import '../constants.dart';
+
+class AcnooDateFilterDropdown extends StatefulWidget {
+  const AcnooDateFilterDropdown({
+    super.key,
+    required this.onChanged,
+  });
+
+  final void Function({String? fromDate, String? toDate}) onChanged;
+
+  @override
+  State<AcnooDateFilterDropdown> createState() =>
+      _AcnooDateFilterDropdownState();
+}
+
+class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
+  List<String> filters = [
+    'Daily',
+    'Weekly',
+    'Monthly',
+    'Yearly',
+    'Custom',
+  ];
+  String? _selectedFilter;
+  DateTime _fromDate = DateTime.now();
+  DateTime _toDate = DateTime.now();
+
+  void _setDateRange(DateTime start, DateTime end) {
+    _fromDate = start;
+    _toDate = end;
+  }
+
+  Future<void> _setCustomDateRange() async {
+    var dateRange = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime.now().subtract(Duration(days: 365)),
+      lastDate: DateTime.now(),
+      cancelText: "Cancel",
+      confirmText: "Select",
+      builder: (context, child) => Theme(
+        data: ThemeData.light(),
+        child: child!,
+      ),
+    );
+
+    if (dateRange != null) {
+      _setDateRange(dateRange.start, dateRange.end);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    _selectedFilter = filters.first;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DropdownButton2(
+      underline: SizedBox(),
+      style: AcnooTextStyle.kSubtitleText.copyWith(
+        fontSize: 12.spMax,
+        color: AcnooAppColors.k02,
+      ),
+      customButton: Container(
+        padding: REdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: AcnooAppColors.kLine,
+          ),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: Row(
+          children: [
+            Text(
+              _selectedFilter ?? '',
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 12.spMax,
+                fontWeight: FontWeight.w500,
+                color: AcnooAppColors.kWhite,
+              ),
+            ),
+            const Gap(6),
+            Icon(
+              UniconsLine.angle_down,
+              size: 16.sp,
+              color: AcnooAppColors.kWhite,
+            ),
+          ],
+        ),
+      ),
+      dropdownStyleData: DropdownStyleData(width: 110.w),
+      items: filters
+          .map(
+            (e) => DropdownMenuItem(
+              child: Text(e),
+              value: e,
+            ),
+          )
+          .toList(),
+      onChanged: (value) async {
+        _selectedFilter = value;
+
+        if (_selectedFilter == null) return;
+
+        switch (_selectedFilter) {
+          case 'Daily':
+            _setDateRange(DateTime.now(), DateTime.now());
+            break;
+
+          case 'Weekly':
+            _setDateRange(
+                DateTime.now().subtract(Duration(days: 7)), DateTime.now());
+            break;
+
+          case 'Monthly':
+            _setDateRange(
+                DateTime.now().subtract(Duration(days: 30)), DateTime.now());
+            break;
+
+          case 'Yearly':
+            _setDateRange(
+                DateTime.now().subtract(Duration(days: 365)), DateTime.now());
+            break;
+
+          case 'Custom':
+            await _setCustomDateRange();
+            break;
+
+          default:
+            _setDateRange(DateTime.now(), DateTime.now());
+        }
+
+        var formattedFromDate = DateFormat('dd/MM/yyyy').format(_fromDate);
+        var formattedToDate = DateFormat('dd/MM/yyyy').format(_toDate);
+
+        widget.onChanged(fromDate: formattedFromDate, toDate: formattedToDate);
+
+        setState(() {});
+      },
+    );
+  }
+}
