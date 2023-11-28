@@ -14,43 +14,47 @@ class OverviewContainer extends StatelessWidget {
   }) : super(key: key);
 
   final Color? bgColor;
-  final int amount;
+  final num amount;
   final String title;
   final bool showDollaSign;
 
   @override
   Widget build(BuildContext context) {
     //Number formatter
-    String formatAmount(int amount) =>
+    String formatAmount(num amount) =>
         NumberFormat('#,###,###,###,###').format(amount);
 
-    return Container(
-      height: 72.h,
-      width: double.infinity,
-      alignment: Alignment.center,
-      decoration: ShapeDecoration(
+    return LayoutBuilder(builder: (context, constraints) {
+      return Container(
+        constraints: constraints,
+        padding: REdgeInsets.symmetric(vertical: 8),
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
           color: bgColor ?? const Color(0xffEFDDFF),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            showDollaSign ? "\$${formatAmount(amount)}" : "$amount",
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontWeight: FontWeight.w600,
-              fontSize: 16.spMax,
-            ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8.r),
           ),
-          RSizedBox(height: 8),
-          Text(
-            title,
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 14.spMax,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              showDollaSign ? "\$${formatAmount(amount)}" : "$amount",
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 16.spMax,
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+            RSizedBox(height: 4),
+            Text(
+              title,
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 14.spMax,
+              ),
+            ),
+          ],
+        ),
+      );
+    });
   }
 }
