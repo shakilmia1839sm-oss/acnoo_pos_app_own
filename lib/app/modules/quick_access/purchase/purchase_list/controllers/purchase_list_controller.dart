@@ -10,12 +10,15 @@ class PurchaseListController extends GetxController
     with GetTickerProviderStateMixin {
   final purchaseRepo = PurchaseRepoSingleton.instance;
 
+  //------------Purchase List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
+  final int pageSize = 4;
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? selectedFilter;
+  //------------Purchase List Filter Properties------------//
 
-  //Pagination
-  final int pageSize = 4;
+  //------------Purchase List Pagination Properties------------//
   final PagingController<int, PurchaseData> pagingController =
       PagingController(firstPageKey: 1);
 
@@ -26,6 +29,7 @@ class PurchaseListController extends GetxController
         searchQuery: searchController.text,
         fromDate: fromDate,
         toDate: toDate,
+        filter: selectedFilter,
       );
 
       if (result != null) {
@@ -55,7 +59,9 @@ class PurchaseListController extends GetxController
       pagingController.error = error;
     }
   }
+  //------------Purchase List Pagination Properties------------//
 
+  /* //! This fuction is commented out cause purchase cannot be deleted
   Future<void> deletePurchase(int purchaseID) async {
     await Get.showOverlay(
       asyncFunction: () async {
@@ -73,7 +79,7 @@ class PurchaseListController extends GetxController
     ).then(
       (value) => update(),
     );
-  }
+  } */
 
   RxNum totalPurchase = RxNum(0);
   void calculateOverview(List<PurchaseData>? purchaseData) {

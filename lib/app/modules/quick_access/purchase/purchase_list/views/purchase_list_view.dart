@@ -80,7 +80,13 @@ class PurchaseListView extends StatelessWidget {
                 AcnooSearchInputField(
                   onFilterTap: () => showModalBottomSheet(
                     context: context,
-                    builder: (context) => _FilterBottomSheet(),
+                    builder: (context) => _FilterBottomSheet(
+                      selectedValue: controller.selectedFilter,
+                      onChanged: (value) {
+                        controller.selectedFilter = value;
+                        controller.pagingController.refresh();
+                      },
+                    ),
                     isScrollControlled: true,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
@@ -97,6 +103,8 @@ class PurchaseListView extends StatelessWidget {
             ).paddingOnly(top: 20, left: 20, right: 20),
             child: PagedListView(
               pagingController: controller.pagingController,
+              padding: EdgeInsets.only(bottom: 80),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
                 itemBuilder: (context, item, index) => TransactionInfoWidget(
                   customerName: item.party?.name,
@@ -129,13 +137,27 @@ class PurchaseListView extends StatelessWidget {
 }
 
 class _FilterBottomSheet extends StatefulWidget {
-  const _FilterBottomSheet({super.key});
+  const _FilterBottomSheet({
+    super.key,
+    this.selectedValue,
+    required this.onChanged,
+  });
+
+  final String? selectedValue;
+  final ValueChanged<String?> onChanged;
 
   @override
   State<_FilterBottomSheet> createState() => __FilterBottomSheetState();
 }
 
 class __FilterBottomSheetState extends State<_FilterBottomSheet> {
+  String? _selectedValue;
+  @override
+  void initState() {
+    super.initState();
+    _selectedValue = widget.selectedValue;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -157,27 +179,27 @@ class __FilterBottomSheetState extends State<_FilterBottomSheet> {
         Column(
           children: [
             DropdownButtonFormField2(
-              value: 1,
+              value: _selectedValue,
               buttonStyleData: ButtonStyleData(width: 0),
               items: [
                 DropdownMenuItem(
                   child: Text('All Purchase'),
-                  value: 1,
+                  value: null,
                 ),
                 DropdownMenuItem(
                   child: Text('Due Purchase'),
-                  value: 2,
+                  value: 'Due',
                 ),
                 DropdownMenuItem(
                   child: Text('Paid Purchase'),
-                  value: 3,
+                  value: 'Paid',
                 ),
                 DropdownMenuItem(
                   child: Text('Return Purchase'),
-                  value: 4,
+                  value: 'Return',
                 ),
               ],
-              onChanged: (value) {},
+              onChanged: (value) => _selectedValue = value,
             ),
             const Gap(24),
             //Action Buttons
@@ -196,7 +218,10 @@ class __FilterBottomSheetState extends State<_FilterBottomSheet> {
                 //Apply Button
                 Expanded(
                   child: TextButton(
-                    onPressed: () => Get.back(),
+                    onPressed: () {
+                      widget.onChanged(_selectedValue);
+                      Navigator.pop(context);
+                    },
                     style: AcnooButtonStyle.kPrimaryTextButton,
                     child: Text('Apply'),
                   ),
