@@ -1,15 +1,16 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:unicons/unicons.dart';
 
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
-import '../../../../../widgets/empty_view.dart';
+import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/purchase_list_controller.dart';
 
@@ -27,52 +28,12 @@ class PurchaseListView extends StatelessWidget {
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-                child: DropdownButton2(
-                  underline: SizedBox(),
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12.spMax,
-                    color: AcnooAppColors.k02,
-                  ),
-                  customButton: Container(
-                    padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kLine,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Row(
-                      children: [
-                        Obx(
-                          () => Text(
-                            controller.selectedFilterFrequency.value,
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 12.spMax,
-                              fontWeight: FontWeight.w500,
-                              color: AcnooAppColors.kWhite,
-                            ),
-                          ),
-                        ),
-                        RSizedBox(width: 6),
-                        Icon(
-                          UniconsLine.angle_down,
-                          size: 16.sp,
-                          color: AcnooAppColors.kWhite,
-                        ),
-                      ],
-                    ),
-                  ),
-                  dropdownStyleData: DropdownStyleData(width: 110.w),
-                  items: controller.filterFrequency
-                      .map(
-                        (e) => DropdownMenuItem(
-                          child: Text(e),
-                          value: e,
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) =>
-                      controller.selectedFilterFrequency.value = value!,
+                child: AcnooDateFilterDropdown(
+                  onChanged: ({fromDate, toDate}) {
+                    controller.fromDate = fromDate;
+                    controller.toDate = toDate;
+                    controller.pagingController.refresh();
+                  },
                 ),
               )
             ],
@@ -89,142 +50,162 @@ class PurchaseListView extends StatelessWidget {
             }),
             label: Text('+ Add Purchas'),
           ),
+
           body: AcnooScaffoldContainer(
-              topBar: Column(
-                children: [
-                  controller.isLoading.value
-                      ? SizedBox()
-
-                      //Tabs
-                      : Container(
-                          width: ScreenUtil().screenWidth,
-                          decoration: BoxDecoration(color: AcnooAppColors.kbg),
-                          child: TabBar(
-                            controller: controller.tabController,
-                            isScrollable: true,
-                            labelColor: AcnooAppColors.kPrimary,
-                            unselectedLabelColor: AcnooAppColors.k03,
-                            indicatorColor: Color(0xFF577EF1),
-                            tabs: List.generate(
-                              controller.tabTitle.length,
-                              (index) => Tab(
-                                child: Text(
-                                  controller.tabTitle[index],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-
-                  //Search Field
-                  Padding(
-                    padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
-                    child: AcnooSearchInputField(onChanged: (value) {
-                      controller.searchController.text = value;
-                      controller.pagingController.refresh();
-                    }),
-
-                    /*  TextFormField(
-                      controller: controller.searchController,
-                      decoration:
-                          AcnooInputDecoration.kSearchTextField.copyWith(
-                        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                        hintText: 'Search here...',
+            topBar: Column(
+              children: [
+                //Overview Containers
+                Row(
+                  children: [
+                    Expanded(
+                      child: Obx(() => OverviewContainer(
+                            amount: controller.totalPurchase.value,
+                            title: 'Total Purchase',
+                            bgColor: Color(0xffD7FFEE),
+                          )),
+                    ),
+                    const Gap(10),
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: 50000000,
+                        title: 'Due Purchase',
+                        bgColor: Color(0xffFFD9D9),
                       ),
-                      onChanged: (value) {
-                        controller.pagingController.refresh();
-                      },
-                    ), */
+                    ),
+                  ],
+                ),
+                const Gap(16),
+
+                //SearchField
+                AcnooSearchInputField(
+                  onFilterTap: () => showModalBottomSheet(
+                    context: context,
+                    builder: (context) => _FilterBottomSheet(),
+                    isScrollControlled: true,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(30),
+                      ),
+                    ),
                   ),
-                ],
+                  onChanged: (value) {
+                    controller.searchController.text = value;
+                    controller.pagingController.refresh();
+                  },
+                ),
+              ],
+            ).paddingOnly(top: 20, left: 20, right: 20),
+            child: PagedListView(
+              pagingController: controller.pagingController,
+              builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
+                itemBuilder: (context, item, index) => TransactionInfoWidget(
+                  customerName: item.party?.name,
+                  totalAmount: item.totalAmount?.toInt() ?? 0,
+                  paidAmount: item.paidAmount?.toInt() ?? 0,
+                  dueAmount: item.dueAmount?.toInt() ?? 0,
+                  dateTime: DateTime.parse(item.purchaseDate ?? ""),
+                  transactionID: item.invoice ?? '',
+                  status: (item.dueAmount ?? 0) <= 0 ? "Paid" : "Unpaid",
+                  customOptions: ["Return", "Edit"],
+                  onReceived: () => print("On Received"),
+                  onReturn: () => print("On Return"),
+                  onEdit: () async => await Get.toNamed(
+                    '/add-purchase',
+                    arguments: {
+                      "isEditMode": true,
+                      "editPurchaseValue": item,
+                    },
+                  )?.then(
+                    (value) => controller.pagingController.refresh(),
+                  ),
+                ),
               ),
-              child: Obx(
-                () => controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
-                    : TabBarView(
-                        controller: controller.tabController,
-                        children: List.generate(
-                          controller.tabTitle.length,
-                          (tabIndex) {
-                            final purchaseList =
-                                controller.purchaseRepo.purchaseLists;
-
-                            return
-
-                                // purchaseList.isEmpty
-                                //     ? AcnooEmptyScreen(
-                                //         yourMsg: 'No Sales Data Found')
-                                //     :
-
-                                Container(
-                              child: PagedListView(
-                                pagingController: controller.pagingController,
-                                keyboardDismissBehavior:
-                                    ScrollViewKeyboardDismissBehavior.onDrag,
-                                builderDelegate:
-                                    PagedChildBuilderDelegate<PurchaseData>(
-                                  itemBuilder: (context, item, index) =>
-                                      TransactionInfoWidget(
-                                    onTap: () => print(item.id),
-                                    customerName: item.party?.name,
-                                    totalAmount: item.totalAmount?.toInt() ?? 0,
-                                    paidAmount: item.paidAmount?.toInt() ?? 0,
-                                    dueAmount: item.dueAmount?.toInt() ?? 0,
-                                    dateTime:
-                                        DateTime.parse(item.purchaseDate ?? ""),
-                                    transactionID: item.invoice ?? '',
-                                    status: (item.dueAmount ?? 0) <= 0
-                                        ? "Paid"
-                                        : "Unpaid",
-                                    customOptions: ["Return", "Edit"],
-                                    onReceived: () => print("On Received"),
-                                    onReturn: () => print("On Return"),
-                                    onEdit: () async => await Get.toNamed(
-                                      '/add-purchase',
-                                      arguments: {
-                                        "isEditMode": true,
-                                        "editPurchaseValue": item,
-                                      },
-                                    )?.then(
-                                      (value) {
-                                        controller.handleTabController();
-                                      },
-                                    ),
-                                    /* onDelete: () => Get.dialog(
-                                    ShowRemoveAlert(
-                                      msg:
-                                          'Are you sure you want to delete this product?',
-                                      onCancel: () => Get.close(1),
-                                      onYes: () async {
-                                        await controller
-                                            .deletePurchase(
-                                                purchaseTransaction!.id!)
-                                            .then(
-                                              (value) => Get.close(1),
-                                            );
-                                      },
-                                    ),
-                                  ), */
-                                  ),
-                                  noMoreItemsIndicatorBuilder: (context) =>
-                                      Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        20, 20, 20, 40 * 2),
-                                    child: Center(
-                                      child: Text('No More Data Found'),
-                                    ),
-                                  ),
-                                  noItemsFoundIndicatorBuilder: (context) =>
-                                      CircleAvatar(),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-              )),
+            ),
+          ),
         ),
       ),
+    );
+  }
+}
+
+class _FilterBottomSheet extends StatefulWidget {
+  const _FilterBottomSheet({super.key});
+
+  @override
+  State<_FilterBottomSheet> createState() => __FilterBottomSheetState();
+}
+
+class __FilterBottomSheetState extends State<_FilterBottomSheet> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: REdgeInsets.symmetric(horizontal: 24),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Filter'),
+              IconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: Icon(Icons.close),
+              )
+            ],
+          ),
+        ),
+        Column(
+          children: [
+            DropdownButtonFormField2(
+              value: 1,
+              buttonStyleData: ButtonStyleData(width: 0),
+              items: [
+                DropdownMenuItem(
+                  child: Text('All Purchase'),
+                  value: 1,
+                ),
+                DropdownMenuItem(
+                  child: Text('Due Purchase'),
+                  value: 2,
+                ),
+                DropdownMenuItem(
+                  child: Text('Paid Purchase'),
+                  value: 3,
+                ),
+                DropdownMenuItem(
+                  child: Text('Return Purchase'),
+                  value: 4,
+                ),
+              ],
+              onChanged: (value) {},
+            ),
+            const Gap(24),
+            //Action Buttons
+            Row(
+              children: [
+                //Cancel Button
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Get.back(),
+                    style: AcnooButtonStyle.kTertiaryButton,
+                    child: Text('Cancel'),
+                  ),
+                ),
+                const Gap(18),
+
+                //Apply Button
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Get.back(),
+                    style: AcnooButtonStyle.kPrimaryTextButton,
+                    child: Text('Apply'),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ).paddingSymmetric(horizontal: 20, vertical: 16)
+      ],
     );
   }
 }
