@@ -123,6 +123,10 @@ class PurchaseListView extends StatelessWidget {
                   )?.then(
                     (value) => controller.pagingController.refresh(),
                   ),
+                  onPrintTap: () =>
+                      Get.toNamed('/invoice-print-setting', arguments: {
+                    'invoiceData': item,
+                  }),
                 ),
               ),
             ),

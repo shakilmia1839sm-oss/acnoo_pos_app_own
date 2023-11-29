@@ -116,8 +116,11 @@ class InvoicePrintSettingView extends StatelessWidget {
                 child: Expanded(
                   child: InkWell(
                     onTap: () async {
-                      var paths = await generateSaleDocument(saleInvoice: controller.saleInvoice!, userInfo: controller.userInfo!);
-                      final result = await Share.shareXFiles([XFile(paths)], text: 'Invoice');
+                      var paths = await generateSaleDocument(
+                          saleInvoice: controller.saleInvoice!,
+                          userInfo: controller.userInfo!);
+                      final result = await Share.shareXFiles([XFile(paths)],
+                          text: 'Invoice');
 
                       if (result.status == ShareResultStatus.success) {
                         print('Thank you for sharing the picture!');
@@ -298,14 +301,23 @@ class InvoicePrintSettingView extends StatelessWidget {
                 //Item Overview
                 CustomTable(
                   productNames: controller.saleInvoice?.saleDetails
-                      ?.map((sale) => sale.product?.name)
-                      .toList(),
+                          ?.map((sale) => sale.product?.name)
+                          .toList() ??
+                      controller.purchaseInvoice?.purchaseDetails
+                          ?.map((purchase) => purchase.product?.name)
+                          .toList(),
                   quantities: controller.saleInvoice?.saleDetails
-                      ?.map((sale) => sale.quantity ?? 0)
-                      .toList(),
+                          ?.map((sale) => sale.quantity ?? 0)
+                          .toList() ??
+                      controller.purchaseInvoice?.purchaseDetails
+                          ?.map((purchase) => purchase.quantity ?? 0)
+                          .toList(),
                   unitPrices: controller.saleInvoice?.saleDetails
-                      ?.map((sale) => sale.salePrice ?? 0)
-                      .toList(),
+                          ?.map((sale) => sale.salePrice ?? 0)
+                          .toList() ??
+                      controller.purchaseInvoice?.purchaseDetails
+                          ?.map((purchase) => purchase.purchasePrice ?? 0)
+                          .toList(),
                 ),
 
                 //Divider
