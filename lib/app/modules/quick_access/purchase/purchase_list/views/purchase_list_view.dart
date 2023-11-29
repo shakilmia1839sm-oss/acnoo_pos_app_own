@@ -44,10 +44,7 @@ class PurchaseListView extends StatelessWidget {
             onPressed: () async =>
                 await Get.toNamed('/add-purchase', arguments: {
               "isEditMode": false,
-            })!
-                    .then((value) {
-              controller.update();
-            }),
+            })?.then((value) => controller.pagingController.refresh()),
             label: Text('+ Add Purchas'),
           ),
 
