@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 
 class SalesListController extends GetxController
     with GetTickerProviderStateMixin {
@@ -18,6 +19,19 @@ class SalesListController extends GetxController
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? selectedFilter;
+  //Filter By Frequency
+  List<AcnooCustomFilters> filters = [
+    AcnooCustomFilters(
+      title: 'Sales Type*',
+      filters: {
+        'All Sales': null,
+        'Due Sales': 'Due',
+        'Paid Sales': 'Paid',
+        'Return Sales': 'Return',
+        'Loan Sales': 'Loan',
+      },
+    ),
+  ];
   //------------Sales List Filter Properties------------//
 
   //------------Sales List Pagination Properties------------//
@@ -68,16 +82,6 @@ class SalesListController extends GetxController
   void handleTabController() {
     tabController = TabController(length: tabTitle.length, vsync: this);
   }
-
-  //Filter By Frequency
-  List<String> filters = <String>[
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-    'Custom',
-  ];
-  Rx<String?> selectedFilterFrequency = Rx<String?>(null);
 
   //Tab Title
   List<String> tabTitle = [

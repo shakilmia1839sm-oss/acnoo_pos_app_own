@@ -7,6 +7,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
+import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
@@ -84,22 +85,21 @@ class SalesListView extends StatelessWidget {
 
                 //SearchField
                 AcnooSearchInputField(
-                  // onFilterTap: () => showModalBottomSheet(
-                  //   context: context,
-                  //   builder: (context) => _FilterBottomSheet(
-                  //     selectedValue: controller.selectedFilter,
-                  //     onChanged: (value) {
-                  //       controller.selectedFilter = value;
-                  //       controller.pagingController.refresh();
-                  //     },
-                  //   ),
-                  //   isScrollControlled: true,
-                  //   shape: RoundedRectangleBorder(
-                  //     borderRadius: BorderRadius.vertical(
-                  //       top: Radius.circular(30),
-                  //     ),
-                  //   ),
-                  // ),
+                  onFilterTap: () => showModalBottomSheet(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(30),
+                      ),
+                    ),
+                    context: context,
+                    builder: (context) => AcnooFilterBottomSheet(
+                      filters: controller.filters,
+                      onChanged: (value) {
+                        controller.selectedFilter = value?.first.selectedValue;
+                        controller.pagingController.refresh();
+                      },
+                    ),
+                  ),
                   onChanged: (value) {
                     controller.searchController.text = value;
                     controller.pagingController.refresh();
