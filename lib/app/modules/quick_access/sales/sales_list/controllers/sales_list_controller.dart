@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
@@ -8,62 +10,60 @@ class SalesListController extends GetxController
     with GetTickerProviderStateMixin {
   late TabController tabController;
 
-  RxList<SaleData> salesList = <SaleData>[].obs;
-
   final salesRepo = SalesRepoSingleton.instance;
 
-  String? fromDate;
-  String? toDate;
-  int? pageNumber = 1;
-  Future<bool> loadMoreSale({bool loadNew = false}) async {
-    print("GetDataCall$pageNumber");
+  //------------Sales List Filter Properties------------//
+  late final TextEditingController searchController = TextEditingController();
+  final int pageSize = 4;
+  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? selectedFilter;
+  //------------Sales List Filter Properties------------//
 
+  //------------Sales List Pagination Properties------------//
+  final PagingController<int, SaleData> pagingController =
+      PagingController(firstPageKey: 1);
+
+  Future<List<SaleData>> getSalesList(int pageKey) async {
     try {
-      if (loadNew) {
-        salesList.clear();
-        pageNumber = 1;
-      }
-
       final result = await salesRepo.searchSalesList(
-        nextPage: pageNumber?.toString(),
+        nextPage: pageKey.toString(),
         searchQuery: searchController.text,
         fromDate: fromDate,
         toDate: toDate,
+        filter: selectedFilter,
       );
 
-      final data = result?['data'];
-      final newData = data?.data?.sale?.data ?? [];
+      if (result != null) {
+        var _data = result['data'] as SalesListModel;
 
-      // Check for duplicates and only add new data
-      final uniqueData = newData.where((newItem) =>
-          !salesList.any((existingItem) => existingItem.id == newItem.id));
-
-      salesList.addAll(uniqueData);
-      salesRepo.saleList = salesList;
-
-      pageNumber = (data?.data?.sale?.currentPage ?? 0) + 1;
-
-      if ((data?.data?.sale?.lastPage ?? 0) < pageNumber!) {
-        pageNumber = null;
-        return false;
+        // calculateOverview(_data);
+        return _data.data?.sale?.data ?? [];
       }
-
-      update();
-      return true; // More items can be loaded
     } catch (error) {
-      print("Error loading more data: $error");
-      return false; // An error occurred
+      print('Error fetching sales list: $error');
+    }
+
+    return [];
+  }
+
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getSalesList(pageKey);
+
+      final isLastPage = newItems.length < pageSize;
+
+      if (isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
     }
   }
-
-  RxBool isLoading = false.obs;
-  Future<void> getSalesData() async {
-    isLoading(true);
-    bool complete = false;
-    await loadMoreSale(loadNew: true)
-        .then((value) => complete = true); //salesRepo.getSalesData();
-    complete ? isLoading(false) : isLoading(true);
-  }
+  //------------Sales List Pagination Properties------------//
 
   void handleTabController() {
     tabController = TabController(length: tabTitle.length, vsync: this);
@@ -78,32 +78,6 @@ class SalesListController extends GetxController
     'Custom',
   ];
   Rx<String?> selectedFilterFrequency = Rx<String?>(null);
-
-  Future<void> handleFilter({
-    String? fromDate,
-    String? toDate,
-    String? searchString,
-    String? status,
-  }) async {
-    isLoading(true);
-    salesList.clear();
-    Map<String, dynamic>? result = await salesRepo.searchSalesList(
-      fromDate: fromDate,
-      toDate: toDate,
-      searchQuery: searchString,
-      filter: status,
-    );
-    if (result != null) {
-      bool _complete = result["loading"];
-      if (result['data'] is SalesListModel) {
-        final SalesListModel _data = result['data'];
-        salesList(_data.data?.sale?.data ?? []);
-      }
-
-      isLoading(_complete);
-    }
-    update();
-  }
 
   //Tab Title
   List<String> tabTitle = [
@@ -134,20 +108,13 @@ class SalesListController extends GetxController
   }
 
   RxBool foundSale = RxBool(false);
-  TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
-    selectedFilterFrequency(filters.first);
-    handleTabController();
-
-    await getSalesData().then(
-      (value) {
-        loadMoreSale(loadNew: true);
-        handleTabController();
-        update();
-      },
-    );
     super.onInit();
+
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
   }
 }

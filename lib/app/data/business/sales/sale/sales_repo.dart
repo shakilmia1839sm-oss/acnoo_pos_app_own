@@ -116,7 +116,7 @@ class _SalesRepository {
         },
       );
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 404) {
         SalesListModel salesListModel =
             SalesListModel.fromJson(jsonDecode(response.body));
 
