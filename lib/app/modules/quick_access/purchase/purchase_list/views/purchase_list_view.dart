@@ -98,35 +98,40 @@ class PurchaseListView extends StatelessWidget {
                 ),
               ],
             ).paddingOnly(top: 20, left: 20, right: 20),
-            child: PagedListView(
-              pagingController: controller.pagingController,
-              padding: EdgeInsets.only(bottom: 80),
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
-                itemBuilder: (context, item, index) => TransactionInfoWidget(
-                  customerName: item.party?.name,
-                  totalAmount: item.totalAmount?.toInt() ?? 0,
-                  paidAmount: item.paidAmount?.toInt() ?? 0,
-                  dueAmount: item.dueAmount?.toInt() ?? 0,
-                  dateTime: DateTime.parse(item.purchaseDate ?? ""),
-                  transactionID: item.invoice ?? '',
-                  status: item.paidStatus ?? 'Paid',
-                  customOptions: ["Return", "Edit"],
-                  onReceived: () => print("On Received"),
-                  onReturn: () => print("On Return"),
-                  onEdit: () async => await Get.toNamed(
-                    '/add-purchase',
-                    arguments: {
-                      "isEditMode": true,
-                      "editPurchaseValue": item,
-                    },
-                  )?.then(
-                    (value) => controller.pagingController.refresh(),
+            child: RefreshIndicator.adaptive(
+              onRefresh: () =>
+                  Future.sync(() => controller.pagingController.refresh()),
+              child: PagedListView(
+                pagingController: controller.pagingController,
+                padding: EdgeInsets.only(bottom: 80),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
+                  itemBuilder: (context, item, index) => TransactionInfoWidget(
+                    customerName: item.party?.name,
+                    totalAmount: item.totalAmount?.toInt() ?? 0,
+                    paidAmount: item.paidAmount?.toInt() ?? 0,
+                    dueAmount: item.dueAmount?.toInt() ?? 0,
+                    dateTime: DateTime.parse(item.purchaseDate ?? ""),
+                    transactionID: item.invoice ?? '',
+                    status: item.paidStatus ?? 'Paid',
+                    customOptions: ["Return", "Edit"],
+                    onReceived: () => print("On Received"),
+                    onReturn: () => print("On Return"),
+                    onEdit: () async => await Get.toNamed(
+                      '/add-purchase',
+                      arguments: {
+                        "isEditMode": true,
+                        "editPurchaseValue": item,
+                      },
+                    )?.then(
+                      (value) => controller.pagingController.refresh(),
+                    ),
+                    onPrintTap: () =>
+                        Get.toNamed('/invoice-print-setting', arguments: {
+                      'invoiceData': item,
+                    }),
                   ),
-                  onPrintTap: () =>
-                      Get.toNamed('/invoice-print-setting', arguments: {
-                    'invoiceData': item,
-                  }),
                 ),
               ),
             ),
