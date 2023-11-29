@@ -34,6 +34,8 @@ class PurchaseListController extends GetxController
 
       if (result != null) {
         var _data = result['data'] as PurchaseListModel;
+
+        calculateOverview(_data);
         return _data.data?.purchase?.data ?? [];
       }
     } catch (error) {
@@ -82,21 +84,22 @@ class PurchaseListController extends GetxController
   } */
 
   RxNum totalPurchase = RxNum(0);
-  void calculateOverview(List<PurchaseData>? purchaseData) {
-    if (purchaseData == null) return;
+  RxNum totalDue = RxNum(0);
+  void calculateOverview(PurchaseListModel? purchaseListModel) {
+    totalPurchase(0);
+    totalDue(0);
+    if (purchaseListModel == null) return;
+    totalPurchase(
+        purchaseListModel.data?.purchaseFilterTotal?.first.purchaseTotal ?? 0);
 
-    num _totalPurchase = purchaseData.fold(0,
-        (previousValue, element) => (element.totalAmount ?? 0) + previousValue);
-
-    totalPurchase(_totalPurchase);
+    totalDue(
+        purchaseListModel.data?.purchaseFilterTotal?.first.purchaseDue ?? 0);
   }
 
   @override
   void onInit() async {
     pagingController.addPageRequestListener(
-      (pageKey) => pagination(pageKey: pageKey).then(
-        (value) => calculateOverview(pagingController.itemList),
-      ),
+      (pageKey) => pagination(pageKey: pageKey),
     );
 
     super.onInit();

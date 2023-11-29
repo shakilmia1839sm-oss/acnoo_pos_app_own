@@ -272,7 +272,7 @@ class _PurchaseRepository {
         },
       );
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 404) {
         PurchaseListModel purchaseListModel =
             PurchaseListModel.fromJson(jsonDecode(response.body));
 

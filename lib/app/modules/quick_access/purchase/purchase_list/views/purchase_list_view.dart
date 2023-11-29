@@ -52,25 +52,25 @@ class PurchaseListView extends StatelessWidget {
             topBar: Column(
               children: [
                 //Overview Containers
-                Row(
-                  children: [
-                    Expanded(
-                      child: Obx(() => OverviewContainer(
+                Obx(() => Row(
+                      children: [
+                        Expanded(
+                          child: OverviewContainer(
                             amount: controller.totalPurchase.value,
                             title: 'Total Purchase',
                             bgColor: Color(0xffD7FFEE),
-                          )),
-                    ),
-                    const Gap(10),
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: 50000000,
-                        title: 'Due Purchase',
-                        bgColor: Color(0xffFFD9D9),
-                      ),
-                    ),
-                  ],
-                ),
+                          ),
+                        ),
+                        const Gap(10),
+                        Expanded(
+                          child: OverviewContainer(
+                            amount: controller.totalDue.value,
+                            title: 'Due Purchase',
+                            bgColor: Color(0xffFFD9D9),
+                          ),
+                        ),
+                      ],
+                    )),
                 const Gap(16),
 
                 //SearchField

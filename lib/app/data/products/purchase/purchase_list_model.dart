@@ -33,13 +33,29 @@ class PurchaseListModel {
 
 class Data {
   Purchase? purchase;
+  List<PurchaseGrandInfo>? purchaseGrandInfo;
+  List<PurchaseFilterTotal>? purchaseFilterTotal;
 
-  Data({this.purchase});
+  Data({this.purchase, this.purchaseGrandInfo, this.purchaseFilterTotal});
 
   Data.fromJson(Map<String, dynamic> json) {
     if (json["purchase"] is Map) {
       purchase =
           json["purchase"] == null ? null : Purchase.fromJson(json["purchase"]);
+    }
+    if (json["purchase_grand_info"] is List) {
+      purchaseGrandInfo = json["purchase_grand_info"] == null
+          ? null
+          : (json["purchase_grand_info"] as List)
+              .map((e) => PurchaseGrandInfo.fromJson(e))
+              .toList();
+    }
+    if (json["purchase_filter_total"] is List) {
+      purchaseFilterTotal = json["purchase_filter_total"] == null
+          ? null
+          : (json["purchase_filter_total"] as List)
+              .map((e) => PurchaseFilterTotal.fromJson(e))
+              .toList();
     }
   }
 
@@ -48,6 +64,74 @@ class Data {
     if (purchase != null) {
       _data["purchase"] = purchase?.toJson();
     }
+    if (purchaseGrandInfo != null) {
+      _data["purchase_grand_info"] =
+          purchaseGrandInfo?.map((e) => e.toJson()).toList();
+    }
+    if (purchaseFilterTotal != null) {
+      _data["purchase_filter_total"] =
+          purchaseFilterTotal?.map((e) => e.toJson()).toList();
+    }
+    return _data;
+  }
+}
+
+class PurchaseFilterTotal {
+  int? purchaseTotal;
+  int? purchasePaid;
+  int? purchaseDue;
+
+  PurchaseFilterTotal(
+      {this.purchaseTotal, this.purchasePaid, this.purchaseDue});
+
+  PurchaseFilterTotal.fromJson(Map<String, dynamic> json) {
+    if (json["purchase_total"] is num) {
+      purchaseTotal = (json["purchase_total"] as num).toInt();
+    }
+    if (json["purchase_paid"] is num) {
+      purchasePaid = (json["purchase_paid"] as num).toInt();
+    }
+    if (json["purchase_due"] is num) {
+      purchaseDue = (json["purchase_due"] as num).toInt();
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["purchase_total"] = purchaseTotal;
+    _data["purchase_paid"] = purchasePaid;
+    _data["purchase_due"] = purchaseDue;
+    return _data;
+  }
+}
+
+class PurchaseGrandInfo {
+  int? purchaseTotalAmount;
+  int? purchasePaidAmount;
+  int? purchaseDueAmount;
+
+  PurchaseGrandInfo(
+      {this.purchaseTotalAmount,
+      this.purchasePaidAmount,
+      this.purchaseDueAmount});
+
+  PurchaseGrandInfo.fromJson(Map<String, dynamic> json) {
+    if (json["purchase_total_amount"] is num) {
+      purchaseTotalAmount = (json["purchase_total_amount"] as num).toInt();
+    }
+    if (json["purchase_paid_amount"] is num) {
+      purchasePaidAmount = (json["purchase_paid_amount"] as num).toInt();
+    }
+    if (json["purchase_due_amount"] is num) {
+      purchaseDueAmount = (json["purchase_due_amount"] as num).toInt();
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["purchase_total_amount"] = purchaseTotalAmount;
+    _data["purchase_paid_amount"] = purchasePaidAmount;
+    _data["purchase_due_amount"] = purchaseDueAmount;
     return _data;
   }
 }
@@ -186,12 +270,14 @@ class PurchaseData {
   String? invoice;
   int? reward;
   int? totalAmount;
-  int? paidAmount;
-  int? dueAmount;
   int? discount;
   int? discountPercent;
   int? vatAmount;
   int? vatPercent;
+  int? paidAmount;
+  int? dueAmount;
+  int? grandTotal;
+  String? paidStatus;
   int? status;
   int? paymentTypeId;
   dynamic paymentAccountCard;
@@ -215,12 +301,14 @@ class PurchaseData {
       this.invoice,
       this.reward,
       this.totalAmount,
-      this.paidAmount,
-      this.dueAmount,
       this.discount,
       this.discountPercent,
       this.vatAmount,
       this.vatPercent,
+      this.paidAmount,
+      this.dueAmount,
+      this.grandTotal,
+      this.paidStatus,
       this.status,
       this.paymentTypeId,
       this.paymentAccountCard,
@@ -260,12 +348,6 @@ class PurchaseData {
     if (json["total_amount"] is num) {
       totalAmount = (json["total_amount"] as num).toInt();
     }
-    if (json["paid_amount"] is num) {
-      paidAmount = (json["paid_amount"] as num).toInt();
-    }
-    if (json["due_amount"] is num) {
-      dueAmount = (json["due_amount"] as num).toInt();
-    }
     if (json["discount"] is num) {
       discount = (json["discount"] as num).toInt();
     }
@@ -277,6 +359,18 @@ class PurchaseData {
     }
     if (json["vat_percent"] is num) {
       vatPercent = (json["vat_percent"] as num).toInt();
+    }
+    if (json["paid_amount"] is num) {
+      paidAmount = (json["paid_amount"] as num).toInt();
+    }
+    if (json["due_amount"] is num) {
+      dueAmount = (json["due_amount"] as num).toInt();
+    }
+    if (json["grand_total"] is num) {
+      grandTotal = (json["grand_total"] as num).toInt();
+    }
+    if (json["paid_status"] is String) {
+      paidStatus = json["paid_status"];
     }
     if (json["status"] is num) {
       status = (json["status"] as num).toInt();
@@ -323,12 +417,14 @@ class PurchaseData {
     _data["invoice"] = invoice;
     _data["reward"] = reward;
     _data["total_amount"] = totalAmount;
-    _data["paid_amount"] = paidAmount;
-    _data["due_amount"] = dueAmount;
     _data["discount"] = discount;
     _data["discount_percent"] = discountPercent;
     _data["vat_amount"] = vatAmount;
     _data["vat_percent"] = vatPercent;
+    _data["paid_amount"] = paidAmount;
+    _data["due_amount"] = dueAmount;
+    _data["grand_total"] = grandTotal;
+    _data["paid_status"] = paidStatus;
     _data["status"] = status;
     _data["payment_type_id"] = paymentTypeId;
     _data["payment_account_card"] = paymentAccountCard;
@@ -469,9 +565,9 @@ class Product {
   int? id;
   int? businessId;
   int? productCategoryId;
-  int? brandId;
+  dynamic brandId;
   dynamic pModelId;
-  int? unitId;
+  dynamic unitId;
   dynamic warehouseId;
   String? name;
   int? quantity;
@@ -539,13 +635,9 @@ class Product {
     if (json["product_category_id"] is num) {
       productCategoryId = (json["product_category_id"] as num).toInt();
     }
-    if (json["brand_id"] is num) {
-      brandId = (json["brand_id"] as num).toInt();
-    }
+    brandId = json["brand_id"];
     pModelId = json["p_model_id"];
-    if (json["unit_id"] is num) {
-      unitId = (json["unit_id"] as num).toInt();
-    }
+    unitId = json["unit_id"];
     warehouseId = json["warehouse_id"];
     if (json["name"] is String) {
       name = json["name"];
