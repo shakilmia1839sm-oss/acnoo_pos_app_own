@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../../services/connectivity_service/connectivity.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
-import '../../../../data/auth/user_authentication.dart';
+import '../../../../data/auth/user_authentication_provider.dart';
 
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
