@@ -9,50 +9,53 @@ class AcnooNoInternetDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
-      title: Container(
-        height: 92,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/acnoo_assets/no_internet.png'),
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        title: Container(
+          height: 92,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/images/acnoo_assets/no_internet.png'),
+            ),
           ),
         ),
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'No Internet',
-            style: AcnooTextStyle.kHeadingText.copyWith(
-              color: Colors.black,
-              fontWeight: FontWeight.w600,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'No Internet',
+              style: AcnooTextStyle.kHeadingText.copyWith(
+                color: Colors.black,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const Gap(8),
+            Text(
+              'No Internet connection. Make sure Wi-Fi or cellular data is turned on, then try again',
+              textAlign: TextAlign.center,
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                color: Color(0xff525252),
+              ),
+            )
+          ],
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          SizedBox.fromSize(
+            size: Size(183, 48),
+            child: TextButton(
+              onPressed: onRetry,
+              style: AcnooButtonStyle.kPrimaryTextButton,
+              child: Text('Retry'),
             ),
           ),
-          const Gap(8),
-          Text(
-            'No Internet connection. Make sure Wi-Fi or cellular data is turned on, then try again',
-            textAlign: TextAlign.center,
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              color: Color(0xff525252),
-            ),
-          )
         ],
+        actionsPadding: EdgeInsets.only(bottom: 20),
       ),
-      actionsAlignment: MainAxisAlignment.center,
-      actions: [
-        SizedBox.fromSize(
-          size: Size(183, 48),
-          child: TextButton(
-            onPressed: onRetry,
-            style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('Retry'),
-          ),
-        ),
-      ],
-      actionsPadding: EdgeInsets.only(bottom: 20),
     );
   }
 }
