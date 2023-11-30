@@ -1,11 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
+// import 'dart:typed_data';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:pdf/pdf.dart';
-
 
 import '../data/business/sales/sale/sales_list_model.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -13,7 +12,8 @@ import 'package:pdf/widgets.dart' as pw;
 import '../data/user_info/user_info_model.dart';
 
 ///___________Sales_PDF_Formats____________________________________________________________________________________________________________________________
-FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required UserInfo userInfo}) async {
+FutureOr<String> generateSaleDocument(
+    {required SaleData saleInvoice, required UserInfo userInfo}) async {
   final pw.Document doc = pw.Document();
   // double totalAmount({required SaleTransactionModel transactions}) {
   //   double amount = 0;
@@ -32,7 +32,8 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       header: (pw.Context context) {
         return pw.Padding(
-          padding: const pw.EdgeInsets.only(left: 20.0, right: 20, bottom: 20, top: 5),
+          padding: const pw.EdgeInsets.only(
+              left: 20.0, right: 20, bottom: 20, top: 5),
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
@@ -42,9 +43,11 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                 padding: const pw.EdgeInsets.all(10.0),
                 child: pw.Center(
                   child: pw.Text(
-                    userInfo.business?.name ??
-                        'Business Name',
-                    style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black, fontSize: 22.0, fontWeight: pw.FontWeight.bold),
+                    userInfo.business?.name ?? 'Business Name',
+                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        color: PdfColors.black,
+                        fontSize: 22.0,
+                        fontWeight: pw.FontWeight.bold),
                   ),
                 ),
               ),
@@ -56,235 +59,295 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                 child: pw.Center(
                     child: pw.Container(
                         decoration: pw.BoxDecoration(
-                          border: pw.Border.all(color: PdfColors.black, width: 0.5),
-                          borderRadius: const pw.BorderRadius.all(pw.Radius.circular(10)),
+                          border:
+                              pw.Border.all(color: PdfColors.black, width: 0.5),
+                          borderRadius:
+                              const pw.BorderRadius.all(pw.Radius.circular(10)),
                         ),
                         child: pw.Padding(
-                          padding: const pw.EdgeInsets.only(top: 2.0, bottom: 2, left: 5, right: 5),
+                          padding: const pw.EdgeInsets.only(
+                              top: 2.0, bottom: 2, left: 5, right: 5),
                           child: pw.Text(
                             'Bill/Invoice',
-                            style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black, fontSize: 16.0, fontWeight: pw.FontWeight.bold),
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(
+                                    color: PdfColors.black,
+                                    fontSize: 16.0,
+                                    fontWeight: pw.FontWeight.bold),
                           ),
                         ))),
               ),
 
               ///___________price_section_____________________________________________________
-              pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-                ///_________Left_Side__________________________________________________________
-                pw.Column(children: [
-                  ///_____Name_______________________________________
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 60.0,
-                      child: pw.Text(
-                        'Customer',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 140.0,
-                      child: pw.Text(
-                        saleInvoice.party?.name ?? 'John Doe',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
+              pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    ///_________Left_Side__________________________________________________________
+                    pw.Column(children: [
+                      ///_____Name_______________________________________
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 60.0,
+                          child: pw.Text(
+                            'Customer',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 140.0,
+                          child: pw.Text(
+                            saleInvoice.party?.name ?? 'John Doe',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
 
-                  ///_____Phone_______________________________________
-                  pw.SizedBox(height: 2),
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 60.0,
-                      child: pw.Text(
-                        'Phone',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 140.0,
-                      child: pw.Text(
-                        saleInvoice.party?.phone ?? '0123456789',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
+                      ///_____Phone_______________________________________
+                      pw.SizedBox(height: 2),
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 60.0,
+                          child: pw.Text(
+                            'Phone',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 140.0,
+                          child: pw.Text(
+                            saleInvoice.party?.phone ?? '0123456789',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
 
-                  ///_____Address_______________________________________
-                  pw.SizedBox(height: 2),
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 60.0,
-                      child: pw.Text(
-                        'Address',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 140.0,
-                      child: pw.Text(
-                        '',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
+                      ///_____Address_______________________________________
+                      pw.SizedBox(height: 2),
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 60.0,
+                          child: pw.Text(
+                            'Address',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 140.0,
+                          child: pw.Text(
+                            '',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
 
-                  ///_____Remarks_______________________________________
-                  pw.SizedBox(height: 2),
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 60.0,
-                      child: pw.Text(
-                        'Remarks',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 140.0,
-                      child: pw.Text(
-                        '',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
-                ]),
+                      ///_____Remarks_______________________________________
+                      pw.SizedBox(height: 2),
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 60.0,
+                          child: pw.Text(
+                            'Remarks',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 140.0,
+                          child: pw.Text(
+                            '',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
+                    ]),
 
-                ///_________Right_Side___________________________________________________________
-                pw.Column(children: [
-                  ///______invoice_number_____________________________________________
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 50.0,
-                      child: pw.Text(
-                        'Invoice',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 125.0,
-                      child: pw.Text(
-                        '#${saleInvoice.invoice ?? '000000'}',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
-                  pw.SizedBox(height: 2),
+                    ///_________Right_Side___________________________________________________________
+                    pw.Column(children: [
+                      ///______invoice_number_____________________________________________
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 50.0,
+                          child: pw.Text(
+                            'Invoice',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 125.0,
+                          child: pw.Text(
+                            '#${saleInvoice.invoice ?? '000000'}',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
+                      pw.SizedBox(height: 2),
 
-                  ///_________Sells By________________________________________________
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 50.0,
-                      child: pw.Text(
-                        'Sells By',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 125.0,
-                      child: pw.Text(
-                        saleInvoice.note ?? 'Not Found',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
-                  pw.SizedBox(height: 2),
+                      ///_________Sells By________________________________________________
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 50.0,
+                          child: pw.Text(
+                            'Sells By',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 125.0,
+                          child: pw.Text(
+                            saleInvoice.note ?? 'Not Found',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
+                      pw.SizedBox(height: 2),
 
-                  ///______Date__________________________________________________________
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 50.0,
-                      child: pw.Text(
-                        'Date',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.Container(
-                      width: 125.0,
-                      child: pw.Text(
-                        DateFormat('dd MMM yyyy').format(DateTime.tryParse(
-                            saleInvoice.saleDate ??
-                                '20230110 242000')!),
-                        // DateTimeFormat.format(DateTime.parse(transactions.purchaseDate), format: AmericanDateTimeFormats.),
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                  ]),
-                  pw.SizedBox(height: 2),
+                      ///______Date__________________________________________________________
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 50.0,
+                          child: pw.Text(
+                            'Date',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.Container(
+                          width: 125.0,
+                          child: pw.Text(
+                            DateFormat('dd MMM yyyy').format(DateTime.tryParse(
+                                saleInvoice.saleDate ?? '20230110 242000')!),
+                            // DateTimeFormat.format(DateTime.parse(transactions.purchaseDate), format: AmericanDateTimeFormats.),
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                      ]),
+                      pw.SizedBox(height: 2),
 
-                  ///______Status____________________________________________
-                  pw.Row(children: [
-                    pw.SizedBox(
-                      width: 50.0,
-                      child: pw.Text(
-                        'Status',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 10.0,
-                      child: pw.Text(
-                        ':',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                      ),
-                    ),
-                    pw.SizedBox(
-                      width: 125.0,
-                      child: pw.Text(
-                        saleInvoice.paidStatus ?? 'Due',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black, fontWeight: pw.FontWeight.bold),
-                      ),
-                    ),
+                      ///______Status____________________________________________
+                      pw.Row(children: [
+                        pw.SizedBox(
+                          width: 50.0,
+                          child: pw.Text(
+                            'Status',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 10.0,
+                          child: pw.Text(
+                            ':',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(color: PdfColors.black),
+                          ),
+                        ),
+                        pw.SizedBox(
+                          width: 125.0,
+                          child: pw.Text(
+                            saleInvoice.paidStatus ?? 'Due',
+                            style: pw.Theme.of(context)
+                                .defaultTextStyle
+                                .copyWith(
+                                    color: PdfColors.black,
+                                    fontWeight: pw.FontWeight.bold),
+                          ),
+                        ),
+                      ]),
+                    ]),
                   ]),
-                ]),
-              ]),
             ],
           ),
         );
@@ -293,52 +356,59 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
         return pw.Column(children: [
           pw.Padding(
             padding: const pw.EdgeInsets.all(10.0),
-            child: pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-              pw.Container(
-                alignment: pw.Alignment.centerRight,
-                margin: const pw.EdgeInsets.only(bottom: 3.0 * PdfPageFormat.mm),
-                padding: const pw.EdgeInsets.only(bottom: 3.0 * PdfPageFormat.mm),
-                child: pw.Column(children: [
+            child: pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
                   pw.Container(
-                    width: 120.0,
-                    height: 1.0,
-                    color: PdfColors.black,
+                    alignment: pw.Alignment.centerRight,
+                    margin: const pw.EdgeInsets.only(
+                        bottom: 3.0 * PdfPageFormat.mm),
+                    padding: const pw.EdgeInsets.only(
+                        bottom: 3.0 * PdfPageFormat.mm),
+                    child: pw.Column(children: [
+                      pw.Container(
+                        width: 120.0,
+                        height: 1.0,
+                        color: PdfColors.black,
+                      ),
+                      pw.SizedBox(height: 4.0),
+                      pw.Text(
+                        'Signature of Customer',
+                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                              color: PdfColors.black,
+                              fontSize: 11,
+                            ),
+                      )
+                    ]),
                   ),
-                  pw.SizedBox(height: 4.0),
-                  pw.Text(
-                    'Signature of Customer',
-                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                      color: PdfColors.black,
-                      fontSize: 11,
-                    ),
-                  )
-                ]),
-              ),
-              pw.Container(
-                alignment: pw.Alignment.centerRight,
-                margin: const pw.EdgeInsets.only(bottom: 3.0 * PdfPageFormat.mm),
-                padding: const pw.EdgeInsets.only(bottom: 3.0 * PdfPageFormat.mm),
-                child: pw.Column(children: [
                   pw.Container(
-                    width: 120.0,
-                    height: 1.0,
-                    color: PdfColors.black,
+                    alignment: pw.Alignment.centerRight,
+                    margin: const pw.EdgeInsets.only(
+                        bottom: 3.0 * PdfPageFormat.mm),
+                    padding: const pw.EdgeInsets.only(
+                        bottom: 3.0 * PdfPageFormat.mm),
+                    child: pw.Column(children: [
+                      pw.Container(
+                        width: 120.0,
+                        height: 1.0,
+                        color: PdfColors.black,
+                      ),
+                      pw.SizedBox(height: 4.0),
+                      pw.Text(
+                        'Authorized Signature',
+                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                              color: PdfColors.black,
+                              fontSize: 11,
+                            ),
+                      )
+                    ]),
                   ),
-                  pw.SizedBox(height: 4.0),
-                  pw.Text(
-                    'Authorized Signature',
-                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                      color: PdfColors.black,
-                      fontSize: 11,
-                    ),
-                  )
                 ]),
-              ),
-            ]),
           ),
           pw.Container(
             width: double.infinity,
-            decoration: pw.BoxDecoration(border: pw.Border.all(width: 1, color: PdfColors.black)),
+            decoration: pw.BoxDecoration(
+                border: pw.Border.all(width: 1, color: PdfColors.black)),
             padding: const pw.EdgeInsets.all(5.0),
             child: pw.Column(children: [
               pw.Text('Shop Address: ${userInfo.address ?? 'Not Found'}',
@@ -351,12 +421,14 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
             // child: pw.Center(child: ),
           ),
           pw.SizedBox(height: 5),
-          pw.Text('Powered By Acnoo.com', style: const pw.TextStyle(fontSize: 10, color: PdfColors.black)),
+          pw.Text('Powered By Acnoo.com',
+              style: const pw.TextStyle(fontSize: 10, color: PdfColors.black)),
         ]);
       },
       build: (pw.Context context) => <pw.Widget>[
         pw.Padding(
-          padding: const pw.EdgeInsets.only(left: 20.0, right: 20.0, bottom: 20.0),
+          padding:
+              const pw.EdgeInsets.only(left: 20.0, right: 20.0, bottom: 20.0),
           child: pw.Column(
             children: [
               ///___________Table__________________________________________________________
@@ -391,7 +463,10 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                   4: const pw.FlexColumnWidth(1.7),
                   5: const pw.FlexColumnWidth(1.5),
                 },
-                headerStyle: pw.TextStyle(color: PdfColors.black, fontSize: 11, fontWeight: pw.FontWeight.bold),
+                headerStyle: pw.TextStyle(
+                    color: PdfColors.black,
+                    fontSize: 11,
+                    fontWeight: pw.FontWeight.bold),
                 rowDecoration: const pw.BoxDecoration(color: PdfColors.white),
                 // oddRowDecoration: const pw.BoxDecoration(color: PdfColors.grey100),
                 headerAlignments: <int, pw.Alignment>{
@@ -411,15 +486,32 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                   5: pw.Alignment.centerRight,
                 },
                 data: <List<String>>[
-                  <String>['SL', 'Product Description', 'Warranty', 'Quantity', 'Unit Price', 'Price'],
+                  <String>[
+                    'SL',
+                    'Product Description',
+                    'Warranty',
+                    'Quantity',
+                    'Unit Price',
+                    'Price'
+                  ],
                   for (int i = 0; i < saleInvoice.saleDetails!.length; i++)
                     <String>[
                       ('${i + 1}'),
-                      (saleInvoice.saleDetails!.elementAt(i).product?.name ?? 'Not Found'),
+                      (saleInvoice.saleDetails!.elementAt(i).product?.name ??
+                          'Not Found'),
                       ('Not Found'),
-                      (saleInvoice.saleDetails!.elementAt(i).quantity.toString()),
-                      (saleInvoice.saleDetails!.elementAt(i).salePrice.toString()),
-                      (saleInvoice.saleDetails!.elementAt(i).totalPrice.toString()),
+                      (saleInvoice.saleDetails!
+                          .elementAt(i)
+                          .quantity
+                          .toString()),
+                      (saleInvoice.saleDetails!
+                          .elementAt(i)
+                          .salePrice
+                          .toString()),
+                      (saleInvoice.saleDetails!
+                          .elementAt(i)
+                          .totalPrice
+                          .toString()),
                     ],
                 ],
               ),
@@ -428,31 +520,36 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
-                  pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-                    pw.Text(
-                      "Payment Method: ${switch (saleInvoice.paymentTypeId) {
-                        1 => "Cash",
-                        2 => "Bank",
-                        3 => "Cheque",
-                        4 => "Mobile Banking",
-                        5 => "Loan",
-                        _ => "Cash"
-                      }}",
-                      style: const pw.TextStyle(
-                        color: PdfColors.black,
-                        fontSize: 11,
-                      ),
-                    ),
-                    pw.SizedBox(height: 10.0),
-                    pw.Container(
-                      width: 300,
-                      child: pw.Text(
-                        "In Word: ${amountToWords(saleInvoice.totalAmount?.toInt() ?? 0)}",
-                        maxLines: 3,
-                        style: pw.TextStyle(color: PdfColors.black, fontSize: 11, fontWeight: pw.FontWeight.bold),
-                      ),
-                    )
-                  ]),
+                  pw.Column(
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          "Payment Method: ${switch (saleInvoice.paymentTypeId) {
+                            1 => "Cash",
+                            2 => "Bank",
+                            3 => "Cheque",
+                            4 => "Mobile Banking",
+                            5 => "Loan",
+                            _ => "Cash"
+                          }}",
+                          style: const pw.TextStyle(
+                            color: PdfColors.black,
+                            fontSize: 11,
+                          ),
+                        ),
+                        pw.SizedBox(height: 10.0),
+                        pw.Container(
+                          width: 300,
+                          child: pw.Text(
+                            "In Word: ${amountToWords(saleInvoice.totalAmount?.toInt() ?? 0)}",
+                            maxLines: 3,
+                            style: pw.TextStyle(
+                                color: PdfColors.black,
+                                fontSize: 11,
+                                fontWeight: pw.FontWeight.bold),
+                          ),
+                        )
+                      ]),
                   pw.SizedBox(
                     width: 250.0,
                     child: pw.Column(
@@ -466,10 +563,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 'Total Amount',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             pw.Container(
@@ -477,10 +576,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 150.0,
                               child: pw.Text(
                                 '${saleInvoice.totalAmount?.toInt() ?? 0}',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
@@ -492,10 +593,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 'Vat',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             pw.Container(
@@ -503,10 +606,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 150.0,
                               child: pw.Text(
                                 saleInvoice.vatAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
@@ -518,10 +623,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 "Service/Shipping",
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             pw.Container(
@@ -529,17 +636,22 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 150.0,
                               child: pw.Text(
                                 'Not Found',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
                           pw.SizedBox(height: 2),
 
                           ///_________divider__________________________________________
-                          pw.Divider(thickness: .5, height: 0.5, color: PdfColors.black),
+                          pw.Divider(
+                              thickness: .5,
+                              height: 0.5,
+                              color: PdfColors.black),
                           pw.SizedBox(height: 2),
 
                           ///________Sub Total Amount_______________________________________________
@@ -548,21 +660,25 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 'Sub-Total',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             pw.Container(
                               alignment: pw.Alignment.centerRight,
                               width: 150.0,
                               child: pw.Text(
-                                  saleInvoice.totalAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                saleInvoice.totalAmount?.toString() ?? '0',
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
@@ -574,10 +690,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 'Discount',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             pw.Container(
@@ -585,17 +703,22 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 150.0,
                               child: pw.Text(
                                 '- ${saleInvoice.discount?.toString() ?? '0'}',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
                           pw.SizedBox(height: 2),
 
                           ///_________divider__________________________________________
-                          pw.Divider(thickness: .5, height: 0.5, color: PdfColors.black),
+                          pw.Divider(
+                              thickness: .5,
+                              height: 0.5,
+                              color: PdfColors.black),
                           pw.SizedBox(height: 2),
 
                           ///________payable_Amount_______________________________________________
@@ -604,15 +727,25 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 150.0,
                               child: pw.Text(
                                 'Net Payable Amount',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black, fontSize: 11, fontWeight: pw.FontWeight.bold),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                        color: PdfColors.black,
+                                        fontSize: 11,
+                                        fontWeight: pw.FontWeight.bold),
                               ),
                             ),
                             pw.Container(
                               alignment: pw.Alignment.centerRight,
                               width: 100.0,
                               child: pw.Text(
-                                  saleInvoice.grandTotal?.toString() ?? '0',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black, fontSize: 11, fontWeight: pw.FontWeight.bold),
+                                saleInvoice.grandTotal?.toString() ?? '0',
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                        color: PdfColors.black,
+                                        fontSize: 11,
+                                        fontWeight: pw.FontWeight.bold),
                               ),
                             ),
                           ]),
@@ -624,28 +757,35 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 'Received Amount',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             pw.Container(
                               alignment: pw.Alignment.centerRight,
                               width: 150.0,
                               child: pw.Text(
-                                  saleInvoice.paidAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                saleInvoice.paidAmount?.toString() ?? '0',
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
                           pw.SizedBox(height: 2),
 
                           ///_________divider__________________________________________
-                          pw.Divider(thickness: .5, height: 0.5, color: PdfColors.black),
+                          pw.Divider(
+                              thickness: .5,
+                              height: 0.5,
+                              color: PdfColors.black),
                           pw.SizedBox(height: 2),
 
                           ///________Received_Amount_______________________________________________
@@ -654,10 +794,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 100.0,
                               child: pw.Text(
                                 'Due Amount',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                             // pw.SizedBox(
@@ -672,10 +814,12 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
                               width: 150.0,
                               child: pw.Text(
                                 saleInvoice.dueAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                                  color: PdfColors.black,
-                                  fontSize: 11,
-                                ),
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                      color: PdfColors.black,
+                                      fontSize: 11,
+                                    ),
                               ),
                             ),
                           ]),
@@ -702,9 +846,42 @@ FutureOr<String> generateSaleDocument({required SaleData saleInvoice, required U
 }
 
 String amountToWords(int amount) {
-  final List<String> units = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-  final List<String> tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-  final List<String> teens = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  final List<String> units = [
+    '',
+    'one',
+    'two',
+    'three',
+    'four',
+    'five',
+    'six',
+    'seven',
+    'eight',
+    'nine'
+  ];
+  final List<String> tens = [
+    '',
+    '',
+    'twenty',
+    'thirty',
+    'forty',
+    'fifty',
+    'sixty',
+    'seventy',
+    'eighty',
+    'ninety'
+  ];
+  final List<String> teens = [
+    'ten',
+    'eleven',
+    'twelve',
+    'thirteen',
+    'fourteen',
+    'fifteen',
+    'sixteen',
+    'seventeen',
+    'eighteen',
+    'nineteen'
+  ];
 
   if (amount == 0) {
     return 'zero';
