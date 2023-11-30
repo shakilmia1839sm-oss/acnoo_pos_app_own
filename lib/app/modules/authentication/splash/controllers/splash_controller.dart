@@ -1,71 +1,44 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
 
-import '../../../../../services/api_services/api_const.dart';
-import '../../../../data/user_info/user_info_repo.dart';
+import '../../../../../services/connectivity_service/connectivity.dart';
+import '../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../data/auth/user_authentication.dart';
 
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> animation;
 
-  final GetStorage box = GetStorage();
-  final apiConf = AcnooAppApi();
-  final userInfoRepo = UserInfoRepoSingleton.instance;
+  final userAuthProvider = UserAuthenticationProvider();
 
-  Future<bool> checkJWT(String jwt) async {
-    bool isValidJWT = false;
-
-    try {
-      http.Response response = await http.get(
-        Uri.parse(apiConf.baseUrl + apiConf.userInfo),
-        headers: {
-          'Authorization': 'Bearer $jwt',
-        },
-      );
-      if (response.statusCode == 200) {
-        isValidJWT = true;
-        return isValidJWT;
-      } else {
-        isValidJWT = false;
-        return isValidJWT;
-      }
-    } on http.ClientException catch (e) {
-      print(e);
-    }
-
-    return isValidJWT;
-  }
+  final _box = Get.find<AcnooLocalStorageService>();
+  final storageKeys = AcnooLocalStorageKeys();
 
   Future<void> _splashRecreate() async {
-    //Check if tour complete
-    final bool onboardComplete = await box.read('onboardComplete') ?? false;
+    // Check if tour complete
+    final bool _onboardComplete =
+        await _box.readData<bool>('onboardComplete') ?? false;
+    if (!_onboardComplete) {
+      Get.offAllNamed('/onboard');
+    }
 
-    //Check if logged in
-    String? jwt = await box.read('jwt') ?? null;
+    // Check if not logged in
+    bool loggedIn = await _isLoggedIn();
+    if (!loggedIn) {
+      Get.offAllNamed('/welcome');
+    } else {
+      Get.offAllNamed('/home');
+    }
+  }
 
-    Future.delayed(
-      Duration(milliseconds: 1800),
-      () async {
-        if (onboardComplete) {
-          if (jwt != null) {
-            bool isProfileComplete =
-                await box.read('isProfileCompleted') ?? false;
-            if (isProfileComplete) {
-              Get.offAllNamed('/home');
-            } else {
-              Get.offAllNamed('/profile-setup');
-            }
-          } else {
-            Get.offAllNamed('/welcome');
-          }
-        } else {
-          Get.offAllNamed('/onboard');
-        }
-      },
-    );
+  Future<bool> _isLoggedIn() async {
+    String? _token = await _box.readData<String?>(storageKeys.bearerToken);
+    if (_token == null) {
+      return false;
+    }
+
+    return await userAuthProvider.validateToken(_token);
   }
 
   @override
@@ -86,6 +59,11 @@ class SplashController extends GetxController
 
     // _splash();
     await _splashRecreate();
+
+    await Get.put<AcnooConnectivityService>(
+      AcnooConnectivityService(),
+      permanent: true,
+    );
   }
 
   @override
