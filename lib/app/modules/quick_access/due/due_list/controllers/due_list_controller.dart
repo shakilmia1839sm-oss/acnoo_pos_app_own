@@ -50,9 +50,10 @@ class DueListController extends GetxController
   Map<String, List<DueData>> groupedDueList = {};
   void handleGroupingParties() {
     groupedDueList.clear();
-    groupedDueList.putIfAbsent(
-        'All Due', () => dueListRepo.dueListModel!.data!);
+
     if (dueListRepo.dueListModel?.data != null) {
+      groupedDueList.putIfAbsent(
+          'All Due', () => dueListRepo.dueListModel?.data ?? <DueData>[]);
       for (var _dueData in dueListRepo.dueListModel!.data!) {
         String partyRole = switch (_dueData.party?.partyType) {
           "1" => "Supplier",
@@ -67,6 +68,7 @@ class DueListController extends GetxController
       }
     }
     update();
+    return;
   }
 
   int tabIndex = 0;
