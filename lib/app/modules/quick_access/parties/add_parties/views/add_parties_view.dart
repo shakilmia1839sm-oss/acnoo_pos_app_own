@@ -428,6 +428,10 @@ class AddressTab extends StatelessWidget {
                     galleryImage: () => controller.addNidPassportImage(
                       initImage: controller.partyNidPassportImage,
                     ),
+                    cameraImage: () => controller.addNidPassportImage(
+                      initImage: controller.partyNidPassportImage,
+                      isCamera: true,
+                    ),
                   ),
                 ),
                 child: Container(
@@ -601,6 +605,10 @@ class ReferenceTab extends StatelessWidget {
                     builder: (context) => AcnooImagePickerPopup(
                       galleryImage: () => controller.addNidPassportImage(
                         initImage: controller.refNidPassportImage,
+                      ),
+                      cameraImage: () => controller.addNidPassportImage(
+                        initImage: controller.refNidPassportImage,
+                        isCamera: true,
                       ),
                     ),
                   ),
