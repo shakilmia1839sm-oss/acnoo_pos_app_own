@@ -11,40 +11,30 @@ class SplashController extends GetxController
   late Animation<double> animation;
 
   final userAuthProvider = UserAuthenticationProvider();
-
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
 
   Future<void> _splashRecreate() async {
-    // Check if tour complete
     final bool _onboardComplete =
-        await _box.readData<bool>('onboardComplete') ?? false;
-    if (!_onboardComplete) {
-      Get.offAllNamed('/onboard');
-    }
+        await _box.readData<bool>(storageKeys.onboardComplete) ?? false;
+    final bool loggedIn = await _isLoggedIn();
 
-    // Check if not logged in
-    bool loggedIn = await _isLoggedIn();
-    if (!loggedIn) {
-      Get.offAllNamed('/welcome');
-    } else {
-      Get.offAllNamed('/home');
-    }
+    Get.offAllNamed(
+      _onboardComplete ? (loggedIn ? '/home' : '/welcome') : '/onboard',
+    );
   }
 
   Future<bool> _isLoggedIn() async {
-    String? _token = await _box.readData<String?>(storageKeys.bearerToken);
-    if (_token == null) {
-      return false;
-    }
-
-    return await userAuthProvider.validateToken(_token);
+    final String? _token =
+        await _box.readData<String?>(storageKeys.bearerToken);
+    return _token != null && await userAuthProvider.validateToken(_token);
   }
 
   @override
   void onInit() async {
     super.onInit();
-    //Splash Animation
+
+    // Splash Animation
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
@@ -57,9 +47,13 @@ class SplashController extends GetxController
     );
     _animationController.forward();
 
-    // _splash();
-    await _splashRecreate();
+    // Execute splash logic
+    Future.delayed(
+      Duration(milliseconds: 1500),
+      () async => await _splashRecreate(),
+    );
 
+    // Register AcnooConnectivityService
     await Get.put<AcnooConnectivityService>(
       AcnooConnectivityService(),
       permanent: true,
