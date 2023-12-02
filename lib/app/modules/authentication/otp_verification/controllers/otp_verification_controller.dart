@@ -1,96 +1,23 @@
 import 'dart:async';
-import 'dart:convert';
 
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../services/api_services/api_const.dart';
+import '../../../../data/auth/user_authentication_provider.dart';
 import '../../../../widgets/common_widgets.dart';
 
 class OtpVerificationController extends GetxController {
+  //--------Providers--------//
+  final userAuthProvider = UserAuthenticationProvider();
+  //--------Providers--------//
+
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController otpController = TextEditingController();
   late Timer timer;
 
   RxString userEmail = RxString('');
   final apiConf = AcnooAppApi();
-
-  Future<Map<String, dynamic>?> handleUserVerification(
-      {required String email, required String otpCode}) async {
-    try {
-      http.Response response = await http.post(
-        Uri.parse(apiConf.baseUrl + apiConf.otpVerification),
-        body: {
-          "email": email,
-          "otp": otpCode,
-        },
-      );
-      print(response.statusCode);
-      return {
-        "statusCode": response.statusCode,
-        "responseData": jsonDecode(response.body),
-      };
-    } on http.ClientException catch (e) {
-      return {
-        "statusCode": e.message,
-        "responseData": null,
-      };
-    }
-  }
-
-  Future<Map<String, dynamic>?> handleResetVerification(
-      {required String otpCode}) async {
-    try {
-      http.Response response = await http.post(
-        Uri.parse(apiConf.baseUrl + "/verify-reset-otp"),
-        body: {
-          "otp": otpCode,
-        },
-      );
-      return {
-        "statusCode": response.statusCode,
-        "responseData": jsonDecode(response.body),
-      };
-    } on http.ClientException catch (e) {
-      return {
-        "statusCode": e.message,
-        "responseData": null,
-      };
-    }
-  }
-
-  Future<Map<String, dynamic>?> handleResendOtp() async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (hasConnection) {
-      try {
-        http.Response response = await http.post(
-          Uri.parse(apiConf.baseUrl + '/user-otp-resend'),
-          body: {
-            "email": userEmail.value,
-          },
-        );
-
-        print(response.statusCode);
-
-        return {
-          "statusCode": response.statusCode,
-          "responseData": jsonDecode(response.body),
-        };
-      } on http.ClientException catch (e) {
-        return {
-          "statusCode": e.message,
-          "responseData": null,
-        };
-      }
-    } else {
-      showScaffoldToast(
-          context: Get.context!, message: 'No Internet Connection');
-    }
-    return null;
-  }
 
   RxInt remainingSeconds = RxInt(150);
   void updateRemainingTime() {
@@ -106,62 +33,48 @@ class OtpVerificationController extends GetxController {
     );
   }
 
-  void handleVerify(
-      {Widget? loadingWidget, required Widget popupWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    bool fromResetPassword = Get.arguments['resetPassword'] ?? false;
-    print(fromResetPassword);
+  void handleVerify({
+    Widget? loadingWidget,
+    required Widget popupWidget,
+  }) =>
+      Get.showOverlay(
+        asyncFunction: () async {
+          bool fromResetPassword = Get.arguments['resetPassword'] ?? false;
+          Map<String, dynamic>? result = fromResetPassword
+              ? await userAuthProvider.verifyResetPassOTP(
+                  otpCode: otpController.text,
+                )
+              : await userAuthProvider.handleUserVerification(
+                  email: userEmail.value,
+                  otpCode: otpController.text,
+                );
 
-    if (formKey.currentState!.validate()) {
-      if (hasConnection) {
-        Map<String, dynamic>? result = await Get.showOverlay(
-          asyncFunction: () async {
-            if (fromResetPassword) {
-              return await handleResetVerification(
-                otpCode: otpController.text,
+          if (result != null) {
+            int statusCode = result['statusCode'];
+            if (statusCode != 200) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: result['data']['message']['message'].toString(),
               );
             } else {
-              return await handleUserVerification(
-                email: userEmail.value,
-                otpCode: otpController.text,
-              );
+              if (fromResetPassword) {
+                Get.offNamed(
+                  '/new-password',
+                  arguments: {
+                    "otp": otpController.text,
+                  },
+                );
+              } else {
+                Get.dialog(
+                  popupWidget,
+                  barrierDismissible: false,
+                );
+              }
             }
-          },
-          loadingWidget: loadingWidget,
-          opacity: 0.35,
-          opacityColor: AcnooAppColors.k02,
-        );
-        if (result != null) {
-          int statusCode = result['statusCode'];
-          if (statusCode == 200) {
-            if (fromResetPassword) {
-              Get.offNamed(
-                '/new-password',
-                arguments: {
-                  "otp": otpController.text,
-                },
-              );
-            } else {
-              Get.dialog(
-                popupWidget,
-                barrierDismissible: false,
-              );
-            }
-          } else if (statusCode == 401) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Incorrect Code',
-            );
           }
-        }
-      } else {
-        showScaffoldToast(
-          context: Get.context!,
-          message: 'No Internet Connection',
-        );
-      }
-    }
-  }
+        },
+        loadingWidget: loadingWidget,
+      );
 
   @override
   void onInit() {
