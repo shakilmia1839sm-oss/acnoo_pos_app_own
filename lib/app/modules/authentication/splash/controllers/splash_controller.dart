@@ -56,7 +56,7 @@ class SplashController extends GetxController
         _box.readData<bool>(storageKeys.profileUpdated) ?? false;
     final bool loggedIn = await _isLoggedIn();
 
-    Get.toNamed(
+    Get.offAllNamed(
       _onboardComplete
           ? (loggedIn
               ? _profileUpdated
