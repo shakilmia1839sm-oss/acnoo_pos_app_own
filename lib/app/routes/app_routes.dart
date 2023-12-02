@@ -109,6 +109,7 @@ abstract class Routes {
   static const BANK_ACCOUNTS = _Paths.BANK_ACCOUNTS;
   static const ADD_BANK_ACCOUNT = _Paths.ADD_BANK_ACCOUNT;
   static const RETURN = _Paths.RETURN;
+  static const FEEDBACK_LIST = _Paths.FEEDBACK_LIST;
 }
 
 abstract class _Paths {
@@ -219,4 +220,5 @@ abstract class _Paths {
   static const BANK_ACCOUNTS = '/bank-accounts';
   static const ADD_BANK_ACCOUNT = '/add-bank-account';
   static const RETURN = '/return';
+  static const FEEDBACK_LIST = '/feedback-list';
 }

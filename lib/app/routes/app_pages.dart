@@ -20,6 +20,8 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/user_settings/feedback_list/bindings/feedback_list_binding.dart';
+import '../modules/user_settings/feedback_list/views/feedback_list_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -106,6 +108,8 @@ import '../modules/quick_access/purchase/add_purchase/bindings/add_purchase_bind
 import '../modules/quick_access/purchase/add_purchase/views/add_purchase_view.dart';
 import '../modules/quick_access/purchase/purchase_list/bindings/purchase_list_binding.dart';
 import '../modules/quick_access/purchase/purchase_list/views/purchase_list_view.dart';
+import '../modules/quick_access/return/bindings/return_binding.dart';
+import '../modules/quick_access/return/views/return_view.dart';
 import '../modules/quick_access/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/quick_access/sales/add_items/views/add_items_view.dart';
 import '../modules/quick_access/sales/add_sales/bindings/add_sales_binding.dart';
@@ -174,8 +178,6 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/quick_access/return/bindings/return_binding.dart';
-import '../modules/quick_access/return/views/return_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -757,6 +759,11 @@ class AppPages {
       name: _Paths.RETURN,
       page: () => const ReturnView(),
       binding: ReturnBinding(),
+    ),
+    GetPage(
+      name: _Paths.FEEDBACK_LIST,
+      page: () => const FeedbackListView(),
+      binding: FeedbackListBinding(),
     ),
   ];
 }
