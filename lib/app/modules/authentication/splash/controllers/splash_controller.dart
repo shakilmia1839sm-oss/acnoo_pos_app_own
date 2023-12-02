@@ -14,27 +14,8 @@ class SplashController extends GetxController
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
 
-  Future<void> _splashRecreate() async {
-    final bool _onboardComplete =
-        await _box.readData<bool>(storageKeys.onboardComplete) ?? false;
-    final bool loggedIn = await _isLoggedIn();
-
-    Get.offAllNamed(
-      _onboardComplete ? (loggedIn ? '/home' : '/welcome') : '/onboard',
-    );
-  }
-
-  Future<bool> _isLoggedIn() async {
-    final String? _token =
-        await _box.readData<String?>(storageKeys.bearerToken);
-    return _token != null && await userAuthProvider.validateToken(_token);
-  }
-
-  @override
-  void onInit() async {
-    super.onInit();
-
-    // Splash Animation
+  //---------Splash Animation----------//
+  Future<void> _initAnimation() async {
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
@@ -45,19 +26,62 @@ class SplashController extends GetxController
         curve: Curves.easeInOut,
       ),
     );
-    _animationController.forward();
+    await _animationController.forward();
+  }
+  //---------Splash Animation----------//
 
-    // Execute splash logic
-    Future.delayed(
+  //---------Execute Splash Logic----------//
+  Future<void> _executeSplashLogic() async {
+    await Future.delayed(
       Duration(milliseconds: 1500),
       () async => await _splashRecreate(),
     );
+  }
+  //---------Execute Splash Logic----------//
 
-    // Register AcnooConnectivityService
+  //---------Global Connectivity Service----------//
+  Future<void> _registerConnectivityService() async {
     await Get.put<AcnooConnectivityService>(
       AcnooConnectivityService(),
       permanent: true,
     );
+  }
+  //---------Global Connectivity Service----------//
+
+  //---------Splash Logic----------//
+  Future<void> _splashRecreate() async {
+    final bool _onboardComplete =
+        _box.readData<bool>(storageKeys.onboardComplete) ?? false;
+    final bool _profileUpdated =
+        _box.readData<bool>(storageKeys.profileUpdated) ?? false;
+    final bool loggedIn = await _isLoggedIn();
+
+    Get.toNamed(
+      _onboardComplete
+          ? (loggedIn
+              ? _profileUpdated
+                  ? '/home'
+                  : '/profile-setup'
+              : '/welcome')
+          : '/onboard',
+    );
+  }
+  //---------Splash Logic----------//
+
+  //---------Check Login with Valid Token----------//
+  Future<bool> _isLoggedIn() async {
+    final String? _token =
+        await _box.readData<String?>(storageKeys.bearerToken);
+    return _token != null && await userAuthProvider.validateToken(_token);
+  }
+  //---------Check Login with Valid Token----------//
+
+  @override
+  void onInit() async {
+    super.onInit();
+    await _initAnimation();
+    await _executeSplashLogic();
+    await _registerConnectivityService();
   }
 
   @override
