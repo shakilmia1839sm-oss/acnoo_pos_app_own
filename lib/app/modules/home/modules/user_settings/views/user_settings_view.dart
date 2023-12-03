@@ -157,13 +157,13 @@ class UserSettingsView extends StatelessWidget {
               //Nav Items
               ...settingsItems.map(
                 (navItem) => ListTile(
-                  onTap: () => switch (navItem['title']) {
+                  onTap: () async => switch (navItem['title']) {
                     'Dark Theme' => print('Dark Theme'),
                     'Log Out' => controller.handleLogout(),
-                    _ => Get.toNamed(
+                    _ => await Get.toNamed(
                         navItem['navigation'],
                         arguments: navItem['arguments'],
-                      )
+                      )?.then((value) => controller.update())
                   },
                   leading: CircleAvatar(
                     foregroundColor: Color(navItem['color']),
