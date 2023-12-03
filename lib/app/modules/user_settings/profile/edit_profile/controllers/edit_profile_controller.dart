@@ -116,6 +116,7 @@ class EditProfileController extends GetxController {
             }
           }
         },
+        loadingWidget: loadingWidget,
       );
 
   @override
