@@ -127,7 +127,7 @@ class MyProfileView extends StatelessWidget {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        controller.userInfoRepo.userInfo?.name ?? '',
+                        controller.userInfoRepo.userInfo?.business?.name ?? '',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(color: AcnooAppColors.k02),
                       ),
