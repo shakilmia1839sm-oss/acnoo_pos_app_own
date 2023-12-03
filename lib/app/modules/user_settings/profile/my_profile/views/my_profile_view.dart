@@ -23,8 +23,7 @@ class MyProfileView extends StatelessWidget {
             onPressed: () async =>
                 await Get.toNamed('/edit-profile', arguments: {
               "userInfo": controller.userInfoRepo.userInfo,
-            })!
-                    .then(
+            })?.then(
               (value) => controller.update(),
             ),
             style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
