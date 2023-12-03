@@ -208,7 +208,7 @@ class UserAuthenticationProvider {
       };
     } on dio.DioException catch (e) {
       return {
-        'statusCode': e.response?.statusCode,
+        'statusCode': e.response?.statusCode ?? -1,
         'data': e.response?.data,
       };
     }
