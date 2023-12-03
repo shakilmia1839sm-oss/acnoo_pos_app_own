@@ -6,10 +6,12 @@ import 'package:get_storage/get_storage.dart';
 
 import 'app/routes/app_pages.dart';
 import 'app/widgets/theme/theme_data.dart';
+import 'services/storage_service/local_storage_service.dart';
 
 void main() async {
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
+  await Get.putAsync(() => AcnooLocalStorageService().init());
 
   // final GetStorage box = GetStorage();
 
