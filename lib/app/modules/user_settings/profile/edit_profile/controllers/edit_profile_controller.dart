@@ -1,32 +1,30 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
-import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
-import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
+import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../../data/user_info/user_info_model.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
-import '../../../../../shared_controller/user_profile_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class EditProfileController extends GetxController {
+  //----------Providers------------//
   final imagePickerController = Get.put(AcnooImagePickerController());
-  final userProfileController = Get.put(AcnooUserProfileController());
-
-  final GetStorage box = GetStorage();
-
-  UserInfo? userInfo;
   final userInfoRepo = UserInfoRepoSingleton.instance;
-
-  Future<String> getJWT() async => await box.read('jwt') ?? '';
+  final _box = Get.find<AcnooLocalStorageService>();
+  final storageKeys = AcnooLocalStorageKeys();
+  //----------Providers------------//
 
   final apiConf = AcnooAppApi();
 
   //----------Selected User Data------------//
+  UserInfo? userInfo;
   int? selectedBusinessCategory;
+  String bearerToken = '';
+  //----------Selected User Data------------//
 
   //-------------Text Editing Controllers-------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -38,6 +36,7 @@ class EditProfileController extends GetxController {
       TextEditingController();
   final TextEditingController businessOpeningBalanceController =
       TextEditingController();
+  //-------------Text Editing Controllers-------------//
 
   List<String> languages = [
     "Bangla",
@@ -89,60 +88,50 @@ class EditProfileController extends GetxController {
         userInfo.business?.balance.toString() ?? '';
   }
 
-  Future<void> handleSubmit({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (formKey.currentState!.validate()) {
-      if (hasConnection) {
-        String token = await getJWT(); // Get the token first
+  Future<void> handleSubmit({Widget? loadingWidget}) async => Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? result = await userInfoRepo.editProfile(
+            token: bearerToken,
+            fullName: fullNameController.text,
+            businessCategoryID: selectedBusinessCategory!,
+            businessName: businessNameController.text,
+            phoneNumber: businessPhoneNumberController.text,
+            companyAddress: businessAddressController.text,
+            lang: selectedLanguage,
+            openingBalance:
+                double.tryParse(businessOpeningBalanceController.text) ?? 0,
+            profileImage: profileImage.value,
+          );
 
-        await Get.showOverlay(
-          asyncFunction: () async {
-            Map<String, dynamic>? result = await userInfoRepo.editProfile(
-              token: token,
-              fullName: fullNameController.text,
-              businessCategoryID: selectedBusinessCategory!,
-              businessName: businessNameController.text,
-              phoneNumber: businessPhoneNumberController.text,
-              companyAddress: businessAddressController.text,
-              lang: selectedLanguage,
-              profileImage: profileImage.value,
-              openingBalance: double.parse(
-                businessOpeningBalanceController.text.isEmpty
-                    ? "0"
-                    : businessOpeningBalanceController.text,
-              ),
-            );
-
-            if (result != null) {
-              int statusCode = result['statusCode'];
-              if (statusCode == 426) {
-                await userInfoRepo.updateUserInfo();
-                Get.back();
-              } else {
-                showScaffoldToast(
-                  context: Get.context!,
-                  message: result['message']['message'],
-                );
-              }
+          if (result != null) {
+            int statusCode = result['statusCode'];
+            if (statusCode != 200) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: result['message'],
+              );
+            } else {
+              await userInfoRepo.updateUserInfo();
+              Get.back(closeOverlays: true);
             }
-          },
-          loadingWidget: loadingWidget,
-        );
-      }
-    }
-  }
+          }
+        },
+      );
 
   @override
   void onInit() async {
     selectedLanguage = languages.first.toLowerCase();
     userInfo = await Get.arguments['userInfo'];
+    bearerToken = _box.readData(storageKeys.bearerToken);
     super.onInit();
   }
 
   @override
   void onReady() async {
     if (userInfo != null) {
+      print('object');
       await setEditValue(userInfo!).then((value) => update());
+      print(userInfo?.address);
     }
     super.onReady();
   }

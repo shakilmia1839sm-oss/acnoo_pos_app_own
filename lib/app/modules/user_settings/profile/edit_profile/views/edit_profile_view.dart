@@ -1,6 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
@@ -17,30 +16,31 @@ class EditProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<EditProfileController>(
       init: EditProfileController(),
-      builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Edit Profile')),
-        //Next / Use Acnoo POS Button
-        bottomNavigationBar: Container(
-          color: AcnooAppColors.kWhite,
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-          child: TextButton(
-            onPressed: () => controller.handleSubmit(
-              loadingWidget: Center(
-                child: LoadingAnimationWidget.inkDrop(
-                  color: AcnooAppColors.kPrimary,
-                  size: 50,
+      builder: (controller) => GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
+          appBar: AppBar(title: Text('Edit Profile')),
+
+          //Continue Button
+          bottomNavigationBar: Container(
+            color: AcnooAppColors.kWhite,
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+            child: TextButton(
+              onPressed: () => controller.handleSubmit(
+                loadingWidget: Center(
+                  child: LoadingAnimationWidget.inkDrop(
+                    color: AcnooAppColors.kPrimary,
+                    size: 50,
+                  ),
                 ),
               ),
+              style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                  textStyle: MaterialStateProperty.all(
+                      TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
+              child: Text('Update'),
             ),
-            style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
-                textStyle: MaterialStateProperty.all(
-                    TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
-            child: Text('Update'),
           ),
-        ),
-
-        body: KeyboardDismissOnTap(
-          child: AcnooScaffoldContainer(
+          body: AcnooScaffoldContainer(
             child: Form(
               key: controller.formKey,
               child: ListView(
@@ -128,12 +128,12 @@ class EditProfileView extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   RSizedBox(height: 28),
 
                   //Full Name
                   TextFormField(
                     controller: controller.fullNameController,
+                    keyboardType: TextInputType.name,
                     decoration: InputDecoration(
                       labelText: 'Full Name',
                       hintText: 'Enter Your Full Name',
@@ -157,21 +157,17 @@ class EditProfileView extends StatelessWidget {
                     //     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
                     iconStyleData:
                         IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                    dropdownStyleData: DropdownStyleData(
-                      width: 366.w,
-                      maxHeight: 300.h,
-                    ),
+                    dropdownStyleData: DropdownStyleData(maxHeight: 300.h),
+                    buttonStyleData: ButtonStyleData(width: 0),
                     items: List.generate(
-                      controller.userInfoRepo.businessCategory.length,
-                      (index) => DropdownMenuItem(
-                        child: Text(
-                          controller.userInfoRepo.businessCategory[index].name,
-                        ),
-                        value:
-                            controller.userInfoRepo.businessCategory[index].id,
-                      ),
-                    ),
-                    value: controller.selectedBusinessCategory ?? null,
+                        controller.userInfoRepo.businessCategory.length,
+                        (index) {
+                      final category =
+                          controller.userInfoRepo.businessCategory[index];
+                      return DropdownMenuItem(
+                          child: Text(category.name ?? ''), value: category.id);
+                    }),
+                    value: controller.selectedBusinessCategory,
                     onChanged: (value) {
                       controller.selectedBusinessCategory = value;
                       controller.update();
@@ -188,6 +184,7 @@ class EditProfileView extends StatelessWidget {
                   //Business Name
                   TextFormField(
                     controller: controller.businessNameController,
+                    keyboardType: TextInputType.name,
                     decoration: InputDecoration(
                       labelText: 'Company & Business Name',
                       hintText: 'Enter company & business name',
@@ -245,10 +242,8 @@ class EditProfileView extends StatelessWidget {
                         .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
                     iconStyleData:
                         IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                    dropdownStyleData: DropdownStyleData(
-                      width: 366.w,
-                      maxHeight: (300 - 56).h,
-                    ),
+                    dropdownStyleData: DropdownStyleData(maxHeight: 250.h),
+                    buttonStyleData: ButtonStyleData(width: 0),
                     items: List.generate(
                       controller.languages.length,
                       (index) => DropdownMenuItem(
