@@ -32,11 +32,12 @@ class ProductListController extends GetxController
   Future<void> getProductData() async {
     isLoading(true);
     bool complete = await productsRepo.getProductList() &&
-        await categoryRepo.getCategoryList() &&
-        await brandRepo.getBrandList() &&
-        await unitRepo.getUnitList();
+        await categoryRepo.getCategoryList();
 
     //Other Product Data
+    brandRepo.getBrandList();
+    unitRepo.getUnitList();
+
     warehouseRepo.getWarehouseList();
     productColorRepo.getColorList();
     productSizeRepo.getSizeList();
