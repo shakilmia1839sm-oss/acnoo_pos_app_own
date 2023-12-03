@@ -2,15 +2,17 @@ import 'dart:convert';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
 import 'brands_model.dart';
 
 class _BrandRepository {
-  final GetStorage box = GetStorage();
+  final GetStorage _box = GetStorage();
   final apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<Brand> brands = <Brand>[];
 
-  Future<String> getJWT() async => await box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<bool> getBrandList() async {
     bool loadingComplete = true;
@@ -28,7 +30,7 @@ class _BrandRepository {
 
   Future<List<Brand>> fetchBrands() async {
     try {
-      String token = await getJWT();
+      String token = await _getJWT();
       http.Response response = await http.get(
         Uri.parse(apiConf.baseUrl + apiConf.brandList),
         headers: {
@@ -51,7 +53,7 @@ class _BrandRepository {
   }
 
   Future<void> deleteBrand(int brandID) async {
-    String token = await getJWT();
+    String token = await _getJWT();
     try {
       http.Response response = await http.delete(
         Uri.parse(apiConf.baseUrl + apiConf.brandList + '/$brandID'),
@@ -70,7 +72,7 @@ class _BrandRepository {
   }
 
   Future<bool> createBrand({required String brandName}) async {
-    String token = await getJWT();
+    String token = await _getJWT();
     try {
       http.Response response = await http.post(
         Uri.parse(apiConf.baseUrl + apiConf.brandList),
@@ -95,7 +97,7 @@ class _BrandRepository {
 
   Future<bool> editBrand(
       {required int brandID, required String newValue}) async {
-    String token = await getJWT();
+    String token = await _getJWT();
     try {
       http.Response response = await http.patch(
         Uri.parse(apiConf.baseUrl + apiConf.brandList + '/$brandID'),

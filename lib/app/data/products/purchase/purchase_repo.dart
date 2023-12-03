@@ -8,12 +8,14 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
 import 'add_purchase_model.dart';
 import 'purchase_list_model.dart';
 
 class _PurchaseRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<PurchaseItem> items = <PurchaseItem>[];
   PurchaseListModel? purchaseList;
@@ -42,7 +44,7 @@ class _PurchaseRepository {
     purchaseList = await _fetchPurchaseList();
   }
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   dio.Dio dioClient = dio.Dio();
 

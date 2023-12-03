@@ -3,15 +3,16 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
 import 'units_model.dart';
 
 class _UnitRepository {
-  final GetStorage box = GetStorage();
+  final GetStorage _box = GetStorage();
   final apiConf = AcnooAppApi();
-
+  final _storageKeys = AcnooLocalStorageKeys();
   List<Unit> units = <Unit>[];
 
-  Future<String> getJWT() async => await box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<bool> getUnitList() async {
     bool loadingComplete = true;
@@ -29,7 +30,7 @@ class _UnitRepository {
 
   Future<List<Unit>> fetchUnits() async {
     try {
-      String token = await getJWT();
+      String token = await _getJWT();
       http.Response response = await http.get(
         Uri.parse(apiConf.baseUrl + apiConf.unitList),
         headers: {
@@ -52,7 +53,7 @@ class _UnitRepository {
   }
 
   Future<void> deleteUnit(int unitID) async {
-    String token = await getJWT();
+    String token = await _getJWT();
     try {
       http.Response response = await http.delete(
         Uri.parse(apiConf.baseUrl + apiConf.unitList + '/$unitID'),
@@ -71,7 +72,7 @@ class _UnitRepository {
   }
 
   Future<bool> createUnit({required String unitName}) async {
-    String token = await getJWT();
+    String token = await _getJWT();
     try {
       http.Response response = await http.post(
         Uri.parse(apiConf.baseUrl + apiConf.unitList),
@@ -95,7 +96,7 @@ class _UnitRepository {
   }
 
   Future<bool> editUnit({required int unitID, required String newValue}) async {
-    String token = await getJWT();
+    String token = await _getJWT();
     try {
       http.Response response = await http.patch(
         Uri.parse(apiConf.baseUrl + apiConf.unitList + '/$unitID'),

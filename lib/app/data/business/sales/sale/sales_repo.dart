@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:dio/dio.dart' as dio;
 
 import '../../../../../services/api_services/api_const.dart';
+import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../products/purchase/add_purchase_model.dart';
 import '../installment_days/days_model.dart' as daysModel;
 import 'sales_list_model.dart';
@@ -15,10 +16,11 @@ import 'sales_list_model.dart';
 class _SalesRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<PurchaseItem> items = <PurchaseItem>[];
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   SalesListModel? salesList;
 

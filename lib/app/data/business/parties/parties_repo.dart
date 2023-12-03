@@ -1,20 +1,22 @@
 import 'dart:convert';
 
-import 'add_parties_model.dart';
-import 'parties_model.dart';
+import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
 
 import '../../../../services/api_services/api_const.dart';
-import 'package:http/http.dart' as http;
-import 'package:dio/dio.dart' as dio;
+import '../../../../services/storage_service/local_storage_service.dart';
+import 'add_parties_model.dart';
+import 'parties_model.dart';
 
 class _PartiesRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<Party> partiesList = <Party>[];
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<bool> getPartiesList() async {
     bool loadingComplete = true;
@@ -73,21 +75,20 @@ class _PartiesRepository {
     String token = await _getJWT();
     dio.Dio dioClient = dio.Dio();
 
+    PartiesPostModel newParty = PartiesPostModel(
+      name: partyName,
+      partyType: partyType,
+      phone: partyPhone,
+      openingBalance: openingBalance,
+      openingBalanceType: openingBalanceType,
+      creditLimit: creditLimit ?? '',
+      date: asOfDate ?? DateTime.now(),
+      address: partyAddress ?? '',
+      email: partyEmail ?? '',
+      nidPassportImage: nidPassportImage ?? '',
+      reference: reference ?? [],
+    );
     try {
-      PartiesPostModel newParty = PartiesPostModel(
-        name: partyName,
-        partyType: partyType,
-        phone: partyPhone,
-        openingBalance: openingBalance,
-        openingBalanceType: openingBalanceType,
-        creditLimit: creditLimit ?? '',
-        date: asOfDate ?? DateTime.now(),
-        address: partyAddress ?? '',
-        email: partyEmail ?? '',
-        nidPassportImage: nidPassportImage ?? '',
-        reference: reference ?? [],
-      );
-
       dio.Response response = await dioClient.post(
         _apiConf.baseUrl + _apiConf.partiesList,
         options: dio.Options(

@@ -1,18 +1,19 @@
 import 'dart:convert';
 
-import 'package:electronics_pos/app/data/products/sizes/sizes_model.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
+import 'sizes_model.dart';
 
 class _ProductSizesRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
-
+  final _storageKeys = AcnooLocalStorageKeys();
   List<ProductSize> productSizes = <ProductSize>[];
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<bool> getSizeList() async {
     bool loadingComplete = true;

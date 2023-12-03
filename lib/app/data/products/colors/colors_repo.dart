@@ -1,18 +1,20 @@
 import 'dart:convert';
 
-import 'package:electronics_pos/app/data/products/colors/colors_model.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
+import 'colors_model.dart';
 
 class _ProductColorsRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<ProductColor> productColor = <ProductColor>[];
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<bool> getColorList() async {
     bool loadingComplete = true;

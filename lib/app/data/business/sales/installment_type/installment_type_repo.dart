@@ -4,15 +4,17 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../../services/api_services/api_const.dart';
+import '../../../../../services/storage_service/local_storage_service.dart';
 import 'installment_type_model.dart';
 
 class _InstallmentTypeRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<InstallmentType> installmentType = <InstallmentType>[];
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<bool> getInstallmentType() async {
     bool loadingComplete = true;

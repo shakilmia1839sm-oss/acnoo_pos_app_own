@@ -5,15 +5,17 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
 import 'products_model.dart';
 
 class _ProductRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   List<Product> productList = <Product>[];
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<void> updateProductList() async {
     productList = await fetchProducts();
@@ -43,8 +45,6 @@ class _ProductRepository {
         onTimeout: () => http.Response('Connection timeout', 408),
       );
 
-      print(response.body);
-
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
 
@@ -54,6 +54,7 @@ class _ProductRepository {
         return [];
       }
     } catch (e) {
+      print(e.runtimeType);
       throw Exception("Error fetching products: $e");
     }
   }

@@ -5,15 +5,17 @@ import 'package:http/http.dart' as http;
 import 'package:dio/dio.dart' as dio;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
 import 'due_list_model.dart';
 
 class _DueListRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   DueListModel? dueListModel;
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   dio.Dio dioClient = dio.Dio();
 
