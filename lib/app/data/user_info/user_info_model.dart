@@ -1,11 +1,11 @@
-class UserModel {
+class UserInfoModel {
   bool? success;
   Message? message;
   Data? data;
 
-  UserModel({this.success, this.message, this.data});
+  UserInfoModel({this.success, this.message, this.data});
 
-  UserModel.fromJson(Map<String, dynamic> json) {
+  UserInfoModel.fromJson(Map<String, dynamic> json) {
     if (json["success"] is bool) {
       success = json["success"];
     }
@@ -56,33 +56,30 @@ class Data {
 class UserInfo {
   int? id;
   String? name;
+  String? role;
   String? email;
   String? phone;
-  String? gender;
-  String? emailVerifiedAt;
-  String? userType;
-  int? userTypeId;
-  String? address;
-  int? countryId;
+  dynamic gender;
+  dynamic address;
+  dynamic countryId;
   String? image;
   String? lang;
   int? isOwner;
   int? isAccess;
   int? status;
+  dynamic emailVerifiedAt;
   String? createdAt;
   String? updatedAt;
-  String? deletedAt;
+  dynamic deletedAt;
   Business? business;
 
   UserInfo(
       {this.id,
       this.name,
+      this.role,
       this.email,
       this.phone,
       this.gender,
-      this.emailVerifiedAt,
-      this.userType,
-      this.userTypeId,
       this.address,
       this.countryId,
       this.image,
@@ -90,6 +87,7 @@ class UserInfo {
       this.isOwner,
       this.isAccess,
       this.status,
+      this.emailVerifiedAt,
       this.createdAt,
       this.updatedAt,
       this.deletedAt,
@@ -102,30 +100,18 @@ class UserInfo {
     if (json["name"] is String) {
       name = json["name"];
     }
+    if (json["role"] is String) {
+      role = json["role"];
+    }
     if (json["email"] is String) {
       email = json["email"];
     }
     if (json["phone"] is String) {
       phone = json["phone"];
     }
-    if (json["gender"] is String) {
-      gender = json["gender"];
-    }
-    if (json["email_verified_at"] is String) {
-      emailVerifiedAt = json["email_verified_at"];
-    }
-    if (json["user_type"] is String) {
-      userType = json["user_type"];
-    }
-    if (json["user_type_id"] is num) {
-      userTypeId = (json["user_type_id"] as num).toInt();
-    }
-    if (json["address"] is String) {
-      address = json["address"];
-    }
-    if (json["country_id"] is num) {
-      countryId = (json["country_id"] as num).toInt();
-    }
+    gender = json["gender"];
+    address = json["address"];
+    countryId = json["country_id"];
     if (json["image"] is String) {
       image = json["image"];
     }
@@ -141,15 +127,14 @@ class UserInfo {
     if (json["status"] is num) {
       status = (json["status"] as num).toInt();
     }
+    emailVerifiedAt = json["email_verified_at"];
     if (json["created_at"] is String) {
       createdAt = json["created_at"];
     }
     if (json["updated_at"] is String) {
       updatedAt = json["updated_at"];
     }
-    if (json["deleted_at"] is String) {
-      deletedAt = json["deleted_at"];
-    }
+    deletedAt = json["deleted_at"];
     if (json["business"] is Map) {
       business =
           json["business"] == null ? null : Business.fromJson(json["business"]);
@@ -160,12 +145,10 @@ class UserInfo {
     final Map<String, dynamic> _data = <String, dynamic>{};
     _data["id"] = id;
     _data["name"] = name;
+    _data["role"] = role;
     _data["email"] = email;
     _data["phone"] = phone;
     _data["gender"] = gender;
-    _data["email_verified_at"] = emailVerifiedAt;
-    _data["user_type"] = userType;
-    _data["user_type_id"] = userTypeId;
     _data["address"] = address;
     _data["country_id"] = countryId;
     _data["image"] = image;
@@ -173,6 +156,7 @@ class UserInfo {
     _data["is_owner"] = isOwner;
     _data["is_access"] = isAccess;
     _data["status"] = status;
+    _data["email_verified_at"] = emailVerifiedAt;
     _data["created_at"] = createdAt;
     _data["updated_at"] = updatedAt;
     _data["deleted_at"] = deletedAt;
@@ -185,6 +169,7 @@ class UserInfo {
 
 class Business {
   int? id;
+  int? planId;
   int? userId;
   int? businessCategoryId;
   String? name;
@@ -194,9 +179,11 @@ class Business {
   String? createdAt;
   String? updatedAt;
   BusinessCategory? businessCategory;
+  Plan? plan;
 
   Business(
       {this.id,
+      this.planId,
       this.userId,
       this.businessCategoryId,
       this.name,
@@ -205,11 +192,15 @@ class Business {
       this.status,
       this.createdAt,
       this.updatedAt,
-      this.businessCategory});
+      this.businessCategory,
+      this.plan});
 
   Business.fromJson(Map<String, dynamic> json) {
     if (json["id"] is num) {
       id = (json["id"] as num).toInt();
+    }
+    if (json["plan_id"] is num) {
+      planId = (json["plan_id"] as num).toInt();
     }
     if (json["user_id"] is num) {
       userId = (json["user_id"] as num).toInt();
@@ -240,11 +231,15 @@ class Business {
           ? null
           : BusinessCategory.fromJson(json["business_category"]);
     }
+    if (json["plan"] is Map) {
+      plan = json["plan"] == null ? null : Plan.fromJson(json["plan"]);
+    }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> _data = <String, dynamic>{};
     _data["id"] = id;
+    _data["plan_id"] = planId;
     _data["user_id"] = userId;
     _data["business_category_id"] = businessCategoryId;
     _data["name"] = name;
@@ -256,30 +251,79 @@ class Business {
     if (businessCategory != null) {
       _data["business_category"] = businessCategory?.toJson();
     }
+    if (plan != null) {
+      _data["plan"] = plan?.toJson();
+    }
     return _data;
   }
 }
 
-class BusinessCategory {
+class Plan {
   int? id;
+  int? creatorId;
   String? name;
-  int? status;
+  String? subtitle;
+  String? role;
+  int? price;
+  int? salesPrice;
+  int? discount;
+  String? duration;
+  List<Features>? features;
+  dynamic status;
   String? createdAt;
   String? updatedAt;
 
-  BusinessCategory(
-      {this.id, this.name, this.status, this.createdAt, this.updatedAt});
+  Plan(
+      {this.id,
+      this.creatorId,
+      this.name,
+      this.subtitle,
+      this.role,
+      this.price,
+      this.salesPrice,
+      this.discount,
+      this.duration,
+      this.features,
+      this.status,
+      this.createdAt,
+      this.updatedAt});
 
-  BusinessCategory.fromJson(Map<String, dynamic> json) {
+  Plan.fromJson(Map<String, dynamic> json) {
     if (json["id"] is num) {
       id = (json["id"] as num).toInt();
+    }
+    if (json["creator_id"] is num) {
+      creatorId = (json["creator_id"] as num).toInt();
     }
     if (json["name"] is String) {
       name = json["name"];
     }
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
+    if (json["subtitle"] is String) {
+      subtitle = json["subtitle"];
     }
+    if (json["role"] is String) {
+      role = json["role"];
+    }
+    if (json["price"] is num) {
+      price = (json["price"] as num).toInt();
+    }
+    if (json["sales_price"] is num) {
+      salesPrice = (json["sales_price"] as num).toInt();
+    }
+    if (json["discount"] is num) {
+      discount = (json["discount"] as num).toInt();
+    }
+    if (json["duration"] is String) {
+      duration = json["duration"];
+    }
+    if (json["features"] is List) {
+      features = json["features"] == null
+          ? null
+          : (json["features"] as List)
+              .map((e) => Features.fromJson(e))
+              .toList();
+    }
+    status = json["status"];
     if (json["created_at"] is String) {
       createdAt = json["created_at"];
     }
@@ -291,7 +335,88 @@ class BusinessCategory {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> _data = <String, dynamic>{};
     _data["id"] = id;
+    _data["creator_id"] = creatorId;
     _data["name"] = name;
+    _data["subtitle"] = subtitle;
+    _data["role"] = role;
+    _data["price"] = price;
+    _data["sales_price"] = salesPrice;
+    _data["discount"] = discount;
+    _data["duration"] = duration;
+    if (features != null) {
+      _data["features"] = features?.map((e) => e.toJson()).toList();
+    }
+    _data["status"] = status;
+    _data["created_at"] = createdAt;
+    _data["updated_at"] = updatedAt;
+    return _data;
+  }
+}
+
+class Features {
+  String? name;
+  String? details;
+  int? status;
+
+  Features({this.name, this.details, this.status});
+
+  Features.fromJson(Map<String, dynamic> json) {
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+    if (json["details"] is String) {
+      details = json["details"];
+    }
+    if (json["status"] is num) {
+      status = (json["status"] as num).toInt();
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["name"] = name;
+    _data["details"] = details;
+    _data["status"] = status;
+    return _data;
+  }
+}
+
+class BusinessCategory {
+  int? id;
+  String? name;
+  dynamic description;
+  int? status;
+  dynamic createdAt;
+  dynamic updatedAt;
+
+  BusinessCategory(
+      {this.id,
+      this.name,
+      this.description,
+      this.status,
+      this.createdAt,
+      this.updatedAt});
+
+  BusinessCategory.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is num) {
+      id = (json["id"] as num).toInt();
+    }
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+    description = json["description"];
+    if (json["status"] is num) {
+      status = (json["status"] as num).toInt();
+    }
+    createdAt = json["created_at"];
+    updatedAt = json["updated_at"];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["name"] = name;
+    _data["description"] = description;
     _data["status"] = status;
     _data["created_at"] = createdAt;
     _data["updated_at"] = updatedAt;

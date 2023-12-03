@@ -1,19 +1,30 @@
-import "dart:convert";
 import "dart:io";
 
 import "package:electronics_pos/app/widgets/common_widgets.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
-import "package:get_storage/get_storage.dart";
-import "package:http/http.dart" as http;
-import "package:internet_connection_checker/internet_connection_checker.dart";
 
-import "../../../../../services/api_services/api_const.dart";
-import "../../../../data/business/business_categories.dart";
+import "../../../../../services/storage_service/local_storage_service.dart";
+import "../../../../data/user_info/user_info_repo.dart";
 import "../../../../shared_controller/image_picker_controller.dart";
+import '../../../../data/auth/business_categories.dart' as businessCategory;
 
 class ProfileSetupController extends GetxController {
-  final GetStorage box = GetStorage();
+  //--------Providers--------//
+  final _box = Get.find<AcnooLocalStorageService>();
+  final storageKeys = AcnooLocalStorageKeys();
+  final userInfoRepo = UserInfoRepoSingleton.instance;
+  //--------Providers--------//
+
+  //--------Get API Data---------//
+  RxBool isLoading = false.obs;
+  Future<void> getAPIData() async {
+    isLoading(true);
+    bool complete = await userInfoRepo.getUserInfo();
+    complete ? isLoading(false) : isLoading(true);
+  }
+  //--------Get API Data---------//
+
   final imagePickerController = Get.put(AcnooImagePickerController());
 
   Rx<File?> profileImage = Rx<File?>(null);
@@ -28,6 +39,7 @@ class ProfileSetupController extends GetxController {
     update();
   }
 
+  //------------Form Field Controllers------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController businessNameController = TextEditingController();
@@ -37,88 +49,11 @@ class ProfileSetupController extends GetxController {
       TextEditingController();
   final TextEditingController businessOpeningBalanceController =
       TextEditingController();
-
-  Future<String> getJWT() async => await box.read("jwt");
-  final apiConf = AcnooAppApi();
+  //------------Form Field Controllers------------//
 
   //Category List
-  List<BusinessCategory> categoryList = [];
+  List<businessCategory.BusinessCategory> categoryList = [];
   int? selectedCategoryId;
-  Future<void> fetchBusinessCategories(String token) async {
-    try {
-      http.Response response = await http.get(
-        Uri.parse(apiConf.baseUrl + "/business-categories"),
-        // headers: {"Authorization": "Bearer $token"},
-      );
-
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
-        categoryList =
-            BusinessCategories.fromJson(responseData).data.businessCategories;
-
-        update();
-      }
-    } on http.ClientException catch (e) {
-      print(e);
-    }
-  }
-
-  Future<Map<String, dynamic>?> handleProfileUpdate({
-    required String token,
-    required String fullName,
-    required int businessCategoryID,
-    required String businessName,
-    required String phoneNumber,
-    required String companyAddress,
-    required String lang,
-    required double openingBalance,
-  }) async {
-    http.MultipartRequest request = http.MultipartRequest(
-      "POST",
-      Uri.parse(apiConf.baseUrl + apiConf.profileUpdate),
-    );
-
-    // Add fields to the request
-    request.fields["name"] = fullName;
-    request.fields["business_category_id"] = businessCategoryID.toString();
-    request.fields["business_name"] = businessName;
-    request.fields["phone"] = phoneNumber;
-    request.fields["balance"] = openingBalance.toString();
-    request.fields["lang"] = lang;
-    request.fields["business_address"] = companyAddress;
-
-    // Add image to the request if available
-    if (profileImage.value != null) {
-      request.files.add(
-        await http.MultipartFile.fromPath(
-          "image",
-          File(profileImage.value!.path).path,
-        ),
-      );
-    }
-
-    // Set authorization header
-    request.headers.addAll(
-      {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    try {
-      var response = await http.Response.fromStream(await request.send());
-
-      return {
-        "statusCode": response.statusCode,
-        "message": jsonDecode(response.body),
-      };
-    } on http.ClientException catch (e) {
-      return {
-        "statusCode": -1,
-        "message": e.message,
-      };
-    }
-  }
 
   RxString selectedLanguage = RxString("");
   List<String> languages = [
@@ -135,51 +70,50 @@ class ProfileSetupController extends GetxController {
     "Portuguese"
   ];
 
-  Future<void> handleSubmit({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (formKey.currentState!.validate()) {
-      if (hasConnection) {
-        String token = await getJWT(); // Get the token first
+  String bearer_token = '';
+  Future<void> handleSubmit({Widget? loadingWidget}) async => Get.showOverlay(
+        asyncFunction: () async {
+          print(bearer_token);
+          Map<String, dynamic>? _result = await userInfoRepo.editProfile(
+            token: bearer_token,
+            fullName: fullNameController.text,
+            businessCategoryID: selectedCategoryId!,
+            businessName: businessNameController.text,
+            phoneNumber: businessPhoneNumberController.text,
+            companyAddress: businessAddressController.text,
+            lang: selectedLanguage.value,
+            openingBalance:
+                double.tryParse(businessOpeningBalanceController.text) ?? 0,
+            profileImage: profileImage.value,
+          );
 
-        Map<String, dynamic>? result = await Get.showOverlay(
-          asyncFunction: () async {
-            return await handleProfileUpdate(
-              token: token,
-              fullName: fullNameController.text,
-              businessCategoryID: selectedCategoryId!,
-              businessName: businessNameController.text,
-              phoneNumber: businessPhoneNumberController.text,
-              companyAddress: businessAddressController.text,
-              lang: selectedLanguage.value,
-              openingBalance: double.parse(
-                businessOpeningBalanceController.text.isEmpty
-                    ? "0"
-                    : businessOpeningBalanceController.text,
-              ),
-            );
-          },
-          loadingWidget: loadingWidget,
-        );
-        if (result != null) {
-          int statusCode = result['statusCode'];
-          if (statusCode == 426) {
-            await box.write('isProfileCompleted', true);
-            Get.offAllNamed('/congratulation');
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: result['message']['message'],
-            );
+          if (_result != null) {
+            int _statusCode = _result['statusCode'];
+            if (_statusCode != 200) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: _result['message'],
+              );
+            } else {
+              await _box.writeData(storageKeys.profileUpdated, true);
+              Get.offAllNamed('/congratulation');
+            }
           }
-        }
-      }
-    }
-  }
+        },
+        loadingWidget: loadingWidget,
+      );
 
   @override
   void onInit() async {
     selectedLanguage.value = languages[1];
-    getJWT().then((token) async => await fetchBusinessCategories(token));
+    print(_box.readData(storageKeys.profileUpdated));
+
+    getAPIData().then((value) async {
+      categoryList = userInfoRepo.businessCategory;
+      bearer_token = await _box.readData(storageKeys.bearerToken);
+      update();
+    });
+    print(categoryList.length);
     super.onInit();
   }
 }

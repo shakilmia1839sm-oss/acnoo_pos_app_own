@@ -1,60 +1,85 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:get_storage/get_storage.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio;
 
 import '../../../services/api_services/api_const.dart';
-import '../business/business_categories.dart' as businessCategories;
+import '../../../services/storage_service/local_storage_service.dart';
+import '../auth/business_categories.dart' as businessCategories;
 import 'user_info_model.dart';
 
 class _UserInfoRepo {
-  final GetStorage _box = GetStorage();
+  final _box = Get.find<AcnooLocalStorageService>();
+  final _storageKeys = AcnooLocalStorageKeys();
   final _apiConf = AcnooAppApi();
 
   UserInfo? userInfo;
   List<businessCategories.BusinessCategory> businessCategory = [];
 
-  Future<List<businessCategories.BusinessCategory>>
-      fetchBusinessCategories() async {
-    try {
-      http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + "/business-categories"),
-        // headers: {"Authorization": "Bearer $token"},
-      );
+  final dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+    ),
+  );
 
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
-        var category =
-            businessCategories.BusinessCategories.fromJson(responseData)
-                .data
-                .businessCategories;
+  //-----------Request Header-------------//
+  Map<String, String?> _getHeaders({String? token}) {
+    Map<String, String?> headers = {
+      'Accept': 'application/json',
+    };
 
-        return category;
-      }
-    } on http.ClientException catch (e) {
-      print(e);
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
     }
-    return [];
+
+    return headers;
   }
+  //-----------Request Header-------------//
 
   Future<bool> getUserInfo() async {
     bool loadingComplete = true;
-    if (userInfo == null) {
+    if (userInfo == null || businessCategory.isEmpty) {
       loadingComplete = false;
       userInfo = await fetchUserInfo();
-
-      businessCategory = await fetchBusinessCategories();
+      businessCategory = await _fetchBusinessCategory() ?? [];
       loadingComplete = true;
     }
     return loadingComplete;
+  }
+
+  Future<List<businessCategories.BusinessCategory>?>
+      _fetchBusinessCategory() async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.businessCategories,
+        options: dio.Options(headers: _getHeaders()),
+      );
+
+      if (_response.statusCode == 200) {
+        businessCategories.BusinessCategoryModel _categoryModel =
+            businessCategories.BusinessCategoryModel.fromJson(
+          _response.data,
+        );
+        return _categoryModel.data?.businessCategories ?? [];
+      } else {
+        return [];
+      }
+    } on dio.DioException catch (e) {
+      print(e.type);
+      return [];
+    }
   }
 
   Future<void> updateUserInfo() async {
     userInfo = await fetchUserInfo();
   }
 
-  Future<String> _getJWT() async => await _box.read('jwt');
+  Future<String> _getJWT() async =>
+      await _box.readData(_storageKeys.bearerToken);
 
   Future<bool> checkIfProfileUpdated(String token) async {
     UserInfo? userInfo;
@@ -92,7 +117,7 @@ class _UserInfoRepo {
 
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
-        UserModel userData = UserModel.fromJson(responseData);
+        UserInfoModel userData = UserInfoModel.fromJson(responseData);
         return userData.data?.userInfo;
       } else {
         print('Error: Status Code ${response.statusCode}');
