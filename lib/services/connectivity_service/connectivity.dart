@@ -19,7 +19,9 @@ class AcnooConnectivityService extends GetxService {
 
             Future.delayed(
               Duration(milliseconds: 650),
-              () => _updateConnectionStatus(result),
+              () async => _updateConnectionStatus(
+                await _connectivity.checkConnectivity(),
+              ),
             );
           },
         ),
