@@ -6,8 +6,10 @@ class AcnooAppApi {
   final String otpVerification = '/user-verification';
   final String forgotPassword = '/send-reset-otp';
   final String resetPassword = '/reset-password';
+  final String resendOtp = '/user-otp-resend';
   final String userInfo = '/user-info';
   final String profileUpdate = "/profile-update";
+  final String businessCategories = '/business-categories';
 
   //Products
   final String productList = '/products';

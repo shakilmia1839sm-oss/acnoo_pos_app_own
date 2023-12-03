@@ -1,0 +1,217 @@
+import 'package:dio/dio.dart' as dio;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
+import '../../../core/exceptions/network_exeception.dart';
+import '../../../services/api_services/api_const.dart';
+
+class UserAuthenticationProvider {
+  final _apiConf = AcnooAppApi();
+
+  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
+    sendTimeout: Duration(seconds: 20),
+    connectTimeout: Duration(seconds: 20),
+    receiveTimeout: Duration(seconds: 20),
+  ))
+    ..interceptors.add(PrettyDioLogger(
+      requestHeader: true,
+      requestBody: true,
+      responseBody: true,
+      responseHeader: false,
+      compact: false,
+    ));
+  final Duration _defaultTimeOut = Duration(seconds: 20);
+
+  //-----------Request Header-------------//
+  Map<String, String?> _getHeaders({String? token}) {
+    Map<String, String?> headers = {
+      'Accept': 'application/json',
+    };
+
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
+    }
+
+    return headers;
+  }
+  //-----------Request Header-------------//
+
+  //-----------Validate Token-------------//
+  Future<bool> validateToken(String? token) async {
+    if (token == null) return false;
+
+    try {
+      dio.Response _response = await _dioClient
+          .get(
+        '${_apiConf.baseUrl}${_apiConf.userInfo}',
+        options: dio.Options(headers: _getHeaders(token: token)),
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      return _response.statusCode == 200;
+    } on dio.DioException catch (e) {
+      return (e.response?.statusCode ?? 404) == 200;
+    }
+  }
+  //-----------Validate Token-------------//
+
+  //-----------User Registration-------------//
+  Future<Map<String, dynamic>?> userRegistration({
+    required String email,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    final formData = dio.FormData.fromMap({
+      'email': email,
+      'password': password,
+      'password_confirmation': confirmPassword,
+    });
+
+    try {
+      final response = await _dioClient
+          .post(
+        _apiConf.baseUrl + _apiConf.userRegister,
+        options: dio.Options(
+          headers: _getHeaders(),
+        ),
+        data: formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      return {
+        'statusCode': response.statusCode,
+        'data': response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode':
+            e.response?.statusCode ?? -1, // Use -1 if status code is null
+        'data': e.response?.data,
+      };
+    }
+  }
+
+  //-----------User Registration-------------//
+
+  //-----------User Verification-------------//
+  /*Verify User*/
+  Future<Map<String, dynamic>?> handleUserVerification({
+    required String email,
+    required String otpCode,
+  }) async {
+    dio.FormData _formData = dio.FormData.fromMap({
+      'email': email,
+      'otp': otpCode,
+    });
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.baseUrl + _apiConf.otpVerification,
+        options: dio.Options(headers: _getHeaders()),
+        data: _formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'data': e.response?.data,
+      };
+    }
+  }
+
+  //Resend Verification Code
+  Future<Map<String, dynamic>?> resendVerificationCode(
+      {required String userEmail}) async {
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.baseUrl + _apiConf.resendOtp,
+        options: dio.Options(headers: _getHeaders()),
+        data: {'email': userEmail},
+      );
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e);
+      return {
+        'statusCode': e.response?.statusCode,
+        'data': e.response?.data,
+      };
+    }
+  }
+
+  //Verify Reset Password OTP
+  Future<Map<String, dynamic>?> verifyResetPassOTP({
+    required String otpCode,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.baseUrl + '/verify-reset-otp',
+        options: dio.Options(headers: _getHeaders()),
+        data: {"otp": otpCode},
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'data': e.response?.data,
+      };
+    }
+  }
+  //-----------User Verification-------------//
+
+  //-----------User Login-------------//
+  Future<Map<String, dynamic>?> userLogin({
+    required String email,
+    required String password,
+  }) async {
+    dio.FormData _loginForm = dio.FormData.fromMap({
+      'email': email,
+      'password': password,
+    });
+
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.baseUrl + _apiConf.userLogin,
+        options: dio.Options(
+          headers: _getHeaders(),
+        ),
+        data: _loginForm,
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'data': e.response?.data,
+      };
+    }
+  }
+  //-----------User Login-------------//
+}
