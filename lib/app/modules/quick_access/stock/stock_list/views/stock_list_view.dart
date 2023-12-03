@@ -364,7 +364,7 @@ class StockListView extends StatelessWidget {
                                   salesPrice:
                                       (productInfo.salePrice ?? 0).toDouble(),
                                   stockQty: productInfo.quantity ?? 0,
-                                  onTap: () async => Get.toNamed(
+                                  onTap: () async => await Get.toNamed(
                                       '/product-details',
                                       arguments: {
                                         "productID": productInfo.id,
