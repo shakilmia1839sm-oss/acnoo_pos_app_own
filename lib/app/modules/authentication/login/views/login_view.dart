@@ -130,15 +130,18 @@ class LoginView extends StatelessWidget {
                         //Login Btn
                         TextButton(
                           onPressed: () {
-                            FocusScope.of(context).unfocus();
-                            controller.loginSubmit(
-                              loadingWidget: Center(
-                                child: LoadingAnimationWidget.inkDrop(
-                                  color: AcnooAppColors.kPrimary,
-                                  size: 50,
+                            if (controller.loginFormKey.currentState!
+                                .validate()) {
+                              FocusScope.of(context).unfocus();
+                              controller.loginSubmit(
+                                loadingWidget: Center(
+                                  child: LoadingAnimationWidget.inkDrop(
+                                    color: AcnooAppColors.kPrimary,
+                                    size: 50,
+                                  ),
                                 ),
-                              ),
-                            );
+                              );
+                            }
                           },
                           style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
                               textStyle: MaterialStateProperty.all(
