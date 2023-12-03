@@ -113,7 +113,7 @@ class AddBankAccountController extends GetxController {
         if (result != null) {
           int statusCode = result["statusCode"];
 
-          if (statusCode != 426) {
+          if (statusCode != 200) {
             showScaffoldToast(
               context: Get.context!,
               message: result["message"]?["message"],

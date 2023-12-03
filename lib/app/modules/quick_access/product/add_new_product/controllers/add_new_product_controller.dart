@@ -355,7 +355,7 @@ class AddNewProductController extends GetxController
         );
 
         if (result != null) {
-          if (result['statusCode'] != 426) {
+          if (result['statusCode'] != 200) {
             showScaffoldToast(
               context: Get.context!,
               message: result['message']?['message'] ?? 'Something went wrong',
