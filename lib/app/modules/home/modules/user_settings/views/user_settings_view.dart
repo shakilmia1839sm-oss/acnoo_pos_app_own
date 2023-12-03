@@ -72,6 +72,13 @@ class UserSettingsView extends StatelessWidget {
         'arguments': null,
       },
       {
+        'title': 'Feedback',
+        'icon': IconlyLight.chat,
+        'color': 0xff5D1BEA,
+        'navigation': '/feedback-list',
+        'arguments': null,
+      },
+      {
         'title': 'Terms & Conditions',
         'icon': FeatherIcons.helpCircle,
         'color': 0xffB218C9,
