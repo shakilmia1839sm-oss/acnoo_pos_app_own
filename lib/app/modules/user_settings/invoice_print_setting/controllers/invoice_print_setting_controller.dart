@@ -50,6 +50,19 @@ class InvoicePrintSettingController extends GetxController {
     }
   }
 
+  isPurchase(){
+    var _data = Get.arguments?['invoiceData'];
+    if (_data != null) {
+      if (_data is SaleData) {
+        return false;
+      } else if (_data is PurchaseData) {
+        return true;
+      } else {
+        return;
+      }
+    }
+  }
+
   @override
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;

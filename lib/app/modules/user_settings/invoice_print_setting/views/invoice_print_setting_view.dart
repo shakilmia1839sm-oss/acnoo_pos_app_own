@@ -116,16 +116,31 @@ class InvoicePrintSettingView extends StatelessWidget {
                 child: Expanded(
                   child: InkWell(
                     onTap: () async {
-                      var paths = await generateSaleDocument(
-                          saleInvoice: controller.saleInvoice!,
-                          userInfo: controller.userInfo!);
-                      final result = await Share.shareXFiles([XFile(paths)],
-                          text: 'Invoice');
+                      var purchase = controller.isPurchase();
+                      if(purchase){
+                        var paths = await generatePurchaseDocument(
+                            saleInvoice: controller.purchaseInvoice!,
+                            userInfo: controller.userInfo!);
+                        final result = await Share.shareXFiles([XFile(paths)],
+                            text: 'Invoice');
 
-                      if (result.status == ShareResultStatus.success) {
-                        print('Thank you for sharing the picture!');
+                        if (result.status == ShareResultStatus.success) {
+                          print('Thank you for sharing the picture!');
+                        }
+                        print(paths);
+                      }else{
+                        var paths = await generateSaleDocument(
+                            saleInvoice: controller.saleInvoice!,
+                            userInfo: controller.userInfo!);
+                        final result = await Share.shareXFiles([XFile(paths)],
+                            text: 'Invoice');
+
+                        if (result.status == ShareResultStatus.success) {
+                          print('Thank you for sharing the picture!');
+                        }
+                        print(paths);
                       }
-                      print(paths);
+
                     },
                     child: Container(
                       height: 87.h,
