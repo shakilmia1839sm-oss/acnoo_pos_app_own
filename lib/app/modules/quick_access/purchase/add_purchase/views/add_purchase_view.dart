@@ -177,6 +177,8 @@ class AddPurchaseView extends StatelessWidget {
                                   child: Column(
                                     children: [
                                       Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           //Invoice Field
                                           Visibility(
@@ -187,7 +189,6 @@ class AddPurchaseView extends StatelessWidget {
                                                 .value,
                                             child: Expanded(
                                               child: TextFormField(
-                                                readOnly: true,
                                                 controller: controller
                                                     .invoiceNoController,
                                                 enabled: !controller.isEditMode,
@@ -196,6 +197,13 @@ class AddPurchaseView extends StatelessWidget {
                                                   labelText: 'Invoice No',
                                                   hintText: 'Enter Invoice',
                                                 ),
+                                                validator: (value) {
+                                                  if (value == null ||
+                                                      value.isEmpty) {
+                                                    return "Please Enter Invoice";
+                                                  }
+                                                  return null;
+                                                },
                                               ),
                                             ),
                                           ),
