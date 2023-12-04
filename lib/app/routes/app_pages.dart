@@ -38,8 +38,8 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
-import '../modules/quick_access/product/product_brand_model_list/bindings/product_model_list_binding.dart';
-import '../modules/quick_access/product/product_brand_model_list/views/product_model_list_view.dart';
+import '../modules/quick_access/product/product_brand_model_list/bindings/product_brand_model_list_binding.dart';
+import '../modules/quick_access/product/product_brand_model_list/views/product_brand_model_list_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
