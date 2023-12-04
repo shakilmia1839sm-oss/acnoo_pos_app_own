@@ -14,6 +14,7 @@ import 'package:electronics_pos/app/data/products/units/units_repo.dart';
 import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:electronics_pos/app/data/user_info/bank_accounts/banks_repo.dart';
 import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
+import 'package:electronics_pos/services/storage_service/local_storage_service.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -21,6 +22,7 @@ import '../../../../../../services/api_services/api_const.dart';
 
 class UserSettingsController extends GetxController {
   final GetStorage box = GetStorage();
+  final storageKeys = AcnooLocalStorageKeys();
 
   RxBool isDarkMode = Get.isDarkMode.obs;
 
@@ -52,8 +54,8 @@ class UserSettingsController extends GetxController {
   }
 
   Future<void> eraseSavedValues() async {
-    await box.remove('jwt');
-    await box.remove('isProfileCompleted');
+    await box.remove(storageKeys.bearerToken);
+    await box.remove(storageKeys.profileUpdated);
     eraseRepo();
   }
 
