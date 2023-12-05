@@ -486,6 +486,7 @@ class AddPurchaseController extends GetxController {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.addPurchase(
+          invoiceNumber: invoiceNoController.text,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
           warehouseID: selectedWarehouse.value?.id,
@@ -506,6 +507,7 @@ class AddPurchaseController extends GetxController {
 
         if (result != null) {
           if (result['statusCode'] != 201) {
+            print(result);
             showScaffoldToast(
               context: Get.context!,
               message: result['message']?['message'],
@@ -544,6 +546,7 @@ class AddPurchaseController extends GetxController {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
+          invoiceNumber: invoiceNoController.text,
           purchaseID: editPurchaseValue!.id!,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
