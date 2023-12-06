@@ -49,7 +49,7 @@ class _ProductRepository {
         var responseData = jsonDecode(response.body);
 
         ProductsModel productsModel = ProductsModel.fromJson(responseData);
-        return productsModel.data!.products!;
+        return productsModel.data?.products ?? [];
       } else {
         return [];
       }
