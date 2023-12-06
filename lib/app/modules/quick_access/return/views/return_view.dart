@@ -51,6 +51,8 @@ class ReturnView extends StatelessWidget {
                     child: TextButton(
                       onPressed: () {
                         if (controller.formKey.currentState!.validate()) {
+                          controller.handleReturning();
+
                           // if (controller.isEditMode) {
                           //   controller.handleEditingSales(
                           //     loadingWidget: Center(
@@ -148,10 +150,11 @@ class ReturnView extends StatelessWidget {
                                   firstDate: DateTime(2000),
                                   lastDate: DateTime(2030),
                                 ).then(
-                                  (selectedDate) =>
-                                      controller.dateController.text =
+                                  (selectedDate) => selectedDate != null
+                                      ? controller.dateController.text =
                                           DateFormat('dd/MM/yyyy')
-                                              .format(selectedDate!),
+                                              .format(selectedDate)
+                                      : null,
                                 ),
                               ),
                             )
@@ -267,7 +270,7 @@ class ReturnView extends StatelessWidget {
                                               serialNo: index + 1,
                                               productName: refItem.productName,
                                               salePrice:
-                                                  int.parse(refItem.salePrice),
+                                                  num.parse(refItem.salePrice),
                                               selectedQty:
                                                   int.parse(refItem.quantity),
                                               productUnit: refItem.unit?.name,
@@ -389,7 +392,7 @@ class ReturnView extends StatelessWidget {
                                       decoration: AcnooInputDecoration
                                           .kUnstyledTextField,
                                       child: Text(
-                                        '\$${controller.paidAmount}',
+                                        '\$${controller.paidAmount.toStringAsFixed(2)}',
                                         textAlign: TextAlign.end,
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
@@ -462,7 +465,7 @@ class ReturnView extends StatelessWidget {
                                     style: AcnooTextStyle.kSubtitleText,
                                   ),
                                   Text(
-                                    '\$${controller.dueBalance}',
+                                    '\$${controller.dueBalance.toStringAsFixed(2)}',
                                     textAlign: TextAlign.end,
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(

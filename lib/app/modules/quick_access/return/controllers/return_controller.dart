@@ -5,21 +5,24 @@ import 'package:intl/intl.dart';
 import '../../../../data/business/parties/parties_model.dart' as partiesModel;
 import '../../../../data/business/parties/parties_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
+import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/products/products/products_repo.dart';
 import '../../../../data/products/purchase/add_purchase_model.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../data/user_info/user_info_repo.dart';
 
 class ReturnController extends GetxController {
   //--------API Repos---------//
+  final userInfoRepo = UserInfoRepoSingleton.instance;
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
-
+  final salesRepo = SalesRepoSingleton.instance;
   //--------API Repos---------//
 
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
 
-  void getInvData() async {
+  Future<void> getInvData() async {
     var _data = Get.arguments?['returnData'];
     if (_data != null) {
       if (_data is SaleData) {
@@ -50,6 +53,7 @@ class ReturnController extends GetxController {
     );
 
     paidAmount = saleInvoice?.paidAmount ?? purchaseInvoice?.paidAmount ?? 0;
+    dueBalance = saleInvoice?.dueAmount ?? purchaseInvoice?.dueAmount ?? 0;
   }
 
   //--------Form Controller---------//
@@ -148,13 +152,34 @@ class ReturnController extends GetxController {
 
   num paidAmount = 0;
   num dueBalance = 0;
+  num calculateDueAmount() {
+    return 0;
+  }
+
   RxString selectedPayment = RxString('Cash');
   //-------Selected Options--------//
 
+  //-------API Requests--------//
+  void handleReturning() => Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? result = await salesRepo.returnSale(
+            saleID: saleInvoice!.id!,
+            partyID: saleInvoice!.partyId!,
+            userID: userInfoRepo.userInfo!.id!,
+            returnDate: dateController.text,
+            items: addedItems,
+            totalAmount: calculcateSubtotal(),
+            grandTotal: 0,
+            paidAmount: paidAmount,
+            paymentBy: selectedPayment.value,
+          );
+        },
+      );
+  //-------API Requests--------//
+
   @override
   void onInit() {
-    getInvData();
-    setInvoiceData();
+    getInvData().then((value) => setInvoiceData()).then((value) => update());
     super.onInit();
   }
 }
