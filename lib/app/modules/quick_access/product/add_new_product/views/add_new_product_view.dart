@@ -889,6 +889,7 @@ class AddNewProductView extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
+                                      //Brand Dropdown
                                       Visibility(
                                         visible: controller
                                             .drawerSettings['Items Section']![
@@ -910,19 +911,14 @@ class AddNewProductView extends StatelessWidget {
                                             ),
                                             dropdownStyleData:
                                                 DropdownStyleData(
-                                              width: controller
-                                                      .drawerSettings[
-                                                          'Items Variation']![
-                                                          'Model']!
-                                                      .value
-                                                  ? 175.w
-                                                  : 366.w,
                                               maxHeight: 300.h,
                                               decoration: BoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(6),
                                               ),
                                             ),
+                                            buttonStyleData:
+                                                ButtonStyleData(width: 0),
                                             items: [
                                               //First Item
                                               DropdownMenuItem(
@@ -1006,6 +1002,8 @@ class AddNewProductView extends StatelessWidget {
                                           ),
                                         ),
                                       ),
+
+                                      //Model Dropdown
                                       Visibility(
                                         visible: controller
                                                 .drawerSettings[
@@ -1024,20 +1022,108 @@ class AddNewProductView extends StatelessWidget {
                                                 'Model']!
                                             .value,
                                         child: Expanded(
-                                          child: TextFormField(
-                                            controller:
-                                                controller.modelNameController,
+                                          child: DropdownButtonFormField2(
+                                            hint: Text('Select model'),
                                             decoration: InputDecoration(
-                                              labelText: 'Model Name',
-                                              hintText: 'Enter model',
+                                                labelText: 'Model'),
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 16.sp,
+                                              color: AcnooAppColors.k02,
                                             ),
-                                            validator: (value) {
-                                              if (value != null &&
-                                                  controller.selectedBrand ==
-                                                      null) {
-                                                return "Please select brand first.";
-                                              }
-                                              return null;
+                                            iconStyleData: IconStyleData(
+                                              icon:
+                                                  Icon(UniconsLine.angle_down),
+                                            ),
+                                            dropdownStyleData:
+                                                DropdownStyleData(
+                                              maxHeight: 300.h,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                              ),
+                                            ),
+                                            buttonStyleData:
+                                                ButtonStyleData(width: 0),
+                                            items: [
+                                              //First Item
+                                              DropdownMenuItem(
+                                                enabled: false,
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      '#',
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14.spMax,
+                                                        color:
+                                                            AcnooAppColors.k03,
+                                                      ),
+                                                    ),
+                                                    Text.rich(
+                                                      TextSpan(
+                                                        text: '+ Add New',
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                          fontSize: 14.spMax,
+                                                          color: AcnooAppColors
+                                                              .kPrimary,
+                                                        ),
+                                                        recognizer:
+                                                            TapGestureRecognizer()
+                                                              ..onTap =
+                                                                  () async {
+                                                                controller
+                                                                        .selectedBrand =
+                                                                    null;
+                                                                controller
+                                                                    .update();
+                                                                await Get
+                                                                        .offNamed(
+                                                                  '/product-brand-model-list',
+                                                                  //Sending blank object to trigger !=null condition on CategoryListView
+                                                                  arguments: {},
+                                                                )!
+                                                                    .then(
+                                                                  (value) {
+                                                                    controller
+                                                                            .selectedBrand =
+                                                                        value;
+                                                                    controller
+                                                                        .update();
+                                                                  },
+                                                                );
+                                                              },
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+
+                                              //Model List
+                                              ...List.generate(
+                                                controller
+                                                    .brandRepo.brands.length,
+                                                (index) => DropdownMenuItem(
+                                                  child: Text(controller
+                                                      .brandRepo
+                                                      .brands[index]
+                                                      .name),
+                                                  value: controller.brandRepo
+                                                      .brands[index].id,
+                                                ),
+                                              )
+                                            ],
+                                            value: controller.selectedBrand ??
+                                                null,
+                                            onChanged: (value) {
+                                              controller.selectedBrand = value;
+                                              controller.update();
                                             },
                                           ),
                                         ),
