@@ -111,6 +111,7 @@ abstract class Routes {
   static const RETURN = _Paths.RETURN;
   static const FEEDBACK_LIST = _Paths.FEEDBACK_LIST;
   static const PRODUCT_BRAND_MODEL_LIST = _Paths.PRODUCT_BRAND_MODEL_LIST;
+  static const ADD_PRODUCT_BRAND_MODEL = _Paths.ADD_PRODUCT_BRAND_MODEL;
 }
 
 abstract class _Paths {
@@ -223,4 +224,5 @@ abstract class _Paths {
   static const RETURN = '/return';
   static const FEEDBACK_LIST = '/feedback-list';
   static const PRODUCT_BRAND_MODEL_LIST = '/product-brand-model-list';
+  static const ADD_PRODUCT_BRAND_MODEL = '/add-product-brand-model';
 }

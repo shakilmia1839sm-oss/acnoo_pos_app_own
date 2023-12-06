@@ -19,7 +19,7 @@ class AcnooAppApi {
   final String warehouseList = '/warehouse';
   final String productColor = "/color";
   final String productSize = "/size";
-  final String productBrandModel = "/brand";
+  final String productBrandModel = "/pmodel";
 
   //Parties
   final String partiesList = "/party";

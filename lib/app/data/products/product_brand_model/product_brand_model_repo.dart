@@ -9,7 +9,7 @@ import 'product_brand_model_model.dart';
 
 class _ProductBrandModelRepository {
   final GetStorage _box = GetStorage();
-  final apiConf = AcnooAppApi();
+  final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
   List<BrandModel> productBrandModels = <BrandModel>[];
@@ -34,7 +34,7 @@ class _ProductBrandModelRepository {
     try {
       String token = await _getJWT();
       http.Response response = await http.get(
-        Uri.parse(apiConf.baseUrl + apiConf.productBrandModel),
+        Uri.parse(_apiConf.baseUrl + _apiConf.productBrandModel),
         headers: {
           'Accept': 'application/json',
           'Authorization': 'Bearer $token',
@@ -43,7 +43,6 @@ class _ProductBrandModelRepository {
 
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
-
         ProductBrandModel productBrandModelsModel =
             ProductBrandModel.fromJson(responseData);
         return productBrandModelsModel.data?.model ?? [];
@@ -59,8 +58,8 @@ class _ProductBrandModelRepository {
     String token = await _getJWT();
     try {
       http.Response response = await http.delete(
-        Uri.parse(apiConf.baseUrl +
-            apiConf.productBrandModel +
+        Uri.parse(_apiConf.baseUrl +
+            _apiConf.productBrandModel +
             '/$productBrandModelID'),
         headers: {
           'Accept': 'application/json',
@@ -76,55 +75,66 @@ class _ProductBrandModelRepository {
     }
   }
 
-  Future<bool> createProductBrandModel(
-      {required String productBrandModelName}) async {
+  Future<Map<String, dynamic>?> createProductBrandModel({
+    required int brandID,
+    required String productBrandModelName,
+  }) async {
     String token = await _getJWT();
     try {
       http.Response response = await http.post(
-        Uri.parse(apiConf.baseUrl + apiConf.productBrandModel),
+        Uri.parse(_apiConf.baseUrl + _apiConf.productBrandModel),
         headers: {
           'Accept': 'application/json',
           'Authorization': 'Bearer $token',
         },
         body: {
+          "brand_id": "$brandID",
           "name": productBrandModelName,
         },
       );
-      if (response.statusCode == 201) {
-        return true;
-      } else {
-        return false;
-      }
+
+      return {
+        'statusCode': response.statusCode,
+        'data': response.body,
+      };
     } on http.ClientException catch (e) {
-      print(e.message);
-      return false;
+      return {
+        'statusCode': -1,
+        'data': e.message,
+      };
     }
   }
 
-  Future<bool> editProductBrandModel(
-      {required int productBrandModelID, required String newValue}) async {
+  Future<Map<String, dynamic>?> editProductBrandModel({
+    required int productBrandModelID,
+    required int brandID,
+    required String newValue,
+  }) async {
     String token = await _getJWT();
     try {
       http.Response response = await http.patch(
-        Uri.parse(apiConf.baseUrl +
-            apiConf.productBrandModel +
+        Uri.parse(_apiConf.baseUrl +
+            _apiConf.productBrandModel +
             '/$productBrandModelID'),
         headers: {
           'Accept': 'application/json',
           'Authorization': 'Bearer $token',
         },
         body: {
+          "brand_id": "$brandID",
           "name": newValue,
         },
       );
-      print(response.body);
-      if (response.statusCode == 200) {
-        return true;
-      } else {
-        return false;
-      }
-    } catch (e) {}
-    return false;
+      return {
+        'statusCode': response.statusCode,
+        'data': response.body,
+      };
+    } on http.ClientException catch (e) {
+      return {
+        'statusCode': -1,
+        'data': e.message,
+      };
+    }
   }
 }
 

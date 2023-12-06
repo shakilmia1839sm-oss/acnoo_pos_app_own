@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/quick_access/product/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
+import '../modules/quick_access/product/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -38,8 +40,6 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
-import '../modules/quick_access/product/product_brand_model_list/bindings/product_brand_model_list_binding.dart';
-import '../modules/quick_access/product/product_brand_model_list/views/product_brand_model_list_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -82,6 +82,8 @@ import '../modules/quick_access/product/category_list/bindings/category_list_bin
 import '../modules/quick_access/product/category_list/modules/add_category/bindings/add_category_binding.dart';
 import '../modules/quick_access/product/category_list/modules/add_category/views/add_category_view.dart';
 import '../modules/quick_access/product/category_list/views/category_list_view.dart';
+import '../modules/quick_access/product/product_brand_model_list/bindings/product_brand_model_list_binding.dart';
+import '../modules/quick_access/product/product_brand_model_list/views/product_brand_model_list_view.dart';
 import '../modules/quick_access/product/product_color_list/bindings/product_color_list_binding.dart';
 import '../modules/quick_access/product/product_color_list/modules/add_new_product_color/bindings/add_new_product_color_binding.dart';
 import '../modules/quick_access/product/product_color_list/modules/add_new_product_color/views/add_new_product_color_view.dart';
@@ -771,6 +773,11 @@ class AppPages {
       name: _Paths.PRODUCT_BRAND_MODEL_LIST,
       page: () => const ProductBrandModelListView(),
       binding: ProductBrandModelListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PRODUCT_BRAND_MODEL,
+      page: () => const AddProductBrandModelView(),
+      binding: AddProductBrandModelBinding(),
     ),
   ];
 }
