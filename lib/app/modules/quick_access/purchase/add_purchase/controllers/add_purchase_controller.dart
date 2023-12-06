@@ -488,7 +488,6 @@ class AddPurchaseController extends GetxController {
           invoiceNumber: invoiceNoController.text,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
-          purchaseInvoice: invoiceNoController.text,
           warehouseID: selectedWarehouse.value?.id,
           purchaseDate: dateController.text,
           dueDate: dueDateController.text,

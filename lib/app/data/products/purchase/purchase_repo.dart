@@ -52,7 +52,6 @@ class _PurchaseRepository {
     required String invoiceNumber,
     required int partyID,
     required int userID,
-    required String purchaseInvoice,
     int? warehouseID,
     required String purchaseDate,
     String? dueDate,
