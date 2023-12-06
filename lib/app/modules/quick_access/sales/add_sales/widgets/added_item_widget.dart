@@ -37,7 +37,7 @@ class AddedItemWidget extends StatefulWidget {
   final void Function()? onTap;
   final int serialNo;
   final String productName;
-  final int salePrice;
+  final num salePrice;
   final int selectedQty;
   final String? productUnit;
   final int freeQty;
