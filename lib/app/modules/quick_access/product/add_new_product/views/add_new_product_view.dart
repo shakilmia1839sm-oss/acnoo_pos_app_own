@@ -1084,15 +1084,14 @@ class AddNewProductView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                                 await Get
-                                                                        .offNamed(
+                                                                    .offNamed(
                                                                   '/product-brand-model-list',
-                                                                  //Sending blank object to trigger !=null condition on CategoryListView
+                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
                                                                   arguments: {},
-                                                                )!
-                                                                    .then(
+                                                                )?.then(
                                                                   (value) {
                                                                     controller
-                                                                            .selectedBrand =
+                                                                            .selectedBrandModel =
                                                                         value;
                                                                     controller
                                                                         .update();
@@ -1106,23 +1105,38 @@ class AddNewProductView extends StatelessWidget {
                                               ),
 
                                               //Model List
-                                              ...List.generate(
-                                                controller
-                                                    .brandRepo.brands.length,
-                                                (index) => DropdownMenuItem(
-                                                  child: Text(controller
-                                                      .brandRepo
-                                                      .brands[index]
-                                                      .name),
-                                                  value: controller.brandRepo
-                                                      .brands[index].id,
-                                                ),
-                                              )
+                                              ...controller
+                                                  .productBrandModelRepo
+                                                  .productBrandModels
+                                                  .map(
+                                                    (brandModel) =>
+                                                        DropdownMenuItem(
+                                                      child: Text(
+                                                          brandModel.name ??
+                                                              ''),
+                                                      value: brandModel.id,
+                                                    ),
+                                                  )
+                                                  .toList()
+                                              // ...List.generate(
+                                              //   controller.productBrandModelRepo
+                                              //       .productBrandModels.length,
+                                              //   (index) => DropdownMenuItem(
+                                              //     child: Text(controller
+                                              //         .brandRepo
+                                              //         .brands[index]
+                                              //         .name),
+                                              //     value: controller.brandRepo
+                                              //         .brands[index].id,
+                                              //   ),
+                                              // )
                                             ],
-                                            value: controller.selectedBrand ??
-                                                null,
+                                            value:
+                                                controller.selectedBrandModel ??
+                                                    null,
                                             onChanged: (value) {
-                                              controller.selectedBrand = value;
+                                              controller.selectedBrandModel =
+                                                  value;
                                               controller.update();
                                             },
                                           ),

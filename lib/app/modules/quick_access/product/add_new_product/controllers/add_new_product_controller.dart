@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
+import 'package:electronics_pos/app/data/products/product_brand_model/product_brand_model_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
 import 'package:electronics_pos/services/api_services/api_const.dart';
@@ -103,6 +104,8 @@ class AddNewProductController extends GetxController
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final productColorRepo = ProductColorRepoSingleton.instance;
   final productSizeRepo = ProductSizesRepoSingleton.instance;
+  final productBrandModelRepo = ProductBrandModelRepositorySingleton.instance;
+  //----------API Data Repo---------//
 
   //Fetch Data From Repo
   RxBool isLoading = false.obs;
@@ -240,6 +243,7 @@ class AddNewProductController extends GetxController
   //-----------Selected Options-----------//
   int? selectedCategory;
   int? selectedBrand;
+  int? selectedBrandModel;
   int? selectedUnit;
   int? selectedWarehouse;
   String? selectedWarranty;
