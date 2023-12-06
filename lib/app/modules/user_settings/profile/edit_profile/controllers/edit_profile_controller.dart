@@ -124,6 +124,7 @@ class EditProfileController extends GetxController {
     selectedLanguage = languages.first.toLowerCase();
     userInfo = await Get.arguments['userInfo'];
     bearerToken = _box.readData(storageKeys.bearerToken);
+    print(bearerToken);
     super.onInit();
   }
 
