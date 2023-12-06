@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class ProductsModel {
   ProductsModel({
     this.success,
@@ -13,7 +11,6 @@ class ProductsModel {
         json['message'] != null ? Message.fromJson(json['message']) : null;
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
-
   bool? success;
   Message? message;
   Data? data;
@@ -44,7 +41,6 @@ class Data {
       });
     }
   }
-
   List<Product>? products;
 
   Map<String, dynamic> toJson() {
@@ -136,46 +132,45 @@ class Product {
     if (json['product_stocks'] != null) {
       productStocks = [];
       json['product_stocks'].forEach((v) {
-        productStocks?.add(ProductStocks.fromJson(v));
+        productStocks?.add(v);
       });
     }
   }
-
   int? id;
   int? businessId;
   int? productCategoryId;
   int? brandId;
-  dynamic pModelId;
+  int? pModelId;
   int? unitId;
   int? warehouseId;
   String? name;
   int? quantity;
   int? freeQuantity;
   int? lowQuantity;
-  int? purchasePrice;
-  int? unitPrice;
-  int? salePrice;
-  int? wholesalePrice;
-  int? dealerPrice;
+  num? purchasePrice;
+  num? unitPrice;
+  num? salePrice;
+  num? wholesalePrice;
+  num? dealerPrice;
   String? discountType;
-  int? discount;
-  int? discountPercent;
-  int? vat;
+  num? discount;
+  num? discountPercent;
+  num? vat;
   List<String>? serialNo;
   String? skuCode;
   String? warranty;
   List<String>? image;
   String? manufacturer;
   String? capacity;
-  int? status;
+  num? status;
   String? createdAt;
   String? updatedAt;
   dynamic deletedAt;
-  int? laravelThroughKey;
+  num? laravelThroughKey;
   Brand? brand;
   ProductCategory? productCategory;
   Unit? unit;
-  List<ProductStocks>? productStocks;
+  List<dynamic>? productStocks;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -202,9 +197,7 @@ class Product {
     map['serial_no'] = serialNo;
     map['sku_code'] = skuCode;
     map['warranty'] = warranty;
-    if (image != null) {
-      map['image'] = image?.map((v) => jsonEncode(v)).toList();
-    }
+    map['image'] = image;
     map['manufacturer'] = manufacturer;
     map['capacity'] = capacity;
     map['status'] = status;
@@ -228,92 +221,6 @@ class Product {
   }
 }
 
-class ProductStocks {
-  ProductStocks({
-    this.id,
-    this.productId,
-    this.colorId,
-    this.sizeId,
-    this.color,
-    this.size,
-  });
-
-  ProductStocks.fromJson(dynamic json) {
-    id = json['id'];
-    productId = json['product_id'];
-    colorId = json['color_id'];
-    sizeId = json['size_id'];
-    color = json['color'] != null ? Color.fromJson(json['color']) : null;
-    size = json['size'] != null ? Size.fromJson(json['size']) : null;
-  }
-
-  int? id;
-  int? productId;
-  int? colorId;
-  int? sizeId;
-  Color? color;
-  Size? size;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['product_id'] = productId;
-    map['color_id'] = colorId;
-    map['size_id'] = sizeId;
-    if (color != null) {
-      map['color'] = color?.toJson();
-    }
-    if (size != null) {
-      map['size'] = size?.toJson();
-    }
-    return map;
-  }
-}
-
-class Size {
-  Size({
-    this.id,
-    this.name,
-  });
-
-  Size.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-  }
-
-  int? id;
-  String? name;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    return map;
-  }
-}
-
-class Color {
-  Color({
-    this.id,
-    this.name,
-  });
-
-  Color.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-  }
-
-  int? id;
-  String? name;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    return map;
-  }
-}
-
 class Unit {
   Unit({
     this.id,
@@ -324,7 +231,6 @@ class Unit {
     id = json['id'];
     name = json['name'];
   }
-
   int? id;
   String? name;
 
@@ -346,7 +252,6 @@ class ProductCategory {
     id = json['id'];
     name = json['name'];
   }
-
   int? id;
   String? name;
 
@@ -368,7 +273,6 @@ class Brand {
     id = json['id'];
     name = json['name'];
   }
-
   int? id;
   String? name;
 
@@ -390,7 +294,6 @@ class Message {
     message = json['message'];
     alerttype = json['alert-type'];
   }
-
   String? message;
   String? alerttype;
 
