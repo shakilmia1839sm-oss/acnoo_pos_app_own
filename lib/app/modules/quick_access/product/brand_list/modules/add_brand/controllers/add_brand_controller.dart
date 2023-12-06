@@ -49,7 +49,7 @@ class AddBrandController extends GetxController {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     //Get the brand id
-    int brandID = editValue!.id;
+    int brandID = editValue!.id!;
 
     if (hasConnection) {
       Get.showOverlay(
@@ -85,7 +85,7 @@ class AddBrandController extends GetxController {
 
     String trimmedValue = value.trim();
     for (var brand in brandList) {
-      if (brand.name.toLowerCase() == trimmedValue.toLowerCase()) {
+      if (brand.name?.toLowerCase() == trimmedValue.toLowerCase()) {
         return 'Brand name already exists';
       }
     }
@@ -103,7 +103,7 @@ class AddBrandController extends GetxController {
   @override
   void onReady() {
     editValue = isEditMode ? Get.arguments['editValue'] : null;
-    brandNameController.text = isEditMode ? editValue!.name : '';
+    brandNameController.text = isEditMode ? editValue?.name ?? '' : '';
 
     super.onReady();
   }

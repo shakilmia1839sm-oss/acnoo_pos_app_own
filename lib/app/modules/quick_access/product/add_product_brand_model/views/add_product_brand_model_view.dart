@@ -93,7 +93,8 @@ class AddProductBrandModelView extends StatelessWidget {
                       ...List.generate(
                         controller.brandsRepo.brands.length,
                         (index) => DropdownMenuItem(
-                          child: Text(controller.brandsRepo.brands[index].name),
+                          child: Text(
+                              controller.brandsRepo.brands[index].name ?? ""),
                           value: controller.brandsRepo.brands[index].id,
                         ),
                       )

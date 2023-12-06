@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
-import 'package:electronics_pos/app/data/products/product_brand_model/product_brand_model_repo.dart';
 import 'package:electronics_pos/app/data/products/products/products_model.dart';
 import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
 import 'package:electronics_pos/services/api_services/api_const.dart';
@@ -14,6 +13,7 @@ import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 
+import '../../../../../data/products/brands/brands_model.dart' as brand;
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
@@ -104,7 +104,6 @@ class AddNewProductController extends GetxController
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final productColorRepo = ProductColorRepoSingleton.instance;
   final productSizeRepo = ProductSizesRepoSingleton.instance;
-  final productBrandModelRepo = ProductBrandModelRepositorySingleton.instance;
   //----------API Data Repo---------//
 
   //Fetch Data From Repo
@@ -248,6 +247,7 @@ class AddNewProductController extends GetxController
   int? selectedWarehouse;
   String? selectedWarranty;
   List<String> serialNumbers = <String>[];
+  RxList<brand.Model> brandModel = <brand.Model>[].obs;
 
   String? selectedDiscountType;
   RxList<CustomVariation> variations = <CustomVariation>[].obs;

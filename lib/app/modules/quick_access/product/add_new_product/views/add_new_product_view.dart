@@ -985,9 +985,10 @@ class AddNewProductView extends StatelessWidget {
                                                     .brandRepo.brands.length,
                                                 (index) => DropdownMenuItem(
                                                   child: Text(controller
-                                                      .brandRepo
-                                                      .brands[index]
-                                                      .name),
+                                                          .brandRepo
+                                                          .brands[index]
+                                                          .name ??
+                                                      ''),
                                                   value: controller.brandRepo
                                                       .brands[index].id,
                                                 ),
@@ -997,6 +998,12 @@ class AddNewProductView extends StatelessWidget {
                                                 null,
                                             onChanged: (value) {
                                               controller.selectedBrand = value;
+                                              var selectedBrand = controller
+                                                  .brandRepo.brands
+                                                  .firstWhereOrNull((element) =>
+                                                      element.id == value);
+                                              controller.brandModel(
+                                                  selectedBrand?.models);
                                               controller.update();
                                             },
                                           ),
@@ -1105,9 +1112,7 @@ class AddNewProductView extends StatelessWidget {
                                               ),
 
                                               //Model List
-                                              ...controller
-                                                  .productBrandModelRepo
-                                                  .productBrandModels
+                                              ...controller.brandModel
                                                   .map(
                                                     (brandModel) =>
                                                         DropdownMenuItem(

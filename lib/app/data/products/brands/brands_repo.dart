@@ -43,7 +43,7 @@ class _BrandRepository {
         var responseData = jsonDecode(response.body);
 
         BrandsModel brandsModel = BrandsModel.fromJson(responseData);
-        return brandsModel.data.brand;
+        return brandsModel.data?.brand ?? [];
       } else {
         return [];
       }

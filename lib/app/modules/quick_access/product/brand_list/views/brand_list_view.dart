@@ -76,7 +76,7 @@ class BrandListView extends StatelessWidget {
                         itemBuilder: (context, index) {
                           controller.foundBrand(
                             controller.brandsRepo.brands[index].name
-                                .toLowerCase()
+                                ?.toLowerCase()
                                 .contains(
                                   controller.searchController.text
                                       .toLowerCase(),
@@ -103,7 +103,7 @@ class BrandListView extends StatelessWidget {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      brand.name,
+                                      brand.name ?? '',
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
                                         fontSize: 16.spMax,
@@ -138,7 +138,7 @@ class BrandListView extends StatelessWidget {
                                               onCancel: () => Get.close(1),
                                               onYes: () {
                                                 controller.deleteBrand(
-                                                  brand.id,
+                                                  brand.id!,
                                                 );
                                                 Get.close(1);
                                               },
