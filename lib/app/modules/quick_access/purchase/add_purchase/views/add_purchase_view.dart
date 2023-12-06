@@ -818,7 +818,7 @@ class AddPurchaseView extends StatelessWidget {
                                                         ),
                                                         productUnit:
                                                             product.unit?.name,
-                                                        salePrice: int.parse(
+                                                        salePrice: num.parse(
                                                             product
                                                                 .purchasePrice),
                                                         selectedQty: int.parse(
@@ -1228,20 +1228,76 @@ class AddPurchaseView extends StatelessWidget {
                                                         ),
                                                         Row(
                                                           children: [
+                                                            //Tax In Percent
                                                             AcnooDiscountChip(
+                                                              maxLength: 3,
+                                                              chipController:
+                                                                  controller
+                                                                      .vatInPercentController,
                                                               height: 35,
                                                               chipColor:
                                                                   AcnooAppColors
                                                                       .k03,
+                                                              onChanged:
+                                                                  (value) {
+                                                                controller
+                                                                    .handleVatAmount(
+                                                                  total: controller
+                                                                      .totalAmount,
+                                                                  isPercent:
+                                                                      true,
+                                                                );
+                                                                controller
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                  isPercentTax:
+                                                                      true,
+                                                                );
+                                                                controller
+                                                                    .update();
+                                                              },
+                                                              onTap: () => controller
+                                                                  .clearIfZero(
+                                                                      controller
+                                                                          .vatInPercentController),
                                                             ),
                                                             RSizedBox(
                                                                 width: 10),
+
+                                                            //Tax In Cash
                                                             AcnooDiscountChip(
+                                                              chipController:
+                                                                  controller
+                                                                      .vatInCashController,
                                                               height: 35,
                                                               chipColor:
                                                                   AcnooAppColors
                                                                       .k03,
                                                               chipUnit: '\$',
+                                                              onChanged:
+                                                                  (value) {
+                                                                controller
+                                                                    .handleVatAmount(
+                                                                  total: controller
+                                                                      .totalAmount,
+                                                                );
+                                                                controller
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                );
+                                                                controller
+                                                                    .update();
+                                                              },
+                                                              onTap: () => controller
+                                                                  .clearIfZero(
+                                                                      controller
+                                                                          .vatInCashController),
                                                             ),
                                                           ],
                                                         ),

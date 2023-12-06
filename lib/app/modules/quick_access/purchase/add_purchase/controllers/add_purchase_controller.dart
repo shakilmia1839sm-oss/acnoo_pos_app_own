@@ -465,7 +465,6 @@ class AddPurchaseController extends GetxController {
     return _dueAmount;
   }
   //-----Calculate Due Amount-----//
-
   //---------Amount Calculations----------//
 
   //---------Add Purchase Function----------//
@@ -489,14 +488,20 @@ class AddPurchaseController extends GetxController {
           invoiceNumber: invoiceNoController.text,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
+          purchaseInvoice: invoiceNoController.text,
           warehouseID: selectedWarehouse.value?.id,
           purchaseDate: dateController.text,
           dueDate: dueDateController.text,
           items: purchaseRepo.items,
-          totalAmount: totalAmount,
+
+          //TODO:Fix GT Calculation
+          totalAmount: subtotalAmount,
+          grandTotalAmount: grandTotal,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,
           discountAmount: discountAmount,
+          vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
+          vatAmount: vatAmount,
           paidAmount: paidAmount,
           dueAmount: dueAmount,
           paymentTypeID: selectedPaymentType.value!.id,
@@ -550,11 +555,13 @@ class AddPurchaseController extends GetxController {
           purchaseID: editPurchaseValue!.id!,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
+          purchaseInvoice: invoiceNoController.text,
           warehouseID: selectedWarehouse.value?.id,
           purchaseDate: dateController.text,
           dueDate: dueDateController.text,
           items: purchaseRepo.items,
           totalAmount: totalAmount,
+          grandTotalAmount: grandTotal,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,
           discountAmount: discountAmount,
@@ -570,7 +577,7 @@ class AddPurchaseController extends GetxController {
           if (result['statusCode'] != 200) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']?['message'],
+              message: 'check', //result['message']?['message'],
             );
           } else {
             purchaseRepo.items.clear();
