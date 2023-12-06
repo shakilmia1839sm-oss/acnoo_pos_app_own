@@ -991,6 +991,10 @@ class AddNewProductView extends StatelessWidget {
                                                       ''),
                                                   value: controller.brandRepo
                                                       .brands[index].id,
+                                                  onTap: (){
+                                                    controller.getModels(controller.brandRepo
+                                                        .brands[index].id ?? 0);
+                                                  },
                                                 ),
                                               )
                                             ],
@@ -1002,8 +1006,6 @@ class AddNewProductView extends StatelessWidget {
                                                   .brandRepo.brands
                                                   .firstWhereOrNull((element) =>
                                                       element.id == value);
-                                              controller.brandModel(
-                                                  selectedBrand?.models);
                                               controller.update();
                                             },
                                           ),

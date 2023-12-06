@@ -11,6 +11,7 @@ class AddBrandController extends GetxController {
   final TextEditingController brandNameController = TextEditingController();
 
   late RxList<Brand> brandList = RxList<Brand>();
+  var modelList = <Model>[].obs;
   bool isEditMode = false;
   Brand? editValue = null;
 
@@ -96,7 +97,6 @@ class AddBrandController extends GetxController {
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
     brandList(await brandsRepo.brands);
-
     super.onInit();
   }
 

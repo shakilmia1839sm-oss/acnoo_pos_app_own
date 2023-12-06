@@ -84,6 +84,7 @@ class _BrandRepository {
           "name": brandName,
         },
       );
+      print(response.body);
       if (response.statusCode == 201) {
         return true;
       } else {
