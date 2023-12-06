@@ -1432,7 +1432,8 @@ class AddPurchaseView extends StatelessWidget {
                                                         TextInputType.number,
                                                     inputFormatters: <TextInputFormatter>[
                                                       FilteringTextInputFormatter
-                                                          .digitsOnly,
+                                                          .allow(RegExp(
+                                                              r'^\d*\.?\d{0,2}'))
                                                     ],
                                                     decoration:
                                                         AcnooInputDecoration
@@ -1489,7 +1490,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${controller.dueAmount}',
+                                                    '\$${controller.dueAmount.toStringAsFixed(2)}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
