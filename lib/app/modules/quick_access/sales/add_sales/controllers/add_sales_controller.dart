@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -935,20 +936,21 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
+            Get.find<SalesListController>().pagingController.refresh();
 
-            /* var _saleInvoiceJson = result['message']['data']['sale'];
+            var _saleInvoiceJson = result['message']['data']['sale'];
             SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
 
             //TODO:Fix argument passing later
             Get.offNamed(
               'invoice-print-setting',
               arguments: {'invoiceData': saleInvoiceModel},
-            ); */
-
-            Get.dialog(
-              statusWidget,
-              barrierDismissible: false,
             );
+
+            // Get.dialog(
+            //   statusWidget,
+            //   barrierDismissible: false,
+            // );
           }
         }
       },
