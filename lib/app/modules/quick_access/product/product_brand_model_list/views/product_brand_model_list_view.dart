@@ -35,10 +35,9 @@ class ProductBrandModelListView extends StatelessWidget {
                 RSizedBox(width: 16),
                 InkWell(
                   onTap: () async => await Get.toNamed(
-                    '/add-brand',
+                    '/add-product-brand-model',
                     arguments: {'isEditMode': false},
-                  )!
-                      .then(
+                  )?.then(
                     (value) => controller.update(),
                   ),
                   child: Container(
@@ -113,13 +112,12 @@ class ProductBrandModelListView extends StatelessWidget {
                                     children: [
                                       InkWell(
                                         onTap: () async => await Get.toNamed(
-                                          '/add-brand',
+                                          '/add-product-brand-model',
                                           arguments: {
                                             'isEditMode': true,
                                             'editValue': model,
                                           },
-                                        )!
-                                            .then(
+                                        )?.then(
                                           (value) => controller.update(),
                                         ),
                                         child: Icon(
