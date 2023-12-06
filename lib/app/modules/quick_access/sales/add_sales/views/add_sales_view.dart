@@ -1465,7 +1465,8 @@ class AddSalesView extends StatelessWidget {
                                                         TextInputType.number,
                                                     inputFormatters: <TextInputFormatter>[
                                                       FilteringTextInputFormatter
-                                                          .digitsOnly,
+                                                          .allow(RegExp(
+                                                              r'^\d*\.?\d{0,2}'))
                                                     ],
                                                     decoration:
                                                         AcnooInputDecoration
