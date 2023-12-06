@@ -397,6 +397,87 @@ class _SalesRepository {
   }
   //------Edit Sale-------//
 
+  //------Return Sale-------//
+  Future<Map<String, dynamic>?> returnSale({
+    required int saleID,
+    required int partyID,
+    required int userID,
+    int? warehouseID,
+    required String returnDate,
+    required List<PurchaseItem> items,
+    required num totalAmount,
+    required num grandTotal,
+    required num paidAmount,
+    required String paymentBy,
+    // int? paymentTypeID,
+    String? note,
+    File? image,
+  }) async {
+    String _token = await _getJWT();
+    String? _imageBase64 = image != null ? await imageToBase64(image) : null;
+
+    //Item Conversion
+    List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
+      final item = items[index];
+
+      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
+          (num.tryParse(item.quantity) ?? 0);
+      return {
+        "product_id": item.productId,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": "$_totalPrice",
+        "serial_no": item.serialNo ?? [],
+        "variation": item.variation ?? [],
+      };
+    });
+
+    //Return Data
+    final Map<String, dynamic> newReturn = {
+      "sale_id": "$saleID",
+      "party_id": "$partyID",
+      "user_id": "$userID",
+      "warehouse_id": 1,
+      "return_date": returnDate,
+      "items": _newItems,
+      "total_amount": "$totalAmount",
+      //"discount":"100",
+      "grand_total": "$grandTotal",
+      "paid_amount": "$paidAmount",
+      "payment_by": paymentBy, //cash,walet,due-cash,due-wallet
+      // "payment_type_id": "5", //loan=5
+      "note": note,
+      "image": _imageBase64,
+    };
+
+    log(jsonEncode(newReturn));
+    // try {
+    //   dio.Response response = await dioClient.post(
+    //     _apiConf.baseUrl + _apiConf.saleReturn,
+    //     options: dio.Options(
+    //       headers: {
+    //         "Authorization": "Bearer $_token",
+    //         "Accept": "application/json",
+    //       },
+    //     ),
+    //     data: newReturn,
+    //   );
+
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "message": response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   return {
+    //     "statusCode": e.response?.statusCode,
+    //     "message": e.response?.data,
+    //   };
+    // }
+  }
+  //------Return Sale-------//
+
   //------Delete Sale-------//
   Future<void> deleteSales(int salesID) async {
     String token = await _getJWT();
