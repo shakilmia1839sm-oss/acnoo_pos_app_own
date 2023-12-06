@@ -52,6 +52,7 @@ class _PurchaseRepository {
     required String invoiceNumber,
     required int partyID,
     required int userID,
+    required String purchaseInvoice,
     int? warehouseID,
     required String purchaseDate,
     String? dueDate,
@@ -59,8 +60,11 @@ class _PurchaseRepository {
     required num totalAmount,
     num? discountAmount,
     num? discountInPercent,
+    num? vatAmount,
+    num? vatInPercent,
     required num paidAmount,
     required num dueAmount,
+    required num grandTotalAmount,
     int? isAdjustment,
 
     //Payment Info
@@ -77,15 +81,18 @@ class _PurchaseRepository {
     //Item Conversion
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
-      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-          (num.tryParse(item.quantity) ?? 0);
+
+      //!TotalPrice was removed after db migration
+      // num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
+      //     (num.tryParse(item.quantity) ?? 0);
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
         "free_quantity": item.freeQuantity,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
-        "total_price": "$_totalPrice",
+        "wholesale_price": item.wholesalePrice,
+        "dealer_price": item.dealerPrice,
         "serial_no": item.serialNo ?? [],
         "variation": item.variation ?? [],
       };
@@ -103,6 +110,9 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
+      "vat_amount": vatAmount,
+      "vat_percent": vatInPercent,
+      "grand_total": grandTotalAmount,
       "paid_amount": paidAmount,
       "due_amount": dueAmount,
       "is_adjustment": isAdjustment,
@@ -139,6 +149,7 @@ class _PurchaseRepository {
     required int purchaseID,
     required int partyID,
     required int userID,
+    required String purchaseInvoice,
     int? warehouseID,
     required String purchaseDate,
     String? dueDate,
@@ -148,6 +159,7 @@ class _PurchaseRepository {
     num? discountInPercent,
     required num paidAmount,
     required num dueAmount,
+    required num grandTotalAmount,
     int? isAdjustment,
 
     //Payment Info
@@ -164,15 +176,18 @@ class _PurchaseRepository {
     //Item Conversion
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
-      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-          (num.tryParse(item.quantity) ?? 0);
+
+      //!TotalPrice was removed after db migration
+      // num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
+      //     (num.tryParse(item.quantity) ?? 0);
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
         "free_quantity": item.freeQuantity,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
-        "total_price": "$_totalPrice",
+        "wholesale_price": item.wholesalePrice,
+        "dealer_price": item.dealerPrice,
         "serial_no": item.serialNo ?? [],
         "variation": item.variation ?? [],
       };
@@ -190,6 +205,7 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
+      "grand_total": grandTotalAmount,
       "paid_amount": paidAmount,
       "due_amount": dueAmount,
       "is_adjustment": isAdjustment,
@@ -200,7 +216,7 @@ class _PurchaseRepository {
     log(jsonEncode(newPurchase));
     try {
       dio.Response response = await dioClient.patch(
-        _apiConf.baseUrl + _apiConf.purchase + "/$purchaseID",
+        _apiConf.baseUrl + _apiConf.purchase + '/$purchaseID',
         options: dio.Options(
           headers: {
             "Authorization": "Bearer $_token",
