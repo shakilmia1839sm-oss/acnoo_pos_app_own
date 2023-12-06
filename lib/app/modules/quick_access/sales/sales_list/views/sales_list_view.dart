@@ -54,32 +54,34 @@ class SalesListView extends StatelessWidget {
             topBar: Column(
               children: [
                 //Overview Containers
-                Row(
-                  children: [
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: 5000, //controller.totalPurchase.value,
-                        title: 'Total Sale',
-                        bgColor: Color(0xffD7FFEE),
+                Obx(
+                  () => Row(
+                    children: [
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: controller.totalSale.value,
+                          title: 'Total Sale',
+                          bgColor: Color(0xffD7FFEE),
+                        ),
                       ),
-                    ),
-                    const Gap(10),
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: 5000, //controller.totalDue.value,
-                        title: 'Total Due',
-                        bgColor: Color(0xffFFD9D9),
+                      const Gap(10),
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: controller.totalDue.value,
+                          title: 'Total Due',
+                          bgColor: Color(0xffFFD9D9),
+                        ),
                       ),
-                    ),
-                    const Gap(10),
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: 5000, //controller.totalDue.value,
-                        title: 'Total Return',
-                        bgColor: Color(0xffFFECD7),
+                      const Gap(10),
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: 5000, //controller.totalDue.value,
+                          title: 'Total Return',
+                          bgColor: Color(0xffFFECD7),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const Gap(16),
 
@@ -143,7 +145,6 @@ class SalesListView extends StatelessWidget {
                       },
                     )?.then(
                       (value) {
-                        controller.handleTabController();
                         controller.update();
                       },
                     ),

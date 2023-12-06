@@ -51,7 +51,7 @@ class SalesListController extends GetxController
       if (result != null) {
         var _data = result['data'] as SalesListModel;
 
-        // calculateOverview(_data);
+        calculateOverview(_data);
         return _data.data?.sale?.data ?? [];
       }
     } catch (error) {
@@ -78,10 +78,6 @@ class SalesListController extends GetxController
     }
   }
   //------------Sales List Pagination Properties------------//
-
-  void handleTabController() {
-    tabController = TabController(length: tabTitle.length, vsync: this);
-  }
 
   //Tab Title
   List<String> tabTitle = [
@@ -112,6 +108,20 @@ class SalesListController extends GetxController
   }
 
   RxBool foundSale = RxBool(false);
+
+  RxNum totalSale = RxNum(0);
+  RxNum totalDue = RxNum(0);
+  RxNum totalReturn = RxNum(0);
+  void calculateOverview(SalesListModel? salesListModel) {
+    totalSale(0);
+    totalDue(0);
+    totalReturn(0);
+    if (salesListModel == null) return;
+    totalSale(salesListModel.data?.saleFilterTotal?.first.saleTotal ?? 0);
+
+    totalDue(salesListModel.data?.saleFilterTotal?.first.saleDue ?? 0);
+    // totalReturn(salesListModel.data?.saleFilterTotal.first.)
+  }
 
   @override
   void onInit() async {
