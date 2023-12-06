@@ -395,7 +395,7 @@ class StockCard extends StatelessWidget {
   }) : super(key: key);
   final Function()? onTap;
   final String productName;
-  final int stockValue;
+  final num stockValue;
   final String? category;
   final double purchasePrice;
   final double salesPrice;
