@@ -113,7 +113,7 @@ class PurchaseListView extends StatelessWidget {
                     paidAmount: item.paidAmount?.toInt() ?? 0,
                     dueAmount: item.dueAmount?.toInt() ?? 0,
                     dateTime: DateTime.parse(item.purchaseDate ?? ""),
-                    transactionID: item.invoice ?? '',
+                    transactionID: item.purchaseInvoice ?? '',
                     status: item.paidStatus ?? 'Paid',
                     customOptions: ["Return", "Edit"],
                     onReceived: () => print("On Received"),

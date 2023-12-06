@@ -268,6 +268,7 @@ class PurchaseData {
   int? partyId;
   int? warehouseId;
   String? invoice;
+  String? purchaseInvoice;
   int? reward;
   int? totalAmount;
   int? discount;
@@ -299,6 +300,7 @@ class PurchaseData {
       this.partyId,
       this.warehouseId,
       this.invoice,
+      this.purchaseInvoice,
       this.reward,
       this.totalAmount,
       this.discount,
@@ -341,6 +343,9 @@ class PurchaseData {
     }
     if (json["invoice"] is String) {
       invoice = json["invoice"];
+    }
+    if (json["purchase_invoice"] is String) {
+      purchaseInvoice = json["purchase_invoice"];
     }
     if (json["reward"] is num) {
       reward = (json["reward"] as num).toInt();
@@ -415,6 +420,7 @@ class PurchaseData {
     _data["party_id"] = partyId;
     _data["warehouse_id"] = warehouseId;
     _data["invoice"] = invoice;
+    _data["purchase_invoice"] = purchaseInvoice;
     _data["reward"] = reward;
     _data["total_amount"] = totalAmount;
     _data["discount"] = discount;
