@@ -23,12 +23,26 @@ class AcnooFilterBottomSheet extends StatefulWidget {
 }
 
 class __FilterBottomSheetState extends State<AcnooFilterBottomSheet> {
-  List<AcnooCustomFilters>? _filters;
+  List<AcnooCustomFilters> _filters = [];
 
   @override
   void initState() {
     super.initState();
-    _filters = widget.filters;
+    _filters.clear();
+
+    // widget.filters.forEach((element) {
+    //   _filters.add(element);
+    // });
+
+    _filters.addAll(widget.filters);
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    print('Dispose Called');
+    _filters.clear();
   }
 
   @override
@@ -59,34 +73,46 @@ class __FilterBottomSheetState extends State<AcnooFilterBottomSheet> {
             child: Column(
               children: [
                 ...List.generate(
-                  _filters?.length ?? 0,
+                  _filters.length,
                   (filterCount) {
-                    final _filter = _filters?[filterCount];
+                    final _filter = _filters[filterCount];
 
                     return Padding(
                       padding: EdgeInsets.only(
-                        bottom: filterCount + 1 == _filters?.length ? 0 : 24,
+                        bottom: filterCount + 1 == _filters.length ? 0 : 24,
                       ),
                       child: DropdownButtonFormField2(
                         buttonStyleData: ButtonStyleData(width: 0),
                         decoration: InputDecoration(
-                          labelText: _filter?.title,
+                          labelText: _filter.title,
                         ),
-                        items: List.generate(_filter?.filters.length ?? 0,
-                            (mIndex) {
+                        items: List.generate(_filter.filters.length, (mIndex) {
                           final _dropdownItem =
-                              _filter?.filters.entries.toList()[mIndex];
+                              _filter.filters.entries.toList()[mIndex];
                           return DropdownMenuItem(
-                            child: Text(_dropdownItem?.key ?? ''),
-                            value: _dropdownItem?.value,
+                            child: Text(_dropdownItem.key),
+                            value: _dropdownItem.value,
                           );
                         }),
-                        value: _filter?.selectedValue,
+                        value: _filter.selectedValue,
                         onChanged: (value) {
-                          var _item = _filters?.firstWhere(
-                            (element) => element.title == _filter?.title,
-                          );
-                          _item?.selectedValue = value;
+                          for (var e in _filters) {
+                            if (e.title == _filter.title) {
+                              e.selectedValue = value;
+                              break;
+                            }
+                          }
+
+                          // _filters.forEach((element) {
+                          //   if (element.title == _filter.title) {
+                          //     element.selectedValue = value;
+                          //     return;
+                          //   }
+                          // });
+                          // var _item = _filters.firstWhere(
+                          //   (element) => element.title == _filter.title,
+                          // );
+                          // _item.selectedValue = value;
                         },
                       ),
                     );
