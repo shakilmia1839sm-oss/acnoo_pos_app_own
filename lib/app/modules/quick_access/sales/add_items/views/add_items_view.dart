@@ -144,7 +144,7 @@ class AddItemsView extends StatelessWidget {
                                     itemHeight: (57 + 10).h,
                                     emptyWidget: Padding(
                                       padding: REdgeInsets.symmetric(
-                                          horizontal: 16, vertical: 10),
+                                          horizontal: 16, vertical: 16),
                                       child: Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
@@ -158,26 +158,36 @@ class AddItemsView extends StatelessWidget {
                                               color: AcnooAppColors.k02,
                                             ),
                                           ),
-                                          Row(
-                                            children: [
-                                              Icon(
-                                                Icons.add_circle,
-                                                color: AcnooAppColors.kPrimary,
-                                                size: 20.sp,
-                                              ),
-                                              RSizedBox(width: 4),
-                                              Text(
-                                                'Add New',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 15.sp,
-                                                  fontWeight: FontWeight.w500,
+                                          InkWell(
+                                            onTap: () async {
+                                              FocusScope.of(context).unfocus();
+                                              await Get.toNamed('/product-list')
+                                                  ?.then(
+                                                (value) => controller.update(),
+                                              );
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.add_circle,
                                                   color:
                                                       AcnooAppColors.kPrimary,
+                                                  size: 20.sp,
                                                 ),
-                                              ),
-                                            ],
+                                                RSizedBox(width: 4),
+                                                Text(
+                                                  'Add New',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    fontSize: 15.sp,
+                                                    fontWeight: FontWeight.w500,
+                                                    color:
+                                                        AcnooAppColors.kPrimary,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           )
                                         ],
                                       ),
@@ -205,8 +215,16 @@ class AddItemsView extends StatelessWidget {
                                                 ),
                                               ),
                                               InkWell(
-                                                onTap: () => Get.toNamed(
-                                                    '/product-list'),
+                                                onTap: () async {
+                                                  FocusScope.of(context)
+                                                      .unfocus();
+                                                  await Get.toNamed(
+                                                          '/product-list')
+                                                      ?.then(
+                                                    (value) =>
+                                                        controller.update(),
+                                                  );
+                                                },
                                                 child: Row(
                                                   children: [
                                                     Icon(
