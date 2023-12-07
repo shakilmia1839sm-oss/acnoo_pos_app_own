@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -10,6 +12,7 @@ import '../../../../data/products/products/products_repo.dart';
 import '../../../../data/products/purchase/add_purchase_model.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/user_info/user_info_repo.dart';
+import '../../../../shared_controller/image_picker_controller.dart';
 
 class ReturnController extends GetxController {
   //--------API Repos---------//
@@ -64,7 +67,8 @@ class ReturnController extends GetxController {
   late final TextEditingController dateController = TextEditingController();
   late final TextEditingController partyListController =
       TextEditingController();
-
+  late final TextEditingController descriptionController =
+      TextEditingController();
   //--------Form Controller---------//
 
   //-------Selected Options--------//
@@ -157,6 +161,23 @@ class ReturnController extends GetxController {
   }
 
   RxString selectedPayment = RxString('Cash');
+
+  //--Image Picker Functions--//
+  final imagePickerController =
+      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
+  Rx<File?> image = Rx<File?>(null);
+  void pickImage(bool isCamera) async {
+    final tempImage = isCamera
+        ? await imagePickerController.cameraImage()
+        : await imagePickerController.galleryImage();
+
+    if (tempImage != null) {
+      image(tempImage);
+      update();
+    }
+  }
+  //--Image Picker Functions--//
+
   //-------Selected Options--------//
 
   //-------API Requests--------//
@@ -168,10 +189,13 @@ class ReturnController extends GetxController {
             userID: userInfoRepo.userInfo!.id!,
             returnDate: dateController.text,
             items: addedItems,
+            warehouseID: saleInvoice?.warehouseId,
             totalAmount: calculcateSubtotal(),
             grandTotal: 0,
             paidAmount: paidAmount,
             paymentBy: selectedPayment.value,
+            note: descriptionController.text,
+            image: image.value,
           );
         },
       );

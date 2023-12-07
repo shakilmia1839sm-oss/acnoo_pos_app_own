@@ -568,6 +568,7 @@ class ReturnView extends StatelessWidget {
                         //Description
                         Expanded(
                           child: TextFormField(
+                            controller: controller.descriptionController,
                             decoration: InputDecoration(
                               labelText: 'Description',
                               hintText: 'Add Note',
@@ -582,21 +583,21 @@ class ReturnView extends StatelessWidget {
                           onTap: () => showDialog(
                             context: context,
                             builder: (context) => AcnooImagePickerPopup(
-                                // galleryImage: () => controller.pickImage(false),
-                                // cameraImage: () => controller.pickImage(true),
-                                ),
+                              galleryImage: () => controller.pickImage(false),
+                              cameraImage: () => controller.pickImage(true),
+                            ),
                           ),
                           child: Container(
                             padding: REdgeInsets.all(22),
                             decoration: BoxDecoration(
-                              // image: controller.image.value != null
-                              //     ? DecorationImage(
-                              //         fit: BoxFit.cover,
-                              //         image: FileImage(
-                              //           controller.image.value!,
-                              //         ),
-                              //       )
-                              //     : null,
+                              image: controller.image.value != null
+                                  ? DecorationImage(
+                                      fit: BoxFit.cover,
+                                      image: FileImage(
+                                        controller.image.value!,
+                                      ),
+                                    )
+                                  : null,
                               borderRadius: BorderRadius.circular(5),
                               border: Border.all(
                                 color: AcnooAppColors.kLine,
@@ -605,7 +606,9 @@ class ReturnView extends StatelessWidget {
                             child: Icon(
                               IconlyBold.camera,
                               size: 24.sp,
-                              color: AcnooAppColors.k03,
+                              color: controller.image.value == null
+                                  ? AcnooAppColors.k03
+                                  : AcnooAppColors.kWhite,
                             ),
                           ),
                         )
