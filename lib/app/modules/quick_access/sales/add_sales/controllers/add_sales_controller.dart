@@ -774,6 +774,7 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
+            Get.find<SalesListController>().pagingController.refresh();
 
             var _saleInvoiceJson = result['message']['data']['sale'];
             SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
