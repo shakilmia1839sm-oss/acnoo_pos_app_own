@@ -129,6 +129,11 @@ class AddPurchaseView extends StatelessWidget {
                               ),
                             );
                           }
+                        }else{
+                            showScaffoldToast(
+                              context: context,
+                              message: "Please Enter Purchase Invoice Number",
+                            );
                         }
                         // }
                       },

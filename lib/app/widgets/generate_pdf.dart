@@ -174,7 +174,7 @@ FutureOr<String> generateSaleDocument(
                         pw.SizedBox(
                           width: 140.0,
                           child: pw.Text(
-                            '',
+                            saleInvoice.party?.address ?? '',
                             style: pw.Theme.of(context)
                                 .defaultTextStyle
                                 .copyWith(color: PdfColors.black),
@@ -206,7 +206,7 @@ FutureOr<String> generateSaleDocument(
                         pw.SizedBox(
                           width: 140.0,
                           child: pw.Text(
-                            '',
+                            saleInvoice.note ?? '',
                             style: pw.Theme.of(context)
                                 .defaultTextStyle
                                 .copyWith(color: PdfColors.black),
@@ -777,6 +777,34 @@ FutureOr<String> generateSaleDocument(
                                       color: PdfColors.black,
                                       fontSize: 11,
                                     ),
+                              ),
+                            ),
+                          ]),
+                          pw.SizedBox(height: 2),
+                          pw.Row(children: [
+                            pw.SizedBox(
+                              width: 150.0,
+                              child: pw.Text(
+                                'Previous Due Amount',
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                  color: PdfColors.black,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ),
+                            pw.Container(
+                              alignment: pw.Alignment.centerRight,
+                              width: 150.0,
+                              child: pw.Text(
+                                saleInvoice.paidAmount?.toString() ?? '0',
+                                style: pw.Theme.of(context)
+                                    .defaultTextStyle
+                                    .copyWith(
+                                  color: PdfColors.black,
+                                  fontSize: 11,
+                                ),
                               ),
                             ),
                           ]),
