@@ -54,7 +54,7 @@ class MyProfileView extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                     color: AcnooAppColors.kPrimary, width: 2),
-                                image: controller.userInfoRepo.userInfo!.image!
+                                image: controller.userInfo.value.image!
                                         .split('storage/')
                                         .join('')
                                         .isNotEmpty
@@ -108,7 +108,7 @@ class MyProfileView extends StatelessWidget {
                             RSizedBox(height: 8),
                             Text(
                               controller
-                                      .userInfoRepo.userInfo?.business?.name ??
+                                      .userInfo.value.business?.name ??
                                   '',
                               style: AcnooTextStyle.kHeadingText
                                   .copyWith(fontSize: 20.sp),
@@ -127,7 +127,7 @@ class MyProfileView extends StatelessWidget {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        controller.userInfoRepo.userInfo?.business?.name ?? '',
+                        controller.userInfo.value.business?.name ?? '',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(color: AcnooAppColors.k02),
                       ),
@@ -141,7 +141,7 @@ class MyProfileView extends StatelessWidget {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        controller.userInfoRepo.userInfo?.business
+                        controller.userInfo.value.business
                                 ?.businessCategory?.name ??
                             '',
                         style: AcnooTextStyle.kSubtitleText
@@ -157,7 +157,7 @@ class MyProfileView extends StatelessWidget {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        controller.userInfoRepo.userInfo?.email ?? '',
+                        controller.userInfo.value.email ?? '',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(color: AcnooAppColors.k02),
                       ),
@@ -171,7 +171,7 @@ class MyProfileView extends StatelessWidget {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        controller.userInfoRepo.userInfo?.phone ?? '',
+                        controller.userInfo.value.phone ?? '',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(color: AcnooAppColors.k02),
                       ),
@@ -185,7 +185,7 @@ class MyProfileView extends StatelessWidget {
                       ),
                       RSizedBox(height: 2),
                       Text(
-                        controller.userInfoRepo.userInfo?.lang ?? '',
+                        controller.userInfo.value.lang ?? '',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(color: AcnooAppColors.k02),
                       ),
