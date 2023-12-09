@@ -22,17 +22,44 @@ class _PartiesRepository {
     bool loadingComplete = true;
     if (partiesList.isEmpty) {
       loadingComplete = false;
-      partiesList = await fetchParties();
+      partiesList = await _fetchParties();
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
   Future<void> updatePartiesList() async {
-    partiesList = await fetchParties();
+    partiesList = await _fetchParties();
   }
 
-  Future<List<Party>> fetchParties() async {
+  Future<Map<String, dynamic>?> searchPartiesList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    bool _loading = true;
+
+    var _data = await _fetchParties(
+      fromDate: fromDate,
+      toDate: toDate,
+      filter: filter,
+      searchQuery: searchQuery,
+      nextPage: nextPage,
+    );
+    _loading = false;
+
+    return {"loading": _loading, "data": _data};
+  }
+
+  Future<List<Party>> _fetchParties({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
     String token = await _getJWT();
 
     try {

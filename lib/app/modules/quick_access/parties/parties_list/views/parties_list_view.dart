@@ -152,7 +152,7 @@ class PartiesListView extends StatelessWidget {
                               controller.searchResults.isEmpty
                           ? AcnooEmptyScreen(yourMsg: 'Party Not Found')
                           : controller.partiesRepo.partiesList.isEmpty
-                              ? AcnooEmptyScreen(yourMsg: 'Party Not Found')
+                              ? AcnooEmptyScreen(yourMsg: 'Empty Party List')
                               : ListView.builder(
                                   keyboardDismissBehavior:
                                       ScrollViewKeyboardDismissBehavior.onDrag,
