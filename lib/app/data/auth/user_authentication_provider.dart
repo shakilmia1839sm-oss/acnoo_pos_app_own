@@ -145,6 +145,11 @@ class UserAuthenticationProvider {
         _apiConf.baseUrl + _apiConf.resendOtp,
         options: dio.Options(headers: _getHeaders()),
         data: {'email': userEmail},
+      ).timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
       );
       return {
         'statusCode': _response.statusCode,
@@ -168,6 +173,11 @@ class UserAuthenticationProvider {
         _apiConf.baseUrl + '/verify-reset-otp',
         options: dio.Options(headers: _getHeaders()),
         data: {"otp": otpCode},
+      ).timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
       );
 
       return {
@@ -194,12 +204,19 @@ class UserAuthenticationProvider {
     });
 
     try {
-      dio.Response _response = await _dioClient.post(
+      dio.Response _response = await _dioClient
+          .post(
         _apiConf.baseUrl + _apiConf.userLogin,
         options: dio.Options(
           headers: _getHeaders(),
         ),
         data: _loginForm,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
       );
 
       return {
