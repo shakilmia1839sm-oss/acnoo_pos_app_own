@@ -15,20 +15,20 @@ class AcnooEmptyScreen extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Flexible(
-            child: Container(
-              height: 215.h,
-              margin: REdgeInsets.only(right: 46),
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  fit: BoxFit.fitHeight,
-                  image:
-                      AssetImage('assets/images/acnoo_assets/blank_screen.png'),
-                ),
-              ),
-            ),
-          ),
-          RSizedBox(height: 10),
+          // Flexible(
+          //   child: Container(
+          //     height: 215.h,
+          //     margin: REdgeInsets.only(right: 46),
+          //     decoration: const BoxDecoration(
+          //       image: DecorationImage(
+          //         fit: BoxFit.fitHeight,
+          //         image:
+          //             AssetImage('assets/images/acnoo_assets/blank_screen.png'),
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          // RSizedBox(height: 10),
           Text(
             yourMsg ?? '',
             textAlign: TextAlign.center,
