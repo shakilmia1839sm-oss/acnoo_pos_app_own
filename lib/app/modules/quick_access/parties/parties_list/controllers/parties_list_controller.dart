@@ -1,3 +1,6 @@
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
+
 import '../../../../../data/business/parties/parties_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,7 +55,6 @@ class PartiesListController extends GetxController
   }
 
   //--------Handle Search---------//
-  final TextEditingController searchController = TextEditingController();
   RxList<Party> searchResults = <Party>[].obs;
   void handleSearch({
     required String query,
@@ -76,6 +78,58 @@ class PartiesListController extends GetxController
     bool complete = await partiesRepo.getPartiesList();
     complete ? isLoading(false) : isLoading(true);
   }
+
+//------------Sales List Filter Properties------------//
+  late final TextEditingController searchController = TextEditingController();
+  final int pageSize = 4;
+  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? selectedFilter;
+  //------------Sales List Filter Properties------------//
+
+  //------------Sales List Pagination Properties------------//
+  final PagingController<int, Party> pagingController =
+      PagingController(firstPageKey: 1);
+
+  Future<List<Party>> getSalesList(int pageKey) async {
+    try {
+      final result = await partiesRepo.searchPartiesList(
+        nextPage: pageKey.toString(),
+        searchQuery: searchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
+        filter: selectedFilter,
+      );
+
+      if (result != null) {
+        var _data = result['data'] as PartiesModel;
+
+        return _data.data?.parties?.data ?? [];
+      }
+    } catch (error) {
+      print('Error fetching Sales list: $error');
+    }
+
+    return [];
+  }
+
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getSalesList(pageKey);
+
+      final isLastPage = newItems.length < pageSize;
+
+      if (isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+  //------------Sales List Pagination Properties------------//
 
   @override
   void onInit() async {
