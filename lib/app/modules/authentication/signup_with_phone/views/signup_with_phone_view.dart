@@ -17,7 +17,7 @@ class SignupWithPhoneView extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Sign Up With Phone Number'),
+            title: const Text('Sign Up With Mobile'),
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
