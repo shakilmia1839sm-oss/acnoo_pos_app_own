@@ -16,6 +16,8 @@ import '../modules/authentication/profile_setup/bindings/profile_setup_binding.d
 import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
 import '../modules/authentication/register/views/register_view.dart';
+import '../modules/authentication/signup_with_phone/bindings/signup_with_phone_binding.dart';
+import '../modules/authentication/signup_with_phone/views/signup_with_phone_view.dart';
 import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_new_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
@@ -180,8 +182,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/authentication/signup_with_phone/bindings/signup_with_phone_binding.dart';
-import '../modules/authentication/signup_with_phone/views/signup_with_phone_view.dart';
+import '../modules/authentication/signup_with_email/bindings/signup_with_email_binding.dart';
+import '../modules/authentication/signup_with_email/views/signup_with_email_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -794,6 +796,11 @@ class AppPages {
       name: _Paths.SIGNUP_WITH_PHONE,
       page: () => const SignupWithPhoneView(),
       binding: SignupWithPhoneBinding(),
+    ),
+    GetPage(
+      name: _Paths.SIGNUP_WITH_EMAIL,
+      page: () => const SignupWithEmailView(),
+      binding: SignupWithEmailBinding(),
     ),
   ];
 }

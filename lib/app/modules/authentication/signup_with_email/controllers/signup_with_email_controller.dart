@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../data/auth/user_authentication_provider.dart';
+import '../../../../shared_controller/form_validation_controller.dart';
+import '../../../../widgets/common_widgets.dart';
+
+class SignupWithEmailController extends GetxController {
+  //-------------Other Dependency--------------//
+  final formController = Get.put<AcnooFormController>(AcnooFormController());
+  //-------------Other Dependency--------------//
+
+  //--------Providers--------//
+  final userAuthProvider = UserAuthenticationProvider();
+  //--------Providers--------//
+
+  //-------------Form Field Props--------------//
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  late final TextEditingController emailController = TextEditingController();
+  late final TextEditingController passwordController = TextEditingController();
+  RxBool isTCAccepted = RxBool(false);
+  //-------------Form Field Props--------------//
+
+  //-------------User Registration Function--------------//
+  void regSubmit({
+    required Widget verificationWidget,
+    Widget? loadingWidget,
+  }) =>
+      Get.showOverlay(
+        asyncFunction: () async {
+          final result = await userAuthProvider.userRegistration(
+            email: emailController.text,
+            password: passwordController.text,
+            confirmPassword: passwordController.text,
+          );
+
+          if (result == null) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: 'Something went wrong. Please try again',
+            );
+            return;
+          }
+
+          final statusCode = result['statusCode'];
+          if (statusCode != 200) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: result['data']['message'],
+            );
+            return;
+          }
+
+          Get.dialog(
+            verificationWidget,
+            barrierDismissible: false,
+          );
+        },
+        loadingWidget: loadingWidget,
+      );
+  //-------------User Registration Function--------------//
+
+  //-------------User Verification Function--------------//
+  void handleVerify({
+    Widget? loadingWidget,
+    required Widget popupWidget,
+    required String otpCode,
+  }) =>
+      Get.showOverlay(
+        asyncFunction: () async {
+          print('called');
+          Map<String, dynamic>? result =
+              await userAuthProvider.handleUserVerification(
+            email: emailController.text,
+            otpCode: otpCode,
+          );
+
+          if (result != null) {
+            int statusCode = result['statusCode'];
+            if (statusCode != 200) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: result['data']['message']['message'].toString(),
+              );
+            } else {
+              Get.dialog(
+                popupWidget,
+                barrierDismissible: false,
+              );
+            }
+          }
+        },
+        loadingWidget: loadingWidget,
+      );
+  //-------------User Verification Function--------------//
+}

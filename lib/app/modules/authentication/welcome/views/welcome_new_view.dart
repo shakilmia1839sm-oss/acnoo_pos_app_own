@@ -36,7 +36,7 @@ class WelcomeNewView extends StatelessWidget {
                   const Gap(8),
                   // Subtitle
                   Text(
-                    'Sign up with your email and phone number or continue with social media',
+                    'Sign up with your email and mobile or continue with social media',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 16.sp,
                       color: AcnooAppColors.kParagraphColor,
@@ -44,22 +44,22 @@ class WelcomeNewView extends StatelessWidget {
                   ),
                   const Gap(40),
 
-                  // Sign Up with Phone Number Button
+                  // Sign Up with Mobile Button
                   OutlinedButton(
                     onPressed: () => Get.toNamed('/signup-with-phone'),
                     style: AcnooButtonStyle.kOutlineButton.copyWith(
                       alignment: Alignment.centerRight,
                     ),
                     child: Row(
-                      // mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Gap(50),
+                        // const Gap(50),
                         Icon(
                           IconlyBold.call,
                           color: AcnooAppColors.kPrimary,
                         ),
                         const Gap(8),
-                        Text('Sign Up With Phone Number'),
+                        Text('Sign Up With Mobile'),
                       ],
                     ),
                   ),
@@ -67,14 +67,14 @@ class WelcomeNewView extends StatelessWidget {
 
                   // Sign Up with Email Button
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () => Get.toNamed('/signup-with-email'),
                     style: AcnooButtonStyle.kOutlineButton.copyWith(
                       alignment: Alignment.center,
                     ),
                     child: Row(
-                      // mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Gap(50),
+                        // const Gap(50),
                         Icon(
                           Icons.email_outlined,
                           color: AcnooAppColors.k06,
@@ -93,9 +93,9 @@ class WelcomeNewView extends StatelessWidget {
                       alignment: Alignment.centerRight,
                     ),
                     child: Row(
-                      // mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Gap(50),
+                        // const Gap(50),
                         Flexible(
                           child: Image.asset(
                             'assets/images/oauth_logo/google_logo.png',
@@ -117,9 +117,9 @@ class WelcomeNewView extends StatelessWidget {
                       alignment: Alignment.centerRight,
                     ),
                     child: Row(
-                      // mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Gap(50),
+                        // const Gap(50),
                         Flexible(
                           child: Image.asset(
                             'assets/images/oauth_logo/apple_logo.png',
@@ -141,9 +141,9 @@ class WelcomeNewView extends StatelessWidget {
                       alignment: Alignment.centerRight,
                     ),
                     child: Row(
-                      // mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Gap(50),
+                        // const Gap(50),
                         Flexible(
                           child: Image.asset(
                             'assets/images/oauth_logo/facebook_logo.png',
