@@ -9,9 +9,11 @@ import 'app/widgets/theme/theme_data.dart';
 import 'services/storage_service/local_storage_service.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
-  await Get.putAsync(() => AcnooLocalStorageService().init());
+  await Get.putAsync(() => AcnooLocalStorageService().init())
+      .then((value) => null);
 
   // final GetStorage box = GetStorage();
 

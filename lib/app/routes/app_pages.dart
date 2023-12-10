@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../modules/authentication/splash/views/splash_new_view.dart';
 import '../modules/quick_access/product/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
 import '../modules/quick_access/product/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
@@ -19,7 +20,9 @@ import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
 import '../modules/authentication/register/views/register_view.dart';
 import '../modules/authentication/splash/bindings/splash_binding.dart';
-import '../modules/authentication/splash/views/splash_view.dart';
+
+// Previous SplashView
+// import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_view.dart';
 import '../modules/home/bindings/home_binding.dart';
@@ -241,7 +244,9 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.SPLASH,
-      page: () => const SplashView(),
+      // page: () => const SplashView(),
+      // Splash Page updated
+      page: () => const SplashNewView(),
       binding: SplashBinding(),
     ),
     GetPage(

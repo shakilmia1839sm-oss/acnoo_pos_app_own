@@ -79,6 +79,7 @@ flutter:
     - assets/images/subscription_images/
     - assets/images/subscription_images/icon/
     - assets/images/payment_images/
+    - assets/images/oauth_logo/
 
   fonts:
     - family: Poppins
