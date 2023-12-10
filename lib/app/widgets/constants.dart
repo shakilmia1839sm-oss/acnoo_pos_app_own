@@ -128,6 +128,19 @@ class AcnooButtonStyle {
       ),
     ),
   );
+
+  static final kOutlineButton = OutlinedButton.styleFrom(
+    textStyle: TextStyle(
+      fontSize: 16.spMax,
+      fontWeight: FontWeight.w500,
+    ),
+    foregroundColor: AcnooAppColors.kParagraphColor,
+    minimumSize: Size(366.w, 54.h),
+    shape: RoundedRectangleBorder(
+      side: BorderSide(color: AcnooAppColors.kLine, width: 1.w),
+      borderRadius: BorderRadius.circular(30),
+    ),
+  );
 }
 
 //Logo responsive resizing widget
