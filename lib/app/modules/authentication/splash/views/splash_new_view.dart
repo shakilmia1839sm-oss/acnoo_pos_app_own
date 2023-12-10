@@ -11,6 +11,8 @@ class SplashNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Initialized here for instant auto dispose
+    Get.put<SplashController>(SplashController());
     return GetBuilder<SplashController>(
       init: SplashController(),
       builder: (controller) {
