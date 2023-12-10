@@ -19,9 +19,9 @@ import '../modules/authentication/register/views/register_view.dart';
 import '../modules/authentication/signup_with_phone/bindings/signup_with_phone_binding.dart';
 import '../modules/authentication/signup_with_phone/views/signup_with_phone_view.dart';
 import '../modules/authentication/splash/bindings/splash_binding.dart';
-import '../modules/authentication/splash/views/splash_new_view.dart';
+// import '../modules/authentication/splash/views/splash_new_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
-import '../modules/authentication/welcome/views/welcome_new_view.dart';
+// import '../modules/authentication/welcome/views/welcome_new_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -224,10 +224,10 @@ import '../modules/user_settings/terms_conditions/bindings/terms_conditions_bind
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
 
 // Previous SplashView
-// import '../modules/authentication/splash/views/splash_view.dart';
+import '../modules/authentication/splash/views/splash_view.dart';
 
 // Previous WelcomeView
-// import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/authentication/welcome/views/welcome_view.dart';
 
 part 'app_routes.dart';
 
@@ -251,9 +251,9 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.SPLASH,
-      // page: () => const SplashView(),
+      page: () => const SplashView(),
       // Splash Page updated
-      page: () => const SplashNewView(),
+      // page: () => const SplashNewView(),
       binding: SplashBinding(),
     ),
     GetPage(
@@ -263,8 +263,8 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.WELCOME,
-      // page: () => const WelcomeView(),
-      page: () => const WelcomeNewView(),
+      page: () => const WelcomeView(),
+      // page: () => const WelcomeNewView(),
       binding: WelcomeBinding(),
     ),
     GetPage(
