@@ -1,9 +1,5 @@
 import 'package:get/get.dart';
 
-import '../modules/authentication/splash/views/splash_new_view.dart';
-import '../modules/authentication/welcome/views/welcome_new_view.dart';
-import '../modules/quick_access/product/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
-import '../modules/quick_access/product/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -21,13 +17,9 @@ import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
 import '../modules/authentication/register/views/register_view.dart';
 import '../modules/authentication/splash/bindings/splash_binding.dart';
-
-// Previous SplashView
-// import '../modules/authentication/splash/views/splash_view.dart';
+import '../modules/authentication/splash/views/splash_new_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
-
-// Previous WelcomeView
-// import '../modules/authentication/welcome/views/welcome_view.dart';
+import '../modules/authentication/welcome/views/welcome_new_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -78,6 +70,8 @@ import '../modules/quick_access/parties/party_details/bindings/party_details_bin
 import '../modules/quick_access/parties/party_details/views/party_details_view.dart';
 import '../modules/quick_access/product/add_new_product/bindings/add_new_product_binding.dart';
 import '../modules/quick_access/product/add_new_product/views/add_new_product_view.dart';
+import '../modules/quick_access/product/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
+import '../modules/quick_access/product/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/quick_access/product/add_product_variation/bindings/add_product_variation_binding.dart';
 import '../modules/quick_access/product/add_product_variation/views/add_product_variation_view.dart';
 import '../modules/quick_access/product/brand_list/bindings/brand_list_binding.dart';
@@ -186,6 +180,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/authentication/signup_with_phone/bindings/signup_with_phone_binding.dart';
+import '../modules/authentication/signup_with_phone/views/signup_with_phone_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -224,6 +220,12 @@ import '../modules/user_settings/support_helpdesk/bindings/support_helpdesk_bind
 import '../modules/user_settings/support_helpdesk/views/support_helpdesk_view.dart';
 import '../modules/user_settings/terms_conditions/bindings/terms_conditions_binding.dart';
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
+
+// Previous SplashView
+// import '../modules/authentication/splash/views/splash_view.dart';
+
+// Previous WelcomeView
+// import '../modules/authentication/welcome/views/welcome_view.dart';
 
 part 'app_routes.dart';
 
@@ -787,6 +789,11 @@ class AppPages {
       name: _Paths.ADD_PRODUCT_BRAND_MODEL,
       page: () => const AddProductBrandModelView(),
       binding: AddProductBrandModelBinding(),
+    ),
+    GetPage(
+      name: _Paths.SIGNUP_WITH_PHONE,
+      page: () => const SignupWithPhoneView(),
+      binding: SignupWithPhoneBinding(),
     ),
   ];
 }

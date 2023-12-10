@@ -46,7 +46,7 @@ class WelcomeNewView extends StatelessWidget {
 
                   // Sign Up with Phone Number Button
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () => Get.toNamed('/signup-with-phone'),
                     style: AcnooButtonStyle.kOutlineButton.copyWith(
                       alignment: Alignment.centerRight,
                     ),

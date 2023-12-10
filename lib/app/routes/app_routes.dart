@@ -112,6 +112,7 @@ abstract class Routes {
   static const FEEDBACK_LIST = _Paths.FEEDBACK_LIST;
   static const PRODUCT_BRAND_MODEL_LIST = _Paths.PRODUCT_BRAND_MODEL_LIST;
   static const ADD_PRODUCT_BRAND_MODEL = _Paths.ADD_PRODUCT_BRAND_MODEL;
+  static const SIGNUP_WITH_PHONE = _Paths.SIGNUP_WITH_PHONE;
 }
 
 abstract class _Paths {
@@ -225,4 +226,5 @@ abstract class _Paths {
   static const FEEDBACK_LIST = '/feedback-list';
   static const PRODUCT_BRAND_MODEL_LIST = '/product-brand-model-list';
   static const ADD_PRODUCT_BRAND_MODEL = '/add-product-brand-model';
+  static const SIGNUP_WITH_PHONE = '/signup-with-phone';
 }
