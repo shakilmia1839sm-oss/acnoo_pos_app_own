@@ -131,7 +131,7 @@ class _AcnooOTPVerificationDialogState
                 // Notify Text
                 Flexible(
                   child: Text(
-                    'Please enter the OTP from your registered\n${_getIdentifier(widget.userIdentifier)}',
+                    'Please enter the OTP from your registered ${_getIdentifier(widget.userIdentifier)}',
                     textAlign: TextAlign.left,
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       color: AcnooAppColors.kWhite,
@@ -148,6 +148,25 @@ class _AcnooOTPVerificationDialogState
                       controller: _pinController,
                       length: 6,
                       defaultPinTheme: _defaultPinTheme,
+
+                      // TODO: Update this error builder
+                      errorBuilder: (errorText, pin) => Container(
+                        margin: EdgeInsets.only(top: 8),
+                        padding: EdgeInsets.symmetric(vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AcnooAppColors.k06.withOpacity(0.65),
+                          borderRadius: BorderRadius.vertical(
+                            bottom: Radius.circular(8),
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'Invalid OTP',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            color: AcnooAppColors.kWhite,
+                          ),
+                        ),
+                      ),
                       focusedPinTheme: _defaultPinTheme.copyWith(
                         decoration: BoxDecoration(
                           color: AcnooAppColors.kStarColor,
