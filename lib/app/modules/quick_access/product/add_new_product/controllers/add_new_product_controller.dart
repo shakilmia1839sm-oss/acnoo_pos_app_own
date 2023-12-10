@@ -252,11 +252,15 @@ class AddNewProductController extends GetxController
   RxList<CustomVariation> variations = <CustomVariation>[].obs;
 
   getModels (int id){
+    print(id);
+    selectedBrandModel = null;
     brandRepo.brands.forEach((element) {
+      print(element.models?.length);
       if(element.id == id){
         brandModel.value = element.models ?? [];
       }
     });
+    brandModel.refresh();
   }
 
 
