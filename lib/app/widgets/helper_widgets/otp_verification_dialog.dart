@@ -19,7 +19,7 @@ class AcnooOTPVerificationDialog extends StatefulWidget {
   final String userIdentifier;
 
   final void Function()? onResend;
-  final void Function(String otpCode) onVerify;
+  final Future<String?> Function(String otpCode) onVerify;
 
   @override
   State<AcnooOTPVerificationDialog> createState() =>
@@ -77,6 +77,8 @@ class _AcnooOTPVerificationDialogState
   }
   //--------OTP Count Down--------//
 
+  String? _errorText;
+
   @override
   void initState() {
     updateRemainingTime();
@@ -124,7 +126,8 @@ class _AcnooOTPVerificationDialogState
                           VisualDensity(horizontal: -4, vertical: -4),
                     )
                   ],
-                ), //-------Header------//
+                ),
+                //-------Header------//
                 const Gap(10),
 
                 //-------Body------//
@@ -148,25 +151,24 @@ class _AcnooOTPVerificationDialogState
                       controller: _pinController,
                       length: 6,
                       defaultPinTheme: _defaultPinTheme,
-
-                      // TODO: Update this error builder
+                      errorText: _errorText,
+                      forceErrorState: _errorText != null,
                       errorBuilder: (errorText, pin) => Container(
-                        margin: EdgeInsets.only(top: 8),
+                        margin: EdgeInsets.only(top: 8 * 2),
                         padding: EdgeInsets.symmetric(vertical: 5),
                         decoration: BoxDecoration(
-                          color: AcnooAppColors.k06.withOpacity(0.65),
-                          borderRadius: BorderRadius.vertical(
-                            bottom: Radius.circular(8),
-                          ),
+                          color: AcnooAppColors.kWhite,
+                          borderRadius: BorderRadius.circular(4),
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'Invalid OTP',
+                          errorText ?? '',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
-                            color: AcnooAppColors.kWhite,
+                            color: AcnooAppColors.k06,
                           ),
                         ),
                       ),
+                      onChanged: (value) => setState(() => _errorText = null),
                       focusedPinTheme: _defaultPinTheme.copyWith(
                         decoration: BoxDecoration(
                           color: AcnooAppColors.kStarColor,
@@ -181,9 +183,14 @@ class _AcnooOTPVerificationDialogState
                       ),
                       errorPinTheme: _defaultPinTheme.copyWith(
                         decoration: BoxDecoration(
-                          color: AcnooAppColors.kStarColor,
+                          color: AcnooAppColors.kWhite,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: Colors.red),
+                        ),
+                        textStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 18.spMax,
+                          fontWeight: FontWeight.w600,
+                          color: AcnooAppColors.k06,
                         ),
                       ),
                       validator: (value) {
@@ -259,7 +266,10 @@ class _AcnooOTPVerificationDialogState
                         onPressed: () {
                           FocusScope.of(context).unfocus();
                           if (_formKey.currentState!.validate()) {
-                            widget.onVerify.call(_pinController.text);
+                            widget.onVerify
+                                .call(_pinController.text)
+                                .then((value) => _errorText = value)
+                                .then((value) => setState(() => _errorText));
                           }
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
