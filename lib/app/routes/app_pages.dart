@@ -13,15 +13,17 @@ import '../modules/authentication/onboard/views/onboard_view.dart';
 import '../modules/authentication/otp_verification/bindings/otp_verification_binding.dart';
 import '../modules/authentication/otp_verification/views/otp_verification_view.dart';
 import '../modules/authentication/profile_setup/bindings/profile_setup_binding.dart';
-import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
+import '../modules/authentication/profile_setup/views/profile_setup_new_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
 import '../modules/authentication/register/views/register_view.dart';
+import '../modules/authentication/signup_with_email/bindings/signup_with_email_binding.dart';
+import '../modules/authentication/signup_with_email/views/signup_with_email_view.dart';
 import '../modules/authentication/signup_with_phone/bindings/signup_with_phone_binding.dart';
 import '../modules/authentication/signup_with_phone/views/signup_with_phone_view.dart';
 import '../modules/authentication/splash/bindings/splash_binding.dart';
-// import '../modules/authentication/splash/views/splash_new_view.dart';
+import '../modules/authentication/splash/views/splash_new_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
-// import '../modules/authentication/welcome/views/welcome_new_view.dart';
+import '../modules/authentication/welcome/views/welcome_new_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -40,6 +42,8 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
+import '../modules/authentication/owner_login/bindings/owner_login_binding.dart';
+import '../modules/authentication/owner_login/views/owner_login_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -182,8 +186,6 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/authentication/signup_with_email/bindings/signup_with_email_binding.dart';
-import '../modules/authentication/signup_with_email/views/signup_with_email_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/dashboard/bindings/dashboard_binding.dart';
@@ -224,10 +226,13 @@ import '../modules/user_settings/terms_conditions/bindings/terms_conditions_bind
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
 
 // Previous SplashView
-import '../modules/authentication/splash/views/splash_view.dart';
+// import '../modules/authentication/splash/views/splash_view.dart';
 
 // Previous WelcomeView
-import '../modules/authentication/welcome/views/welcome_view.dart';
+// import '../modules/authentication/welcome/views/welcome_view.dart';
+
+// Previous Profile Setup New
+// import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
 
 part 'app_routes.dart';
 
@@ -251,9 +256,9 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.SPLASH,
-      page: () => const SplashView(),
+      // page: () => const SplashView(),
       // Splash Page updated
-      // page: () => const SplashNewView(),
+      page: () => const SplashNewView(),
       binding: SplashBinding(),
     ),
     GetPage(
@@ -263,8 +268,8 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.WELCOME,
-      page: () => const WelcomeView(),
-      // page: () => const WelcomeNewView(),
+      // page: () => const WelcomeView(),
+      page: () => const WelcomeNewView(),
       binding: WelcomeBinding(),
     ),
     GetPage(
@@ -279,7 +284,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PROFILE_SETUP,
-      page: () => const ProfileSetupView(),
+      page: () => const ProfileSetupNewView(),
       binding: ProfileSetupBinding(),
     ),
     GetPage(
@@ -801,6 +806,11 @@ class AppPages {
       name: _Paths.SIGNUP_WITH_EMAIL,
       page: () => const SignupWithEmailView(),
       binding: SignupWithEmailBinding(),
+    ),
+    GetPage(
+      name: _Paths.OWNER_LOGIN,
+      page: () => const OwnerLoginView(),
+      binding: OwnerLoginBinding(),
     ),
   ];
 }

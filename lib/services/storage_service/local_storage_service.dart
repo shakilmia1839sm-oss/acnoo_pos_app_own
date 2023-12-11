@@ -5,6 +5,8 @@ class AcnooLocalStorageKeys {
   final String onboardComplete = 'onboard-complete';
   final String bearerToken = 'bearer-token';
   final String profileUpdated = 'profile-updated';
+  final String savedEmail = 'saved-email';
+  final String savedPassword = 'saved-password';
 }
 
 class AcnooLocalStorageService extends GetxService {

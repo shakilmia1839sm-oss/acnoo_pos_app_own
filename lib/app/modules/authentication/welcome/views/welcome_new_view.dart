@@ -194,7 +194,7 @@ class WelcomeNewView extends StatelessWidget {
 
                   // Admin Login
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () => Get.toNamed('/owner-login'),
                     style: AcnooButtonStyle.kPrimaryTextButton,
                     child: Text('Login'),
                   ),
