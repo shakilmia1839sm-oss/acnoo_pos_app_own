@@ -61,36 +61,37 @@ class SignupWithEmailController extends GetxController {
   //-------------User Registration Function--------------//
 
   //-------------User Verification Function--------------//
-  void handleVerify({
+  Future<String?> handleVerify({
     Widget? loadingWidget,
     required Widget popupWidget,
     required String otpCode,
-  }) =>
-      Get.showOverlay(
-        asyncFunction: () async {
-          print('called');
-          Map<String, dynamic>? result =
-              await userAuthProvider.handleUserVerification(
-            email: emailController.text,
-            otpCode: otpCode,
-          );
+  }) async {
+    var _error = await Get.showOverlay<String?>(
+      asyncFunction: () async {
+        Map<String, dynamic>? result =
+            await userAuthProvider.handleUserVerification(
+          email: emailController.text,
+          otpCode: otpCode,
+        );
 
-          if (result != null) {
-            int statusCode = result['statusCode'];
-            if (statusCode != 200) {
-              showScaffoldToast(
-                context: Get.context!,
-                message: result['data']['message']['message'].toString(),
-              );
-            } else {
-              Get.dialog(
-                popupWidget,
-                barrierDismissible: false,
-              );
-            }
+        if (result != null) {
+          int statusCode = result['statusCode'];
+          if (statusCode != 200) {
+            return result['data']['message']['message'].toString();
+            // showScaffoldToast(
+            //   context: Get.context!,
+            //   message: result['data']['message']['message'].toString(),
+            // );
+          } else {
+            Get.close(1);
+            Get.offAndToNamed('/profile-setup');
           }
-        },
-        loadingWidget: loadingWidget,
-      );
+        }
+        return null;
+      },
+      loadingWidget: loadingWidget,
+    );
+    return _error;
+  }
   //-------------User Verification Function--------------//
 }

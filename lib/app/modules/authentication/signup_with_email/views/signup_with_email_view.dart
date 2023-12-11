@@ -32,6 +32,7 @@ class SignupWithEmailView extends StatelessWidget {
                     // Email Field
                     TextFormField(
                       controller: controller.emailController,
+                      keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         labelText: 'Email',
                         hintText: 'Enter email',
@@ -44,7 +45,7 @@ class SignupWithEmailView extends StatelessWidget {
                     // Password Field
                     TextFormField(
                       obscureText: controller.formController.obscureText.value,
-                      keyboardType: TextInputType.text,
+                      keyboardType: TextInputType.visiblePassword,
                       enableSuggestions: false,
                       controller: controller.passwordController,
                       validator: (value) => controller.formController.validator
@@ -135,8 +136,10 @@ class SignupWithEmailView extends StatelessWidget {
                                     .resendVerificationCode(
                                   userEmail: controller.emailController.text,
                                 ),
-                                onVerify: (otpCode) => controller.handleVerify(
+                                onVerify: (otpCode) async =>
+                                    controller.handleVerify(
                                   popupWidget: SizedBox(),
+                                  loadingWidget: AcnooLoadingWidget(),
                                   otpCode: otpCode,
                                 ),
                               ),
