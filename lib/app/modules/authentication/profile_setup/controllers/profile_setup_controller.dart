@@ -71,20 +71,20 @@ class ProfileSetupController extends GetxController {
   ];
 
   String bearer_token = '';
-  Future<void> handleSubmit({Widget? loadingWidget}) async => Get.showOverlay(
+  void handleSubmit({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
           print(bearer_token);
           Map<String, dynamic>? _result = await userInfoRepo.editProfile(
             token: bearer_token,
-            fullName: fullNameController.text,
+            // fullName: fullNameController.text,
             businessCategoryID: selectedCategoryId!,
             businessName: businessNameController.text,
-            phoneNumber: businessPhoneNumberController.text,
-            companyAddress: businessAddressController.text,
-            lang: selectedLanguage.value,
+            // phoneNumber: businessPhoneNumberController.text,
+            // companyAddress: businessAddressController.text,
+            // lang: selectedLanguage.value,
             openingBalance:
                 double.tryParse(businessOpeningBalanceController.text) ?? 0,
-            profileImage: profileImage.value,
+            // profileImage: profileImage.value,
           );
 
           if (_result != null) {

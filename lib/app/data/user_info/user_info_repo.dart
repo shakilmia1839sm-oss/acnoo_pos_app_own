@@ -131,13 +131,13 @@ class _UserInfoRepo {
 
   Future<Map<String, dynamic>?> editProfile({
     required String token,
-    required String fullName,
+    String? fullName,
     required int businessCategoryID,
     required String businessName,
-    required String phoneNumber,
-    required String companyAddress,
-    required String lang,
-    required double openingBalance,
+    String? phoneNumber,
+    String? companyAddress,
+    String? lang,
+    double? openingBalance,
     File? profileImage,
   }) async {
     http.MultipartRequest request = http.MultipartRequest(
@@ -145,14 +145,16 @@ class _UserInfoRepo {
       Uri.parse(_apiConf.baseUrl + _apiConf.profileUpdate),
     );
 
-    // Add fields to the request
-    request.fields["name"] = fullName;
+    // Add fields to the request if they are not null
+    if (fullName != null) request.fields["name"] = fullName;
     request.fields["business_category_id"] = businessCategoryID.toString();
     request.fields["business_name"] = businessName;
-    request.fields["phone"] = phoneNumber;
-    request.fields["balance"] = openingBalance.toString();
-    request.fields["lang"] = lang;
-    request.fields["business_address"] = companyAddress;
+    if (phoneNumber != null) request.fields["phone"] = phoneNumber;
+    if (openingBalance != null)
+      request.fields["balance"] = openingBalance.toString();
+    if (lang != null) request.fields["lang"] = lang;
+    if (companyAddress != null)
+      request.fields["business_address"] = companyAddress;
 
     // Add image to the request if available
     if (profileImage != null) {
