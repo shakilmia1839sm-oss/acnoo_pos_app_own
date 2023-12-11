@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/auth/user_authentication_provider.dart';
 import '../../../../shared_controller/form_validation_controller.dart';
 import '../../../../widgets/common_widgets.dart';
@@ -8,6 +9,8 @@ import '../../../../widgets/common_widgets.dart';
 class SignupWithEmailController extends GetxController {
   //-------------Other Dependency--------------//
   final formController = Get.put<AcnooFormController>(AcnooFormController());
+  final _box = Get.find<AcnooLocalStorageService>();
+  final storageKeys = AcnooLocalStorageKeys();
   //-------------Other Dependency--------------//
 
   //--------Providers--------//
@@ -83,6 +86,8 @@ class SignupWithEmailController extends GetxController {
             //   message: result['data']['message']['message'].toString(),
             // );
           } else {
+            final _token = result['data']['data']['token'];
+            _box.writeData(storageKeys.bearerToken, _token);
             Get.close(1);
             Get.offAndToNamed('/profile-setup');
           }
