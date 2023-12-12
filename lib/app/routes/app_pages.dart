@@ -7,7 +7,7 @@ import '../modules/authentication/forgot_password/views/forgot_password_new_view
 import '../modules/authentication/login/bindings/login_binding.dart';
 import '../modules/authentication/login/views/login_view.dart';
 import '../modules/authentication/new_password/bindings/new_password_binding.dart';
-import '../modules/authentication/new_password/views/new_password_view.dart';
+import '../modules/authentication/new_password/views/new_password_new_view.dart';
 import '../modules/authentication/onboard/bindings/onboard_binding.dart';
 import '../modules/authentication/onboard/views/onboard_view.dart';
 import '../modules/authentication/otp_verification/bindings/otp_verification_binding.dart';
@@ -236,6 +236,9 @@ import '../modules/user_settings/terms_conditions/views/terms_conditions_view.da
 
 // Previous ForgotPsswordView
 // import '../modules/authentication/forgot_password/views/forgot_password_view.dart';
+
+// Previous NewPasswordView
+// import '../modules/authentication/new_password/views/new_password_view.dart';
 
 part 'app_routes.dart';
 
@@ -767,7 +770,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.NEW_PASSWORD,
-      page: () => const NewPasswordView(),
+      page: () => const NewPasswordNewView(),
       binding: NewPasswordBinding(),
     ),
     GetPage(

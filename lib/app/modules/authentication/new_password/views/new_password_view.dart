@@ -101,7 +101,6 @@ class NewPasswordView extends StatelessWidget {
                     onPressed: () {
                       FocusScope.of(context).unfocus();
                       controller.handleChangingPassword(
-                        context: context,
                         loadingWidget: Center(
                           child: LoadingAnimationWidget.inkDrop(
                             color: AcnooAppColors.kPrimary,

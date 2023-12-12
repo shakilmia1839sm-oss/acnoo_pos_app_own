@@ -269,4 +269,43 @@ class UserAuthenticationProvider {
     }
   }
   //-----------Forgot Password-------------//
+
+  //-----------Create New Password-------------//
+  Future<Map<String, dynamic>?> createNewPassword({
+    required String otpCode,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    dio.FormData _formData = dio.FormData.fromMap({
+      "otp": otpCode,
+      "password": password,
+      "password_confirmation": confirmPassword,
+    });
+
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.baseUrl + _apiConf.resetPassword,
+        options: dio.Options(headers: _getHeaders()),
+        data: _formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode ?? -1,
+        'data': e.response?.data,
+      };
+    }
+  }
+  //-----------Create New Password-------------//
 }
