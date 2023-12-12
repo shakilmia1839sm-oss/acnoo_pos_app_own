@@ -119,6 +119,7 @@ class OwnerLoginView extends StatelessWidget {
                     ),
                     const Gap(24),
 
+                    // Login Button
                     TextButton(
                       onPressed: () {
                         FocusScope.of(context).unfocus();
@@ -130,6 +131,30 @@ class OwnerLoginView extends StatelessWidget {
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
                       child: Text('Login'),
+                    ),
+                    const Gap(16),
+
+                    // SignUp Redirect Button
+                    Text.rich(
+                      TextSpan(
+                        text: 'Don’t have an account? ',
+                        children: [
+                          TextSpan(
+                            text: 'Sign Up',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14.spMax,
+                              fontWeight: FontWeight.w600,
+                              color: AcnooAppColors.kPrimary,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => Get.back(closeOverlays: true),
+                          ),
+                        ],
+                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.spMax,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
                     )
                   ],
                 ),
