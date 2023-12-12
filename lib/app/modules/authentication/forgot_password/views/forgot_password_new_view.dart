@@ -24,7 +24,6 @@ class ForgotPasswordNewView extends StatelessWidget {
             child: Form(
               key: controller.formKey,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Description
                   Text(
