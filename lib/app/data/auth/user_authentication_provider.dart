@@ -272,12 +272,12 @@ class UserAuthenticationProvider {
 
   //-----------Create New Password-------------//
   Future<Map<String, dynamic>?> createNewPassword({
-    required String otpCode,
+    required String userEmail,
     required String password,
     required String confirmPassword,
   }) async {
     dio.FormData _formData = dio.FormData.fromMap({
-      "otp": otpCode,
+      "email": userEmail,
       "password": password,
       "password_confirmation": confirmPassword,
     });

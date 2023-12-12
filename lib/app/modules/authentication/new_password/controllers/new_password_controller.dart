@@ -24,11 +24,11 @@ class NewPasswordController extends GetxController {
   }) =>
       Get.showOverlay(
         asyncFunction: () async {
-          final String _otpCode = Get.arguments["otp"] ?? "";
+          final String _userEmail = Get.arguments["userEmail"] ?? "";
 
           Map<String, dynamic>? _result =
               await userAuthProvider.createNewPassword(
-            otpCode: _otpCode,
+            userEmail: _userEmail,
             password: passwordController.text,
             confirmPassword: confirmPasswordController.text,
           );

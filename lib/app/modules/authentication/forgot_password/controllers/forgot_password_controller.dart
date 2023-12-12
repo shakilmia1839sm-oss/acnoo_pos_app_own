@@ -83,7 +83,10 @@ class ForgotPasswordController extends GetxController {
             // );
           } else {
             Get.close(1);
-            Get.offAndToNamed('/new-password', arguments: {'otp': otpCode});
+            Get.offAndToNamed(
+              '/new-password',
+              arguments: {'userEmail': emailEditingController.text},
+            );
           }
         }
         return null;
