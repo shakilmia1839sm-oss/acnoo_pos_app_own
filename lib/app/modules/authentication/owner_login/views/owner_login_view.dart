@@ -16,6 +16,7 @@ class OwnerLoginView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetX<OwnerLoginController>(
+      init: OwnerLoginController(),
       builder: (controller) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(

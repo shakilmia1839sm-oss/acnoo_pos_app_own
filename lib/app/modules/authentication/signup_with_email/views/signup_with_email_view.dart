@@ -16,6 +16,7 @@ class SignupWithEmailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetX<SignupWithEmailController>(
+      init: SignupWithEmailController(),
       builder: (controller) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
