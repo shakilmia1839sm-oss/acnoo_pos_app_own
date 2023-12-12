@@ -29,6 +29,7 @@ class AddNewProductController extends GetxController
   }
 
   List<int> variationIndex = [];
+  var variationList = 1.obs;
 
   bool validateVariation() {
     variationIndex.clear();

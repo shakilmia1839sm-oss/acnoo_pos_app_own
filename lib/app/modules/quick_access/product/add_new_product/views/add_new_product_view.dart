@@ -834,7 +834,10 @@ class AddNewProductView extends StatelessWidget {
                                             ),
                                             IconButton(
                                               // TODO:Add Variation Add Action @devprinxe
-                                              onPressed: () {},
+                                              onPressed: () {
+                                                controller.variationList.value++;
+                                                controller.update();
+                                              },
                                               icon: Icon(
                                                 Icons
                                                     .add_circle_outline_outlined,
@@ -851,7 +854,7 @@ class AddNewProductView extends StatelessWidget {
                                     content: Column(
                                       children: List.generate(
                                         // TODO:Fix this widget for product variation @devprinxe
-                                        3,
+                                        controller.variationList.value,
                                         (index) => Padding(
                                           padding: EdgeInsets.only(
                                               top: index == 0 ? 8 : 0,
@@ -869,9 +872,18 @@ class AddNewProductView extends StatelessWidget {
                                                 ),
                                               ),
                                               Gap(8),
-                                              Icon(
-                                                FeatherIcons.trash2,
-                                                color: AcnooAppColors.k06,
+                                              Visibility(
+                                                visible: index != 0,
+                                                child: InkWell(
+                                                  onTap: () {
+                                                    controller.variationList.value--;
+                                                    controller.update();
+                                                  },
+                                                  child: Icon(
+                                                    FeatherIcons.trash2,
+                                                    color: AcnooAppColors.k06,
+                                                  ),
+                                                ),
                                               )
                                             ],
                                           ),
