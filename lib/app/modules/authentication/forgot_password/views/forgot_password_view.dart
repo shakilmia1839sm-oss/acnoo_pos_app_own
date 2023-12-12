@@ -58,27 +58,27 @@ class ForgotPasswordView extends StatelessWidget {
                   RSizedBox.vertical(24),
                   TextButton(
                     onPressed: () {
-                      FocusScope.of(context).unfocus();
-                      controller.handleEmailSubmit(
-                        context: context,
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
-                          ),
-                        ),
-                        statusDialog: _OtpConfirmDialog(
-                          userEmail: controller.emailEditingController.text,
-                          onPress: () => Get.offNamed(
-                            '/otp-verification',
-                            arguments: {
-                              "userEmail":
-                                  controller.emailEditingController.text,
-                              "resetPassword": true
-                            },
-                          ),
-                        ),
-                      );
+                      // FocusScope.of(context).unfocus();
+                      // controller.handleEmailSubmit(
+                      //   context: context,
+                      //   loadingWidget: Center(
+                      //     child: LoadingAnimationWidget.inkDrop(
+                      //       color: AcnooAppColors.kPrimary,
+                      //       size: 50,
+                      //     ),
+                      //   ),
+                      //   statusDialog: _OtpConfirmDialog(
+                      //     userEmail: controller.emailEditingController.text,
+                      //     onPress: () => Get.offNamed(
+                      //       '/otp-verification',
+                      //       arguments: {
+                      //         "userEmail":
+                      //             controller.emailEditingController.text,
+                      //         "resetPassword": true
+                      //       },
+                      //     ),
+                      //   ),
+                      // );
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
                     child: Text('Continue'),

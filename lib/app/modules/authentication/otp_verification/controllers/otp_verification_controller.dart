@@ -42,6 +42,7 @@ class OtpVerificationController extends GetxController {
           bool fromResetPassword = Get.arguments['resetPassword'] ?? false;
           Map<String, dynamic>? result = fromResetPassword
               ? await userAuthProvider.verifyResetPassOTP(
+                  email: '',
                   otpCode: otpController.text,
                 )
               : await userAuthProvider.handleUserVerification(

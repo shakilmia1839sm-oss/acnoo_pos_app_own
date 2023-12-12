@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
-import '../modules/authentication/forgot_password/views/forgot_password_view.dart';
+import '../modules/authentication/forgot_password/views/forgot_password_new_view.dart';
 import '../modules/authentication/login/bindings/login_binding.dart';
 import '../modules/authentication/login/views/login_view.dart';
 import '../modules/authentication/new_password/bindings/new_password_binding.dart';
@@ -231,8 +231,11 @@ import '../modules/user_settings/terms_conditions/views/terms_conditions_view.da
 // Previous WelcomeView
 // import '../modules/authentication/welcome/views/welcome_view.dart';
 
-// Previous Profile Setup New
+// Previous ProfileSetupView
 // import '../modules/authentication/profile_setup/views/profile_setup_view.dart';
+
+// Previous ForgotPsswordView
+// import '../modules/authentication/forgot_password/views/forgot_password_view.dart';
 
 part 'app_routes.dart';
 
@@ -759,7 +762,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.FORGOT_PASSWORD,
-      page: () => const ForgotPasswordView(),
+      page: () => const ForgotPasswordNewView(),
       binding: ForgotPasswordBinding(),
     ),
     GetPage(

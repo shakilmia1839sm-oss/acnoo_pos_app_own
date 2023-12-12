@@ -99,7 +99,6 @@ class UserAuthenticationProvider {
       };
     }
   }
-
   //-----------User Registration-------------//
 
   //-----------User Verification-------------//
@@ -166,14 +165,21 @@ class UserAuthenticationProvider {
 
   //Verify Reset Password OTP
   Future<Map<String, dynamic>?> verifyResetPassOTP({
+    required String email,
     required String otpCode,
   }) async {
+    dio.FormData _formData = dio.FormData.fromMap({
+      'email': email,
+      'otp': otpCode,
+    });
     try {
-      dio.Response _response = await _dioClient.post(
+      dio.Response _response = await _dioClient
+          .post(
         _apiConf.baseUrl + '/verify-reset-otp',
         options: dio.Options(headers: _getHeaders()),
-        data: {"otp": otpCode},
-      ).timeout(
+        data: _formData,
+      )
+          .timeout(
         _defaultTimeOut,
         onTimeout: () {
           throw CustomTimeoutException(requestOptions: dio.RequestOptions());
@@ -231,4 +237,36 @@ class UserAuthenticationProvider {
     }
   }
   //-----------User Login-------------//
+
+  //-----------Forgot Password-------------//
+  Future<Map<String, dynamic>?> forgotPassword({
+    required String userEmail,
+  }) async {
+    dio.FormData _formData = dio.FormData.fromMap({'email': userEmail});
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.baseUrl + _apiConf.forgotPassword,
+        options: dio.Options(headers: _getHeaders()),
+        data: _formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode ?? -1,
+        'data': e.response?.data,
+      };
+    }
+  }
+  //-----------Forgot Password-------------//
 }
