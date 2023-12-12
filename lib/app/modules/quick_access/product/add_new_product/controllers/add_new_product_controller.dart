@@ -251,18 +251,17 @@ class AddNewProductController extends GetxController
   String? selectedDiscountType;
   RxList<CustomVariation> variations = <CustomVariation>[].obs;
 
-  getModels (int id){
+  getModels(int id) {
     print(id);
     selectedBrandModel = null;
     brandRepo.brands.forEach((element) {
       print(element.models?.length);
-      if(element.id == id){
+      if (element.id == id) {
         brandModel.value = element.models ?? [];
       }
     });
     brandModel.refresh();
   }
-
 
   void handleAddingVariation(
       {int? colorID, int? sizeID, required String quantity}) {

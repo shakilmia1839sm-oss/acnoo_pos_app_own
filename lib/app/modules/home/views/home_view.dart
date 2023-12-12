@@ -2,6 +2,7 @@ import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -35,8 +36,8 @@ class HomeView extends GetView<HomeController> {
               child: InkWell(
                 onTap: () => controller.handleOntap(index),
                 child: Container(
-                  width: 90.w,
-                  padding: REdgeInsets.symmetric(vertical: 15),
+                  // width: 90.w,
+                  padding: EdgeInsets.symmetric(vertical: 10),
                   color: index == controller.currentIndex.value
                       ? Color(0xffEEF3FF)
                       : null,
@@ -49,11 +50,12 @@ class HomeView extends GetView<HomeController> {
                             ? AcnooAppColors.kPrimary
                             : AcnooAppColors.kParagraphColor,
                       ),
-                      RSizedBox.vertical(4),
+                      // RSizedBox.vertical(4),
+                      Gap(4),
                       Text(
                         navItems.keys.toList()[index],
                         style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: index == controller.currentIndex.value
                               ? AcnooAppColors.kPrimary
