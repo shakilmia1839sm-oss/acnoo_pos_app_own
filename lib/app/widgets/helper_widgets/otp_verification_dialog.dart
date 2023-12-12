@@ -266,10 +266,10 @@ class _AcnooOTPVerificationDialogState
                         onPressed: () {
                           FocusScope.of(context).unfocus();
                           if (_formKey.currentState!.validate()) {
-                            widget.onVerify
-                                .call(_pinController.text)
-                                .then((value) => _errorText = value)
-                                .then((value) => setState(() => _errorText));
+                            setState(() => _errorText = null);
+                            widget.onVerify.call(_pinController.text).then(
+                                  (value) => setState(() => _errorText = value),
+                                );
                           }
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
