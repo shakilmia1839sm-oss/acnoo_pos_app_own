@@ -791,755 +791,94 @@ class AddNewProductView extends StatelessWidget {
                                       .drawerSettings['Items Variation']![
                                           'Variation']!
                                       .value,
-                                  child: Column(
-                                    children: [
-
-                                      Row(
-                                        children: [
-                                          Image.asset(
-                                            'assets/images/acnoo_assets/premium_crown.png',
-                                            height: 16,
-                                          ),
-                                          const Gap(6),
-                                          Text(
-                                            'Product Variation Wise Stock',
-                                            style: AcnooTextStyle
-                                                .kSubtitleText
-                                                .copyWith(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.w500,
-                                              color:
-                                              AcnooAppColors.kPrimary,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      RSizedBox(height: 10,),
-                                      Container(
-                                        padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
+                                  child: ExpansionWidget(
+                                    titleBuilder: (animationValue, easeInValue,
+                                            isExpanded, toggleFunction) =>
+                                        InkWell(
+                                      onTap: () =>
+                                          toggleFunction(animated: true),
+                                      child: Container(
+                                        padding: REdgeInsets.symmetric(
+                                          horizontal: 16,
+                                        ),
+                                        width: double.maxFinite,
                                         decoration: BoxDecoration(
-                                          border: Border(
-                                            bottom:
-                                            BorderSide(color: AcnooAppColors.kLine),
-                                          ),
+                                          color: AcnooAppColors.kPrimary
+                                              .withOpacity(0.15),
                                         ),
                                         child: Row(
+                                          // crossAxisAlignment:
+                                          //     CrossAxisAlignment.start,
                                           mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
                                             Row(
                                               children: [
-                                                Text(
-                                                  'Red',
-                                                  style:
-                                                  AcnooTextStyle.kSubtitleText.copyWith(
-                                                    fontSize: 16.spMax,
-                                                    color: AcnooAppColors.k02,
-                                                  ),
+                                                Image.asset(
+                                                  'assets/images/acnoo_assets/premium_crown.png',
+                                                  height: 16,
                                                 ),
-                                                Gap(20.0),
+                                                const Gap(6),
                                                 Text(
-                                                  'XL',
-                                                  style:
-                                                  AcnooTextStyle.kSubtitleText.copyWith(
-                                                    fontSize: 16.spMax,
-                                                    color: AcnooAppColors.k02,
-                                                  ),
-                                                ),
-                                                Gap(20.0),
-                                                Text(
-                                                  '2KG',
-                                                  style:
-                                                  AcnooTextStyle.kSubtitleText.copyWith(
-                                                    fontSize: 16.spMax,
-                                                    color: AcnooAppColors.k02,
+                                                  'Product Variation Wise Stock',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    fontSize: 14.sp,
+                                                    fontWeight: FontWeight.w500,
+                                                    color:
+                                                        AcnooAppColors.kPrimary,
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                            Row(
-                                              children: [
-                                                InkWell(
-                                                  child: Icon(
-                                                    IconlyLight.edit,
-                                                    size: 20.spMax,
-                                                    color: AcnooAppColors.k09,
-                                                  ),
-                                                ),
-                                                RSizedBox.horizontal(16),
-                                                InkWell(
-                                                  child: Icon(
-                                                    IconlyLight.delete,
-                                                    size: 20.spMax,
-                                                    color: AcnooAppColors.k06,
-                                                  ),
-                                                )
-                                              ],
+                                            IconButton(
+                                              // TODO:Add Variation Add Action @devprinxe
+                                              onPressed: () {},
+                                              icon: Icon(
+                                                Icons
+                                                    .add_circle_outline_outlined,
+                                              ),
+                                              color: AcnooAppColors
+                                                  .kParagraphColor,
+                                              visualDensity: VisualDensity(
+                                                  horizontal: -4, vertical: -4),
                                             )
                                           ],
                                         ),
                                       ),
-                                      RSizedBox(height: 20,),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          //Brand Dropdown
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings['Items Variation']![
-                                            'Color']!
-                                                .value,
-                                            child: Expanded(
-                                              child: DropdownButtonFormField2(
-                                                hint: Text('Select Color'),
-                                                decoration: InputDecoration(
-                                                    labelText: 'Color'),
-                                                style: AcnooTextStyle.kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 16.sp,
-                                                  color: AcnooAppColors.k02,
+                                    ),
+                                    content: Column(
+                                      children: List.generate(
+                                        // TODO:Fix this widget for product variation @devprinxe
+                                        3,
+                                        (index) => Padding(
+                                          padding: EdgeInsets.only(
+                                              top: index == 0 ? 8 : 0,
+                                              bottom: 8),
+                                          child: Row(
+                                            children: [
+                                              Expanded(
+                                                child: CustomVariationTile(
+                                                  hasColor: true,
+                                                  hasSize: true,
+                                                  hasWeight: true,
+                                                  hasCapacity: true,
+                                                  hasType: true,
+                                                  hasQuantity: true,
                                                 ),
-                                                iconStyleData: IconStyleData(
-                                                  icon:
-                                                  Icon(UniconsLine.angle_down),
-                                                ),
-                                                dropdownStyleData:
-                                                DropdownStyleData(
-                                                  maxHeight: 300.h,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                    BorderRadius.circular(6),
-                                                  ),
-                                                ),
-                                                buttonStyleData:
-                                                ButtonStyleData(width: 0),
-                                                items: [
-                                                  //First Item
-                                                  DropdownMenuItem(
-                                                    enabled: false,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          '#',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 14.spMax,
-                                                            color:
-                                                            AcnooAppColors.k03,
-                                                          ),
-                                                        ),
-                                                        Text.rich(
-                                                          TextSpan(
-                                                            text: '+ Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 14.spMax,
-                                                              color: AcnooAppColors
-                                                                  .kPrimary,
-                                                            ),
-                                                            recognizer:
-                                                            TapGestureRecognizer()
-                                                              ..onTap =
-                                                                  () async {
-                                                                controller
-                                                                    .selectedBrand =
-                                                                null;
-                                                                controller
-                                                                    .update();
-                                                                await Get
-                                                                    .offNamed(
-                                                                  '/brand-list',
-                                                                  //Sending blank object to trigger !=null condition on CategoryListView
-                                                                  arguments: {},
-                                                                )!
-                                                                    .then(
-                                                                      (value) {
-                                                                    controller
-                                                                        .selectedBrand =
-                                                                        value;
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                );
-                                                              },
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-
-                                                  //Brand List
-                                                  ...List.generate(
-                                                    controller
-                                                        .brandRepo.brands.length,
-                                                        (index) => DropdownMenuItem(
-                                                      child: Text(controller
-                                                          .brandRepo
-                                                          .brands[index]
-                                                          .name ??
-                                                          ''),
-                                                      value: controller.brandRepo
-                                                          .brands[index].id,
-                                                      onTap: () {
-                                                        controller.getModels(
-                                                            controller
-                                                                .brandRepo
-                                                                .brands[index]
-                                                                .id ??
-                                                                0);
-                                                      },
-                                                    ),
-                                                  )
-                                                ],
-                                                value: controller.selectedBrand ??
-                                                    null,
-                                                onChanged: (value) {
-                                                  controller.selectedBrand = value;
-                                                  var selectedBrand = controller
-                                                      .brandRepo.brands
-                                                      .firstWhereOrNull((element) =>
-                                                  element.id == value);
-                                                  controller.update();
-                                                },
                                               ),
-                                            ),
+                                              Gap(8),
+                                              Icon(
+                                                FeatherIcons.trash2,
+                                                color: AcnooAppColors.k06,
+                                              )
+                                            ],
                                           ),
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings['Items Variation']![
-                                            'Size']!
-                                                .value,
-                                            child: Expanded(
-                                              child: DropdownButtonFormField2(
-                                                hint: Text('Select Size'),
-                                                decoration: InputDecoration(
-                                                    labelText: 'Size'),
-                                                style: AcnooTextStyle.kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 16.sp,
-                                                  color: AcnooAppColors.k02,
-                                                ),
-                                                iconStyleData: IconStyleData(
-                                                  icon:
-                                                  Icon(UniconsLine.angle_down),
-                                                ),
-                                                dropdownStyleData:
-                                                DropdownStyleData(
-                                                  maxHeight: 300.h,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                    BorderRadius.circular(6),
-                                                  ),
-                                                ),
-                                                buttonStyleData:
-                                                ButtonStyleData(width: 0),
-                                                items: [
-                                                  //First Item
-                                                  DropdownMenuItem(
-                                                    enabled: false,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          '#',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 14.spMax,
-                                                            color:
-                                                            AcnooAppColors.k03,
-                                                          ),
-                                                        ),
-                                                        Text.rich(
-                                                          TextSpan(
-                                                            text: '+ Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 14.spMax,
-                                                              color: AcnooAppColors
-                                                                  .kPrimary,
-                                                            ),
-                                                            recognizer:
-                                                            TapGestureRecognizer()
-                                                              ..onTap =
-                                                                  () async {
-                                                                controller
-                                                                    .selectedBrand =
-                                                                null;
-                                                                controller
-                                                                    .update();
-                                                                await Get
-                                                                    .offNamed(
-                                                                  '/product-brand-model-list',
-                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                  arguments: {},
-                                                                )?.then(
-                                                                      (value) {
-                                                                    controller
-                                                                        .selectedBrandModel =
-                                                                        value;
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                );
-                                                              },
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-
-                                                  //Model List
-                                                  ...controller.brandModel
-                                                      .map(
-                                                        (brandModel) =>
-                                                        DropdownMenuItem(
-                                                          child: Text(
-                                                              brandModel.name ??
-                                                                  ''),
-                                                          value: brandModel.id,
-                                                        ),
-                                                  )
-                                                      .toList()
-                                                  // ...List.generate(
-                                                  //   controller.productBrandModelRepo
-                                                  //       .productBrandModels.length,
-                                                  //   (index) => DropdownMenuItem(
-                                                  //     child: Text(controller
-                                                  //         .brandRepo
-                                                  //         .brands[index]
-                                                  //         .name),
-                                                  //     value: controller.brandRepo
-                                                  //         .brands[index].id,
-                                                  //   ),
-                                                  // )
-                                                ],
-                                                value:
-                                                controller.selectedBrandModel ??
-                                                    null,
-                                                onChanged: (value) {
-                                                  controller.selectedBrandModel =
-                                                      value;
-                                                  controller.update();
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
-                                      RSizedBox(height: 20,),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          //Brand Dropdown
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings['Items Variation']![
-                                            'Weight']!
-                                                .value,
-                                            child: Expanded(
-                                              child: DropdownButtonFormField2(
-                                                hint: Text('Select Weight'),
-                                                decoration: InputDecoration(
-                                                    labelText: 'Weight'),
-                                                style: AcnooTextStyle.kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 16.sp,
-                                                  color: AcnooAppColors.k02,
-                                                ),
-                                                iconStyleData: IconStyleData(
-                                                  icon:
-                                                  Icon(UniconsLine.angle_down),
-                                                ),
-                                                dropdownStyleData:
-                                                DropdownStyleData(
-                                                  maxHeight: 300.h,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                    BorderRadius.circular(6),
-                                                  ),
-                                                ),
-                                                buttonStyleData:
-                                                ButtonStyleData(width: 0),
-                                                items: [
-                                                  //First Item
-                                                  DropdownMenuItem(
-                                                    enabled: false,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          '#',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 14.spMax,
-                                                            color:
-                                                            AcnooAppColors.k03,
-                                                          ),
-                                                        ),
-                                                        Text.rich(
-                                                          TextSpan(
-                                                            text: '+ Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 14.spMax,
-                                                              color: AcnooAppColors
-                                                                  .kPrimary,
-                                                            ),
-                                                            recognizer:
-                                                            TapGestureRecognizer()
-                                                              ..onTap =
-                                                                  () async {
-                                                                controller
-                                                                    .selectedBrand =
-                                                                null;
-                                                                controller
-                                                                    .update();
-                                                                await Get
-                                                                    .offNamed(
-                                                                  '/brand-list',
-                                                                  //Sending blank object to trigger !=null condition on CategoryListView
-                                                                  arguments: {},
-                                                                )!
-                                                                    .then(
-                                                                      (value) {
-                                                                    controller
-                                                                        .selectedBrand =
-                                                                        value;
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                );
-                                                              },
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-
-                                                  //Brand List
-                                                  ...List.generate(
-                                                    controller
-                                                        .brandRepo.brands.length,
-                                                        (index) => DropdownMenuItem(
-                                                      child: Text(controller
-                                                          .brandRepo
-                                                          .brands[index]
-                                                          .name ??
-                                                          ''),
-                                                      value: controller.brandRepo
-                                                          .brands[index].id,
-                                                      onTap: () {
-                                                        controller.getModels(
-                                                            controller
-                                                                .brandRepo
-                                                                .brands[index]
-                                                                .id ??
-                                                                0);
-                                                      },
-                                                    ),
-                                                  )
-                                                ],
-                                                value: controller.selectedBrand ??
-                                                    null,
-                                                onChanged: (value) {
-                                                  controller.selectedBrand = value;
-                                                  var selectedBrand = controller
-                                                      .brandRepo.brands
-                                                      .firstWhereOrNull((element) =>
-                                                  element.id == value);
-                                                  controller.update();
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings['Items Variation']![
-                                            'Capacity']!
-                                                .value,
-                                            child: Expanded(
-                                              child: DropdownButtonFormField2(
-                                                hint: Text('Select Capacity'),
-                                                decoration: InputDecoration(
-                                                    labelText: 'Capacity'),
-                                                style: AcnooTextStyle.kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 12.sp,
-                                                  color: AcnooAppColors.k02,
-                                                ),
-                                                iconStyleData: IconStyleData(
-                                                  icon:
-                                                  Icon(UniconsLine.angle_down),
-                                                ),
-                                                dropdownStyleData:
-                                                DropdownStyleData(
-                                                  maxHeight: 300.h,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                    BorderRadius.circular(6),
-                                                  ),
-                                                ),
-                                                buttonStyleData:
-                                                ButtonStyleData(width: 0),
-                                                items: [
-                                                  //First Item
-                                                  DropdownMenuItem(
-                                                    enabled: false,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          '#',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 14.spMax,
-                                                            color:
-                                                            AcnooAppColors.k03,
-                                                          ),
-                                                        ),
-                                                        Text.rich(
-                                                          TextSpan(
-                                                            text: '+ Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 14.spMax,
-                                                              color: AcnooAppColors
-                                                                  .kPrimary,
-                                                            ),
-                                                            recognizer:
-                                                            TapGestureRecognizer()
-                                                              ..onTap =
-                                                                  () async {
-                                                                controller
-                                                                    .selectedBrand =
-                                                                null;
-                                                                controller
-                                                                    .update();
-                                                                await Get
-                                                                    .offNamed(
-                                                                  '/product-brand-model-list',
-                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                  arguments: {},
-                                                                )?.then(
-                                                                      (value) {
-                                                                    controller
-                                                                        .selectedBrandModel =
-                                                                        value;
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                );
-                                                              },
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-
-                                                  //Model List
-                                                  ...controller.brandModel
-                                                      .map(
-                                                        (brandModel) =>
-                                                        DropdownMenuItem(
-                                                          child: Text(
-                                                              brandModel.name ??
-                                                                  ''),
-                                                          value: brandModel.id,
-                                                        ),
-                                                  )
-                                                      .toList()
-                                                  // ...List.generate(
-                                                  //   controller.productBrandModelRepo
-                                                  //       .productBrandModels.length,
-                                                  //   (index) => DropdownMenuItem(
-                                                  //     child: Text(controller
-                                                  //         .brandRepo
-                                                  //         .brands[index]
-                                                  //         .name),
-                                                  //     value: controller.brandRepo
-                                                  //         .brands[index].id,
-                                                  //   ),
-                                                  // )
-                                                ],
-                                                value:
-                                                controller.selectedBrandModel ??
-                                                    null,
-                                                onChanged: (value) {
-                                                  controller.selectedBrandModel =
-                                                      value;
-                                                  controller.update();
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      RSizedBox(height: 20,),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          //Brand Dropdown
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings['Items Variation']![
-                                            'Type']!
-                                                .value,
-                                            child: Expanded(
-                                              child: DropdownButtonFormField2(
-                                                hint: Text('Select Type'),
-                                                decoration: InputDecoration(
-                                                    labelText: 'Type'),
-                                                style: AcnooTextStyle.kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 16.sp,
-                                                  color: AcnooAppColors.k02,
-                                                ),
-                                                iconStyleData: IconStyleData(
-                                                  icon:
-                                                  Icon(UniconsLine.angle_down),
-                                                ),
-                                                dropdownStyleData:
-                                                DropdownStyleData(
-                                                  maxHeight: 300.h,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                    BorderRadius.circular(6),
-                                                  ),
-                                                ),
-                                                buttonStyleData:
-                                                ButtonStyleData(width: 0),
-                                                items: [
-                                                  //First Item
-                                                  DropdownMenuItem(
-                                                    enabled: false,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          '#',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 14.spMax,
-                                                            color:
-                                                            AcnooAppColors.k03,
-                                                          ),
-                                                        ),
-                                                        Text.rich(
-                                                          TextSpan(
-                                                            text: '+ Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 14.spMax,
-                                                              color: AcnooAppColors
-                                                                  .kPrimary,
-                                                            ),
-                                                            recognizer:
-                                                            TapGestureRecognizer()
-                                                              ..onTap =
-                                                                  () async {
-                                                                controller
-                                                                    .selectedBrand =
-                                                                null;
-                                                                controller
-                                                                    .update();
-                                                                await Get
-                                                                    .offNamed(
-                                                                  '/brand-list',
-                                                                  //Sending blank object to trigger !=null condition on CategoryListView
-                                                                  arguments: {},
-                                                                )!
-                                                                    .then(
-                                                                      (value) {
-                                                                    controller
-                                                                        .selectedBrand =
-                                                                        value;
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                );
-                                                              },
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-
-                                                  //Brand List
-                                                  ...List.generate(
-                                                    controller
-                                                        .brandRepo.brands.length,
-                                                        (index) => DropdownMenuItem(
-                                                      child: Text(controller
-                                                          .brandRepo
-                                                          .brands[index]
-                                                          .name ??
-                                                          ''),
-                                                      value: controller.brandRepo
-                                                          .brands[index].id,
-                                                      onTap: () {
-                                                        controller.getModels(
-                                                            controller
-                                                                .brandRepo
-                                                                .brands[index]
-                                                                .id ??
-                                                                0);
-                                                      },
-                                                    ),
-                                                  )
-                                                ],
-                                                value: controller.selectedBrand ??
-                                                    null,
-                                                onChanged: (value) {
-                                                  controller.selectedBrand = value;
-                                                  var selectedBrand = controller
-                                                      .brandRepo.brands
-                                                      .firstWhereOrNull((element) =>
-                                                  element.id == value);
-                                                  controller.update();
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: TextFormField(
-                                              decoration: InputDecoration(
-                                                hintText: 'QTY',
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      RSizedBox(height: 10,),
-                                      TextButton(onPressed: (){}, child: Text("Add Variation"),style: AcnooButtonStyle.kPrimaryTextButton,)
-                                    ],
-                                  ),
+                                    ),
+                                  ).marginOnly(bottom: 20.h),
                                 ),
 
                                 Gap(20),
