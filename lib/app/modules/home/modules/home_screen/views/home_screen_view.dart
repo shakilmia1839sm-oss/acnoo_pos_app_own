@@ -53,7 +53,7 @@ class HomeScreenView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                controller.userInfoRepo.userInfo?.business?.name ?? 'Shop Name',
+                controller.userInfoRepo.userInfo?.business?.name ?? '',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AcnooTextStyle.kHeadingText.copyWith(

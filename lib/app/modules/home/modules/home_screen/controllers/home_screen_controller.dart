@@ -48,6 +48,7 @@ class HomeScreenController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
+    getUserInfo();
     await box.writeIfNull('quickAccess', jsonEncode(defaultOrder));
     var _data = await box.read('quickAccess');
 
@@ -66,7 +67,7 @@ class HomeScreenController extends GetxController {
     //For Subscription Popup
     // WidgetsBinding.instance
     //     .addPostFrameCallback((timeStamp) => Get.dialog(AcnooSubsPopup()));
-    await userInfoRepo.getUserInfo().then((value) => update());
+
   }
 
   //TODO:Fix Saving OrderList
@@ -169,4 +170,9 @@ class HomeScreenController extends GetxController {
       "image": "assets/images/grid_menu/light_theme/grid_item12.png"
     },
   ];
+
+  void getUserInfo() async{
+    await userInfoRepo.getUserInfo();
+    update();
+  }
 }
