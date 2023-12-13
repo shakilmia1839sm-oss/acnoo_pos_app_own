@@ -27,47 +27,60 @@ class HomeView extends StatelessWidget {
     return GetX<HomeController>(
       init: HomeController(),
       builder: (controller) => Scaffold(
-        bottomNavigationBar: BottomAppBar(
-          elevation: 1,
+        bottomNavigationBar: Container(
+          height: 72,
+          decoration: BoxDecoration(
+            color: AcnooAppColors.kWhite,
+          ),
           child: Row(
-              children: List.generate(
-            navItems.length,
-            (index) => Expanded(
-              child: InkWell(
-                onTap: () => controller.handleOntap(index),
-                child: Container(
-                  // width: 90.w,
-                  padding: EdgeInsets.symmetric(vertical: 10),
-                  color: index == controller.currentIndex.value
-                      ? Color(0xffEEF3FF)
-                      : null,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        navItems.values.toList()[index],
-                        color: index == controller.currentIndex.value
-                            ? AcnooAppColors.kPrimary
-                            : AcnooAppColors.kParagraphColor,
-                      ),
-                      // RSizedBox.vertical(4),
-                      Gap(4),
-                      Text(
-                        navItems.keys.toList()[index],
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
+            children: List.generate(navItems.length, (index) {
+              final item = navItems.entries.toList()[index];
+              return Expanded(
+                child: Material(
+                  child: InkWell(
+                    onTap: () => controller.currentIndex(index),
+                    child: AspectRatio(
+                      aspectRatio: 83 / 72,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
                           color: index == controller.currentIndex.value
-                              ? AcnooAppColors.kPrimary
-                              : AcnooAppColors.kParagraphColor,
+                              ? AcnooAppColors.kbg
+                              : null,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              item.value,
+                              color: index == controller.currentIndex.value
+                                  ? AcnooAppColors.kPrimary
+                                  : AcnooAppColors.kParagraphColor,
+                            ),
+                            Gap(4),
+                            Text(
+                              item.key,
+                              style: Theme.of(context)
+                                  .bottomNavigationBarTheme
+                                  .unselectedLabelStyle
+                                  ?.copyWith(
+                                    color:
+                                        index == controller.currentIndex.value
+                                            ? AcnooAppColors.kPrimary
+                                            : AcnooAppColors.kParagraphColor,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 12,
+                                  ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-          )),
+              );
+            }),
+          ),
         ),
         body: IndexedStack(
           index: controller.currentIndex.value,
