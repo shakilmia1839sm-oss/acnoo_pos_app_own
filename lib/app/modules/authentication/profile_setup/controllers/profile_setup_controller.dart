@@ -14,6 +14,7 @@ class ProfileSetupController extends GetxController {
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  final imagePickerController = Get.put(AcnooImagePickerController());
   //--------Providers--------//
 
   //--------Get API Data---------//
@@ -25,8 +26,7 @@ class ProfileSetupController extends GetxController {
   }
   //--------Get API Data---------//
 
-  final imagePickerController = Get.put(AcnooImagePickerController());
-
+  //--------Profile Image Picker---------//
   Rx<File?> profileImage = Rx<File?>(null);
   Future<void> pickProfileImage(bool isCamera) async {
     final File? image = isCamera
@@ -38,6 +38,7 @@ class ProfileSetupController extends GetxController {
     }
     update();
   }
+  //--------Profile Image Picker---------//
 
   //------------Form Field Controllers------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -52,8 +53,9 @@ class ProfileSetupController extends GetxController {
   //------------Form Field Controllers------------//
 
   //Category List
-  List<businessCategory.BusinessCategory> categoryList = [];
-  int? selectedCategoryId;
+  RxList<businessCategory.BusinessCategory> categoryList =
+      <businessCategory.BusinessCategory>[].obs;
+  Rx<int?> selectedCategoryId = Rx<int?>(null);
 
   RxString selectedLanguage = RxString("");
   List<String> languages = [
@@ -77,7 +79,7 @@ class ProfileSetupController extends GetxController {
           Map<String, dynamic>? _result = await userInfoRepo.editProfile(
             token: bearer_token,
             // fullName: fullNameController.text,
-            businessCategoryID: selectedCategoryId!,
+            businessCategoryID: selectedCategoryId.value!,
             businessName: businessNameController.text,
             // phoneNumber: businessPhoneNumberController.text,
             // companyAddress: businessAddressController.text,
@@ -106,14 +108,12 @@ class ProfileSetupController extends GetxController {
   @override
   void onInit() async {
     selectedLanguage.value = languages[1];
-    print(_box.readData(storageKeys.profileUpdated));
 
     getAPIData().then((value) async {
-      categoryList = userInfoRepo.businessCategory;
       bearer_token = await _box.readData(storageKeys.bearerToken);
-      update();
+      categoryList(userInfoRepo.businessCategory);
     });
-    print(categoryList.length);
+
     super.onInit();
   }
 }

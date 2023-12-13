@@ -16,108 +16,110 @@ class ProfileSetupNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ProfileSetupController>(
+    print(Get.previousRoute);
+    return GetX<ProfileSetupController>(
       init: ProfileSetupController(),
       builder: (controller) {
         return Scaffold(
           appBar: AppBar(
-            leading: Get.previousRoute == '/splash' ? SizedBox() : null,
-            leadingWidth: Get.previousRoute == '/splash' ? 24 : null,
             title: Text('Setup Profile'),
           ),
           body: AcnooScaffoldContainer(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-              child: Form(
-                key: controller.formKey,
-                child: Column(
-                  children: [
-                    // Business Name
-                    TextFormField(
-                      controller: controller.businessNameController,
-                      keyboardType: TextInputType.name,
-                      textInputAction: TextInputAction.next,
-                      decoration: InputDecoration(
-                        labelText: 'Company & Business Name*',
-                        hintText: 'Enter  company & business name',
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Please enter company or business name";
-                        }
-                        return null;
-                      },
-                    ),
-                    const Gap(20),
+            child: controller.isLoading.value
+                ? Center(child: CircularProgressIndicator())
+                : SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 24),
+                    child: Form(
+                      key: controller.formKey,
+                      child: Column(
+                        children: [
+                          // Business Name
+                          TextFormField(
+                            controller: controller.businessNameController,
+                            keyboardType: TextInputType.name,
+                            textInputAction: TextInputAction.next,
+                            decoration: InputDecoration(
+                              labelText: 'Company & Business Name*',
+                              hintText: 'Enter  company & business name',
+                            ),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Please enter company or business name";
+                              }
+                              return null;
+                            },
+                          ),
+                          const Gap(20),
 
-                    // Business category
-                    DropdownButtonFormField2(
-                      decoration: InputDecoration(
-                        labelText: 'Business Category*',
-                        hintText: 'Select Category',
-                      ),
-                      // style: AcnooTextStyle.kSubtitleText
-                      //     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
-                      iconStyleData:
-                          IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                      dropdownStyleData: DropdownStyleData(
-                        maxHeight: 300.h,
-                      ),
-                      buttonStyleData: ButtonStyleData(width: 0),
-                      items: List.generate(
-                        controller.userInfoRepo.businessCategory.length,
-                        (index) {
-                          final businessCategory =
-                              controller.userInfoRepo.businessCategory[index];
-                          return DropdownMenuItem(
-                            child: Text(businessCategory.name ?? ''),
-                            value: businessCategory.id,
-                          );
-                        },
-                      ),
-                      value: controller.selectedCategoryId,
-                      onChanged: (value) {
-                        controller.selectedCategoryId = value;
-                        controller.update();
-                      },
-                      validator: (value) {
-                        if (value == null) {
-                          return 'Please select business category';
-                        }
-                        return null;
-                      },
-                    ),
-                    const Gap(20),
+                          // Business category
+                          DropdownButtonFormField2(
+                            decoration: InputDecoration(
+                              labelText: 'Business Category*',
+                              hintText: 'Select Category',
+                            ),
+                            // style: AcnooTextStyle.kSubtitleText
+                            //     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
+                            iconStyleData: IconStyleData(
+                                icon: Icon(UniconsLine.angle_down)),
+                            dropdownStyleData: DropdownStyleData(
+                              maxHeight: 300.h,
+                            ),
+                            buttonStyleData: ButtonStyleData(width: 0),
+                            items: List.generate(
+                              controller.categoryList.length,
+                              (index) {
+                                final businessCategory =
+                                    controller.categoryList[index];
+                                return DropdownMenuItem(
+                                  child: Text(businessCategory.name ?? ''),
+                                  value: businessCategory.id,
+                                );
+                              },
+                            ),
+                            value: controller.selectedCategoryId.value,
+                            onChanged: controller.selectedCategoryId,
+                            validator: (value) {
+                              if (value == null) {
+                                return 'Please select business category';
+                              }
+                              return null;
+                            },
+                          ),
+                          const Gap(20),
 
-                    // Opening Balance
-                    TextFormField(
-                      controller: controller.businessOpeningBalanceController,
-                      keyboardType: TextInputType.number,
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        labelText: 'Opening Balance',
-                        hintText: 'Enter balance',
-                      ),
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    ),
-                    const Gap(24),
+                          // Opening Balance
+                          TextFormField(
+                            controller:
+                                controller.businessOpeningBalanceController,
+                            keyboardType: TextInputType.number,
+                            textInputAction: TextInputAction.done,
+                            decoration: InputDecoration(
+                              labelText: 'Opening Balance',
+                              hintText: 'Enter balance',
+                            ),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly
+                            ],
+                          ),
+                          const Gap(24),
 
-                    // Action Button
-                    TextButton(
-                      onPressed: () {
-                        if (controller.formKey.currentState!.validate()) {
-                          controller.handleSubmit(
-                            loadingWidget: AcnooLoadingWidget(),
-                          );
-                        }
-                      },
-                      style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Continue'),
+                          // Action Button
+                          TextButton(
+                            onPressed: () {
+                              if (controller.formKey.currentState!.validate()) {
+                                controller.handleSubmit(
+                                  loadingWidget: AcnooLoadingWidget(),
+                                );
+                              }
+                            },
+                            style: AcnooButtonStyle.kPrimaryTextButton,
+                            child: Text('Continue'),
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
-              ),
-            ),
+                  ),
           ),
         );
       },
