@@ -16,12 +16,16 @@ class ProfileSetupNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(Get.previousRoute);
     return GetX<ProfileSetupController>(
       init: ProfileSetupController(),
       builder: (controller) {
         return Scaffold(
           appBar: AppBar(
+            leading: Get.arguments?['previousRoute'] == '/splash'
+                ? SizedBox()
+                : null,
+            leadingWidth:
+                Get.arguments?['previousRoute'] == '/splash' ? 24 : null,
             title: Text('Setup Profile'),
           ),
           body: AcnooScaffoldContainer(

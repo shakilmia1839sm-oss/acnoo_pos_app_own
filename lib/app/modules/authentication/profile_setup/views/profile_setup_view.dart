@@ -174,9 +174,9 @@ class ProfileSetupView extends StatelessWidget {
                             );
                           },
                         ),
-                        value: controller.selectedCategoryId,
+                        value: controller.selectedCategoryId.value,
                         onChanged: (value) {
-                          controller.selectedCategoryId = value;
+                          controller.selectedCategoryId(value);
                           controller.update();
                         },
                         validator: (value) {

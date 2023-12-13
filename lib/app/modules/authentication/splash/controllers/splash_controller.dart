@@ -56,15 +56,26 @@ class SplashController extends GetxController
         _box.readData<bool>(storageKeys.profileUpdated) ?? false;
     final bool loggedIn = await _isLoggedIn();
 
-    Get.offAllNamed(
-      _onboardComplete
-          ? (loggedIn
-              ? _profileUpdated
-                  ? '/home'
-                  : '/profile-setup'
-              : '/welcome')
-          : '/onboard',
-    );
+    String route;
+    Map<String, dynamic>? arguments;
+
+    if (_onboardComplete) {
+      if (loggedIn) {
+        if (_profileUpdated) {
+          route = '/home';
+        } else {
+          route = '/profile-setup';
+          // passing previousRoute to handle leadingWidget & leadingWidth on ProfileSetupNewView
+          arguments = {'previousRoute': '/splash'};
+        }
+      } else {
+        route = '/welcome';
+      }
+    } else {
+      route = '/onboard';
+    }
+
+    Get.offAllNamed(route, arguments: arguments);
   }
   //---------Splash Logic----------//
 
