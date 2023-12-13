@@ -37,8 +37,8 @@ class OwnerLoginView extends StatelessWidget {
                       validator: (value) => controller.formController.validator
                           .validateEmail(value),
                       decoration: InputDecoration(
-                        labelText: 'Email / Phone Number',
-                        hintText: 'Enter email/phone number',
+                        labelText: 'Email',
+                        hintText: 'Enter email address',
                       ),
                     ),
                     const Gap(20),
