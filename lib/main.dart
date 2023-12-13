@@ -12,8 +12,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
-  await Get.putAsync(() => AcnooLocalStorageService().init())
-      .then((value) => null);
+  await Get.putAsync(() => AcnooLocalStorageService().init());
 
   // final GetStorage box = GetStorage();
 
