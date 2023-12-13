@@ -172,7 +172,7 @@ class StockListView extends StatelessWidget {
                         RSizedBox.horizontal(8),
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.stockValue.value.toInt(),
+                            amount: controller.stockValue.value,
                             title: "Stock Value",
                             bgColor: Color(0xffD7FFEE),
                           ),
@@ -355,8 +355,9 @@ class StockListView extends StatelessWidget {
                                 padding: REdgeInsets.only(bottom: 16),
                                 child: StockCard(
                                   productName: productInfo.name ?? "",
-                                  stockValue: ((productInfo.salePrice ?? 0) *
-                                      (productInfo.quantity ?? 0)),
+                                  stockValue:
+                                      ((productInfo.purchasePrice ?? 0) *
+                                          (productInfo.quantity ?? 0)),
                                   category: productInfo.productCategory?.name,
                                   purchasePrice:
                                       (productInfo.purchasePrice ?? 0)

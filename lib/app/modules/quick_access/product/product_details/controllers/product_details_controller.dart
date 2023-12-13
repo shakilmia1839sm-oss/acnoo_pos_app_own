@@ -20,7 +20,7 @@ class ProductDetailsController extends GetxController {
     product = productsRepo.productList
         .firstWhere((element) => element.id == productID);
 
-    num stockValue = ((product.quantity ?? 0) * (product.salePrice ?? 0));
+    num stockValue = ((product.quantity ?? 0) * (product.purchasePrice ?? 0));
     demoProductDetails = {
       "Category": product.productCategory?.name,
       "Brand": product.brand?.name,

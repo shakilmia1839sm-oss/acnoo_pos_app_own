@@ -56,7 +56,8 @@ class StockListController extends GetxController {
       }
 
       if (product.quantity! > 0) {
-        productPrices.add((product.salePrice! * product.quantity!).toDouble());
+        productPrices
+            .add((product.purchasePrice! * product.quantity!).toDouble());
       }
     }
 
