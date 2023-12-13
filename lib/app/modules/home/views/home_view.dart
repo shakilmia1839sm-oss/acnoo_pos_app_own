@@ -1,7 +1,6 @@
 import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -14,7 +13,7 @@ import '../modules/reports/views/reports_view.dart';
 import '../../quick_access/sales/sales_list/views/sales_list_view.dart';
 import '../modules/user_settings/views/user_settings_view.dart';
 
-class HomeView extends GetView<HomeController> {
+class HomeView extends StatelessWidget {
   const HomeView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -25,8 +24,9 @@ class HomeView extends GetView<HomeController> {
       "Online Store": MdiIcons.storefrontOutline,
       "Profile": IconlyLight.profile,
     };
-    return Obx(
-      () => Scaffold(
+    return GetX<HomeController>(
+      init: HomeController(),
+      builder: (controller) => Scaffold(
         bottomNavigationBar: BottomAppBar(
           elevation: 1,
           child: Row(

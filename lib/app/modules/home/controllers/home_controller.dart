@@ -33,7 +33,7 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    fetchApiData();
+    fetchApiData().then((value) => update());
     super.onInit();
   }
 }
