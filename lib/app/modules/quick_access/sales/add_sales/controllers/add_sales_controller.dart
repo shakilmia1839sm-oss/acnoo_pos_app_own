@@ -745,8 +745,8 @@ class AddSalesController extends GetxController {
           vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
           vatAmount: vatAmount,
           grandTotal: grandTotal,
-          paidAmount: paidAmount,
-          dueAmount: dueAmount,
+          paidAmount: dueAmount < 0 ? grandTotal : paidAmount,
+          dueAmount: dueAmount < 0 ? 0 : dueAmount,
           paymentTypeID: selectedPaymentType!,
 
           //Loan Fields

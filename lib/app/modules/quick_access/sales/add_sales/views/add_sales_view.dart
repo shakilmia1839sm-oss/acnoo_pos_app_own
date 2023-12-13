@@ -1373,7 +1373,7 @@ class AddSalesView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField,
                                                     child: Text(
-                                                      "\$${controller.grandTotal}",
+                                                      "\$${controller.grandTotal.toStringAsFixed(2)}",
                                                       textAlign: TextAlign.end,
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
@@ -1417,7 +1417,8 @@ class AddSalesView extends StatelessWidget {
                                                                       .text =
                                                                   controller
                                                                       .paidAmount
-                                                                      .toString();
+                                                                      .toStringAsFixed(
+                                                                          2);
                                                             } else {
                                                               controller
                                                                   .paidAmount = 0;
@@ -1513,7 +1514,9 @@ class AddSalesView extends StatelessWidget {
                                               children: [
                                                 Expanded(
                                                   child: Text(
-                                                    'Balance Due',
+                                                    controller.dueAmount < 0
+                                                        ? 'Change Amount'
+                                                        : 'Due Amount',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -1523,7 +1526,7 @@ class AddSalesView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${controller.dueAmount.toStringAsFixed(2)}',
+                                                    '\$${(controller.dueAmount < 0 ? (num.parse(controller.receivedAmountController.text) - controller.grandTotal) : controller.dueAmount).toStringAsFixed(2)}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
