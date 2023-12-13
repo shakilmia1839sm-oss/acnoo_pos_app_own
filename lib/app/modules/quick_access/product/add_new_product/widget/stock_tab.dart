@@ -124,7 +124,7 @@ class StockTab extends StatelessWidget {
                             ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () async {
-                                controller.selectedUnit = null;
+                                // controller.selectedUnit = null;
                                 await Get.offNamed(
                                   '/unit-list',
                                   //Sending blank object to trigger !=null condition on CategoryListView
@@ -205,7 +205,7 @@ class StockTab extends StatelessWidget {
                             ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () async {
-                                controller.selectedWarehouse = null;
+                                // controller.selectedWarehouse = null;
                                 controller.update();
                                 await Get.offNamed(
                                   '/warehouse-list',

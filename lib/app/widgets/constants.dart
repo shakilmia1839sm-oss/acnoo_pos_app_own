@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as path;
+import 'package:unicons/unicons.dart';
 
 class AcnooAppColors {
   static const k01 = Color(0xff567DF4);
@@ -201,5 +204,66 @@ class AcnooUtils {
     }
 
     return null;
+  }
+}
+
+// Dropdown Decoration
+class AcnooDropdownStyle {
+  // Button Style
+  static final ButtonStyleData buttonStyle = ButtonStyleData(width: 0);
+
+  // Dropdown Style
+  static final DropdownStyleData dropdownStyle = DropdownStyleData(
+    maxHeight: 300,
+    decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
+  );
+
+  // Icon Style
+  static final IconStyleData iconStyle = IconStyleData(
+    icon: Icon(UniconsLine.angle_down),
+  );
+
+  // Menu Style
+  static final MenuItemStyleData menuItemStyle = MenuItemStyleData();
+
+  // Text Style
+  static final textStyle = AcnooTextStyle.kSubtitleText.copyWith(
+    fontSize: 16,
+    color: AcnooAppColors.k02,
+  );
+
+  //
+  static DropdownMenuItem<T> firstItem<T>(
+      {required String title,
+      required String actionTitle,
+      void Function()? onTap,
+      dynamic value,
+      bool enabled = false}) {
+    return DropdownMenuItem(
+      value: value,
+      enabled: enabled,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 16,
+              color: AcnooAppColors.k03,
+            ),
+          ),
+          Text.rich(
+            TextSpan(
+              text: actionTitle,
+              recognizer: TapGestureRecognizer()..onTap = onTap,
+            ),
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 14,
+              color: AcnooAppColors.kPrimary,
+            ),
+          )
+        ],
+      ),
+    );
   }
 }

@@ -75,7 +75,7 @@ import '../modules/quick_access/parties/parties_list/views/parties_list_view.dar
 import '../modules/quick_access/parties/party_details/bindings/party_details_binding.dart';
 import '../modules/quick_access/parties/party_details/views/party_details_view.dart';
 import '../modules/quick_access/product/add_new_product/bindings/add_new_product_binding.dart';
-import '../modules/quick_access/product/add_new_product/views/add_new_product_view.dart';
+import '../modules/quick_access/product/add_new_product/views/add_new_product_new_view.dart';
 import '../modules/quick_access/product/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
 import '../modules/quick_access/product/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/quick_access/product/add_product_variation/bindings/add_product_variation_binding.dart';
@@ -240,6 +240,9 @@ import '../modules/user_settings/terms_conditions/views/terms_conditions_view.da
 // Previous NewPasswordView
 // import '../modules/authentication/new_password/views/new_password_view.dart';
 
+// Previous AddNewProductView
+// import '../modules/quick_access/product/add_new_product/views/add_new_product_view.dart';
+
 part 'app_routes.dart';
 
 class AppPages {
@@ -370,7 +373,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.ADD_NEW_PRODUCT,
-      page: () => const AddNewProductView(),
+      page: () => const AddNewProductNewView(),
       binding: AddNewProductBinding(),
     ),
     GetPage(

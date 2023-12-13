@@ -32,8 +32,8 @@ class HomeController extends GetxController {
   void handleOntap(int value) => currentIndex.value = value;
 
   @override
-  void onInit() {
-    fetchApiData().then((value) => update());
+  void onInit() async {
+    await fetchApiData().then((value) => update());
     super.onInit();
   }
 }

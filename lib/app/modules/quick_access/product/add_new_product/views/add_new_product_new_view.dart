@@ -1,0 +1,634 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:expansion_widget/expansion_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:nested_scroll_view_plus/nested_scroll_view_plus.dart';
+
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../controllers/add_new_product_controller.dart';
+import '../widget/product_settings_drawer.dart';
+import '../widget/variation_tile.dart';
+
+class AddNewProductNewView extends StatelessWidget {
+  const AddNewProductNewView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<AddNewProductController>(
+      init: AddNewProductController(),
+      builder: (controller) {
+        return GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Scaffold(
+            key: controller.scaffoldKey,
+            appBar: AppBar(
+              title: Text(
+                controller.isEditMode ? 'Edit Product' : 'Add New Product',
+              ),
+              actions: [
+                // Add Product Image Buttton
+                Visibility(
+                  visible: controller.isEditMode
+                      ? controller.oldImages.isEmpty
+                      : controller.productImages.isEmpty,
+                  child: IconButton(
+                    onPressed: () => Get.dialog(
+                      AcnooImagePickerPopup(
+                        galleryImage: () async =>
+                            await controller.addProductImage(false),
+                        cameraImage: () async =>
+                            await controller.addProductImage(true),
+                      ),
+                      transitionDuration: Duration.zero,
+                      transitionCurve: Curves.linear,
+                    ),
+                    icon: Image.asset(
+                      'assets/images/acnoo_assets/camera.png',
+                      height: 24,
+                    ),
+                  ),
+                ),
+
+                // Settings Drawer Button
+                IconButton(
+                  onPressed: () =>
+                      controller.scaffoldKey.currentState?.openEndDrawer(),
+                  icon: Icon(
+                    IconlyLight.setting,
+                    size: 24,
+                  ),
+                )
+              ],
+            ),
+
+            //Settings Drawer
+            endDrawer: ProductSettingsDrawer(controller: controller),
+
+            // TODO: Remove this for production
+            floatingActionButton: FloatingActionButton(
+              onPressed: () {
+                print(controller.selectedBrand.value);
+              },
+            ),
+
+            body: AcnooScaffoldContainer(
+              child: controller.isLoading.value
+                  ? Center(child: CircularProgressIndicator())
+                  : Form(
+                      key: controller.formKey,
+                      child: NestedScrollViewPlus(
+                        physics: ClampingScrollPhysics(
+                            parent: NeverScrollableScrollPhysics()),
+                        headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                          // Product Images
+                          SliverToBoxAdapter(
+                            child: Visibility(
+                              visible: controller.isEditMode
+                                  ? controller.oldImages.isNotEmpty ||
+                                      controller.productImages.isNotEmpty
+                                  : controller.productImages.isNotEmpty,
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: SingleChildScrollView(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                                  reverse: true,
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    // crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      ...List.generate(
+                                          controller.isEditMode
+                                              ? (controller.oldImages.length +
+                                                  controller
+                                                      .productImages.length)
+                                              : controller.productImages.length,
+                                          (index) {
+                                        List images = [];
+                                        if (controller.isEditMode) {
+                                          images.addAll(controller.oldImages);
+                                          images
+                                              .addAll(controller.productImages);
+                                        } else {
+                                          images
+                                              .addAll(controller.productImages);
+                                        }
+                                        final image = images[index];
+
+                                        return Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 12),
+                                          child: Container(
+                                            height: 64,
+                                            width: 64,
+                                            alignment: Alignment.topRight,
+                                            decoration: BoxDecoration(
+                                              image: image.runtimeType == String
+                                                  ? DecorationImage(
+                                                      image: NetworkImage(
+                                                        controller.apiConf
+                                                                .imageBaseUrl +
+                                                            image,
+                                                      ),
+                                                      fit: BoxFit.cover,
+                                                    )
+                                                  : DecorationImage(
+                                                      fit: BoxFit.cover,
+                                                      image: FileImage(
+                                                          images[index]!),
+                                                    ),
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              border: Border.all(
+                                                  color: AcnooAppColors.kPrimary
+                                                      .withOpacity(0.10)),
+                                            ),
+                                            child: InkWell(
+                                              onTap: () => Get.dialog(
+                                                ShowRemoveAlert(
+                                                  msg:
+                                                      'Are you sure you want to delete this photo?',
+                                                  onCancel: () => Get.close(1),
+                                                  onYes: () {
+                                                    if (image.runtimeType ==
+                                                        String) {
+                                                      controller.oldImages
+                                                          .remove(image);
+                                                    } else {
+                                                      controller.productImages
+                                                          .remove(image);
+                                                    }
+
+                                                    controller.update();
+                                                    Get.close(1);
+                                                  },
+                                                ),
+                                              ),
+                                              child: Icon(
+                                                MdiIcons.closeCircleOutline,
+                                                color: AcnooAppColors.k06,
+                                                size: 20,
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      }),
+
+                                      //Add Image Button
+                                      InkWell(
+                                        onTap: () => Get.dialog(
+                                          AcnooImagePickerPopup(
+                                            galleryImage: () async =>
+                                                await controller
+                                                    .addProductImage(false),
+                                            cameraImage: () async =>
+                                                await controller
+                                                    .addProductImage(true),
+                                          ),
+                                        ),
+                                        child: Container(
+                                          height: 64,
+                                          width: 64,
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            border: Border.all(
+                                                color: AcnooAppColors.kPrimary),
+                                          ),
+                                          child: Icon(
+                                            Icons.add,
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          // Basic Product Info
+                          SliverPadding(
+                            padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+                            sliver: SliverList.list(
+                              children: [
+                                // Product Name
+                                TextFormField(
+                                  controller: controller.productNameController,
+                                  keyboardType: TextInputType.name,
+                                  decoration: InputDecoration(
+                                    labelText: 'Product name*',
+                                    hintText: 'Enter Product Name',
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please Enter ProductName";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const Gap(20),
+
+                                // Product Category
+                                ObxValue(
+                                  (selectedCategory) =>
+                                      DropdownButtonFormField2(
+                                    buttonStyleData:
+                                        AcnooDropdownStyle.buttonStyle,
+                                    iconStyleData: AcnooDropdownStyle.iconStyle,
+                                    dropdownStyleData:
+                                        AcnooDropdownStyle.dropdownStyle,
+                                    style: AcnooDropdownStyle.textStyle,
+                                    decoration: InputDecoration(
+                                      labelText: 'Product category*',
+                                    ),
+                                    hint: Text('Select Product Category'),
+                                    value: selectedCategory.value,
+                                    items: [
+                                      // First Item
+                                      AcnooDropdownStyle.firstItem(
+                                        title: 'Select Category',
+                                        actionTitle: '+ Add New',
+                                        value: null,
+                                        onTap: () async {
+                                          selectedCategory.value = null;
+                                          await Get.offNamed(
+                                            '/category-list',
+                                            //Sending blank object to trigger !=null condition on CategoryListView
+                                            arguments: {},
+                                          )?.then(
+                                            (value) => selectedCategory(value),
+                                          );
+                                        },
+                                      ),
+
+                                      // Category List
+                                      ...controller.categoryRepo.categories
+                                          .map(
+                                            (category) => DropdownMenuItem(
+                                              child: Text(category.name),
+                                              value: category.id,
+                                            ),
+                                          )
+                                          .toList()
+                                    ],
+                                    onChanged: (value) =>
+                                        selectedCategory(value),
+                                  ),
+                                  controller.selectedCategory,
+                                ),
+                                const Gap(20),
+
+                                // Article Code / Product Code / SKU Code
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Items Section']![
+                                          'Barcode scanning for items']!
+                                      .value,
+                                  child: Row(
+                                    children: [
+                                      // SKU Code Field
+                                      Expanded(
+                                        flex: 6,
+                                        child: TextFormField(
+                                          decoration: InputDecoration(
+                                            labelText: 'Article Code',
+                                            hintText: 'Enter article code',
+                                          ),
+                                        ),
+                                      ),
+                                      Gap(14),
+
+                                      // Scan Button
+                                      Expanded(
+                                        flex: 1,
+                                        child: InkResponse(
+                                          //TODO: Add Barcode scan
+                                          onTap: () => print('Scan Barcode'),
+                                          child: Container(
+                                            padding: const EdgeInsets.all(10),
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                  color: AcnooAppColors
+                                                      .kTextFiledBorder),
+                                              borderRadius:
+                                                  BorderRadius.circular(4),
+                                            ),
+                                            child: Icon(
+                                              MdiIcons.barcodeScan,
+                                              size: 24,
+                                              color: AcnooAppColors.kPrimary,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ).marginOnly(bottom: 20),
+                                ),
+
+                                // Product Type
+                                ObxValue(
+                                  (selectedProductType) =>
+                                      DropdownButtonFormField2(
+                                    buttonStyleData:
+                                        AcnooDropdownStyle.buttonStyle,
+                                    iconStyleData: AcnooDropdownStyle.iconStyle,
+                                    dropdownStyleData:
+                                        AcnooDropdownStyle.dropdownStyle,
+                                    menuItemStyleData:
+                                        AcnooDropdownStyle.menuItemStyle,
+                                    style: AcnooDropdownStyle.textStyle,
+                                    decoration: InputDecoration(
+                                      labelText: 'Product type',
+                                    ),
+                                    value: selectedProductType.value,
+                                    items: [
+                                      DropdownMenuItem(
+                                        child: Text('Standard'),
+                                        value: 'Standard',
+                                      ),
+                                      DropdownMenuItem(
+                                        child: Text('Variation'),
+                                        value: 'Variation',
+                                      )
+                                    ],
+                                    onChanged: selectedProductType,
+                                  ),
+                                  controller.selectedProductType,
+                                ),
+                                const Gap(16),
+                              ],
+                            ),
+                          ),
+
+                          // Product Variations
+                          SliverToBoxAdapter(
+                            child: ExpansionWidget(
+                              titleBuilder: (animationValue, easeInValue,
+                                      isExpanded, toggleFunction) =>
+                                  Material(
+                                child: InkWell(
+                                  onTap: () => toggleFunction(animated: true),
+                                  child: Container(
+                                    padding: const EdgeInsets.only(left: 20),
+                                    decoration: BoxDecoration(
+                                      color: AcnooAppColors.kPrimary
+                                          .withOpacity(0.15),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Image.asset(
+                                              'assets/images/acnoo_assets/premium_crown.png',
+                                              height: 16,
+                                            ),
+                                            const Gap(6),
+                                            Text(
+                                              'Product Variation Wise Stock',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                                color: AcnooAppColors.kPrimary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        // TODO:Fix Variation later
+                                        IconButton(
+                                          onPressed: () {},
+                                          icon: Icon(
+                                            Icons.add_circle_outline_outlined,
+                                          ),
+                                          visualDensity: VisualDensity(
+                                              horizontal: -4, vertical: -4),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              // TODO:Fix Variation later
+                              content: ListView.builder(
+                                shrinkWrap: true,
+                                primary: false,
+                                addAutomaticKeepAlives: false,
+                                itemCount: 5,
+                                itemBuilder: (context, index) =>
+                                    CustomVariationTile(),
+                              ),
+                            ),
+                          ),
+
+                          // Other Product Info
+                          SliverPadding(
+                            padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+                            sliver: SliverList.list(
+                              children: [
+                                // TODO:Fix These dropdown latere
+                                // Brand & Model
+                                Visibility(
+                                  visible: controller
+                                          .drawerSettings['Items Variation']![
+                                              'Model']!
+                                          .value ||
+                                      controller
+                                          .drawerSettings['Items Section']![
+                                              'Brand']!
+                                          .value,
+                                  child: Row(
+                                    children: [
+                                      // Brand Dropdown
+                                      Visibility(
+                                        visible: controller
+                                            .drawerSettings['Items Section']![
+                                                'Brand']!
+                                            .value,
+                                        child: Expanded(
+                                          child: ObxValue(
+                                            (selectedBrand) =>
+                                                DropdownButtonFormField2(
+                                              buttonStyleData:
+                                                  AcnooDropdownStyle
+                                                      .buttonStyle,
+                                              iconStyleData:
+                                                  AcnooDropdownStyle.iconStyle,
+                                              dropdownStyleData:
+                                                  AcnooDropdownStyle
+                                                      .dropdownStyle,
+                                              style:
+                                                  AcnooDropdownStyle.textStyle,
+                                              decoration: InputDecoration(
+                                                labelText: 'Brand',
+                                              ),
+                                              hint: Text('Select Brand'),
+                                              isExpanded: true,
+                                              value: selectedBrand.value,
+                                              items: [
+                                                // First Item
+                                                AcnooDropdownStyle.firstItem(
+                                                  title: controller
+                                                          .drawerSettings[
+                                                              'Items Variation']![
+                                                              'Model']!
+                                                          .value
+                                                      ? '#'
+                                                      : 'Select Brand',
+                                                  actionTitle: '+Add New',
+                                                  onTap: () async {
+                                                    controller.selectedBrand
+                                                        .value = null;
+                                                    controller
+                                                        .selectedBrandModel
+                                                        .value = null;
+
+                                                    await Get.offNamed(
+                                                      '/brand-list',
+                                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                                      arguments: {},
+                                                    )?.then(
+                                                      (value) =>
+                                                          selectedBrand(value),
+                                                    );
+                                                  },
+                                                ),
+
+                                                // Brand List
+                                                ...controller.brandRepo.brands
+                                                    .map(
+                                                      (brand) =>
+                                                          DropdownMenuItem(
+                                                        child: Text(
+                                                            brand.name ?? ''),
+                                                        value: brand.id,
+                                                        onTap: () {
+                                                          controller.getModels(
+                                                            brand.id ?? 0,
+                                                          );
+                                                        },
+                                                      ),
+                                                    )
+                                                    .toList()
+                                              ],
+                                              onChanged: (value) =>
+                                                  selectedBrand(value),
+                                            ),
+                                            controller.selectedBrand,
+                                          ),
+                                        ),
+                                      ),
+
+                                      // Middle Gap
+                                      Visibility(
+                                        visible: controller
+                                                .drawerSettings[
+                                                    'Items Variation']![
+                                                    'Model']!
+                                                .value &&
+                                            controller
+                                                .drawerSettings[
+                                                    'Items Section']!['Brand']!
+                                                .value,
+                                        child: const Gap(16),
+                                      ),
+
+                                      // Model Dropdown
+                                      Visibility(
+                                        visible: controller
+                                            .drawerSettings['Items Variation']![
+                                                'Model']!
+                                            .value,
+                                        child: Expanded(
+                                          child: ObxValue(
+                                            (selectedModel) =>
+                                                DropdownButtonFormField2(
+                                              buttonStyleData:
+                                                  AcnooDropdownStyle
+                                                      .buttonStyle,
+                                              iconStyleData:
+                                                  AcnooDropdownStyle.iconStyle,
+                                              dropdownStyleData:
+                                                  AcnooDropdownStyle
+                                                      .dropdownStyle,
+                                              style:
+                                                  AcnooDropdownStyle.textStyle,
+                                              decoration: InputDecoration(
+                                                labelText: 'Model',
+                                              ),
+                                              hint: Text('Select Model'),
+                                              items: [
+                                                // First Item
+                                                AcnooDropdownStyle.firstItem(
+                                                  title: controller
+                                                          .drawerSettings[
+                                                              'Items Section']![
+                                                              'Brand']!
+                                                          .value
+                                                      ? '#'
+                                                      : 'Select Model',
+                                                  actionTitle: '+Add New',
+                                                  onTap: () async {
+                                                    controller
+                                                        .selectedBrandModel
+                                                        .value = null;
+                                                    await Get.offNamed(
+                                                      '/product-brand-model-list',
+                                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                                      arguments: {},
+                                                    )?.then(
+                                                      (value) =>
+                                                          selectedModel(value),
+                                                    );
+                                                  },
+                                                ),
+
+                                                // Brand Model List
+                                                ...controller.brandModel
+                                                    .map(
+                                                      (brandModel) =>
+                                                          DropdownMenuItem(
+                                                        child: Text(
+                                                            brandModel.name ??
+                                                                ''),
+                                                        value: brandModel.id,
+                                                      ),
+                                                    )
+                                                    .toList()
+                                              ],
+                                              onChanged: (value) =>
+                                                  selectedModel(value),
+                                            ),
+                                            controller.selectedBrandModel,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                Text('data')
+                              ],
+                            ),
+                          ),
+                        ],
+                        body: SizedBox(),
+                      ),
+                    ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

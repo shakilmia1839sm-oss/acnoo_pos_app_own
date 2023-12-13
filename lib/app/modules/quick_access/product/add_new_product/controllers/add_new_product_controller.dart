@@ -61,9 +61,9 @@ class AddNewProductController extends GetxController
 
         //Basic Product Info
         productNameController.text = editProductValue?.name ?? '';
-        selectedCategory = editProductValue?.productCategoryId;
+        selectedCategory(editProductValue?.productCategoryId);
         articleCodeController.text = editProductValue?.skuCode ?? '';
-        selectedBrand = editProductValue?.brandId;
+        selectedBrand(editProductValue?.brandId);
 
         if (editProductValue?.image != null) {
           for (var image in editProductValue!.image!) {
@@ -78,9 +78,9 @@ class AddNewProductController extends GetxController
         lowStockController.text =
             editProductValue?.lowQuantity.toString() ?? '';
         serialNumbers = editProductValue?.serialNo ?? [];
-        selectedUnit = editProductValue?.unitId;
+        selectedUnit(editProductValue?.unitId);
 
-        selectedWarehouse = editProductValue?.warehouseId;
+        selectedWarehouse(editProductValue?.warehouseId);
 
         //Product Pricing Info
         purchasePriceController.text =
@@ -241,11 +241,13 @@ class AddNewProductController extends GetxController
   final TextEditingController variationQtyController = TextEditingController();
 
   //-----------Selected Options-----------//
-  int? selectedCategory;
-  int? selectedBrand;
-  int? selectedBrandModel;
-  int? selectedUnit;
-  int? selectedWarehouse;
+  Rx<int?> selectedCategory = Rx<int?>(null);
+  Rx<int?> selectedBrand = Rx<int?>(null);
+  Rx<int?> selectedBrandModel = Rx<int?>(null);
+  Rx<int?> selectedUnit = Rx<int?>(null);
+  Rx<int?> selectedWarehouse = Rx<int?>(null);
+  Rx<String?> selectedProductType = Rx<String?>('Standard');
+
   String? selectedWarranty;
   List<String> serialNumbers = <String>[];
   RxList<brand.Model> brandModel = <brand.Model>[].obs;
@@ -254,7 +256,7 @@ class AddNewProductController extends GetxController
 
   getModels(int id) {
     print(id);
-    selectedBrandModel = null;
+    selectedBrandModel(null);
     brandRepo.brands.forEach((element) {
       print(element.models?.length);
       if (element.id == id) {
@@ -291,11 +293,11 @@ class AddNewProductController extends GetxController
       asyncFunction: () async {
         Map<String, dynamic>? result = await productRepo.addProduct(
           productName: productNameController.text,
-          productCategoryID: selectedCategory!.toString(),
-          brandID: selectedBrand?.toString(),
+          productCategoryID: selectedCategory.value!.toString(),
+          brandID: selectedBrand.value?.toString(),
           pModelID: modelNameController.text,
-          unitID: selectedUnit?.toString(),
-          warehouseID: selectedWarehouse?.toString(),
+          unitID: selectedUnit.value?.toString(),
+          warehouseID: selectedWarehouse.value?.toString(),
           serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
           skuCode: articleCodeController.text,
           quantity: productQtyController.text,
@@ -346,11 +348,11 @@ class AddNewProductController extends GetxController
         Map<String, dynamic>? result = await productRepo.editProduct(
           productID: editProductValue!.id!,
           productName: productNameController.text,
-          productCategoryID: selectedCategory!.toString(),
-          brandID: selectedBrand?.toString(),
+          productCategoryID: selectedCategory.value!.toString(),
+          brandID: selectedBrand.value?.toString(),
           pModelID: modelNameController.text,
-          unitID: selectedUnit?.toString(),
-          warehouseID: selectedWarehouse?.toString(),
+          unitID: selectedUnit.value?.toString(),
+          warehouseID: selectedWarehouse.value?.toString(),
           serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
           skuCode: articleCodeController.text,
           quantity: productQtyController.text,
