@@ -668,9 +668,7 @@ class AddNewProductView extends StatelessWidget {
                                                     recognizer:
                                                         TapGestureRecognizer()
                                                           ..onTap = () async {
-                                                            controller
-                                                                    .selectedCategory =
-                                                                null;
+
                                                             controller.update();
                                                             await Get.offNamed(
                                                               '/category-list',
@@ -971,9 +969,7 @@ class AddNewProductView extends StatelessWidget {
                                                             TapGestureRecognizer()
                                                               ..onTap =
                                                                   () async {
-                                                                controller
-                                                                        .selectedBrand =
-                                                                    null;
+
                                                                 controller
                                                                     .update();
                                                                 await Get
@@ -1110,9 +1106,6 @@ class AddNewProductView extends StatelessWidget {
                                                             TapGestureRecognizer()
                                                               ..onTap =
                                                                   () async {
-                                                                controller
-                                                                        .selectedBrand =
-                                                                    null;
                                                                 controller
                                                                     .update();
                                                                 await Get
