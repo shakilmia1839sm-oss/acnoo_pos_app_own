@@ -1,9 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
-import 'package:electronics_pos/app/data/products/products/products_model.dart';
-import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
-import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -13,6 +9,10 @@ import 'package:electronics_pos/app/data/products/products/products_repo.dart';
 import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 
+import '../../../../../data/products/colors/colors_repo.dart';
+import '../../../../../data/products/products/products_model.dart';
+import '../../../../../data/products/sizes/sizes_repo.dart';
+import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/products/brands/brands_model.dart' as brand;
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
@@ -27,6 +27,11 @@ class AddNewProductController extends GetxController
     dataList.add(CustomVariation(quantity: 0, colorID: 0, sizeID: 0));
     update();
   }
+
+  Rx<String?> selectedPurchasePrice = Rx<String?>(null);
+  Rx<String?> selectedSalesPrice = Rx<String?>(null);
+  Rx<String?> selectedDiscountType = Rx<String?>(null);
+  Rx<String?> selectedWholesalePrice = Rx<String?>(null);
 
   List<int> variationIndex = [];
   var variationList = 1.obs;
@@ -169,6 +174,7 @@ class AddNewProductController extends GetxController
       "Low Stock QTY": false.obs,
       "Expire Date": false.obs,
       "Manufacture": false.obs,
+      "Manufacturing Date": false.obs,
     },
     'Items Variation': {
       "Variation": false.obs,
@@ -230,6 +236,8 @@ class AddNewProductController extends GetxController
   final TextEditingController serialNumberController = TextEditingController();
   final TextEditingController expireDateController = TextEditingController();
   final TextEditingController manufactureController = TextEditingController();
+  final TextEditingController manufacturingDateController =
+      TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController purchasePriceController = TextEditingController();
   final TextEditingController salesPriceController = TextEditingController();
@@ -247,11 +255,10 @@ class AddNewProductController extends GetxController
   Rx<int?> selectedUnit = Rx<int?>(null);
   Rx<int?> selectedWarehouse = Rx<int?>(null);
   Rx<String?> selectedProductType = Rx<String?>('Standard');
+  Rx<int?> selectedWarranty = Rx<int?>(null);
 
-  String? selectedWarranty;
   List<String> serialNumbers = <String>[];
   RxList<brand.Model> brandModel = <brand.Model>[].obs;
-  String? selectedDiscountType;
   RxList<CustomVariation> variations = <CustomVariation>[].obs;
 
   getModels(int id) {
@@ -307,9 +314,9 @@ class AddNewProductController extends GetxController
           salePrice: salesPriceController.text,
           dealerPrice: dealerPriceController.text,
           wholesalePrice: wholeSalePriceController.text,
-          discountType: selectedDiscountType,
+          discountType: selectedDiscountType.value,
           discount: discountSalesPriceController.text,
-          warranty: selectedWarranty,
+          // warranty: selectedWarranty,
           manufacturer: manufactureController.text,
           capacity: productCapacityController.text,
           variations: dataList,
@@ -362,9 +369,9 @@ class AddNewProductController extends GetxController
           salePrice: salesPriceController.text,
           dealerPrice: dealerPriceController.text,
           wholesalePrice: wholeSalePriceController.text,
-          discountType: selectedDiscountType,
+          discountType: selectedDiscountType.value,
           discount: discountSalesPriceController.text,
-          warranty: selectedWarranty,
+          // warranty: selectedWarranty,
           manufacturer: manufactureController.text,
           capacity: productCapacityController.text,
           variations: dataList,
