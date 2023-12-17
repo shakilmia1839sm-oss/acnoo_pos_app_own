@@ -1,3 +1,4 @@
+/*
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:feather_icons/feather_icons.dart';
@@ -18,7 +19,9 @@ import '../widget/variation_tile.dart';
 import '../widget/pricing_tab.dart';
 import '../widget/product_settings_drawer.dart';
 import '../widget/stock_tab.dart';
+*/
 
+/*
 class AddNewProductView extends StatelessWidget {
   const AddNewProductView({Key? key}) : super(key: key);
 
@@ -668,7 +671,9 @@ class AddNewProductView extends StatelessWidget {
                                                     recognizer:
                                                         TapGestureRecognizer()
                                                           ..onTap = () async {
-
+                                                            controller
+                                                                .selectedCategory
+                                                                .value = null;
                                                             controller.update();
                                                             await Get.offNamed(
                                                               '/category-list',
@@ -833,7 +838,8 @@ class AddNewProductView extends StatelessWidget {
                                             IconButton(
                                               // TODO:Add Variation Add Action @devprinxe
                                               onPressed: () {
-                                                controller.variationList.value++;
+                                                controller
+                                                    .variationList.value++;
                                                 controller.update();
                                               },
                                               icon: Icon(
@@ -874,7 +880,8 @@ class AddNewProductView extends StatelessWidget {
                                                 visible: index != 0,
                                                 child: InkWell(
                                                   onTap: () {
-                                                    controller.variationList.value--;
+                                                    controller
+                                                        .variationList.value--;
                                                     controller.update();
                                                   },
                                                   child: Icon(
@@ -969,7 +976,9 @@ class AddNewProductView extends StatelessWidget {
                                                             TapGestureRecognizer()
                                                               ..onTap =
                                                                   () async {
-
+                                                                controller
+                                                                    .selectedBrand
+                                                                    .value = null;
                                                                 controller
                                                                     .update();
                                                                 await Get
@@ -1106,6 +1115,9 @@ class AddNewProductView extends StatelessWidget {
                                                             TapGestureRecognizer()
                                                               ..onTap =
                                                                   () async {
+                                                                controller
+                                                                    .selectedBrand
+                                                                    .value = null;
                                                                 controller
                                                                     .update();
                                                                 await Get
@@ -1418,4 +1430,4 @@ class AddNewProductView extends StatelessWidget {
       ),
     );
   }
-}
+} */
