@@ -1,14 +1,13 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/services.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/theme/add_serial_no.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/add_new_product_controller.dart';
 
 class StockTab extends StatelessWidget {
@@ -18,326 +17,312 @@ class StockTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        //Quantity
-        Visibility(
-          visible: controller.drawerSettings['Items Stock']!['Quantity']!.value,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: controller.productQtyController,
-                keyboardType: TextInputType.number,
-                enabled: !controller.isEditMode,
-                decoration: InputDecoration(
-                  labelText: 'Quantity*',
-                  hintText: 'Enter Quantity',
-                  suffixIcon: Visibility(
-                    visible: controller
-                        .drawerSettings['Items Stock']!['Serial No']!.value,
-                    child: IconButton(
-                      onPressed: () => Get.dialog(
-                        QtySerialPopup(
-                          productName: controller.productNameController.text,
-                          serialNumbers: controller.serialNumbers,
-                          maxLimit: int.parse(
-                                  controller.productQtyController.text.isEmpty
-                                      ? '0'
-                                      : controller.productQtyController.text) +
-                              int.parse(
-                                  controller.freeQtyController.text.isEmpty
-                                      ? '0'
-                                      : controller.freeQtyController.text),
-                        ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      child: Column(
+        children: [
+          // Product Quantity Field
+          Visibility(
+            visible:
+                controller.drawerSettings['Items Stock']!['Quantity']!.value,
+            child: TextFormField(
+              controller: controller.productQtyController,
+              keyboardType: TextInputType.number,
+              enabled: !controller.isEditMode,
+              decoration: InputDecoration(
+                labelText: 'Quantity*',
+                hintText: 'Enter Quantity',
+
+                // Add Serial No.
+                suffixIcon: Visibility(
+                  visible: controller
+                      .drawerSettings['Items Stock']!['Serial No']!.value,
+                  child: IconButton(
+                    onPressed: () => Get.dialog(
+                      QtySerialPopup(
+                        productName: controller.productNameController.text,
+                        serialNumbers: controller.serialNumbers,
+                        maxLimit: int.parse(
+                                controller.productQtyController.text.isEmpty
+                                    ? '0'
+                                    : controller.productQtyController.text) +
+                            int.parse(controller.freeQtyController.text.isEmpty
+                                ? '0'
+                                : controller.freeQtyController.text),
                       ),
-                      icon: Icon(FeatherIcons.list),
                     ),
+                    icon: Icon(FeatherIcons.list),
                   ),
                 ),
               ),
-              RSizedBox(height: 20),
-            ],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+              ],
+            ).marginOnly(bottom: 20),
           ),
-        ),
 
-        //Free Quantity
-        Visibility(
-          visible: controller
-              .drawerSettings['Items Stock']!['Free Items Qty']!.value,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: controller.freeQtyController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: 'Free Quantity',
-                  hintText: 'Enter Free Quantity',
-                ),
+          // Product Free Quantity
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Stock']!['Free Items Qty']!.value,
+            child: TextFormField(
+              controller: controller.freeQtyController,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                labelText: 'Free Quantity',
+                hintText: 'Enter Free Quantity',
               ),
-              RSizedBox(height: 20),
-            ],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+              ],
+            ).marginOnly(bottom: 20),
           ),
-        ),
 
-        //Product Units
-        Visibility(
-          visible:
-              controller.drawerSettings['Items Stock']!['Product Units']!.value,
-          child: Column(
-            children: [
-              DropdownButtonFormField2(
-                hint: Text('Select Unit'),
+          // Product Unit
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Stock']!['Product Units']!.value,
+            child: ObxValue(
+              (selectedUnit) => DropdownButtonFormField2(
+                buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                iconStyleData: AcnooDropdownStyle.iconStyle,
+                dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                style: AcnooDropdownStyle.textStyle,
                 decoration: InputDecoration(
                   labelText: 'Product Units',
                 ),
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-                iconStyleData:
-                    IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                dropdownStyleData: DropdownStyleData(
-                  width: 366.w,
-                  maxHeight: 300.h,
-                  decoration:
-                      BoxDecoration(borderRadius: BorderRadius.circular(6)),
-                ),
+                hint: Text('Select Unit'),
+                isExpanded: true,
+                value: selectedUnit.value,
                 items: [
-                  //First Item
-                  DropdownMenuItem(
-                    enabled: false,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Select Unit',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.spMax,
-                            color: AcnooAppColors.k03,
-                          ),
-                        ),
-                        Text.rich(
-                          TextSpan(
-                            text: '+ Add New',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax,
-                              color: AcnooAppColors.kPrimary,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () async {
-                                // controller.selectedUnit = null;
-                                await Get.offNamed(
-                                  '/unit-list',
-                                  //Sending blank object to trigger !=null condition on CategoryListView
-                                  arguments: {},
-                                )?.then(
-                                  (value) {
-                                    controller.selectedUnit = value;
-                                    controller.update();
-                                  },
-                                );
-                              },
-                          ),
-                        )
-                      ],
-                    ),
+                  // First Item
+                  AcnooDropdownStyle.firstItem(
+                    title: 'Select Unit',
+                    actionTitle: '+Add New',
+                    onTap: () async {
+                      controller.selectedUnit.value = null;
+
+                      await Get.offNamed(
+                        '/unit-list',
+                        //Sending blank object to trigger !=null condition on UnitListView
+                        arguments: {},
+                      )?.then(
+                        (value) => selectedUnit(value),
+                      );
+                    },
                   ),
-                  //Unit List
-                  ...controller.unitRepo.units.map(
-                    (unit) => DropdownMenuItem(
-                      child: Text(unit.name),
-                      value: unit.id,
-                    ),
-                  ),
+
+                  // Unit List
+                  ...controller.unitRepo.units
+                      .map(
+                        (unit) => DropdownMenuItem(
+                            child: Text(unit.name), value: unit.id),
+                      )
+                      .toList()
                 ],
-                value: controller.selectedUnit,
-                onChanged: (value) {
-                  print(value);
-                  controller.selectedUnit = value;
-                  controller.update();
-                },
-              ),
-              RSizedBox(height: 20),
-            ],
-          ),
-        ),
-
-        //Warehouse
-        Visibility(
-          visible:
-              controller.drawerSettings['Items Stock']!['Warehouse']!.value,
-          child: Column(
-            children: [
-              DropdownButtonFormField2(
-                hint: Text('Select Warehouse'),
-                decoration: InputDecoration(labelText: 'Warehouse'),
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 16.sp,
-                  color: AcnooAppColors.k02,
-                ),
-                iconStyleData:
-                    IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                dropdownStyleData: DropdownStyleData(
-                  width: 366.w,
-                  maxHeight: 300.h,
-                  decoration:
-                      BoxDecoration(borderRadius: BorderRadius.circular(6)),
-                ),
-                items: [
-                  //First Item
-                  DropdownMenuItem(
-                    enabled: false,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Select Warehouse',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 14.spMax,
-                            color: AcnooAppColors.k03,
-                          ),
-                        ),
-                        Text.rich(
-                          TextSpan(
-                            text: '+ Add New',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax,
-                              color: AcnooAppColors.kPrimary,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () async {
-                                // controller.selectedWarehouse = null;
-                                controller.update();
-                                await Get.offNamed(
-                                  '/warehouse-list',
-                                  //Sending blank object to trigger !=null condition on CategoryListView
-                                  arguments: {},
-                                )?.then(
-                                  (value) {
-                                    controller.selectedWarehouse = value;
-                                    controller.update();
-                                  },
-                                );
-                              },
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-
-                  //Brand List
-                  ...List.generate(
-                    controller.warehouseRepo.warehouseList.length,
-                    (index) => DropdownMenuItem(
-                      child: Text(
-                          controller.warehouseRepo.warehouseList[index].name),
-                      value: controller.warehouseRepo.warehouseList[index].id,
-                    ),
-                  )
-                ],
-                value: controller.selectedWarehouse ?? null,
-                onChanged: (value) {
-                  controller.selectedWarehouse = value;
-                  controller.update();
-                },
-              ),
-              RSizedBox(height: 20),
-            ],
-          ),
-        ),
-
-        //Low Stock Qty & Expire Date
-        Visibility(
-          visible: controller
-                  .drawerSettings['Items Stock']!['Low Stock QTY']!.value ||
-              controller.drawerSettings['Items Stock']!['Expire Date']!.value,
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  //Low Stock Qty
-                  Visibility(
-                    visible: controller
-                        .drawerSettings['Items Stock']!['Low Stock QTY']!.value,
-                    child: Expanded(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              controller: controller.lowStockController,
-                              keyboardType: TextInputType.number,
-                              decoration: InputDecoration(
-                                labelText: 'Low Stock Qty',
-                                hintText: 'Enter Qty',
-                              ),
-                            ),
-                          ),
-                          RSizedBox(width: 16),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Visibility(
-                    visible: controller
-                        .drawerSettings['Items Stock']!['Expire Date']!.value,
-                    child: Expanded(
-                      child: TextFormField(
-                        controller: controller.expireDateController,
-                        readOnly: true,
-                        decoration: InputDecoration(
-                          labelText: 'Expire Date',
-                          hintText: 'Select Date',
-                          // suffixIcon: Icon(IconlyLight.calendar),
-                        ),
-                        onTap: () => showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime(2023),
-                          lastDate: DateTime(2024),
-                        ).then(
-                          (value) => controller.expireDateController.text =
-                              DateFormat('dd MMM yyyy').format(value!),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              RSizedBox(height: 20),
-            ],
-          ),
-        ),
-
-        //Manufacturer
-        Visibility(
-          visible:
-              controller.drawerSettings['Items Stock']!['Manufacture']!.value,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: controller.manufactureController,
-                decoration: InputDecoration(
-                  labelText: 'Manufacturer',
-                  hintText: 'Enter manufacture',
-                ),
-              ),
-              RSizedBox(height: 20),
-            ],
-          ),
-        ),
-
-        //Description
-        Visibility(
-          visible:
-              controller.drawerSettings['Items Section']!['Description']!.value,
-          child: TextFormField(
-            maxLines: 3,
-            decoration: InputDecoration(
-              labelText: 'Description',
-              hintText: 'Enter description',
+                onChanged: (value) => controller.selectedUnit(value),
+              ).marginOnly(bottom: 20),
+              controller.selectedUnit,
             ),
           ),
-        )
-      ],
+
+          // Warehouse Dropdown
+          Visibility(
+            visible:
+                controller.drawerSettings['Items Stock']!['Warehouse']!.value,
+            child: ObxValue(
+              (selectedWarehourse) => DropdownButtonFormField2(
+                buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                iconStyleData: AcnooDropdownStyle.iconStyle,
+                dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                style: AcnooDropdownStyle.textStyle,
+                decoration: InputDecoration(
+                  labelText: 'Warehouse',
+                ),
+                hint: Text('Select Warehouse'),
+                isExpanded: true,
+                value: selectedWarehourse.value,
+                items: [
+                  // First Item
+                  AcnooDropdownStyle.firstItem(
+                    title: 'Select Warehouse',
+                    actionTitle: '+Add New',
+                    onTap: () async {
+                      controller.selectedUnit.value = null;
+
+                      await Get.offNamed(
+                        '/warehouse-list',
+                        //Sending blank object to trigger !=null condition on BrandListView
+                        arguments: {},
+                      )?.then(
+                        (value) => selectedWarehourse(value),
+                      );
+                    },
+                  ),
+
+                  // Warehouse List
+                  ...controller.warehouseRepo.warehouseList
+                      .map(
+                        (warehouse) => DropdownMenuItem(
+                            child: Text(warehouse.name), value: warehouse.id),
+                      )
+                      .toList()
+                ],
+                onChanged: (value) => controller.selectedWarehouse(value),
+              ).marginOnly(bottom: 20),
+              controller.selectedWarehouse,
+            ),
+          ),
+
+          // Low Stock QTY & Expiry Date
+          Visibility(
+            visible: controller
+                    .drawerSettings['Items Stock']!['Low Stock QTY']!.value ||
+                controller.drawerSettings['Items Stock']!['Expire Date']!.value,
+            child: Row(
+              children: [
+                // Low Stock Quantity
+                Visibility(
+                  visible: controller
+                      .drawerSettings['Items Stock']!['Low Stock QTY']!.value,
+                  child: Expanded(
+                    child: TextFormField(
+                      controller: controller.lowStockController,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: 'Low Stock Qty',
+                        hintText: 'Enter Qty',
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                    ),
+                  ),
+                ),
+
+                // Middle Gap
+                Visibility(
+                  visible: controller
+                          .drawerSettings['Items Stock']!['Low Stock QTY']!
+                          .value &&
+                      controller
+                          .drawerSettings['Items Stock']!['Expire Date']!.value,
+                  child: const Gap(16),
+                ),
+
+                // Expiry Date
+                Visibility(
+                  visible: controller
+                      .drawerSettings['Items Stock']!['Expire Date']!.value,
+                  child: Expanded(
+                    child: TextFormField(
+                      readOnly: true,
+                      controller: controller.expireDateController,
+                      decoration: InputDecoration(
+                        labelText: 'Expire Date',
+                        hintText: 'Select Date',
+                        // suffixIcon: Icon(IconlyLight.calendar),
+                      ),
+                      onTap: () async => await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now().subtract(Duration(days: 365)),
+                        lastDate: DateTime(2030),
+                      ).then(
+                        (value) => value != null
+                            ? controller.expireDateController.text =
+                                DateFormat('dd/MM/yyyy').format(value)
+                            : null,
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ).marginOnly(bottom: 20),
+          ),
+
+          // Manufacturer & Manufacturing Date
+          Visibility(
+            visible: controller
+                    .drawerSettings['Items Stock']!['Manufacture']!.value ||
+                controller.drawerSettings['Items Stock']!['Manufacturing Date']!
+                    .value,
+            child: Row(
+              children: [
+                // Manufacture Field
+                Visibility(
+                  visible: controller
+                      .drawerSettings['Items Stock']!['Manufacture']!.value,
+                  child: Expanded(
+                    child: TextFormField(
+                      controller: controller.lowStockController,
+                      keyboardType: TextInputType.name,
+                      decoration: InputDecoration(
+                        labelText: 'Manufacturer',
+                        hintText: 'Enter manufacture',
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Middle Gap
+                Visibility(
+                  visible: controller
+                          .drawerSettings['Items Stock']!['Manufacture']!
+                          .value &&
+                      controller
+                          .drawerSettings['Items Stock']!['Manufacturing Date']!
+                          .value,
+                  child: const Gap(16),
+                ),
+
+                // Manufacturing Date
+                Visibility(
+                  visible: controller
+                      .drawerSettings['Items Stock']!['Manufacturing Date']!
+                      .value,
+                  child: Expanded(
+                    child: TextFormField(
+                      readOnly: true,
+                      controller: controller.manufacturingDateController,
+                      decoration: InputDecoration(
+                        labelText: 'Manufacturing Date',
+                        hintText: 'Select Date',
+                        // suffixIcon: Icon(IconlyLight.calendar),
+                      ),
+                      onTap: () async => await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now().subtract(Duration(days: 365)),
+                        lastDate: DateTime(2030),
+                      ).then(
+                        (value) => value != null
+                            ? controller.manufacturingDateController.text =
+                                DateFormat('dd/MM/yyyy').format(value)
+                            : null,
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ).marginOnly(bottom: 20),
+          ),
+
+          //Description
+          Visibility(
+            visible: controller
+                .drawerSettings['Items Section']!['Description']!.value,
+            child: TextFormField(
+              controller: controller.descriptionController,
+              maxLines: 3,
+              decoration: InputDecoration(
+                labelText: 'Description',
+                hintText: 'Enter description',
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }
