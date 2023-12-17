@@ -67,7 +67,6 @@ class HomeScreenController extends GetxController {
     //For Subscription Popup
     // WidgetsBinding.instance
     //     .addPostFrameCallback((timeStamp) => Get.dialog(AcnooSubsPopup()));
-
   }
 
   //TODO:Fix Saving OrderList
@@ -171,8 +170,8 @@ class HomeScreenController extends GetxController {
     },
   ];
 
-  void getUserInfo() async{
-    await userInfoRepo.getUserInfo();
+  void getUserInfo() async {
+    await userInfoRepo.updateUserInfo();
     update();
   }
 }

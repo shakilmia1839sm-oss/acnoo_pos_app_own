@@ -41,14 +41,15 @@ class _UserInfoRepo {
   //-----------Request Header-------------//
 
   Future<bool> getUserInfo() async {
-    bool loadingComplete = true;
-    if (userInfo == null || businessCategory.isEmpty) {
-      loadingComplete = false;
+    if (userInfo == null) {
       userInfo = await fetchUserInfo();
-      businessCategory = await _fetchBusinessCategory() ?? [];
-      loadingComplete = true;
     }
-    return loadingComplete;
+
+    if (businessCategory.isEmpty) {
+      businessCategory = await _fetchBusinessCategory() ?? [];
+    }
+
+    return true;
   }
 
   Future<List<businessCategories.BusinessCategory>?>
