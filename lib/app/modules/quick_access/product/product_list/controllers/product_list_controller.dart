@@ -17,6 +17,11 @@ class ProductListController extends GetxController
     "Brand List": '/brand-list',
     "Unit List": '/unit-list',
     "Warehouse List": "/warehouse-list",
+    "Color List": '/product-color-list',
+    "Size List": '/product-size-list',
+    "Capacity List": '/product-capacity-list',
+    "Weight List": '/product-weight-list',
+    "Type List": '/product-type-list',
   };
 
   final productsRepo = ProductRepoSingleton.instance;
