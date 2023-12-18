@@ -32,17 +32,20 @@ class AddNewProductController extends GetxController
   RxBool isLoading = false.obs;
   Future<void> fetchRepoData() async {
     isLoading(true);
-    bool isComplete = await categoryRepo.getCategoryList();
+
+    // Loading Repos that are required immediately
+    bool isComplete = await categoryRepo.getCategoryList() &&
+        await brandModelRepo.getProductBrandModelList();
+
     isComplete ? isLoading(false) : isLoading(true);
     update();
 
+    // Lazy Loading Other Repos
     await brandRepo.getBrandList() &&
         await unitRepo.getUnitList() &&
         await warehouseRepo.getWarehouseList() &&
         await productColorRepo.getColorList() &&
-        await productSizeRepo.getSizeList() &&
-        await brandModelRepo.getProductBrandModelList();
-
+        await productSizeRepo.getSizeList();
     update();
   }
   //----------API Data Providers---------//
@@ -236,46 +239,46 @@ class AddNewProductController extends GetxController
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Items Section': {
       "Item Category": true.obs,
-      "Description": false.obs,
-      "Brand": false.obs,
-      "Barcode scanning for items": false.obs,
+      "Description": true.obs,
+      "Brand": true.obs,
+      "Barcode scanning for items": true.obs,
     },
     'Items Stock': {
       "Quantity": true.obs,
-      "Serial No": false.obs,
-      "Free Items Qty": false.obs,
-      "Product Units": false.obs,
-      "Warehouse": false.obs,
-      "Low Stock QTY": false.obs,
-      "Expire Date": false.obs,
-      "Manufacture": false.obs,
-      "Manufacturing Date": false.obs,
+      "Serial No": true.obs,
+      "Free Items Qty": true.obs,
+      "Product Units": true.obs,
+      "Warehouse": true.obs,
+      "Low Stock QTY": true.obs,
+      "Expire Date": true.obs,
+      "Manufacture": true.obs,
+      "Manufacturing Date": true.obs,
     },
     'Items Variation': {
-      "Variation": false.obs,
-      "Size": false.obs,
-      "Color": false.obs,
-      "Weight": false.obs,
-      "Capacity": false.obs,
-      "Type": false.obs,
-      "Warranty": false.obs,
-      "Model": false.obs,
-      "Low Stock": false.obs,
-      "Expire Date": false.obs,
+      "Variation": true.obs,
+      "Size": true.obs,
+      "Color": true.obs,
+      "Weight": true.obs,
+      "Capacity": true.obs,
+      "Type": true.obs,
+      "Warranty": true.obs,
+      "Model": true.obs,
+      "Low Stock": true.obs,
+      "Expire Date": true.obs,
     },
     'Items Price': {
       "Sale Price": true.obs,
       "Purchase Price": true.obs,
-      "Discount Sales Price": false.obs,
-      "Dealer Price": false.obs,
-      "Wholesale Price": false.obs,
+      "Discount Sales Price": true.obs,
+      "Dealer Price": true.obs,
+      "Wholesale Price": true.obs,
     },
     'Taxes & Discount': {
       "Sale Price Tax": true.obs,
       "Purchase Price Tax": true.obs,
       "Dealer Price Tax": true.obs,
       "Wholesale Price Tax": true.obs,
-      // "Tax Rate": false.obs,
+      // "Tax Rate": true.obs,
     },
   };
   List<String> barcodeScannerType = [
