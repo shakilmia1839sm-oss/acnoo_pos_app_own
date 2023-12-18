@@ -392,7 +392,8 @@ class AddNewProductController extends GetxController
             if (result['statusCode'] != 201) {
               showScaffoldToast(
                 context: Get.context!,
-                message: result['message']!['message'],
+                message:
+                    result['message']?['message'] ?? 'Unknown Error Occured',
               );
             } else {
               await productRepo.updateProductList().then((value) => Get.back());

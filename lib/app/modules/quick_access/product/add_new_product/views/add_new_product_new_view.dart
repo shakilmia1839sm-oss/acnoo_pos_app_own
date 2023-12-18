@@ -39,7 +39,8 @@ class AddNewProductNewView extends StatelessWidget {
                 // Add Product Image Button
                 Visibility(
                   visible: controller.isEditMode
-                      ? controller.oldImages.isEmpty
+                      ? controller.oldImages.isEmpty &&
+                          controller.productImages.isEmpty
                       : controller.productImages.isEmpty,
                   child: IconButton(
                     onPressed: () => Get.dialog(
