@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/quick_access/product/product_capacity_list/modules/add_product_capacity/bindings/add_product_capacity_binding.dart';
+import '../modules/quick_access/product/product_capacity_list/modules/add_product_capacity/views/add_product_capacity_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -12,6 +14,8 @@ import '../modules/authentication/onboard/bindings/onboard_binding.dart';
 import '../modules/authentication/onboard/views/onboard_view.dart';
 import '../modules/authentication/otp_verification/bindings/otp_verification_binding.dart';
 import '../modules/authentication/otp_verification/views/otp_verification_view.dart';
+import '../modules/authentication/owner_login/bindings/owner_login_binding.dart';
+import '../modules/authentication/owner_login/views/owner_login_view.dart';
 import '../modules/authentication/profile_setup/bindings/profile_setup_binding.dart';
 import '../modules/authentication/profile_setup/views/profile_setup_new_view.dart';
 import '../modules/authentication/register/bindings/register_binding.dart';
@@ -42,8 +46,6 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
-import '../modules/authentication/owner_login/bindings/owner_login_binding.dart';
-import '../modules/authentication/owner_login/views/owner_login_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -76,8 +78,6 @@ import '../modules/quick_access/parties/party_details/bindings/party_details_bin
 import '../modules/quick_access/parties/party_details/views/party_details_view.dart';
 import '../modules/quick_access/product/add_new_product/bindings/add_new_product_binding.dart';
 import '../modules/quick_access/product/add_new_product/views/add_new_product_new_view.dart';
-import '../modules/quick_access/product/product_brand_model_list/modules/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
-import '../modules/quick_access/product/product_brand_model_list/modules/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/quick_access/product/add_product_variation/bindings/add_product_variation_binding.dart';
 import '../modules/quick_access/product/add_product_variation/views/add_product_variation_view.dart';
 import '../modules/quick_access/product/brand_list/bindings/brand_list_binding.dart';
@@ -89,7 +89,11 @@ import '../modules/quick_access/product/category_list/modules/add_category/bindi
 import '../modules/quick_access/product/category_list/modules/add_category/views/add_category_view.dart';
 import '../modules/quick_access/product/category_list/views/category_list_view.dart';
 import '../modules/quick_access/product/product_brand_model_list/bindings/product_brand_model_list_binding.dart';
+import '../modules/quick_access/product/product_brand_model_list/modules/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
+import '../modules/quick_access/product/product_brand_model_list/modules/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/quick_access/product/product_brand_model_list/views/product_brand_model_list_view.dart';
+import '../modules/quick_access/product/product_capacity_list/bindings/product_capacity_list_binding.dart';
+import '../modules/quick_access/product/product_capacity_list/views/product_capacity_list_view.dart';
 import '../modules/quick_access/product/product_color_list/bindings/product_color_list_binding.dart';
 import '../modules/quick_access/product/product_color_list/modules/add_new_product_color/bindings/add_new_product_color_binding.dart';
 import '../modules/quick_access/product/product_color_list/modules/add_new_product_color/views/add_new_product_color_view.dart';
@@ -820,6 +824,16 @@ class AppPages {
       name: _Paths.OWNER_LOGIN,
       page: () => const OwnerLoginView(),
       binding: OwnerLoginBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_CAPACITY_LIST,
+      page: () => const ProductCapacityListView(),
+      binding: ProductCapacityListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PRODUCT_CAPACITY,
+      page: () => const AddProductCapacityView(),
+      binding: AddProductCapacityBinding(),
     ),
   ];
 }

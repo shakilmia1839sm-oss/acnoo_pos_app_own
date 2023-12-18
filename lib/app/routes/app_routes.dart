@@ -115,6 +115,8 @@ abstract class Routes {
   static const SIGNUP_WITH_PHONE = _Paths.SIGNUP_WITH_PHONE;
   static const SIGNUP_WITH_EMAIL = _Paths.SIGNUP_WITH_EMAIL;
   static const OWNER_LOGIN = _Paths.OWNER_LOGIN;
+  static const PRODUCT_CAPACITY_LIST = _Paths.PRODUCT_CAPACITY_LIST;
+  static const ADD_PRODUCT_CAPACITY = _Paths.ADD_PRODUCT_CAPACITY;
 }
 
 abstract class _Paths {
@@ -231,4 +233,6 @@ abstract class _Paths {
   static const SIGNUP_WITH_PHONE = '/signup-with-phone';
   static const SIGNUP_WITH_EMAIL = '/signup-with-email';
   static const OWNER_LOGIN = '/owner-login';
+  static const PRODUCT_CAPACITY_LIST = '/product-capacity-list';
+  static const ADD_PRODUCT_CAPACITY = '/add-product-capacity';
 }
