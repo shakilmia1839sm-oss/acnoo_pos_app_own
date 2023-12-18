@@ -117,6 +117,8 @@ abstract class Routes {
   static const OWNER_LOGIN = _Paths.OWNER_LOGIN;
   static const PRODUCT_CAPACITY_LIST = _Paths.PRODUCT_CAPACITY_LIST;
   static const ADD_PRODUCT_CAPACITY = _Paths.ADD_PRODUCT_CAPACITY;
+  static const PRODUCT_WEIGHT_LIST = _Paths.PRODUCT_WEIGHT_LIST;
+  static const ADD_PRODUCT_WEIGHT = _Paths.ADD_PRODUCT_WEIGHT;
 }
 
 abstract class _Paths {
@@ -235,4 +237,6 @@ abstract class _Paths {
   static const OWNER_LOGIN = '/owner-login';
   static const PRODUCT_CAPACITY_LIST = '/product-capacity-list';
   static const ADD_PRODUCT_CAPACITY = '/add-product-capacity';
+  static const PRODUCT_WEIGHT_LIST = '/product-weight-list';
+  static const ADD_PRODUCT_WEIGHT = '/add-product-weight';
 }
