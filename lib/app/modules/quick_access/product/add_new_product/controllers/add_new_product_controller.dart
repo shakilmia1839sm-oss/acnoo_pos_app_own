@@ -200,7 +200,7 @@ class AddNewProductController extends GetxController
       "Purchase Price Tax": true.obs,
       "Dealer Price Tax": true.obs,
       "Wholesale Price Tax": true.obs,
-      "Tax Rate": false.obs,
+      // "Tax Rate": false.obs,
     },
   };
   List<String> barcodeScannerType = [

@@ -1,4 +1,3 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -111,7 +110,7 @@ class PricingTab extends StatelessWidget {
             visible: controller
                 .drawerSettings['Items Price']!['Discount Sales Price']!.value,
             child: TextFormField(
-              controller: controller.discountSalesPriceController,
+              controller: controller.discountController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
                 labelText: 'Discount Sales Price',
@@ -269,22 +268,22 @@ class PricingTab extends StatelessWidget {
           ),
 
           // Tax Rate
-          Visibility(
-            visible: controller
-                .drawerSettings['Taxes & Discount']!['Tax Rate']!.value,
-            child: DropdownButtonFormField2(
-              style: AcnooDropdownStyle.textStyle,
-              iconStyleData: AcnooDropdownStyle.iconStyle,
-              buttonStyleData: AcnooDropdownStyle.buttonStyle,
-              dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-              menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-              decoration: InputDecoration(
-                labelText: 'Tax Rate',
-                hintText: 'None',
-              ),
-              items: [],
-            ),
-          )
+          // Visibility(
+          //   visible: controller
+          //       .drawerSettings['Taxes & Discount']!['Tax Rate']!.value,
+          //   child: DropdownButtonFormField2(
+          //     style: AcnooDropdownStyle.textStyle,
+          //     iconStyleData: AcnooDropdownStyle.iconStyle,
+          //     buttonStyleData: AcnooDropdownStyle.buttonStyle,
+          //     dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+          //     menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+          //     decoration: InputDecoration(
+          //       labelText: 'Tax Rate',
+          //       hintText: 'None',
+          //     ),
+          //     items: [],
+          //   ),
+          // )
         ],
       ),
     );
