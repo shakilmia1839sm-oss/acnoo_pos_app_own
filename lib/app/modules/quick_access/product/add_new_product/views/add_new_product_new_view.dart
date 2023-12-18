@@ -555,12 +555,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                                 () async {
                                                                               controller.update();
                                                                               await Get.offNamed(
-                                                                                '/product-brand-model-list',
+                                                                                '/product-color-list',
                                                                                 //Sending blank object to trigger !=null condition on ProductBrandModelListView
                                                                                 arguments: {},
                                                                               )?.then(
                                                                                 (value) {
-                                                                                  controller.selectedBrandModel = value;
+                                                                                  controller.productColorRepo.updateColorList();
                                                                                   controller.update();
                                                                                 },
                                                                               );
@@ -573,8 +573,8 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                             // Brand List
                                                             ...controller
-                                                                .brandRepo
-                                                                .brands
+                                                                .productColorRepo
+                                                                .productColor
                                                                 .map(
                                                                   (brand) =>
                                                                       DropdownMenuItem(
@@ -665,12 +665,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                                 () async {
                                                                               controller.update();
                                                                               await Get.offNamed(
-                                                                                '/product-brand-model-list',
+                                                                                '/product-size-list',
                                                                                 //Sending blank object to trigger !=null condition on ProductBrandModelListView
                                                                                 arguments: {},
                                                                               )?.then(
                                                                                 (value) {
-                                                                                  controller.selectedBrandModel = value;
+                                                                                  controller.productSizeRepo.updateSizeList();
                                                                                   controller.update();
                                                                                 },
                                                                               );
@@ -683,8 +683,8 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                             // Brand List
                                                             ...controller
-                                                                .brandRepo
-                                                                .brands
+                                                                .productSizeRepo
+                                                                .productSizes
                                                                 .map(
                                                                   (brand) =>
                                                                       DropdownMenuItem(
