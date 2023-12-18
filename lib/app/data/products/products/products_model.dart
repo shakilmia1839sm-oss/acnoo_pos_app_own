@@ -62,6 +62,7 @@ class Product {
     this.unitId,
     this.warehouseId,
     this.name,
+    this.productType,
     this.quantity,
     this.freeQuantity,
     this.lowQuantity,
@@ -76,18 +77,22 @@ class Product {
     this.vat,
     this.serialNo,
     this.skuCode,
-    this.warranty,
+    this.warrantyId,
     this.image,
     this.manufacturer,
-    this.capacity,
     this.status,
+    this.manufacturerDate,
+    this.expireDate,
+    this.description,
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
     this.laravelThroughKey,
     this.brand,
+    this.pModel,
     this.productCategory,
     this.unit,
+    this.warehouse,
     this.productStocks,
   });
 
@@ -100,6 +105,7 @@ class Product {
     unitId = json['unit_id'];
     warehouseId = json['warehouse_id'];
     name = json['name'];
+    productType = json['product_type'];
     quantity = json['quantity'];
     freeQuantity = json['free_quantity'];
     lowQuantity = json['low_quantity'];
@@ -115,20 +121,26 @@ class Product {
     serialNo =
         json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
     skuCode = json['sku_code'];
-    warranty = json['warranty'];
+    warrantyId = json['warranty_id'];
     image = json['image'] != null ? json['image'].cast<String>() : [];
     manufacturer = json['manufacturer'];
-    capacity = json['capacity'];
     status = json['status'];
+    manufacturerDate = json['manufacturer_date'];
+    expireDate = json['expire_date'];
+    description = json['description'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
     laravelThroughKey = json['laravel_through_key'];
     brand = json['brand'] != null ? Brand.fromJson(json['brand']) : null;
+    pModel = json['p_model'] != null ? PModel.fromJson(json['p_model']) : null;
     productCategory = json['product_category'] != null
         ? ProductCategory.fromJson(json['product_category'])
         : null;
     unit = json['unit'] != null ? Unit.fromJson(json['unit']) : null;
+    warehouse = json['warehouse'] != null
+        ? Warehouse.fromJson(json['warehouse'])
+        : null;
     if (json['product_stocks'] != null) {
       productStocks = [];
       json['product_stocks'].forEach((v) {
@@ -144,6 +156,7 @@ class Product {
   int? unitId;
   int? warehouseId;
   String? name;
+  String? productType;
   int? quantity;
   int? freeQuantity;
   int? lowQuantity;
@@ -158,18 +171,22 @@ class Product {
   num? vat;
   List<String>? serialNo;
   String? skuCode;
-  String? warranty;
+  int? warrantyId;
   List<String>? image;
   String? manufacturer;
-  String? capacity;
   num? status;
+  String? manufacturerDate;
+  String? expireDate;
+  String? description;
   String? createdAt;
   String? updatedAt;
   dynamic deletedAt;
   num? laravelThroughKey;
   Brand? brand;
+  PModel? pModel;
   ProductCategory? productCategory;
   Unit? unit;
+  Warehouse? warehouse;
   List<dynamic>? productStocks;
 
   Map<String, dynamic> toJson() {
@@ -182,6 +199,7 @@ class Product {
     map['unit_id'] = unitId;
     map['warehouse_id'] = warehouseId;
     map['name'] = name;
+    map['product_type'] = productType;
     map['quantity'] = quantity;
     map['free_quantity'] = freeQuantity;
     map['low_quantity'] = lowQuantity;
@@ -196,11 +214,13 @@ class Product {
     map['vat'] = vat;
     map['serial_no'] = serialNo;
     map['sku_code'] = skuCode;
-    map['warranty'] = warranty;
+    map['warranty_id'] = warrantyId;
     map['image'] = image;
     map['manufacturer'] = manufacturer;
-    map['capacity'] = capacity;
     map['status'] = status;
+    map['manufacturer_date'] = manufacturerDate;
+    map['expire_date'] = expireDate;
+    map['description'] = description;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['deleted_at'] = deletedAt;
@@ -208,15 +228,42 @@ class Product {
     if (brand != null) {
       map['brand'] = brand?.toJson();
     }
+    if (pModel != null) {
+      map['p_model'] = pModel?.toJson();
+    }
     if (productCategory != null) {
       map['product_category'] = productCategory?.toJson();
     }
     if (unit != null) {
       map['unit'] = unit?.toJson();
     }
+    if (warehouse != null) {
+      map['warehouse'] = warehouse?.toJson();
+    }
     if (productStocks != null) {
       map['product_stocks'] = productStocks?.map((v) => v.toJson()).toList();
     }
+    return map;
+  }
+}
+
+class Warehouse {
+  Warehouse({
+    this.id,
+    this.name,
+  });
+
+  Warehouse.fromJson(dynamic json) {
+    id = json['id'];
+    name = json['name'];
+  }
+  int? id;
+  String? name;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = id;
+    map['name'] = name;
     return map;
   }
 }
@@ -258,6 +305,31 @@ class ProductCategory {
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;
+    map['name'] = name;
+    return map;
+  }
+}
+
+class PModel {
+  PModel({
+    this.id,
+    this.brandId,
+    this.name,
+  });
+
+  PModel.fromJson(dynamic json) {
+    id = json['id'];
+    brandId = json['brand_id'];
+    name = json['name'];
+  }
+  int? id;
+  num? brandId;
+  String? name;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = id;
+    map['brand_id'] = brandId;
     map['name'] = name;
     return map;
   }

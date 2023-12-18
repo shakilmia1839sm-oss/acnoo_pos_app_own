@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'products_model.dart';
@@ -12,6 +15,20 @@ class _ProductRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
+
+  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
+    sendTimeout: Duration(seconds: 20),
+    connectTimeout: Duration(seconds: 20),
+    receiveTimeout: Duration(seconds: 20),
+  ))
+    ..interceptors.add(PrettyDioLogger(
+      requestHeader: true,
+      requestBody: true,
+      responseBody: true,
+      responseHeader: false,
+      compact: false,
+    ));
+  final Duration _defaultTimeOut = Duration(seconds: 20);
 
   List<Product> productList = <Product>[];
 
@@ -81,7 +98,7 @@ class _ProductRepository {
     }
   }
 
-  Future<Map<String, dynamic>?> addProduct({
+  /*Future<Map<String, dynamic>?> addProduct({
     required String productName,
     required String productCategoryID,
     String? brandID,
@@ -99,11 +116,15 @@ class _ProductRepository {
     String? wholesalePrice,
     String? discountType,
     String? discount,
-    String? warranty,
+    String? discountInPercent,
+    String? productType = "Standard",
+    String? warrantyID,
     String? manufacturer,
-    String? capacity,
+    String? manufacturingDate,
+    String? expireDate,
     List<CustomVariation>? variations,
     List<File?>? images,
+    String? description,
   }) async {
     String token = await _getJWT();
 
@@ -131,15 +152,17 @@ class _ProductRepository {
       "wholesale_price": wholesalePrice,
       "discount_type": discountType,
       "discount": discount,
-      "warranty": warranty,
+      "discount_percent": discountInPercent,
+      "warranty_id": warrantyID,
       "manufacturer": manufacturer,
-      "capacity": capacity,
+      "manufacturer_date": manufacturingDate,
+      "expire_date": expireDate,
+      "description": description,
     };
 
     optionalFields.forEach((key, value) {
       if (value != null) {
         request.fields[key] = value;
-        print('$key: $value');
       }
     });
 
@@ -174,7 +197,7 @@ class _ProductRepository {
         request.files.add(productImages);
       }
     }
-
+    log(jsonEncode(request.fields));
     // Set authorization header
     request.headers.addAll(
       {
@@ -183,33 +206,131 @@ class _ProductRepository {
       },
     );
 
-    try {
-      var response =
-          await http.Response.fromStream(await request.send()).timeout(
-        Duration(seconds: 30),
-        onTimeout: () => http.Response(
-            jsonEncode(
-              {
-                "message": {"message": "Request Timeout"}
-              },
-            ),
-            408),
-      );
-      print(response.body);
+    // try {
+    //   var response =
+    //       await http.Response.fromStream(await request.send()).timeout(
+    //     Duration(seconds: 30),
+    //     onTimeout: () => http.Response(
+    //         jsonEncode(
+    //           {
+    //             "message": {"message": "Request Timeout"}
+    //           },
+    //         ),
+    //         408),
+    //   );
+    //   print(response.body);
 
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "message": jsonDecode(response.body),
+    //   };
+    // } on http.ClientException catch (e) {
+    //   return {
+    //     "statusCode": -1,
+    //     "message": e.message,
+    //   };
+    // }
+  } */
+
+  Future<Map<String, dynamic>?> addProduct({
+    required String productName,
+    required String productCategoryID,
+    String? brandID,
+    String? pModelID,
+    String? unitID,
+    String? warehouseID,
+    List<String>? serialNo,
+    String? skuCode,
+    String? quantity,
+    String? freeQuantity,
+    String? lowQuantity,
+    String? purchasePrice,
+    String? salePrice,
+    String? dealerPrice,
+    String? wholesalePrice,
+    String? discountType,
+    String? discount,
+    String? discountInPercent,
+    String? productType = "Standard",
+    String? warrantyID,
+    String? manufacturer,
+    String? manufacturingDate,
+    String? expireDate,
+    List<CustomVariation>? variations,
+    List<File?>? images,
+    String? description,
+  }) async {
+    String _token = await _getJWT();
+    dio.FormData _formData = dio.FormData.fromMap({
+      "name": productName,
+      "product_category_id": productCategoryID,
+      "brand_id": brandID,
+      "p_model_id": pModelID,
+      "unit_id": unitID,
+      "warehouse_id": warehouseID,
+      "sku_code": skuCode,
+      "quantity": quantity,
+      if (serialNo != null) "serial_no[]": serialNo,
+      "free_quantity": freeQuantity,
+      "low_quantity": lowQuantity,
+      "purchase_price": purchasePrice,
+      "sale_price": salePrice,
+      "dealer_price": dealerPrice,
+      "wholesale_price": wholesalePrice,
+      "discount_type": discountType,
+      "discount": discount,
+      "discount_percent": discountInPercent,
+      "warranty_id": warrantyID,
+      "manufacturer": manufacturer,
+      "manufacturer_date": manufacturingDate,
+      "expire_date": expireDate,
+      "description": description,
+    });
+
+    //Product Image fields
+    if (images != null && images.isNotEmpty) {
+      for (int i = 0; i < images.length; i++) {
+        File? image = images[i];
+        if (image != null) {
+          _formData.files.add(MapEntry(
+            "image[]",
+            await dio.MultipartFile.fromFile(image.path),
+          ));
+        }
+      }
+    }
+
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.baseUrl + _apiConf.productList,
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $_token',
+          },
+        ),
+        data: _formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
       return {
-        "statusCode": response.statusCode,
-        "message": jsonDecode(response.body),
+        "statusCode": _response.statusCode,
+        "message": _response.data,
       };
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       return {
-        "statusCode": -1,
-        "message": e.message,
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data,
       };
     }
   }
 
-  Future<Map<String, dynamic>?> editProduct({
+  /* Future<Map<String, dynamic>?> editProduct({
     required int productID,
     required String productName,
     required String productCategoryID,
@@ -344,6 +465,102 @@ class _ProductRepository {
       return {
         "statusCode": -1,
         "message": e.message,
+      };
+    }
+  }*/
+
+  Future<Map<String, dynamic>?> editProduct({
+    required int productID,
+    required String productName,
+    required String productCategoryID,
+    String? brandID,
+    String? pModelID,
+    String? unitID,
+    String? warehouseID,
+    List<String>? serialNo,
+    String? skuCode,
+    String? quantity,
+    String? freeQuantity,
+    String? lowQuantity,
+    String? purchasePrice,
+    String? salePrice,
+    String? dealerPrice,
+    String? wholesalePrice,
+    String? discountType,
+    String? discount,
+    String? productType = "Standard",
+    String? warrantyID,
+    String? manufacturer,
+    String? manufacturingDate,
+    String? expireDate,
+    List<CustomVariation>? variations,
+    List<File?>? images,
+    String? description,
+  }) async {
+    String _token = await _getJWT();
+    dio.FormData _formData = dio.FormData.fromMap({
+      "name": productName,
+      "product_category_id": productCategoryID,
+      "brand_id": brandID,
+      "p_model_id": pModelID,
+      "unit_id": unitID,
+      "warehouse_id": warehouseID,
+      "sku_code": skuCode,
+      "quantity": quantity,
+      if (serialNo != null) "serial_no[]": serialNo,
+      "free_quantity": freeQuantity,
+      "low_quantity": lowQuantity,
+      "purchase_price": purchasePrice,
+      "sale_price": salePrice,
+      "dealer_price": dealerPrice,
+      "wholesale_price": wholesalePrice,
+      "discount_type": discountType,
+      "discount": discount,
+      "warranty_id": warrantyID,
+      "manufacturer": manufacturer,
+      "manufacturer_date": manufacturingDate,
+      "expire_date": expireDate,
+      "description": description,
+    });
+
+    //Product Image fields
+    if (images != null && images.isNotEmpty) {
+      for (int i = 0; i < images.length; i++) {
+        File? image = images[i];
+        if (image != null) {
+          _formData.files.add(
+            MapEntry("image[]", await dio.MultipartFile.fromFile(image.path)),
+          );
+        }
+      }
+    }
+
+    try {
+      dio.Response _response = await _dioClient
+          .put(
+        _apiConf.baseUrl + _apiConf.productList + "/$productID",
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $_token',
+          },
+        ),
+        data: _formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+      return {
+        "statusCode": _response.statusCode,
+        "message": _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data,
       };
     }
   }
