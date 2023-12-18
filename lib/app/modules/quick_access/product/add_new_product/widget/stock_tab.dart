@@ -255,7 +255,7 @@ class StockTab extends StatelessWidget {
                       .drawerSettings['Items Stock']!['Manufacture']!.value,
                   child: Expanded(
                     child: TextFormField(
-                      controller: controller.lowStockController,
+                      controller: controller.manufactureController,
                       keyboardType: TextInputType.name,
                       decoration: InputDecoration(
                         labelText: 'Manufacturer',

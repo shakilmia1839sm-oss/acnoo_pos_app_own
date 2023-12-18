@@ -83,14 +83,10 @@ class AddNewProductNewView extends StatelessWidget {
                   if (controller.formKey.currentState!.validate()) {
                     controller.isEditMode
                         ? controller.handleEditing(
-                            loadingWidget: Center(
-                              child: AcnooLoadingWidget(),
-                            ),
+                            loadingWidget: AcnooLoadingWidget(),
                           )
                         : controller.handleAddProduct(
-                            loadingWidget: Center(
-                              child: AcnooLoadingWidget(),
-                            ),
+                            loadingWidget: AcnooLoadingWidget(),
                           );
                   }
                   controller.update();
@@ -326,6 +322,8 @@ class AddNewProductNewView extends StatelessWidget {
                                       Expanded(
                                         flex: 6,
                                         child: TextFormField(
+                                          controller:
+                                              controller.articleCodeController,
                                           decoration: InputDecoration(
                                             labelText: 'Article Code',
                                             hintText: 'Enter article code',
