@@ -87,7 +87,10 @@ class ProductBrandModelListView extends StatelessWidget {
                           child: InkWell(
                             onTap: () => Get.arguments == null
                                 ? null
-                                : Get.back(result: model.id),
+                                : Get.back(result: {
+                                    "selectedBrand": model.brandId,
+                                    "selectedModel": model.id,
+                                  }),
                             child: Container(
                               padding: REdgeInsets.fromLTRB(20, 16, 20, 16),
                               decoration: BoxDecoration(
@@ -100,8 +103,21 @@ class ProductBrandModelListView extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    model.name ?? '',
+                                  Text.rich(
+                                    TextSpan(
+                                      text: "${model.name ?? ''}\n",
+                                      children: [
+                                        TextSpan(
+                                          text: model.brand?.name,
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 14.spMax,
+                                            color:
+                                                AcnooAppColors.kParagraphColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 16.spMax,
