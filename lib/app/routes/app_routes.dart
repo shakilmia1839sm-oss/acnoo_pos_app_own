@@ -119,6 +119,8 @@ abstract class Routes {
   static const ADD_PRODUCT_CAPACITY = _Paths.ADD_PRODUCT_CAPACITY;
   static const PRODUCT_WEIGHT_LIST = _Paths.PRODUCT_WEIGHT_LIST;
   static const ADD_PRODUCT_WEIGHT = _Paths.ADD_PRODUCT_WEIGHT;
+  static const PRODUCT_TYPE_LIST = _Paths.PRODUCT_TYPE_LIST;
+  static const ADD_PRODUCT_TYPE = _Paths.ADD_PRODUCT_TYPE;
 }
 
 abstract class _Paths {
@@ -239,4 +241,6 @@ abstract class _Paths {
   static const ADD_PRODUCT_CAPACITY = '/add-product-capacity';
   static const PRODUCT_WEIGHT_LIST = '/product-weight-list';
   static const ADD_PRODUCT_WEIGHT = '/add-product-weight';
+  static const PRODUCT_TYPE_LIST = '/product-type-list';
+  static const ADD_PRODUCT_TYPE = '/add-product-type';
 }

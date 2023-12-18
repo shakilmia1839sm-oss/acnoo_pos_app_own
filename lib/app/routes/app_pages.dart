@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/bindings/add_product_weight_binding.dart';
-import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/views/add_product_weight_view.dart';
+import '../modules/quick_access/product/product_type_list/modules/add_product_type/bindings/add_product_type_binding.dart';
+import '../modules/quick_access/product/product_type_list/modules/add_product_type/views/add_product_type_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -108,7 +108,11 @@ import '../modules/quick_access/product/product_size_list/bindings/product_size_
 import '../modules/quick_access/product/product_size_list/modules/add_new_product_size/bindings/add_new_product_size_binding.dart';
 import '../modules/quick_access/product/product_size_list/modules/add_new_product_size/views/add_new_product_size_view.dart';
 import '../modules/quick_access/product/product_size_list/views/product_size_list_view.dart';
+import '../modules/quick_access/product/product_type_list/bindings/product_type_list_binding.dart';
+import '../modules/quick_access/product/product_type_list/views/product_type_list_view.dart';
 import '../modules/quick_access/product/product_weight_list/bindings/product_weight_list_binding.dart';
+import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/bindings/add_product_weight_binding.dart';
+import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/views/add_product_weight_view.dart';
 import '../modules/quick_access/product/product_weight_list/views/product_weight_list_view.dart';
 import '../modules/quick_access/product/unit_list/bindings/unit_list_binding.dart';
 import '../modules/quick_access/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
@@ -848,6 +852,16 @@ class AppPages {
       name: _Paths.ADD_PRODUCT_WEIGHT,
       page: () => const AddProductWeightView(),
       binding: AddProductWeightBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_TYPE_LIST,
+      page: () => const ProductTypeListView(),
+      binding: ProductTypeListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PRODUCT_TYPE,
+      page: () => const AddProductTypeView(),
+      binding: AddProductTypeBinding(),
     ),
   ];
 }
