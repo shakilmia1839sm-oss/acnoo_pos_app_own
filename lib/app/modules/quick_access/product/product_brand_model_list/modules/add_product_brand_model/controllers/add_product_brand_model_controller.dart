@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../data/products/brands/brands_repo.dart';
-import '../../../../../data/products/product_brand_model/product_brand_model_model.dart';
-import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
-import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../../data/products/brands/brands_repo.dart';
+import '../../../../../../../data/products/product_brand_model/product_brand_model_model.dart';
+import '../../../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
+import '../../../../../../../widgets/common_widgets.dart';
 
 class AddProductBrandModelController extends GetxController {
   //---------API Repos----------//

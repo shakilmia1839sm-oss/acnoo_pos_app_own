@@ -8,8 +8,8 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
+import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../widgets/constants.dart';
 import '../controllers/add_product_brand_model_controller.dart';
 
 class AddProductBrandModelView extends StatelessWidget {

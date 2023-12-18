@@ -76,8 +76,8 @@ import '../modules/quick_access/parties/party_details/bindings/party_details_bin
 import '../modules/quick_access/parties/party_details/views/party_details_view.dart';
 import '../modules/quick_access/product/add_new_product/bindings/add_new_product_binding.dart';
 import '../modules/quick_access/product/add_new_product/views/add_new_product_new_view.dart';
-import '../modules/quick_access/product/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
-import '../modules/quick_access/product/add_product_brand_model/views/add_product_brand_model_view.dart';
+import '../modules/quick_access/product/product_brand_model_list/modules/add_product_brand_model/bindings/add_product_brand_model_binding.dart';
+import '../modules/quick_access/product/product_brand_model_list/modules/add_product_brand_model/views/add_product_brand_model_view.dart';
 import '../modules/quick_access/product/add_product_variation/bindings/add_product_variation_binding.dart';
 import '../modules/quick_access/product/add_product_variation/views/add_product_variation_view.dart';
 import '../modules/quick_access/product/brand_list/bindings/brand_list_binding.dart';
