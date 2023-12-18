@@ -64,7 +64,7 @@ class ProductSizeListView extends StatelessWidget {
                 ? Center(child: CircularProgressIndicator())
                 : controller.productSizeRepo.productSizes.isEmpty
                     ? AcnooEmptyScreen(
-                        yourMsg: 'No Brand Added Yet',
+                        yourMsg: 'No Size Added Yet',
                       )
                     : ListView.builder(
                         itemCount:
