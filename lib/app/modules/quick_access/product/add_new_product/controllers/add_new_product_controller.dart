@@ -361,6 +361,7 @@ class AddNewProductController extends GetxController
             pModelID: selectedBrandModel.value?.toString(),
             warrantyID: selectedWarranty.value?.toString(),
             images: productImages,
+            oldImages: oldImages,
 
             // Stock Info
             quantity: productQtyController.text,
@@ -389,7 +390,7 @@ class AddNewProductController extends GetxController
           );
 
           if (result != null) {
-            if (result['statusCode'] != 201) {
+            if (result['statusCode'] != 200) {
               showScaffoldToast(
                 context: Get.context!,
                 message:

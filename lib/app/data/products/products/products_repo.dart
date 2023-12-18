@@ -494,11 +494,13 @@ class _ProductRepository {
     String? manufacturingDate,
     String? expireDate,
     List<CustomVariation>? variations,
+    List<String>? oldImages,
     List<File?>? images,
     String? description,
   }) async {
     String _token = await _getJWT();
     dio.FormData _formData = dio.FormData.fromMap({
+      "_method": "PUT",
       "name": productName,
       "product_category_id": productCategoryID,
       "brand_id": brandID,
@@ -521,6 +523,7 @@ class _ProductRepository {
       "manufacturer_date": manufacturingDate,
       "expire_date": expireDate,
       "description": description,
+      if (oldImages != null) "image_old": oldImages,
     });
 
     //Product Image fields
@@ -537,7 +540,7 @@ class _ProductRepository {
 
     try {
       dio.Response _response = await _dioClient
-          .put(
+          .post(
         _apiConf.baseUrl + _apiConf.productList + "/$productID",
         options: dio.Options(
           headers: {
