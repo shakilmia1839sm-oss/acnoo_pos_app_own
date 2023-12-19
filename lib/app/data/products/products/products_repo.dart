@@ -523,7 +523,7 @@ class _ProductRepository {
       "manufacturer_date": manufacturingDate,
       "expire_date": expireDate,
       "description": description,
-      if (oldImages != null) "image_old": oldImages,
+      if (oldImages != null) "image_old[]": oldImages,
     });
 
     //Product Image fields
