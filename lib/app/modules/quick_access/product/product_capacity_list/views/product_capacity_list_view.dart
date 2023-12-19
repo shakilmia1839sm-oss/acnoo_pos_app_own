@@ -133,7 +133,7 @@ class ProductCapacityListView extends StatelessWidget {
                                         onTap: () => Get.dialog(
                                           ShowRemoveAlert(
                                             msg:
-                                                'Are you sure you want to remove this brand?',
+                                                'Are you sure you want to remove this capacity?',
                                             onCancel: () => Get.close(1),
                                             onYes: () {
                                               controller
