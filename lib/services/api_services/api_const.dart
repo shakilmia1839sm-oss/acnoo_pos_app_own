@@ -20,6 +20,7 @@ class AcnooAppApi {
   final String productColor = "/color";
   final String productSize = "/size";
   final String productBrandModel = "/pmodel";
+  final String productCapacity = "/capacity";
 
   //Parties
   final String partiesList = "/party";

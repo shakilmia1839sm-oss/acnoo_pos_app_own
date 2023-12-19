@@ -1,9 +1,7 @@
-import 'dart:convert';
-
-import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
 import 'package:dio/dio.dart' as dio;
+import 'package:get_storage/get_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
@@ -29,30 +27,30 @@ class _ProductCapacityRepository {
     ));
   final Duration _defaultTimeOut = Duration(seconds: 20);
 
-  List<Capacity> productSizes = <Capacity>[];
+  List<Capacity> productCapacitys = <Capacity>[];
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  Future<bool> getSizeList() async {
+  Future<bool> getCapacityList() async {
     bool loadingComplete = true;
-    if (productSizes.isEmpty) {
+    if (productCapacitys.isEmpty) {
       loadingComplete = false;
-      productSizes = await fetchSizes();
+      productCapacitys = await _fetchCapacity();
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
-  Future<void> updateSizeList() async {
-    productSizes = await fetchSizes();
+  Future<void> updateCapacityList() async {
+    productCapacitys = await _fetchCapacity();
   }
 
-  Future<List<Capacity>> fetchSizes() async {
+  Future<List<Capacity>> _fetchCapacity() async {
     try {
       String _token = await _getJWT();
       dio.Response response = await _dioClient
           .get(
-        _apiConf.baseUrl + _apiConf.productSize,
+        _apiConf.baseUrl + _apiConf.productCapacity,
         options: dio.Options(
           headers: {
             'Accept': 'application/json',
@@ -68,10 +66,8 @@ class _ProductCapacityRepository {
       );
 
       if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.data);
-
         CapacitiesModel _capacitiesModel =
-            CapacitiesModel.fromJson(responseData);
+            CapacitiesModel.fromJson(response.data);
         return _capacitiesModel.data?.capacity ?? [];
       } else {
         return [];
@@ -81,70 +77,84 @@ class _ProductCapacityRepository {
     }
   }
 
-  Future<void> deleteSize(int sizeID) async {
+  Future<bool> deleteCapacity(int capacityID) async {
     String token = await _getJWT();
     try {
-      http.Response response = await http.delete(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize + '/$sizeID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
+      dio.Response _response = await _dioClient.delete(
+        _apiConf.baseUrl + _apiConf.productCapacity + '/$capacityID',
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+        ),
       );
-
-      updateSizeList();
-
-      print(response.body);
-    } catch (e) {
+      updateCapacityList();
+      return _response.statusCode == 204;
+    } on dio.DioException catch (e) {
       print(e);
+      return e.response?.statusCode == 204;
     }
   }
 
-  Future<bool> createSize({required String sizeName}) async {
-    String token = await _getJWT();
+  Future<bool> createCapacity({required String capacityName}) async {
+    String _token = await _getJWT();
+    dio.FormData _formData = dio.FormData.fromMap(
+      {"name": capacityName},
+    );
     try {
-      http.Response response = await http.post(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": sizeName,
-        },
+      dio.Response response = await _dioClient.post(
+        _apiConf.baseUrl + _apiConf.productCapacity,
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $_token',
+          },
+        ),
+        data: _formData,
       );
       if (response.statusCode == 201) {
         return true;
       } else {
         return false;
       }
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       print(e.message);
       return false;
     }
   }
 
-  Future<bool> editSize({required int sizeID, required String newSize}) async {
-    String token = await _getJWT();
+  Future<bool> editCapacity({
+    required int capacityID,
+    required String newCapacity,
+  }) async {
+    String _token = await _getJWT();
+
+    dio.FormData _formData = dio.FormData.fromMap(
+      {"name": newCapacity},
+    );
+
     try {
-      http.Response response = await http.patch(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize + '/$sizeID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": newSize,
-        },
+      dio.Response response = await _dioClient.patch(
+        _apiConf.baseUrl + _apiConf.productCapacity + '/$capacityID',
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $_token',
+          },
+        ),
+        data: _formData,
       );
-      print(response.body);
+      print(response.data);
       if (response.statusCode == 200) {
         return true;
       } else {
         return false;
       }
-    } catch (e) {}
-    return false;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return false;
+    }
   }
 }
 
