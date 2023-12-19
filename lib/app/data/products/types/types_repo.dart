@@ -5,7 +5,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import '../types/types_model.dart' as type;
+import '../types/types_model.dart';
 
 class _ProductTypeRepository {
   final GetStorage _box = GetStorage();
@@ -27,7 +27,7 @@ class _ProductTypeRepository {
     ));
   final Duration _defaultTimeOut = Duration(seconds: 20);
 
-  List<type.Type> productTypes = <type.Type>[];
+  List<Types> productTypes = <Types>[];
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
@@ -45,7 +45,7 @@ class _ProductTypeRepository {
     productTypes = await _fetchType();
   }
 
-  Future<List<type.Type>> _fetchType() async {
+  Future<List<Types>> _fetchType() async {
     try {
       String _token = await _getJWT();
       dio.Response response = await _dioClient
@@ -66,7 +66,7 @@ class _ProductTypeRepository {
       );
 
       if (response.statusCode == 200) {
-        type.TypesModel _typesModel = type.TypesModel.fromJson(response.data);
+        TypesModel _typesModel = TypesModel.fromJson(response.data);
         return _typesModel.data?.type ?? [];
       } else {
         return [];

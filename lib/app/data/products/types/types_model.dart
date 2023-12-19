@@ -32,7 +32,7 @@ class TypesModel {
 }
 
 class Data {
-  List<Type>? type;
+  List<Types>? type;
 
   Data({this.type});
 
@@ -40,7 +40,7 @@ class Data {
     if (json["type"] is List) {
       type = json["type"] == null
           ? null
-          : (json["type"] as List).map((e) => Type.fromJson(e)).toList();
+          : (json["type"] as List).map((e) => Types.fromJson(e)).toList();
     }
   }
 
@@ -53,7 +53,7 @@ class Data {
   }
 }
 
-class Type {
+class Types {
   int? id;
   int? businessId;
   String? name;
@@ -62,7 +62,7 @@ class Type {
   String? updatedAt;
   int? laravelThroughKey;
 
-  Type(
+  Types(
       {this.id,
       this.businessId,
       this.name,
@@ -71,7 +71,7 @@ class Type {
       this.updatedAt,
       this.laravelThroughKey});
 
-  Type.fromJson(Map<String, dynamic> json) {
+  Types.fromJson(Map<String, dynamic> json) {
     if (json["id"] is num) {
       id = (json["id"] as num).toInt();
     }

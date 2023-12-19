@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../../data/products/types/types_repo.dart';
-import '../../../../../../../data/products/types/types_model.dart' as type;
+import '../../../../../../../data/products/types/types_model.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
 class AddProductTypeController extends GetxController {
@@ -12,10 +12,10 @@ class AddProductTypeController extends GetxController {
 
   //-------------Type Editing Functions-------------//
   bool isEditMode = false;
-  type.Type? editValue;
+  Types? editValue;
   void checkIfEditMode(bool mode) {
     if (mode) {
-      var _argumentValue = Get.arguments?["editValue"] as type.Type?;
+      var _argumentValue = Get.arguments?["editValue"] as Types?;
 
       if (_argumentValue != null) {
         editValue = _argumentValue;
@@ -31,7 +31,7 @@ class AddProductTypeController extends GetxController {
   late final TextEditingController typeNameController = TextEditingController();
 
   //For Type Validation
-  RxList<type.Type> typeList = RxList<type.Type>();
+  RxList<Types> typeList = RxList<Types>();
   String? handleValidation(String? value) {
     if (value == null || value.isEmpty) {
       return 'Type name cannot be empty';
