@@ -36,7 +36,7 @@ class ProductCapacityListView extends StatelessWidget {
                 const Gap(16),
                 InkWell(
                   onTap: () async => await Get.toNamed(
-                    '/add-brand',
+                    '/add-product-capacity',
                     arguments: {'isEditMode': false},
                   )?.then(
                     (value) => controller.update(),

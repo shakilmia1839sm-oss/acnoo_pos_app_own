@@ -130,10 +130,6 @@ class _ProductCapacityRepository {
   }) async {
     String _token = await _getJWT();
 
-    dio.FormData _formData = dio.FormData.fromMap(
-      {"name": newCapacity},
-    );
-
     try {
       dio.Response response = await _dioClient.patch(
         _apiConf.baseUrl + _apiConf.productCapacity + '/$capacityID',
@@ -143,7 +139,7 @@ class _ProductCapacityRepository {
             'Authorization': 'Bearer $_token',
           },
         ),
-        data: _formData,
+        data: {"name": newCapacity},
       );
       print(response.data);
       if (response.statusCode == 200) {
