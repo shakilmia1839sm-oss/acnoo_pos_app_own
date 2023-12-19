@@ -22,19 +22,17 @@ class _PartiesRepository {
     bool loadingComplete = true;
     if (partiesList.isEmpty) {
       loadingComplete = false;
-      partiesList = await _fetchParties();
+      // partiesList = await _fetchParties();
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
   Future<void> updatePartiesList() async {
-    partiesList = await _fetchParties();
+    // partiesList = await _fetchParties();
   }
 
   Future<Map<String, dynamic>?> searchPartiesList({
-    String? fromDate,
-    String? toDate,
     String? filter,
     String? searchQuery,
     String? nextPage,
@@ -42,8 +40,6 @@ class _PartiesRepository {
     bool _loading = true;
 
     var _data = await _fetchParties(
-      fromDate: fromDate,
-      toDate: toDate,
       filter: filter,
       searchQuery: searchQuery,
       nextPage: nextPage,
@@ -53,20 +49,33 @@ class _PartiesRepository {
     return {"loading": _loading, "data": _data};
   }
 
-  Future<List<Party>> _fetchParties({
-    String? fromDate,
-    String? toDate,
+  Future<PartiesModel?> _fetchParties({
     String? filter,
     String? searchQuery,
     String? nextPage,
   }) async {
-    String token = await _getJWT();
+    String _token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "filter": filter,
+      "search": searchQuery,
+      "page": nextPage,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.partiesList).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
+    print(_uri);
 
     try {
       http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.partiesList),
+        _uri,
         headers: {
-          "Authorization": "Bearer $token",
+          "Authorization": "Bearer $_token",
           "Accept": "application/json",
         },
       );
@@ -78,12 +87,14 @@ class _PartiesRepository {
 
         PartiesModel partiesModel = PartiesModel.fromJson(responseData);
 
-        return partiesModel.data?.parties?.data ?? [];
+        return partiesModel;
+      } else {
+        return null;
       }
     } on http.ClientException catch (e) {
       print(e);
+      return null;
     }
-    return [];
   }
 
   Future<Map<String, dynamic>?> addParty({

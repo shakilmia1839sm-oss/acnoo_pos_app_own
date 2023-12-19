@@ -1,58 +1,13 @@
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:intl/intl.dart';
-
-import '../../../../../data/business/parties/parties_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 
-class PartiesListController extends GetxController
-    with GetSingleTickerProviderStateMixin {
-  late TabController tabController;
-  List<String> roleList = <String>[
-    "Supplier",
-    "Dealer",
-    "Retailer",
-    "Wholesaler",
-  ];
-
+class PartiesListController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
-
-  Map<String, List<Party>> groupedParties = {};
-  void handleGroupingParties() {
-    groupedParties.clear();
-    for (var party in partiesRepo.partiesList) {
-      String partyRole = switch (party.partyType) {
-        "1" => "Supplier",
-        "2" => "Dealer",
-        "3" => "Retailer",
-        "4" => "Wholesaler",
-        _ => "Supplier",
-      };
-
-      groupedParties.putIfAbsent(partyRole, () => <Party>[]);
-      groupedParties[partyRole]!.add(party);
-    }
-    update();
-  }
-
-  List<Party> getSingleCategory(String partyRole) {
-    List<Party> tempList = groupedParties[partyRole] ?? [];
-    return tempList;
-  }
-
-  RxList<Party> currentList = <Party>[].obs;
-  // Method for updating the product list based on the selected category
-  void updatePartyList(int tabIndex) {
-    if (tabIndex == 0) {
-      currentList(partiesRepo.partiesList);
-    } else {
-      String currentTab = roleList[tabIndex - 1];
-      currentList(getSingleCategory(currentTab));
-    }
-    update();
-  }
 
   //--------Handle Search---------//
   RxList<Party> searchResults = <Party>[].obs;
@@ -79,25 +34,34 @@ class PartiesListController extends GetxController
     complete ? isLoading(false) : isLoading(true);
   }
 
-//------------Sales List Filter Properties------------//
+  //------------Parties List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
   final int pageSize = 4;
-  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? selectedFilter;
-  //------------Sales List Filter Properties------------//
 
-  //------------Sales List Pagination Properties------------//
+  List<AcnooCustomFilters> filters = [
+    AcnooCustomFilters(
+      title: 'Sales Type*',
+      filters: {
+        'All Parties': null,
+        'Supplier': '1',
+        'Dealer': '2',
+        'Retailer': '3',
+        'Wholesaler': '4',
+      },
+    ),
+  ];
+  //------------Parties List Filter Properties------------//
+
+  //------------Parties List Pagination Properties------------//
   final PagingController<int, Party> pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<List<Party>> getSalesList(int pageKey) async {
+  Future<List<Party>> getPartiesList(int pageKey) async {
     try {
       final result = await partiesRepo.searchPartiesList(
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
-        fromDate: fromDate,
-        toDate: toDate,
         filter: selectedFilter,
       );
 
@@ -107,7 +71,7 @@ class PartiesListController extends GetxController
         return _data.data?.parties?.data ?? [];
       }
     } catch (error) {
-      print('Error fetching Sales list: $error');
+      print('Error fetching Parties list: $error');
     }
 
     return [];
@@ -115,8 +79,7 @@ class PartiesListController extends GetxController
 
   Future<void> pagination({required int pageKey}) async {
     try {
-      final newItems = await getSalesList(pageKey);
-
+      final newItems = await getPartiesList(pageKey);
       final isLastPage = newItems.length < pageSize;
 
       if (isLastPage) {
@@ -128,24 +91,20 @@ class PartiesListController extends GetxController
     } catch (error) {
       pagingController.error = error;
     }
+
+    pagingController.itemList?.forEach((pagedParty) {
+      if (!partiesRepo.partiesList.any((party) => pagedParty.id == party.id)) {
+        partiesRepo.partiesList.add(pagedParty);
+      }
+    });
   }
-  //------------Sales List Pagination Properties------------//
+  //------------Parties List Pagination Properties------------//
 
   @override
   void onInit() async {
-    currentList(partiesRepo.partiesList);
-    tabController = TabController(length: roleList.length + 1, vsync: this)
-      ..addListener(() {
-        searchResults.clear();
-        updatePartyList(tabController.index);
-        handleSearch(query: searchController.text, partyList: currentList);
-      });
-
-    await getParties().then((value) {
-      handleGroupingParties();
-      update();
-    });
-    update();
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
 
     super.onInit();
   }
