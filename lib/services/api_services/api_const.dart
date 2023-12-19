@@ -22,6 +22,7 @@ class AcnooAppApi {
   final String productBrandModel = "/pmodel";
   final String productCapacity = "/capacity";
   final String productWeight = "/weight";
+  final String productType = "/type";
 
   //Parties
   final String partiesList = "/party";
