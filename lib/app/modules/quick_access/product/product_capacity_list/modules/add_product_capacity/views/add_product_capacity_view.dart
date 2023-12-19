@@ -14,7 +14,7 @@ class AddProductCapacityView extends StatelessWidget {
     return GetBuilder<AddProductCapacityController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Add Capacity'),
+          title: Text(controller.isEditMode ? 'Edit Capacity' : 'Add Capacity'),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
