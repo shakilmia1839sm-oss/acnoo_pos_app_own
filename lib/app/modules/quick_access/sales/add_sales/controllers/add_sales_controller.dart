@@ -1,6 +1,6 @@
+import 'dart:developer';
 import 'dart:io';
 
-import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -9,14 +9,15 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
+import '../../sales_list/controllers/sales_list_controller.dart';
+
 import '../../../../../widgets/constants.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
+
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
-
 import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
-
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
@@ -731,7 +732,7 @@ class AddSalesController extends GetxController {
 
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
-          partyID: selectedParty.value!.id,
+          partyID: selectedParty.value?.id,
           buyerName: buyerNameController.text,
           buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
@@ -764,9 +765,10 @@ class AddSalesController extends GetxController {
 
         if (result != null) {
           if (result["statusCode"] != 201) {
+            log(result['message'].toString());
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: 'erorr', //result["message"],
             );
           } else {
             salesRepo.items.clear();

@@ -306,13 +306,13 @@ class AddSalesView extends StatelessWidget {
                                                 labelText: 'Buyer Name',
                                                 hintText: 'Enter buyer\'s name',
                                               ),
-                                              validator: (value) {
-                                                if (value == null ||
-                                                    value.isEmpty) {
-                                                  return "Please enter buyer's name";
-                                                }
-                                                return null;
-                                              },
+                                              // validator: (value) {
+                                              //   if (value == null ||
+                                              //       value.isEmpty) {
+                                              //     return "Please enter buyer's name";
+                                              //   }
+                                              //   return null;
+                                              // },
                                             ),
                                             RSizedBox.vertical(20),
                                             TextFormField(
@@ -324,13 +324,13 @@ class AddSalesView extends StatelessWidget {
                                                 hintText:
                                                     'Enter buyer\'s phone number',
                                               ),
-                                              validator: (value) {
-                                                if (value == null ||
-                                                    value.isEmpty) {
-                                                  return "Please enter phone number";
-                                                }
-                                                return null;
-                                              },
+                                              // validator: (value) {
+                                              //   if (value == null ||
+                                              //       value.isEmpty) {
+                                              //     return "Please enter phone number";
+                                              //   }
+                                              //   return null;
+                                              // },
                                             ),
                                           ],
                                         ).marginOnly(bottom: 20)
