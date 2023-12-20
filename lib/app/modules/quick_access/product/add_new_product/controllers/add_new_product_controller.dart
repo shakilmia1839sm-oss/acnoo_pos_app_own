@@ -43,11 +43,12 @@ class AddNewProductController extends GetxController
   final productWarrantyRepo = ProductWarrantyRepoSingleton.instance;
 
   List<int> deletedIndex = [];
+  List<int> variationQuantity = [];
   List<ProductColor> colorList = [];
   List<ProductSize> sizeList = [];
   List<Weight> weightList = [];
   List<Capacity> capacityList = [];
-  List<TypesModel> typeList = [];
+  List<Types> typeList = [];
 
   RxBool isLoading = false.obs;
   Future<void> fetchRepoData() async {

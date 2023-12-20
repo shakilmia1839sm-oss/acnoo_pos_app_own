@@ -366,6 +366,7 @@ class Message {
     message = json['message'];
     alerttype = json['alert-type'];
   }
+
   String? message;
   String? alerttype;
 
@@ -380,6 +381,9 @@ class Message {
 class CustomVariation {
   int? colorID;
   int? sizeID;
+  int? weightId;
+  int? capacityId;
+  int? typeId;
   int quantity;
-  CustomVariation({this.colorID, this.sizeID, required this.quantity});
+  CustomVariation({this.colorID, this.sizeID,this.weightId, this.capacityId, this.typeId, required this.quantity});
 }

@@ -596,11 +596,14 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              print(value.name);
-                                                              controller
-                                                                  .colorList
-                                                                  .insert(index,
-                                                                      value);
+                                                              if(controller
+                                                                  .colorList.length<index+1){
+                                                                controller.colorList.add(value);
+                                                              }else{
+                                                                controller
+                                                                    .colorList[index] = value;
+                                                              }
+
                                                             },
                                                           ),
                                                         )
@@ -714,10 +717,14 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller
-                                                                  .sizeList
-                                                                  .insert(index,
-                                                                      value);
+                                                              if(controller
+                                                                  .sizeList.length<index+1){
+                                                                controller.sizeList.add(value);
+                                                              }else{
+                                                                controller
+                                                                    .sizeList[index] = value;
+                                                              }
+
                                                             },
                                                           ),
                                                         )
@@ -831,10 +838,14 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller
-                                                                  .weightList
-                                                                  .insert(index,
-                                                                      value);
+                                                              if(controller
+                                                                  .weightList.length<index+1){
+                                                                controller.weightList.add(value);
+                                                                  }else{
+                                                                controller
+                                                                    .weightList[index] = value;
+                                                              }
+
                                                             },
                                                           ),
                                                         )
@@ -948,10 +959,13 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller
-                                                                  .capacityList
-                                                                  .insert(index,
-                                                                      value);
+                                                              if(controller
+                                                                  .capacityList.length<index+1){
+                                                                controller.capacityList.add(value);
+                                                              }else{
+                                                                controller
+                                                                    .capacityList[index] = value;
+                                                              }
                                                             },
                                                           ),
                                                         )
@@ -1064,10 +1078,13 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller
-                                                                  .typeList
-                                                                  .insert(index,
-                                                                      value);
+                                                              if(controller
+                                                                  .typeList.length<index+1){
+                                                                controller.typeList.add(value);
+                                                              }else{
+                                                                controller
+                                                                    .typeList[index] = value;
+                                                              }
                                                             },
                                                           ),
                                                         )
@@ -1077,6 +1094,14 @@ class AddNewProductNewView extends StatelessWidget {
                                                   SizedBox(
                                                     width: windowSize.width / 3,
                                                     child: TextFormField(
+                                                      onChanged:(val){
+                                                        if(val.length==1){
+                                                          controller.variationQuantity.add(int.parse(val));
+                                                        }else{
+                                                          controller.variationQuantity[index] = int.parse(val);
+                                                        }
+                                                        print(controller.variationQuantity.length);
+                                                      },
                                                       decoration:
                                                           InputDecoration(
                                                         hintText: 'QTY',
