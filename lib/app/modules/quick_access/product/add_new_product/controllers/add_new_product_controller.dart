@@ -1,26 +1,27 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/data/products/capacity/capacities_model.dart';
-import 'package:electronics_pos/app/data/products/capacity/capacity_repo.dart';
-import 'package:electronics_pos/app/data/products/colors/colors_model.dart';
-import 'package:electronics_pos/app/data/products/types/types_model.dart';
-import 'package:electronics_pos/app/data/products/weight/weight_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart';
+import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
+import '../../../../../data/products/colors/colors_model.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/sizes/sizes_model.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
+import '../../../../../data/products/types/types_model.dart';
 import '../../../../../data/products/types/types_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/warranty/warranty_repo.dart';
+import '../../../../../data/products/weight/weight_repo.dart';
 import '../../../../../data/products/weight/weights_mode.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -39,6 +40,8 @@ class AddNewProductController extends GetxController
   final productWeightRepo = ProductWeightRepoSingleton.instance;
   final productCapacityRepo = ProductCapacityRepoSingleton.instance;
   final productTypeRepo = ProductTypeRepoSingleton.instance;
+  final productWarrantyRepo = ProductWarrantyRepoSingleton.instance;
+
   List<int> deletedIndex = [];
   List<ProductColor> colorList = [];
   List<ProductSize> sizeList = [];
@@ -65,7 +68,8 @@ class AddNewProductController extends GetxController
         await productWeightRepo.getWeightList() &&
         await productSizeRepo.getSizeList() &&
         await productTypeRepo.getTypeList() &&
-        await productSizeRepo.getSizeList();
+        await productSizeRepo.getSizeList() &&
+        await productWarrantyRepo.getWarrantyList();
     update();
   }
   //----------API Data Providers---------//
@@ -331,6 +335,7 @@ class AddNewProductController extends GetxController
             manufacturer: manufactureController.text,
             manufacturingDate: manufacturingDateController.text,
             description: descriptionController.text,
+
             // Stock Info
 
             // Pricing Info

@@ -477,7 +477,8 @@ class AddNewProductNewView extends StatelessWidget {
                                   addAutomaticKeepAlives: false,
                                   itemCount: controller.variationList.value,
                                   itemBuilder: (context, index) => Visibility(
-                                    visible: !controller.deletedIndex.contains(index),
+                                    visible: !controller.deletedIndex
+                                        .contains(index),
                                     child: Row(
                                       children: [
                                         Expanded(
@@ -553,13 +554,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                             .copyWith(
                                                                           fontSize:
                                                                               10.sp,
-                                                                          color: AcnooAppColors
-                                                                              .kPrimary,
+                                                                          color:
+                                                                              AcnooAppColors.kPrimary,
                                                                         ),
                                                                         recognizer:
                                                                             TapGestureRecognizer()
-                                                                              ..onTap =
-                                                                                  () async {
+                                                                              ..onTap = () async {
                                                                                 controller.update();
                                                                                 await Get.offNamed(
                                                                                   '/product-color-list',
@@ -584,18 +584,23 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .productColor
                                                                   .map(
                                                                     (brand) =>
-                                                                        DropdownMenuItem<ProductColor>(
+                                                                        DropdownMenuItem<
+                                                                            ProductColor>(
                                                                       child: Text(
                                                                           brand.name ??
                                                                               ''),
-                                                                      value: brand,
+                                                                      value:
+                                                                          brand,
                                                                     ),
                                                                   )
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
                                                               print(value.name);
-                                                              controller.colorList.insert(index, value);
+                                                              controller
+                                                                  .colorList
+                                                                  .insert(index,
+                                                                      value);
                                                             },
                                                           ),
                                                         )
@@ -665,13 +670,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                             .copyWith(
                                                                           fontSize:
                                                                               10.sp,
-                                                                          color: AcnooAppColors
-                                                                              .kPrimary,
+                                                                          color:
+                                                                              AcnooAppColors.kPrimary,
                                                                         ),
                                                                         recognizer:
                                                                             TapGestureRecognizer()
-                                                                              ..onTap =
-                                                                                  () async {
+                                                                              ..onTap = () async {
                                                                                 controller.update();
                                                                                 await Get.offNamed(
                                                                                   '/product-size-list',
@@ -696,11 +700,13 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .productSizes
                                                                   .map(
                                                                     (brand) =>
-                                                                        DropdownMenuItem<ProductSize>(
+                                                                        DropdownMenuItem<
+                                                                            ProductSize>(
                                                                       child: Text(
                                                                           brand.name ??
                                                                               ''),
-                                                                      value: brand,
+                                                                      value:
+                                                                          brand,
                                                                       onTap:
                                                                           () {},
                                                                     ),
@@ -708,7 +714,10 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller.sizeList.insert(index, value);
+                                                              controller
+                                                                  .sizeList
+                                                                  .insert(index,
+                                                                      value);
                                                             },
                                                           ),
                                                         )
@@ -733,10 +742,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                     width: 0),
                                                             style:
                                                                 commonTextStyle,
-                                                            hint: Text('Weight'),
+                                                            hint:
+                                                                Text('Weight'),
                                                             decoration:
                                                                 InputDecoration(
-                                                              hintText: 'Weight',
+                                                              hintText:
+                                                                  'Weight',
                                                               hintStyle:
                                                                   commonTextStyle,
                                                               enabledBorder:
@@ -778,13 +789,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                             .copyWith(
                                                                           fontSize:
                                                                               10.sp,
-                                                                          color: AcnooAppColors
-                                                                              .kPrimary,
+                                                                          color:
+                                                                              AcnooAppColors.kPrimary,
                                                                         ),
                                                                         recognizer:
                                                                             TapGestureRecognizer()
-                                                                              ..onTap =
-                                                                                  () async {
+                                                                              ..onTap = () async {
                                                                                 controller.update();
                                                                                 await Get.offNamed(
                                                                                   '/product-weight-list',
@@ -809,17 +819,22 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .productWeights
                                                                   .map(
                                                                     (brand) =>
-                                                                        DropdownMenuItem<Weight>(
+                                                                        DropdownMenuItem<
+                                                                            Weight>(
                                                                       child: Text(
                                                                           brand.name ??
                                                                               ''),
-                                                                      value: brand,
+                                                                      value:
+                                                                          brand,
                                                                     ),
                                                                   )
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller.weightList.insert(index, value);
+                                                              controller
+                                                                  .weightList
+                                                                  .insert(index,
+                                                                      value);
                                                             },
                                                           ),
                                                         )
@@ -842,8 +857,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                             buttonStyleData:
                                                                 ButtonStyleData(
                                                                     width: 0),
-                                                            hint:
-                                                                Text('Capacity'),
+                                                            hint: Text(
+                                                                'Capacity'),
                                                             style:
                                                                 commonTextStyle,
                                                             decoration:
@@ -891,13 +906,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                             .copyWith(
                                                                           fontSize:
                                                                               10.sp,
-                                                                          color: AcnooAppColors
-                                                                              .kPrimary,
+                                                                          color:
+                                                                              AcnooAppColors.kPrimary,
                                                                         ),
                                                                         recognizer:
                                                                             TapGestureRecognizer()
-                                                                              ..onTap =
-                                                                                  () async {
+                                                                              ..onTap = () async {
                                                                                 controller.update();
                                                                                 await Get.offNamed(
                                                                                   '/product-capacity-list',
@@ -922,17 +936,22 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .productCapacitys
                                                                   .map(
                                                                     (brand) =>
-                                                                        DropdownMenuItem<Capacity>(
+                                                                        DropdownMenuItem<
+                                                                            Capacity>(
                                                                       child: Text(
                                                                           brand.name ??
                                                                               ''),
-                                                                      value: brand,
+                                                                      value:
+                                                                          brand,
                                                                     ),
                                                                   )
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller.capacityList.insert(index, value);
+                                                              controller
+                                                                  .capacityList
+                                                                  .insert(index,
+                                                                      value);
                                                             },
                                                           ),
                                                         )
@@ -1003,13 +1022,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                                             .copyWith(
                                                                           fontSize:
                                                                               10.sp,
-                                                                          color: AcnooAppColors
-                                                                              .kPrimary,
+                                                                          color:
+                                                                              AcnooAppColors.kPrimary,
                                                                         ),
                                                                         recognizer:
                                                                             TapGestureRecognizer()
-                                                                              ..onTap =
-                                                                                  () async {
+                                                                              ..onTap = () async {
                                                                                 controller.update();
                                                                                 await Get.offNamed(
                                                                                   '/product-type-list',
@@ -1034,17 +1052,22 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .productTypes
                                                                   .map(
                                                                     (brand) =>
-                                                                        DropdownMenuItem<Types>(
+                                                                        DropdownMenuItem<
+                                                                            Types>(
                                                                       child: Text(
                                                                           brand.name ??
                                                                               ''),
-                                                                      value: brand,
+                                                                      value:
+                                                                          brand,
                                                                     ),
                                                                   )
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              controller.typeList.insert(index, value);
+                                                              controller
+                                                                  .typeList
+                                                                  .insert(index,
+                                                                      value);
                                                             },
                                                           ),
                                                         )
@@ -1054,7 +1077,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                   SizedBox(
                                                     width: windowSize.width / 3,
                                                     child: TextFormField(
-                                                      decoration: InputDecoration(
+                                                      decoration:
+                                                          InputDecoration(
                                                         hintText: 'QTY',
                                                         hintStyle:
                                                             commonTextStyle,
@@ -1079,7 +1103,8 @@ class AddNewProductNewView extends StatelessWidget {
                                           visible: index != 0,
                                           child: InkWell(
                                             onTap: () {
-                                              controller.deletedIndex.add(index);
+                                              controller.deletedIndex
+                                                  .add(index);
                                               controller.update();
                                             },
                                             child: Icon(
@@ -1329,23 +1354,17 @@ class AddNewProductNewView extends StatelessWidget {
                                                 labelText: 'Product Warranty',
                                               ),
                                               hint: Text('Select Warranty'),
+                                              value: selectedWarranty.value,
                                               items: [
                                                 // First Item
                                                 AcnooDropdownStyle.firstItem(
-                                                  title: controller
-                                                          .drawerSettings[
-                                                              'Items Section']![
-                                                              'Brand']!
-                                                          .value
-                                                      ? '#'
-                                                      : 'Select Model',
+                                                  title: 'Select Warranty',
                                                   actionTitle: '+Add New',
                                                   onTap: () async {
-                                                    controller
-                                                        .selectedBrandModel
-                                                        .value = null;
+                                                    selectedWarranty.value =
+                                                        null;
                                                     await Get.offNamed(
-                                                      '/product-brand-model-list',
+                                                      '/product-warranty-list',
                                                       //Sending blank object to trigger !=null condition on WarrentyListView
                                                       arguments: {},
                                                     )?.then(
@@ -1356,10 +1375,23 @@ class AddNewProductNewView extends StatelessWidget {
                                                   },
                                                 ),
 
-                                                // TODO:Add Warrenty List here
                                                 // Warrenty List
+                                                ...controller
+                                                    .productWarrantyRepo
+                                                    .productWarrantys
+                                                    .map(
+                                                      (warranty) =>
+                                                          DropdownMenuItem(
+                                                        child: Text(
+                                                            warranty.name ??
+                                                                ''),
+                                                        value: warranty.id,
+                                                      ),
+                                                    )
+                                                    .toList()
                                               ],
-                                              onChanged: (value) {},
+                                              onChanged: (value) =>
+                                                  selectedWarranty(value),
                                             ),
                                             controller.selectedWarranty,
                                           ),
