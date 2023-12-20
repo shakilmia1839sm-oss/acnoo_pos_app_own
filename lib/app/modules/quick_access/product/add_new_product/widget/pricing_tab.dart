@@ -100,7 +100,8 @@ class PricingTab extends StatelessWidget {
                 ),
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
+                // FilteringTextInputFormatter.digitsOnly,
+                RangeInputFormatter(),
               ],
             ).marginOnly(bottom: 20),
           ),
@@ -113,8 +114,8 @@ class PricingTab extends StatelessWidget {
               controller: controller.discountController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: 'Discount Sales Price',
-                hintText: 'Enter Discount Sales Price',
+                labelText: 'Discount',
+                hintText: 'Enter Discount',
                 suffixIcon: ObxValue(
                   (selected) => AcnooDropdownSuffix<String?>(
                     value: selected.value,
@@ -135,7 +136,31 @@ class PricingTab extends StatelessWidget {
                 suffixIconConstraints: BoxConstraints.loose(
                   Size(136 + 8, 40 + 8),
                 ),
+                counterText: '',
               ),
+              validator: (value) {
+                if (value == null || value.isEmpty) return null;
+
+                final isFixed =
+                    controller.selectedDiscountType.value == "Fixed";
+                final salesPrice =
+                    num.tryParse(controller.salesPriceController.text) ?? 0;
+                final inputAmount = num.tryParse(value);
+
+                if (inputAmount == null) {
+                  return "Invalid input. Please enter a valid number.";
+                }
+
+                if (isFixed && inputAmount > salesPrice) {
+                  return "Invalid Discount Price";
+                } else if (!isFixed && (inputAmount < 0 || inputAmount > 100)) {
+                  return "Invalid Discount Percent";
+                }
+
+                return null;
+              },
+              maxLength:
+                  controller.selectedDiscountType.value == "Fixed" ? null : 3,
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
               ],
@@ -286,6 +311,32 @@ class PricingTab extends StatelessWidget {
           // )
         ],
       ),
+    );
+  }
+}
+
+class RangeInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+      TextEditingValue oldValue, TextEditingValue newValue) {
+    // Assume that the input is empty or starts with 0
+    if (newValue.text.isEmpty || newValue.text == "0") {
+      return newValue;
+    }
+
+    // Parse the input value
+    int value = int.tryParse(newValue.text) ?? 0;
+
+    // Ensure the value is within the desired range (0-100)
+    value = value.clamp(0, 100);
+
+    // Convert the value back to a string
+    String newText = value.toString();
+
+    // Return the updated text value
+    return newValue.copyWith(
+      text: newText,
+      selection: TextSelection.collapsed(offset: newText.length),
     );
   }
 }

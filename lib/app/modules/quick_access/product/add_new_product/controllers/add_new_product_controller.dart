@@ -162,7 +162,7 @@ class AddNewProductController extends GetxController
         purchasePriceController.text =
             editProductValue?.purchasePrice.toString() ?? '';
         salesPriceController.text =
-            editProductValue?.salePrice.toString() ?? '';
+            editProductValue?.unitPrice.toString() ?? '';
 
         selectedDiscountType(editProductValue?.discountType);
         discountController.text = editProductValue?.discount.toString() ?? '';
@@ -342,14 +342,9 @@ class AddNewProductController extends GetxController
             purchasePrice: purchasePriceController.text,
             salePrice: salesPriceController.text,
             discountType: selectedDiscountType.value,
-            discount: switch (selectedDiscountType.value) {
-              "Fixed" => discountController.text,
-              _ => null,
-            },
-            discountInPercent: switch (selectedDiscountType.value) {
-              "Fixed" => null,
-              _ => discountController.text,
-            },
+            discount: discountController.text.isNotEmpty
+                ? discountController.text
+                : "0",
             dealerPrice: dealerPriceController.text,
             wholesalePrice: wholeSalePriceController.text,
             // Pricing Info
@@ -405,7 +400,9 @@ class AddNewProductController extends GetxController
             purchasePrice: purchasePriceController.text,
             salePrice: salesPriceController.text,
             discountType: selectedDiscountType.value,
-            discount: discountController.text,
+            discount: discountController.text.isNotEmpty
+                ? discountController.text
+                : "0",
             dealerPrice: dealerPriceController.text,
             wholesalePrice: wholeSalePriceController.text,
             // Pricing Info

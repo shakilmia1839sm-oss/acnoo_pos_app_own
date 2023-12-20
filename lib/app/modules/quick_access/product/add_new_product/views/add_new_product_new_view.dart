@@ -1,8 +1,4 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/data/products/capacity/capacities_model.dart';
-import 'package:electronics_pos/app/data/products/sizes/sizes_model.dart';
-import 'package:electronics_pos/app/data/products/types/types_model.dart';
-import 'package:electronics_pos/app/data/products/weight/weights_mode.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/gestures.dart';
@@ -13,7 +9,11 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../../data/products/capacity/capacities_model.dart';
 import '../../../../../data/products/colors/colors_model.dart';
+import '../../../../../data/products/sizes/sizes_model.dart';
+import '../../../../../data/products/types/types_model.dart';
+import '../../../../../data/products/weight/weights_mode.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
