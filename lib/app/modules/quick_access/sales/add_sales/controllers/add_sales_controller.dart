@@ -322,7 +322,15 @@ class AddSalesController extends GetxController {
 
   //---------Selected Options----------//
   List<String> salesMode = ['Credit', 'Cash'];
-  RxString selectedSalesMode = ''.obs;
+  RxString selectedSalesMode = RxString('');
+  void handleSalesMode(String value) {
+    selectedSalesMode.value = value;
+    selectedParty.value = null;
+    partyListController.clear();
+    buyerNameController.clear();
+    buyerPhoneController.clear();
+    update();
+  }
 
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
 

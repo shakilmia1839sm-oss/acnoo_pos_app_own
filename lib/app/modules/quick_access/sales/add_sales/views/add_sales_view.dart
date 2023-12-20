@@ -1,10 +1,10 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -43,12 +43,9 @@ class AddSalesView extends StatelessWidget {
                       AcnooCustomToggle(
                         values: ['Credit', 'Cash'],
                         selectedValue: controller.selectedSalesMode.value,
-                        onValueChanged: (value) {
-                          controller.selectedSalesMode.value = value;
-                          controller.update();
-                        },
+                        onValueChanged: controller.handleSalesMode,
                       ),
-                      RSizedBox(width: 16),
+                      const Gap(16),
                       InkResponse(
                         onTap: () => controller.scaffoldKey.currentState
                             ?.openEndDrawer(),
@@ -652,11 +649,62 @@ class AddSalesView extends StatelessWidget {
                                           ],
                                         ),
                                 ),
+
+                                //Warehouse
+                                DropdownButtonFormField2(
+                                  hint: Text('Select Warehouse'),
+                                  decoration:
+                                      InputDecoration(labelText: 'Warehouse'),
+                                  style: AcnooDropdownStyle.textStyle,
+                                  iconStyleData: AcnooDropdownStyle.iconStyle,
+                                  dropdownStyleData:
+                                      AcnooDropdownStyle.dropdownStyle,
+                                  buttonStyleData:
+                                      AcnooDropdownStyle.buttonStyle,
+                                  items: [
+                                    //First Item
+                                    AcnooDropdownStyle.firstItem(
+                                      title: 'Select Warehouse',
+                                      actionTitle: '+ Add New',
+                                      onTap: () async {
+                                        controller.selectedWarehouse = null;
+                                        await Get.offNamed(
+                                          '/warehouse-list',
+                                          //Sending blank object to trigger !=null condition on CategoryListView
+                                          arguments: {},
+                                        )?.then(
+                                          (value) {
+                                            controller.selectedWarehouse =
+                                                value;
+                                            controller.update();
+                                          },
+                                        );
+                                      },
+                                    ),
+
+                                    //Brand List
+                                    ...List.generate(
+                                      controller
+                                          .warehouseRepo.warehouseList.length,
+                                      (index) => DropdownMenuItem(
+                                        child: Text(controller.warehouseRepo
+                                            .warehouseList[index].name),
+                                        value: controller.warehouseRepo
+                                            .warehouseList[index].id,
+                                      ),
+                                    )
+                                  ],
+                                  value: controller.selectedWarehouse,
+                                  onChanged: (value) {
+                                    controller.selectedWarehouse = value;
+                                    controller.update();
+                                  },
+                                ).marginOnly(bottom: 20),
+
                                 //Item Added
                                 Column(
                                   children: [
                                     Container(
-                                      // padding: REdgeInsets.symmetric(
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(4),
                                         border: Border.all(
@@ -991,91 +1039,6 @@ class AddSalesView extends StatelessWidget {
                                     RSizedBox(height: 24),
                                   ],
                                 ),
-
-                                //Warehouse
-                                DropdownButtonFormField2(
-                                  hint: Text('Select Warehouse'),
-                                  decoration:
-                                      InputDecoration(labelText: 'Warehouse'),
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 16.sp,
-                                    color: AcnooAppColors.k02,
-                                  ),
-                                  iconStyleData: IconStyleData(
-                                      icon: Icon(UniconsLine.angle_down)),
-                                  dropdownStyleData: DropdownStyleData(
-                                    width: 366.w,
-                                    maxHeight: 300.h,
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(6)),
-                                  ),
-                                  items: [
-                                    //First Item
-                                    DropdownMenuItem(
-                                      enabled: false,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Select Warehouse',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 14.spMax,
-                                              color: AcnooAppColors.k03,
-                                            ),
-                                          ),
-                                          Text.rich(
-                                            TextSpan(
-                                              text: '+ Add New',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 14.spMax,
-                                                color: AcnooAppColors.kPrimary,
-                                              ),
-                                              recognizer: TapGestureRecognizer()
-                                                ..onTap = () async {
-                                                  controller.selectedWarehouse =
-                                                      null;
-                                                  controller.update();
-                                                  await Get.offNamed(
-                                                    '/warehouse-list',
-                                                    //Sending blank object to trigger !=null condition on CategoryListView
-                                                    arguments: {},
-                                                  )?.then(
-                                                    (value) {
-                                                      controller
-                                                              .selectedWarehouse =
-                                                          value;
-                                                      controller.update();
-                                                    },
-                                                  );
-                                                },
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-
-                                    //Brand List
-                                    ...List.generate(
-                                      controller
-                                          .warehouseRepo.warehouseList.length,
-                                      (index) => DropdownMenuItem(
-                                        child: Text(controller.warehouseRepo
-                                            .warehouseList[index].name),
-                                        value: controller.warehouseRepo
-                                            .warehouseList[index].id,
-                                      ),
-                                    )
-                                  ],
-                                  value: controller.selectedWarehouse,
-                                  onChanged: (value) {
-                                    controller.selectedWarehouse = value;
-                                    controller.update();
-                                  },
-                                ).marginOnly(bottom: 20),
 
                                 //Subtotal section
                                 Container(
