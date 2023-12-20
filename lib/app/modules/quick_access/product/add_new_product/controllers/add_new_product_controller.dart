@@ -165,7 +165,11 @@ class AddNewProductController extends GetxController
             editProductValue?.unitPrice.toString() ?? '';
 
         selectedDiscountType(editProductValue?.discountType);
-        discountController.text = editProductValue?.discount.toString() ?? '';
+
+        discountController.text = selectedDiscountType.value == "Fixed"
+            ? (editProductValue?.discount ?? "").toString()
+            : (editProductValue?.discountPercent ?? "").toString();
+
         dealerPriceController.text =
             editProductValue?.dealerPrice.toString() ?? '';
         wholeSalePriceController.text =
@@ -425,7 +429,6 @@ class AddNewProductController extends GetxController
         },
         loadingWidget: loadingWidget,
       );
-
   //-------------Edit Product Function--------------//
 
   @override

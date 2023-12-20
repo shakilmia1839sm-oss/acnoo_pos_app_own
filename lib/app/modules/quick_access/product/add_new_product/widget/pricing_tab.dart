@@ -100,8 +100,7 @@ class PricingTab extends StatelessWidget {
                 ),
               ),
               inputFormatters: [
-                // FilteringTextInputFormatter.digitsOnly,
-                RangeInputFormatter(),
+                FilteringTextInputFormatter.digitsOnly,
               ],
             ).marginOnly(bottom: 20),
           ),
@@ -129,6 +128,7 @@ class PricingTab extends StatelessWidget {
                     ],
                     onChanged: (value) {
                       selected.value = value;
+                      controller.update();
                     },
                   ).marginAll(8),
                   controller.selectedDiscountType,
@@ -159,11 +159,9 @@ class PricingTab extends StatelessWidget {
 
                 return null;
               },
-              maxLength:
-                  controller.selectedDiscountType.value == "Fixed" ? null : 3,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-              ],
+              inputFormatters: controller.selectedDiscountType.value == "Fixed"
+                  ? null
+                  : [FilteringTextInputFormatter.allow(RegExp(r'[.0-9]'))],
             ).marginOnly(bottom: 20),
           ),
 
@@ -311,32 +309,6 @@ class PricingTab extends StatelessWidget {
           // )
         ],
       ),
-    );
-  }
-}
-
-class RangeInputFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
-    // Assume that the input is empty or starts with 0
-    if (newValue.text.isEmpty || newValue.text == "0") {
-      return newValue;
-    }
-
-    // Parse the input value
-    int value = int.tryParse(newValue.text) ?? 0;
-
-    // Ensure the value is within the desired range (0-100)
-    value = value.clamp(0, 100);
-
-    // Convert the value back to a string
-    String newText = value.toString();
-
-    // Return the updated text value
-    return newValue.copyWith(
-      text: newText,
-      selection: TextSelection.collapsed(offset: newText.length),
     );
   }
 }

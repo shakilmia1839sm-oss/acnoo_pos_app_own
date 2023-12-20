@@ -28,7 +28,7 @@ class StockTab extends StatelessWidget {
             child: TextFormField(
               controller: controller.productQtyController,
               keyboardType: TextInputType.number,
-              enabled: !controller.isEditMode,
+              // enabled: !controller.isEditMode,
               decoration: InputDecoration(
                 labelText: 'Quantity*',
                 hintText: 'Enter Quantity',
