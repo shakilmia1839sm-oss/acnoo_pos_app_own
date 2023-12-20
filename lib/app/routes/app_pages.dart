@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../modules/quick_access/product/product_type_list/modules/add_product_type/bindings/add_product_type_binding.dart';
-import '../modules/quick_access/product/product_type_list/modules/add_product_type/views/add_product_type_view.dart';
+import '../modules/quick_access/product/product_warranty_list/modules/add_product_warranty/bindings/add_product_warranty_binding.dart';
+import '../modules/quick_access/product/product_warranty_list/modules/add_product_warranty/views/add_product_warranty_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -109,7 +109,11 @@ import '../modules/quick_access/product/product_size_list/modules/add_new_produc
 import '../modules/quick_access/product/product_size_list/modules/add_new_product_size/views/add_new_product_size_view.dart';
 import '../modules/quick_access/product/product_size_list/views/product_size_list_view.dart';
 import '../modules/quick_access/product/product_type_list/bindings/product_type_list_binding.dart';
+import '../modules/quick_access/product/product_type_list/modules/add_product_type/bindings/add_product_type_binding.dart';
+import '../modules/quick_access/product/product_type_list/modules/add_product_type/views/add_product_type_view.dart';
 import '../modules/quick_access/product/product_type_list/views/product_type_list_view.dart';
+import '../modules/quick_access/product/product_warranty_list/bindings/product_warranty_list_binding.dart';
+import '../modules/quick_access/product/product_warranty_list/views/product_warranty_list_view.dart';
 import '../modules/quick_access/product/product_weight_list/bindings/product_weight_list_binding.dart';
 import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/bindings/add_product_weight_binding.dart';
 import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/views/add_product_weight_view.dart';
@@ -862,6 +866,16 @@ class AppPages {
       name: _Paths.ADD_PRODUCT_TYPE,
       page: () => const AddProductTypeView(),
       binding: AddProductTypeBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_WARRANTY_LIST,
+      page: () => const ProductWarrantyListView(),
+      binding: ProductWarrantyListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PRODUCT_WARRANTY,
+      page: () => const AddProductWarrantyView(),
+      binding: AddProductWarrantyBinding(),
     ),
   ];
 }

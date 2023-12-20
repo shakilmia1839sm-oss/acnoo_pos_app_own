@@ -121,6 +121,8 @@ abstract class Routes {
   static const ADD_PRODUCT_WEIGHT = _Paths.ADD_PRODUCT_WEIGHT;
   static const PRODUCT_TYPE_LIST = _Paths.PRODUCT_TYPE_LIST;
   static const ADD_PRODUCT_TYPE = _Paths.ADD_PRODUCT_TYPE;
+  static const PRODUCT_WARRANTY_LIST = _Paths.PRODUCT_WARRANTY_LIST;
+  static const ADD_PRODUCT_WARRANTY = _Paths.ADD_PRODUCT_WARRANTY;
 }
 
 abstract class _Paths {
@@ -243,4 +245,6 @@ abstract class _Paths {
   static const ADD_PRODUCT_WEIGHT = '/add-product-weight';
   static const PRODUCT_TYPE_LIST = '/product-type-list';
   static const ADD_PRODUCT_TYPE = '/add-product-type';
+  static const PRODUCT_WARRANTY_LIST = '/product-warranty-list';
+  static const ADD_PRODUCT_WARRANTY = '/add-product-warranty';
 }
