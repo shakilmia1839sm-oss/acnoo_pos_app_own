@@ -229,9 +229,9 @@ class AddPartiesView extends StatelessWidget {
                     child: Padding(
                       padding: REdgeInsets.all(24),
                       child: switch (controller.tabController.index) {
-                        0 => BalanceTab(),
-                        1 => AddressTab(),
-                        2 => ReferenceTab(),
+                        0 => BalanceTab(controller: controller),
+                        1 => AddressTab(controller: controller),
+                        2 => ReferenceTab(controller: controller),
                         _ => SizedBox(),
                       },
                     ),
@@ -247,143 +247,324 @@ class AddPartiesView extends StatelessWidget {
 }
 
 class BalanceTab extends StatelessWidget {
-  const BalanceTab({Key? key}) : super(key: key);
-
+  const BalanceTab({super.key, required this.controller});
+  final AddPartiesController controller;
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AddPartiesController>(
-      builder: (controller) => Form(
-        key: controller.balanceFormKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                //Opening Balance
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.openingBalanceController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: 'Opening Balance',
-                      hintText: 'Ex. 20',
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "Please enter balance";
-                      }
-                      return null;
-                    },
-                  ),
+            //Opening Balance
+            Expanded(
+              child: TextFormField(
+                controller: controller.openingBalanceController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: 'Opening Balance',
+                  hintText: 'Ex. 20',
                 ),
-                RSizedBox(width: 14),
-
-                //Balance Type
-                Expanded(
-                  child: DropdownButton2(
-                    underline: SizedBox(),
-                    style: AcnooTextStyle.kSubtitleText
-                        .copyWith(color: AcnooAppColors.k02),
-                    customButton: InputDecorator(
-                      decoration: InputDecoration(
-                        suffixIcon: Icon(UniconsLine.angle_down),
-                      ),
-                      child: Text(controller.selectedBalanceType!,
-                          style: AcnooTextStyle.kSubtitleText),
-                    ),
-                    value: controller.selectedBalanceType,
-                    items: [
-                      DropdownMenuItem(
-                        child: Text('Advance'),
-                        value: 'Advance',
-                      ),
-                      DropdownMenuItem(
-                        child: Text('Due'),
-                        value: 'Due',
-                      )
-                    ],
-                    onChanged: (value) {
-                      controller.selectedBalanceType = value;
-                      controller.update();
-                    },
-                  ),
-                ),
-              ],
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Please enter balance";
+                  }
+                  return null;
+                },
+              ),
             ),
-            RSizedBox(height: 20),
-            Row(
-              children: [
-                //Credit Limit
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.creditLimitController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: 'Credit Limit',
-                      hintText: 'Ex. 20',
-                    ),
-                  ),
-                ),
-                RSizedBox(width: 14),
+            RSizedBox(width: 14),
 
-                //As Of Date
-                Expanded(
-                  child: TextFormField(
-                    controller: controller.asOfDateController,
-                    readOnly: true,
-                    onTap: () => showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(2023),
-                      lastDate: DateTime(2024),
-                    ).then(
-                      (selectedDate) {
-                        controller.selectedAsOfDate = selectedDate;
-                        controller.asOfDateController.text =
-                            DateFormat('yyyy-MM-dd').format(selectedDate!);
-                      },
-                    ),
-                    decoration: InputDecoration(
-                      labelText: 'As of Date',
-                      hintText: 'Select date',
-                    ),
+            //Balance Type
+            Expanded(
+              child: DropdownButton2(
+                underline: SizedBox(),
+                style: AcnooTextStyle.kSubtitleText
+                    .copyWith(color: AcnooAppColors.k02),
+                customButton: InputDecorator(
+                  decoration: InputDecoration(
+                    suffixIcon: Icon(UniconsLine.angle_down),
                   ),
-                )
-              ],
+                  child: Text(controller.selectedBalanceType!,
+                      style: AcnooTextStyle.kSubtitleText),
+                ),
+                value: controller.selectedBalanceType,
+                items: [
+                  DropdownMenuItem(
+                    child: Text('Advance'),
+                    value: 'Advance',
+                  ),
+                  DropdownMenuItem(
+                    child: Text('Due'),
+                    value: 'Due',
+                  )
+                ],
+                onChanged: (value) {
+                  controller.selectedBalanceType = value;
+                  controller.update();
+                },
+              ),
             ),
           ],
         ),
-      ),
+        RSizedBox(height: 20),
+        Row(
+          children: [
+            //Credit Limit
+            Expanded(
+              child: TextFormField(
+                controller: controller.creditLimitController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: 'Credit Limit',
+                  hintText: 'Ex. 20',
+                ),
+              ),
+            ),
+            RSizedBox(width: 14),
+
+            //As Of Date
+            Expanded(
+              child: TextFormField(
+                controller: controller.asOfDateController,
+                readOnly: true,
+                onTap: () => showDatePicker(
+                  context: context,
+                  initialDate: DateTime.now(),
+                  firstDate: DateTime(2023),
+                  lastDate: DateTime(2024),
+                ).then(
+                  (selectedDate) {
+                    controller.selectedAsOfDate = selectedDate;
+                    controller.asOfDateController.text =
+                        DateFormat('yyyy-MM-dd').format(selectedDate!);
+                  },
+                ),
+                decoration: InputDecoration(
+                  labelText: 'As of Date',
+                  hintText: 'Select date',
+                ),
+              ),
+            )
+          ],
+        ),
+      ],
     );
   }
 }
 
 class AddressTab extends StatelessWidget {
-  const AddressTab({super.key});
+  const AddressTab({super.key, required this.controller});
+  final AddPartiesController controller;
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AddPartiesController>(
-      builder: (controller) => Column(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextFormField(
+          controller: controller.partyAddressController,
+          keyboardType: TextInputType.streetAddress,
+          decoration: InputDecoration(
+            labelText: 'Address 1',
+            hintText: 'Enter balance',
+          ),
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          controller: controller.partyEmailController,
+          keyboardType: TextInputType.emailAddress,
+          decoration: InputDecoration(
+            labelText: 'Email',
+            hintText: 'Enter Email',
+          ),
+        ),
+        RSizedBox(height: 20),
+        Text(
+          'NID/ Passport*',
+          style: AcnooTextStyle.kSubtitleText
+              .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
+        ),
+        RSizedBox(height: 8),
+        DottedBorder(
+          color: AcnooAppColors.k03,
+          radius: Radius.circular(4),
+          dashPattern: [5, 5, 5],
+          borderType: BorderType.RRect,
+          child: Container(
+            height: 120.h,
+            width: 366.w,
+            padding: REdgeInsets.all(38),
+            decoration: BoxDecoration(
+              image: controller.partyNidPassportImage.value != null
+                  ? DecorationImage(
+                      fit: BoxFit.cover,
+                      image: FileImage(
+                        controller.partyNidPassportImage.value!,
+                      ),
+                    )
+                  : controller.editPartyValue?.nidPassportImage != null
+                      ? DecorationImage(
+                          image: NetworkImage(
+                            controller.apiConf.imageBaseUrl +
+                                'storage/' +
+                                controller.editPartyValue!.nidPassportImage!,
+                          ),
+                          fit: BoxFit.cover,
+                        )
+                      : null,
+            ),
+            child: InkWell(
+              onTap: () => showDialog(
+                context: context,
+                builder: (context) => AcnooImagePickerPopup(
+                  galleryImage: () => controller.addNidPassportImage(
+                    initImage: controller.partyNidPassportImage,
+                  ),
+                  cameraImage: () => controller.addNidPassportImage(
+                    initImage: controller.partyNidPassportImage,
+                    isCamera: true,
+                  ),
+                ),
+              ),
+              child: Container(
+                height: 44.h,
+                width: 44.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AcnooAppColors.kPrimary,
+                ),
+                child: Icon(
+                  BootstrapIcons.camera,
+                  size: 20.spMax,
+                  color: AcnooAppColors.kWhite,
+                ),
+              ),
+            ),
+          ),
+        )
+      ],
+    );
+  }
+}
+
+class ReferenceTab extends StatelessWidget {
+  const ReferenceTab({super.key, required this.controller});
+  final AddPartiesController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: controller.referenceFormKey,
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          Text.rich(
+            TextSpan(
+              text: 'Reference  ',
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 20.sp,
+                color: AcnooAppColors.k02,
+                fontWeight: FontWeight.w600,
+              ),
+              children: [
+                TextSpan(
+                  text: '(${controller.partyReferences.length} to 3)',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 20.sp,
+                    color: AcnooAppColors.k03,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          RSizedBox(height: 8),
+
+          //Reference Counter
+          Visibility(
+            visible: controller.partyReferences.isNotEmpty,
+            child: Column(
+              children: List.generate(
+                controller.partyReferences.length,
+                (index) => Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      controller.partyReferences[index].name,
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.k03,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        controller.partyReferences.removeAt(index);
+                        controller.update();
+                      },
+                      style: ButtonStyle(
+                        foregroundColor: MaterialStateColor.resolveWith(
+                            (states) => AcnooAppColors.k06),
+                        textStyle: MaterialStateProperty.all(
+                          AcnooTextStyle.kSubtitleText,
+                        ),
+                      ),
+                      child: Text('Remove'),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+          RSizedBox(height: 8 * 2),
           TextFormField(
-            controller: controller.partyAddressController,
-            keyboardType: TextInputType.streetAddress,
+            controller: controller.referenceFullNameController,
+            keyboardType: TextInputType.name,
             decoration: InputDecoration(
-              labelText: 'Address 1',
-              hintText: 'Enter balance',
+              labelText: 'Full Name*',
+              hintText: 'Enter full name',
+            ),
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return "Please enter full name";
+              }
+              return null;
+            },
+          ),
+          RSizedBox(height: 20),
+          TextFormField(
+            controller: controller.referencePhoneNumberController,
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(
+              labelText: 'Mobile Number*',
+              hintText: 'Enter mobile number',
+            ),
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return "Please enter mobile number";
+              }
+              return null;
+            },
+          ),
+          RSizedBox(height: 20),
+          TextFormField(
+            controller: controller.referenceEmailController,
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(
+              labelText: 'Email',
+              hintText: 'Enter email',
             ),
           ),
           RSizedBox(height: 20),
           TextFormField(
-            controller: controller.partyEmailController,
-            keyboardType: TextInputType.emailAddress,
+            controller: controller.referenceAddressController,
+            keyboardType: TextInputType.streetAddress,
             decoration: InputDecoration(
-              labelText: 'Email',
-              hintText: 'Enter Email',
+              labelText: 'Address',
+              hintText: 'Enter address',
             ),
           ),
           RSizedBox(height: 20),
@@ -403,33 +584,24 @@ class AddressTab extends StatelessWidget {
               width: 366.w,
               padding: REdgeInsets.all(38),
               decoration: BoxDecoration(
-                image: controller.partyNidPassportImage.value != null
+                image: controller.refNidPassportImage.value != null
                     ? DecorationImage(
                         fit: BoxFit.cover,
                         image: FileImage(
-                          controller.partyNidPassportImage.value!,
+                          controller.refNidPassportImage.value!,
                         ),
                       )
-                    : controller.editPartyValue?.nidPassportImage != null
-                        ? DecorationImage(
-                            image: NetworkImage(
-                              controller.apiConf.imageBaseUrl +
-                                  'storage/' +
-                                  controller.editPartyValue!.nidPassportImage!,
-                            ),
-                            fit: BoxFit.cover,
-                          )
-                        : null,
+                    : null,
               ),
               child: InkWell(
                 onTap: () => showDialog(
                   context: context,
                   builder: (context) => AcnooImagePickerPopup(
                     galleryImage: () => controller.addNidPassportImage(
-                      initImage: controller.partyNidPassportImage,
+                      initImage: controller.refNidPassportImage,
                     ),
                     cameraImage: () => controller.addNidPassportImage(
-                      initImage: controller.partyNidPassportImage,
+                      initImage: controller.refNidPassportImage,
                       isCamera: true,
                     ),
                   ),
@@ -449,213 +621,33 @@ class AddressTab extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+          RSizedBox(height: 8 * 2),
+
+          //Add Reference Button
+          InkWell(
+            onTap: () {
+              if (controller.referenceFormKey.currentState!.validate()) {
+                controller.handleAddReference(
+                  fullName: controller.referenceFullNameController.text,
+                  mobileNumber: controller.referencePhoneNumberController.text,
+                  email: controller.referenceEmailController.text,
+                  nidPassportImage: controller.refNidPassportImage.value,
+                );
+              }
+            },
+            child: Row(
+              children: [
+                Icon(
+                  Icons.add_circle_outline,
+                  color: AcnooAppColors.kPrimary,
+                ),
+                RSizedBox(width: 8),
+                Text('Add Reference')
+              ],
+            ),
           )
         ],
-      ),
-    );
-  }
-}
-
-class ReferenceTab extends StatelessWidget {
-  const ReferenceTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return GetBuilder<AddPartiesController>(
-      builder: (controller) => Form(
-        key: controller.referenceFormKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text.rich(
-              TextSpan(
-                text: 'Reference  ',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 20.sp,
-                  color: AcnooAppColors.k02,
-                  fontWeight: FontWeight.w600,
-                ),
-                children: [
-                  TextSpan(
-                    text: '(${controller.partyReferences.length} to 3)',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 20.sp,
-                      color: AcnooAppColors.k03,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            RSizedBox(height: 8),
-
-            //Reference Counter
-            Visibility(
-              visible: controller.partyReferences.isNotEmpty,
-              child: Column(
-                children: List.generate(
-                  controller.partyReferences.length,
-                  (index) => Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        controller.partyReferences[index].name,
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: AcnooAppColors.k03,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          controller.partyReferences.removeAt(index);
-                          controller.update();
-                        },
-                        style: ButtonStyle(
-                          foregroundColor: MaterialStateColor.resolveWith(
-                              (states) => AcnooAppColors.k06),
-                          textStyle: MaterialStateProperty.all(
-                            AcnooTextStyle.kSubtitleText,
-                          ),
-                        ),
-                        child: Text('Remove'),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            RSizedBox(height: 8 * 2),
-            TextFormField(
-              controller: controller.referenceFullNameController,
-              keyboardType: TextInputType.name,
-              decoration: InputDecoration(
-                labelText: 'Full Name*',
-                hintText: 'Enter full name',
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Please enter full name";
-                }
-                return null;
-              },
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              controller: controller.referencePhoneNumberController,
-              keyboardType: TextInputType.phone,
-              decoration: InputDecoration(
-                labelText: 'Mobile Number*',
-                hintText: 'Enter mobile number',
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Please enter mobile number";
-                }
-                return null;
-              },
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              controller: controller.referenceEmailController,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                labelText: 'Email',
-                hintText: 'Enter email',
-              ),
-            ),
-            RSizedBox(height: 20),
-            TextFormField(
-              controller: controller.referenceAddressController,
-              keyboardType: TextInputType.streetAddress,
-              decoration: InputDecoration(
-                labelText: 'Address',
-                hintText: 'Enter address',
-              ),
-            ),
-            RSizedBox(height: 20),
-            Text(
-              'NID/ Passport*',
-              style: AcnooTextStyle.kSubtitleText
-                  .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
-            ),
-            RSizedBox(height: 8),
-            DottedBorder(
-              color: AcnooAppColors.k03,
-              radius: Radius.circular(4),
-              dashPattern: [5, 5, 5],
-              borderType: BorderType.RRect,
-              child: Container(
-                height: 120.h,
-                width: 366.w,
-                padding: REdgeInsets.all(38),
-                decoration: BoxDecoration(
-                  image: controller.refNidPassportImage.value != null
-                      ? DecorationImage(
-                          fit: BoxFit.cover,
-                          image: FileImage(
-                            controller.refNidPassportImage.value!,
-                          ),
-                        )
-                      : null,
-                ),
-                child: InkWell(
-                  onTap: () => showDialog(
-                    context: context,
-                    builder: (context) => AcnooImagePickerPopup(
-                      galleryImage: () => controller.addNidPassportImage(
-                        initImage: controller.refNidPassportImage,
-                      ),
-                      cameraImage: () => controller.addNidPassportImage(
-                        initImage: controller.refNidPassportImage,
-                        isCamera: true,
-                      ),
-                    ),
-                  ),
-                  child: Container(
-                    height: 44.h,
-                    width: 44.h,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AcnooAppColors.kPrimary,
-                    ),
-                    child: Icon(
-                      BootstrapIcons.camera,
-                      size: 20.spMax,
-                      color: AcnooAppColors.kWhite,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            RSizedBox(height: 8 * 2),
-
-            //Add Reference Button
-            InkWell(
-              onTap: () {
-                if (controller.referenceFormKey.currentState!.validate()) {
-                  controller.handleAddReference(
-                    fullName: controller.referenceFullNameController.text,
-                    mobileNumber:
-                        controller.referencePhoneNumberController.text,
-                    email: controller.referenceEmailController.text,
-                    nidPassportImage: controller.refNidPassportImage.value,
-                  );
-                }
-              },
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.add_circle_outline,
-                    color: AcnooAppColors.kPrimary,
-                  ),
-                  RSizedBox(width: 8),
-                  Text('Add Reference')
-                ],
-              ),
-            )
-          ],
-        ),
       ),
     );
   }

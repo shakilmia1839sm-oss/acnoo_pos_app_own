@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
@@ -14,9 +16,37 @@ class _PartiesRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  List<Party> partiesList = <Party>[];
+  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
+    sendTimeout: Duration(seconds: 20),
+    connectTimeout: Duration(seconds: 20),
+    receiveTimeout: Duration(seconds: 20),
+  ))
+    ..interceptors.add(PrettyDioLogger(
+      requestHeader: true,
+      requestBody: true,
+      responseBody: true,
+      responseHeader: false,
+      compact: false,
+    ));
+  final Duration _defaultTimeOut = Duration(seconds: 20);
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
+
+  //-----------Request Header-------------//
+  Map<String, String?> _getHeaders({String? token}) {
+    Map<String, String?> headers = {
+      'Accept': 'application/json',
+    };
+
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
+    }
+
+    return headers;
+  }
+
+  //-----------Request Header-------------//
+  List<Party> partiesList = <Party>[];
 
   Future<bool> getPartiesList() async {
     bool loadingComplete = true;
@@ -94,6 +124,26 @@ class _PartiesRepository {
     } on http.ClientException catch (e) {
       print(e);
       return null;
+    }
+  }
+
+  Future<Party?> getPartyDetails(int partyID) async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.partiesList + "/$partyID",
+        options: dio.Options(
+          headers: _getHeaders(
+            token: await _getJWT(),
+          ),
+        ),
+      );
+
+      Party? _party =
+          Party.fromJson(jsonDecode(jsonEncode(_response.data))["data"]);
+
+      print("object ${_party.name}");
+    } on dio.DioException catch (e) {
+      print(e.message);
     }
   }
 
@@ -182,7 +232,7 @@ class _PartiesRepository {
         reference: reference ?? [],
       );
 
-      print(jsonEncode(newParty));
+      log(jsonEncode(newParty));
 
       dio.Response response = await dioClient.put(
         _apiConf.baseUrl + _apiConf.partiesList + "/$partyID",

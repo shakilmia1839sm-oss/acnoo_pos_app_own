@@ -1,17 +1,21 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 
 class PartyDetailsController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
-  late Party party;
-  void assignParty() {
-    int partyID = Get.arguments['partyID'];
-    party = partiesRepo.partiesList.firstWhere((party) => party.id == partyID);
-  }
+  late final Party party = Get.arguments?["party"] as Party;
+  // void assignParty() {
+  //   var _data = Get.arguments?["party"];
+
+  //   if (_data != null && _data is Party) {
+  //     party = _data;
+  //   }
+  // }
 
   String getPartyType() {
     switch (party.partyType) {
@@ -89,8 +93,9 @@ class PartyDetailsController extends GetxController {
   }
 
   @override
-  void onInit() {
-    assignParty();
+  void onInit() async {
+    // assignParty();
+    // await partiesRepo.getPartyDetails(11);
     super.onInit();
   }
 }

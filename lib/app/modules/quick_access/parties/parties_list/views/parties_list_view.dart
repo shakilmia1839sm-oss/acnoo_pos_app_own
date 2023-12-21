@@ -132,10 +132,8 @@ class PartiesListView extends StatelessWidget {
                     party: party,
                     onTap: () async => await Get.toNamed(
                       '/party-details',
-                      arguments: {'partyID': party.id},
-                    )?.then(
-                      (value) => controller.pagingController.refresh(),
-                    ),
+                      arguments: {'party': party},
+                    )?.then((value) => controller.update()),
                   ),
                 ),
               ),
