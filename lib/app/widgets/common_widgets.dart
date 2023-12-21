@@ -606,7 +606,7 @@ class AcnooInfoRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RSizedBox(
+          SizedBox(
             width: width,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
