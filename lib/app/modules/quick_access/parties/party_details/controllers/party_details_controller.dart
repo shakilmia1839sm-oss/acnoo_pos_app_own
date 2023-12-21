@@ -8,7 +8,7 @@ import '../../../../../widgets/common_widgets.dart';
 
 class PartyDetailsController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
-  late final Party party = Get.arguments?["party"] as Party;
+   Party party = Party();
   // void assignParty() {
   //   var _data = Get.arguments?["party"];
 
@@ -94,6 +94,7 @@ class PartyDetailsController extends GetxController {
 
   @override
   void onInit() async {
+    party = Get.arguments?["party"] as Party;
     // assignParty();
     // await partiesRepo.getPartyDetails(11);
     super.onInit();

@@ -7,6 +7,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
 
+import '../../../../../data/business/parties/parties_model.dart';
 import '../controllers/party_details_controller.dart';
 
 class PartyDetailsView extends StatelessWidget {
@@ -24,8 +25,10 @@ class PartyDetailsView extends StatelessWidget {
                   await Get.toNamed('/add-parties', arguments: {
                 "isEditMode": true,
                 "editPartyValue": controller.party,
-              })?.then((value) {
+              })?.then((value) async {
                 // controller.assignParty();
+                    var data = (await controller.partiesRepo.getPartyDetails(value))!;
+                    controller.party = data;
                 controller.update();
               }),
               icon: Icon(FeatherIcons.edit2),

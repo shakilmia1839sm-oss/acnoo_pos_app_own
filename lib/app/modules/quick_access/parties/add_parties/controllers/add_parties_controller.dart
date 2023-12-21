@@ -300,7 +300,7 @@ class AddPartiesController extends GetxController
               message: result['message'],
             );
           } else {
-            await partiesRepo.updatePartiesList().then((value) => Get.back());
+            await partiesRepo.updatePartiesList().then((value) => Get.back(result: editPartyValue?.id!));
           }
         }
       },
