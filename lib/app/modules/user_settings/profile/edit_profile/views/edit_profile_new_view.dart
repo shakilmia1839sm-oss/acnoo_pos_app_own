@@ -1,0 +1,257 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:unicons/unicons.dart';
+
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../controllers/edit_profile_controller.dart';
+import '../../../../../widgets/common_widgets.dart';
+
+class EditProfileNewView extends StatelessWidget {
+  const EditProfileNewView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<EditProfileController>(
+      init: EditProfileController(),
+      builder: (controller) {
+        return GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Scaffold(
+            appBar: AppBar(title: Text('Edit Profile')),
+            bottomNavigationBar: Container(
+              color: AcnooAppColors.kWhite,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              child: TextButton(
+                onPressed: () => controller.handleSubmit(
+                  loadingWidget: AcnooLoadingWidget(),
+                ),
+                style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                  textStyle: MaterialStateProperty.all(
+                    TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                child: Text('Update'),
+              ),
+            ),
+            body: AcnooScaffoldContainer(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                child: Form(
+                  key: controller.formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Profile Picture (Optional)',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const Gap(16),
+
+                      // Profile Image
+                      Align(
+                        child: Container(
+                          height: 100,
+                          width: 100,
+                          alignment: Alignment.bottomRight,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: AcnooAppColors.kPrimary, width: 2),
+                            image: controller.profileImage.value != null
+                                ? DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: FileImage(
+                                        controller.profileImage.value!),
+                                  )
+                                : controller.userInfo!.image!
+                                        .split('storage/')
+                                        .join('')
+                                        .isNotEmpty
+                                    ? DecorationImage(
+                                        fit: BoxFit.cover,
+                                        image: NetworkImage(
+                                          controller.apiConf.imageBaseUrl +
+                                              controller.userInfo!.image!,
+                                        ),
+                                      )
+                                    : DecorationImage(
+                                        fit: BoxFit.cover,
+                                        image: AssetImage(
+                                          'assets/images/acnoo_assets/blank_avatar.png',
+                                        ),
+                                      ),
+                          ),
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                bottom: -7,
+                                right: -7,
+                                child: IconButton(
+                                  onPressed: () => showDialog(
+                                    context: context,
+                                    builder: (context) => AcnooImagePickerPopup(
+                                      cameraImage: () =>
+                                          controller.pickProfileImage(true),
+                                      galleryImage: () =>
+                                          controller.pickProfileImage(false),
+                                    ),
+                                  ),
+                                  color: AcnooAppColors.kWhite,
+                                  icon: Container(
+                                    alignment: Alignment.center,
+                                    decoration: ShapeDecoration(
+                                        shadows: [
+                                          BoxShadow(
+                                            color: Colors.grey.withOpacity(0.5),
+                                            offset: const Offset(0.3, 0.5),
+                                          )
+                                        ],
+                                        shape: CircleBorder(
+                                            side: BorderSide(
+                                                color: AcnooAppColors.kWhite,
+                                                width: 2)),
+                                        color: AcnooAppColors.kPrimary),
+                                    child: Icon(UniconsLine.camera),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      const Gap(16),
+
+                      // Company or Business Name
+                      TextFormField(
+                        controller: controller.businessNameController,
+                        keyboardType: TextInputType.name,
+                        decoration: InputDecoration(
+                          labelText: 'Company/Shop Name',
+                          hintText: 'Enter company or shop name',
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Please enter company or business name";
+                          }
+                          return null;
+                        },
+                      ),
+                      const Gap(16),
+
+                      // Shop Owner Name
+                      TextFormField(
+                        controller: controller.fullNameController,
+                        keyboardType: TextInputType.name,
+                        decoration: InputDecoration(
+                          labelText: 'Shop Owner Name',
+                          hintText: 'Enter shop owner name',
+                        ),
+                      ),
+                      const Gap(16),
+
+                      // Phone Number
+                      TextFormField(
+                        controller: controller.businessPhoneNumberController,
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          labelText: 'Phone Number',
+                          hintText: 'Enter phone number',
+                        ),
+                      ),
+                      const Gap(16),
+
+                      // Email
+                      TextFormField(
+                        controller: controller.businessEmailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          labelText: 'Email (Optional)',
+                          hintText: 'Enter email address',
+                        ),
+                      ),
+                      const Gap(16),
+
+                      // Language
+                      DropdownButtonFormField2(
+                        style: AcnooDropdownStyle.textStyle,
+                        iconStyleData: AcnooDropdownStyle.iconStyle,
+                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                        decoration: InputDecoration(
+                          labelText: 'Language',
+                        ),
+                        hint: Text('Select Language'),
+                        items: [],
+                      ),
+                      const Gap(16),
+
+                      // Country
+                      DropdownButtonFormField2(
+                        style: AcnooDropdownStyle.textStyle,
+                        iconStyleData: AcnooDropdownStyle.iconStyle,
+                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                        decoration: InputDecoration(
+                          labelText: 'Country',
+                        ),
+                        hint: Text('Select Country'),
+                        items: [],
+                        onChanged: (value) {},
+                      ),
+                      const Gap(16),
+
+                      //Opening Balance
+                      TextFormField(
+                        controller: controller.businessOpeningBalanceController,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
+                        decoration: InputDecoration(
+                          labelText: 'Opening Balance (Optional)',
+                          hintText: 'Enter opening balance',
+                        ),
+                      ),
+                      const Gap(16),
+
+                      // Date Of Birth
+                      TextFormField(
+                        controller: controller.dateOfBirthController,
+                        readOnly: true,
+                        decoration: InputDecoration(
+                          labelText: 'Date of Birth',
+                          hintText: 'Select date',
+                        ),
+                        onTap: () => showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime(1900),
+                          lastDate: DateTime.now(),
+                        ).then((selectedDate) {
+                          if (selectedDate != null) {
+                            controller.dateOfBirthController.text =
+                                DateFormat('dd/MM/yyyy').format(selectedDate);
+                          }
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

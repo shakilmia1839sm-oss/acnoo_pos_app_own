@@ -223,7 +223,7 @@ import '../modules/user_settings/packages/subscription/views/subscription_view.d
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
 import '../modules/user_settings/packages/your_package/views/your_package_view.dart';
 import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_binding.dart';
-import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
+import '../modules/user_settings/profile/edit_profile/views/edit_profile_new_view.dart';
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
 import '../modules/user_settings/profile/my_profile/views/my_profile_new_view.dart';
 import '../modules/user_settings/settings/bindings/settings_binding.dart';
@@ -261,6 +261,9 @@ import '../modules/user_settings/terms_conditions/views/terms_conditions_view.da
 
 // Previous MyProfileView
 //import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
+
+// Previous EditProfileView
+// import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 
 part 'app_routes.dart';
 
@@ -552,7 +555,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.EDIT_PROFILE,
-      page: () => const EditProfileView(),
+      page: () => const EditProfileNewView(),
       binding: EditProfileBinding(),
     ),
     GetPage(

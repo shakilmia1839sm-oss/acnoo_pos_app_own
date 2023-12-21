@@ -5,15 +5,15 @@ import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../../data/auth/user_authentication_provider.dart';
 import '../../../../../data/user_info/user_info_model.dart';
-import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class EditProfileController extends GetxController {
   //----------Providers------------//
   final imagePickerController = Get.put(AcnooImagePickerController());
-  final userInfoRepo = UserInfoRepoSingleton.instance;
+  final userAuthProvider = UserAuthenticationProvider();
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
   //----------Providers------------//
@@ -22,37 +22,28 @@ class EditProfileController extends GetxController {
 
   //----------Selected User Data------------//
   UserInfo? userInfo;
-  int? selectedBusinessCategory;
-  String bearerToken = '';
   //----------Selected User Data------------//
 
-  //-------------Text Editing Controllers-------------//
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final TextEditingController fullNameController = TextEditingController();
-  final TextEditingController businessNameController = TextEditingController();
-  final TextEditingController businessPhoneNumberController =
+  //-------------Form Field Props-------------//
+  late final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  late final TextEditingController fullNameController = TextEditingController();
+  late final TextEditingController businessNameController =
       TextEditingController();
-  final TextEditingController businessAddressController =
+  late final TextEditingController businessPhoneNumberController =
       TextEditingController();
-  final TextEditingController businessOpeningBalanceController =
+  late final TextEditingController businessEmailController =
       TextEditingController();
-  //-------------Text Editing Controllers-------------//
+  late final TextEditingController businessAddressController =
+      TextEditingController();
+  late final TextEditingController businessOpeningBalanceController =
+      TextEditingController();
+  late final TextEditingController dateOfBirthController =
+      TextEditingController();
 
-  List<String> languages = [
-    "Bangla",
-    "English",
-    "Spanish",
-    "French",
-    "German",
-    "Italian",
-    "Chinese",
-    "Japanese",
-    "Arabic",
-    "Russian",
-    "Portuguese"
-  ];
-
+  int? selectedBusinessCategory;
   String selectedLanguage = '';
+
+  //-------------Form Field Props-------------//
 
   Rx<File?> profileImage = Rx<File?>(null);
   Future<void> pickProfileImage(bool isCamera) async {
@@ -66,41 +57,37 @@ class EditProfileController extends GetxController {
     update();
   }
 
-  void selectImage() {
-    Get.dialog(
-      AcnooImagePickerPopup(
-        galleryImage: () => imagePickerController.galleryImage(),
-        cameraImage: () => imagePickerController.cameraImage(),
-      ),
-      transitionDuration: Duration(milliseconds: 200),
-      transitionCurve: Curves.easeInOut,
-    );
-  }
+  Future<void> setEditValue() async {
+    var _data = Get.arguments?["userInfo"];
+    if (_data == null && _data is! UserInfo) return;
 
-  Future<void> setEditValue(UserInfo userInfo) async {
-    fullNameController.text = userInfo.name ?? '';
-    selectedBusinessCategory = userInfo.business?.businessCategoryId;
-    businessNameController.text = userInfo.business?.name ?? '';
-    businessPhoneNumberController.text = userInfo.phone ?? '';
-    businessAddressController.text = userInfo.business?.businessAddress ?? '';
-    selectedLanguage = userInfo.lang ?? '';
+    userInfo = _data;
+
+    fullNameController.text = userInfo?.name ?? '';
+    selectedBusinessCategory = userInfo?.business?.businessCategoryId;
+    businessNameController.text = userInfo?.business?.name ?? '';
+    businessPhoneNumberController.text = userInfo?.phone ?? '';
+    businessAddressController.text = userInfo?.business?.businessAddress ?? '';
+    selectedLanguage = userInfo?.lang ?? '';
     businessOpeningBalanceController.text =
-        userInfo.business?.balance.toString() ?? '';
+        userInfo?.business?.balance.toString() ?? '';
   }
 
-  Future<void> handleSubmit({Widget? loadingWidget}) async => Get.showOverlay(
+  void handleSubmit({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
-          Map<String, dynamic>? result = await userInfoRepo.editProfile(
-            token: bearerToken,
-            fullName: fullNameController.text,
+          Map<String, dynamic>? result = await userAuthProvider.editProfile(
+            token: _box.readData(storageKeys.bearerToken),
+            name: fullNameController.text,
             businessCategoryID: selectedBusinessCategory!,
             businessName: businessNameController.text,
+            image: profileImage.value,
             phoneNumber: businessPhoneNumberController.text,
-            companyAddress: businessAddressController.text,
-            lang: selectedLanguage,
+            email: businessEmailController.text,
             openingBalance:
-                double.tryParse(businessOpeningBalanceController.text) ?? 0,
-            profileImage: profileImage.value,
+                num.tryParse(businessOpeningBalanceController.text) ?? 0,
+            language: 'bn',
+            businessAddress: businessAddressController.text,
+            dateOfBirth: dateOfBirthController.text,
           );
 
           if (result != null) {
@@ -111,7 +98,6 @@ class EditProfileController extends GetxController {
                 message: result['message'],
               );
             } else {
-              await userInfoRepo.updateUserInfo();
               Get.back(closeOverlays: true);
             }
           }
@@ -121,20 +107,8 @@ class EditProfileController extends GetxController {
 
   @override
   void onInit() async {
-    selectedLanguage = languages.first.toLowerCase();
-    userInfo = await Get.arguments['userInfo'];
-    bearerToken = _box.readData(storageKeys.bearerToken);
-    print(bearerToken);
-    super.onInit();
-  }
+    setEditValue().then((value) => update());
 
-  @override
-  void onReady() async {
-    if (userInfo != null) {
-      print('object');
-      await setEditValue(userInfo!).then((value) => update());
-      print(userInfo?.address);
-    }
-    super.onReady();
+    super.onInit();
   }
 }
