@@ -23,8 +23,11 @@ class MyProfileNewView extends StatelessWidget {
               child: TextButton(
                 onPressed: () async =>
                     await Get.toNamed('/edit-profile', arguments: {
-                  "userInfo": controller.userInfoRepo.userInfo,
-                })?.then((value) => controller.update()),
+                  "userInfo": controller.userInfo.value,
+                })
+                        ?.then((value) async =>
+                            controller.setUserInfo(await controller.getUser()))
+                        .then((value) => controller.update()),
                 style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
                   textStyle: MaterialStateProperty.all(
                     TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -64,8 +67,8 @@ class MyProfileNewView extends StatelessWidget {
                                             image: NetworkImage(
                                               controller
                                                       .apiConfig.imageBaseUrl +
-                                                  controller.userInfoRepo
-                                                      .userInfo!.image!,
+                                                  controller
+                                                      .userInfo.value.image!,
                                             ),
                                           )
                                         : DecorationImage(
@@ -99,6 +102,8 @@ class MyProfileNewView extends StatelessWidget {
                             ),
                           ),
                           const Gap(10),
+
+                          // User Info
                           ...controller.userInfoMap.entries
                               .map(
                                 (userInfo) => Container(

@@ -1,7 +1,7 @@
-import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 
 class MyProfileController extends GetxController {
@@ -12,10 +12,13 @@ class MyProfileController extends GetxController {
   //----------Providers------------//
 
   RxBool isLoading = false.obs;
-  Future<void> getUser() async {
+  Future<UserInfo> getUser() async {
     isLoading(true);
-    userInfo.value = await userInfoRepo.fetchUserInfo() ?? UserInfo();
+    var _tempInfo = await userInfoRepo.fetchUserInfo() ?? UserInfo();
+    userInfo.value = _tempInfo;
     isLoading(false);
+    update();
+    return _tempInfo;
   }
 
   Map<String, dynamic> userInfoMap = {
@@ -31,7 +34,7 @@ class MyProfileController extends GetxController {
     'Expire Date': null,
   };
   void setUserInfo(UserInfo userInfo) {
-    userInfoMap['Shop owner name'] = userInfo.business?.name;
+    userInfoMap['Shop owner name'] = userInfo.name;
     userInfoMap['Phone Number'] = userInfo.phone;
     userInfoMap['Email'] = userInfo.email;
     userInfoMap['Language'] = userInfo.lang;
