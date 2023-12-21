@@ -225,7 +225,7 @@ import '../modules/user_settings/packages/your_package/views/your_package_view.d
 import '../modules/user_settings/profile/edit_profile/bindings/edit_profile_binding.dart';
 import '../modules/user_settings/profile/edit_profile/views/edit_profile_view.dart';
 import '../modules/user_settings/profile/my_profile/bindings/my_profile_binding.dart';
-import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
+import '../modules/user_settings/profile/my_profile/views/my_profile_new_view.dart';
 import '../modules/user_settings/settings/bindings/settings_binding.dart';
 import '../modules/user_settings/settings/modules/add_bank_account/bindings/add_bank_account_binding.dart';
 import '../modules/user_settings/settings/modules/add_bank_account/views/add_bank_account_view.dart';
@@ -258,6 +258,9 @@ import '../modules/user_settings/terms_conditions/views/terms_conditions_view.da
 
 // Previous AddNewProductView
 // import '../modules/quick_access/product/add_new_product/views/add_new_product_view.dart';
+
+// Previous MyProfileView
+//import '../modules/user_settings/profile/my_profile/views/my_profile_view.dart';
 
 part 'app_routes.dart';
 
@@ -544,7 +547,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.MY_PROFILE,
-      page: () => const MyProfileView(),
+      page: () => const MyProfileNewView(),
       binding: MyProfileBinding(),
     ),
     GetPage(

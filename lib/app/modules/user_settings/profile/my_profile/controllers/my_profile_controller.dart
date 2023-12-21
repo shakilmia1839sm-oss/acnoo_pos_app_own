@@ -18,9 +18,37 @@ class MyProfileController extends GetxController {
     isLoading(false);
   }
 
+  Map<String, dynamic> userInfoMap = {
+    'Shop owner name': null,
+    'Phone Number': null,
+    'Email': null,
+    'Language': null,
+    'Opening Balance': null,
+    'NID Verified': null,
+    'Plan Name': null,
+    'Registered Date': null,
+    'Date of Birth': null,
+    'Expire Date': null,
+  };
+  void setUserInfo(UserInfo userInfo) {
+    userInfoMap['Shop owner name'] = userInfo.business?.name;
+    userInfoMap['Phone Number'] = userInfo.phone;
+    userInfoMap['Email'] = userInfo.email;
+    userInfoMap['Language'] = userInfo.lang;
+    userInfoMap['Opening Balance'] = userInfo.business?.balance;
+    userInfoMap['NID Verified'] = 'Yes';
+    userInfoMap['Plan Name'] = userInfo.business?.plan?.name;
+    userInfoMap['Registered Date'] = userInfo.business?.createdAt;
+    userInfoMap['Date of Birth'] = userInfo.dob;
+    userInfoMap['Expire Date'] = userInfo.business?.plan?.createdAt;
+  }
+
   @override
   void onInit() async {
-    await getUser().then((value) => update());
+    await getUser().then((value) {
+      setUserInfo(userInfo.value);
+      update();
+    });
 
     super.onInit();
   }

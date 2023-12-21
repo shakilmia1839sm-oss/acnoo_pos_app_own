@@ -1,56 +1,55 @@
+import 'dart:convert';
+
 class UserInfoModel {
   bool? success;
   Message? message;
   Data? data;
 
-  UserInfoModel({this.success, this.message, this.data});
+  UserInfoModel({
+    this.success,
+    this.message,
+    this.data,
+  });
 
-  UserInfoModel.fromJson(Map<String, dynamic> json) {
-    if (json["success"] is bool) {
-      success = json["success"];
-    }
-    if (json["message"] is Map) {
-      message =
-          json["message"] == null ? null : Message.fromJson(json["message"]);
-    }
-    if (json["data"] is Map) {
-      data = json["data"] == null ? null : Data.fromJson(json["data"]);
-    }
-  }
+  factory UserInfoModel.fromRawJson(String str) =>
+      UserInfoModel.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["success"] = success;
-    if (message != null) {
-      _data["message"] = message?.toJson();
-    }
-    if (data != null) {
-      _data["data"] = data?.toJson();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory UserInfoModel.fromJson(Map<String, dynamic> json) => UserInfoModel(
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message?.toJson(),
+        "data": data?.toJson(),
+      };
 }
 
 class Data {
   UserInfo? userInfo;
 
-  Data({this.userInfo});
+  Data({
+    this.userInfo,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
-    if (json["user_info"] is Map) {
-      userInfo = json["user_info"] == null
-          ? null
-          : UserInfo.fromJson(json["user_info"]);
-    }
-  }
+  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    if (userInfo != null) {
-      _data["user_info"] = userInfo?.toJson();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+        userInfo: json["user_info"] == null
+            ? null
+            : UserInfo.fromJson(json["user_info"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "user_info": userInfo?.toJson(),
+      };
 }
 
 class UserInfo {
@@ -59,112 +58,101 @@ class UserInfo {
   String? role;
   String? email;
   String? phone;
-  dynamic gender;
-  dynamic address;
-  dynamic countryId;
+  String? gender;
+  String? dob;
+  String? address;
+  int? countryId;
   String? image;
   String? lang;
   int? isOwner;
   int? isAccess;
   int? status;
-  dynamic emailVerifiedAt;
-  String? createdAt;
-  String? updatedAt;
-  dynamic deletedAt;
+  DateTime? emailVerifiedAt;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
   Business? business;
 
-  UserInfo(
-      {this.id,
-      this.name,
-      this.role,
-      this.email,
-      this.phone,
-      this.gender,
-      this.address,
-      this.countryId,
-      this.image,
-      this.lang,
-      this.isOwner,
-      this.isAccess,
-      this.status,
-      this.emailVerifiedAt,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.business});
+  UserInfo({
+    this.id,
+    this.name,
+    this.role,
+    this.email,
+    this.phone,
+    this.gender,
+    this.dob,
+    this.address,
+    this.countryId,
+    this.image,
+    this.lang,
+    this.isOwner,
+    this.isAccess,
+    this.status,
+    this.emailVerifiedAt,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.business,
+  });
 
-  UserInfo.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    if (json["role"] is String) {
-      role = json["role"];
-    }
-    if (json["email"] is String) {
-      email = json["email"];
-    }
-    if (json["phone"] is String) {
-      phone = json["phone"];
-    }
-    gender = json["gender"];
-    address = json["address"];
-    countryId = json["country_id"];
-    if (json["image"] is String) {
-      image = json["image"];
-    }
-    if (json["lang"] is String) {
-      lang = json["lang"];
-    }
-    if (json["is_owner"] is num) {
-      isOwner = (json["is_owner"] as num).toInt();
-    }
-    if (json["is_access"] is num) {
-      isAccess = (json["is_access"] as num).toInt();
-    }
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    emailVerifiedAt = json["email_verified_at"];
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    deletedAt = json["deleted_at"];
-    if (json["business"] is Map) {
-      business =
-          json["business"] == null ? null : Business.fromJson(json["business"]);
-    }
-  }
+  factory UserInfo.fromRawJson(String str) =>
+      UserInfo.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["name"] = name;
-    _data["role"] = role;
-    _data["email"] = email;
-    _data["phone"] = phone;
-    _data["gender"] = gender;
-    _data["address"] = address;
-    _data["country_id"] = countryId;
-    _data["image"] = image;
-    _data["lang"] = lang;
-    _data["is_owner"] = isOwner;
-    _data["is_access"] = isAccess;
-    _data["status"] = status;
-    _data["email_verified_at"] = emailVerifiedAt;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["deleted_at"] = deletedAt;
-    if (business != null) {
-      _data["business"] = business?.toJson();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
+        id: json["id"],
+        name: json["name"],
+        role: json["role"],
+        email: json["email"],
+        phone: json["phone"],
+        gender: json["gender"],
+        dob: json["dob"],
+        address: json["address"],
+        countryId: json["country_id"],
+        image: json["image"],
+        lang: json["lang"],
+        isOwner: json["is_owner"],
+        isAccess: json["is_access"],
+        status: json["status"],
+        emailVerifiedAt: json["email_verified_at"] == null
+            ? null
+            : DateTime.parse(json["email_verified_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+        business: json["business"] == null
+            ? null
+            : Business.fromJson(json["business"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "role": role,
+        "email": email,
+        "phone": phone,
+        "gender": gender,
+        "dob": dob,
+        "address": address,
+        "country_id": countryId,
+        "image": image,
+        "lang": lang,
+        "is_owner": isOwner,
+        "is_access": isAccess,
+        "status": status,
+        "email_verified_at": emailVerifiedAt?.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+        "business": business?.toJson(),
+      };
 }
 
 class Business {
@@ -174,88 +162,114 @@ class Business {
   int? businessCategoryId;
   String? name;
   String? businessAddress;
-  int? balance;
+  num? balance;
   int? status;
-  String? createdAt;
-  String? updatedAt;
+  DateTime? createdAt;
+  DateTime? updatedAt;
   BusinessCategory? businessCategory;
   Plan? plan;
 
-  Business(
-      {this.id,
-      this.planId,
-      this.userId,
-      this.businessCategoryId,
-      this.name,
-      this.businessAddress,
-      this.balance,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.businessCategory,
-      this.plan});
+  Business({
+    this.id,
+    this.planId,
+    this.userId,
+    this.businessCategoryId,
+    this.name,
+    this.businessAddress,
+    this.balance,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.businessCategory,
+    this.plan,
+  });
 
-  Business.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["plan_id"] is num) {
-      planId = (json["plan_id"] as num).toInt();
-    }
-    if (json["user_id"] is num) {
-      userId = (json["user_id"] as num).toInt();
-    }
-    if (json["business_category_id"] is num) {
-      businessCategoryId = (json["business_category_id"] as num).toInt();
-    }
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    if (json["business_address"] is String) {
-      businessAddress = json["business_address"];
-    }
-    if (json["balance"] is num) {
-      balance = (json["balance"] as num).toInt();
-    }
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    if (json["business_category"] is Map) {
-      businessCategory = json["business_category"] == null
-          ? null
-          : BusinessCategory.fromJson(json["business_category"]);
-    }
-    if (json["plan"] is Map) {
-      plan = json["plan"] == null ? null : Plan.fromJson(json["plan"]);
-    }
-  }
+  factory Business.fromRawJson(String str) =>
+      Business.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["plan_id"] = planId;
-    _data["user_id"] = userId;
-    _data["business_category_id"] = businessCategoryId;
-    _data["name"] = name;
-    _data["business_address"] = businessAddress;
-    _data["balance"] = balance;
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    if (businessCategory != null) {
-      _data["business_category"] = businessCategory?.toJson();
-    }
-    if (plan != null) {
-      _data["plan"] = plan?.toJson();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Business.fromJson(Map<String, dynamic> json) => Business(
+        id: json["id"],
+        planId: json["plan_id"],
+        userId: json["user_id"],
+        businessCategoryId: json["business_category_id"],
+        name: json["name"],
+        businessAddress: json["business_address"],
+        balance: json["balance"],
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        businessCategory: json["business_category"] == null
+            ? null
+            : BusinessCategory.fromJson(json["business_category"]),
+        plan: json["plan"] == null ? null : Plan.fromJson(json["plan"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "plan_id": planId,
+        "user_id": userId,
+        "business_category_id": businessCategoryId,
+        "name": name,
+        "business_address": businessAddress,
+        "balance": balance,
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "business_category": businessCategory?.toJson(),
+        "plan": plan?.toJson(),
+      };
+}
+
+class BusinessCategory {
+  int? id;
+  String? name;
+  String? description;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+
+  BusinessCategory({
+    this.id,
+    this.name,
+    this.description,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory BusinessCategory.fromRawJson(String str) =>
+      BusinessCategory.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory BusinessCategory.fromJson(Map<String, dynamic> json) =>
+      BusinessCategory(
+        id: json["id"],
+        name: json["name"],
+        description: json["description"],
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "description": description,
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
 }
 
 class Plan {
@@ -267,182 +281,126 @@ class Plan {
   int? price;
   int? salesPrice;
   int? discount;
-  String? duration;
-  List<Features>? features;
-  dynamic status;
-  String? createdAt;
-  String? updatedAt;
+  int? duration;
+  String? durationType;
+  List<Feature>? features;
+  String? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
-  Plan(
-      {this.id,
-      this.creatorId,
-      this.name,
-      this.subtitle,
-      this.role,
-      this.price,
-      this.salesPrice,
-      this.discount,
-      this.duration,
-      this.features,
-      this.status,
-      this.createdAt,
-      this.updatedAt});
+  Plan({
+    this.id,
+    this.creatorId,
+    this.name,
+    this.subtitle,
+    this.role,
+    this.price,
+    this.salesPrice,
+    this.discount,
+    this.duration,
+    this.durationType,
+    this.features,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
 
-  Plan.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["creator_id"] is num) {
-      creatorId = (json["creator_id"] as num).toInt();
-    }
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    if (json["subtitle"] is String) {
-      subtitle = json["subtitle"];
-    }
-    if (json["role"] is String) {
-      role = json["role"];
-    }
-    if (json["price"] is num) {
-      price = (json["price"] as num).toInt();
-    }
-    if (json["sales_price"] is num) {
-      salesPrice = (json["sales_price"] as num).toInt();
-    }
-    if (json["discount"] is num) {
-      discount = (json["discount"] as num).toInt();
-    }
-    if (json["duration"] is String) {
-      duration = json["duration"];
-    }
-    if (json["features"] is List) {
-      features = json["features"] == null
-          ? null
-          : (json["features"] as List)
-              .map((e) => Features.fromJson(e))
-              .toList();
-    }
-    status = json["status"];
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-  }
+  factory Plan.fromRawJson(String str) => Plan.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["creator_id"] = creatorId;
-    _data["name"] = name;
-    _data["subtitle"] = subtitle;
-    _data["role"] = role;
-    _data["price"] = price;
-    _data["sales_price"] = salesPrice;
-    _data["discount"] = discount;
-    _data["duration"] = duration;
-    if (features != null) {
-      _data["features"] = features?.map((e) => e.toJson()).toList();
-    }
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Plan.fromJson(Map<String, dynamic> json) => Plan(
+        id: json["id"],
+        creatorId: json["creator_id"],
+        name: json["name"],
+        subtitle: json["subtitle"],
+        role: json["role"],
+        price: json["price"],
+        salesPrice: json["sales_price"],
+        discount: json["discount"],
+        duration: json["duration"],
+        durationType: json["duration_type"],
+        features: json["features"] == null
+            ? []
+            : List<Feature>.from(
+                json["features"]!.map((x) => Feature.fromJson(x))),
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "creator_id": creatorId,
+        "name": name,
+        "subtitle": subtitle,
+        "role": role,
+        "price": price,
+        "sales_price": salesPrice,
+        "discount": discount,
+        "duration": duration,
+        "duration_type": durationType,
+        "features": features == null
+            ? []
+            : List<dynamic>.from(features!.map((x) => x.toJson())),
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
 }
 
-class Features {
+class Feature {
   String? name;
   String? details;
   int? status;
 
-  Features({this.name, this.details, this.status});
+  Feature({
+    this.name,
+    this.details,
+    this.status,
+  });
 
-  Features.fromJson(Map<String, dynamic> json) {
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    if (json["details"] is String) {
-      details = json["details"];
-    }
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-  }
+  factory Feature.fromRawJson(String str) => Feature.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["name"] = name;
-    _data["details"] = details;
-    _data["status"] = status;
-    return _data;
-  }
-}
+  String toRawJson() => json.encode(toJson());
 
-class BusinessCategory {
-  int? id;
-  String? name;
-  dynamic description;
-  int? status;
-  dynamic createdAt;
-  dynamic updatedAt;
+  factory Feature.fromJson(Map<String, dynamic> json) => Feature(
+        name: json["name"],
+        details: json["details"],
+        status: json["status"],
+      );
 
-  BusinessCategory(
-      {this.id,
-      this.name,
-      this.description,
-      this.status,
-      this.createdAt,
-      this.updatedAt});
-
-  BusinessCategory.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    description = json["description"];
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    createdAt = json["created_at"];
-    updatedAt = json["updated_at"];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["name"] = name;
-    _data["description"] = description;
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    return _data;
-  }
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "details": details,
+        "status": status,
+      };
 }
 
 class Message {
   String? message;
   String? alertType;
 
-  Message({this.message, this.alertType});
+  Message({
+    this.message,
+    this.alertType,
+  });
 
-  Message.fromJson(Map<String, dynamic> json) {
-    if (json["message"] is String) {
-      message = json["message"];
-    }
-    if (json["alert-type"] is String) {
-      alertType = json["alert-type"];
-    }
-  }
+  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["message"] = message;
-    _data["alert-type"] = alertType;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
+      };
 }
