@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart' as dio;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -308,4 +310,59 @@ class UserAuthenticationProvider {
     }
   }
   //-----------Create New Password-------------//
+
+  //-----------User Profile -------------//
+  Future<Map<String, dynamic>?> editProfile({
+    required String token,
+    String? name,
+    required int businessCategoryID,
+    required String businessName,
+    File? image,
+    String? phoneNumber,
+    String? email,
+    num? openingBalance,
+    String? language,
+    String? businessAddress,
+    String? dateOfBirth,
+  }) async {
+    dio.FormData _formData = dio.FormData.fromMap({
+      "name": name,
+      "business_category_id": businessCategoryID,
+      "business_name": businessName,
+      "image":
+          image != null ? await dio.MultipartFile.fromFile(image.path) : null,
+      "phone": phoneNumber,
+      "balance": openingBalance,
+      "lang": language,
+      "business_address": businessAddress,
+      "dob": dateOfBirth,
+    });
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.baseUrl + _apiConf.profileUpdate,
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+        data: _formData,
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'data': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode ?? -1,
+        'data': e.response?.data,
+      };
+    }
+  }
+  //-----------User Profile -------------//
 }
