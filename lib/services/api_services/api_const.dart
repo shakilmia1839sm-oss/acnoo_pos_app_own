@@ -10,6 +10,7 @@ class AcnooAppApi {
   final String userInfo = '/user-info';
   final String profileUpdate = "/profile-update";
   final String businessCategories = '/business-categories';
+  final String languages = '/language';
 
   //Products
   final String productList = '/products';

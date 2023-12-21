@@ -6,7 +6,9 @@ import 'package:get/get.dart';
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/auth/user_authentication_provider.dart';
+import '../../../../../data/user_info/locale/locale_repo.dart';
 import '../../../../../data/user_info/user_info_model.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
@@ -16,6 +18,8 @@ class EditProfileController extends GetxController {
   final userAuthProvider = UserAuthenticationProvider();
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
+  final userInfoRepo = UserInfoRepoSingleton.instance;
+  final localeRepo = LocaleRepoSingleton.instance;
   //----------Providers------------//
 
   final apiConf = AcnooAppApi();
@@ -95,9 +99,11 @@ class EditProfileController extends GetxController {
             if (statusCode != 200) {
               showScaffoldToast(
                 context: Get.context!,
-                message: result['message'],
+                message: result['message']?['message']?.toString() ??
+                    'Unknown error occured',
               );
             } else {
+              await userInfoRepo.updateUserInfo();
               Get.back(closeOverlays: true);
             }
           }
@@ -108,7 +114,6 @@ class EditProfileController extends GetxController {
   @override
   void onInit() async {
     setEditValue().then((value) => update());
-
     super.onInit();
   }
 }
