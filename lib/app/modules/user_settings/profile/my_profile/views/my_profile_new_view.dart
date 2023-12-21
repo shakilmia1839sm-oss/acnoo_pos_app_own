@@ -123,7 +123,7 @@ class MyProfileNewView extends StatelessWidget {
                                             .format(userInfo.value)
                                         : userInfo.value?.toString() ?? '',
                                     width: MediaQuery.of(context).size.width /
-                                        2.35,
+                                        2.85,
                                     titleTextStyle:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 16,

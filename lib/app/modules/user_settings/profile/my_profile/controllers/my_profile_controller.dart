@@ -22,26 +22,26 @@ class MyProfileController extends GetxController {
   }
 
   Map<String, dynamic> userInfoMap = {
-    'Shop owner name': null,
+    'Owner name': null,
     'Phone Number': null,
     'Email': null,
     'Language': null,
-    'Opening Balance': null,
+    'Opening Bal..': null,
     'NID Verified': null,
     'Plan Name': null,
-    'Registered Date': null,
+    'Registered': null,
     'Date of Birth': null,
     'Expire Date': null,
   };
   void setUserInfo(UserInfo userInfo) {
-    userInfoMap['Shop owner name'] = userInfo.name;
+    userInfoMap['Owner name'] = userInfo.name;
     userInfoMap['Phone Number'] = userInfo.phone;
     userInfoMap['Email'] = userInfo.email;
     userInfoMap['Language'] = userInfo.lang;
-    userInfoMap['Opening Balance'] = userInfo.business?.balance;
+    userInfoMap['Opening Bal..'] = userInfo.business?.balance;
     userInfoMap['NID Verified'] = 'Yes';
     userInfoMap['Plan Name'] = userInfo.business?.plan?.name;
-    userInfoMap['Registered Date'] = userInfo.business?.createdAt;
+    userInfoMap['Registered'] = userInfo.business?.createdAt;
     userInfoMap['Date of Birth'] = userInfo.dob;
     userInfoMap['Expire Date'] = userInfo.business?.plan?.createdAt;
   }
