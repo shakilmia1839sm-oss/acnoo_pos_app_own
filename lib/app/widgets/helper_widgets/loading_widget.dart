@@ -8,10 +8,25 @@ class AcnooLoadingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: LoadingAnimationWidget.inkDrop(
-        color: AcnooAppColors.kPrimary,
-        size: 50,
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          LoadingAnimationWidget.flickr(
+            leftDotColor: AcnooAppColors.kPrimary,
+            rightDotColor: AcnooAppColors.k05,
+            size: 60,
+          ),
+          Text(
+            "Loading...",
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 16,
+              color: AcnooAppColors.kWhite,
+            ),
+          ),
+        ],
       ),
     );
   }
