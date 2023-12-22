@@ -2,6 +2,7 @@ import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,15 +33,10 @@ class AddPartiesView extends StatelessWidget {
               if (controller.formKey.currentState!.validate()) {
                 if (controller.tabController.index == 0) {
                   // If the current tab is 0, validate the balance form.
-                  if (controller.balanceFormKey.currentState!.validate()) {
+                  if (controller.openingBalanceController.text.isNotEmpty) {
                     if (controller.isEditMode) {
                       controller.handleUpdateParties(
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
-                          ),
-                        ),
+                        loadingWidget: AcnooLoadingWidget(),
                       );
                     } else {
                       controller.handleAddParties(
