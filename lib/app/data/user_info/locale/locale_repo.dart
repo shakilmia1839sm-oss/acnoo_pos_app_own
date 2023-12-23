@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart' as dio;
+import 'package:electronics_pos/app/data/user_info/locale/countries_model.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -40,13 +41,14 @@ class _LocaleRepository {
   //-----------Request Header-------------//
 
   List<Language> languages = <Language>[];
-  List countries = [];
+  List<Countries> countries = <Countries>[];
 
   Future<bool> getLocale() async {
     bool loadingComplete = true;
     if (languages.isEmpty || countries.isEmpty) {
       loadingComplete = false;
       languages = await _fetchLanguages() ?? [];
+      countries = await _fetchCountries() ?? [];
       loadingComplete = true;
     }
     return loadingComplete;
@@ -73,6 +75,36 @@ class _LocaleRepository {
 
       if (_response.statusCode == 200) {
         LanguageModel _languageModel = LanguageModel.fromJson(_response.data);
+
+        return _languageModel.data?.language;
+      }
+    } on dio.DioException catch (e) {
+      throw Exception(e.message);
+    }
+    return null;
+  }
+
+  Future<List<Countries>?> _fetchCountries() async {
+    try {
+      dio.Response _response = await _dioClient
+          .get(
+        _apiConf.baseUrl + _apiConf.countries,
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+      )
+          .timeout(
+        _defaultTimeOut,
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+      ;
+
+      if (_response.statusCode == 200) {
+        CountriesModel _countriesModel =
+            CountriesModel.fromJson(_response.data);
+        return _countriesModel.data?.countries;
       }
     } on dio.DioException catch (e) {
       throw Exception(e.message);

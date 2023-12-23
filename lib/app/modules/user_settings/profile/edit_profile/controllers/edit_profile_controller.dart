@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
@@ -13,6 +14,8 @@ import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class EditProfileController extends GetxController {
+  final apiConf = AcnooAppApi();
+
   //----------Providers------------//
   final imagePickerController = Get.put(AcnooImagePickerController());
   final userAuthProvider = UserAuthenticationProvider();
@@ -20,9 +23,15 @@ class EditProfileController extends GetxController {
   final storageKeys = AcnooLocalStorageKeys();
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final localeRepo = LocaleRepoSingleton.instance;
-  //----------Providers------------//
 
-  final apiConf = AcnooAppApi();
+  RxBool isLoading = false.obs;
+  Future<void> _fetchRepoData() async {
+    isLoading(true);
+    await localeRepo.getLocale();
+    isLoading(false);
+    update();
+  }
+  //----------Providers------------//
 
   //----------Selected User Data------------//
   UserInfo? userInfo;
@@ -45,7 +54,8 @@ class EditProfileController extends GetxController {
       TextEditingController();
 
   int? selectedBusinessCategory;
-  String selectedLanguage = '';
+  String? selectedLanguage;
+  int? countryID;
 
   //-------------Form Field Props-------------//
 
@@ -71,8 +81,14 @@ class EditProfileController extends GetxController {
     selectedBusinessCategory = userInfo?.business?.businessCategoryId;
     businessNameController.text = userInfo?.business?.name ?? '';
     businessPhoneNumberController.text = userInfo?.phone ?? '';
+    businessEmailController.text = userInfo?.email ?? '';
     businessAddressController.text = userInfo?.business?.businessAddress ?? '';
-    selectedLanguage = userInfo?.lang ?? '';
+    selectedLanguage = userInfo?.language?.alias ?? '';
+    if (userInfo?.dob != null) {
+      dateOfBirthController.text =
+          DateFormat('dd/MM/yyyy').format(userInfo!.dob!);
+    }
+    countryID = userInfo?.countryId;
     businessOpeningBalanceController.text =
         userInfo?.business?.balance.toString() ?? '';
   }
@@ -89,7 +105,7 @@ class EditProfileController extends GetxController {
             email: businessEmailController.text,
             openingBalance:
                 num.tryParse(businessOpeningBalanceController.text) ?? 0,
-            language: 'bn',
+            language: selectedLanguage,
             businessAddress: businessAddressController.text,
             dateOfBirth: dateOfBirthController.text,
           );
@@ -113,7 +129,11 @@ class EditProfileController extends GetxController {
 
   @override
   void onInit() async {
-    setEditValue().then((value) => update());
+    await _fetchRepoData().then(
+      (value) => setEditValue().then(
+        (value) => update(),
+      ),
+    );
     super.onInit();
   }
 }

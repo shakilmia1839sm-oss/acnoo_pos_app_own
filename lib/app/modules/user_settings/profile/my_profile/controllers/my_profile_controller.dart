@@ -37,7 +37,7 @@ class MyProfileController extends GetxController {
     userInfoMap['Owner name'] = userInfo.name;
     userInfoMap['Phone Number'] = userInfo.phone;
     userInfoMap['Email'] = userInfo.email;
-    userInfoMap['Language'] = userInfo.lang;
+    userInfoMap['Language'] = userInfo.language?.name;
     userInfoMap['Opening Bal..'] = userInfo.business?.balance;
     userInfoMap['NID Verified'] = 'Yes';
     userInfoMap['Plan Name'] = userInfo.business?.plan?.name;

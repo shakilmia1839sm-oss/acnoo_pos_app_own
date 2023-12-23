@@ -59,7 +59,7 @@ class UserInfo {
   String? email;
   String? phone;
   String? gender;
-  String? dob;
+  DateTime? dob;
   String? address;
   int? countryId;
   String? image;
@@ -72,6 +72,7 @@ class UserInfo {
   DateTime? updatedAt;
   DateTime? deletedAt;
   Business? business;
+  Language? language;
 
   UserInfo({
     this.id,
@@ -93,6 +94,7 @@ class UserInfo {
     this.updatedAt,
     this.deletedAt,
     this.business,
+    this.language,
   });
 
   factory UserInfo.fromRawJson(String str) =>
@@ -107,7 +109,6 @@ class UserInfo {
         email: json["email"],
         phone: json["phone"],
         gender: json["gender"],
-        dob: json["dob"],
         address: json["address"],
         countryId: json["country_id"],
         image: json["image"],
@@ -115,6 +116,7 @@ class UserInfo {
         isOwner: json["is_owner"],
         isAccess: json["is_access"],
         status: json["status"],
+        dob: json["dob"] == null ? null : DateTime.parse(json["dob"]),
         emailVerifiedAt: json["email_verified_at"] == null
             ? null
             : DateTime.parse(json["email_verified_at"]),
@@ -130,6 +132,9 @@ class UserInfo {
         business: json["business"] == null
             ? null
             : Business.fromJson(json["business"]),
+        language: json["language"] == null
+            ? null
+            : Language.fromJson(json["language"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -152,6 +157,7 @@ class UserInfo {
         "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt?.toIso8601String(),
         "business": business?.toJson(),
+        "language": language?.toJson(),
       };
 }
 
@@ -278,9 +284,9 @@ class Plan {
   String? name;
   String? subtitle;
   String? role;
-  int? price;
-  int? salesPrice;
-  int? discount;
+  num? price;
+  num? salesPrice;
+  num? discount;
   int? duration;
   String? durationType;
   List<Feature>? features;
@@ -378,6 +384,31 @@ class Feature {
         "name": name,
         "details": details,
         "status": status,
+      };
+}
+
+class Language {
+  String? name;
+  String? alias;
+
+  Language({
+    this.name,
+    this.alias,
+  });
+
+  factory Language.fromRawJson(String str) =>
+      Language.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Language.fromJson(Map<String, dynamic> json) => Language(
+        name: json["name"],
+        alias: json["alias"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "alias": alias,
       };
 }
 

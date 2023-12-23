@@ -39,215 +39,251 @@ class EditProfileNewView extends StatelessWidget {
               ),
             ),
             body: AcnooScaffoldContainer(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
-                child: Form(
-                  key: controller.formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Profile Picture (Optional)',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      const Gap(16),
+              child: controller.isLoading.value
+                  ? Center(child: CircularProgressIndicator())
+                  : SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                      child: Form(
+                        key: controller.formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Profile Picture (Optional)',
+                              style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const Gap(16),
 
-                      // Profile Image
-                      Align(
-                        child: Container(
-                          height: 100,
-                          width: 100,
-                          alignment: Alignment.bottomRight,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                                color: AcnooAppColors.kPrimary, width: 2),
-                            image: controller.profileImage.value != null
-                                ? DecorationImage(
-                                    fit: BoxFit.cover,
-                                    image: FileImage(
-                                        controller.profileImage.value!),
-                                  )
-                                : controller.userInfo!.image!
-                                        .split('storage/')
-                                        .join('')
-                                        .isNotEmpty
-                                    ? DecorationImage(
-                                        fit: BoxFit.cover,
-                                        image: NetworkImage(
-                                          controller.apiConf.imageBaseUrl +
-                                              controller.userInfo!.image!,
+                            // Profile Image
+                            Align(
+                              child: Container(
+                                height: 100,
+                                width: 100,
+                                alignment: Alignment.bottomRight,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                      color: AcnooAppColors.kPrimary, width: 2),
+                                  image: controller.profileImage.value != null
+                                      ? DecorationImage(
+                                          fit: BoxFit.cover,
+                                          image: FileImage(
+                                              controller.profileImage.value!),
+                                        )
+                                      : controller.userInfo!.image!
+                                              .split('storage/')
+                                              .join('')
+                                              .isNotEmpty
+                                          ? DecorationImage(
+                                              fit: BoxFit.cover,
+                                              image: NetworkImage(
+                                                controller
+                                                        .apiConf.imageBaseUrl +
+                                                    controller.userInfo!.image!,
+                                              ),
+                                            )
+                                          : DecorationImage(
+                                              fit: BoxFit.cover,
+                                              image: AssetImage(
+                                                'assets/images/acnoo_assets/blank_avatar.png',
+                                              ),
+                                            ),
+                                ),
+                                child: Stack(
+                                  children: [
+                                    Positioned(
+                                      bottom: -7,
+                                      right: -7,
+                                      child: IconButton(
+                                        onPressed: () => showDialog(
+                                          context: context,
+                                          builder: (context) =>
+                                              AcnooImagePickerPopup(
+                                            cameraImage: () => controller
+                                                .pickProfileImage(true),
+                                            galleryImage: () => controller
+                                                .pickProfileImage(false),
+                                          ),
                                         ),
-                                      )
-                                    : DecorationImage(
-                                        fit: BoxFit.cover,
-                                        image: AssetImage(
-                                          'assets/images/acnoo_assets/blank_avatar.png',
+                                        color: AcnooAppColors.kWhite,
+                                        icon: Container(
+                                          alignment: Alignment.center,
+                                          decoration: ShapeDecoration(
+                                              shadows: [
+                                                BoxShadow(
+                                                  color: Colors.grey
+                                                      .withOpacity(0.5),
+                                                  offset:
+                                                      const Offset(0.3, 0.5),
+                                                )
+                                              ],
+                                              shape: CircleBorder(
+                                                  side: BorderSide(
+                                                      color:
+                                                          AcnooAppColors.kWhite,
+                                                      width: 2)),
+                                              color: AcnooAppColors.kPrimary),
+                                          child: Icon(UniconsLine.camera),
                                         ),
                                       ),
-                          ),
-                          child: Stack(
-                            children: [
-                              Positioned(
-                                bottom: -7,
-                                right: -7,
-                                child: IconButton(
-                                  onPressed: () => showDialog(
-                                    context: context,
-                                    builder: (context) => AcnooImagePickerPopup(
-                                      cameraImage: () =>
-                                          controller.pickProfileImage(true),
-                                      galleryImage: () =>
-                                          controller.pickProfileImage(false),
-                                    ),
-                                  ),
-                                  color: AcnooAppColors.kWhite,
-                                  icon: Container(
-                                    alignment: Alignment.center,
-                                    decoration: ShapeDecoration(
-                                        shadows: [
-                                          BoxShadow(
-                                            color: Colors.grey.withOpacity(0.5),
-                                            offset: const Offset(0.3, 0.5),
-                                          )
-                                        ],
-                                        shape: CircleBorder(
-                                            side: BorderSide(
-                                                color: AcnooAppColors.kWhite,
-                                                width: 2)),
-                                        color: AcnooAppColors.kPrimary),
-                                    child: Icon(UniconsLine.camera),
-                                  ),
+                                    )
+                                  ],
                                 ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                      const Gap(16),
+                              ),
+                            ),
+                            const Gap(16),
 
-                      // Company or Business Name
-                      TextFormField(
-                        controller: controller.businessNameController,
-                        keyboardType: TextInputType.name,
-                        decoration: InputDecoration(
-                          labelText: 'Company/Shop Name',
-                          hintText: 'Enter company or shop name',
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Please enter company or business name";
-                          }
-                          return null;
-                        },
-                      ),
-                      const Gap(16),
+                            // Company or Business Name
+                            TextFormField(
+                              controller: controller.businessNameController,
+                              keyboardType: TextInputType.name,
+                              decoration: InputDecoration(
+                                labelText: 'Company/Shop Name',
+                                hintText: 'Enter company or shop name',
+                              ),
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Please enter company or business name";
+                                }
+                                return null;
+                              },
+                            ),
+                            const Gap(16),
 
-                      // Shop Owner Name
-                      TextFormField(
-                        controller: controller.fullNameController,
-                        keyboardType: TextInputType.name,
-                        decoration: InputDecoration(
-                          labelText: 'Shop Owner Name',
-                          hintText: 'Enter shop owner name',
-                        ),
-                      ),
-                      const Gap(16),
+                            // Shop Owner Name
+                            TextFormField(
+                              controller: controller.fullNameController,
+                              keyboardType: TextInputType.name,
+                              decoration: InputDecoration(
+                                labelText: 'Shop Owner Name',
+                                hintText: 'Enter shop owner name',
+                              ),
+                            ),
+                            const Gap(16),
 
-                      // Phone Number
-                      TextFormField(
-                        controller: controller.businessPhoneNumberController,
-                        keyboardType: TextInputType.phone,
-                        decoration: InputDecoration(
-                          labelText: 'Phone Number',
-                          hintText: 'Enter phone number',
-                        ),
-                      ),
-                      const Gap(16),
+                            // Phone Number
+                            TextFormField(
+                              controller:
+                                  controller.businessPhoneNumberController,
+                              keyboardType: TextInputType.phone,
+                              decoration: InputDecoration(
+                                labelText: 'Phone Number',
+                                hintText: 'Enter phone number',
+                              ),
+                            ),
+                            const Gap(16),
 
-                      // Email
-                      TextFormField(
-                        controller: controller.businessEmailController,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          labelText: 'Email (Optional)',
-                          hintText: 'Enter email address',
-                        ),
-                      ),
-                      const Gap(16),
+                            // Email
+                            TextFormField(
+                              controller: controller.businessEmailController,
+                              keyboardType: TextInputType.emailAddress,
+                              decoration: InputDecoration(
+                                labelText: 'Email (Optional)',
+                                hintText: 'Enter email address',
+                              ),
+                            ),
+                            const Gap(16),
 
-                      // Language
-                      DropdownButtonFormField2(
-                        style: AcnooDropdownStyle.textStyle,
-                        iconStyleData: AcnooDropdownStyle.iconStyle,
-                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                        decoration: InputDecoration(
-                          labelText: 'Language',
-                        ),
-                        hint: Text('Select Language'),
-                        items: [],
-                      ),
-                      const Gap(16),
+                            // Language
+                            DropdownButtonFormField2(
+                                style: AcnooDropdownStyle.textStyle,
+                                iconStyleData: AcnooDropdownStyle.iconStyle,
+                                buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                                dropdownStyleData:
+                                    AcnooDropdownStyle.dropdownStyle,
+                                menuItemStyleData:
+                                    AcnooDropdownStyle.menuItemStyle,
+                                decoration: InputDecoration(
+                                  labelText: 'Language',
+                                ),
+                                hint: Text('Select Language'),
+                                value: controller.selectedLanguage,
+                                items: controller.localeRepo.languages
+                                    .map(
+                                      (language) => DropdownMenuItem(
+                                        child: Text(language.name ?? ''),
+                                        value: language.alias,
+                                      ),
+                                    )
+                                    .toList(),
+                                onChanged: (value) =>
+                                    controller.selectedLanguage = value),
+                            const Gap(16),
 
-                      // Country
-                      DropdownButtonFormField2(
-                        style: AcnooDropdownStyle.textStyle,
-                        iconStyleData: AcnooDropdownStyle.iconStyle,
-                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                        decoration: InputDecoration(
-                          labelText: 'Country',
-                        ),
-                        hint: Text('Select Country'),
-                        items: [],
-                        onChanged: (value) {},
-                      ),
-                      const Gap(16),
+                            // Country
+                            DropdownButtonFormField2(
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              decoration: InputDecoration(
+                                labelText: 'Country',
+                              ),
+                              hint: Text('Select Country'),
+                              isExpanded: true,
+                              value: controller.countryID,
+                              items: controller.localeRepo.countries
+                                  .map(
+                                    (country) => DropdownMenuItem(
+                                      child: Text(
+                                        country.name ?? '',
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      value: country.id,
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (value) =>
+                                  controller.countryID = value,
+                            ),
+                            const Gap(16),
 
-                      //Opening Balance
-                      TextFormField(
-                        controller: controller.businessOpeningBalanceController,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
-                        ],
-                        decoration: InputDecoration(
-                          labelText: 'Opening Balance (Optional)',
-                          hintText: 'Enter opening balance',
-                        ),
-                      ),
-                      const Gap(16),
+                            //Opening Balance
+                            TextFormField(
+                              controller:
+                                  controller.businessOpeningBalanceController,
+                              keyboardType: TextInputType.number,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
+                              decoration: InputDecoration(
+                                labelText: 'Opening Balance (Optional)',
+                                hintText: 'Enter opening balance',
+                              ),
+                            ),
+                            const Gap(16),
 
-                      // Date Of Birth
-                      TextFormField(
-                        controller: controller.dateOfBirthController,
-                        readOnly: true,
-                        decoration: InputDecoration(
-                          labelText: 'Date of Birth',
-                          hintText: 'Select date',
+                            // Date Of Birth
+                            TextFormField(
+                              controller: controller.dateOfBirthController,
+                              readOnly: true,
+                              decoration: InputDecoration(
+                                labelText: 'Date of Birth',
+                                hintText: 'Select date',
+                              ),
+                              onTap: () => showDatePicker(
+                                context: context,
+                                initialDate: DateTime.now(),
+                                firstDate: DateTime(1900),
+                                lastDate: DateTime.now(),
+                              ).then((selectedDate) {
+                                if (selectedDate != null) {
+                                  controller.dateOfBirthController.text =
+                                      DateFormat('dd/MM/yyyy')
+                                          .format(selectedDate);
+                                }
+                              }),
+                            ),
+                          ],
                         ),
-                        onTap: () => showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime(1900),
-                          lastDate: DateTime.now(),
-                        ).then((selectedDate) {
-                          if (selectedDate != null) {
-                            controller.dateOfBirthController.text =
-                                DateFormat('dd/MM/yyyy').format(selectedDate);
-                          }
-                        }),
                       ),
-                    ],
-                  ),
-                ),
-              ),
+                    ),
             ),
           ),
         );
