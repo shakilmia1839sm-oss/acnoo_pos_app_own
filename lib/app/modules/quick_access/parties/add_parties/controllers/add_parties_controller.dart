@@ -1,19 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:electronics_pos/services/api_services/api_const.dart';
-import 'package:path/path.dart' as path;
 
-import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
-import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
+import 'package:path/path.dart' as path;
 
+import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
+import 'package:electronics_pos/app/shared_controller/image_picker_controller.dart';
+
+import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/business/parties/add_parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../parties_list/controllers/parties_list_controller.dart';
 
 class AddPartiesController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -253,7 +255,10 @@ class AddPartiesController extends GetxController
               message: result['message']?['message'],
             );
           } else {
-            await partiesRepo.updatePartiesList().then((value) => Get.back());
+            Get.find<PartiesListController>().pagingController.refresh();
+            await partiesRepo
+                .updatePartiesList()
+                .then((value) => Get.back(closeOverlays: true));
           }
         }
       },
@@ -300,7 +305,9 @@ class AddPartiesController extends GetxController
               message: result['message'],
             );
           } else {
-            await partiesRepo.updatePartiesList().then((value) => Get.back(result: editPartyValue?.id!));
+            await partiesRepo
+                .updatePartiesList()
+                .then((value) => Get.back(result: editPartyValue?.id!));
           }
         }
       },
