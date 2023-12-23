@@ -5,17 +5,11 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../parties_list/controllers/parties_list_controller.dart';
 
 class PartyDetailsController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
-   Party party = Party();
-  // void assignParty() {
-  //   var _data = Get.arguments?["party"];
-
-  //   if (_data != null && _data is Party) {
-  //     party = _data;
-  //   }
-  // }
+  late Party party;
 
   String getPartyType() {
     switch (party.partyType) {
@@ -31,6 +25,8 @@ class PartyDetailsController extends GetxController {
         return "";
     }
   }
+
+  void getParty(int partyID) {}
 
   Future<void> handleCall(String? phoneNumber) async {
     if (phoneNumber != null && phoneNumber.isNotEmpty) {
@@ -79,6 +75,7 @@ class PartyDetailsController extends GetxController {
       asyncFunction: () async {
         try {
           await partiesRepo.deleteParty(partyID);
+          Get.find<PartiesListController>().pagingController.refresh();
           partiesRepo.partiesList.removeWhere((party) => party.id == partyID);
         } catch (e) {
           print("Error deleting brand: $e");
@@ -95,8 +92,6 @@ class PartyDetailsController extends GetxController {
   @override
   void onInit() async {
     party = Get.arguments?["party"] as Party;
-    // assignParty();
-    // await partiesRepo.getPartyDetails(11);
     super.onInit();
   }
 }
