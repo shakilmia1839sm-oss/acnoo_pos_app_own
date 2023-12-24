@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
@@ -22,8 +21,6 @@ class SalesReportController extends GetxController {
   String? toDate;
   int? pageNumber = 1;
   Future<bool> loadMoreSale({bool loadNew = false}) async {
-    print("GetDataCall$pageNumber");
-
     try {
       if (loadNew) {
         salesList.clear();
@@ -96,16 +93,6 @@ class SalesReportController extends GetxController {
 
   @override
   void onInit() async {
-    fromDate = DateFormat('dd/MM/yyyy')
-        .format(DateTime.now().subtract(Duration(days: 7)));
-    toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-    fromDateController.text = fromDate ?? '';
-    toDateController.text = toDate ?? '';
-
-    await getSalesData().then((value) {
-      update();
-    });
-
     super.onInit();
   }
 }

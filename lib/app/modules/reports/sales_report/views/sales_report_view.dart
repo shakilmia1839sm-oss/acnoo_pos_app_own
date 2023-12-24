@@ -1,8 +1,11 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:loadmore/loadmore.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -92,7 +95,18 @@ class SalesReportView extends StatelessWidget {
           topBar: Column(
             children: [
               //Filters
-              Padding(
+              AcnooTopbarFilter(
+                onSelectDate: (fromDate, toDate) {
+                  controller.fromDate = fromDate;
+                  controller.toDate = toDate;
+                  controller.isLoading(true);
+                  controller.loadMoreSale(loadNew: true).then(
+                        (value) => controller.isLoading(false),
+                      );
+                },
+              ),
+
+              /* Padding(
                 padding: REdgeInsets.fromLTRB(24, 24, 24, 16),
                 child: Row(
                   children: [
@@ -206,10 +220,10 @@ class SalesReportView extends StatelessWidget {
                   ), */
                   ],
                 ),
-              ),
+              ), */
 
               //Overview Card
-              Container(
+              /*   Container(
                 padding: REdgeInsets.symmetric(vertical: 12),
                 color: AcnooAppColors.kbg3,
                 child: Row(
@@ -263,7 +277,7 @@ class SalesReportView extends StatelessWidget {
                     )
                   ],
                 ),
-              ),
+              ), */
 
               //Search Field
               Padding(
@@ -346,6 +360,210 @@ class SalesReportView extends StatelessWidget {
             controller.isLoading,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class AcnooTopbarFilter extends StatefulWidget {
+  const AcnooTopbarFilter({
+    super.key,
+    this.onSelectDate,
+  });
+  final void Function(String fromDate, String toDate)? onSelectDate;
+
+  @override
+  State<AcnooTopbarFilter> createState() => _AcnooTopbarFilterState();
+}
+
+class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
+  late String _fromDate;
+  late String _toDate;
+
+  late String? _selectedFilter;
+  List<String> _filters = [
+    "Daily",
+    "Weekly",
+    "Monthly",
+    "Yearly",
+    "Custom",
+  ];
+
+  Future<void> selectDateRange(BuildContext context) async {
+    var _selectedRange = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(2021),
+      lastDate: DateTime(2100),
+      builder: (BuildContext context, Widget? child) => Theme(
+        data: ThemeData.light().copyWith(
+          appBarTheme: AppBarTheme(color: AcnooAppColors.kPrimary),
+        ),
+        child: child!,
+      ),
+    );
+    if (_selectedRange == null) return;
+    _fromDate = DateFormat('dd/MM/yyyy').format(_selectedRange.start);
+    _toDate = DateFormat('dd/MM/yyyy').format(_selectedRange.end);
+
+    updateFilter(fromDate: _fromDate, toDate: _toDate);
+
+    widget.onSelectDate?.call(_fromDate, _toDate);
+    setState(() {});
+  }
+
+  void _setDateRange(DateTime start, DateTime end) {
+    _fromDate = DateFormat('dd/MM/yyyy').format(start);
+    _toDate = DateFormat('dd/MM/yyyy').format(end);
+
+    widget.onSelectDate?.call(_fromDate, _toDate);
+  }
+
+  void selectFilter(String? value) async {
+    {
+      if (_selectedFilter == null) return;
+      _selectedFilter = value;
+
+      switch (_selectedFilter) {
+        case 'Daily':
+          _setDateRange(DateTime.now(), DateTime.now());
+          break;
+
+        case 'Weekly':
+          _setDateRange(
+              DateTime.now().subtract(Duration(days: 7)), DateTime.now());
+          break;
+
+        case 'Monthly':
+          _setDateRange(
+              DateTime.now().subtract(Duration(days: 30)), DateTime.now());
+          break;
+
+        case 'Yearly':
+          _setDateRange(
+              DateTime.now().subtract(Duration(days: 365)), DateTime.now());
+          break;
+
+        case 'Custom':
+          await selectDateRange(context);
+          break;
+
+        default:
+          _setDateRange(DateTime.now(), DateTime.now());
+      }
+
+      setState(() {});
+    }
+  }
+
+  void updateFilter({
+    required String fromDate,
+    required String toDate,
+  }) {
+    var _parsedFromDate = DateTime.tryParse(fromDate);
+    var _parsedToDate = DateTime.tryParse(toDate);
+
+    if (_parsedFromDate == null || _parsedToDate == null) return;
+
+    if (_parsedFromDate ==
+            DateTime(DateTime.now().year, DateTime.now().month,
+                DateTime.now().day) &&
+        _parsedToDate == DateTime.now()) {
+      _selectedFilter = _filters[0];
+      setState(() {});
+    } else if (DateTime(
+                DateTime.now()
+                    .subtract(
+                      const Duration(days: 6),
+                    )
+                    .year,
+                DateTime.now()
+                    .subtract(
+                      const Duration(days: 6),
+                    )
+                    .month,
+                DateTime.now()
+                    .subtract(
+                      const Duration(days: 6),
+                    )
+                    .day) ==
+            _parsedFromDate &&
+        _parsedToDate ==
+            DateTime(DateTime.now().year, DateTime.now().month,
+                DateTime.now().day)) {
+      _selectedFilter = _filters[1];
+    }
+  }
+
+  @override
+  void initState() {
+    _fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    _toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    _selectedFilter = _filters.first;
+    widget.onSelectDate?.call(_fromDate, _toDate);
+
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(
+                IconlyLight.calendar,
+                color: AcnooAppColors.kPrimary,
+              ),
+              const Gap(8),
+
+              // FromDate ToDate
+              Text.rich(
+                TextSpan(
+                  text: _fromDate,
+                  children: [
+                    TextSpan(
+                      text: '  To  ',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    TextSpan(
+                      text: _toDate,
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => selectDateRange(context),
+                    )
+                  ],
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () => selectDateRange(context),
+                ),
+              )
+            ],
+          ),
+
+          // Frequency filter
+          DropdownButton2(
+            underline: SizedBox(),
+            style: AcnooDropdownStyle.textStyle,
+            iconStyleData: AcnooDropdownStyle.iconStyle,
+            value: _selectedFilter,
+            items: _filters
+                .map((filter) => DropdownMenuItem(
+                      child: Text(filter),
+                      value: filter,
+                    ))
+                .toList(),
+            onChanged: selectFilter,
+          ),
+        ],
       ),
     );
   }
