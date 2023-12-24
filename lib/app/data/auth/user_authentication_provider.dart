@@ -322,6 +322,7 @@ class UserAuthenticationProvider {
     String? email,
     num? openingBalance,
     String? language,
+    String? countryCode,
     String? businessAddress,
     String? dateOfBirth,
   }) async {
@@ -334,6 +335,7 @@ class UserAuthenticationProvider {
       "phone": phoneNumber,
       "balance": openingBalance,
       "lang": language,
+      "country_code": countryCode,
       "business_address": businessAddress,
       "dob": dateOfBirth,
     });

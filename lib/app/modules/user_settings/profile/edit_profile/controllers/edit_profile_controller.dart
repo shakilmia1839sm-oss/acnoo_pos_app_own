@@ -55,7 +55,7 @@ class EditProfileController extends GetxController {
 
   int? selectedBusinessCategory;
   String? selectedLanguage;
-  int? countryID;
+  String? countryCode;
 
   //-------------Form Field Props-------------//
 
@@ -88,7 +88,7 @@ class EditProfileController extends GetxController {
       dateOfBirthController.text =
           DateFormat('dd/MM/yyyy').format(userInfo!.dob!);
     }
-    countryID = userInfo?.countryId;
+    countryCode = userInfo?.business?.countryCode;
     businessOpeningBalanceController.text =
         userInfo?.business?.balance.toString() ?? '';
   }
@@ -106,6 +106,7 @@ class EditProfileController extends GetxController {
             openingBalance:
                 num.tryParse(businessOpeningBalanceController.text) ?? 0,
             language: selectedLanguage,
+            countryCode: countryCode,
             businessAddress: businessAddressController.text,
             dateOfBirth: dateOfBirthController.text,
           );

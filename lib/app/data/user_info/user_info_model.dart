@@ -58,10 +58,8 @@ class UserInfo {
   String? role;
   String? email;
   String? phone;
-  String? gender;
   DateTime? dob;
   String? address;
-  int? countryId;
   String? image;
   String? lang;
   int? isOwner;
@@ -80,10 +78,8 @@ class UserInfo {
     this.role,
     this.email,
     this.phone,
-    this.gender,
     this.dob,
     this.address,
-    this.countryId,
     this.image,
     this.lang,
     this.isOwner,
@@ -108,15 +104,13 @@ class UserInfo {
         role: json["role"],
         email: json["email"],
         phone: json["phone"],
-        gender: json["gender"],
+        dob: json["dob"] == null ? null : DateTime.parse(json["dob"]),
         address: json["address"],
-        countryId: json["country_id"],
         image: json["image"],
         lang: json["lang"],
         isOwner: json["is_owner"],
         isAccess: json["is_access"],
         status: json["status"],
-        dob: json["dob"] == null ? null : DateTime.parse(json["dob"]),
         emailVerifiedAt: json["email_verified_at"] == null
             ? null
             : DateTime.parse(json["email_verified_at"]),
@@ -143,10 +137,9 @@ class UserInfo {
         "role": role,
         "email": email,
         "phone": phone,
-        "gender": gender,
-        "dob": dob,
+        "dob":
+            "${dob!.year.toString().padLeft(4, '0')}-${dob!.month.toString().padLeft(2, '0')}-${dob!.day.toString().padLeft(2, '0')}",
         "address": address,
-        "country_id": countryId,
         "image": image,
         "lang": lang,
         "is_owner": isOwner,
@@ -167,6 +160,7 @@ class Business {
   int? userId;
   int? businessCategoryId;
   String? name;
+  String? countryCode;
   String? businessAddress;
   num? balance;
   int? status;
@@ -181,6 +175,7 @@ class Business {
     this.userId,
     this.businessCategoryId,
     this.name,
+    this.countryCode,
     this.businessAddress,
     this.balance,
     this.status,
@@ -201,6 +196,7 @@ class Business {
         userId: json["user_id"],
         businessCategoryId: json["business_category_id"],
         name: json["name"],
+        countryCode: json["country_code"],
         businessAddress: json["business_address"],
         balance: json["balance"],
         status: json["status"],
@@ -222,6 +218,7 @@ class Business {
         "user_id": userId,
         "business_category_id": businessCategoryId,
         "name": name,
+        "country_code": countryCode,
         "business_address": businessAddress,
         "balance": balance,
         "status": status,

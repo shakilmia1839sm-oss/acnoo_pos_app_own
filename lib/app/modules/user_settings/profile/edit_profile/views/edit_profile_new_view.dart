@@ -227,7 +227,7 @@ class EditProfileNewView extends StatelessWidget {
                               ),
                               hint: Text('Select Country'),
                               isExpanded: true,
-                              value: controller.countryID,
+                              value: controller.countryCode,
                               items: controller.localeRepo.countries
                                   .map(
                                     (country) => DropdownMenuItem(
@@ -235,12 +235,12 @@ class EditProfileNewView extends StatelessWidget {
                                         country.name ?? '',
                                         overflow: TextOverflow.ellipsis,
                                       ),
-                                      value: country.id,
+                                      value: country.alpha3Code,
                                     ),
                                   )
                                   .toList(),
                               onChanged: (value) =>
-                                  controller.countryID = value,
+                                  controller.countryCode = value,
                             ),
                             const Gap(16),
 
