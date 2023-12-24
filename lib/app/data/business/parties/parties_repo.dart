@@ -6,6 +6,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'add_parties_model.dart';
@@ -52,7 +53,8 @@ class _PartiesRepository {
     bool loadingComplete = true;
     if (partiesList.isEmpty) {
       loadingComplete = false;
-      // partiesList = await _fetchParties();
+      var _partiesModel = await _fetchParties();
+      partiesList = _partiesModel?.data?.parties?.data ?? <Party>[];
       loadingComplete = true;
     }
     return loadingComplete;
@@ -90,38 +92,31 @@ class _PartiesRepository {
       "search": searchQuery,
       "page": nextPage,
     };
-
-    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.partiesList).replace(
-      queryParameters: queryParam.map((key, value) {
-        if (value != null) {
-          return MapEntry(key, value);
-        }
-        return MapEntry("", "");
-      }),
-    );
-    print(_uri);
-
     try {
-      http.Response response = await http.get(
-        _uri,
-        headers: {
-          "Authorization": "Bearer $_token",
-          "Accept": "application/json",
-        },
-      );
+      dio.Response _response = await _dioClient
+          .get(
+            _apiConf.baseUrl + _apiConf.partiesList,
+            options: dio.Options(
+              headers: _getHeaders(
+                token: _token,
+              ),
+            ),
+            queryParameters: queryParam,
+          )
+          .timeout(
+            _defaultTimeOut,
+            onTimeout: () => throw CustomTimeoutException(
+              requestOptions: dio.RequestOptions(),
+            ),
+          );
 
-      print(response.statusCode);
-
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
-
-        PartiesModel partiesModel = PartiesModel.fromJson(responseData);
-
+      if (_response.statusCode == 200) {
+        PartiesModel partiesModel = PartiesModel.fromJson(_response.data);
         return partiesModel;
       } else {
         return null;
       }
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       print(e);
       return null;
     }

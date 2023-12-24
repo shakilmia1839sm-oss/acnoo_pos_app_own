@@ -312,11 +312,26 @@ class AddSalesController extends GetxController {
   };
 
   //--------Get Salable Customer's List---------//
-  List<partiesModel.Party> customerList = <partiesModel.Party>[];
-  void getCustomerList() {
-    customerList = partiesRepo.partiesList
-        .where((element) => element.partyType != "1")
-        .toList();
+  RxList<partiesModel.Party> customerList = RxList<partiesModel.Party>([]);
+  // ignore: unused_field
+  late final Worker _debounceWorker;
+  Rx<String?> searchKey = Rx<String?>(null);
+  Future<void> getCustomerList({String? query}) async {
+    try {
+      var _data = await partiesRepo.searchPartiesList(searchQuery: query);
+
+      if (_data == null) {
+        customerList([]);
+        return;
+      }
+
+      var _dataList = _data["data"] as partiesModel.PartiesModel?;
+
+      customerList(_dataList?.data?.parties?.data ?? <partiesModel.Party>[]);
+    } catch (error) {
+      print('Error fetching customer list: $error');
+      customerList([]);
+    }
   }
   //--------Get Salable Customer's List---------//
 
@@ -978,13 +993,22 @@ class AddSalesController extends GetxController {
 
     isEditMode = Get.arguments['isEditMode'] ?? false;
 
+    //------------------Search Debouncer-------------------//
+    _debounceWorker = debounce(
+      searchKey,
+      (callback) async => await getCustomerList(query: callback),
+      time: Duration(milliseconds: 300),
+    );
+    //------------------Search Debouncer-------------------//
+
     await getAPIData().then((value) {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
-      getCustomerList();
+      customerList(partiesRepo.partiesList);
       var invoiceNumber = salesRepo.saleList.isNotEmpty
           ? (salesRepo.saleList.first.invoice ?? '')
           : "";
+
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       print(invoiceNumber);
       update();
@@ -992,6 +1016,7 @@ class AddSalesController extends GetxController {
 
     checkIfEditMode(isEditMode).then((value) => update());
 
+    print(customerList.length);
     super.onInit();
   }
 

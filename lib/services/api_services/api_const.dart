@@ -29,6 +29,7 @@ class AcnooAppApi {
 
   //Parties
   final String partiesList = "/party";
+  final String customerList = "/customers";
 
   //Sales
   final String sale = "/sale";
