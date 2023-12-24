@@ -56,13 +56,8 @@ class AddNewProductController extends GetxController
 
     // Loading Repos that are required immediately
     bool isComplete = await categoryRepo.getCategoryList() &&
-        await brandModelRepo.getProductBrandModelList();
-
-    isComplete ? isLoading(false) : isLoading(true);
-    update();
-
-    // Lazy Loading Other Repos
-    await brandRepo.getBrandList() &&
+        await brandModelRepo.getProductBrandModelList() &&
+        await brandRepo.getBrandList() &&
         await unitRepo.getUnitList() &&
         await warehouseRepo.getWarehouseList() &&
         await productColorRepo.getColorList() &&
@@ -71,6 +66,8 @@ class AddNewProductController extends GetxController
         await productTypeRepo.getTypeList() &&
         await productSizeRepo.getSizeList() &&
         await productWarrantyRepo.getWarrantyList();
+
+    isComplete ? isLoading(false) : isLoading(true);
     update();
   }
   //----------API Data Providers---------//
