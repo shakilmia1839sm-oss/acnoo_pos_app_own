@@ -305,9 +305,40 @@ class AddPartiesController extends GetxController
               message: result['message'],
             );
           } else {
+            List<Reference> allRefs = [];
+            partyReferences.forEach((element) {
+              Reference ref = Reference(
+                name: element.name,
+                phone: element.phone,
+                email: element.email,
+                address: element.address,
+                nidPassImage: element.nidPassImage,
+              );
+              allRefs.add(ref);
+            });
+            Party party = Party(
+              id: editPartyValue!.id,
+              name: partyNameController.text,
+              partyType: selectedPartyType.toString(),
+              phone: partyPhoneNumberController.text,
+              openingBalance: openingBalanceController.text,
+              openingBalanceType: selectedBalanceType!,
+              creditLimit:int.parse( creditLimitController.text),
+              date: selectedAsOfDate,
+              address: partyAddressController.text,
+              email: partyEmailController.text,
+              nidPassportImage: partyNidPassportImage.value != null
+                  ? await imageToBase64(partyNidPassportImage.value!)
+                  : null,
+              reference: allRefs,
+            );
+
             await partiesRepo
                 .updatePartiesList()
-                .then((value) => Get.back(result: editPartyValue?.id!));
+                .then((value) async {
+              Get.back(result: party);
+            });
+            update();
           }
         }
       },
