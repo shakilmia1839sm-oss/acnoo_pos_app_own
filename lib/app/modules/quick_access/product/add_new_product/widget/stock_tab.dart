@@ -107,18 +107,22 @@ class StockTab extends StatelessWidget {
                         //Sending blank object to trigger !=null condition on UnitListView
                         arguments: {},
                       )?.then(
-                        (value) => selectedUnit(value),
+                        (value) {
+                          value != null ? selectedUnit(value) : null;
+                          controller.update();
+                        },
                       );
                     },
                   ),
 
                   // Unit List
-                  ...controller.unitRepo.units
-                      .map(
-                        (unit) => DropdownMenuItem(
-                            child: Text(unit.name), value: unit.id),
-                      )
-                      .toList()
+                  ...List.generate(controller.unitRepo.units.length, (index) {
+                    final unit = controller.unitRepo.units[index];
+                    return DropdownMenuItem(
+                      child: Text(unit.name),
+                      value: unit.id,
+                    );
+                  })
                 ],
                 onChanged: (value) => controller.selectedUnit(value),
               ).marginOnly(bottom: 20),
@@ -152,21 +156,28 @@ class StockTab extends StatelessWidget {
 
                       await Get.offNamed(
                         '/warehouse-list',
-                        //Sending blank object to trigger !=null condition on BrandListView
+                        //Sending blank object to trigger !=null condition on WarehouseListView
                         arguments: {},
                       )?.then(
-                        (value) => selectedWarehourse(value),
+                        (value) {
+                          value != null ? selectedWarehourse(value) : null;
+                          controller.update();
+                        },
                       );
                     },
                   ),
 
                   // Warehouse List
-                  ...controller.warehouseRepo.warehouseList
-                      .map(
-                        (warehouse) => DropdownMenuItem(
-                            child: Text(warehouse.name), value: warehouse.id),
-                      )
-                      .toList()
+                  ...List.generate(
+                      controller.warehouseRepo.warehouseList.length, (index) {
+                    final warehouse =
+                        controller.warehouseRepo.warehouseList[index];
+
+                    return DropdownMenuItem(
+                      child: Text(warehouse.name),
+                      value: warehouse.id,
+                    );
+                  })
                 ],
                 onChanged: (value) => controller.selectedWarehouse(value),
               ).marginOnly(bottom: 20),

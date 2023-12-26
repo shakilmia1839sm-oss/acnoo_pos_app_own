@@ -11,6 +11,8 @@ import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/colors/colors_model.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
+import '../../../../../data/products/product_brand_model/product_brand_model_model.dart'
+    as brandModel;
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
@@ -221,6 +223,16 @@ class AddNewProductController extends GetxController
   Rx<int?> selectedBrand = Rx<int?>(null);
   Rx<int?> selectedBrandModel = Rx<int?>(null);
   Rx<int?> selectedWarranty = Rx<int?>(null);
+
+  List<brandModel.BrandModel> getBrandModelList(int? brandID) {
+    if (brandID == null) return [];
+
+    var _tempList = brandModelRepo.productBrandModels
+        .where((element) => element.brandId == brandID)
+        .toList();
+
+    return _tempList;
+  }
   // Basic Info
 
   // Stock Info

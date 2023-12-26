@@ -288,20 +288,27 @@ class AddNewProductNewView extends StatelessWidget {
                                             //Sending blank object to trigger !=null condition on CategoryListView
                                             arguments: {},
                                           )?.then(
-                                            (value) => selectedCategory(value),
+                                            (value) {
+                                              selectedCategory(value);
+                                              controller.update();
+                                            },
                                           );
                                         },
                                       ),
 
                                       // Category List
-                                      ...controller.categoryRepo.categories
-                                          .map(
-                                            (category) => DropdownMenuItem(
-                                              child: Text(category.name),
-                                              value: category.id,
-                                            ),
-                                          )
-                                          .toList()
+                                      ...List.generate(
+                                        controller
+                                            .categoryRepo.categories.length,
+                                        (index) {
+                                          final category = controller
+                                              .categoryRepo.categories[index];
+                                          return DropdownMenuItem(
+                                            child: Text(category.name),
+                                            value: category.id,
+                                          );
+                                        },
+                                      )
                                     ],
                                     onChanged: (value) =>
                                         selectedCategory(value),
@@ -596,14 +603,18 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              if(controller
-                                                                  .colorList.length<index+1){
-                                                                controller.colorList.add(value);
-                                                              }else{
+                                                              if (controller
+                                                                      .colorList
+                                                                      .length <
+                                                                  index + 1) {
                                                                 controller
-                                                                    .colorList[index] = value;
+                                                                    .colorList
+                                                                    .add(value);
+                                                              } else {
+                                                                controller.colorList[
+                                                                        index] =
+                                                                    value;
                                                               }
-
                                                             },
                                                           ),
                                                         )
@@ -717,14 +728,18 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              if(controller
-                                                                  .sizeList.length<index+1){
-                                                                controller.sizeList.add(value);
-                                                              }else{
+                                                              if (controller
+                                                                      .sizeList
+                                                                      .length <
+                                                                  index + 1) {
                                                                 controller
-                                                                    .sizeList[index] = value;
+                                                                    .sizeList
+                                                                    .add(value);
+                                                              } else {
+                                                                controller.sizeList[
+                                                                        index] =
+                                                                    value;
                                                               }
-
                                                             },
                                                           ),
                                                         )
@@ -838,14 +853,18 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              if(controller
-                                                                  .weightList.length<index+1){
-                                                                controller.weightList.add(value);
-                                                                  }else{
+                                                              if (controller
+                                                                      .weightList
+                                                                      .length <
+                                                                  index + 1) {
                                                                 controller
-                                                                    .weightList[index] = value;
+                                                                    .weightList
+                                                                    .add(value);
+                                                              } else {
+                                                                controller.weightList[
+                                                                        index] =
+                                                                    value;
                                                               }
-
                                                             },
                                                           ),
                                                         )
@@ -959,12 +978,17 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              if(controller
-                                                                  .capacityList.length<index+1){
-                                                                controller.capacityList.add(value);
-                                                              }else{
+                                                              if (controller
+                                                                      .capacityList
+                                                                      .length <
+                                                                  index + 1) {
                                                                 controller
-                                                                    .capacityList[index] = value;
+                                                                    .capacityList
+                                                                    .add(value);
+                                                              } else {
+                                                                controller.capacityList[
+                                                                        index] =
+                                                                    value;
                                                               }
                                                             },
                                                           ),
@@ -1078,12 +1102,17 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   .toList()
                                                             ],
                                                             onChanged: (value) {
-                                                              if(controller
-                                                                  .typeList.length<index+1){
-                                                                controller.typeList.add(value);
-                                                              }else{
+                                                              if (controller
+                                                                      .typeList
+                                                                      .length <
+                                                                  index + 1) {
                                                                 controller
-                                                                    .typeList[index] = value;
+                                                                    .typeList
+                                                                    .add(value);
+                                                              } else {
+                                                                controller.typeList[
+                                                                        index] =
+                                                                    value;
                                                               }
                                                             },
                                                           ),
@@ -1094,13 +1123,20 @@ class AddNewProductNewView extends StatelessWidget {
                                                   SizedBox(
                                                     width: windowSize.width / 3,
                                                     child: TextFormField(
-                                                      onChanged:(val){
-                                                        if(val.length==1){
-                                                          controller.variationQuantity.add(int.parse(val));
-                                                        }else{
-                                                          controller.variationQuantity[index] = int.parse(val);
+                                                      onChanged: (val) {
+                                                        if (val.length == 1) {
+                                                          controller
+                                                              .variationQuantity
+                                                              .add(int.parse(
+                                                                  val));
+                                                        } else {
+                                                          controller.variationQuantity[
+                                                                  index] =
+                                                              int.parse(val);
                                                         }
-                                                        print(controller.variationQuantity.length);
+                                                        print(controller
+                                                            .variationQuantity
+                                                            .length);
                                                       },
                                                       decoration:
                                                           InputDecoration(
@@ -1151,7 +1187,6 @@ class AddNewProductNewView extends StatelessWidget {
                             padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
                             sliver: SliverList.list(
                               children: [
-                                // TODO:Fix These dropdown latere
                                 // Brand & Model
                                 Visibility(
                                   visible: controller
@@ -1212,29 +1247,29 @@ class AddNewProductNewView extends StatelessWidget {
                                                       '/brand-list',
                                                       //Sending blank object to trigger !=null condition on BrandListView
                                                       arguments: {},
-                                                    )?.then(
-                                                      (value) =>
-                                                          selectedBrand(value),
-                                                    );
+                                                    )?.then((value) {
+                                                      selectedBrand(value);
+                                                      controller.update();
+                                                    });
                                                   },
                                                 ),
-
                                                 // Brand List
-                                                ...controller.brandRepo.brands
-                                                    .map(
-                                                      (brand) =>
-                                                          DropdownMenuItem(
-                                                        child: Text(
-                                                            brand.name ?? ''),
-                                                        value: brand.id,
-                                                        onTap: () {
-                                                          controller
-                                                              .selectedBrandModel
-                                                              .value = null;
-                                                        },
-                                                      ),
-                                                    )
-                                                    .toList()
+                                                ...List.generate(
+                                                    controller.brandRepo.brands
+                                                        .length, (index) {
+                                                  final brand = controller
+                                                      .brandRepo.brands[index];
+                                                  return DropdownMenuItem(
+                                                    child:
+                                                        Text(brand.name ?? ''),
+                                                    value: brand.id,
+                                                    onTap: () {
+                                                      controller
+                                                          .selectedBrandModel
+                                                          .value = null;
+                                                    },
+                                                  );
+                                                })
                                               ],
                                               onChanged: (value) =>
                                                   selectedBrand(value),
@@ -1281,6 +1316,7 @@ class AddNewProductNewView extends StatelessWidget {
                                               decoration: InputDecoration(
                                                 labelText: 'Model',
                                               ),
+                                              isExpanded: true,
                                               hint: Text('Select Model'),
                                               value: selectedModel.value,
                                               items: [
@@ -1303,33 +1339,51 @@ class AddNewProductNewView extends StatelessWidget {
                                                       //Sending blank object to trigger !=null condition on BrandModelListView
                                                       arguments: {},
                                                     )?.then((value) {
-                                                      controller.selectedBrand(
-                                                          value[
-                                                              'selectedBrand']);
-                                                      selectedModel(value[
-                                                          'selectedModel']);
+                                                      controller
+                                                          .getBrandModelList(
+                                                        controller.selectedBrand
+                                                            .value,
+                                                      );
+                                                      if (value != null) {
+                                                        controller
+                                                            .selectedBrand(
+                                                          value?[
+                                                              'selectedBrand'],
+                                                        );
+                                                        selectedModel(
+                                                          value?[
+                                                              'selectedModel'],
+                                                        );
+                                                      }
+                                                      controller.update();
                                                     });
                                                   },
                                                 ),
 
                                                 // Brand Model List
-                                                ...controller.brandModelRepo
-                                                    .productBrandModels
-                                                    .where((bm) =>
-                                                        bm.brandId ==
-                                                        controller.selectedBrand
-                                                            .value)
-                                                    .toList()
-                                                    .map(
-                                                      (brandModel) =>
-                                                          DropdownMenuItem(
-                                                        child: Text(
-                                                            brandModel.name ??
-                                                                ''),
-                                                        value: brandModel.id,
-                                                      ),
-                                                    )
-                                                    .toList()
+                                                ...List.generate(
+                                                    controller
+                                                        .getBrandModelList(
+                                                          controller
+                                                              .selectedBrand
+                                                              .value,
+                                                        )
+                                                        .length, (index) {
+                                                  final brandModel = controller
+                                                      .getBrandModelList(
+                                                          controller
+                                                              .selectedBrand
+                                                              .value)[index];
+
+                                                  return DropdownMenuItem(
+                                                    child: Text(
+                                                      brandModel.name ?? '',
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                    value: brandModel.id,
+                                                  );
+                                                })
                                               ],
                                               onChanged: (value) =>
                                                   selectedModel(value),
@@ -1392,28 +1446,31 @@ class AddNewProductNewView extends StatelessWidget {
                                                       '/product-warranty-list',
                                                       //Sending blank object to trigger !=null condition on WarrentyListView
                                                       arguments: {},
-                                                    )?.then(
-                                                      (value) =>
-                                                          selectedWarranty(
-                                                              value),
-                                                    );
+                                                    )?.then((value) {
+                                                      value != null
+                                                          ? selectedWarranty(
+                                                              value)
+                                                          : null;
+                                                      controller.update();
+                                                    });
                                                   },
                                                 ),
 
                                                 // Warrenty List
-                                                ...controller
-                                                    .productWarrantyRepo
-                                                    .productWarrantys
-                                                    .map(
-                                                      (warranty) =>
-                                                          DropdownMenuItem(
-                                                        child: Text(
-                                                            warranty.name ??
-                                                                ''),
-                                                        value: warranty.id,
-                                                      ),
-                                                    )
-                                                    .toList()
+                                                ...List.generate(
+                                                    controller
+                                                        .productWarrantyRepo
+                                                        .productWarrantys
+                                                        .length, (index) {
+                                                  final warranty = controller
+                                                      .productWarrantyRepo
+                                                      .productWarrantys[index];
+                                                  return DropdownMenuItem(
+                                                    child: Text(
+                                                        warranty.name ?? ''),
+                                                    value: warranty.id,
+                                                  );
+                                                })
                                               ],
                                               onChanged: (value) =>
                                                   selectedWarranty(value),
