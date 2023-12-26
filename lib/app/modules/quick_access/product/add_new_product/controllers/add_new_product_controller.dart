@@ -301,7 +301,7 @@ class AddNewProductController extends GetxController
       "Type": false.obs,
       "Warranty": false.obs,
       "Model": false.obs,
-      "Low Stock": false.obs,
+      "Low Stock QTY": false.obs,
       "Expire Date": false.obs,
     },
     'Items Price': {
@@ -433,7 +433,8 @@ class AddNewProductController extends GetxController
                     result['message']?['message'] ?? 'Unknown Error Occured',
               );
             } else {
-              await productRepo.updateProductList().then((value) => Get.back());
+              await productRepo.updateProductList();
+              Get.back(closeOverlays: true);
             }
           }
         },
