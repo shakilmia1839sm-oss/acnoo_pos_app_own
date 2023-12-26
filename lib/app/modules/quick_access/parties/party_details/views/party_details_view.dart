@@ -4,10 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
-
 import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/party_details_controller.dart';
 
 class PartyDetailsView extends StatelessWidget {
@@ -26,9 +25,7 @@ class PartyDetailsView extends StatelessWidget {
                 "isEditMode": true,
                 "editPartyValue": controller.party,
               })?.then((value) async {
-                // controller.assignParty();
-                    controller.party = value as Party;
-
+                controller.party = value as Party;
                 controller.update();
               }),
               icon: Icon(FeatherIcons.edit2),
@@ -36,7 +33,7 @@ class PartyDetailsView extends StatelessWidget {
             IconButton(
               onPressed: () => Get.dialog(
                 ShowRemoveAlert(
-                  msg: 'Are you sure you want to delete this product?',
+                  msg: 'Are you sure you want to delete this party?',
                   onCancel: () => Get.close(1),
                   onYes: () async {
                     await controller.deleteParty(controller.party.id!).then(
@@ -228,6 +225,15 @@ class PartyDetailsView extends StatelessWidget {
                         value: '500',
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.spMax, color: AcnooAppColors.k05),
+                      ),
+                      AcnooInfoRow(
+                        title: 'Opening Balance',
+                        value:
+                            controller.party.balanceInfo?.openingBalance ?? '',
+                        valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          color: AcnooAppColors.k05,
+                        ),
                       ),
                       Visibility(
                         visible: controller.party.partyType != "1",
