@@ -14,15 +14,17 @@ class ProductCard extends StatelessWidget {
     required this.salesPrice,
     this.discountPrice,
     required this.stockQty,
+    this.lowStockQty,
   }) : super(key: key);
   final Function()? onTap;
   final String productName;
   final int freeQty;
   final dynamic articleCode;
-  final double purchasePrice;
-  final double salesPrice;
-  final double? discountPrice;
+  final num purchasePrice;
+  final num salesPrice;
+  final num? discountPrice;
   final int stockQty;
+  final int? lowStockQty;
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +116,7 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${purchasePrice.toStringAsFixed(0)}',
+                      '\$${purchasePrice.toStringAsFixed(2)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -136,7 +138,7 @@ class ProductCard extends StatelessWidget {
                     Text.rich(
                       TextSpan(
                         text:
-                            '\$${(discountPrice ?? salesPrice).toStringAsFixed(0)}  ',
+                            '\$${(discountPrice ?? salesPrice).toStringAsFixed(2)}  ',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -146,7 +148,7 @@ class ProductCard extends StatelessWidget {
                           TextSpan(
                             text: discountPrice == null
                                 ? null
-                                : "\$${salesPrice.toStringAsFixed(0)}",
+                                : "\$${salesPrice.toStringAsFixed(2)}",
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 12.spMax,
                               color: AcnooAppColors.kParagraphColor,
@@ -173,7 +175,7 @@ class ProductCard extends StatelessWidget {
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
-                        color: stockQty <= 5
+                        color: stockQty <= (lowStockQty ?? 0)
                             ? AcnooAppColors.k05
                             : AcnooAppColors.k09,
                       ),

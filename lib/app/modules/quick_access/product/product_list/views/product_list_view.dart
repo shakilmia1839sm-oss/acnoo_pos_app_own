@@ -137,16 +137,17 @@ class ProductListView extends StatelessWidget {
                           ListView.builder(
                               keyboardDismissBehavior:
                                   ScrollViewKeyboardDismissBehavior.onDrag,
+                              addAutomaticKeepAlives: false,
                               itemCount:
                                   controller.productsRepo.productList.length,
                               itemBuilder: (context, productIndex) {
+                                final _product = controller
+                                    .productsRepo.productList[productIndex];
+
                                 controller.foundProduct(
                                   controller.searchController.text.isEmpty
                                       ? true
-                                      : controller.productsRepo
-                                          .productList[productIndex].name!
-                                          .toLowerCase()
-                                          .contains(
+                                      : _product.name?.toLowerCase().contains(
                                             controller.searchController.text
                                                 .toLowerCase(),
                                           ),
@@ -155,11 +156,7 @@ class ProductListView extends StatelessWidget {
                                   visible:
                                       controller.productCategory[index] == "All"
                                           ? true
-                                          : controller
-                                                  .productsRepo
-                                                  .productList[productIndex]
-                                                  .productCategory
-                                                  ?.name ==
+                                          : _product.productCategory?.name ==
                                               controller.productCategory[index],
                                   child: Visibility(
                                     visible: controller.foundProduct.value,
@@ -167,46 +164,20 @@ class ProductListView extends StatelessWidget {
                                       padding: REdgeInsets.only(
                                           top: index == 0 ? 16 : 8),
                                       child: ProductCard(
+                                        productName: _product.name ?? '',
+                                        articleCode: _product.skuCode,
+                                        freeQty: _product.freeQuantity ?? 0,
+                                        purchasePrice:
+                                            _product.purchasePrice ?? 0,
+                                        salesPrice: _product.salePrice ?? 0,
+                                        stockQty: _product.quantity ?? 0,
+                                        lowStockQty: _product.lowQuantity,
+
+                                        // Action
                                         onTap: () async => await Get.toNamed(
                                           '/product-details',
-                                          arguments: {
-                                            "productID": controller.productsRepo
-                                                .productList[productIndex].id
-                                          },
-                                        )?.then(
-                                          (value) => controller.update(),
-                                        ),
-                                        productName: controller
-                                                .productsRepo
-                                                .productList[productIndex]
-                                                .name ??
-                                            '',
-                                        articleCode: controller.productsRepo
-                                            .productList[productIndex].skuCode,
-                                        freeQty: controller
-                                                .productsRepo
-                                                .productList[productIndex]
-                                                .freeQuantity ??
-                                            0,
-                                        purchasePrice: double.parse(
-                                          controller
-                                              .productsRepo
-                                              .productList[productIndex]
-                                              .purchasePrice
-                                              .toString(),
-                                        ),
-                                        salesPrice: double.parse(
-                                          controller
-                                              .productsRepo
-                                              .productList[productIndex]
-                                              .salePrice
-                                              .toString(),
-                                        ),
-                                        stockQty: controller
-                                                .productsRepo
-                                                .productList[productIndex]
-                                                .quantity ??
-                                            0,
+                                          arguments: {"productID": _product.id},
+                                        )?.then((value) => controller.update()),
                                       ),
                                     ),
                                   ),
