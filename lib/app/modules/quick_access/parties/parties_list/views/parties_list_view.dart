@@ -72,7 +72,7 @@ class PartiesListView extends StatelessWidget {
                   onChanged: (value) =>
                       controller.selectedFilterFrequency.value = value!,
                 ),
-              ) 
+              )
             ],*/
           ),
 
@@ -113,28 +113,44 @@ class PartiesListView extends StatelessWidget {
                     ),
                   ),
                   onChanged: (value) {
-                    controller.searchController.text = value;
-                    controller.pagingController.refresh();
+                    if(value == ""){
+                      controller.getParties();
+                    }else{
+                      controller.getSearchedParties(value);
+                    }
                   },
                 ),
               ),
             ),
             child: RefreshIndicator.adaptive(
-              onRefresh: () =>
-                  Future.sync(() => controller.pagingController.refresh()),
-              child: PagedListView(
-                pagingController: controller.pagingController,
-                padding: EdgeInsets.only(bottom: 80),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                builderDelegate: PagedChildBuilderDelegate<Party>(
-                  itemBuilder: (context, party, index) => CustomerTile(
-                    party: party,
-                    onTap: () async => await Get.toNamed(
-                      '/party-details',
-                      arguments: {'party': party},
-                    )?.then((value) => controller.update()),
-                  ),
+              triggerMode: RefreshIndicatorTriggerMode.anywhere,
+              onRefresh: (){
+                controller.partyList.clear();
+
+               return controller.getParties();
+              },
+              child: SingleChildScrollView(
+                controller: controller.scrollController,
+                physics: AlwaysScrollableScrollPhysics(),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ListView.builder(
+                        physics: NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: controller.partyList.value.length,
+                        itemBuilder: (context, index) {
+                          return CustomerTile(
+                            party: controller.partyList.value[index],
+                            onTap: () async => await Get.toNamed(
+                              '/party-details',
+                              arguments: {'party': controller.partyList.value[index]},
+                            )?.then((value) => controller.update()),
+                          );
+                        }),
+                    controller.isLoading.value? Center(child: CircularProgressIndicator()): SizedBox()
+                  ],
                 ),
               ),
             ),

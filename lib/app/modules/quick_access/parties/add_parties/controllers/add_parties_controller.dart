@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:electronics_pos/app/modules/quick_access/parties/party_details/controllers/party_details_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -245,8 +246,7 @@ class AddPartiesController extends GetxController
             } else {
               try {
                 var partiesListController = Get.find<PartiesListController>();
-
-                partiesListController.pagingController.refresh();
+                partiesListController.getParties();
               } catch (e) {
                 print(e);
               }
@@ -318,6 +318,10 @@ class AddPartiesController extends GetxController
               date: selectedAsOfDate,
               address: partyAddressController.text,
               email: partyEmailController.text,
+              balanceInfo: BalanceInfo(
+                openingBalance: openingBalanceController.text,
+                openingBalanceType: selectedBalanceType!,
+              ),
               nidPassportImage: partyNidPassportImage.value != null
                   ? await imageToBase64(partyNidPassportImage.value!)
                   : null,
@@ -326,11 +330,13 @@ class AddPartiesController extends GetxController
 
             try {
               var partiesListController = Get.find<PartiesListController>();
-              partiesListController.pagingController.refresh();
+              partiesListController.getParties();
             } catch (e) {
               print(e);
             }
             await partiesRepo.updatePartiesList().then((value) async {
+              var partyController = Get.find<PartyDetailsController>();
+              partyController.getParty(editPartyValue!.id!);
               Get.back(result: party);
             });
             update();

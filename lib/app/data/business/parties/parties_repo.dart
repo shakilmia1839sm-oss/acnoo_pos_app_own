@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dio/dio.dart' as dio;
+import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -53,7 +54,7 @@ class _PartiesRepository {
     bool loadingComplete = true;
     if (partiesList.isEmpty) {
       loadingComplete = false;
-      var _partiesModel = await _fetchParties();
+      var _partiesModel = await fetchParties();
       partiesList = _partiesModel?.data?.parties?.data ?? <Party>[];
       loadingComplete = true;
     }
@@ -72,7 +73,7 @@ class _PartiesRepository {
   }) async {
     bool _loading = true;
 
-    var _data = await _fetchParties(
+    var _data = await fetchParties(
       filter: filter,
       searchQuery: searchQuery,
       nextPage: nextPage,
@@ -83,7 +84,10 @@ class _PartiesRepository {
     return {"loading": _loading, "data": _data};
   }
 
-  Future<PartiesModel?> _fetchParties({
+
+
+
+  Future<PartiesModel> fetchParties({
     String? filter,
     String? searchQuery,
     String? nextPage,
@@ -118,11 +122,11 @@ class _PartiesRepository {
         PartiesModel partiesModel = PartiesModel.fromJson(_response.data);
         return partiesModel;
       } else {
-        return null;
+        throw Exception("Error fetching parties: ${_response.statusCode}");
       }
     } on dio.DioException catch (e) {
       print(e);
-      return null;
+      throw Exception(e.message);
     }
   }
 

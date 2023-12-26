@@ -591,7 +591,7 @@ class AcnooInfoRow extends StatelessWidget {
     this.value,
     this.titleTextStyle,
     this.valueTextStyle,
-    this.width = 151,
+    this.width = 160,
   }) : super(key: key);
   final double? width;
   final String title;
