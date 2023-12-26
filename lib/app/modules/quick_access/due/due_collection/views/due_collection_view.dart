@@ -1,20 +1,19 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
-import '../../../../../data/business/parties/parties_model.dart';
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../controllers/due_collection_controller.dart';
 
@@ -61,12 +60,7 @@ class DueCollectionView extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            loadingWidget: Center(
-                              child: LoadingAnimationWidget.inkDrop(
-                                color: AcnooAppColors.kPrimary,
-                                size: 50,
-                              ),
-                            ),
+                            loadingWidget: AcnooLoadingWidget(),
                           );
                         }
                       },

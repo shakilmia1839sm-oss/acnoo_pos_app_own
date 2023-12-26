@@ -1,11 +1,10 @@
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../widgets/constants.dart';
+import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_new_product_color_controller.dart';
 
 class AddNewProductColorView extends StatelessWidget {
@@ -56,22 +55,12 @@ class AddNewProductColorView extends StatelessWidget {
                         FocusScope.of(context).unfocus();
                         !controller.isEditMode
                             ? controller.addColor(
-                                loadingWidget: Center(
-                                  child: LoadingAnimationWidget.inkDrop(
-                                    color: AcnooAppColors.kPrimary,
-                                    size: 50,
-                                  ),
-                                ),
+                                loadingWidget: AcnooLoadingWidget(),
                               )
                             : controller.editColor(
                                 newColor: controller.colorNameController.text,
                                 newHexCode: controller.hexCodeController.text,
-                                loadingWidget: Center(
-                                  child: LoadingAnimationWidget.inkDrop(
-                                    color: AcnooAppColors.kPrimary,
-                                    size: 50,
-                                  ),
-                                ),
+                                loadingWidget: AcnooLoadingWidget(),
                               );
                       }
                     },

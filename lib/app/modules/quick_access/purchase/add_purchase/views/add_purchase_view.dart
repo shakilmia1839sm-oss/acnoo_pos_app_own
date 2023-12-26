@@ -5,17 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../widgets/common_widgets.dart';
 import '../../../../../data/business/parties/parties_model.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/add_purchase_controller.dart';
@@ -102,12 +101,7 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              loadingWidget: Center(
-                                child: LoadingAnimationWidget.inkDrop(
-                                  color: AcnooAppColors.kPrimary,
-                                  size: 50,
-                                ),
-                              ),
+                              loadingWidget: AcnooLoadingWidget(),
                             );
                           } else {
                             controller.handleAddPurchase(
@@ -121,19 +115,14 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              loadingWidget: Center(
-                                child: LoadingAnimationWidget.inkDrop(
-                                  color: AcnooAppColors.kPrimary,
-                                  size: 50,
-                                ),
-                              ),
+                              loadingWidget: AcnooLoadingWidget(),
                             );
                           }
-                        }else{
-                            showScaffoldToast(
-                              context: context,
-                              message: "Please Enter Purchase Invoice Number",
-                            );
+                        } else {
+                          showScaffoldToast(
+                            context: context,
+                            message: "Please Enter Purchase Invoice Number",
+                          );
                         }
                         // }
                       },

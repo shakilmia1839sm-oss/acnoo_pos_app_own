@@ -1,12 +1,11 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/constants.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/new_password_controller.dart';
 
 class NewPasswordView extends StatelessWidget {
@@ -101,12 +100,7 @@ class NewPasswordView extends StatelessWidget {
                     onPressed: () {
                       FocusScope.of(context).unfocus();
                       controller.handleChangingPassword(
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
-                          ),
-                        ),
+                        loadingWidget: AcnooLoadingWidget(),
                         statusWidget: _StatusWidget(
                           onPress: () => Get.offAllNamed('/welcome'),
                         ),
@@ -127,9 +121,9 @@ class NewPasswordView extends StatelessWidget {
 }
 
 class _StatusWidget extends StatelessWidget {
-  const _StatusWidget({Key? key, this.onPress}) : super(key: key);
-
   final VoidCallback? onPress;
+
+  const _StatusWidget({Key? key, this.onPress}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

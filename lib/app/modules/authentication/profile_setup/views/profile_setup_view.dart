@@ -1,13 +1,12 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/profile_setup_controller.dart';
 
 class ProfileSetupView extends StatelessWidget {
@@ -32,12 +31,7 @@ class ProfileSetupView extends StatelessWidget {
               onPressed: () {
                 if (controller.formKey.currentState!.validate()) {
                   controller.handleSubmit(
-                    loadingWidget: Center(
-                      child: LoadingAnimationWidget.inkDrop(
-                        color: AcnooAppColors.kPrimary,
-                        size: 50,
-                      ),
-                    ),
+                    loadingWidget: AcnooLoadingWidget(),
                   );
                 }
               },
