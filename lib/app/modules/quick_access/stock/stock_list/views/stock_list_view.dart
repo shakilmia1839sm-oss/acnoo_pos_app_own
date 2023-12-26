@@ -1,5 +1,4 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +7,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../controllers/stock_list_controller.dart';
 
@@ -359,17 +359,19 @@ class StockListView extends StatelessWidget {
                                       ((productInfo.purchasePrice ?? 0) *
                                           (productInfo.quantity ?? 0)),
                                   category: productInfo.productCategory?.name,
-                                  purchasePrice:
-                                      (productInfo.purchasePrice ?? 0)
-                                          .toDouble(),
-                                  salesPrice:
-                                      (productInfo.salePrice ?? 0).toDouble(),
+                                  purchasePrice: productInfo.purchasePrice ?? 0,
+                                  salesPrice: productInfo.salePrice ?? 0,
                                   stockQty: productInfo.quantity ?? 0,
+                                  lowStockQTY: productInfo.lowQuantity,
                                   onTap: () async => await Get.toNamed(
                                       '/product-details',
                                       arguments: {
                                         "productID": productInfo.id,
-                                      })?.then((value) => controller.update()),
+                                      })?.then((value) {
+                                    controller.handleCurrentList(controller
+                                        .selectedFilterByCategory.value);
+                                    controller.update();
+                                  }),
                                 ),
                               ),
                             ),
@@ -393,14 +395,16 @@ class StockCard extends StatelessWidget {
     required this.purchasePrice,
     required this.salesPrice,
     required this.stockQty,
+    this.lowStockQTY,
   }) : super(key: key);
   final Function()? onTap;
   final String productName;
   final num stockValue;
   final String? category;
-  final double purchasePrice;
-  final double salesPrice;
+  final num purchasePrice;
+  final num salesPrice;
   final int stockQty;
+  final int? lowStockQTY;
 
   @override
   Widget build(BuildContext context) {
@@ -526,7 +530,9 @@ class StockCard extends StatelessWidget {
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
-                        color: AcnooAppColors.k02,
+                        color: stockQty <= (lowStockQTY ?? 0)
+                            ? AcnooAppColors.k05
+                            : AcnooAppColors.k09,
                       ),
                     )
                   ],
