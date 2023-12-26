@@ -6,7 +6,6 @@ import 'package:iconly/iconly.dart';
 import 'package:electronics_pos/app/widgets/constants.dart';
 
 import '../../../../../widgets/common_widgets.dart';
-import '../../product_list/widgets/product_card.dart';
 import '../controllers/product_details_controller.dart';
 
 class ProductDetailsView extends StatelessWidget {
@@ -136,7 +135,7 @@ class ProductDetailsView extends StatelessWidget {
                 RSizedBox.vertical(24),
 
                 //Stock Transactions
-                Text(
+                /* Text(
                   'Stock Transactions',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 16.spMax,
@@ -157,7 +156,7 @@ class ProductDetailsView extends StatelessWidget {
                       stockQty: 20,
                     ),
                   ),
-                )
+                ) */
               ],
             ),
           ),
