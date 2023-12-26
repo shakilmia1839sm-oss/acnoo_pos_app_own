@@ -335,12 +335,40 @@ class AddSalesView extends StatelessWidget {
                                       : Column(
                                           children: [
                                             //Party Balance
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                Text(
-                                                  'Party Balance:  ',
+                                            Align(
+                                              alignment: Alignment.topRight,
+                                              child: ObxValue(
+                                                (party) => Text.rich(
+                                                  TextSpan(
+                                                    text: 'Party Balance:  ',
+                                                    children: [
+                                                      TextSpan(
+                                                        text:
+                                                            '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
+                                                        style: AcnooTextStyle
+                                                            .kSubtitleText
+                                                            .copyWith(
+                                                          color: switch (controller
+                                                              .selectedParty
+                                                              .value
+                                                              ?.balanceInfo
+                                                              ?.openingBalanceType) {
+                                                            "Advance" =>
+                                                              AcnooAppColors
+                                                                  .k10,
+                                                            "Due" =>
+                                                              AcnooAppColors
+                                                                  .k05,
+                                                            _ =>
+                                                              AcnooAppColors.k05
+                                                          },
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -349,28 +377,10 @@ class AddSalesView extends StatelessWidget {
                                                     fontWeight: FontWeight.w500,
                                                   ),
                                                 ),
-                                                Text(
-                                                  '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: switch (controller
-                                                        .selectedParty
-                                                        .value
-                                                        ?.balanceInfo
-                                                        ?.openingBalanceType) {
-                                                      "Advance" =>
-                                                        AcnooAppColors.k10,
-                                                      "Due" =>
-                                                        AcnooAppColors.k05,
-                                                      _ => AcnooAppColors.k05
-                                                    },
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ],
+                                                controller.selectedParty,
+                                              ),
                                             ),
+
                                             RSizedBox(height: 6),
 
                                             //Party List
@@ -522,8 +532,8 @@ class AddSalesView extends StatelessWidget {
                                                 ],
 
                                                 onSearchTextChanged: (query) {
-                                                  controller
-                                                      .selectedParty(null);
+                                                  controller.selectedParty
+                                                      .value = null;
                                                   controller.searchKey(query);
 
                                                   return controller.customerList
