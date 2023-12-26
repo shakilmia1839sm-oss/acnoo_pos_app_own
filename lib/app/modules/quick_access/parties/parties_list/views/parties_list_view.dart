@@ -84,7 +84,7 @@ class PartiesListView extends StatelessWidget {
               onPressed: () async => await Get.toNamed(
                 '/add-parties',
                 arguments: {'isEditMode': false},
-              )?.then((value) => controller.pagingController.refresh()),
+              )?.then((value) => controller.update()),
               style: AcnooButtonStyle.kPrimaryTextButton,
               child: Text('+ Add Parties'),
             ),

@@ -20,7 +20,6 @@ import '../../parties_list/controllers/parties_list_controller.dart';
 class AddPartiesController extends GetxController
     with GetSingleTickerProviderStateMixin {
   final partiesRepo = PartiesRepoSingleton.instance;
-
   final imagePickerController = Get.put(AcnooImagePickerController());
 
   final apiConf = AcnooAppApi();
@@ -219,54 +218,46 @@ class AddPartiesController extends GetxController
   String? selectedBalanceType = 'Advance';
   DateTime? selectedAsOfDate;
 
-  Future<void> handleAddParties({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+  handleAddParties({Widget? loadingWidget}) => Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? result = await partiesRepo.addParty(
+            partyName: partyNameController.text,
+            partyType: selectedPartyType.toString(),
+            partyPhone: partyPhoneNumberController.text,
+            openingBalance: openingBalanceController.text,
+            openingBalanceType: selectedBalanceType!,
+            creditLimit: creditLimitController.text,
+            asOfDate: selectedAsOfDate,
+            partyAddress: partyAddressController.text,
+            partyEmail: partyEmailController.text,
+            nidPassportImage: partyNidPassportImage.value != null
+                ? await imageToBase64(partyNidPassportImage.value!)
+                : null,
+            reference: partyReferences,
+          );
 
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection!',
-      );
-      return;
-    }
+          if (result != null) {
+            if (result['statusCode'] != 201) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: result['message']?['message'],
+              );
+            } else {
+              try {
+                var partiesListController = Get.find<PartiesListController>();
 
-    Get.showOverlay(
-      asyncFunction: () async {
-        Map<String, dynamic>? result = await partiesRepo.addParty(
-          partyName: partyNameController.text,
-          partyType: selectedPartyType.toString(),
-          partyPhone: partyPhoneNumberController.text,
-          openingBalance: openingBalanceController.text,
-          openingBalanceType: selectedBalanceType!,
-          creditLimit: creditLimitController.text,
-          asOfDate: selectedAsOfDate,
-          partyAddress: partyAddressController.text,
-          partyEmail: partyEmailController.text,
-          nidPassportImage: partyNidPassportImage.value != null
-              ? await imageToBase64(partyNidPassportImage.value!)
-              : null,
-          reference: partyReferences,
-        );
-
-        if (result != null) {
-          if (result['statusCode'] != 201) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: result['message']?['message'],
-            );
-          } else {
-            Get.find<PartiesListController>().pagingController.refresh();
-            await partiesRepo
-                .updatePartiesList()
-                .then((value) => Get.back(closeOverlays: true));
+                partiesListController.pagingController.refresh();
+              } catch (e) {
+                print(e);
+              }
+              await partiesRepo
+                  .updatePartiesList()
+                  .then((value) => Get.back(closeOverlays: true));
+            }
           }
-        }
-      },
-      loadingWidget: loadingWidget,
-      opacity: 0.35,
-      opacityColor: AcnooAppColors.k02,
-    );
-  }
+        },
+        loadingWidget: loadingWidget,
+      );
 
   Future<void> handleUpdateParties({Widget? loadingWidget}) async {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
@@ -323,7 +314,7 @@ class AddPartiesController extends GetxController
               phone: partyPhoneNumberController.text,
               openingBalance: openingBalanceController.text,
               openingBalanceType: selectedBalanceType!,
-              creditLimit:int.parse( creditLimitController.text),
+              creditLimit: int.parse(creditLimitController.text),
               date: selectedAsOfDate,
               address: partyAddressController.text,
               email: partyEmailController.text,
@@ -333,9 +324,13 @@ class AddPartiesController extends GetxController
               reference: allRefs,
             );
 
-            await partiesRepo
-                .updatePartiesList()
-                .then((value) async {
+            try {
+              var partiesListController = Get.find<PartiesListController>();
+              partiesListController.pagingController.refresh();
+            } catch (e) {
+              print(e);
+            }
+            await partiesRepo.updatePartiesList().then((value) async {
               Get.back(result: party);
             });
             update();

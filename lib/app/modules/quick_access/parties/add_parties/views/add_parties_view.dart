@@ -1,17 +1,15 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_parties_controller.dart';
 
 class AddPartiesView extends StatelessWidget {
@@ -30,53 +28,32 @@ class AddPartiesView extends StatelessWidget {
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () {
-              if (controller.formKey.currentState!.validate()) {
-                if (controller.tabController.index == 0) {
-                  // If the current tab is 0, validate the balance form.
-                  if (controller.openingBalanceController.text.isNotEmpty) {
-                    if (controller.isEditMode) {
-                      controller.handleUpdateParties(
-                        loadingWidget: AcnooLoadingWidget(),
-                      );
-                    } else {
-                      controller.handleAddParties(
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
-                          ),
-                        ),
-                      );
-                    }
-                  }
-                } else {
-                  // If the current tab is not 0, handle according to conditions.
-                  if (controller.openingBalanceController.text.isEmpty) {
-                    // If opening balance is empty, go to index 0.
-                    controller.tabController.animateTo(0);
-                  } else {
-                    // Otherwise, call handleAddParties.
-                    if (controller.isEditMode) {
-                      controller.handleUpdateParties(
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
-                          ),
-                        ),
-                      );
-                    } else {
-                      controller.handleAddParties(
-                        loadingWidget: Center(
-                          child: LoadingAnimationWidget.inkDrop(
-                            color: AcnooAppColors.kPrimary,
-                            size: 50,
-                          ),
-                        ),
-                      );
-                    }
-                  }
+              if (!controller.formKey.currentState!.validate()) {
+                return;
+              }
+
+              if (controller.tabController.index == 0) {
+                // If the current tab is 0, validate the balance form.
+                if (controller.openingBalanceController.text.isEmpty) {
+                  return;
                 }
+              } else {
+                // If the current tab is not 0 and opening balance is empty, go to index 0.
+                if (controller.openingBalanceController.text.isEmpty) {
+                  controller.tabController.animateTo(0);
+                  return;
+                }
+              }
+
+              // Call handleUpdateParties or handleAddParties based on isEditMode.
+              if (controller.isEditMode) {
+                controller.handleUpdateParties(
+                  loadingWidget: AcnooLoadingWidget(),
+                );
+              } else {
+                controller.handleAddParties(
+                  loadingWidget: AcnooLoadingWidget(),
+                );
               }
             },
             style: AcnooButtonStyle.kPrimaryTextButton,
