@@ -68,6 +68,7 @@ class _PartiesRepository {
     String? filter,
     String? searchQuery,
     String? nextPage,
+    String? extend,
   }) async {
     bool _loading = true;
 
@@ -75,6 +76,7 @@ class _PartiesRepository {
       filter: filter,
       searchQuery: searchQuery,
       nextPage: nextPage,
+      extend: extend,
     );
     _loading = false;
 
@@ -85,12 +87,14 @@ class _PartiesRepository {
     String? filter,
     String? searchQuery,
     String? nextPage,
+    String? extend,
   }) async {
     String _token = await _getJWT();
     Map<String, dynamic> queryParam = {
       "filter": filter,
       "search": searchQuery,
       "page": nextPage,
+      "extend": extend,
     };
     try {
       dio.Response _response = await _dioClient
@@ -119,26 +123,6 @@ class _PartiesRepository {
     } on dio.DioException catch (e) {
       print(e);
       return null;
-    }
-  }
-
-  Future<Party?> getPartyDetails(int partyID) async {
-    try {
-      dio.Response _response = await _dioClient.get(
-        _apiConf.baseUrl + _apiConf.partiesList + "/$partyID",
-        options: dio.Options(
-          headers: _getHeaders(
-            token: await _getJWT(),
-          ),
-        ),
-      );
-
-      Party? _party =
-          Party.fromJson(jsonDecode(jsonEncode(_response.data))["data"]);
-
-      print("object ${_party.name}");
-    } on dio.DioException catch (e) {
-      print(e.message);
     }
   }
 

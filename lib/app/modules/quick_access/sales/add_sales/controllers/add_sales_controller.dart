@@ -318,7 +318,10 @@ class AddSalesController extends GetxController {
   Rx<String?> searchKey = Rx<String?>(null);
   Future<void> getCustomerList({String? query}) async {
     try {
-      var _data = await partiesRepo.searchPartiesList(searchQuery: query);
+      var _data = await partiesRepo.searchPartiesList(
+        searchQuery: query,
+        extend: 'Sale',
+      );
 
       if (_data == null) {
         customerList([]);
