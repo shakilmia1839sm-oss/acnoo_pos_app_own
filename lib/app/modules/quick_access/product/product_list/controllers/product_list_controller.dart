@@ -56,7 +56,7 @@ class ProductListController extends GetxController
   List<String?> productCategory = [];
   void getProductCategories() {
     productCategory.clear();
-    productCategory.add("All Products");
+    productCategory.add("All");
     for (var product in productsRepo.productList) {
       if (!productCategory.contains(product.productCategory?.name)) {
         productCategory.add(product.productCategory?.name);

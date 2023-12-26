@@ -152,15 +152,15 @@ class ProductListView extends StatelessWidget {
                                           ),
                                 );
                                 return Visibility(
-                                  visible: controller.productCategory[index] ==
-                                          "All Products"
-                                      ? true
-                                      : controller
-                                              .productsRepo
-                                              .productList[productIndex]
-                                              .productCategory
-                                              ?.name ==
-                                          controller.productCategory[index],
+                                  visible:
+                                      controller.productCategory[index] == "All"
+                                          ? true
+                                          : controller
+                                                  .productsRepo
+                                                  .productList[productIndex]
+                                                  .productCategory
+                                                  ?.name ==
+                                              controller.productCategory[index],
                                   child: Visibility(
                                     visible: controller.foundProduct.value,
                                     child: Padding(
