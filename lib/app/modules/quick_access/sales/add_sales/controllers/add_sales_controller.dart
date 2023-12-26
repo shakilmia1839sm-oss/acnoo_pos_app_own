@@ -1,9 +1,8 @@
-import 'dart:developer';
+// import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -654,18 +653,7 @@ class AddSalesController extends GetxController {
   }
 
   //--------Add Sales Function--------//
-  Future<void> handleAddingSales({
-    Widget? loadingWidget,
-    required Widget statusWidget,
-  }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: "No internet Connection",
-      );
-      return;
-    }
+  Future<void> handleAddingSales({Widget? loadingWidget}) async {
     if (salesRepo.items.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
@@ -791,10 +779,9 @@ class AddSalesController extends GetxController {
 
         if (result != null) {
           if (result["statusCode"] != 201) {
-            log(result['message'].toString());
             showScaffoldToast(
               context: Get.context!,
-              message: 'erorr', //result["message"],
+              message: result["message"],
             );
           } else {
             salesRepo.items.clear();
@@ -826,15 +813,11 @@ class AddSalesController extends GetxController {
   //--------Add Sales Function--------//
 
   //--------Edit Sales Function--------//
-  Future<void> handleEditingSales({
-    Widget? loadingWidget,
-    required Widget statusWidget,
-  }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (!hasConnection) {
+  Future<void> handleEditingSales({Widget? loadingWidget}) async {
+    if (salesRepo.items.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
-        message: "No internet Connection",
+        message: "Please add an item first",
       );
       return;
     }

@@ -8,7 +8,6 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
@@ -16,7 +15,7 @@ import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
-import '../../../../../widgets/success_dialog.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_sales_controller.dart';
 import '../widgets/add_sales_drawer_settings.dart';
 import '../widgets/added_item_widget.dart';
@@ -82,45 +81,17 @@ class AddSalesView extends StatelessWidget {
                     child: TextButton(
                       onPressed: () {
                         if (controller.formKey.currentState!.validate()) {
-                          if (controller.isEditMode) {
-                            controller.handleEditingSales(
-                              loadingWidget: Center(
-                                child: LoadingAnimationWidget.inkDrop(
-                                  color: AcnooAppColors.kPrimary,
-                                  size: 50,
-                                ),
-                              ),
-                              statusWidget: StatusDialog(
-                                message: 'Sales Updated Successfully',
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Get.close(2),
-                                    style: AcnooButtonStyle.kPrimaryTextButton,
-                                    child: Text('Go Back'),
+                          controller.isEditMode
+                              ? controller.handleEditingSales(
+                                  loadingWidget: Center(
+                                    child: AcnooLoadingWidget(),
                                   ),
-                                ],
-                              ),
-                            );
-                          } else {
-                            controller.handleAddingSales(
-                              loadingWidget: Center(
-                                child: LoadingAnimationWidget.inkDrop(
-                                  color: AcnooAppColors.kPrimary,
-                                  size: 50,
-                                ),
-                              ),
-                              statusWidget: StatusDialog(
-                                message: 'Sales Added Successfully',
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Get.close(2),
-                                    style: AcnooButtonStyle.kPrimaryTextButton,
-                                    child: Text('Go Back'),
+                                )
+                              : controller.handleAddingSales(
+                                  loadingWidget: Center(
+                                    child: AcnooLoadingWidget(),
                                   ),
-                                ],
-                              ),
-                            );
-                          }
+                                );
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
