@@ -430,17 +430,17 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
 
         case 'Weekly':
           _setDateRange(
-              DateTime.now().subtract(Duration(days: 7)), DateTime.now());
+              DateTime.now().subtract(Duration(days: 6)), DateTime.now());
           break;
 
         case 'Monthly':
-          _setDateRange(
-              DateTime.now().subtract(Duration(days: 30)), DateTime.now());
+          _setDateRange(DateTime(DateTime.now().year, DateTime.now().month, 1),
+              DateTime.now());
           break;
 
         case 'Yearly':
-          _setDateRange(
-              DateTime.now().subtract(Duration(days: 365)), DateTime.now());
+          _setDateRange(DateTime(DateTime.now().year, DateTime.january, 1),
+              DateTime.now());
           break;
 
         case 'Custom':
