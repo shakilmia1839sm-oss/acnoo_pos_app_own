@@ -34,8 +34,9 @@ class SalesListModel {
 class Data {
   Sale? sale;
   List<SaleFilterTotal>? saleFilterTotal;
+  num? saleReturnTotal;
 
-  Data({this.sale, this.saleFilterTotal});
+  Data({this.sale, this.saleFilterTotal, this.saleReturnTotal});
 
   Data.fromJson(Map<String, dynamic> json) {
     if (json["sale"] is Map) {
@@ -48,6 +49,9 @@ class Data {
               .map((e) => SaleFilterTotal.fromJson(e))
               .toList();
     }
+    if (json["sale_return_total"] is num) {
+      saleReturnTotal = json["sale_return_total"];
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -59,6 +63,7 @@ class Data {
       _data["sale_filter_total"] =
           saleFilterTotal?.map((e) => e.toJson()).toList();
     }
+    _data["sale_return_total"] = saleReturnTotal;
     return _data;
   }
 }
@@ -99,10 +104,10 @@ class Sale {
   int? lastPage;
   String? lastPageUrl;
   List<Links>? links;
-  dynamic nextPageUrl;
+  String? nextPageUrl;
   String? path;
   int? perPage;
-  dynamic prevPageUrl;
+  String? prevPageUrl;
   int? to;
   int? total;
 
@@ -122,7 +127,7 @@ class Sale {
       this.total});
 
   Sale.fromJson(Map<String, dynamic> json) {
-    if (json["current_page"] is int) {
+    if (json["current_page"] is num) {
       currentPage = json["current_page"];
     }
     if (json["data"] is List) {
@@ -133,10 +138,10 @@ class Sale {
     if (json["first_page_url"] is String) {
       firstPageUrl = json["first_page_url"];
     }
-    if (json["from"] is int) {
+    if (json["from"] is num) {
       from = json["from"];
     }
-    if (json["last_page"] is int) {
+    if (json["last_page"] is num) {
       lastPage = json["last_page"];
     }
     if (json["last_page_url"] is String) {
@@ -147,18 +152,20 @@ class Sale {
           ? null
           : (json["links"] as List).map((e) => Links.fromJson(e)).toList();
     }
-    nextPageUrl = json["next_page_url"];
+    if (json["next_page_url"] is String) {
+      nextPageUrl = json["next_page_url"];
+    }
     if (json["path"] is String) {
       path = json["path"];
     }
-    if (json["per_page"] is int) {
+    if (json["per_page"] is num) {
       perPage = json["per_page"];
     }
     prevPageUrl = json["prev_page_url"];
-    if (json["to"] is int) {
+    if (json["to"] is num) {
       to = json["to"];
     }
-    if (json["total"] is int) {
+    if (json["total"] is num) {
       total = json["total"];
     }
   }
@@ -236,7 +243,7 @@ class SaleData {
   String? transactionid;
   String? saleDate;
   String? dueInstallmentDate;
-  num? numInstallment;
+  int? numInstallment;
   num? installmentAmount;
   int? installmentTypeId;
   List<String>? daysId;
@@ -249,10 +256,10 @@ class SaleData {
   int? status;
   String? createdAt;
   String? updatedAt;
-  dynamic deletedAt;
+  String? deletedAt;
   int? laravelThroughKey;
   Party? party;
-  List<dynamic>? dueInstallments;
+  List<DueInstallments>? dueInstallments;
   List<SaleDetails>? saleDetails;
 
   SaleData(
@@ -299,19 +306,19 @@ class SaleData {
       this.saleDetails});
 
   SaleData.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is int) {
+    if (json["id"] is num) {
       id = json["id"];
     }
-    if (json["business_id"] is int) {
+    if (json["business_id"] is num) {
       businessId = json["business_id"];
     }
-    if (json["user_id"] is int) {
+    if (json["user_id"] is num) {
       userId = json["user_id"];
     }
-    if (json["party_id"] is int) {
+    if (json["party_id"] is num) {
       partyId = json["party_id"];
     }
-    if (json["warehouse_id"] is int) {
+    if (json["warehouse_id"] is num) {
       warehouseId = json["warehouse_id"];
     }
     if (json["invoice"] is String) {
@@ -353,10 +360,10 @@ class SaleData {
     if (json["due_installment_amount"] is num) {
       dueInstallmentAmount = json["due_installment_amount"];
     }
-    if (json["payment_type_id"] is int) {
+    if (json["payment_type_id"] is num) {
       paymentTypeId = json["payment_type_id"];
     }
-    if (json["bank_id"] is int) {
+    if (json["bank_id"] is num) {
       bankId = json["bank_id"];
     }
     if (json["transactionid"] is String) {
@@ -374,7 +381,7 @@ class SaleData {
     if (json["installment_amount"] is num) {
       installmentAmount = json["installment_amount"];
     }
-    if (json["installment_type_id"] is int) {
+    if (json["installment_type_id"] is num) {
       installmentTypeId = json["installment_type_id"];
     }
     if (json["days_id"] is List) {
@@ -396,10 +403,10 @@ class SaleData {
     if (json["paid_status"] is String) {
       paidStatus = json["paid_status"];
     }
-    if (json["reward"] is int) {
+    if (json["reward"] is num) {
       reward = json["reward"];
     }
-    if (json["status"] is int) {
+    if (json["status"] is num) {
       status = json["status"];
     }
     if (json["created_at"] is String) {
@@ -408,15 +415,21 @@ class SaleData {
     if (json["updated_at"] is String) {
       updatedAt = json["updated_at"];
     }
-    deletedAt = json["deleted_at"];
-    if (json["laravel_through_key"] is int) {
+    if (json["deleted_at"] is String) {
+      deletedAt = json["deleted_at"];
+    }
+    if (json["laravel_through_key"] is num) {
       laravelThroughKey = json["laravel_through_key"];
     }
     if (json["party"] is Map) {
       party = json["party"] == null ? null : Party.fromJson(json["party"]);
     }
     if (json["due_installments"] is List) {
-      dueInstallments = json["due_installments"] ?? [];
+      dueInstallments = json["due_installments"] == null
+          ? null
+          : (json["due_installments"] as List)
+              .map((e) => DueInstallments.fromJson(e))
+              .toList();
     }
     if (json["sale_details"] is List) {
       saleDetails = json["sale_details"] == null
@@ -473,7 +486,8 @@ class SaleData {
       _data["party"] = party?.toJson();
     }
     if (dueInstallments != null) {
-      _data["due_installments"] = dueInstallments;
+      _data["due_installments"] =
+          dueInstallments?.map((e) => e.toJson()).toList();
     }
     if (saleDetails != null) {
       _data["sale_details"] = saleDetails?.map((e) => e.toJson()).toList();
@@ -494,11 +508,11 @@ class SaleDetails {
   num? discount;
   String? discountType;
   num? totalPrice;
-  num? loseProfit;
+  num? lossProfit;
   List<dynamic>? variation;
   String? createdAt;
   String? updatedAt;
-  dynamic deletedAt;
+  String? deletedAt;
   Product? product;
 
   SaleDetails(
@@ -513,7 +527,7 @@ class SaleDetails {
       this.discount,
       this.discountType,
       this.totalPrice,
-      this.loseProfit,
+      this.lossProfit,
       this.variation,
       this.createdAt,
       this.updatedAt,
@@ -521,25 +535,25 @@ class SaleDetails {
       this.product});
 
   SaleDetails.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is int) {
+    if (json["id"] is num) {
       id = json["id"];
     }
-    if (json["sale_id"] is int) {
+    if (json["sale_id"] is num) {
       saleId = json["sale_id"];
     }
-    if (json["product_id"] is int) {
+    if (json["product_id"] is num) {
       productId = json["product_id"];
     }
-    if (json["serial_no"] is List<String>?) {
+    if (json["serial_no"] is List<String?>?) {
       serialNo = json["serial_no"] ?? [];
     }
-    if (json["quantity"] is int) {
+    if (json["quantity"] is num) {
       quantity = json["quantity"];
     }
-    if (json["free_quantity"] is int) {
+    if (json["free_quantity"] is num) {
       freeQuantity = json["free_quantity"];
     }
-    if (json["purchase_price"] is int) {
+    if (json["purchase_price"] is num) {
       purchasePrice = json["purchase_price"];
     }
     if (json["sale_price"] is num) {
@@ -554,8 +568,8 @@ class SaleDetails {
     if (json["total_price"] is num) {
       totalPrice = json["total_price"];
     }
-    if (json["lose_profit"] is num) {
-      loseProfit = json["lose_profit"];
+    if (json["loss_profit"] is num) {
+      lossProfit = json["loss_profit"];
     }
     if (json["variation"] is List) {
       variation = json["variation"] ?? [];
@@ -566,7 +580,9 @@ class SaleDetails {
     if (json["updated_at"] is String) {
       updatedAt = json["updated_at"];
     }
-    deletedAt = json["deleted_at"];
+    if (json["deleted_at"] is String) {
+      deletedAt = json["deleted_at"];
+    }
     if (json["product"] is Map) {
       product =
           json["product"] == null ? null : Product.fromJson(json["product"]);
@@ -588,7 +604,7 @@ class SaleDetails {
     _data["discount"] = discount;
     _data["discount_type"] = discountType;
     _data["total_price"] = totalPrice;
-    _data["lose_profit"] = loseProfit;
+    _data["loss_profit"] = lossProfit;
     if (variation != null) {
       _data["variation"] = variation;
     }
@@ -609,7 +625,7 @@ class Product {
   Product({this.id, this.name});
 
   Product.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is int) {
+    if (json["id"] is num) {
       id = json["id"];
     }
     if (json["name"] is String) {
@@ -621,6 +637,139 @@ class Product {
     final Map<String, dynamic> _data = <String, dynamic>{};
     _data["id"] = id;
     _data["name"] = name;
+    return _data;
+  }
+}
+
+class DueInstallments {
+  int? id;
+  int? saleId;
+  int? userId;
+  String? invoice;
+  int? paymentTypeId;
+  num? amount;
+  num? passAmount;
+  int? passId;
+  String? collectDate;
+  String? receivedDate;
+  int? dayId;
+  String? collectStatus;
+  String? passStatus;
+  String? causeOfPass;
+  String? note;
+  String? image;
+  int? status;
+  String? createdAt;
+  String? updatedAt;
+  String? deletedAt;
+
+  DueInstallments(
+      {this.id,
+      this.saleId,
+      this.userId,
+      this.invoice,
+      this.paymentTypeId,
+      this.amount,
+      this.passAmount,
+      this.passId,
+      this.collectDate,
+      this.receivedDate,
+      this.dayId,
+      this.collectStatus,
+      this.passStatus,
+      this.causeOfPass,
+      this.note,
+      this.image,
+      this.status,
+      this.createdAt,
+      this.updatedAt,
+      this.deletedAt});
+
+  DueInstallments.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is num) {
+      id = json["id"];
+    }
+    if (json["sale_id"] is num) {
+      saleId = json["sale_id"];
+    }
+    if (json["user_id"] is num) {
+      userId = json["user_id"];
+    }
+    if (json["invoice"] is String) {
+      invoice = json["invoice"];
+    }
+    if (json["payment_type_id"] is num) {
+      paymentTypeId = json["payment_type_id"];
+    }
+    if (json["amount"] is num) {
+      amount = json["amount"];
+    }
+    if (json["pass_amount"] is num) {
+      passAmount = json["pass_amount"];
+    }
+    if (json["pass_id"] is num) {
+      passId = json["pass_id"];
+    }
+    if (json["collect_date"] is String) {
+      collectDate = json["collect_date"];
+    }
+    if (json["received_date"] is String) {
+      receivedDate = json["received_date"];
+    }
+    if (json["day_id"] is num) {
+      dayId = json["day_id"];
+    }
+    if (json["collect_status"] is String) {
+      collectStatus = json["collect_status"];
+    }
+    if (json["pass_status"] is String) {
+      passStatus = json["pass_status"];
+    }
+    if (json["cause_of_pass"] is String) {
+      causeOfPass = json["cause_of_pass"];
+    }
+    if (json["note"] is String) {
+      note = json["note"];
+    }
+    if (json["image"] is String) {
+      image = json["image"];
+    }
+    if (json["status"] is num) {
+      status = json["status"];
+    }
+    if (json["created_at"] is String) {
+      createdAt = json["created_at"];
+    }
+    if (json["updated_at"] is String) {
+      updatedAt = json["updated_at"];
+    }
+    if (json["deleted_at"] is String) {
+      deletedAt = json["deleted_at"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["sale_id"] = saleId;
+    _data["user_id"] = userId;
+    _data["invoice"] = invoice;
+    _data["payment_type_id"] = paymentTypeId;
+    _data["amount"] = amount;
+    _data["pass_amount"] = passAmount;
+    _data["pass_id"] = passId;
+    _data["collect_date"] = collectDate;
+    _data["received_date"] = receivedDate;
+    _data["day_id"] = dayId;
+    _data["collect_status"] = collectStatus;
+    _data["pass_status"] = passStatus;
+    _data["cause_of_pass"] = causeOfPass;
+    _data["note"] = note;
+    _data["image"] = image;
+    _data["status"] = status;
+    _data["created_at"] = createdAt;
+    _data["updated_at"] = updatedAt;
+    _data["deleted_at"] = deletedAt;
     return _data;
   }
 }
@@ -670,10 +819,10 @@ class Party {
       this.totalDue});
 
   Party.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is int) {
+    if (json["id"] is num) {
       id = json["id"];
     }
-    if (json["business_id"] is int) {
+    if (json["business_id"] is num) {
       businessId = json["business_id"];
     }
     if (json["name"] is String) {
@@ -718,7 +867,7 @@ class Party {
               .map((e) => Reference.fromJson(e))
               .toList();
     }
-    if (json["status"] is int) {
+    if (json["status"] is num) {
       status = json["status"];
     }
     if (json["created_at"] is String) {

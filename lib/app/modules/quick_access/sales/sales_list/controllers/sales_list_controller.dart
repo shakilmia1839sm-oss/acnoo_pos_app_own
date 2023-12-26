@@ -7,10 +7,7 @@ import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 
-class SalesListController extends GetxController
-    with GetTickerProviderStateMixin {
-  late TabController tabController;
-
+class SalesListController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
 
   //------------Sales List Filter Properties------------//
@@ -120,7 +117,7 @@ class SalesListController extends GetxController
     totalSale(salesListModel.data?.saleFilterTotal?.first.saleTotal ?? 0);
 
     totalDue(salesListModel.data?.saleFilterTotal?.first.saleDue ?? 0);
-    // totalReturn(salesListModel.data?.saleFilterTotal.first.)
+    totalReturn(salesListModel.data?.saleReturnTotal);
   }
 
   @override

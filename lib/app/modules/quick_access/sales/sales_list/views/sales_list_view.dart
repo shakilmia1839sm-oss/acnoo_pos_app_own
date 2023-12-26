@@ -75,7 +75,7 @@ class SalesListView extends StatelessWidget {
                       const Gap(10),
                       Expanded(
                         child: OverviewContainer(
-                          amount: 5000, //controller.totalDue.value,
+                          amount: controller.totalReturn.value,
                           title: 'Total Return',
                           bgColor: Color(0xffFFECD7),
                         ),
