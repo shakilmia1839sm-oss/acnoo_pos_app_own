@@ -112,6 +112,7 @@ class ProfileSetupNewView extends StatelessWidget {
                           TextButton(
                             onPressed: () {
                               if (controller.formKey.currentState!.validate()) {
+                                FocusScope.of(context).unfocus();
                                 controller.handleSubmit(
                                   loadingWidget: AcnooLoadingWidget(),
                                 );
