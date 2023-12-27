@@ -3,7 +3,9 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
@@ -43,6 +45,15 @@ class AddPartiesView extends StatelessWidget {
                   controller.tabController.animateTo(0);
                   return;
                 }
+              }
+
+              // Check if editRefModel is not null.
+              if (controller.editRefModel.value != null) {
+                showScaffoldToast(
+                  context: context,
+                  message: 'Please Save All References',
+                );
+                return;
               }
 
               // Call handleUpdateParties or handleAddParties based on isEditMode.
@@ -461,41 +472,77 @@ class ReferenceTab extends StatelessWidget {
               ],
             ),
           ),
-          RSizedBox(height: 8),
+          const Gap(8),
 
           //Reference Counter
           Visibility(
             visible: controller.partyReferences.isNotEmpty,
             child: Column(
-              children: List.generate(
-                controller.partyReferences.length,
-                (index) => Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      controller.partyReferences[index].name,
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: AcnooAppColors.k03,
+              children:
+                  List.generate(controller.partyReferences.length, (index) {
+                final reference = controller.partyReferences[index];
+                return Padding(
+                  padding: EdgeInsets.only(
+                    bottom:
+                        index + 1 == controller.partyReferences.length ? 0 : 8,
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: AcnooAppColors.kLine,
+                        width: 1.4,
                       ),
+                      borderRadius: BorderRadius.circular(4),
                     ),
-                    TextButton(
-                      onPressed: () {
-                        controller.partyReferences.removeAt(index);
-                        controller.update();
-                      },
-                      style: ButtonStyle(
-                        foregroundColor: MaterialStateColor.resolveWith(
-                            (states) => AcnooAppColors.k06),
-                        textStyle: MaterialStateProperty.all(
-                          AcnooTextStyle.kSubtitleText,
+                    child: ListTile(
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 16),
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                      title: Text(
+                        reference.name,
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      child: Text('Remove'),
-                    )
-                  ],
-                ),
-              ),
+                      subtitle: Text(
+                        reference.phone,
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                      ),
+                      trailing: reference.editing
+                          ? Text('Editing')
+                          : Material(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  InkWell(
+                                    onTap: () => controller
+                                        .setReferenceFields(reference.id!),
+                                    child: Icon(
+                                      IconlyLight.edit,
+                                      color: AcnooAppColors.k09,
+                                    ),
+                                  ),
+                                  const Gap(14),
+                                  InkWell(
+                                    onTap: () => controller
+                                        .handleDeleteReference(reference.id!),
+                                    child: Icon(
+                                      IconlyLight.delete,
+                                      color: AcnooAppColors.k06,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                    ),
+                  ),
+                );
+              }),
             ),
           ),
           RSizedBox(height: 8 * 2),
@@ -573,7 +620,17 @@ class ReferenceTab extends StatelessWidget {
                             controller.refNidPassportImage.value!,
                           ),
                         )
-                      : null,
+                      : controller.editRefModel.value?.nidPassImage != null
+                          ? DecorationImage(
+                              image: NetworkImage(
+                                controller.apiConf.imageBaseUrl +
+                                    'storage/' +
+                                    controller
+                                        .editRefModel.value!.nidPassImage!,
+                              ),
+                              fit: BoxFit.fitWidth,
+                            )
+                          : null,
                 ),
                 child: InkWell(
                   onTap: () => showDialog(
@@ -611,12 +668,24 @@ class ReferenceTab extends StatelessWidget {
           InkWell(
             onTap: () {
               if (controller.referenceFormKey.currentState!.validate()) {
-                controller.handleAddReference(
-                  fullName: controller.referenceFullNameController.text,
-                  mobileNumber: controller.referencePhoneNumberController.text,
-                  email: controller.referenceEmailController.text,
-                  nidPassportImage: controller.refNidPassportImage.value,
-                );
+                FocusScope.of(context).unfocus();
+                controller.editRefModel.value == null
+                    ? controller.handleAddReference(
+                        fullName: controller.referenceFullNameController.text,
+                        mobileNumber:
+                            controller.referencePhoneNumberController.text,
+                        email: controller.referenceEmailController.text,
+                        nidPassportImage: controller.refNidPassportImage.value,
+                        address: controller.referenceAddressController.text,
+                      )
+                    : controller.handleEditingReference(
+                        fullName: controller.referenceFullNameController.text,
+                        mobileNumber:
+                            controller.referencePhoneNumberController.text,
+                        email: controller.referenceEmailController.text,
+                        nidPassportImage: controller.refNidPassportImage.value,
+                        address: controller.referenceAddressController.text,
+                      );
               }
             },
             child: Row(
@@ -626,7 +695,11 @@ class ReferenceTab extends StatelessWidget {
                   color: AcnooAppColors.kPrimary,
                 ),
                 RSizedBox(width: 8),
-                Text('Add Reference')
+                Text(
+                  controller.editRefModel.value != null
+                      ? 'Update Reference'
+                      : 'Add Reference',
+                )
               ],
             ),
           )

@@ -34,9 +34,11 @@ class PartiesListController extends GetxController {
   var isLastPage = false.obs;
   var scrollController = ScrollController();
 
-  pagination(){
+  pagination() {
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.position.pixels && !isLastPage.value) {
+      if (scrollController.position.maxScrollExtent ==
+              scrollController.position.pixels &&
+          !isLastPage.value) {
         pageNumber++;
         getPartiesPages();
         update();
@@ -47,29 +49,14 @@ class PartiesListController extends GetxController {
   Future<void> getParties() async {
     isLoading(true);
     partyList.clear();
-    try{
+    try {
       final result = await partiesRepo.fetchParties(nextPage: "0");
-      if(result.data?.parties?.currentPage == result.data?.parties?.lastPage){
+      if (result.data?.parties?.currentPage == result.data?.parties?.lastPage) {
         isLastPage(true);
-      }else{
+      } else {
         isLastPage(false);
       }
       pageNumber.value = 1;
-      partyList.addAll(result.data?.parties?.data ?? []);
-      partyList.refresh();
-      isLoading(false);
-      update();
-        } catch (error) {
-      print('Error fetching Parties list: $error');
-      isLoading(false);
-    }
-  }
-
-  Future<void> getSearchedParties(String query) async {
-    isLoading(true);
-    partyList.clear();
-    try{
-      final result = await partiesRepo.fetchParties(nextPage: "0", searchQuery: query);
       partyList.addAll(result.data?.parties?.data ?? []);
       partyList.refresh();
       isLoading(false);
@@ -80,25 +67,39 @@ class PartiesListController extends GetxController {
     }
   }
 
+  Future<void> getSearchedParties(String query) async {
+    isLoading(true);
+    partyList.clear();
+    try {
+      final result =
+          await partiesRepo.fetchParties(nextPage: "0", searchQuery: query);
+      partyList.addAll(result.data?.parties?.data ?? []);
+      partyList.refresh();
+      isLoading(false);
+      update();
+    } catch (error) {
+      print('Error fetching Parties list: $error');
+      isLoading(false);
+    }
+  }
 
   Future<void> getPartiesPages() async {
     isLoading(true);
-    try{
-      final result = await partiesRepo.fetchParties(nextPage: pageNumber.value.toString());
-      if(result.data?.parties?.currentPage == result.data?.parties?.lastPage){
+    try {
+      final result =
+          await partiesRepo.fetchParties(nextPage: pageNumber.value.toString());
+      if (result.data?.parties?.currentPage == result.data?.parties?.lastPage) {
         isLastPage(true);
       }
       partyList.addAll(result.data?.parties?.data ?? []);
       partyList.refresh();
       isLoading(false);
       update();
-        } catch (error) {
+    } catch (error) {
       print('Error fetching Parties list: $error');
       isLoading(false);
     }
   }
-
-
 
   //------------Parties List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();

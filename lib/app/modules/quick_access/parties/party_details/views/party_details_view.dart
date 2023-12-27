@@ -25,7 +25,10 @@ class PartyDetailsView extends StatelessWidget {
                 "isEditMode": true,
                 "editPartyValue": controller.party,
               })?.then((value) async {
-                controller.party = value as Party;
+                value != null && value is Party
+                    ? controller.party = value
+                    : null;
+
                 controller.update();
               }),
               icon: Icon(FeatherIcons.edit2),

@@ -3,6 +3,9 @@
 //     final partiesPostModel = partiesPostModelFromJson(jsonString);
 
 import 'dart:convert';
+import 'dart:io';
+
+import 'parties_model.dart';
 
 PartiesPostModel partiesPostModelFromJson(String str) =>
     PartiesPostModel.fromJson(json.decode(str));
@@ -11,17 +14,17 @@ String partiesPostModelToJson(PartiesPostModel data) =>
     json.encode(data.toJson());
 
 class PartiesPostModel {
-  String name;
-  String partyType;
-  String phone;
-  String email;
-  String address;
-  String openingBalance;
-  String openingBalanceType;
-  String creditLimit;
-  DateTime date;
-  String nidPassportImage;
-  List<AddPartyReferenceModel> reference;
+  String? name;
+  String? partyType;
+  String? phone;
+  String? email;
+  String? address;
+  String? openingBalance;
+  String? openingBalanceType;
+  String? creditLimit;
+  DateTime? date;
+  String? nidPassportImage;
+  List<Reference?> reference;
 
   PartiesPostModel({
     required this.name,
@@ -49,8 +52,11 @@ class PartiesPostModel {
         creditLimit: json["credit_limit"],
         date: DateTime.parse(json["date"]),
         nidPassportImage: json["nid_passport_image"],
-        reference: List<AddPartyReferenceModel>.from(
-            json["reference"].map((x) => AddPartyReferenceModel.fromJson(x))),
+        reference: List<Reference?>.from(
+          json["reference"].map(
+            (x) => Reference.fromJson(x),
+          ),
+        ),
       );
 
   Map<String, dynamic> toJson() => {
@@ -63,25 +69,31 @@ class PartiesPostModel {
         "opening_balance_type": openingBalanceType,
         "credit_limit": creditLimit,
         "date":
-            "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year.toString().padLeft(4, '0')}",
+            "${date?.day.toString().padLeft(2, '0')}/${date?.month.toString().padLeft(2, '0')}/${date?.year.toString().padLeft(4, '0')}",
         "nid_passport_image": nidPassportImage,
-        "reference": List<dynamic>.from(reference.map((x) => x.toJson())),
+        "reference": reference.map((x) => x?.toJson()).toList(),
       };
 }
 
 class AddPartyReferenceModel {
+  int? id;
   String name;
   String phone;
   String? email;
   String? address;
   String? nidPassImage;
+  File? imageFile;
+  bool editing;
 
   AddPartyReferenceModel({
+    this.id,
     required this.name,
     required this.phone,
     this.email,
     this.address,
     this.nidPassImage,
+    this.imageFile,
+    this.editing = false,
   });
 
   factory AddPartyReferenceModel.fromJson(Map<String, dynamic> json) =>
