@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dio/dio.dart' as dio;
-import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -55,7 +54,7 @@ class _PartiesRepository {
     if (partiesList.isEmpty) {
       loadingComplete = false;
       var _partiesModel = await fetchParties();
-      partiesList = _partiesModel?.data?.parties?.data ?? <Party>[];
+      partiesList = _partiesModel.data?.parties?.data ?? <Party>[];
       loadingComplete = true;
     }
     return loadingComplete;
@@ -83,9 +82,6 @@ class _PartiesRepository {
 
     return {"loading": _loading, "data": _data};
   }
-
-
-
 
   Future<PartiesModel> fetchParties({
     String? filter,

@@ -45,9 +45,13 @@ class AddPartiesController extends GetxController
             editPartyValue?.creditLimit.toString() ?? '';
         selectedBalanceType =
             editPartyValue?.balanceInfo?.openingBalanceType ?? 'Due';
-        asOfDateController.text = DateFormat('yyyy-MM-dd').format(
-          editPartyValue?.date ?? DateTime.now(),
-        );
+
+        if (editPartyValue?.date != null) {
+          asOfDateController.text = DateFormat('dd/MM/yyyy').format(
+            editPartyValue!.date!,
+          );
+        }
+
         partyAddressController.text = editPartyValue?.address ?? '';
         partyEmailController.text = editPartyValue?.email ?? '';
 
@@ -219,7 +223,7 @@ class AddPartiesController extends GetxController
   String? selectedBalanceType = 'Advance';
   DateTime? selectedAsOfDate;
 
-  handleAddParties({Widget? loadingWidget}) => Get.showOverlay(
+  void handleAddParties({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
           Map<String, dynamic>? result = await partiesRepo.addParty(
             partyName: partyNameController.text,
@@ -259,95 +263,83 @@ class AddPartiesController extends GetxController
         loadingWidget: loadingWidget,
       );
 
-  Future<void> handleUpdateParties({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+  void handleUpdateParties({Widget? loadingWidget}) => Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? result = await partiesRepo.updateParty(
+            partyID: editPartyValue!.id!,
+            partyName: partyNameController.text,
+            partyType: selectedPartyType.toString(),
+            partyPhone: partyPhoneNumberController.text,
+            openingBalance: openingBalanceController.text,
+            openingBalanceType: selectedBalanceType!,
+            creditLimit: creditLimitController.text,
+            asOfDate: selectedAsOfDate,
+            partyAddress: partyAddressController.text,
+            partyEmail: partyEmailController.text,
+            nidPassportImage: partyNidPassportImage.value != null
+                ? await imageToBase64(partyNidPassportImage.value!)
+                : null,
+            reference: partyReferences,
+          );
 
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection!',
-      );
-      return;
-    }
-
-    Get.showOverlay(
-      asyncFunction: () async {
-        Map<String, dynamic>? result = await partiesRepo.updateParty(
-          partyID: editPartyValue!.id!,
-          partyName: partyNameController.text,
-          partyType: selectedPartyType.toString(),
-          partyPhone: partyPhoneNumberController.text,
-          openingBalance: openingBalanceController.text,
-          openingBalanceType: selectedBalanceType!,
-          creditLimit: creditLimitController.text,
-          asOfDate: selectedAsOfDate,
-          partyAddress: partyAddressController.text,
-          partyEmail: partyEmailController.text,
-          nidPassportImage: partyNidPassportImage.value != null
-              ? await imageToBase64(partyNidPassportImage.value!)
-              : null,
-          reference: partyReferences,
-        );
-
-        if (result != null) {
-          if (result['statusCode'] != 200) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: result['message'],
-            );
-          } else {
-            List<Reference> allRefs = [];
-            partyReferences.forEach((element) {
-              Reference ref = Reference(
-                name: element.name,
-                phone: element.phone,
-                email: element.email,
-                address: element.address,
-                nidPassImage: element.nidPassImage,
+          if (result != null) {
+            if (result['statusCode'] != 200) {
+              showScaffoldToast(
+                context: Get.context!,
+                message: result['message'],
               );
-              allRefs.add(ref);
-            });
-            Party party = Party(
-              id: editPartyValue!.id,
-              name: partyNameController.text,
-              partyType: selectedPartyType.toString(),
-              phone: partyPhoneNumberController.text,
-              openingBalance: openingBalanceController.text,
-              openingBalanceType: selectedBalanceType!,
-              creditLimit: int.parse(creditLimitController.text),
-              date: selectedAsOfDate,
-              address: partyAddressController.text,
-              email: partyEmailController.text,
-              balanceInfo: BalanceInfo(
+            } else {
+              List<Reference> allRefs = [];
+              partyReferences.forEach((element) {
+                Reference ref = Reference(
+                  name: element.name,
+                  phone: element.phone,
+                  email: element.email,
+                  address: element.address,
+                  nidPassImage: element.nidPassImage,
+                );
+                allRefs.add(ref);
+              });
+              Party party = Party(
+                id: editPartyValue!.id,
+                name: partyNameController.text,
+                partyType: selectedPartyType.toString(),
+                phone: partyPhoneNumberController.text,
                 openingBalance: openingBalanceController.text,
                 openingBalanceType: selectedBalanceType!,
-              ),
-              nidPassportImage: partyNidPassportImage.value != null
-                  ? await imageToBase64(partyNidPassportImage.value!)
-                  : null,
-              reference: allRefs,
-            );
+                creditLimit: int.parse(creditLimitController.text),
+                date: selectedAsOfDate,
+                address: partyAddressController.text,
+                email: partyEmailController.text,
+                balanceInfo: BalanceInfo(
+                  openingBalance: openingBalanceController.text,
+                  openingBalanceType: selectedBalanceType!,
+                ),
+                nidPassportImage: partyNidPassportImage.value != null
+                    ? await imageToBase64(partyNidPassportImage.value!)
+                    : null,
+                reference: allRefs,
+              );
 
-            try {
-              var partiesListController = Get.find<PartiesListController>();
-              partiesListController.getParties();
-            } catch (e) {
-              print(e);
+              try {
+                var partiesListController = Get.find<PartiesListController>();
+                partiesListController.getParties();
+              } catch (e) {
+                print(e);
+              }
+              await partiesRepo.updatePartiesList().then((value) async {
+                var partyController = Get.find<PartyDetailsController>();
+                partyController.getParty(editPartyValue!.id!);
+                Get.back(result: party);
+              });
+              update();
             }
-            await partiesRepo.updatePartiesList().then((value) async {
-              var partyController = Get.find<PartyDetailsController>();
-              partyController.getParty(editPartyValue!.id!);
-              Get.back(result: party);
-            });
-            update();
           }
-        }
-      },
-      loadingWidget: loadingWidget,
-      opacity: 0.35,
-      opacityColor: AcnooAppColors.k02,
-    );
-  }
+        },
+        loadingWidget: loadingWidget,
+        opacity: 0.35,
+        opacityColor: AcnooAppColors.k02,
+      );
 
   @override
   void onInit() {
@@ -361,7 +353,7 @@ class AddPartiesController extends GetxController
     isEditMode = Get.arguments['isEditMode'] ?? false;
     tabController.addListener(() => update());
 
-    asOfDateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    asOfDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
   }
 
   @override

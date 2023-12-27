@@ -63,7 +63,7 @@ class PartiesPostModel {
         "opening_balance_type": openingBalanceType,
         "credit_limit": creditLimit,
         "date":
-            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+            "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year.toString().padLeft(4, '0')}",
         "nid_passport_image": nidPassportImage,
         "reference": List<dynamic>.from(reference.map((x) => x.toJson())),
       };

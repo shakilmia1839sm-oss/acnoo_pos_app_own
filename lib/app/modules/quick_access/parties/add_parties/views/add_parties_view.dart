@@ -309,9 +309,11 @@ class BalanceTab extends StatelessWidget {
                   lastDate: DateTime(2024),
                 ).then(
                   (selectedDate) {
-                    controller.selectedAsOfDate = selectedDate;
-                    controller.asOfDateController.text =
-                        DateFormat('yyyy-MM-dd').format(selectedDate!);
+                    if (selectedDate != null) {
+                      controller.selectedAsOfDate = selectedDate;
+                      controller.asOfDateController.text =
+                          DateFormat('dd/MM/yyyy').format(selectedDate);
+                    }
                   },
                 ),
                 decoration: InputDecoration(
@@ -365,54 +367,58 @@ class AddressTab extends StatelessWidget {
           color: AcnooAppColors.k03,
           radius: Radius.circular(4),
           dashPattern: [5, 5, 5],
+          strokeCap: StrokeCap.round,
           borderType: BorderType.RRect,
-          child: Container(
-            height: 120.h,
-            width: 366.w,
-            padding: REdgeInsets.all(38),
-            decoration: BoxDecoration(
-              image: controller.partyNidPassportImage.value != null
-                  ? DecorationImage(
-                      fit: BoxFit.cover,
-                      image: FileImage(
-                        controller.partyNidPassportImage.value!,
-                      ),
-                    )
-                  : controller.editPartyValue?.nidPassportImage != null
-                      ? DecorationImage(
-                          image: NetworkImage(
-                            controller.apiConf.imageBaseUrl +
-                                'storage/' +
-                                controller.editPartyValue!.nidPassportImage!,
-                          ),
-                          fit: BoxFit.cover,
-                        )
-                      : null,
-            ),
-            child: InkWell(
-              onTap: () => showDialog(
-                context: context,
-                builder: (context) => AcnooImagePickerPopup(
-                  galleryImage: () => controller.addNidPassportImage(
-                    initImage: controller.partyNidPassportImage,
-                  ),
-                  cameraImage: () => controller.addNidPassportImage(
-                    initImage: controller.partyNidPassportImage,
-                    isCamera: true,
-                  ),
-                ),
+          child: AspectRatio(
+            aspectRatio: 322 / 204,
+            child: Container(
+              // height: 204,
+              // width: double.maxFinite,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                image: controller.partyNidPassportImage.value != null
+                    ? DecorationImage(
+                        fit: BoxFit.fitWidth,
+                        image: FileImage(
+                          controller.partyNidPassportImage.value!,
+                        ),
+                      )
+                    : controller.editPartyValue?.nidPassportImage != null
+                        ? DecorationImage(
+                            image: NetworkImage(
+                              controller.apiConf.imageBaseUrl +
+                                  'storage/' +
+                                  controller.editPartyValue!.nidPassportImage!,
+                            ),
+                            fit: BoxFit.fitWidth,
+                          )
+                        : null,
               ),
-              child: Container(
-                height: 44.h,
-                width: 44.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AcnooAppColors.kPrimary,
+              child: InkWell(
+                onTap: () => showDialog(
+                  context: context,
+                  builder: (context) => AcnooImagePickerPopup(
+                    galleryImage: () => controller.addNidPassportImage(
+                      initImage: controller.partyNidPassportImage,
+                    ),
+                    cameraImage: () => controller.addNidPassportImage(
+                      initImage: controller.partyNidPassportImage,
+                      isCamera: true,
+                    ),
+                  ),
                 ),
-                child: Icon(
-                  BootstrapIcons.camera,
-                  size: 20.spMax,
-                  color: AcnooAppColors.kWhite,
+                child: Container(
+                  height: 44.h,
+                  width: 44.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AcnooAppColors.kPrimary,
+                  ),
+                  child: Icon(
+                    BootstrapIcons.camera,
+                    size: 20.spMax,
+                    color: AcnooAppColors.kWhite,
+                  ),
                 ),
               ),
             ),
@@ -552,44 +558,48 @@ class ReferenceTab extends StatelessWidget {
             radius: Radius.circular(4),
             dashPattern: [5, 5, 5],
             borderType: BorderType.RRect,
-            child: Container(
-              height: 120.h,
-              width: 366.w,
-              padding: REdgeInsets.all(38),
-              decoration: BoxDecoration(
-                image: controller.refNidPassportImage.value != null
-                    ? DecorationImage(
-                        fit: BoxFit.cover,
-                        image: FileImage(
-                          controller.refNidPassportImage.value!,
-                        ),
-                      )
-                    : null,
-              ),
-              child: InkWell(
-                onTap: () => showDialog(
-                  context: context,
-                  builder: (context) => AcnooImagePickerPopup(
-                    galleryImage: () => controller.addNidPassportImage(
-                      initImage: controller.refNidPassportImage,
-                    ),
-                    cameraImage: () => controller.addNidPassportImage(
-                      initImage: controller.refNidPassportImage,
-                      isCamera: true,
-                    ),
-                  ),
+            child: AspectRatio(
+              aspectRatio: 322 / 204,
+              child: Container(
+                // height: 120.h,
+                // width: 366.w,
+                padding: REdgeInsets.all(38),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  image: controller.refNidPassportImage.value != null
+                      ? DecorationImage(
+                          fit: BoxFit.fitWidth,
+                          image: FileImage(
+                            controller.refNidPassportImage.value!,
+                          ),
+                        )
+                      : null,
                 ),
-                child: Container(
-                  height: 44.h,
-                  width: 44.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AcnooAppColors.kPrimary,
+                child: InkWell(
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (context) => AcnooImagePickerPopup(
+                      galleryImage: () => controller.addNidPassportImage(
+                        initImage: controller.refNidPassportImage,
+                      ),
+                      cameraImage: () => controller.addNidPassportImage(
+                        initImage: controller.refNidPassportImage,
+                        isCamera: true,
+                      ),
+                    ),
                   ),
-                  child: Icon(
-                    BootstrapIcons.camera,
-                    size: 20.spMax,
-                    color: AcnooAppColors.kWhite,
+                  child: Container(
+                    height: 44.h,
+                    width: 44.h,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                    child: Icon(
+                      BootstrapIcons.camera,
+                      size: 20.spMax,
+                      color: AcnooAppColors.kWhite,
+                    ),
                   ),
                 ),
               ),

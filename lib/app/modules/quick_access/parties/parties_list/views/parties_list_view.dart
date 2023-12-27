@@ -113,9 +113,9 @@ class PartiesListView extends StatelessWidget {
                     ),
                   ),
                   onChanged: (value) {
-                    if(value == ""){
+                    if (value == "") {
                       controller.getParties();
-                    }else{
+                    } else {
                       controller.getSearchedParties(value);
                     }
                   },
@@ -124,10 +124,10 @@ class PartiesListView extends StatelessWidget {
             ),
             child: RefreshIndicator.adaptive(
               triggerMode: RefreshIndicatorTriggerMode.anywhere,
-              onRefresh: (){
+              onRefresh: () {
                 controller.partyList.clear();
 
-               return controller.getParties();
+                return controller.getParties();
               },
               child: SingleChildScrollView(
                 controller: controller.scrollController,
@@ -139,17 +139,19 @@ class PartiesListView extends StatelessWidget {
                     ListView.builder(
                         physics: NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
-                        itemCount: controller.partyList.value.length,
+                        itemCount: controller.partyList.length,
                         itemBuilder: (context, index) {
                           return CustomerTile(
-                            party: controller.partyList.value[index],
+                            party: controller.partyList[index],
                             onTap: () async => await Get.toNamed(
                               '/party-details',
-                              arguments: {'party': controller.partyList.value[index]},
+                              arguments: {'party': controller.partyList[index]},
                             )?.then((value) => controller.update()),
                           );
                         }),
-                    controller.isLoading.value? Center(child: CircularProgressIndicator()): SizedBox()
+                    controller.isLoading.value
+                        ? Center(child: CircularProgressIndicator())
+                        : SizedBox()
                   ],
                 ),
               ),
