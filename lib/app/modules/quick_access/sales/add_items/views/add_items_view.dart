@@ -380,6 +380,7 @@ class AddItemsView extends StatelessWidget {
                                             inputFormatters: <TextInputFormatter>[
                                               FilteringTextInputFormatter
                                                   .digitsOnly,
+                                              NumberInputFormatter(),
                                             ],
                                             validator: (value) {
                                               int? quantity =
@@ -448,6 +449,7 @@ class AddItemsView extends StatelessWidget {
                                             inputFormatters: <TextInputFormatter>[
                                               FilteringTextInputFormatter
                                                   .digitsOnly,
+                                              NumberInputFormatter(),
                                             ],
                                             validator: (value) {
                                               if (value != null ||
@@ -530,6 +532,9 @@ class AddItemsView extends StatelessWidget {
                                               controller
                                                   .purchasePriceController,
                                             ),
+                                            inputFormatters: [
+                                              NumberInputFormatter()
+                                            ],
                                           ),
                                         ),
                                       ),
@@ -569,6 +574,9 @@ class AddItemsView extends StatelessWidget {
                                             onTap: () => AcnooUtils.clearIfZero(
                                               controller.salesPriceController,
                                             ),
+                                            inputFormatters: [
+                                              NumberInputFormatter()
+                                            ],
                                           ),
                                         ),
                                       ),
@@ -610,6 +618,9 @@ class AddItemsView extends StatelessWidget {
                                             onTap: () => AcnooUtils.clearIfZero(
                                               controller.dealerPriceController,
                                             ),
+                                            inputFormatters: [
+                                              NumberInputFormatter()
+                                            ],
                                           ),
                                         ),
                                       ),
@@ -643,6 +654,9 @@ class AddItemsView extends StatelessWidget {
                                               controller
                                                   .wholesalePriceController,
                                             ),
+                                            inputFormatters: [
+                                              NumberInputFormatter()
+                                            ],
                                           ),
                                         ),
                                       ),
@@ -786,6 +800,7 @@ class AddItemsView extends StatelessWidget {
                                     onTap: () => AcnooUtils.clearIfZero(
                                       controller.discountSalesPriceController,
                                     ),
+                                    inputFormatters: [NumberInputFormatter()],
                                   ),
                                   RSizedBox(height: 20),
                                 ],
