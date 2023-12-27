@@ -231,16 +231,6 @@ class AddPurchaseController extends GetxController {
   final TextEditingController dueDateController = TextEditingController();
   final TextEditingController installmentStartDate = TextEditingController();
 
-  void clearIfZero(TextEditingController targetController) {
-    num? _value = num.tryParse(targetController.text);
-    if (_value != null) {
-      if (_value <= 0) {
-        targetController.clear();
-        return;
-      }
-    }
-    return;
-  }
   //-------------Add Purchase Form Field Controlelrs--------------//
 
   // List<String> purchaseMode = ['Credit', 'Cash'];

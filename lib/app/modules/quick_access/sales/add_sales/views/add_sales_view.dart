@@ -1059,10 +1059,12 @@ class AddSalesView extends StatelessWidget {
                                                                   chipColor:
                                                                       AcnooAppColors
                                                                           .k05,
-                                                                  onTap: () => controller
-                                                                      .clearIfZero(
-                                                                          controller
-                                                                              .discountInPercentController),
+                                                                  onTap: () =>
+                                                                      AcnooUtils
+                                                                          .clearIfZero(
+                                                                    controller
+                                                                        .discountInPercentController,
+                                                                  ),
                                                                   onChanged:
                                                                       (value) {
                                                                     controller
@@ -1112,7 +1114,7 @@ class AddSalesView extends StatelessWidget {
                                                                     controller
                                                                         .update();
                                                                   },
-                                                                  onTap: () => controller
+                                                                  onTap: () => AcnooUtils
                                                                       .clearIfZero(
                                                                           controller
                                                                               .discountInCashController),
@@ -1181,7 +1183,7 @@ class AddSalesView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
-                                                              onTap: () => controller
+                                                              onTap: () => AcnooUtils
                                                                   .clearIfZero(
                                                                       controller
                                                                           .vatInPercentController),
@@ -1216,7 +1218,7 @@ class AddSalesView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
-                                                              onTap: () => controller
+                                                              onTap: () => AcnooUtils
                                                                   .clearIfZero(
                                                                       controller
                                                                           .vatInCashController),
@@ -1608,7 +1610,7 @@ class AddSalesView extends StatelessWidget {
                                                       );
                                                       controller.update();
                                                     },
-                                                    onTap: () => controller
+                                                    onTap: () => AcnooUtils
                                                         .clearIfZero(controller
                                                             .interestInPercentController),
                                                   ),
@@ -1629,7 +1631,7 @@ class AddSalesView extends StatelessWidget {
                                                       );
                                                       controller.update();
                                                     },
-                                                    onTap: () => controller
+                                                    onTap: () => AcnooUtils
                                                         .clearIfZero(controller
                                                             .interestInCashController),
                                                   ),
@@ -1739,7 +1741,7 @@ class AddSalesView extends StatelessWidget {
                                                         );
                                                         controller.update();
                                                       },
-                                                      onTap: () => controller
+                                                      onTap: () => AcnooUtils
                                                           .clearIfZero(controller
                                                               .numberOfInstallmentController),
                                                     ),
@@ -1789,7 +1791,7 @@ class AddSalesView extends StatelessWidget {
                                                     );
                                                     controller.update();
                                                   },
-                                                  onTap: () => controller
+                                                  onTap: () => AcnooUtils
                                                       .clearIfZero(controller
                                                           .installmentAmountController),
                                                 ),

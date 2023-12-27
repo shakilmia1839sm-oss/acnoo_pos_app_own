@@ -1142,7 +1142,7 @@ class AddPurchaseView extends StatelessWidget {
                                                                   chipColor:
                                                                       AcnooAppColors
                                                                           .k05,
-                                                                  onTap: () => controller
+                                                                  onTap: () => AcnooUtils
                                                                       .clearIfZero(
                                                                           controller
                                                                               .discountInPercentController),
@@ -1196,7 +1196,7 @@ class AddPurchaseView extends StatelessWidget {
                                                                         .update();
                                                                   },
                                                                   onTap: () =>
-                                                                      controller
+                                                                      AcnooUtils
                                                                           .clearIfZero(
                                                                     controller
                                                                         .discountInCashController,
@@ -1266,7 +1266,7 @@ class AddPurchaseView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
-                                                              onTap: () => controller
+                                                              onTap: () => AcnooUtils
                                                                   .clearIfZero(
                                                                       controller
                                                                           .vatInPercentController),
@@ -1301,7 +1301,7 @@ class AddPurchaseView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
-                                                              onTap: () => controller
+                                                              onTap: () => AcnooUtils
                                                                   .clearIfZero(
                                                                       controller
                                                                           .vatInCashController),

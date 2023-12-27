@@ -205,6 +205,17 @@ class AcnooUtils {
 
     return null;
   }
+
+  static void clearIfZero(TextEditingController targetController) {
+    num? _value = num.tryParse(targetController.text);
+    if (_value != null) {
+      if (_value <= 0) {
+        targetController.clear();
+        return;
+      }
+    }
+    return;
+  }
 }
 
 // Dropdown Decoration

@@ -10,6 +10,7 @@ import 'package:iconly/iconly.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/theme/add_serial_no.dart';
 import '../controllers/add_items_controller.dart';
@@ -411,6 +412,8 @@ class AddItemsView extends StatelessWidget {
 
                                               return null;
                                             },
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                                controller.quantityController),
                                           ),
                                         ),
                                       ),
@@ -472,6 +475,9 @@ class AddItemsView extends StatelessWidget {
                                               }
                                               return null;
                                             },
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller.freeQuantityController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -520,6 +526,10 @@ class AddItemsView extends StatelessWidget {
                                               }
                                               return null;
                                             },
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller
+                                                  .purchasePriceController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -556,6 +566,9 @@ class AddItemsView extends StatelessWidget {
                                               }
                                               return null;
                                             },
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller.salesPriceController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -594,6 +607,9 @@ class AddItemsView extends StatelessWidget {
                                               labelText: 'Dealer Price',
                                               hintText: 'Ex. 1000',
                                             ),
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller.dealerPriceController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -622,6 +638,10 @@ class AddItemsView extends StatelessWidget {
                                             decoration: InputDecoration(
                                               labelText: 'Wholesale Price',
                                               hintText: 'Ex. 1000',
+                                            ),
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller
+                                                  .wholesalePriceController,
                                             ),
                                           ),
                                         ),
@@ -762,6 +782,9 @@ class AddItemsView extends StatelessWidget {
                                           },
                                         ),
                                       ),
+                                    ),
+                                    onTap: () => AcnooUtils.clearIfZero(
+                                      controller.discountSalesPriceController,
                                     ),
                                   ),
                                   RSizedBox(height: 20),
