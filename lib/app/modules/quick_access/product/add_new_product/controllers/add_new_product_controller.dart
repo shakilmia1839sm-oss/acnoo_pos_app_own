@@ -43,6 +43,17 @@ class AddNewProductController extends GetxController
   final productCapacityRepo = ProductCapacityRepoSingleton.instance;
   final productTypeRepo = ProductTypeRepoSingleton.instance;
   final productWarrantyRepo = ProductWarrantyRepoSingleton.instance;
+  var productColor = <ProductColor>[].obs;
+  Future<bool> updateColorList() async {
+    productColorRepo.fetchColors().then((value) {
+      productColor.clear();
+      productColor.value = value;
+      productColor.refresh();
+      update();
+    });
+    return true;
+  }
+
 
   List<int> deletedIndex = [];
   List<int> variationQuantity = [];
@@ -62,7 +73,7 @@ class AddNewProductController extends GetxController
         await brandRepo.getBrandList() &&
         await unitRepo.getUnitList() &&
         await warehouseRepo.getWarehouseList() &&
-        await productColorRepo.getColorList() &&
+        await updateColorList() &&
         await productWeightRepo.getWeightList() &&
         await productSizeRepo.getSizeList() &&
         await productTypeRepo.getTypeList() &&
@@ -293,12 +304,12 @@ class AddNewProductController extends GetxController
       "Manufacturing Date": false.obs,
     },
     'Items Variation': {
-      "Variation": false.obs,
-      "Size": false.obs,
-      "Color": false.obs,
-      "Weight": false.obs,
-      "Capacity": false.obs,
-      "Type": false.obs,
+      "Variation": true.obs,
+      "Size": true.obs,
+      "Color": true.obs,
+      "Weight": true.obs,
+      "Capacity": true.obs,
+      "Type": true.obs,
       "Warranty": false.obs,
       "Model": false.obs,
       "Low Stock QTY": false.obs,

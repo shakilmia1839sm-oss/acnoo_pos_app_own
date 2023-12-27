@@ -62,13 +62,13 @@ class ProductColorListView extends StatelessWidget {
           child: Obx(
             () => controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
-                : controller.productColorRepo.productColor.isEmpty
+                : controller.productColorRepo.productColor.value.isEmpty
                     ? AcnooEmptyScreen(
                         yourMsg: 'No Brand Added Yet',
                       )
                     : ListView.builder(
                         itemCount:
-                            controller.productColorRepo.productColor.length,
+                            controller.productColorRepo.productColor.value.length,
                         itemBuilder: (context, index) => Container(
                           padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
                           decoration: BoxDecoration(
@@ -81,7 +81,7 @@ class ProductColorListView extends StatelessWidget {
                             children: [
                               Text(
                                 controller
-                                    .productColorRepo.productColor[index].name,
+                                    .productColorRepo.productColor.value[index].name,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.spMax,
                                   color: AcnooAppColors.k02,
@@ -95,7 +95,7 @@ class ProductColorListView extends StatelessWidget {
                                       arguments: {
                                         'isEditMode': true,
                                         'editValue': controller.productColorRepo
-                                            .productColor[index],
+                                            .productColor.value[index],
                                       },
                                     )!
                                         .then(
@@ -117,7 +117,7 @@ class ProductColorListView extends StatelessWidget {
                                         onYes: () {
                                           controller.deleteColor(
                                             controller.productColorRepo
-                                                .productColor[index].id,
+                                                .productColor.value[index].id,
                                           );
                                           Get.close(1);
                                         },

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
@@ -12,7 +13,7 @@ class _ProductColorsRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  List<ProductColor> productColor = <ProductColor>[];
+  var productColor = <ProductColor>[].obs;
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
@@ -20,14 +21,18 @@ class _ProductColorsRepository {
     bool loadingComplete = true;
     if (productColor.isEmpty) {
       loadingComplete = false;
-      productColor = await fetchColors();
+      productColor.value = await fetchColors();
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
   Future<void> updateColorList() async {
-    productColor = await fetchColors();
+    fetchColors().then((value) {
+      productColor.clear();
+      productColor.value = value;
+    });
+
   }
 
   Future<List<ProductColor>> fetchColors() async {

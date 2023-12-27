@@ -5,6 +5,7 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../add_new_product/controllers/add_new_product_controller.dart';
 
 class AddNewProductColorController extends GetxController {
   final productColorRepo = ProductColorRepoSingleton.instance;
@@ -27,6 +28,8 @@ class AddNewProductColorController extends GetxController {
 
           if (result) {
             await productColorRepo.updateColorList();
+            var addProductController = Get.find<AddNewProductController>();
+            addProductController.update();
             Get.back();
           } else {
             showScaffoldToast(

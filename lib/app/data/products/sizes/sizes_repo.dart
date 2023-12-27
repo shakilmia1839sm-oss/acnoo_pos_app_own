@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
@@ -11,7 +12,7 @@ class _ProductSizesRepository {
   final GetStorage _box = GetStorage();
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
-  List<ProductSize> productSizes = <ProductSize>[];
+  var productSizes = <ProductSize>[].obs;
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
@@ -19,14 +20,14 @@ class _ProductSizesRepository {
     bool loadingComplete = true;
     if (productSizes.isEmpty) {
       loadingComplete = false;
-      productSizes = await fetchSizes();
+      productSizes.value = await fetchSizes();
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
   Future<void> updateSizeList() async {
-    productSizes = await fetchSizes();
+    productSizes.value = await fetchSizes();
   }
 
   Future<List<ProductSize>> fetchSizes() async {
