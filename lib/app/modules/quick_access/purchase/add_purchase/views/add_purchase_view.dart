@@ -604,96 +604,109 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 ),
 
-                                DropdownButtonFormField2(
-                                  hint: Text('Select Warehouse'),
-                                  decoration:
-                                      InputDecoration(labelText: 'Warehouse'),
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 16.sp,
-                                    color: AcnooAppColors.k02,
-                                  ),
-                                  iconStyleData: IconStyleData(
-                                      icon: Icon(UniconsLine.angle_down)),
-                                  dropdownStyleData: DropdownStyleData(
-                                    width: 366.w,
-                                    maxHeight: 300.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(6),
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Items Section']![
+                                          'Warehouse']!
+                                      .value,
+                                  child: DropdownButtonFormField2(
+                                    hint: Text('Select Warehouse'),
+                                    decoration:
+                                        InputDecoration(labelText: 'Warehouse'),
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 16.sp,
+                                      color: AcnooAppColors.k02,
                                     ),
-                                  ),
-                                  items: [
-                                    //First Item
-                                    DropdownMenuItem(
-                                      enabled: false,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Select Warehouse',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 14.spMax,
-                                              color: AcnooAppColors.k03,
-                                            ),
-                                          ),
-                                          Text.rich(
-                                            TextSpan(
-                                              text: '+ Add New',
+                                    iconStyleData: IconStyleData(
+                                        icon: Icon(UniconsLine.angle_down)),
+                                    dropdownStyleData: DropdownStyleData(
+                                      width: 366.w,
+                                      maxHeight: 300.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                    ),
+                                    items: [
+                                      //First Item
+                                      DropdownMenuItem(
+                                        enabled: false,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Select Warehouse',
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
                                                 fontSize: 14.spMax,
-                                                color: AcnooAppColors.kPrimary,
+                                                color: AcnooAppColors.k03,
                                               ),
-                                              recognizer: TapGestureRecognizer()
-                                                ..onTap = () async {
-                                                  controller.selectedWarehouse
-                                                      .value = null;
-                                                  controller.update();
-                                                  await Get.offNamed(
-                                                    '/warehouse-list',
-                                                    //Sending blank object to trigger !=null condition on CategoryListView
-                                                    arguments: {},
-                                                  )?.then(
-                                                    (value) {
-                                                      controller
-                                                          .selectedWarehouse(
-                                                        controller.warehouseRepo
-                                                            .warehouseList
-                                                            .firstWhere(
-                                                          (element) =>
-                                                              element.id ==
-                                                              value,
-                                                        ),
-                                                      );
-                                                      controller.update();
-                                                    },
-                                                  );
-                                                },
                                             ),
-                                          )
-                                        ],
+                                            Text.rich(
+                                              TextSpan(
+                                                text: '+ Add New',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 14.spMax,
+                                                  color:
+                                                      AcnooAppColors.kPrimary,
+                                                ),
+                                                recognizer:
+                                                    TapGestureRecognizer()
+                                                      ..onTap = () async {
+                                                        controller
+                                                            .selectedWarehouse
+                                                            .value = null;
+                                                        controller.update();
+                                                        await Get.offNamed(
+                                                          '/warehouse-list',
+                                                          //Sending blank object to trigger !=null condition on CategoryListView
+                                                          arguments: {},
+                                                        )?.then(
+                                                          (value) {
+                                                            controller
+                                                                .selectedWarehouse(
+                                                              controller
+                                                                  .warehouseRepo
+                                                                  .warehouseList
+                                                                  .firstWhere(
+                                                                (element) =>
+                                                                    element
+                                                                        .id ==
+                                                                    value,
+                                                              ),
+                                                            );
+                                                            controller.update();
+                                                          },
+                                                        );
+                                                      },
+                                              ),
+                                            )
+                                          ],
+                                        ),
                                       ),
-                                    ),
 
-                                    //warehouse list
-                                    ...List.generate(
-                                      controller
-                                          .warehouseRepo.warehouseList.length,
-                                      (index) => DropdownMenuItem(
-                                        child: Text(controller.warehouseRepo
-                                            .warehouseList[index].name),
-                                        value: controller
-                                            .warehouseRepo.warehouseList[index],
-                                      ),
-                                    )
-                                  ],
-                                  value: controller.selectedWarehouse.value,
-                                  onChanged: (value) {
-                                    controller.selectedWarehouse(value);
-                                    controller.update();
-                                  },
+                                      //warehouse list
+                                      ...List.generate(
+                                        controller
+                                            .warehouseRepo.warehouseList.length,
+                                        (index) => DropdownMenuItem(
+                                          child: Text(controller.warehouseRepo
+                                              .warehouseList[index].name),
+                                          value: controller.warehouseRepo
+                                              .warehouseList[index],
+                                        ),
+                                      )
+                                    ],
+                                    value: controller.selectedWarehouse.value,
+                                    onChanged: (value) {
+                                      controller.selectedWarehouse(value);
+                                      controller.update();
+                                    },
+                                  ),
                                 ),
 
                                 RSizedBox(height: 16),

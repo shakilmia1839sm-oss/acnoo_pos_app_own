@@ -42,6 +42,7 @@ class AddPurchaseController extends GetxController {
       'Free Items': false.obs,
       'Discount': true.obs,
       'Tax': true.obs,
+      'Warehouse': false.obs,
     },
     'Taxes, Discount & Total': {
       'Discount': true.obs,
