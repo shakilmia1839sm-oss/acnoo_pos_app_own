@@ -142,7 +142,23 @@ class _PartiesRepository {
     List<AddPartyReferenceModel>? reference,
   }) async {
     String token = await _getJWT();
-    List<Reference>? _convertedRef;
+    List<Reference> _convertedRef = [];
+
+    if (reference != null) {
+      for (var ref in reference) {
+        String? _refNID = ref.imageFile != null
+            ? await AcnooUtils().imageToBase64(ref.imageFile!)
+            : null;
+        Reference _newRef = Reference(
+          name: ref.name,
+          phone: ref.phone,
+          email: ref.email,
+          address: ref.address,
+          nidPassImage: _refNID,
+        );
+        if (!_convertedRef.contains(_newRef)) _convertedRef.add(_newRef);
+      }
+    }
 
     PartiesPostModel newParty = PartiesPostModel(
       name: partyName,
@@ -157,7 +173,7 @@ class _PartiesRepository {
       nidPassportImage: nidPassportImage != null
           ? (await AcnooUtils().imageToBase64(nidPassportImage))
           : null,
-      reference: _convertedRef ?? [],
+      reference: _convertedRef,
     );
     log(jsonEncode(newParty.toJson()));
     try {

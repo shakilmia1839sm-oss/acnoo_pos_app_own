@@ -48,7 +48,7 @@ class AddPartiesView extends StatelessWidget {
               }
 
               // Check if editRefModel is not null.
-              if (controller.editRefModel.value != null) {
+              if (!controller.isAllRefFieldsEmpty()) {
                 showScaffoldToast(
                   context: context,
                   message: 'Please Save All References',

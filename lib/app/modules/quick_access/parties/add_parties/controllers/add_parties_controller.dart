@@ -24,6 +24,13 @@ class AddPartiesController extends GetxController
   bool isEditMode = false;
   Party? editPartyValue;
 
+  bool isAllRefFieldsEmpty() {
+    return referenceFullNameController.text.isEmpty &&
+        referenceEmailController.text.isEmpty &&
+        referencePhoneNumberController.text.isEmpty &&
+        referenceAddressController.text.isEmpty;
+  }
+
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
       // If in edit mode, try to get the value associated with the key
