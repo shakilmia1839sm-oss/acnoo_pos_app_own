@@ -55,9 +55,13 @@ class PartyDetailsView extends StatelessWidget {
           padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           color: AcnooAppColors.kWhite,
           child: TextButton(
-            onPressed: () => Get.toNamed(
-              '/ledger-details',
-              arguments: {'party': controller.party},
+            // onPressed: () => Get.toNamed(
+            //   '/ledger-details',
+            //   arguments: {'party': controller.party},
+            // ),
+            onPressed: () => showScaffoldToast(
+              context: context,
+              message: 'Coming Soon!',
             ),
             style: AcnooButtonStyle.kPrimaryTextButton,
             child: Text('View Ledger'),
