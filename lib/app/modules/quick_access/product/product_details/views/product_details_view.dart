@@ -122,7 +122,7 @@ class ProductDetailsView extends StatelessWidget {
                           ),
                           valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 16.spMax,
-                            color: e.key == 'In Stock'
+                            color: e.key == 'Stock Qty'
                                 ? AcnooAppColors.k09
                                 : AcnooAppColors.k02,
                           ),
