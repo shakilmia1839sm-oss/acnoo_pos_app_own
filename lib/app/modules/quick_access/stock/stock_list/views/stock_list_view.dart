@@ -335,9 +335,11 @@ class StockListView extends StatelessWidget {
                                 ? true
                                 : controller.showableList[index].name!
                                     .toLowerCase()
+                                    .trim()
                                     .contains(
                                       controller.searchController.text
-                                          .toLowerCase(),
+                                          .toLowerCase()
+                                          .trim(),
                                     ),
                           );
                           final productInfo = controller.showableList[index];
