@@ -21,6 +21,8 @@ class AddBankAccountController extends GetxController {
       TextEditingController();
   late final TextEditingController openingBalanceController =
       TextEditingController();
+
+  RxString accountType = RxString('Bank');
   //--------Form Fields Controller--------//
 
   bool isEditMode = false;
@@ -42,28 +44,17 @@ class AddBankAccountController extends GetxController {
     }
   }
 
-  Future<void> handleAddingBank({
+  void handleAddingBank({
     Widget? loadingWidget,
     required Widget statusWidget,
-  }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-
-    //Check If internet is available
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: "No internet connection",
-      );
-      return;
-    }
-
+  }) {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await bankRepo.addBankAccount(
           accountHolderName: accountHolderNameController.text,
           bankName: bankNameController.text,
           accountNumber: accountNumberController.text,
-          type: "Bank",
+          type: accountType.value,
         );
 
         if (result != null) {

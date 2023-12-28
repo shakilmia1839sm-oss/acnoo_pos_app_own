@@ -82,7 +82,10 @@ class BankAccountsView extends StatelessWidget {
                         return Padding(
                           padding: REdgeInsets.only(bottom: 16),
                           child: Container(
-                            padding: REdgeInsets.all(10),
+                            padding: REdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               border: Border.all(
                                 color: AcnooAppColors.kLine,
