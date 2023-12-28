@@ -175,8 +175,18 @@ class AcnooUtils {
   static String numberFormatter({
     String locale = "en_US",
     required num inputNumber,
+    int decimalPlaces = 2, // Default to 2 decimal places
   }) {
-    return NumberFormat.decimalPattern(locale).format(inputNumber);
+    if (decimalPlaces < 0) {
+      throw ArgumentError("Decimal places cannot be negative");
+    }
+
+    String pattern = "###,###";
+    if (decimalPlaces > 0) {
+      pattern += "." + "0" * decimalPlaces;
+    }
+
+    return NumberFormat(pattern, locale).format(inputNumber);
   }
 
   //Handle converting image to base64 string
