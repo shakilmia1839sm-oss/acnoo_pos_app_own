@@ -31,6 +31,11 @@ class BankAccountsController extends GetxController {
     );
   }
 
+  RxNum totalBalance = RxNum(0);
+  void getBalance() {
+    // bankRepo.bankList.fold(0, (previousValue, bank) => previousValue+ bank.);
+  }
+
   @override
   void onInit() async {
     await getBanks().then((value) => update());

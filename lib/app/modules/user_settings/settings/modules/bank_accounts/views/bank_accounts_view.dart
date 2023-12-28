@@ -1,10 +1,11 @@
-import 'package:electronics_pos/app/data/user_info/bank_accounts/banks_model.dart';
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../data/user_info/bank_accounts/banks_model.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/constants.dart';
 import '../controllers/bank_accounts_controller.dart';
@@ -23,7 +24,7 @@ class BankAccountsView extends StatelessWidget {
               Text(
                 controller.isLoading.value
                     ? "\$0"
-                    : "\$${AcnooUtils.numberFormatter(inputNumber: 500000)}",
+                    : "\$${AcnooUtils.numberFormatter(inputNumber: controller.totalBalance.value)}",
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 16.sp,
                 ),
@@ -71,164 +72,170 @@ class BankAccountsView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  padding: REdgeInsets.all(20),
-                  itemCount: controller.bankRepo.bankList.length,
-                  itemBuilder: (context, index) {
-                    final bank = controller.bankRepo.bankList[index];
-                    return Padding(
-                      padding: REdgeInsets.only(bottom: 16),
-                      child: Container(
-                        padding: REdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: AcnooAppColors.kLine,
-                          ),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
+              : controller.bankRepo.bankList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: "No Bank Accounts Found")
+                  : ListView.builder(
+                      padding: REdgeInsets.all(20),
+                      itemCount: controller.bankRepo.bankList.length,
+                      itemBuilder: (context, index) {
+                        final bank = controller.bankRepo.bankList[index];
+                        return Padding(
+                          padding: REdgeInsets.only(bottom: 16),
+                          child: Container(
+                            padding: REdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AcnooAppColors.kLine,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Container(
-                                  height: 40.h,
-                                  width: 52.w,
-                                  decoration: BoxDecoration(
-                                    color: Colors.amber,
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                ),
-                                Gap(12),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                Row(
                                   children: [
-                                    RSizedBox(
-                                      width: ScreenUtil().screenWidth * 0.55,
-                                      child: Text(
-                                        bank.name,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 16.sp,
-                                        ),
+                                    Container(
+                                      height: 40.h,
+                                      width: 52.w,
+                                      decoration: BoxDecoration(
+                                        color: Colors.amber,
+                                        borderRadius: BorderRadius.circular(5),
                                       ),
                                     ),
-                                    Gap(4),
-                                    Text(
-                                      bank.account == null
-                                          ? "No account number"
-                                          : bank.account!
-                                              .replaceRange(
-                                                0,
-                                                bank.account!.length - 4,
-                                                '*' *
-                                                    (bank.account!.length - 4),
-                                              )
-                                              .replaceAllMapped(
-                                                RegExp(r'.{4}'),
-                                                (match) => '${match.group(0)} ',
-                                              ),
+                                    Gap(12),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        RSizedBox(
+                                          width:
+                                              ScreenUtil().screenWidth * 0.55,
+                                          child: Text(
+                                            bank.name,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 16.sp,
+                                            ),
+                                          ),
+                                        ),
+                                        Gap(4),
+                                        Text(
+                                          bank.account == null
+                                              ? "No account number"
+                                              : bank.account!
+                                                  .replaceRange(
+                                                    0,
+                                                    bank.account!.length - 4,
+                                                    '*' *
+                                                        (bank.account!.length -
+                                                            4),
+                                                  )
+                                                  .replaceAllMapped(
+                                                    RegExp(r'.{4}'),
+                                                    (match) =>
+                                                        '${match.group(0)} ',
+                                                  ),
+                                        ),
+                                      ],
                                     ),
+                                  ],
+                                ),
+                                PopupMenuButton(
+                                  iconSize: 24,
+                                  onSelected: (value) async {
+                                    switch (value) {
+                                      case "View":
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) =>
+                                              _BankDetails(bankData: bank),
+                                        );
+                                        break;
+
+                                      case "Edit":
+                                        await Get.toNamed("/add-bank-account",
+                                            arguments: {
+                                              "isEditMode": true,
+                                              "editBankValue": bank,
+                                            })?.then(
+                                          (value) => controller.update(),
+                                        );
+                                        break;
+
+                                      case "Delete":
+                                        showDialog(
+                                          context: context,
+                                          builder: (popupContext) =>
+                                              ShowRemoveAlert(
+                                            msg:
+                                                "Are you sure want to delete this bank",
+                                            onYes: () => controller
+                                                .deleteBank(bank.id)
+                                                .then(
+                                                  (value) => Navigator.pop(
+                                                      popupContext),
+                                                ),
+                                            onCancel: () =>
+                                                Navigator.pop(popupContext),
+                                          ),
+                                        );
+                                        break;
+                                      default:
+                                    }
+                                  },
+                                  itemBuilder: (context) => [
+                                    PopupMenuItem(
+                                      // height: 40,
+                                      value: "View",
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            FeatherIcons.eye,
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
+                                          Gap(8),
+                                          Text("View"),
+                                        ],
+                                      ),
+                                    ),
+                                    PopupMenuItem(
+                                      // height: 40,
+                                      value: "Edit",
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            FeatherIcons.edit3,
+                                            color: AcnooAppColors.k09,
+                                          ),
+                                          Gap(8),
+                                          Text("Edit"),
+                                        ],
+                                      ),
+                                    ),
+                                    PopupMenuItem(
+                                      // height: 40,
+                                      value: "Delete",
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            FeatherIcons.trash2,
+                                            color: AcnooAppColors.k06,
+                                          ),
+                                          Gap(8),
+                                          Text("Delete"),
+                                        ],
+                                      ),
+                                    )
                                   ],
                                 ),
                               ],
                             ),
-                            PopupMenuButton(
-                              iconSize: 24,
-                              onSelected: (value) async {
-                                switch (value) {
-                                  case "View":
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) =>
-                                          _BankDetails(bankData: bank),
-                                    );
-                                    break;
-
-                                  case "Edit":
-                                    await Get.toNamed("/add-bank-account",
-                                        arguments: {
-                                          "isEditMode": true,
-                                          "editBankValue": bank,
-                                        })?.then(
-                                      (value) => controller.update(),
-                                    );
-                                    break;
-
-                                  case "Delete":
-                                    showDialog(
-                                      context: context,
-                                      builder: (popupContext) =>
-                                          ShowRemoveAlert(
-                                        msg:
-                                            "Are you sure want to delete this bank",
-                                        onYes: () => controller
-                                            .deleteBank(bank.id)
-                                            .then(
-                                              (value) =>
-                                                  Navigator.pop(popupContext),
-                                            ),
-                                        onCancel: () =>
-                                            Navigator.pop(popupContext),
-                                      ),
-                                    );
-                                    break;
-                                  default:
-                                }
-                              },
-                              itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  // height: 40,
-                                  value: "View",
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        FeatherIcons.eye,
-                                        color: AcnooAppColors.kPrimary,
-                                      ),
-                                      Gap(8),
-                                      Text("View"),
-                                    ],
-                                  ),
-                                ),
-                                PopupMenuItem(
-                                  // height: 40,
-                                  value: "Edit",
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        FeatherIcons.edit3,
-                                        color: AcnooAppColors.k09,
-                                      ),
-                                      Gap(8),
-                                      Text("Edit"),
-                                    ],
-                                  ),
-                                ),
-                                PopupMenuItem(
-                                  // height: 40,
-                                  value: "Delete",
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        FeatherIcons.trash2,
-                                        color: AcnooAppColors.k06,
-                                      ),
-                                      Gap(8),
-                                      Text("Delete"),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                          ),
+                        );
+                      },
+                    ),
         ),
       ),
     );
