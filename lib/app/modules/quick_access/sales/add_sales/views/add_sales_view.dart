@@ -2069,18 +2069,81 @@ class AddSalesView extends StatelessWidget {
                             ),
                           ),
 
-                          //Mobile Banking
+                          // Mobile Banking
                           Visibility(
                             visible: controller.selectedPaymentType == 4,
-                            child: Padding(
-                              padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
-                              child: TextFormField(
-                                decoration: InputDecoration(
-                                  labelText: 'Transaction ID',
-                                  hintText: 'Enter Transaction ID',
+                            child: Column(
+                              children: [
+                                // Bank Accounts Dropdown
+                                DropdownButtonFormField2<int?>(
+                                  hint: Text('Select Bank'),
+                                  decoration: InputDecoration(
+                                    labelText: 'Bank Account',
+                                  ),
+                                  style: AcnooDropdownStyle.textStyle,
+                                  iconStyleData: AcnooDropdownStyle.iconStyle,
+                                  dropdownStyleData:
+                                      AcnooDropdownStyle.dropdownStyle,
+                                  buttonStyleData:
+                                      AcnooDropdownStyle.buttonStyle,
+                                  items: [
+                                    //First Item
+                                    AcnooDropdownStyle.firstItem<int?>(
+                                      title: 'Select Bank',
+                                      actionTitle: '+ Add New',
+                                      onTap: () async {
+                                        controller.selectedBank = null;
+                                        await Get.offNamed(
+                                          '/bank-accounts',
+                                        )?.then((value) => controller.update());
+                                      },
+                                    ),
+
+                                    // Bank List
+                                    ...controller.bankRepo.bankList
+                                        .where(
+                                          (element) => element.type != 'Bank',
+                                        )
+                                        .toList(growable: true)
+                                        .map(
+                                          (mobileBank) => DropdownMenuItem(
+                                            child: Text(mobileBank.name),
+                                            value: mobileBank.id,
+                                          ),
+                                        )
+                                        .toList(growable: true),
+                                  ],
+                                  value: controller.selectedMobileBank,
+                                  onChanged: (value) {
+                                    controller.selectedMobileBank = value;
+                                    controller.update();
+                                  },
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Please select bank";
+                                    }
+                                    return null;
+                                  },
                                 ),
-                              ),
-                            ),
+                                const Gap(16),
+
+                                // Transaction ID
+                                TextFormField(
+                                  controller: controller
+                                      .mobileBankTransactionIDController,
+                                  decoration: InputDecoration(
+                                    labelText: 'Transaction ID',
+                                    hintText: 'Enter Transaction ID',
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please enter transaction id";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ).paddingSymmetric(horizontal: 20, vertical: 12),
                           ),
 
                           //Bank
@@ -2113,16 +2176,19 @@ class AddSalesView extends StatelessWidget {
                                       },
                                     ),
 
-                                    //Bank List
-                                    ...List.generate(
-                                      controller.bankRepo.bankList.length,
-                                      (index) => DropdownMenuItem<int?>(
-                                        child: Text(controller
-                                            .bankRepo.bankList[index].name),
-                                        value: controller
-                                            .bankRepo.bankList[index].id,
-                                      ),
-                                    )
+                                    // Bank List
+                                    ...controller.bankRepo.bankList
+                                        .where(
+                                          (element) => element.type == 'Bank',
+                                        )
+                                        .toList(growable: true)
+                                        .map(
+                                          (mobileBank) => DropdownMenuItem(
+                                            child: Text(mobileBank.name),
+                                            value: mobileBank.id,
+                                          ),
+                                        )
+                                        .toList(growable: true),
                                   ],
                                   value: controller.selectedBank,
                                   onChanged: (value) {
@@ -2141,7 +2207,7 @@ class AddSalesView extends StatelessWidget {
                                 // Transaction ID
                                 TextFormField(
                                   controller:
-                                      controller.transactionIDController,
+                                      controller.bankTransactionIDController,
                                   decoration: InputDecoration(
                                     labelText: 'Transaction ID',
                                     hintText: 'Enter Transaction ID',

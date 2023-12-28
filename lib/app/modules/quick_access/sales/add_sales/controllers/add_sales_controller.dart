@@ -165,6 +165,22 @@ class AddSalesController extends GetxController {
         selectedPaymentType = editSaleValue?.paymentTypeId?.toInt();
 
         switch (selectedPaymentType) {
+          // Bank  Sale
+          case 2:
+            {
+              selectedBank = editSaleValue?.bankId;
+              bankTransactionIDController.text =
+                  editSaleValue?.transactionid ?? '';
+            }
+
+          // Mobile Banking Sale
+          case 4:
+            {
+              selectedMobileBank = editSaleValue?.bankId;
+              mobileBankTransactionIDController.text =
+                  editSaleValue?.transactionid ?? '';
+            }
+
           //Loan Sale
           case 5:
             {
@@ -206,13 +222,6 @@ class AddSalesController extends GetxController {
               }
               break;
             }
-
-          // Bank & Mobile Banking Sale
-          case 2:
-            {
-              selectedBank = editSaleValue?.bankId;
-              transactionIDController.text = editSaleValue?.transactionid ?? '';
-            }
         }
       }
     }
@@ -251,7 +260,10 @@ class AddSalesController extends GetxController {
   //------Sale Amounts------//
 
   //------Bank & Mobile banking Payment Info------//
-  late final TextEditingController transactionIDController =
+  late final TextEditingController bankTransactionIDController =
+      TextEditingController();
+
+  late final TextEditingController mobileBankTransactionIDController =
       TextEditingController();
   //------Bank & Mobile banking Payment Info------//
 
@@ -356,6 +368,7 @@ class AddSalesController extends GetxController {
   int? selectedWarehouse;
   int? selectedPaymentType;
   int? selectedBank;
+  int? selectedMobileBank;
 
   int? selectedinstallmentType;
 
@@ -672,8 +685,28 @@ class AddSalesController extends GetxController {
     num? _installmentAmount;
     List<daysModel.Day>? _daysID;
 
+    // Bank ID
+    int? _bankID;
+    String? _tranctionID;
+
     //Check Payment id
     switch (selectedPaymentType) {
+      // Bank Payment
+      case 2:
+        {
+          _bankID = selectedBank;
+          _tranctionID = bankTransactionIDController.text;
+          break;
+        }
+
+      // Mobile Bank Payment
+      case 4:
+        {
+          _bankID = selectedMobileBank;
+          _tranctionID = mobileBankTransactionIDController.text;
+          break;
+        }
+
       //Loan Sale
       case 5:
         {
@@ -731,7 +764,9 @@ class AddSalesController extends GetxController {
             );
             return;
           }
+          break;
         }
+
       default:
     }
 
@@ -776,8 +811,8 @@ class AddSalesController extends GetxController {
           daysID: _daysID,
 
           // Bank & Mobile Banking
-          bankID: selectedBank,
-          transactionID: transactionIDController.text,
+          bankID: _bankID,
+          transactionID: _tranctionID,
 
           note: descriptionController.text,
           image: image.value,
@@ -836,8 +871,28 @@ class AddSalesController extends GetxController {
     num? _installmentAmount;
     List<daysModel.Day>? _daysID;
 
+    // Bank ID
+    int? _bankID;
+    String? _tranctionID;
+
     //Check Payment id
     switch (selectedPaymentType) {
+      // Bank Payment
+      case 2:
+        {
+          _bankID = selectedBank;
+          _tranctionID = bankTransactionIDController.text;
+          break;
+        }
+
+      // Mobile Bank Payment
+      case 4:
+        {
+          _bankID = selectedMobileBank;
+          _tranctionID = mobileBankTransactionIDController.text;
+          break;
+        }
+
       //Loan Sale
       case 5:
         {
@@ -938,8 +993,8 @@ class AddSalesController extends GetxController {
           dueInstallmentDate: _formatedDate,
           daysID: _daysID,
 
-          bankID: selectedBank,
-          transactionID: transactionIDController.text,
+          bankID: _bankID,
+          transactionID: _tranctionID,
 
           note: descriptionController.text,
           image: image.value,
