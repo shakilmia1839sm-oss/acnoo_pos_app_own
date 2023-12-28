@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -2029,6 +2030,160 @@ class AddPurchaseView extends StatelessWidget {
                               ],
                             ),
                           ),
+                        ),
+
+                        // Mobile Banking
+                        Visibility(
+                          visible:
+                              controller.selectedPaymentType.value?.id == 4,
+                          child: Column(
+                            children: [
+                              // Bank Accounts Dropdown
+                              DropdownButtonFormField2<int?>(
+                                hint: Text('Select Bank'),
+                                decoration: InputDecoration(
+                                  labelText: 'Bank Account',
+                                ),
+                                style: AcnooDropdownStyle.textStyle,
+                                iconStyleData: AcnooDropdownStyle.iconStyle,
+                                dropdownStyleData:
+                                    AcnooDropdownStyle.dropdownStyle,
+                                buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                                items: [
+                                  //First Item
+                                  AcnooDropdownStyle.firstItem<int?>(
+                                    title: 'Select Bank',
+                                    actionTitle: '+ Add New',
+                                    onTap: () async {
+                                      controller.selectedBank = null;
+                                      await Get.offNamed(
+                                        '/bank-accounts',
+                                      )?.then((value) => controller.update());
+                                    },
+                                  ),
+
+                                  // Bank List
+                                  ...controller.bankRepo.bankList
+                                      .where(
+                                        (element) => element.type != 'Bank',
+                                      )
+                                      .toList(growable: true)
+                                      .map(
+                                        (mobileBank) => DropdownMenuItem(
+                                          child: Text(mobileBank.name),
+                                          value: mobileBank.id,
+                                        ),
+                                      )
+                                      .toList(growable: true),
+                                ],
+                                value: controller.selectedMobileBank,
+                                onChanged: (value) {
+                                  controller.selectedMobileBank = value;
+                                  controller.update();
+                                },
+                                validator: (value) {
+                                  if (value == null) {
+                                    return "Please select bank";
+                                  }
+                                  return null;
+                                },
+                              ),
+                              const Gap(16),
+
+                              // Transaction ID
+                              TextFormField(
+                                controller: controller
+                                    .mobileBankTransactionIDController,
+                                decoration: InputDecoration(
+                                  labelText: 'Transaction ID',
+                                  hintText: 'Enter Transaction ID',
+                                ),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter transaction id";
+                                  }
+                                  return null;
+                                },
+                              ),
+                            ],
+                          ).paddingSymmetric(horizontal: 20, vertical: 12),
+                        ),
+
+                        //Bank
+                        Visibility(
+                          visible:
+                              controller.selectedPaymentType.value?.id == 2,
+                          child: Column(
+                            children: [
+                              // Bank Accounts Dropdown
+                              DropdownButtonFormField2<int?>(
+                                hint: Text('Select Bank'),
+                                decoration: InputDecoration(
+                                  labelText: 'Bank Account',
+                                ),
+                                style: AcnooDropdownStyle.textStyle,
+                                iconStyleData: AcnooDropdownStyle.iconStyle,
+                                dropdownStyleData:
+                                    AcnooDropdownStyle.dropdownStyle,
+                                buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                                items: [
+                                  //First Item
+                                  AcnooDropdownStyle.firstItem<int?>(
+                                    title: 'Select Bank',
+                                    actionTitle: '+ Add New',
+                                    onTap: () async {
+                                      controller.selectedBank = null;
+                                      await Get.offNamed(
+                                        '/bank-accounts',
+                                      )?.then((value) => controller.update());
+                                    },
+                                  ),
+
+                                  // Bank List
+                                  ...controller.bankRepo.bankList
+                                      .where(
+                                        (element) => element.type == 'Bank',
+                                      )
+                                      .toList(growable: true)
+                                      .map(
+                                        (mobileBank) => DropdownMenuItem(
+                                          child: Text(mobileBank.name),
+                                          value: mobileBank.id,
+                                        ),
+                                      )
+                                      .toList(growable: true),
+                                ],
+                                value: controller.selectedBank,
+                                onChanged: (value) {
+                                  controller.selectedBank = value;
+                                  controller.update();
+                                },
+                                validator: (value) {
+                                  if (value == null) {
+                                    return "Please select bank";
+                                  }
+                                  return null;
+                                },
+                              ),
+                              const Gap(16),
+
+                              // Transaction ID
+                              TextFormField(
+                                controller:
+                                    controller.bankTransactionIDController,
+                                decoration: InputDecoration(
+                                  labelText: 'Transaction ID',
+                                  hintText: 'Enter Transaction ID',
+                                ),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter transaction id";
+                                  }
+                                  return null;
+                                },
+                              ),
+                            ],
+                          ).paddingSymmetric(horizontal: 20, vertical: 12),
                         ),
 
                         //Description & Image

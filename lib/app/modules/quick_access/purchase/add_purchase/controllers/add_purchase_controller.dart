@@ -17,6 +17,7 @@ import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -64,6 +65,7 @@ class AddPurchaseController extends GetxController {
   final productRepo = ProductRepoSingleton.instance;
   final purchaseRepo = PurchaseRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
+  final bankRepo = BanksRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
@@ -224,9 +226,13 @@ class AddPurchaseController extends GetxController {
   final TextEditingController descriptionController = TextEditingController();
   //------Cheque Payment Info------//
 
-  //------Mobile Banking Info------//
-  final TextEditingController transactionIDController = TextEditingController();
-  //------Mobile Banking Info------//
+  //------Bank & Mobile banking Payment Info------//
+  late final TextEditingController bankTransactionIDController =
+      TextEditingController();
+
+  late final TextEditingController mobileBankTransactionIDController =
+      TextEditingController();
+  //------Bank & Mobile banking Payment Info------//
 
   final TextEditingController dueDateController = TextEditingController();
   final TextEditingController installmentStartDate = TextEditingController();
@@ -284,6 +290,8 @@ class AddPurchaseController extends GetxController {
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
   Rx<Warehouse?> selectedWarehouse = Rx<Warehouse?>(null);
+  int? selectedBank;
+  int? selectedMobileBank;
 
   //if Received
   RxBool isReceived = false.obs;
