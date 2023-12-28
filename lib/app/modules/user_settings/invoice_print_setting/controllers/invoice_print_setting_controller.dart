@@ -3,6 +3,7 @@ import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.d
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../data/user_info/user_info_repo.dart';
 
 class InvoicePrintSettingController extends GetxController {
@@ -11,7 +12,7 @@ class InvoicePrintSettingController extends GetxController {
 //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Print Company Info': {
-      "Company Name ": true.obs,
+      "Company Name": true.obs,
       "Mobile number": true.obs,
       "Email": true.obs,
       "Address": true.obs,
@@ -26,6 +27,7 @@ class InvoicePrintSettingController extends GetxController {
       "Share": true.obs,
     },
   };
+
 
   //--------------API Repos--------------//
   final userInfo = UserInfoRepoSingleton.instance.userInfo;

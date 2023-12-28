@@ -1,7 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
+import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
@@ -43,7 +45,26 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                         fontSize: 16.spMax, fontWeight: FontWeight.w500),
                   ),
                   InkWell(
-                    onTap: () => Get.close(1),
+                    onTap: () {
+                      var data = settings.InvoicePrintModel(
+                          action: settings.Action(
+                            print: controller.drawerSettings['Action']!['Print']!.value,
+                            share: controller.drawerSettings['Action']!['Pos Print']!.value,
+                            posPrint: controller.drawerSettings['Action']!['Share']!.value,
+                          ),
+                          printCompanyInfo: settings.PrintCompanyInfo(
+                            companyName: controller.drawerSettings['Print Company Info']!['Company Name']!.value,
+                            mobilenumber: controller.drawerSettings['Print Company Info']!['Mobile number']!.value,
+                            address: controller.drawerSettings['Print Company Info']!['Email']!.value,
+                            email: controller.drawerSettings['Print Company Info']!['Address']!.value,
+                          ),
+                          printTaxes: settings.PrintTaxes(
+                            totalItemQuantity: controller.drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+                            vatgst: controller.drawerSettings['Print Taxes']!['VAT/GST']!.value,
+                          ));
+                      print(jsonEncode(data.toJson()));
+                      Get.close(1);
+                    },
                     child: Icon(Icons.close),
                   ),
                 ],

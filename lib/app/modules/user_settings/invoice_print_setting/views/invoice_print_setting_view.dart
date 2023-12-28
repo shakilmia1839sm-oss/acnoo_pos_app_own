@@ -185,7 +185,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                       Visibility(
                         visible: controller
                             .drawerSettings['Print Company Info']![
-                                'Company Name ']!
+                                'Company Name']!
                             .value,
                         child: Text(
                           controller.userInfo?.business?.name ??
