@@ -181,6 +181,10 @@ class AcnooUtils {
       throw ArgumentError("Decimal places cannot be negative");
     }
 
+    if (inputNumber <= 0) {
+      return "0";
+    }
+
     String pattern = "###,###";
     if (decimalPlaces > 0) {
       pattern += "." + "0" * decimalPlaces;
