@@ -440,10 +440,13 @@ class AddSalesView extends StatelessWidget {
                                                     title:
                                                         'Showing Saved Parties',
                                                     subTitle: 'Add New',
-                                                    onTap: () {
-                                                      // FocusScope.of(context)
-                                                      //     .unfocus();
-                                                      print('object');
+                                                    onTap: () async {
+                                                      FocusScope.of(context)
+                                                          .unfocus();
+                                                      await Get.toNamed(
+                                                        '/parties-list',
+                                                      )?.then((value) =>
+                                                          controller.update());
                                                     },
                                                   ),
 
@@ -2083,15 +2086,75 @@ class AddSalesView extends StatelessWidget {
                           //Bank
                           Visibility(
                             visible: controller.selectedPaymentType == 2,
-                            child: Padding(
-                              padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
-                              child: TextFormField(
-                                decoration: InputDecoration(
-                                  labelText: 'Bank Name',
-                                  hintText: 'Enter Bank Name',
+                            child: Column(
+                              children: [
+                                // Bank Accounts Dropdown
+                                DropdownButtonFormField2<int?>(
+                                  hint: Text('Select Bank'),
+                                  decoration: InputDecoration(
+                                    labelText: 'Bank Account',
+                                  ),
+                                  style: AcnooDropdownStyle.textStyle,
+                                  iconStyleData: AcnooDropdownStyle.iconStyle,
+                                  dropdownStyleData:
+                                      AcnooDropdownStyle.dropdownStyle,
+                                  buttonStyleData:
+                                      AcnooDropdownStyle.buttonStyle,
+                                  items: [
+                                    //First Item
+                                    AcnooDropdownStyle.firstItem<int?>(
+                                      title: 'Select Bank',
+                                      actionTitle: '+ Add New',
+                                      onTap: () async {
+                                        controller.selectedBank = null;
+                                        await Get.offNamed(
+                                          '/bank-accounts',
+                                        )?.then((value) => controller.update());
+                                      },
+                                    ),
+
+                                    //Bank List
+                                    ...List.generate(
+                                      controller.bankRepo.bankList.length,
+                                      (index) => DropdownMenuItem<int?>(
+                                        child: Text(controller
+                                            .bankRepo.bankList[index].name),
+                                        value: controller
+                                            .bankRepo.bankList[index].id,
+                                      ),
+                                    )
+                                  ],
+                                  value: controller.selectedBank,
+                                  onChanged: (value) {
+                                    controller.selectedBank = value;
+                                    controller.update();
+                                  },
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Please select bank";
+                                    }
+                                    return null;
+                                  },
                                 ),
-                              ),
-                            ),
+                                const Gap(16),
+
+                                // Transaction ID
+                                TextFormField(
+                                  controller:
+                                      controller.transactionIDController,
+                                  decoration: InputDecoration(
+                                    labelText: 'Transaction ID',
+                                    hintText: 'Enter Transaction ID',
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please enter transaction id";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ).paddingSymmetric(horizontal: 20, vertical: 12),
                           ),
 
                           //Cheque

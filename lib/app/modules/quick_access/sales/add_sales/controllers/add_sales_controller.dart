@@ -1,4 +1,3 @@
-// import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,6 +7,8 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
+import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
+
 import '../../sales_list/controllers/sales_list_controller.dart';
 
 import '../../../../../widgets/constants.dart';
@@ -38,6 +39,7 @@ class AddSalesController extends GetxController {
   final installmentDaysRepo = InstallmentDaysRepoSingleton.instance;
   final installmentTypeRepo = InstallmentTypeRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
+  final bankRepo = BanksRepoSingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
@@ -48,11 +50,12 @@ class AddSalesController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
-    bool complete = await partiesRepo.getPartiesList() &&
-        await installmentDaysRepo.getInstallmentDays() &&
+    getCustomerList();
+    bool complete = await installmentDaysRepo.getInstallmentDays() &&
         await paymentTypeRepo.getPaymentTypes() &&
         await installmentTypeRepo.getInstallmentType();
     complete ? isLoading(false) : isLoading(true);
+    await bankRepo.getBankList();
   }
   //--------Get API Data---------//
 
@@ -117,8 +120,7 @@ class AddSalesController extends GetxController {
         receivedAmountController.text =
             (editSaleValue?.paidAmount ?? 0).toString();
         dueAmount = editSaleValue?.dueAmount ?? 0;
-        isReceived(
-            editSaleValue?.paidAmount == editSaleValue?.payableDueAmount);
+        isReceived(editSaleValue?.grandTotal == editSaleValue?.paidAmount);
 
         //Retrive Added Items
         for (var sale in editSaleValue!.saleDetails!) {
@@ -204,6 +206,13 @@ class AddSalesController extends GetxController {
               }
               break;
             }
+
+          // Bank & Mobile Banking Sale
+          case 2:
+            {
+              selectedBank = editSaleValue?.bankId;
+              transactionIDController.text = editSaleValue?.transactionid ?? '';
+            }
         }
       }
     }
@@ -214,55 +223,58 @@ class AddSalesController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   //------Basic Info------//
-  final TextEditingController invoiceNoController = TextEditingController();
-  final TextEditingController dateController = TextEditingController();
-  final TextEditingController timeController = TextEditingController();
-  final TextEditingController partyListController = TextEditingController();
-  final TextEditingController buyerNameController = TextEditingController();
-  final TextEditingController buyerPhoneController = TextEditingController();
+  late final TextEditingController invoiceNoController =
+      TextEditingController();
+  late final TextEditingController dateController = TextEditingController();
+  late final TextEditingController timeController = TextEditingController();
+  late final TextEditingController partyListController =
+      TextEditingController();
+  late final TextEditingController buyerNameController =
+      TextEditingController();
+  late final TextEditingController buyerPhoneController =
+      TextEditingController();
   //------Basic Info------//
 
   //------Sale Amounts------//
-  final TextEditingController discountInPercentController =
+  late final TextEditingController discountInPercentController =
       TextEditingController();
-  final TextEditingController discountInCashController =
+  late final TextEditingController discountInCashController =
       TextEditingController();
 
-  final TextEditingController vatInPercentController = TextEditingController();
-  final TextEditingController vatInCashController = TextEditingController();
+  late final TextEditingController vatInPercentController =
+      TextEditingController();
+  late final TextEditingController vatInCashController =
+      TextEditingController();
 
-  final TextEditingController receivedAmountController =
+  late final TextEditingController receivedAmountController =
       TextEditingController();
   //------Sale Amounts------//
 
-  //------Bank Payment Info------//
-  //TODO:Fix Bank Payment after api upgrade
-  final TextEditingController bankNameController = TextEditingController();
-  final TextEditingController bankAccountNumberController =
+  //------Bank & Mobile banking Payment Info------//
+  late final TextEditingController transactionIDController =
       TextEditingController();
-  //------Bank Payment Info------//
+  //------Bank & Mobile banking Payment Info------//
 
   //------Cheque Payment Info------//
-  final TextEditingController chequeNumberController = TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
+  late final TextEditingController chequeNumberController =
+      TextEditingController();
+  late final TextEditingController descriptionController =
+      TextEditingController();
   //------Cheque Payment Info------//
-
-  //------Mobile Banking Info------//
-  final TextEditingController transactionIDController = TextEditingController();
-  //------Mobile Banking Info------//
 
   //------Loan Payment Info------//
-  final TextEditingController interestInPercentController =
+  late final TextEditingController interestInPercentController =
       TextEditingController();
-  final TextEditingController interestInCashController =
-      TextEditingController();
-
-  final TextEditingController numberOfInstallmentController =
-      TextEditingController();
-  final TextEditingController installmentAmountController =
+  late final TextEditingController interestInCashController =
       TextEditingController();
 
-  final TextEditingController installmentStartDate = TextEditingController();
+  late final TextEditingController numberOfInstallmentController =
+      TextEditingController();
+  late final TextEditingController installmentAmountController =
+      TextEditingController();
+
+  late final TextEditingController installmentStartDate =
+      TextEditingController();
   //------Loan Payment Info------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
@@ -343,6 +355,7 @@ class AddSalesController extends GetxController {
   RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
   int? selectedWarehouse;
   int? selectedPaymentType;
+  int? selectedBank;
 
   int? selectedinstallmentType;
 
@@ -762,6 +775,10 @@ class AddSalesController extends GetxController {
           dueInstallmentDate: _formatedDate,
           daysID: _daysID,
 
+          // Bank & Mobile Banking
+          bankID: selectedBank,
+          transactionID: transactionIDController.text,
+
           note: descriptionController.text,
           image: image.value,
         );
@@ -921,16 +938,19 @@ class AddSalesController extends GetxController {
           dueInstallmentDate: _formatedDate,
           daysID: _daysID,
 
+          bankID: selectedBank,
+          transactionID: transactionIDController.text,
+
           note: descriptionController.text,
           image: image.value,
         );
 
         if (result != null) {
           if (result["statusCode"] != 200) {
+            print(result["message"]);
             showScaffoldToast(
-              context: Get.context!,
-              message: result["message"],
-            );
+                context: Get.context!, message: '' // result["message"],
+                );
           } else {
             salesRepo.items.clear();
             salesRepo.updateSalesList();
@@ -958,6 +978,7 @@ class AddSalesController extends GetxController {
       loadingWidget: loadingWidget,
     );
   }
+  //--------Edit Sales Function--------//
 
   @override
   void onInit() async {
@@ -979,13 +1000,11 @@ class AddSalesController extends GetxController {
     await getAPIData().then((value) {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
-      customerList(partiesRepo.partiesList);
       var invoiceNumber = salesRepo.saleList.isNotEmpty
           ? (salesRepo.saleList.first.invoice ?? '')
           : "";
 
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
-      print(invoiceNumber);
       update();
     });
 
