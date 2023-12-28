@@ -116,7 +116,7 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${purchasePrice.toStringAsFixed(2)}',
+                      '\$${AcnooUtils.numberFormatter(inputNumber: purchasePrice)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -137,8 +137,9 @@ class ProductCard extends StatelessWidget {
                     ),
                     Text.rich(
                       TextSpan(
-                        text:
-                            '\$${(discountPrice ?? salesPrice).toStringAsFixed(2)}  ',
+                        text: '\$${(AcnooUtils.numberFormatter(
+                          inputNumber: discountPrice ?? salesPrice,
+                        ))} ',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -171,7 +172,10 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      stockQty <= 0 ? "0" : '$stockQty',
+                      AcnooUtils.numberFormatter(
+                        inputNumber: stockQty,
+                        decimalPlaces: 0,
+                      ),
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
