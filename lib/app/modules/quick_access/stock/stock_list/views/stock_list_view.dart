@@ -144,8 +144,6 @@ class StockListView extends StatelessWidget {
                                 .toList(),
                             onChanged: (value) {
                               controller.handleCurrentList(value);
-                              controller.handleOverviewCalculation(
-                                  controller.showableList);
                               controller.selectedFilterByCategory(value);
                               controller.update();
                             },
@@ -335,9 +333,11 @@ class StockListView extends StatelessWidget {
                                 ? true
                                 : controller.showableList[index].name!
                                     .toLowerCase()
+                                    .trim()
                                     .contains(
                                       controller.searchController.text
-                                          .toLowerCase(),
+                                          .toLowerCase()
+                                          .trim(),
                                     ),
                           );
                           final productInfo = controller.showableList[index];
@@ -368,8 +368,10 @@ class StockListView extends StatelessWidget {
                                       arguments: {
                                         "productID": productInfo.id,
                                       })?.then((value) {
-                                    controller.handleCurrentList(controller
-                                        .selectedFilterByCategory.value);
+                                    controller.handleCurrentList(
+                                      controller.selectedFilterByCategory.value,
+                                    );
+
                                     controller.update();
                                   }),
                                 ),
@@ -526,7 +528,7 @@ class StockCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '$stockQty',
+                      '${AcnooUtils.numberFormatter(inputNumber: stockQty, decimalPlaces: 0)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,

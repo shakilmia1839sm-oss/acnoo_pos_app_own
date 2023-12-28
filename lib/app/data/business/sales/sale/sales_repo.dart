@@ -171,9 +171,12 @@ class _SalesRepository {
     num? installmentAmount,
     List<daysModel.Day>? daysID,
 
-    //Bank Payment
-    //TODO: Add Bank Info Later
+    //Bank & Mobile Banking Payment
+    int? bankID,
+    String? transactionID,
 
+    //Cheque Payment
+    String? chequeNo,
     File? image,
     String? note,
   }) async {
@@ -234,10 +237,11 @@ class _SalesRepository {
       "due_installment_date": "${dueInstallmentDate}",
       // "due_payment_status": 1, //1=duepayment,2=emi
 
-      // "bank_id": 1,
-      // "transactionid": "jlk5445",
+      "bank_id": bankID,
+      "transactionid": transactionID,
       //"payment_account_card":"56564654",
 
+      // TODO: Add Cheque Payment Here
       "note": note,
       "image": imageBase64
     };
@@ -300,8 +304,10 @@ class _SalesRepository {
     List<daysModel.Day>? daysID,
 
     //Bank Payment
-    //TODO: Add Bank Info Later
+    int? bankID,
+    String? transactionID,
 
+    //
     File? image,
     String? note,
   }) async {
@@ -362,18 +368,18 @@ class _SalesRepository {
       "due_installment_date": "${dueInstallmentDate}",
       // "due_payment_status": 1, //1=duepayment,2=emi
 
-      // "bank_id": 1,
-      // "transactionid": "jlk5445",
+      "bank_id": bankID,
+      "transactionid": transactionID,
       //"payment_account_card":"56564654",
 
+      // TODO: Add Cheque Payment Here
       "note": note,
       "image": imageBase64
     };
 
-    log(jsonEncode(newSale));
     try {
       dio.Response response = await dioClient.put(
-        _apiConf.baseUrl + _apiConf.sale + "/$saleID",
+        _apiConf.baseUrl + _apiConf.sale + '/$saleID',
         options: dio.Options(
           headers: {
             "Authorization": "Bearer $token",
@@ -382,7 +388,6 @@ class _SalesRepository {
         ),
         data: newSale,
       );
-      print(response.data);
       return {
         "statusCode": response.statusCode,
         "message": response.data,
@@ -390,7 +395,7 @@ class _SalesRepository {
     } on dio.DioException catch (e) {
       print(e.response?.data);
       return {
-        "statusCode": e.response?.statusCode,
+        "statusCode": -1,
         "message": e.response?.data,
       };
     }

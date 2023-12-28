@@ -29,6 +29,7 @@ class StockListController extends GetxController {
         }
       }
     }
+    handleOverviewCalculation(showableList);
   }
 
   //-------Get Product List From Repo------//

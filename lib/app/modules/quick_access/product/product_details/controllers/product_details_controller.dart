@@ -28,8 +28,10 @@ class ProductDetailsController extends GetxController {
       // "Colors": "Black, White, Red",
       "Unit": product.unit?.name,
       "Purchase Price": "\$${product.purchasePrice}",
-      "Sales Price": "\$${product.salePrice}",
-      "In Stock": "${product.quantity}",
+      "Retail Price": "\$${product.salePrice}",
+      "Wholesale Price": "\$${product.wholesalePrice}",
+      "Dealer Price": "\$${product.dealerPrice}",
+      "Stock Qty": "${product.quantity}",
       "Free Qty": "${product.freeQuantity}",
       "Stock value": "\$${stockValue}",
     };
