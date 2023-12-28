@@ -141,7 +141,8 @@ class DueListView extends StatelessWidget {
                         ),
                         Text(
                           AcnooUtils.numberFormatter(
-                              inputNumber: controller.totalDueAmount),
+                            inputNumber: controller.totalDueAmount,
+                          ),
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             color: AcnooAppColors.k05,
                             fontSize: 16.spMax,

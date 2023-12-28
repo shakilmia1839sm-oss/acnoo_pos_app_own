@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -33,7 +32,7 @@ class DueListController extends GetxController
   late TabController tabController;
 
   List<String> partyRoles = <String>[
-    "All Due",
+    "All",
     "Retailer",
     // "Supplier",
     "Dealer",
@@ -53,7 +52,7 @@ class DueListController extends GetxController
 
     if (dueListRepo.dueListModel?.data != null) {
       groupedDueList.putIfAbsent(
-          'All Due', () => dueListRepo.dueListModel?.data ?? <DueData>[]);
+          'All', () => dueListRepo.dueListModel?.data ?? <DueData>[]);
       for (var _dueData in dueListRepo.dueListModel!.data!) {
         String partyRole = switch (_dueData.party?.partyType) {
           "1" => "Supplier",
