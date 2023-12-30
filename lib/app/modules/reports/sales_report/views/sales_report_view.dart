@@ -9,16 +9,19 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:loadmore/loadmore.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/empty_view.dart';
+import '../../../../widgets/generate_excel_report.dart';
 import '../../../../widgets/helper_widgets/loadmore_delegate.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_report_controller.dart';
 
 class SalesReportView extends StatelessWidget {
   const SalesReportView({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SalesReportController>(
@@ -32,6 +35,11 @@ class SalesReportView extends StatelessWidget {
               child: Row(
                 children: [
                   InkWell(
+                    onTap: () async {
+                     var data = await GenerateExcelReport().generateSellReport(controller.salesList.value);
+                     await Share.shareXFiles([XFile(data)],
+                         text: 'Sale Report');
+                    },
                     child: Container(
                       height: 30.h,
                       width: 30.h,
@@ -370,6 +378,7 @@ class AcnooTopbarFilter extends StatefulWidget {
     super.key,
     this.onSelectDate,
   });
+
   final void Function(String fromDate, String toDate)? onSelectDate;
 
   @override
