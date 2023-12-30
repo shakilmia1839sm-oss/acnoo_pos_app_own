@@ -1,36 +1,37 @@
+import 'dart:convert';
+
 class DueListModel {
   bool? success;
   Message? message;
   List<DueData>? data;
 
-  DueListModel({this.success, this.message, this.data});
+  DueListModel({
+    this.success,
+    this.message,
+    this.data,
+  });
 
-  DueListModel.fromJson(Map<String, dynamic> json) {
-    if (json["success"] is bool) {
-      success = json["success"];
-    }
-    if (json["message"] is Map) {
-      message =
-          json["message"] == null ? null : Message.fromJson(json["message"]);
-    }
-    if (json["data"] is List) {
-      data = json["data"] == null
-          ? null
-          : (json["data"] as List).map((e) => DueData.fromJson(e)).toList();
-    }
-  }
+  factory DueListModel.fromRawJson(String str) =>
+      DueListModel.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["success"] = success;
-    if (message != null) {
-      _data["message"] = message?.toJson();
-    }
-    if (data != null) {
-      _data["data"] = data?.map((e) => e.toJson()).toList();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory DueListModel.fromJson(Map<String, dynamic> json) => DueListModel(
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null
+            ? []
+            : List<DueData>.from(json["data"]!.map((x) => DueData.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message?.toJson(),
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
 class DueData {
@@ -40,413 +41,467 @@ class DueData {
   int? partyId;
   int? warehouseId;
   String? invoice;
-  int? totalAmount;
-  int? discountPercent;
-  int? discount;
-  int? vatPercent;
-  int? vatAmount;
-  int? grandTotal;
-  int? paidAmount;
-  double? dueAmount;
-  int? interestRate;
-  int? interestAmount;
-  double? payableDueAmount;
-  double? dueInstallmentAmount;
+  num? totalAmount;
+  num? discountPercent;
+  num? discount;
+  num? vatPercent;
+  num? vatAmount;
+  num? grandTotal;
+  num? paidAmount;
+  num? dueAmount;
+  num? interestRate;
+  num? interestAmount;
+  num? payableDueAmount;
+  num? dueInstallmentAmount;
   int? paymentTypeId;
-  dynamic bankId;
-  dynamic transactionid;
-  String? saleDate;
-  dynamic dueInstallmentDate;
+  int? bankId;
+  String? transactionid;
+  DateTime? saleDate;
+  DateTime? dueInstallmentDate;
   int? numInstallment;
-  int? installmentAmount;
-  dynamic installmentTypeId;
-  List<dynamic>? daysId;
-  dynamic note;
-  dynamic image;
+  num? installmentAmount;
+  int? installmentTypeId;
+  List<String>? daysId;
+  String? note;
+  String? image;
   String? saleStatus;
   String? creditCash;
   String? paidStatus;
-  int? reward;
+  num? reward;
   int? status;
-  String? createdAt;
-  String? updatedAt;
-  dynamic deletedAt;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
   int? laravelThroughKey;
-  int? totalPaid;
   Party? party;
+  List<DueCollect>? dueCollects;
 
-  DueData(
-      {this.id,
-      this.businessId,
-      this.userId,
-      this.partyId,
-      this.warehouseId,
-      this.invoice,
-      this.totalAmount,
-      this.discountPercent,
-      this.discount,
-      this.vatPercent,
-      this.vatAmount,
-      this.grandTotal,
-      this.paidAmount,
-      this.dueAmount,
-      this.interestRate,
-      this.interestAmount,
-      this.payableDueAmount,
-      this.dueInstallmentAmount,
-      this.paymentTypeId,
-      this.bankId,
-      this.transactionid,
-      this.saleDate,
-      this.dueInstallmentDate,
-      this.numInstallment,
-      this.installmentAmount,
-      this.installmentTypeId,
-      this.daysId,
-      this.note,
-      this.image,
-      this.saleStatus,
-      this.creditCash,
-      this.paidStatus,
-      this.reward,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.laravelThroughKey,
-      this.totalPaid,
-      this.party});
+  DueData({
+    this.id,
+    this.businessId,
+    this.userId,
+    this.partyId,
+    this.warehouseId,
+    this.invoice,
+    this.totalAmount,
+    this.discountPercent,
+    this.discount,
+    this.vatPercent,
+    this.vatAmount,
+    this.grandTotal,
+    this.paidAmount,
+    this.dueAmount,
+    this.interestRate,
+    this.interestAmount,
+    this.payableDueAmount,
+    this.dueInstallmentAmount,
+    this.paymentTypeId,
+    this.bankId,
+    this.transactionid,
+    this.saleDate,
+    this.dueInstallmentDate,
+    this.numInstallment,
+    this.installmentAmount,
+    this.installmentTypeId,
+    this.daysId,
+    this.note,
+    this.image,
+    this.saleStatus,
+    this.creditCash,
+    this.paidStatus,
+    this.reward,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.laravelThroughKey,
+    this.party,
+    this.dueCollects,
+  });
 
-  DueData.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["business_id"] is num) {
-      businessId = (json["business_id"] as num).toInt();
-    }
-    if (json["user_id"] is num) {
-      userId = (json["user_id"] as num).toInt();
-    }
-    if (json["party_id"] is num) {
-      partyId = (json["party_id"] as num).toInt();
-    }
-    if (json["warehouse_id"] is num) {
-      warehouseId = (json["warehouse_id"] as num).toInt();
-    }
-    if (json["invoice"] is String) {
-      invoice = json["invoice"];
-    }
-    if (json["total_amount"] is num) {
-      totalAmount = (json["total_amount"] as num).toInt();
-    }
-    if (json["discount_percent"] is num) {
-      discountPercent = (json["discount_percent"] as num).toInt();
-    }
-    if (json["discount"] is num) {
-      discount = (json["discount"] as num).toInt();
-    }
-    if (json["vat_percent"] is num) {
-      vatPercent = (json["vat_percent"] as num).toInt();
-    }
-    if (json["vat_amount"] is num) {
-      vatAmount = (json["vat_amount"] as num).toInt();
-    }
-    if (json["grand_total"] is num) {
-      grandTotal = (json["grand_total"] as num).toInt();
-    }
-    if (json["paid_amount"] is num) {
-      paidAmount = (json["paid_amount"] as num).toInt();
-    }
-    if (json["due_amount"] is num) {
-      dueAmount = (json["due_amount"] as num).toDouble();
-    }
-    if (json["interest_rate"] is num) {
-      interestRate = (json["interest_rate"] as num).toInt();
-    }
-    if (json["interest_amount"] is num) {
-      interestAmount = (json["interest_amount"] as num).toInt();
-    }
-    if (json["payable_due_amount"] is num) {
-      payableDueAmount = (json["payable_due_amount"] as num).toDouble();
-    }
-    if (json["due_installment_amount"] is num) {
-      dueInstallmentAmount = (json["due_installment_amount"] as num).toDouble();
-    }
-    if (json["payment_type_id"] is num) {
-      paymentTypeId = (json["payment_type_id"] as num).toInt();
-    }
-    bankId = json["bank_id"];
-    transactionid = json["transactionid"];
-    if (json["sale_date"] is String) {
-      saleDate = json["sale_date"];
-    }
-    dueInstallmentDate = json["due_installment_date"];
-    if (json["num_installment"] is num) {
-      numInstallment = (json["num_installment"] as num).toInt();
-    }
-    if (json["installment_amount"] is num) {
-      installmentAmount = (json["installment_amount"] as num).toInt();
-    }
-    installmentTypeId = json["installment_type_id"];
-    if (json["days_id"] is List) {
-      daysId = json["days_id"] ?? [];
-    }
-    note = json["note"];
-    image = json["image"];
-    if (json["sale_status"] is String) {
-      saleStatus = json["sale_status"];
-    }
-    if (json["credit_cash"] is String) {
-      creditCash = json["credit_cash"];
-    }
-    if (json["paid_status"] is String) {
-      paidStatus = json["paid_status"];
-    }
-    if (json["reward"] is num) {
-      reward = (json["reward"] as num).toInt();
-    }
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    deletedAt = json["deleted_at"];
-    if (json["laravel_through_key"] is num) {
-      laravelThroughKey = (json["laravel_through_key"] as num).toInt();
-    }
-    if (json["total-paid"] is num) {
-      totalPaid = (json["total-paid"] as num).toInt();
-    }
-    if (json["party"] is Map) {
-      party = json["party"] == null ? null : Party.fromJson(json["party"]);
-    }
-  }
+  factory DueData.fromRawJson(String str) => DueData.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["business_id"] = businessId;
-    _data["user_id"] = userId;
-    _data["party_id"] = partyId;
-    _data["warehouse_id"] = warehouseId;
-    _data["invoice"] = invoice;
-    _data["total_amount"] = totalAmount;
-    _data["discount_percent"] = discountPercent;
-    _data["discount"] = discount;
-    _data["vat_percent"] = vatPercent;
-    _data["vat_amount"] = vatAmount;
-    _data["grand_total"] = grandTotal;
-    _data["paid_amount"] = paidAmount;
-    _data["due_amount"] = dueAmount;
-    _data["interest_rate"] = interestRate;
-    _data["interest_amount"] = interestAmount;
-    _data["payable_due_amount"] = payableDueAmount;
-    _data["due_installment_amount"] = dueInstallmentAmount;
-    _data["payment_type_id"] = paymentTypeId;
-    _data["bank_id"] = bankId;
-    _data["transactionid"] = transactionid;
-    _data["sale_date"] = saleDate;
-    _data["due_installment_date"] = dueInstallmentDate;
-    _data["num_installment"] = numInstallment;
-    _data["installment_amount"] = installmentAmount;
-    _data["installment_type_id"] = installmentTypeId;
-    if (daysId != null) {
-      _data["days_id"] = daysId;
-    }
-    _data["note"] = note;
-    _data["image"] = image;
-    _data["sale_status"] = saleStatus;
-    _data["credit_cash"] = creditCash;
-    _data["paid_status"] = paidStatus;
-    _data["reward"] = reward;
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["deleted_at"] = deletedAt;
-    _data["laravel_through_key"] = laravelThroughKey;
-    _data["total-paid"] = totalPaid;
-    if (party != null) {
-      _data["party"] = party?.toJson();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory DueData.fromJson(Map<String, dynamic> json) => DueData(
+        id: json["id"],
+        businessId: json["business_id"],
+        userId: json["user_id"],
+        partyId: json["party_id"],
+        warehouseId: json["warehouse_id"],
+        invoice: json["invoice"],
+        totalAmount: json["total_amount"],
+        discountPercent: json["discount_percent"],
+        discount: json["discount"]?.toDouble(),
+        vatPercent: json["vat_percent"],
+        vatAmount: json["vat_amount"]?.toDouble(),
+        grandTotal: json["grand_total"]?.toDouble(),
+        paidAmount: json["paid_amount"],
+        dueAmount: json["due_amount"]?.toDouble(),
+        interestRate: json["interest_rate"],
+        interestAmount: json["interest_amount"],
+        payableDueAmount: json["payable_due_amount"]?.toDouble(),
+        dueInstallmentAmount: json["due_installment_amount"]?.toDouble(),
+        paymentTypeId: json["payment_type_id"],
+        bankId: json["bank_id"],
+        transactionid: json["transactionid"],
+        saleDate: json["sale_date"] == null
+            ? null
+            : DateTime.parse(json["sale_date"]),
+        dueInstallmentDate: json["due_installment_date"] == null
+            ? null
+            : DateTime.parse(json["due_installment_date"]),
+        numInstallment: json["num_installment"],
+        installmentAmount: json["installment_amount"],
+        installmentTypeId: json["installment_type_id"],
+        daysId: json["days_id"] == null
+            ? []
+            : List<String>.from(json["days_id"]!.map((x) => x)),
+        note: json["note"],
+        image: json["image"],
+        saleStatus: json["sale_status"],
+        creditCash: json["credit_cash"],
+        paidStatus: json["paid_status"],
+        reward: json["reward"],
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+        laravelThroughKey: json["laravel_through_key"],
+        party: json["party"] == null ? null : Party.fromJson(json["party"]),
+        dueCollects: json["due_collects"] == null
+            ? []
+            : List<DueCollect>.from(
+                json["due_collects"]!.map((x) => DueCollect.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "user_id": userId,
+        "party_id": partyId,
+        "warehouse_id": warehouseId,
+        "invoice": invoice,
+        "total_amount": totalAmount,
+        "discount_percent": discountPercent,
+        "discount": discount,
+        "vat_percent": vatPercent,
+        "vat_amount": vatAmount,
+        "grand_total": grandTotal,
+        "paid_amount": paidAmount,
+        "due_amount": dueAmount,
+        "interest_rate": interestRate,
+        "interest_amount": interestAmount,
+        "payable_due_amount": payableDueAmount,
+        "due_installment_amount": dueInstallmentAmount,
+        "payment_type_id": paymentTypeId,
+        "bank_id": bankId,
+        "transactionid": transactionid,
+        "sale_date": saleDate?.toIso8601String(),
+        "due_installment_date": dueInstallmentDate?.toIso8601String(),
+        "num_installment": numInstallment,
+        "installment_amount": installmentAmount,
+        "installment_type_id": installmentTypeId,
+        "days_id":
+            daysId == null ? [] : List<dynamic>.from(daysId!.map((x) => x)),
+        "note": note,
+        "image": image,
+        "sale_status": saleStatus,
+        "credit_cash": creditCash,
+        "paid_status": paidStatus,
+        "reward": reward,
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+        "laravel_through_key": laravelThroughKey,
+        "party": party?.toJson(),
+        "due_collects": dueCollects == null
+            ? []
+            : List<dynamic>.from(dueCollects!.map((x) => x.toJson())),
+      };
+}
+
+class DueCollect {
+  int? id;
+  int? saleId;
+  int? userId;
+  String? invoice;
+  int? paymentTypeId;
+  num? amount;
+  DateTime? collectDate;
+  String? note;
+  int? bankId;
+  String? transactionid;
+  String? image;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
+
+  DueCollect({
+    this.id,
+    this.saleId,
+    this.userId,
+    this.invoice,
+    this.paymentTypeId,
+    this.amount,
+    this.collectDate,
+    this.note,
+    this.bankId,
+    this.transactionid,
+    this.image,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+  });
+
+  factory DueCollect.fromRawJson(String str) =>
+      DueCollect.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory DueCollect.fromJson(Map<String, dynamic> json) => DueCollect(
+        id: json["id"],
+        saleId: json["sale_id"],
+        userId: json["user_id"],
+        invoice: json["invoice"],
+        paymentTypeId: json["payment_type_id"],
+        amount: json["amount"],
+        collectDate: json["collect_date"] == null
+            ? null
+            : DateTime.parse(json["collect_date"]),
+        note: json["note"],
+        bankId: json["bank_id"],
+        transactionid: json["transactionid"],
+        image: json["image"],
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "sale_id": saleId,
+        "user_id": userId,
+        "invoice": invoice,
+        "payment_type_id": paymentTypeId,
+        "amount": amount,
+        "collect_date": collectDate?.toIso8601String(),
+        "note": note,
+        "bank_id": bankId,
+        "transactionid": transactionid,
+        "image": image,
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+      };
 }
 
 class Party {
   int? id;
   int? businessId;
   String? name;
-  dynamic email;
+  String? email;
   String? phone;
   String? partyType;
-  dynamic address;
-  int? balance;
-  int? creditLimit;
+  String? address;
+  num? balance;
+  num? creditLimit;
   BalanceInfo? balanceInfo;
-  String? date;
-  dynamic image;
+  DateTime? date;
+  String? image;
   String? nidPassportImage;
-  dynamic reference;
+  List<Reference>? reference;
   int? status;
-  String? createdAt;
-  String? updatedAt;
-  int? totalAmount;
-  int? totalPaid;
-  int? totalDue;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  num? totalAmount;
+  num? totalPaid;
+  num? totalDue;
 
-  Party(
-      {this.id,
-      this.businessId,
-      this.name,
-      this.email,
-      this.phone,
-      this.partyType,
-      this.address,
-      this.balance,
-      this.creditLimit,
-      this.balanceInfo,
-      this.date,
-      this.image,
-      this.nidPassportImage,
-      this.reference,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.totalAmount,
-      this.totalPaid,
-      this.totalDue});
+  Party({
+    this.id,
+    this.businessId,
+    this.name,
+    this.email,
+    this.phone,
+    this.partyType,
+    this.address,
+    this.balance,
+    this.creditLimit,
+    this.balanceInfo,
+    this.date,
+    this.image,
+    this.nidPassportImage,
+    this.reference,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.totalAmount,
+    this.totalPaid,
+    this.totalDue,
+  });
 
-  Party.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["business_id"] is num) {
-      businessId = (json["business_id"] as num).toInt();
-    }
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    email = json["email"];
-    if (json["phone"] is String) {
-      phone = json["phone"];
-    }
-    if (json["party_type"] is String) {
-      partyType = json["party_type"];
-    }
-    address = json["address"];
-    if (json["balance"] is num) {
-      balance = (json["balance"] as num).toInt();
-    }
-    if (json["credit_limit"] is num) {
-      creditLimit = (json["credit_limit"] as num).toInt();
-    }
-    if (json["balance_info"] is Map) {
-      balanceInfo = json["balance_info"] == null
-          ? null
-          : BalanceInfo.fromJson(json["balance_info"]);
-    }
-    if (json["date"] is String) {
-      date = json["date"];
-    }
-    image = json["image"];
-    if (json["nid_passport_image"] is String) {
-      nidPassportImage = json["nid_passport_image"];
-    }
-    reference = json["reference"];
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    if (json["total-amount"] is num) {
-      totalAmount = (json["total-amount"] as num).toInt();
-    }
-    if (json["total-paid"] is num) {
-      totalPaid = (json["total-paid"] as num).toInt();
-    }
-    if (json["total-due"] is num) {
-      totalDue = (json["total-due"] as num).toInt();
-    }
-  }
+  factory Party.fromRawJson(String str) => Party.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["business_id"] = businessId;
-    _data["name"] = name;
-    _data["email"] = email;
-    _data["phone"] = phone;
-    _data["party_type"] = partyType;
-    _data["address"] = address;
-    _data["balance"] = balance;
-    _data["credit_limit"] = creditLimit;
-    if (balanceInfo != null) {
-      _data["balance_info"] = balanceInfo?.toJson();
-    }
-    _data["date"] = date;
-    _data["image"] = image;
-    _data["nid_passport_image"] = nidPassportImage;
-    _data["reference"] = reference;
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["total-amount"] = totalAmount;
-    _data["total-paid"] = totalPaid;
-    _data["total-due"] = totalDue;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Party.fromJson(Map<String, dynamic> json) => Party(
+        id: json["id"],
+        businessId: json["business_id"],
+        name: json["name"],
+        email: json["email"],
+        phone: json["phone"],
+        partyType: json["party_type"],
+        address: json["address"],
+        balance: json["balance"],
+        creditLimit: json["credit_limit"],
+        balanceInfo: json["balance_info"] == null
+            ? null
+            : BalanceInfo.fromJson(json["balance_info"]),
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        image: json["image"],
+        nidPassportImage: json["nid_passport_image"],
+        reference: json["reference"] == null
+            ? []
+            : List<Reference>.from(
+                json["reference"]!.map((x) => Reference.fromJson(x))),
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        totalAmount: json["total-amount"],
+        totalPaid: json["total-paid"],
+        totalDue: json["total-due"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "name": name,
+        "email": email,
+        "phone": phone,
+        "party_type": partyType,
+        "address": address,
+        "balance": balance,
+        "credit_limit": creditLimit,
+        "balance_info": balanceInfo?.toJson(),
+        "date": date?.toIso8601String(),
+        "image": image,
+        "nid_passport_image": nidPassportImage,
+        "reference": reference == null
+            ? []
+            : List<dynamic>.from(reference!.map((x) => x.toJson())),
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "total-amount": totalAmount,
+        "total-paid": totalPaid,
+        "total-due": totalDue,
+      };
 }
 
 class BalanceInfo {
   String? openingBalance;
   String? openingBalanceType;
 
-  BalanceInfo({this.openingBalance, this.openingBalanceType});
+  BalanceInfo({
+    this.openingBalance,
+    this.openingBalanceType,
+  });
 
-  BalanceInfo.fromJson(Map<String, dynamic> json) {
-    if (json["opening_balance"] is String) {
-      openingBalance = json["opening_balance"];
-    }
-    if (json["opening_balance_type"] is String) {
-      openingBalanceType = json["opening_balance_type"];
-    }
-  }
+  factory BalanceInfo.fromRawJson(String str) =>
+      BalanceInfo.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["opening_balance"] = openingBalance;
-    _data["opening_balance_type"] = openingBalanceType;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
+        openingBalance: json["opening_balance"],
+        openingBalanceType: json["opening_balance_type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "opening_balance": openingBalance,
+        "opening_balance_type": openingBalanceType,
+      };
+}
+
+class Reference {
+  String? name;
+  String? phone;
+  String? email;
+  String? address;
+  String? nidPassImage;
+
+  Reference({
+    this.name,
+    this.phone,
+    this.email,
+    this.address,
+    this.nidPassImage,
+  });
+
+  factory Reference.fromRawJson(String str) =>
+      Reference.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Reference.fromJson(Map<String, dynamic> json) => Reference(
+        name: json["name"],
+        phone: json["phone"],
+        email: json["email"],
+        address: json["address"],
+        nidPassImage: json["nid_pass_image"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "phone": phone,
+        "email": email,
+        "address": address,
+        "nid_pass_image": nidPassImage,
+      };
 }
 
 class Message {
   String? message;
   String? alertType;
 
-  Message({this.message, this.alertType});
+  Message({
+    this.message,
+    this.alertType,
+  });
 
-  Message.fromJson(Map<String, dynamic> json) {
-    if (json["message"] is String) {
-      message = json["message"];
-    }
-    if (json["alert-type"] is String) {
-      alertType = json["alert-type"];
-    }
-  }
+  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["message"] = message;
-    _data["alert-type"] = alertType;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
+      };
 }

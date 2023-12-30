@@ -1,9 +1,13 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/data/business/due_list/due_list_model.dart';
+import 'package:electronics_pos/app/modules/home/modules/home_screen/widgets/overview_container.dart';
 import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
@@ -192,39 +196,62 @@ class DueListView extends StatelessWidget {
                                     .party
                                     ?.name
                                     ?.toLowerCase()
-                                    .contains(controller.searchController.text
-                                        .toLowerCase()),
+                                    .trim()
+                                    .contains(
+                                      controller.searchController.text
+                                          .toLowerCase()
+                                          .trim(),
+                                    ),
                               );
 
                               return Visibility(
                                 visible: controller.foundDue.value,
                                 child: TransactionInfoWidget(
-                                  customerName: transactionInfo.party?.name,
-                                  transactionID: transactionInfo.invoice ?? '',
-                                  totalAmount: transactionInfo.grandTotal ?? 0,
-                                  paidAmount: transactionInfo.totalPaid ?? 0,
-                                  dueAmount:
-                                      transactionInfo.payableDueAmount ?? 0,
-                                  dateTime: DateTime.tryParse(
-                                      transactionInfo.saleDate!),
-                                  status: "Due",
-                                  totalInstallment: 10,
-                                  paidInstallment: 5,
-                                  customOptions: ["Collect"],
-                                  customAction: (value) async =>
-                                      await Get.toNamed('/due-collection',
-                                          arguments: {
-                                        'singleCollect': true,
-                                        'dueData': transactionInfo,
-                                      })?.then(
-                                    (value) {
-                                      controller.handleGroupingParties();
-                                      controller
-                                          .handleCalculate(controller.tabIndex);
-                                      controller.update();
-                                    },
-                                  ),
-                                ),
+                                    customerName: transactionInfo.party?.name,
+                                    transactionID:
+                                        transactionInfo.invoice ?? '',
+                                    totalAmount:
+                                        transactionInfo.grandTotal ?? 0,
+                                    paidAmount: transactionInfo.paidAmount ?? 0,
+                                    dueAmount:
+                                        transactionInfo.payableDueAmount ?? 0,
+                                    dateTime: transactionInfo.saleDate,
+                                    status: "Due",
+                                    customOptions: ["Collect", "History"],
+                                    customAction: (value) async {
+                                      switch (value) {
+                                        case "Collect":
+                                          {
+                                            await Get.toNamed('/due-collection',
+                                                arguments: {
+                                                  'singleCollect': true,
+                                                  'dueData': transactionInfo,
+                                                })?.then(
+                                              (value) {
+                                                controller
+                                                    .handleGroupingParties();
+                                                controller.handleCalculate(
+                                                    controller.tabIndex);
+                                                controller.update();
+                                              },
+                                            );
+                                          }
+                                          break;
+
+                                        case "History":
+                                          {
+                                            showDialog(
+                                              context: context,
+                                              builder: (popupContext) =>
+                                                  _PaymentHistoryDialog(
+                                                dueData: transactionInfo,
+                                              ),
+                                            );
+                                          }
+                                          break;
+                                        default:
+                                      }
+                                    }),
                               );
                             },
                           );
@@ -232,6 +259,227 @@ class DueListView extends StatelessWidget {
                 ),
         ),
       ),
+    );
+  }
+}
+
+class _PaymentHistoryDialog extends StatelessWidget {
+  const _PaymentHistoryDialog({super.key, required this.dueData});
+
+  final DueData dueData;
+
+  @override
+  Widget build(BuildContext popupContext) {
+    return Dialog(
+      insetPadding: EdgeInsets.symmetric(horizontal: 20),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Dialog Header
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: AcnooAppColors.kLine,
+                  width: 1.5,
+                ),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Payment History',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                InkResponse(
+                  onTap: () => Navigator.pop(popupContext),
+                  child: Icon(Icons.close),
+                ),
+              ],
+            ),
+          ),
+
+          // Dialog Body
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Overview
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: dueData.paidAmount ?? 0,
+                          title: 'Received During Sale',
+                          bgColor: Color(0xffFFD9D9),
+                        ),
+                      ),
+                      Gap(14),
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: dueData.payableDueAmount ?? 0,
+                          title: 'Due Amount',
+                          bgColor: Color(0xffD7FFEE),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Gap(16),
+
+                  // History
+                  Flexible(
+                    child: Container(
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AcnooAppColors.kLine,
+                          width: 1.5,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: SingleChildScrollView(
+                        child: DataTable(
+                          headingRowHeight: 34,
+                          columnSpacing: 15,
+                          border: TableBorder.all(color: AcnooAppColors.kLine),
+                          headingRowColor: MaterialStateProperty.all(
+                            Color(0xffF2F6F8),
+                          ),
+                          columns: [
+                            DataColumn(label: Text('Date')),
+                            DataColumn(label: Text('Invoice No.')),
+                            DataColumn(label: Text('Amount')),
+                          ],
+                          rows: List.generate(
+                            dueData.dueCollects?.length ?? 0,
+                            (index) {
+                              final _history = dueData.dueCollects![index];
+                              return DataRow(
+                                cells: [
+                                  DataCell(
+                                    Text(
+                                      _history.collectDate != null
+                                          ? DateFormat('dd MMM yyyy').format(
+                                              _history.collectDate!,
+                                            )
+                                          : '',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        color: AcnooAppColors.kPrimary,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                    ),
+                                    onTap: () => Get.toNamed(
+                                      '/invoice-print-setting',
+                                      arguments: {
+                                        'invoiceData': _history,
+                                      },
+                                    ),
+                                  ),
+                                  DataCell(
+                                    Text(_history.invoice ?? ''),
+                                  ),
+                                  DataCell(
+                                    Text(
+                                      '\$${(_history.amount ?? 0).toStringAsFixed(2)}',
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Dialog Action
+          InkWell(
+            onTap: () => Navigator.pop(popupContext),
+            borderRadius: BorderRadius.circular(30),
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: AcnooAppColors.kPrimary,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Text(
+                'Got It!',
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  color: AcnooAppColors.kWhite,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ),
+          const Gap(8),
+        ],
+      ),
+    );
+  }
+}
+
+class CustomCard extends StatelessWidget {
+  const CustomCard({super.key, required this.title, required this.value});
+  final String title;
+  final num value;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final Size _size = constraints.biggest;
+        return AspectRatio(
+          aspectRatio: _size.width / 56,
+          child: Container(
+            decoration: BoxDecoration(
+              color: Color(0xffFFD9D9),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    "5000",
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+                Gap(4),
+                Flexible(
+                  child: Text(
+                    "Received During Sale",
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
