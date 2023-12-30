@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:electronics_pos/app/data/business/sales/sale/sales_list_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
+import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../data/user_info/user_info_repo.dart';
 
@@ -31,6 +35,7 @@ class InvoicePrintSettingController extends GetxController {
 
   //--------------API Repos--------------//
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
+  var invoiceSettings = settings.InvoicePrintModel();
   //--------------API Repos--------------//
 
   bool fromTransaction = true;
@@ -69,6 +74,71 @@ class InvoicePrintSettingController extends GetxController {
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;
     getData(fromTransaction);
+    updateSettings();
     super.onInit();
   }
+
+  final GetStorage _box = GetStorage();
+  final _storageKeys = AcnooLocalStorageKeys();
+  closeDrawer(){
+    var data = settings.InvoicePrintModel(
+        action: settings.Action(
+          print: drawerSettings['Action']!['Print']!.value,
+          share: drawerSettings['Action']!['Pos Print']!.value,
+          posPrint: drawerSettings['Action']!['Share']!.value,
+        ),
+        printCompanyInfo: settings.PrintCompanyInfo(
+          companyName: drawerSettings['Print Company Info']!['Company Name']!.value,
+          mobilenumber: drawerSettings['Print Company Info']!['Mobile number']!.value,
+          address: drawerSettings['Print Company Info']!['Email']!.value,
+          email: drawerSettings['Print Company Info']!['Address']!.value,
+        ),
+        printTaxes: settings.PrintTaxes(
+          totalItemQuantity:drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+          vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
+        ));
+    print(jsonEncode(data.toJson()));
+    var settingsData = jsonEncode(data.toJson()).toString();
+    _box.write(_storageKeys.invoiceSettings, settingsData);
+    Get.close(1);
+  }
+
+  saveSettings(){
+    var data = settings.InvoicePrintModel(
+        action: settings.Action(
+          print: drawerSettings['Action']!['Print']!.value,
+          share: drawerSettings['Action']!['Pos Print']!.value,
+          posPrint: drawerSettings['Action']!['Share']!.value,
+        ),
+        printCompanyInfo: settings.PrintCompanyInfo(
+          companyName: drawerSettings['Print Company Info']!['Company Name']!.value,
+          mobilenumber: drawerSettings['Print Company Info']!['Mobile number']!.value,
+          address: drawerSettings['Print Company Info']!['Email']!.value,
+          email: drawerSettings['Print Company Info']!['Address']!.value,
+        ),
+        printTaxes: settings.PrintTaxes(
+          totalItemQuantity:drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+          vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
+        ));
+    print(jsonEncode(data.toJson()));
+    var settingsData = jsonEncode(data.toJson()).toString();
+    _box.write(_storageKeys.invoiceSettings, settingsData);
+    updateSettings();
+  }
+
+  void updateSettings() {
+    if (_box.read(_storageKeys.invoiceSettings) != null) {
+      invoiceSettings = settings.InvoicePrintModel.fromJson(jsonDecode(_box.read(_storageKeys.invoiceSettings)));
+      drawerSettings['Action']!['Print']!.value = invoiceSettings.action?.print ?? true;
+      drawerSettings['Action']!['Pos Print']!.value = invoiceSettings.action?.posPrint ?? true;
+      drawerSettings['Action']!['Share']!.value = invoiceSettings.action?.share ?? true;
+      drawerSettings['Print Company Info']!['Company Name']!.value = invoiceSettings.printCompanyInfo?.companyName ?? true;
+      drawerSettings['Print Company Info']!['Mobile number']!.value = invoiceSettings.printCompanyInfo?.mobilenumber ?? true;
+      drawerSettings['Print Company Info']!['Email']!.value = invoiceSettings.printCompanyInfo?.email ?? true;
+      drawerSettings['Print Company Info']!['Address']!.value = invoiceSettings.printCompanyInfo?.address ?? true;
+      drawerSettings['Print Taxes']!['Total Item Quantity']!.value = invoiceSettings.printTaxes?.totalItemQuantity ?? true;
+      drawerSettings['Print Taxes']!['VAT/GST']!.value = invoiceSettings.printTaxes?.vatgst ?? true;
+    }
+  }
+
 }

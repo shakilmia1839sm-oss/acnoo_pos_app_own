@@ -21,6 +21,11 @@ class InvoicePrintSettingView extends StatelessWidget {
     return GetBuilder<InvoicePrintSettingController>(
       init: InvoicePrintSettingController(),
       builder: (controller) => Scaffold(
+        onEndDrawerChanged: (open) {
+          if (!open) {
+            controller.saveSettings();
+          }
+        },
         key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
@@ -120,7 +125,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                       if(purchase){
                         var paths = await generatePurchaseDocument(
                             saleInvoice: controller.purchaseInvoice!,
-                            userInfo: controller.userInfo!);
+                            userInfo: controller.userInfo!, settings: controller.invoiceSettings,
+                        );
                         final result = await Share.shareXFiles([XFile(paths)],
                             text: 'Invoice');
 
@@ -131,7 +137,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                       }else{
                         var paths = await generateSaleDocument(
                             saleInvoice: controller.saleInvoice!,
-                            userInfo: controller.userInfo!);
+                            userInfo: controller.userInfo!, settings: controller.invoiceSettings,);
                         final result = await Share.shareXFiles([XFile(paths)],
                             text: 'Invoice');
 

@@ -7,6 +7,7 @@ class AcnooLocalStorageKeys {
   final String profileUpdated = 'profile-updated';
   final String savedEmail = 'saved-email';
   final String savedPassword = 'saved-password';
+  final String invoiceSettings = 'invoice-settings';
 }
 
 class AcnooLocalStorageService extends GetxService {

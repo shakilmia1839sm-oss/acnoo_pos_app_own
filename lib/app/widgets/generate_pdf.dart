@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 // import 'dart:typed_data';
+import 'package:electronics_pos/app/data/invoice_print_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
@@ -14,7 +15,7 @@ import '../data/user_info/user_info_model.dart';
 
 ///___________Sales_PDF_Formats____________________________________________________________________________________________________________________________
 FutureOr<String> generateSaleDocument(
-    {required SaleData saleInvoice, required UserInfo userInfo}) async {
+    {required SaleData saleInvoice, required UserInfo userInfo, required InvoicePrintModel settings}) async {
   final pw.Document doc = pw.Document();
   // double totalAmount({required SaleTransactionModel transactions}) {
   //   double amount = 0;
@@ -39,7 +40,7 @@ FutureOr<String> generateSaleDocument(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
               ///________Company_Name_________________________________________________________
-              pw.Container(
+             !settings.printCompanyInfo!.companyName!? pw.SizedBox(): pw.Container(
                 width: double.infinity,
                 padding: const pw.EdgeInsets.all(10.0),
                 child: pw.Center(
@@ -406,7 +407,7 @@ FutureOr<String> generateSaleDocument(
                   ),
                 ]),
           ),
-          pw.Container(
+          !settings.printCompanyInfo!.address!? pw.SizedBox(): pw.Container(
             width: double.infinity,
             decoration: pw.BoxDecoration(
                 border: pw.Border.all(width: 1, color: PdfColors.black)),
@@ -589,7 +590,7 @@ FutureOr<String> generateSaleDocument(
                           pw.SizedBox(height: 2),
 
                           ///________vat_______________________________________________
-                          pw.Row(children: [
+                          !settings.printTaxes!.vatgst!? pw.SizedBox(): pw.Row(children: [
                             pw.SizedBox(
                               width: 100.0,
                               child: pw.Text(
@@ -876,7 +877,8 @@ FutureOr<String> generateSaleDocument(
 
 
 FutureOr<String> generatePurchaseDocument(
-    {required PurchaseData saleInvoice, required UserInfo userInfo}) async {
+    {required PurchaseData saleInvoice, required UserInfo userInfo, required InvoicePrintModel settings}) async {
+
   final pw.Document doc = pw.Document();
   // double totalAmount({required SaleTransactionModel transactions}) {
   //   double amount = 0;
@@ -901,7 +903,7 @@ FutureOr<String> generatePurchaseDocument(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
               ///________Company_Name_________________________________________________________
-              pw.Container(
+             !settings.printCompanyInfo!.companyName! ? pw.SizedBox() : pw.Container(
                 width: double.infinity,
                 padding: const pw.EdgeInsets.all(10.0),
                 child: pw.Center(
@@ -1268,7 +1270,7 @@ FutureOr<String> generatePurchaseDocument(
                   ),
                 ]),
           ),
-          pw.Container(
+          !settings.printCompanyInfo!.address!? pw.SizedBox(): pw.Container(
             width: double.infinity,
             decoration: pw.BoxDecoration(
                 border: pw.Border.all(width: 1, color: PdfColors.black)),
@@ -1451,7 +1453,7 @@ FutureOr<String> generatePurchaseDocument(
                           pw.SizedBox(height: 2),
 
                           ///________vat_______________________________________________
-                          pw.Row(children: [
+                          !settings.printTaxes!.vatgst! ? pw.SizedBox():pw.Row(children: [
                             pw.SizedBox(
                               width: 100.0,
                               child: pw.Text(
