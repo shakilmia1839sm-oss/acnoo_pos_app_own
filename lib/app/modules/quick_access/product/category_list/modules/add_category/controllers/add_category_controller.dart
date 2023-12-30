@@ -1,8 +1,7 @@
-import 'package:electronics_pos/app/data/products/category/categories_model.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
+import '../../../../../../../data/products/category/categories_model.dart';
 import '../../../../../../../data/products/category/categories_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
@@ -16,10 +15,7 @@ class AddCategoryController extends GetxController {
   ProductCategory? editCategoryValue;
   late bool isEditMode;
 
-  Future<void> addCategory({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (hasConnection) {
-      Get.showOverlay(
+  void addCategory({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
           bool result = await categoryRepo.createCategory(
               categoryName: categoryNameController.text);
@@ -36,89 +32,32 @@ class AddCategoryController extends GetxController {
         },
         loadingWidget: loadingWidget,
       );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
-    }
-  }
 
-  Future<void> editCategory(
-      {Widget? loadingWidget, required String newValue}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-
+  void editCategory({
+    Widget? loadingWidget,
+    required String newValue,
+  }) {
     //Get the category id
     int categoryID = editCategoryValue!.id;
 
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          bool result = await categoryRepo.editCategory(
-              categoryID: categoryID, newValue: newValue);
+    Get.showOverlay(
+      asyncFunction: () async {
+        bool result = await categoryRepo.editCategory(
+            categoryID: categoryID, newValue: newValue);
 
-          if (result) {
-            await categoryRepo.updateCategoryList();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
-    }
+        if (result) {
+          await categoryRepo.updateCategoryList();
+          Get.back();
+        } else {
+          showScaffoldToast(
+            context: Get.context!,
+            message: 'Something went wrong.',
+          );
+        }
+      },
+      loadingWidget: loadingWidget,
+    );
   }
-
-  // late Map<String, RxBool?> variationValues;
-
-  // void handleAddingNewCategory() {
-  //   AcnooCategoryModel tempCategory = AcnooCategoryModel(
-  //     categoryName: categoryNameController.text,
-  //     hasSize: variationValues["Size"]!.value,
-  //     hasColor: variationValues["Color"]!.value,
-  //     hasWeight: variationValues["Weight"]!.value,
-  //     hasCapacity: variationValues["Capacity"]!.value,
-  //     hasType: variationValues["Type"]!.value,
-  //     hasWarranty: variationValues["Warranty"]!.value,
-  //     hasModel: variationValues["Model"]!.value,
-  //     hasLowStock: variationValues["LowStock"]!.value,
-  //     hasExpireDate: variationValues["ExpireDate"]!.value,
-  //   );
-
-  //   categoryList.add(tempCategory);
-
-  //   Get.find<CategoryListController>().update();
-  // }
-
-  // void handleUpdate({required AcnooCategoryModel oldValue}) {
-  //   int index = categoryList.indexWhere((category) => category == oldValue);
-  //   AcnooCategoryModel newValue = AcnooCategoryModel(
-  //     categoryName: categoryNameController.text,
-  //     hasSize: variationValues["Size"]!.value,
-  //     hasColor: variationValues["Color"]!.value,
-  //     hasWeight: variationValues["Weight"]!.value,
-  //     hasCapacity: variationValues["Capacity"]!.value,
-  //     hasType: variationValues["Type"]!.value,
-  //     hasWarranty: variationValues["Warranty"]!.value,
-  //     hasModel: variationValues["Model"]!.value,
-  //     hasBrand: variationValues["Brand"]!.value,
-  //     hasLowStock: variationValues["Low Stock"]!.value,
-  //     hasExpireDate: variationValues["Expire Date"]!.value,
-  //   );
-
-  //   if (index != -1) {
-  //     categoryList[index] = newValue;
-  //     Get.find<CategoryListController>().update();
-  //   }
-  // }
 
   //For Brand Validation
   String? handleValidation(String? value) {
