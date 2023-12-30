@@ -916,28 +916,52 @@ class DueCollectionView extends StatelessWidget {
                                   child: RSizedBox(
                                     height: 72,
                                     child: TextFormField(
+                                      controller:
+                                          controller.descriptionController,
                                       maxLines: 2,
                                       decoration: InputDecoration(
-                                          labelText: 'Description',
-                                          hintText: 'Add note'),
+                                        labelText: 'Description',
+                                        hintText: 'Add note',
+                                      ),
                                     ),
                                   ),
                                 ),
                                 Row(
                                   children: [
                                     RSizedBox(width: 10),
-                                    Container(
-                                      padding: REdgeInsets.all(22),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        border: Border.all(
-                                          color: AcnooAppColors.kLine,
+                                    InkWell(
+                                      onTap: () => showDialog(
+                                        context: context,
+                                        builder: (context) =>
+                                            AcnooImagePickerPopup(
+                                          galleryImage: () =>
+                                              controller.pickImage(false),
+                                          cameraImage: () =>
+                                              controller.pickImage(true),
                                         ),
                                       ),
-                                      child: Icon(
-                                        IconlyBold.camera,
-                                        size: 24.sp,
-                                        color: AcnooAppColors.k03,
+                                      child: Container(
+                                        padding: REdgeInsets.all(22),
+                                        decoration: BoxDecoration(
+                                          image: controller.image.value != null
+                                              ? DecorationImage(
+                                                  fit: BoxFit.cover,
+                                                  image: FileImage(
+                                                    controller.image.value!,
+                                                  ),
+                                                )
+                                              : null,
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          border: Border.all(
+                                            color: AcnooAppColors.kLine,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          IconlyBold.camera,
+                                          size: 24.sp,
+                                          color: AcnooAppColors.k03,
+                                        ),
                                       ),
                                     ),
                                   ],

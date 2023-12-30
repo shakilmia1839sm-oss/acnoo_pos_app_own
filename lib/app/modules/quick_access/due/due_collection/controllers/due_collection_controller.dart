@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +13,7 @@ import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class DueCollectionController extends GetxController {
@@ -34,6 +37,22 @@ class DueCollectionController extends GetxController {
     isLoading(!_completed);
   }
   //---------Api Repos----------//
+
+  //-----------Image Picker Functions----------//
+  final imagePickerController =
+      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
+  Rx<File?> image = Rx<File?>(null);
+  void pickImage(bool isCamera) async {
+    final tempImage = isCamera
+        ? await imagePickerController.cameraImage()
+        : await imagePickerController.galleryImage();
+
+    if (tempImage != null) {
+      image(tempImage);
+      update();
+    }
+  }
+  //-----------Image Picker Functions----------//
 
   //------------TextFormField Controller------------//
   late final TextEditingController dateController = TextEditingController();
@@ -167,15 +186,16 @@ class DueCollectionController extends GetxController {
           bankID: _bankId,
           transactionID: _transactionID,
           note: descriptionController.text,
+          image: image.value,
         );
 
         if (result != null) {
           int statusCode = result["statusCode"];
 
           if (statusCode != 201) {
+            print(result['message']);
             showScaffoldToast(
-              context: Get.context!,
-              message: result["message"],
+              context: Get.context!, message: 'Error', //result["message"],
             );
           } else {
             await dueListRepo.updateDueList();

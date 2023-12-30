@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -72,9 +73,10 @@ class _DueListRepository {
     int? bankID,
     String? transactionID,
     String? note,
+    File? image,
   }) async {
     String _token = await _getJWT();
-    final Map<String, dynamic> _dueData = {
+    dio.FormData _dueData = dio.FormData.fromMap({
       "sale_id": saleID,
       "user_id": userID,
       "amount": paidAmount,
@@ -83,7 +85,8 @@ class _DueListRepository {
       "bank_id": bankID,
       "transactionid": transactionID,
       "note": note,
-    };
+      if (image != null) "image": await dio.MultipartFile.fromFile(image.path),
+    });
 
     try {
       dio.Response response = await dioClient.post(
