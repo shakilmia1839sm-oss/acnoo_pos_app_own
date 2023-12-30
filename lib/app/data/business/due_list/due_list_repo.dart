@@ -70,6 +70,7 @@ class _DueListRepository {
 
     //Bank Payment
     int? bankID,
+    String? transactionID,
     String? note,
   }) async {
     String _token = await _getJWT();
@@ -80,6 +81,7 @@ class _DueListRepository {
       "collect_date": collectDate,
       "payment_type_id": paymentTypeID,
       "bank_id": bankID,
+      "transactionid": transactionID,
       "note": note,
     };
 

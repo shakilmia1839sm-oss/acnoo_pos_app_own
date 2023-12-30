@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
@@ -43,6 +42,12 @@ class DueCollectionController extends GetxController {
       TextEditingController();
   late final TextEditingController paidAmountController =
       TextEditingController();
+
+  late final TextEditingController bankTransactionIDController =
+      TextEditingController();
+  late final TextEditingController mobileBankTransactionIDController =
+      TextEditingController();
+
   late final TextEditingController descriptionController =
       TextEditingController();
   //------------TextFormField Controller------------//
@@ -77,8 +82,8 @@ class DueCollectionController extends GetxController {
 
   //Selected Payment Type
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
-
-  int? selectedBankID;
+  int? selectedBank;
+  int? selectedMobileBank;
 
   RxNum invoiceDueAmount = RxNum(0);
   RxNum dueAmount = RxNum(0);
@@ -125,19 +130,30 @@ class DueCollectionController extends GetxController {
   //-------Party Due Data--------//
 
   //-------Handle Due Collection--------//
-  Future<void> handleDueCollect({
+  void handleDueCollect({
     Widget? loadingWidget,
-    Widget? statusWidget,
-  }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+    required Widget statusWidget,
+  }) {
+    int? _bankId;
+    String? _transactionID;
 
-    //Check If internet is available
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: "No internet connection",
-      );
-      return;
+    // Check Payment id
+    switch (selectedPaymentType.value!.id) {
+      // Bank Payment
+      case 2:
+        {
+          _bankId = selectedBank;
+          _transactionID = bankTransactionIDController.text;
+        }
+        break;
+
+      // Mobile Bank Payment
+      case 4:
+        {
+          _bankId = selectedMobileBank;
+          _transactionID = mobileBankTransactionIDController.text;
+        }
+        break;
     }
 
     Get.showOverlay(
@@ -148,7 +164,8 @@ class DueCollectionController extends GetxController {
           paidAmount: num.tryParse(paidAmountController.text) ?? 0,
           collectDate: dateController.text,
           paymentTypeID: selectedPaymentType.value!.id,
-          bankID: selectedBankID,
+          bankID: _bankId,
+          transactionID: _transactionID,
           note: descriptionController.text,
         );
 
@@ -165,7 +182,7 @@ class DueCollectionController extends GetxController {
             await saleRepo.updateSalesList();
             await partiesRepo.updatePartiesList();
             Get.dialog(
-              statusWidget!,
+              statusWidget,
               barrierDismissible: false,
             );
           }

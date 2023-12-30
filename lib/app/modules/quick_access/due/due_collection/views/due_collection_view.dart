@@ -732,52 +732,160 @@ class DueCollectionView extends StatelessWidget {
                             ),
                           ),
 
-                          //For Mobile Banking
+                          // Mobile Banking
                           Visibility(
                             visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Mobile Banking',
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                labelText: 'Transaction ID',
-                                hintText: 'Enter Transaction ID',
-                              ),
-                            ).marginSymmetric(horizontal: 20.w, vertical: 20.h),
+                                controller.selectedPaymentType.value?.id == 4,
+                            child: Column(
+                              children: [
+                                // Bank Accounts Dropdown
+                                DropdownButtonFormField2<int?>(
+                                  hint: Text('Select Bank'),
+                                  decoration: InputDecoration(
+                                    labelText: 'Bank Account',
+                                  ),
+                                  style: AcnooDropdownStyle.textStyle,
+                                  iconStyleData: AcnooDropdownStyle.iconStyle,
+                                  dropdownStyleData:
+                                      AcnooDropdownStyle.dropdownStyle,
+                                  buttonStyleData:
+                                      AcnooDropdownStyle.buttonStyle,
+                                  items: [
+                                    //First Item
+                                    AcnooDropdownStyle.firstItem<int?>(
+                                      title: 'Select Bank',
+                                      actionTitle: '+ Add New',
+                                      onTap: () async {
+                                        controller.selectedBank = null;
+                                        await Get.offNamed(
+                                          '/bank-accounts',
+                                        )?.then((value) => controller.update());
+                                      },
+                                    ),
+
+                                    // Bank List
+                                    ...controller.bankRepo.bankList
+                                        .where(
+                                          (element) => element.type != 'Bank',
+                                        )
+                                        .toList(growable: true)
+                                        .map(
+                                          (mobileBank) => DropdownMenuItem(
+                                            child: Text(mobileBank.name),
+                                            value: mobileBank.id,
+                                          ),
+                                        )
+                                        .toList(growable: true),
+                                  ],
+                                  value: controller.selectedMobileBank,
+                                  onChanged: (value) {
+                                    controller.selectedMobileBank = value;
+                                    controller.update();
+                                  },
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Please select bank";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const Gap(16),
+
+                                // Transaction ID
+                                TextFormField(
+                                  controller: controller
+                                      .mobileBankTransactionIDController,
+                                  decoration: InputDecoration(
+                                    labelText: 'Transaction ID',
+                                    hintText: 'Enter Transaction ID',
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please enter transaction id";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ).paddingOnly(top: 16, left: 20, right: 20),
                           ),
 
                           //Bank
                           Visibility(
                             visible:
-                                controller.selectedPaymentType.value?.name ==
-                                    'Bank',
-                            child: Padding(
-                              padding: REdgeInsets.fromLTRB(24, 24, 24, 12),
-                              child: DropdownButtonFormField2(
-                                buttonStyleData: ButtonStyleData(width: 0),
-                                iconStyleData: IconStyleData(
-                                    icon: Icon(FeatherIcons.chevronDown)),
-                                dropdownStyleData:
-                                    DropdownStyleData(maxHeight: 250),
-                                decoration: InputDecoration(
-                                  labelText: 'Bank',
-                                  hintText: 'Select Bank',
+                                controller.selectedPaymentType.value?.id == 2,
+                            child: Column(
+                              children: [
+                                // Bank Accounts Dropdown
+                                DropdownButtonFormField2<int?>(
+                                  hint: Text('Select Bank'),
+                                  decoration: InputDecoration(
+                                    labelText: 'Bank Account',
+                                  ),
+                                  style: AcnooDropdownStyle.textStyle,
+                                  iconStyleData: AcnooDropdownStyle.iconStyle,
+                                  dropdownStyleData:
+                                      AcnooDropdownStyle.dropdownStyle,
+                                  buttonStyleData:
+                                      AcnooDropdownStyle.buttonStyle,
+                                  items: [
+                                    //First Item
+                                    AcnooDropdownStyle.firstItem<int?>(
+                                      title: 'Select Bank',
+                                      actionTitle: '+ Add New',
+                                      onTap: () async {
+                                        controller.selectedBank = null;
+                                        await Get.offNamed(
+                                          '/bank-accounts',
+                                        )?.then((value) => controller.update());
+                                      },
+                                    ),
+
+                                    // Bank List
+                                    ...controller.bankRepo.bankList
+                                        .where(
+                                          (element) => element.type == 'Bank',
+                                        )
+                                        .toList(growable: true)
+                                        .map(
+                                          (mobileBank) => DropdownMenuItem(
+                                            child: Text(mobileBank.name),
+                                            value: mobileBank.id,
+                                          ),
+                                        )
+                                        .toList(growable: true),
+                                  ],
+                                  value: controller.selectedBank,
+                                  onChanged: (value) {
+                                    controller.selectedBank = value;
+                                    controller.update();
+                                  },
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Please select bank";
+                                    }
+                                    return null;
+                                  },
                                 ),
-                                items: controller.bankRepo.bankList
-                                    .map(
-                                      (e) => DropdownMenuItem(
-                                          child: Text(e.name), value: e.id),
-                                    )
-                                    .toList(),
-                                onChanged: (value) =>
-                                    controller.selectedBankID = value,
-                                validator: (value) {
-                                  if (value == null || value.isNegative) {
-                                    return 'Please Select Bank Account';
-                                  }
-                                  return null;
-                                },
-                              ),
-                            ),
+                                const Gap(16),
+
+                                // Transaction ID
+                                TextFormField(
+                                  controller:
+                                      controller.bankTransactionIDController,
+                                  decoration: InputDecoration(
+                                    labelText: 'Transaction ID',
+                                    hintText: 'Enter Transaction ID',
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please enter transaction id";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ).paddingOnly(top: 16, left: 20, right: 20),
                           ),
 
                           //Cheque
@@ -798,15 +906,8 @@ class DueCollectionView extends StatelessWidget {
 
                           //Description & Image
                           Padding(
-                            padding: REdgeInsets.fromLTRB(
-                              24,
-                              controller.selectedPaymentType.value?.name ==
-                                      'Mobile Banking'
-                                  ? 4
-                                  : 24,
-                              24,
-                              24,
-                            ),
+                            padding: REdgeInsets.symmetric(
+                                vertical: 12, horizontal: 20),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
