@@ -1,37 +1,42 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:get/get_utils/src/extensions/widget_extensions.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 
 class AddedItemWidget extends StatefulWidget {
-  const AddedItemWidget(
-      {Key? key,
-      this.onTap,
-      required this.serialNo,
-      required this.productName,
-      required this.salePrice,
-      required this.selectedQty,
-      required this.productUnit,
-      required this.freeQty,
-      required this.discount,
-      this.fromReturn = false,
-      this.prefixIcon,
-      this.suffixIcon,
-      this.onPrefixTap,
-      this.onSuffixTap,
-      this.onReturnChange,
+  const AddedItemWidget({
+    super.key,
+    this.onTap,
+    required this.serialNo,
+    required this.productName,
+    required this.salePrice,
+    required this.selectedQty,
+    required this.productUnit,
+    required this.freeQty,
+    required this.discount,
+    this.fromReturn = false,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.onPrefixTap,
+    this.onSuffixTap,
+    this.onReturnChange,
 
-      //Visible Settings
-      required this.showItemName,
-      required this.showItemPrice,
-      required this.showItemQty,
-      required this.showFreeQty,
-      required this.showItemDiscount,
-      required this.showItemTax})
-      : super(key: key);
+    // Return Props
+    this.onSerialTap,
+    this.hasSerialNo = false,
+
+    //Visible Settings
+    required this.showItemName,
+    required this.showItemPrice,
+    required this.showItemQty,
+    required this.showFreeQty,
+    required this.showItemDiscount,
+    required this.showItemTax,
+  });
 
   //Product Property
   final void Function()? onTap;
@@ -45,7 +50,9 @@ class AddedItemWidget extends StatefulWidget {
   final bool fromReturn;
   final Icon? suffixIcon;
   final Icon? prefixIcon;
+  final bool hasSerialNo;
 
+  final void Function()? onSerialTap;
   final void Function(int value)? onSuffixTap;
   final void Function(int value)? onPrefixTap;
   final void Function(int value)? onReturnChange;
@@ -164,105 +171,125 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                       color: AcnooAppColors.k03,
                     ),
                   ),
-                  TextFormField(
-                      keyboardType: TextInputType.number,
-                      controller: _returnQTYCtrl,
-                      decoration:
-                          AcnooInputDecoration.kUnstyledTextField.copyWith(
-                        hintText: '0',
-                        constraints: BoxConstraints.tight(Size(92, 30)),
-                        prefixIcon: InkWell(
-                          onTap: () => setState(() {
-                            if (!(_returnqty <= 0)) _returnqty--;
-                            widget.onPrefixTap != null
-                                ? widget.onPrefixTap!(_returnqty)
-                                : null;
-                            setQty();
-                          }),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: AcnooAppColors.kPrimary,
-                              borderRadius: BorderRadius.horizontal(
-                                left: Radius.circular(6),
-                              ),
-                            ),
-                            child: Icon(
-                              Icons.remove,
-                              color: _returnqty <= 0
-                                  ? Colors.grey[400]
-                                  : Colors.white,
-                            ),
+                  Row(
+                    children: [
+                      Visibility(
+                        visible: widget.hasSerialNo,
+                        child: Text.rich(
+                          TextSpan(
+                            text: 'Select Serial No.',
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = widget.onSerialTap,
                           ),
-                        ),
-                        suffixIcon: InkWell(
-                          onTap: () => setState(() {
-                            if (!(widget.selectedQty <= _returnqty))
-                              _returnqty++;
-                            widget.onSuffixTap != null
-                                ? widget.onSuffixTap!(_returnqty)
-                                : null;
-                            setQty();
-                          }),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: AcnooAppColors.kPrimary,
-                              borderRadius: BorderRadius.horizontal(
-                                right: Radius.circular(6),
-                              ),
-                            ),
-                            child: Icon(
-                              Icons.add,
-                              color: widget.selectedQty == _returnqty
-                                  ? Colors.grey[400]
-                                  : Colors.white,
-                            ),
-                          ),
-                        ),
-                        prefixIconConstraints: BoxConstraints.tight(
-                          Size(24, 30),
-                        ),
-                        suffixIconConstraints: BoxConstraints.tight(
-                          Size(24, 30),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 15,
                             color: AcnooAppColors.kPrimary,
-                            width: 1.75,
                           ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: AcnooAppColors.kPrimary,
-                            width: 1.75,
-                          ),
-                        ),
+                        ).marginOnly(right: 10),
                       ),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
-                      textAlign: TextAlign.center,
-                      onChanged: (value) {
-                        int _enteredQty = int.tryParse(value) ?? 0;
 
-                        if (widget.selectedQty < _enteredQty) {
-                          showScaffoldToast(
-                            context: context,
-                            message: 'Invalid return quantity',
-                          );
-                          return;
-                        } else {
-                          widget.onReturnChange != null
-                              ? widget.onReturnChange!(_enteredQty)
-                              : null;
+                      // QTY Field
+                      TextFormField(
+                          keyboardType: TextInputType.number,
+                          controller: _returnQTYCtrl,
+                          decoration:
+                              AcnooInputDecoration.kUnstyledTextField.copyWith(
+                            hintText: '0',
+                            constraints: BoxConstraints.tight(Size(92, 30)),
+                            prefixIcon: InkWell(
+                              onTap: () => setState(() {
+                                if (!(_returnqty <= 0)) _returnqty--;
+                                widget.onPrefixTap != null
+                                    ? widget.onPrefixTap!(_returnqty)
+                                    : null;
+                                setQty();
+                              }),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: AcnooAppColors.kPrimary,
+                                  borderRadius: BorderRadius.horizontal(
+                                    left: Radius.circular(6),
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.remove,
+                                  color: _returnqty <= 0
+                                      ? Colors.grey[400]
+                                      : Colors.white,
+                                ),
+                              ),
+                            ),
+                            suffixIcon: InkWell(
+                              onTap: () => setState(() {
+                                if (!(widget.selectedQty <= _returnqty))
+                                  _returnqty++;
+                                widget.onSuffixTap != null
+                                    ? widget.onSuffixTap!(_returnqty)
+                                    : null;
+                                setQty();
+                              }),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: AcnooAppColors.kPrimary,
+                                  borderRadius: BorderRadius.horizontal(
+                                    right: Radius.circular(6),
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.add,
+                                  color: widget.selectedQty == _returnqty
+                                      ? Colors.grey[400]
+                                      : Colors.white,
+                                ),
+                              ),
+                            ),
+                            prefixIconConstraints: BoxConstraints.tight(
+                              Size(24, 30),
+                            ),
+                            suffixIconConstraints: BoxConstraints.tight(
+                              Size(24, 30),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: AcnooAppColors.kPrimary,
+                                width: 1.75,
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                color: AcnooAppColors.kPrimary,
+                                width: 1.75,
+                              ),
+                            ),
+                          ),
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          textAlign: TextAlign.center,
+                          onChanged: (value) {
+                            int _enteredQty = int.tryParse(value) ?? 0;
 
-                          _returnqty = _enteredQty;
+                            if (widget.selectedQty < _enteredQty) {
+                              showScaffoldToast(
+                                context: context,
+                                message: 'Invalid return quantity',
+                              );
+                              return;
+                            } else {
+                              widget.onReturnChange != null
+                                  ? widget.onReturnChange!(_enteredQty)
+                                  : null;
 
-                          setQty();
-                        }
-                      },
-                      onEditingComplete: () {
-                        setState(() => FocusScope.of(context).unfocus());
-                      })
+                              _returnqty = _enteredQty;
+
+                              setQty();
+                            }
+                          },
+                          onEditingComplete: () {
+                            setState(() => FocusScope.of(context).unfocus());
+                          }),
+                    ],
+                  )
                 ],
               ).marginOnly(bottom: 8),
             ),
