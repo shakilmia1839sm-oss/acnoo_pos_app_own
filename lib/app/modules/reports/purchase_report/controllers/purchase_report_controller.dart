@@ -1,27 +1,78 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+
+import '../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../data/products/purchase/purchase_repo.dart';
 
 class PurchaseReportController extends GetxController {
-  final TextEditingController fromDateController = TextEditingController();
-  final TextEditingController toDateController = TextEditingController();
+  //-------------Api Repo-------------//
+  final purchaseRepo = PurchaseRepoSingleton.instance;
+  //-------------Api Repo-------------//
 
-  List<String> filterByFrequency = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
-  ];
-  RxString selectedFilterByFrequency = ''.obs;
+  String? fromDate;
+  String? toDate;
+  String? selectedPurchaseType;
+
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Purchase': null,
+    'Paid Purchase': 'Paid',
+    'Due Purchase': 'Due',
+    'Return Purchase': 'Return',
+  };
+
+  //------------Purchases List Pagination Properties------------//
+  final int pageSize = 4;
+  final PagingController<int, PurchaseData> pagingController =
+      PagingController(firstPageKey: 1);
+
+  Future<List<PurchaseData>> getPurchasesList(int pageKey) async {
+    try {
+      final result = await purchaseRepo.searchPurchaseList(
+        nextPage: pageKey.toString(),
+        searchQuery: searchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
+        filter: selectedPurchaseType,
+      );
+
+      if (result != null) {
+        var _data = result['data'] as PurchaseListModel;
+
+        return _data.data?.purchase?.data ?? [];
+      }
+    } catch (error) {
+      print('Error fetching Purchases list: $error');
+    }
+
+    return [];
+  }
+
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getPurchasesList(pageKey);
+
+      final isLastPage = newItems.length < pageSize;
+
+      if (isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+  //------------Purchases List Pagination Properties------------//
+
+  late final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() {
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
     super.onInit();
-    selectedFilterByFrequency.value = filterByFrequency.first;
-
-    fromDateController.text = DateFormat('dd MMM yyyy')
-        .format(DateTime.now().subtract(Duration(days: 2)));
-
-    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }
