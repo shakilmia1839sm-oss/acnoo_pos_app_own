@@ -15,7 +15,16 @@ class PurchaseListController extends GetxController
   final int pageSize = 4;
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-  String? selectedFilter;
+
+  String? selectedPurchaseType;
+
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Purchase': null,
+    'Paid Purchase': 'Paid',
+    'Due Purchase': 'Due',
+    'Return Purchase': 'Return',
+  };
+
   //------------Purchase List Filter Properties------------//
 
   //------------Purchase List Pagination Properties------------//
@@ -23,23 +32,25 @@ class PurchaseListController extends GetxController
       PagingController(firstPageKey: 1);
 
   Future<List<PurchaseData>> getPurchaseList(int pageKey) async {
+    PurchaseListModel? _data;
     try {
       final result = await purchaseRepo.searchPurchaseList(
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
         fromDate: fromDate,
         toDate: toDate,
-        filter: selectedFilter,
+        filter: selectedPurchaseType,
       );
 
       if (result != null) {
-        var _data = result['data'] as PurchaseListModel;
+        _data = result['data'] as PurchaseListModel;
 
-        calculateOverview(_data);
         return _data.data?.purchase?.data ?? [];
       }
     } catch (error) {
       print('Error fetching purchase list: $error');
+    } finally {
+      calculateOverview(_data);
     }
 
     return [];
@@ -62,26 +73,6 @@ class PurchaseListController extends GetxController
     }
   }
   //------------Purchase List Pagination Properties------------//
-
-  /* //! This fuction is commented out cause purchase cannot be deleted
-  Future<void> deletePurchase(int purchaseID) async {
-    await Get.showOverlay(
-      asyncFunction: () async {
-        try {
-          await purchaseRepo.deletePurchase(purchaseID);
-          purchaseRepo.purchaseList?.data?.purchase?.data
-              ?.removeWhere((product) => product.id == purchaseID);
-        } catch (e) {
-          print("Error deleting brand: $e");
-        }
-      },
-      loadingWidget: Center(
-        child: CircularProgressIndicator(),
-      ),
-    ).then(
-      (value) => update(),
-    );
-  } */
 
   RxNum totalPurchase = RxNum(0);
   RxNum totalDue = RxNum(0);

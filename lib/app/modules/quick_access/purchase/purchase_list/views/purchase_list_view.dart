@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -76,19 +77,33 @@ class PurchaseListView extends StatelessWidget {
                 //SearchField
                 AcnooSearchInputField(
                   onFilterTap: () => showModalBottomSheet(
-                    context: context,
-                    builder: (context) => _FilterBottomSheet(
-                      selectedValue: controller.selectedFilter,
-                      onChanged: (value) {
-                        controller.selectedFilter = value;
-                        controller.pagingController.refresh();
-                      },
-                    ),
-                    isScrollControlled: true,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(30),
                       ),
+                    ),
+                    context: context,
+                    builder: (context) => AcnooFilterBottomSheet(
+                      filters: [
+                        // Party Type Filter
+                        AcnooCustomFilters(
+                          title: 'Purchase Type',
+                          filterItems: controller.filters.entries
+                              .map((e) => DropdownMenuItem(
+                                    child: Text(e.key),
+                                    value: e.value,
+                                  ))
+                              .toList(),
+                        )
+                      ],
+                      selectedValues: {
+                        "Purchase Type": controller.selectedPurchaseType,
+                      },
+                      onChanged: (value) {
+                        controller.selectedPurchaseType =
+                            value?['Purchase Type'];
+                        controller.pagingController.refresh();
+                      },
                     ),
                   ),
                   onChanged: (value) {
