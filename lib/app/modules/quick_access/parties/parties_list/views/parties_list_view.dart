@@ -2,9 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
@@ -104,11 +102,27 @@ class PartiesListView extends StatelessWidget {
                       ),
                     ),
                     context: context,
-                    builder: (context) => AcnooFilterBottomSheet(
-                      filters: controller.filters,
+                    builder: (context) => AcnooFilterBottomSheet<dynamic>(
+                      filters: controller.filters.entries
+                          .map((filter) => AcnooCustomFilters<dynamic>(
+                                title: filter.key,
+                                filterItems: filter.value.entries
+                                    .map((e) => DropdownMenuItem<dynamic>(
+                                          child: Text(e.key),
+                                          value: e.value,
+                                        ))
+                                    .toList(),
+                              ))
+                          .toList(),
+                      selectedValues: {
+                        "Party Type": controller.selectedPartyType,
+                        "Status": controller.selectedStatus,
+                      },
                       onChanged: (value) {
-                        controller.selectedFilter = value?.first.selectedValue;
-                        controller.pagingController.refresh();
+                        controller.selectedPartyType = value?["Party Type"];
+                        controller.selectedStatus = value?["Status"];
+                        print(controller.selectedPartyType);
+                        print(controller.selectedStatus);
                       },
                     ),
                   ),

@@ -4,7 +4,6 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
-import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 
 class PartiesListController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
@@ -104,20 +103,23 @@ class PartiesListController extends GetxController {
   //------------Parties List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
   final int pageSize = 4;
-  String? selectedFilter;
+  String? selectedPartyType;
+  String? selectedStatus;
 
-  List<AcnooCustomFilters> filters = [
-    AcnooCustomFilters(
-      title: 'Sales Type*',
-      filters: {
-        'All Parties': null,
-        'Supplier': '1',
-        'Dealer': '2',
-        'Retailer': '3',
-        'Wholesaler': '4',
-      },
-    ),
-  ];
+  Map<String, Map<String, dynamic>> filters = {
+    'Party Type': {
+      'All Parties': null,
+      'Supplier': '1',
+      'Dealer': '2',
+      'Retailer': '3',
+      'Wholesaler': '4',
+    },
+    'Status': {
+      'Paid': 'Paid',
+      'Due': 'Due',
+    },
+  };
+
   //------------Parties List Filter Properties------------//
 
   //------------Parties List Pagination Properties------------//
@@ -129,7 +131,7 @@ class PartiesListController extends GetxController {
       final result = await partiesRepo.searchPartiesList(
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
-        filter: selectedFilter,
+        filter: selectedPartyType,
       );
 
       if (result != null) {
