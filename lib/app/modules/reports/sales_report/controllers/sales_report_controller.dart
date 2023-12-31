@@ -71,31 +71,6 @@ class SalesReportController extends GetxController {
 
   late final TextEditingController searchController = TextEditingController();
 
-  // Future<void> handleFilter({
-  //   String? fromDate,
-  //   String? toDate,
-  //   String? searchString,
-  //   String? status,
-  // }) async {
-  //   salesList.clear();
-  //   Map<String, dynamic>? result = await salesRepo.searchSalesList(
-  //     fromDate: fromDate,
-  //     toDate: toDate,
-  //     searchQuery: searchString,
-  //     filter: status,
-  //   );
-  //   if (result != null) {
-  //     if (result['data'] is SalesListModel) {
-  //       final SalesListModel _data = result['data'];
-  //       salesList(_data.data?.sale?.data ?? []);
-  //     }
-  //   }
-  //   update();
-  // }
-
-  final TextEditingController fromDateController = TextEditingController();
-  final TextEditingController toDateController = TextEditingController();
-
   @override
   void onInit() async {
     pagingController.addPageRequestListener(
