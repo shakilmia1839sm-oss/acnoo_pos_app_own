@@ -94,10 +94,25 @@ class SalesListView extends StatelessWidget {
                       ),
                     ),
                     context: context,
-                    builder: (context) => AcnooFilterBottomSheet(
-                      filters: controller.filters,
+                    builder: (context) => AcnooFilterBottomSheet<String?>(
+                      filters: [
+                        AcnooCustomFilters(
+                          title: 'Sales Type*',
+                          filterItems: controller.filters.entries
+                              .map(
+                                (filter) => DropdownMenuItem<String?>(
+                                  child: Text(filter.key),
+                                  value: filter.value,
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      ],
+                      selectedValues: {
+                        'Sales Type*': controller.selectedFilter
+                      },
                       onChanged: (value) {
-                        controller.selectedFilter = value?.first.selectedValue;
+                        controller.selectedFilter = value?['Sales Type*'];
                         controller.pagingController.refresh();
                       },
                     ),
@@ -148,19 +163,6 @@ class SalesListView extends StatelessWidget {
                         controller.update();
                       },
                     ),
-
-                    /*
-                    onDelete: () => Get.dialog(
-                      ShowRemoveAlert(
-                        msg: 'Are you sure you want to delete this product?',
-                        onCancel: () => Get.close(1),
-                        onYes: () async {
-                          await controller.deleteSales(item.id!.toInt()).then(
-                                (value) => Get.close(1),
-                              );
-                        },
-                      ),
-                    ), */
                   ),
                 ),
               ),

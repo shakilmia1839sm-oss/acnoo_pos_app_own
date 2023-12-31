@@ -5,7 +5,6 @@ import 'package:intl/intl.dart';
 
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
-import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 
 class SalesListController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
@@ -17,18 +16,13 @@ class SalesListController extends GetxController {
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? selectedFilter;
   //Filter By Frequency
-  List<AcnooCustomFilters> filters = [
-    AcnooCustomFilters(
-      title: 'Sales Type*',
-      filters: {
-        'All Sales': null,
-        'Due Sales': 'Due',
-        'Paid Sales': 'Paid',
-        'Return Sales': 'Return',
-        'Loan Sales': 'Loan',
-      },
-    ),
-  ];
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Sales': null,
+    'Due Sales': 'Due',
+    'Paid Sales': 'Paid',
+    'Return Sales': 'Return',
+    'Loan Sales': 'Loan',
+  };
   //------------Sales List Filter Properties------------//
 
   //------------Sales List Pagination Properties------------//
@@ -36,6 +30,7 @@ class SalesListController extends GetxController {
       PagingController(firstPageKey: 1);
 
   Future<List<SaleData>> getSalesList(int pageKey) async {
+    SalesListModel? _data;
     try {
       final result = await salesRepo.searchSalesList(
         nextPage: pageKey.toString(),
@@ -46,15 +41,14 @@ class SalesListController extends GetxController {
       );
 
       if (result != null) {
-        var _data = result['data'] as SalesListModel;
-
-        calculateOverview(_data);
+        _data = result['data'] as SalesListModel;
         return _data.data?.sale?.data ?? [];
       }
     } catch (error) {
       print('Error fetching sales list: $error');
+    } finally {
+      calculateOverview(_data);
     }
-
     return [];
   }
 
