@@ -13,7 +13,15 @@ class SalesReportController extends GetxController {
   String? fromDate;
   String? toDate;
 
-  String? selectedFilter;
+  String? selectedSaleType;
+
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Sale': null,
+    'Paid Sale': 'Paid',
+    'Due Sale': 'Due',
+    'Loan Sale': 'Loan',
+    'Return Sale': 'Return',
+  };
 
   //------------Sales List Pagination Properties------------//
   final int pageSize = 4;
@@ -28,7 +36,7 @@ class SalesReportController extends GetxController {
         searchQuery: searchController.text,
         fromDate: fromDate,
         toDate: toDate,
-        filter: selectedFilter,
+        filter: selectedSaleType,
       );
 
       if (result != null) {

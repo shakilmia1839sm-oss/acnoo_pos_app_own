@@ -1,4 +1,3 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -293,9 +292,23 @@ class SalesReportView extends StatelessWidget {
                     ),
                     context: context,
                     builder: (context) => AcnooFilterBottomSheet(
-                      filters: [],
+                      filters: [
+                        // Party Type Filter
+                        AcnooCustomFilters(
+                          title: 'Sale Type',
+                          filterItems: controller.filters.entries
+                              .map((e) => DropdownMenuItem(
+                                    child: Text(e.key),
+                                    value: e.value,
+                                  ))
+                              .toList(),
+                        )
+                      ],
+                      selectedValues: {
+                        "Sale Type": controller.selectedSaleType,
+                      },
                       onChanged: (value) {
-                        controller.selectedFilter = value?.first.selectedValue;
+                        controller.selectedSaleType = value?['Sale Type'];
                         controller.pagingController.refresh();
                       },
                     ),
@@ -332,120 +345,6 @@ class SalesReportView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class SalesReportBottomSheet extends StatelessWidget {
-  const SalesReportBottomSheet({super.key, required this.controller});
-
-  final SalesReportController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    String? _tempFilter;
-    List<String> status = [
-      "All",
-      "Due",
-      "Paid",
-      "Advanced",
-    ];
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        //Heading
-        Container(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Filter',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.spMax,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              InkWell(
-                onTap: () => Get.close(1),
-                child: Icon(Icons.close, size: 24.sp),
-              )
-            ],
-          ),
-        ),
-        Padding(
-          padding: REdgeInsets.all(24),
-          child: Column(
-            children: [
-              DropdownButtonFormField2<String>(
-                dropdownStyleData: DropdownStyleData(width: 366.w),
-                decoration: InputDecoration(
-                  labelText: 'Status*',
-                  hintText: 'Select one Ex: paid, unpaid, return',
-                ),
-                items: status
-                    .map(
-                      (element) => DropdownMenuItem(
-                        child: Text(element),
-                        value: element,
-                      ),
-                    )
-                    .toList(),
-                value: controller.selectedFilter,
-                onChanged: (value) => switch (value) {
-                  "All" => _tempFilter = null,
-                  _ => _tempFilter = value,
-                },
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: REdgeInsets.fromLTRB(24, 0, 24, 24),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: () => Get.close(1),
-                  style: AcnooButtonStyle.kSecondaryButton.copyWith(
-                    foregroundColor:
-                        MaterialStateProperty.all(AcnooAppColors.k06),
-                    backgroundColor: MaterialStateProperty.all(
-                      AcnooAppColors.k06.withOpacity(0.1),
-                    ),
-                    shape: MaterialStateProperty.all(
-                      RoundedRectangleBorder(
-                        side: BorderSide(
-                          color: AcnooAppColors.k06,
-                          width: 1.25,
-                        ),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                  ),
-                  child: Text('Cancel'),
-                ),
-              ),
-              RSizedBox(width: 18),
-              Expanded(
-                child: TextButton(
-                  onPressed: () {
-                    controller.selectedFilter = _tempFilter;
-                    Get.close(1);
-                  },
-                  style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text('Apply'),
-                ),
-              )
-            ],
-          ),
-        )
-      ],
     );
   }
 }
