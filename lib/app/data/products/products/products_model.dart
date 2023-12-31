@@ -181,13 +181,13 @@ class Product {
   String? createdAt;
   String? updatedAt;
   dynamic deletedAt;
-  num? laravelThroughKey;
+  int? laravelThroughKey;
   Brand? brand;
   PModel? pModel;
   ProductCategory? productCategory;
   Unit? unit;
   Warehouse? warehouse;
-  List<dynamic>? productStocks;
+  List<ProductStocks>? productStocks;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -378,6 +378,219 @@ class Message {
   }
 }
 
+class ProductStocks {
+  int? id;
+  int? productId;
+  int? colorId;
+  int? sizeId;
+  int? typeId;
+  int? capacityId;
+  int? weightId;
+  Color? color;
+  Size? size;
+  Capacity? capacity;
+  Weight? weight;
+  Type? type;
+
+  ProductStocks({
+    this.id,
+    this.productId,
+    this.colorId,
+    this.sizeId,
+    this.typeId,
+    this.capacityId,
+    this.weightId,
+    this.color,
+    this.size,
+    this.capacity,
+    this.weight,
+    this.type,
+  });
+
+  ProductStocks.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is int) {
+      id = json["id"];
+    }
+    if (json["product_id"] is int) {
+      productId = json["product_id"];
+    }
+    if (json["color_id"] is int) {
+      colorId = json["color_id"];
+    }
+    if (json["size_id"] is int) {
+      sizeId = json["size_id"];
+    }
+    if (json["type_id"] is int) {
+      typeId = json["type_id"];
+    }
+    if (json["capacity_id"] is int) {
+      capacityId = json["capacity_id"];
+    }
+    if (json["weight_id"] is int) {
+      weightId = json["weight_id"];
+    }
+    if (json["color"] is Map) {
+      color = json["color"] == null ? null : Color.fromJson(json["color"]);
+    }
+    if (json["size"] is Map) {
+      size = json["size"] == null ? null : Size.fromJson(json["size"]);
+    }
+    if (json["capacity"] is Map) {
+      capacity =
+          json["capacity"] == null ? null : Capacity.fromJson(json["capacity"]);
+    }
+    if (json["weight"] is Map) {
+      weight = json["weight"] == null ? null : Weight.fromJson(json["weight"]);
+    }
+    if (json["type"] is Map) {
+      type = json["type"] == null ? null : Type.fromJson(json["type"]);
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["product_id"] = productId;
+    _data["color_id"] = colorId;
+    _data["size_id"] = sizeId;
+    _data["type_id"] = typeId;
+    _data["capacity_id"] = capacityId;
+    _data["weight_id"] = weightId;
+    if (color != null) {
+      _data["color"] = color?.toJson();
+    }
+    if (size != null) {
+      _data["size"] = size?.toJson();
+    }
+    if (capacity != null) {
+      _data["capacity"] = capacity?.toJson();
+    }
+    if (weight != null) {
+      _data["weight"] = weight?.toJson();
+    }
+    if (type != null) {
+      _data["type"] = type?.toJson();
+    }
+
+    return _data;
+  }
+}
+
+class Color {
+  int? id;
+  String? name;
+
+  Color({this.id, this.name});
+
+  Color.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is int) {
+      id = json["id"];
+    }
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["name"] = name;
+    return _data;
+  }
+}
+
+class Size {
+  int? id;
+  String? name;
+
+  Size({this.id, this.name});
+
+  Size.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is int) {
+      id = json["id"];
+    }
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["name"] = name;
+    return _data;
+  }
+}
+
+class Type {
+  int? id;
+  String? name;
+
+  Type({this.id, this.name});
+
+  Type.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is int) {
+      id = json["id"];
+    }
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["name"] = name;
+    return _data;
+  }
+}
+
+class Weight {
+  int? id;
+  String? name;
+
+  Weight({this.id, this.name});
+
+  Weight.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is int) {
+      id = json["id"];
+    }
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["name"] = name;
+    return _data;
+  }
+}
+
+class Capacity {
+  int? id;
+  String? name;
+
+  Capacity({this.id, this.name});
+
+  Capacity.fromJson(Map<String, dynamic> json) {
+    if (json["id"] is int) {
+      id = json["id"];
+    }
+    if (json["name"] is String) {
+      name = json["name"];
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["name"] = name;
+    return _data;
+  }
+}
+
 class CustomVariation {
   int? colorID;
   int? sizeID;
@@ -385,5 +598,12 @@ class CustomVariation {
   int? capacityId;
   int? typeId;
   int quantity;
-  CustomVariation({this.colorID, this.sizeID,this.weightId, this.capacityId, this.typeId, required this.quantity});
+  CustomVariation({
+    this.colorID,
+    this.sizeID,
+    this.weightId,
+    this.capacityId,
+    this.typeId,
+    required this.quantity,
+  });
 }

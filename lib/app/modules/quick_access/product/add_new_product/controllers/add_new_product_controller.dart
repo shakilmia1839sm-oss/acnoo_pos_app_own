@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
-import '../../../../../data/products/capacity/capacities_model.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as cp;
 import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/colors/colors_model.dart';
@@ -24,7 +24,7 @@ import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/warranty/warranty_repo.dart';
 import '../../../../../data/products/weight/weight_repo.dart';
-import '../../../../../data/products/weight/weights_mode.dart';
+import '../../../../../data/products/weight/weights_mode.dart' as wm;
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
@@ -54,13 +54,12 @@ class AddNewProductController extends GetxController
     return true;
   }
 
-
   List<int> deletedIndex = [];
   List<int> variationQuantity = [];
   List<ProductColor> colorList = [];
   List<ProductSize> sizeList = [];
-  List<Weight> weightList = [];
-  List<Capacity> capacityList = [];
+  List<wm.Weight> weightList = [];
+  List<cp.Capacity> capacityList = [];
   List<Types> typeList = [];
 
   RxBool isLoading = false.obs;
