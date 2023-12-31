@@ -46,7 +46,7 @@ class ReturnView extends StatelessWidget {
                       child: Text('Cancel'),
                     ),
                   ),
-                  RSizedBox(width: 20),
+                  const Gap(20),
                   Expanded(
                     child: TextButton(
                       onPressed: () {
@@ -273,6 +273,9 @@ class ReturnView extends StatelessWidget {
                                                   num.parse(refItem.salePrice),
                                               selectedQty:
                                                   int.parse(refItem.quantity),
+                                              hasSerialNo: refItem
+                                                      .serialNo?.isNotEmpty ??
+                                                  true,
                                               productUnit: refItem.unit?.name,
                                               freeQty: int.parse(
                                                   refItem.freeQuantity),
@@ -297,6 +300,9 @@ class ReturnView extends StatelessWidget {
                                                 item.quantity =
                                                     value.toString();
                                                 print(value);
+                                              },
+                                              onSerialTap: () {
+                                                print('object');
                                               },
                                               showItemName: true,
                                               showItemPrice: true,
