@@ -122,10 +122,11 @@ class InvoicePrintSettingView extends StatelessWidget {
                   child: InkWell(
                     onTap: () async {
                       var purchase = controller.isPurchase();
-                      if(purchase){
+                      if (purchase) {
                         var paths = await generatePurchaseDocument(
-                            saleInvoice: controller.purchaseInvoice!,
-                            userInfo: controller.userInfo!, settings: controller.invoiceSettings,
+                          saleInvoice: controller.purchaseInvoice!,
+                          userInfo: controller.userInfo!,
+                          settings: controller.invoiceSettings,
                         );
                         final result = await Share.shareXFiles([XFile(paths)],
                             text: 'Invoice');
@@ -134,10 +135,12 @@ class InvoicePrintSettingView extends StatelessWidget {
                           print('Thank you for sharing the picture!');
                         }
                         print(paths);
-                      }else{
+                      } else {
                         var paths = await generateSaleDocument(
-                            saleInvoice: controller.saleInvoice!,
-                            userInfo: controller.userInfo!, settings: controller.invoiceSettings,);
+                          saleInvoice: controller.saleInvoice!,
+                          userInfo: controller.userInfo!,
+                          settings: controller.invoiceSettings,
+                        );
                         final result = await Share.shareXFiles([XFile(paths)],
                             text: 'Invoice');
 
@@ -146,7 +149,6 @@ class InvoicePrintSettingView extends StatelessWidget {
                         }
                         print(paths);
                       }
-
                     },
                     child: Container(
                       height: 87.h,
@@ -282,10 +284,12 @@ class InvoicePrintSettingView extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      DateFormat('dd MMM yyyy').format(DateTime.tryParse(
-                          controller.saleInvoice?.saleDate ??
-                              controller.purchaseInvoice?.purchaseDate ??
-                              '20230110 242000')!),
+                      DateFormat('dd MMM yyyy').format(
+                        controller.purchaseInvoice?.purchaseDate ??
+                            DateTime.tryParse(
+                                controller.saleInvoice?.saleDate ??
+                                    '20230110 242000')!,
+                      ),
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 12.spMax,
                       ),
@@ -310,7 +314,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Time: ${DateFormat('hh:mm a').format(DateTime.tryParse(controller.saleInvoice?.saleDate ?? controller.purchaseInvoice?.purchaseDate ?? '20230110 242000')!)}',
+                      'Time: ${DateFormat('hh:mm a').format(controller.purchaseInvoice?.purchaseDate ?? DateTime.tryParse(controller.saleInvoice?.saleDate ?? '20230110 242000')!)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 12.spMax,
                       ),

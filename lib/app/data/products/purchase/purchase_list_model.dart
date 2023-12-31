@@ -1,34 +1,34 @@
+import 'dart:convert';
+
 class PurchaseListModel {
   bool? success;
   Message? message;
   Data? data;
 
-  PurchaseListModel({this.success, this.message, this.data});
+  PurchaseListModel({
+    this.success,
+    this.message,
+    this.data,
+  });
 
-  PurchaseListModel.fromJson(Map<String, dynamic> json) {
-    if (json["success"] is bool) {
-      success = json["success"];
-    }
-    if (json["message"] is Map) {
-      message =
-          json["message"] == null ? null : Message.fromJson(json["message"]);
-    }
-    if (json["data"] is Map) {
-      data = json["data"] == null ? null : Data.fromJson(json["data"]);
-    }
-  }
+  factory PurchaseListModel.fromRawJson(String str) =>
+      PurchaseListModel.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["success"] = success;
-    if (message != null) {
-      _data["message"] = message?.toJson();
-    }
-    if (data != null) {
-      _data["data"] = data?.toJson();
-    }
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory PurchaseListModel.fromJson(Map<String, dynamic> json) =>
+      PurchaseListModel(
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message?.toJson(),
+        "data": data?.toJson(),
+      };
 }
 
 class Data {
@@ -36,104 +36,39 @@ class Data {
   List<PurchaseGrandInfo>? purchaseGrandInfo;
   List<PurchaseFilterTotal>? purchaseFilterTotal;
 
-  Data({this.purchase, this.purchaseGrandInfo, this.purchaseFilterTotal});
+  Data({
+    this.purchase,
+    this.purchaseGrandInfo,
+    this.purchaseFilterTotal,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
-    if (json["purchase"] is Map) {
-      purchase =
-          json["purchase"] == null ? null : Purchase.fromJson(json["purchase"]);
-    }
-    if (json["purchase_grand_info"] is List) {
-      purchaseGrandInfo = json["purchase_grand_info"] == null
-          ? null
-          : (json["purchase_grand_info"] as List)
-              .map((e) => PurchaseGrandInfo.fromJson(e))
-              .toList();
-    }
-    if (json["purchase_filter_total"] is List) {
-      purchaseFilterTotal = json["purchase_filter_total"] == null
-          ? null
-          : (json["purchase_filter_total"] as List)
-              .map((e) => PurchaseFilterTotal.fromJson(e))
-              .toList();
-    }
-  }
+  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    if (purchase != null) {
-      _data["purchase"] = purchase?.toJson();
-    }
-    if (purchaseGrandInfo != null) {
-      _data["purchase_grand_info"] =
-          purchaseGrandInfo?.map((e) => e.toJson()).toList();
-    }
-    if (purchaseFilterTotal != null) {
-      _data["purchase_filter_total"] =
-          purchaseFilterTotal?.map((e) => e.toJson()).toList();
-    }
-    return _data;
-  }
-}
+  String toRawJson() => json.encode(toJson());
 
-class PurchaseFilterTotal {
-  int? purchaseTotal;
-  int? purchasePaid;
-  int? purchaseDue;
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+        purchase: json["purchase"] == null
+            ? null
+            : Purchase.fromJson(json["purchase"]),
+        purchaseGrandInfo: json["purchase_grand_info"] == null
+            ? []
+            : List<PurchaseGrandInfo>.from(json["purchase_grand_info"]!
+                .map((x) => PurchaseGrandInfo.fromJson(x))),
+        purchaseFilterTotal: json["purchase_filter_total"] == null
+            ? []
+            : List<PurchaseFilterTotal>.from(json["purchase_filter_total"]!
+                .map((x) => PurchaseFilterTotal.fromJson(x))),
+      );
 
-  PurchaseFilterTotal(
-      {this.purchaseTotal, this.purchasePaid, this.purchaseDue});
-
-  PurchaseFilterTotal.fromJson(Map<String, dynamic> json) {
-    if (json["purchase_total"] is num) {
-      purchaseTotal = (json["purchase_total"] as num).toInt();
-    }
-    if (json["purchase_paid"] is num) {
-      purchasePaid = (json["purchase_paid"] as num).toInt();
-    }
-    if (json["purchase_due"] is num) {
-      purchaseDue = (json["purchase_due"] as num).toInt();
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["purchase_total"] = purchaseTotal;
-    _data["purchase_paid"] = purchasePaid;
-    _data["purchase_due"] = purchaseDue;
-    return _data;
-  }
-}
-
-class PurchaseGrandInfo {
-  int? purchaseTotalAmount;
-  int? purchasePaidAmount;
-  int? purchaseDueAmount;
-
-  PurchaseGrandInfo(
-      {this.purchaseTotalAmount,
-      this.purchasePaidAmount,
-      this.purchaseDueAmount});
-
-  PurchaseGrandInfo.fromJson(Map<String, dynamic> json) {
-    if (json["purchase_total_amount"] is num) {
-      purchaseTotalAmount = (json["purchase_total_amount"] as num).toInt();
-    }
-    if (json["purchase_paid_amount"] is num) {
-      purchasePaidAmount = (json["purchase_paid_amount"] as num).toInt();
-    }
-    if (json["purchase_due_amount"] is num) {
-      purchaseDueAmount = (json["purchase_due_amount"] as num).toInt();
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["purchase_total_amount"] = purchaseTotalAmount;
-    _data["purchase_paid_amount"] = purchasePaidAmount;
-    _data["purchase_due_amount"] = purchaseDueAmount;
-    return _data;
-  }
+  Map<String, dynamic> toJson() => {
+        "purchase": purchase?.toJson(),
+        "purchase_grand_info": purchaseGrandInfo == null
+            ? []
+            : List<dynamic>.from(purchaseGrandInfo!.map((x) => x.toJson())),
+        "purchase_filter_total": purchaseFilterTotal == null
+            ? []
+            : List<dynamic>.from(purchaseFilterTotal!.map((x) => x.toJson())),
+      };
 }
 
 class Purchase {
@@ -143,122 +78,75 @@ class Purchase {
   int? from;
   int? lastPage;
   String? lastPageUrl;
-  List<Links>? links;
-  String? nextPageUrl;
+  List<Link>? links;
+  dynamic nextPageUrl;
   String? path;
   int? perPage;
   dynamic prevPageUrl;
   int? to;
   int? total;
 
-  Purchase(
-      {this.currentPage,
-      this.data,
-      this.firstPageUrl,
-      this.from,
-      this.lastPage,
-      this.lastPageUrl,
-      this.links,
-      this.nextPageUrl,
-      this.path,
-      this.perPage,
-      this.prevPageUrl,
-      this.to,
-      this.total});
+  Purchase({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
+  });
 
-  Purchase.fromJson(Map<String, dynamic> json) {
-    if (json["current_page"] is num) {
-      currentPage = (json["current_page"] as num).toInt();
-    }
-    if (json["data"] is List) {
-      data = json["data"] == null
-          ? null
-          : (json["data"] as List)
-              .map((e) => PurchaseData.fromJson(e))
-              .toList();
-    }
-    if (json["first_page_url"] is String) {
-      firstPageUrl = json["first_page_url"];
-    }
-    if (json["from"] is num) {
-      from = (json["from"] as num).toInt();
-    }
-    if (json["last_page"] is num) {
-      lastPage = (json["last_page"] as num).toInt();
-    }
-    if (json["last_page_url"] is String) {
-      lastPageUrl = json["last_page_url"];
-    }
-    if (json["links"] is List) {
-      links = json["links"] == null
-          ? null
-          : (json["links"] as List).map((e) => Links.fromJson(e)).toList();
-    }
-    if (json["next_page_url"] is String) {
-      nextPageUrl = json["next_page_url"];
-    }
-    if (json["path"] is String) {
-      path = json["path"];
-    }
-    if (json["per_page"] is num) {
-      perPage = (json["per_page"] as num).toInt();
-    }
-    prevPageUrl = json["prev_page_url"];
-    if (json["to"] is num) {
-      to = (json["to"] as num).toInt();
-    }
-    if (json["total"] is num) {
-      total = (json["total"] as num).toInt();
-    }
-  }
+  factory Purchase.fromRawJson(String str) =>
+      Purchase.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["current_page"] = currentPage;
-    if (data != null) {
-      _data["data"] = data?.map((e) => e.toJson()).toList();
-    }
-    _data["first_page_url"] = firstPageUrl;
-    _data["from"] = from;
-    _data["last_page"] = lastPage;
-    _data["last_page_url"] = lastPageUrl;
-    if (links != null) {
-      _data["links"] = links?.map((e) => e.toJson()).toList();
-    }
-    _data["next_page_url"] = nextPageUrl;
-    _data["path"] = path;
-    _data["per_page"] = perPage;
-    _data["prev_page_url"] = prevPageUrl;
-    _data["to"] = to;
-    _data["total"] = total;
-    return _data;
-  }
-}
+  String toRawJson() => json.encode(toJson());
 
-class Links {
-  dynamic url;
-  String? label;
-  bool? active;
+  factory Purchase.fromJson(Map<String, dynamic> json) => Purchase(
+        currentPage: json["current_page"],
+        data: json["data"] == null
+            ? []
+            : List<PurchaseData>.from(
+                json["data"]!.map((x) => PurchaseData.fromJson(x))),
+        firstPageUrl: json["first_page_url"],
+        from: json["from"],
+        lastPage: json["last_page"],
+        lastPageUrl: json["last_page_url"],
+        links: json["links"] == null
+            ? []
+            : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
+        nextPageUrl: json["next_page_url"],
+        path: json["path"],
+        perPage: json["per_page"],
+        prevPageUrl: json["prev_page_url"],
+        to: json["to"],
+        total: json["total"],
+      );
 
-  Links({this.url, this.label, this.active});
-
-  Links.fromJson(Map<String, dynamic> json) {
-    url = json["url"];
-    if (json["label"] is String) {
-      label = json["label"];
-    }
-    if (json["active"] is bool) {
-      active = json["active"];
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["url"] = url;
-    _data["label"] = label;
-    _data["active"] = active;
-    return _data;
-  }
+  Map<String, dynamic> toJson() => {
+        "current_page": currentPage,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "first_page_url": firstPageUrl,
+        "from": from,
+        "last_page": lastPage,
+        "last_page_url": lastPageUrl,
+        "links": links == null
+            ? []
+            : List<dynamic>.from(links!.map((x) => x.toJson())),
+        "next_page_url": nextPageUrl,
+        "path": path,
+        "per_page": perPage,
+        "prev_page_url": prevPageUrl,
+        "to": to,
+        "total": total,
+      };
 }
 
 class PurchaseData {
@@ -270,651 +158,687 @@ class PurchaseData {
   String? invoice;
   String? purchaseInvoice;
   int? reward;
-  int? totalAmount;
-  int? discount;
-  int? discountPercent;
-  int? vatAmount;
-  int? vatPercent;
-  int? paidAmount;
-  int? dueAmount;
-  int? grandTotal;
+  num? totalAmount;
+  num? discount;
+  num? discountPercent;
+  num? vatAmount;
+  num? vatPercent;
+  num? grandTotal;
   String? paidStatus;
+  num? paidAmount;
+  num? dueAmount;
   int? status;
   int? paymentTypeId;
-  dynamic paymentAccountCard;
-  String? purchaseDate;
-  dynamic dueDate;
-  dynamic note;
-  dynamic image;
-  String? createdAt;
-  String? updatedAt;
-  dynamic deletedAt;
+  String? paymentAccountCard;
+  DateTime? purchaseDate;
+  DateTime? dueDate;
+  String? note;
+  String? image;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
   int? laravelThroughKey;
   Party? party;
-  List<PurchaseDetails>? purchaseDetails;
+  List<PurchaseDetail>? purchaseDetails;
 
-  PurchaseData(
-      {this.id,
-      this.businessId,
-      this.userId,
-      this.partyId,
-      this.warehouseId,
-      this.invoice,
-      this.purchaseInvoice,
-      this.reward,
-      this.totalAmount,
-      this.discount,
-      this.discountPercent,
-      this.vatAmount,
-      this.vatPercent,
-      this.paidAmount,
-      this.dueAmount,
-      this.grandTotal,
-      this.paidStatus,
-      this.status,
-      this.paymentTypeId,
-      this.paymentAccountCard,
-      this.purchaseDate,
-      this.dueDate,
-      this.note,
-      this.image,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.laravelThroughKey,
-      this.party,
-      this.purchaseDetails});
+  PurchaseData({
+    this.id,
+    this.businessId,
+    this.userId,
+    this.partyId,
+    this.warehouseId,
+    this.invoice,
+    this.purchaseInvoice,
+    this.reward,
+    this.totalAmount,
+    this.discount,
+    this.discountPercent,
+    this.vatAmount,
+    this.vatPercent,
+    this.grandTotal,
+    this.paidStatus,
+    this.paidAmount,
+    this.dueAmount,
+    this.status,
+    this.paymentTypeId,
+    this.paymentAccountCard,
+    this.purchaseDate,
+    this.dueDate,
+    this.note,
+    this.image,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.laravelThroughKey,
+    this.party,
+    this.purchaseDetails,
+  });
 
-  PurchaseData.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["business_id"] is num) {
-      businessId = (json["business_id"] as num).toInt();
-    }
-    if (json["user_id"] is num) {
-      userId = (json["user_id"] as num).toInt();
-    }
-    if (json["party_id"] is num) {
-      partyId = (json["party_id"] as num).toInt();
-    }
-    if (json["warehouse_id"] is num) {
-      warehouseId = (json["warehouse_id"] as num).toInt();
-    }
-    if (json["invoice"] is String) {
-      invoice = json["invoice"];
-    }
-    if (json["purchase_invoice"] is String) {
-      purchaseInvoice = json["purchase_invoice"];
-    }
-    if (json["reward"] is num) {
-      reward = (json["reward"] as num).toInt();
-    }
-    if (json["total_amount"] is num) {
-      totalAmount = (json["total_amount"] as num).toInt();
-    }
-    if (json["discount"] is num) {
-      discount = (json["discount"] as num).toInt();
-    }
-    if (json["discount_percent"] is num) {
-      discountPercent = (json["discount_percent"] as num).toInt();
-    }
-    if (json["vat_amount"] is num) {
-      vatAmount = (json["vat_amount"] as num).toInt();
-    }
-    if (json["vat_percent"] is num) {
-      vatPercent = (json["vat_percent"] as num).toInt();
-    }
-    if (json["paid_amount"] is num) {
-      paidAmount = (json["paid_amount"] as num).toInt();
-    }
-    if (json["due_amount"] is num) {
-      dueAmount = (json["due_amount"] as num).toInt();
-    }
-    if (json["grand_total"] is num) {
-      grandTotal = (json["grand_total"] as num).toInt();
-    }
-    if (json["paid_status"] is String) {
-      paidStatus = json["paid_status"];
-    }
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    if (json["payment_type_id"] is num) {
-      paymentTypeId = (json["payment_type_id"] as num).toInt();
-    }
-    paymentAccountCard = json["payment_account_card"];
-    if (json["purchase_date"] is String) {
-      purchaseDate = json["purchase_date"];
-    }
-    dueDate = json["due_date"];
-    note = json["note"];
-    image = json["image"];
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    deletedAt = json["deleted_at"];
-    if (json["laravel_through_key"] is num) {
-      laravelThroughKey = (json["laravel_through_key"] as num).toInt();
-    }
-    if (json["party"] is Map) {
-      party = json["party"] == null ? null : Party.fromJson(json["party"]);
-    }
-    if (json["purchase_details"] is List) {
-      purchaseDetails = json["purchase_details"] == null
-          ? null
-          : (json["purchase_details"] as List)
-              .map((e) => PurchaseDetails.fromJson(e))
-              .toList();
-    }
-  }
+  factory PurchaseData.fromRawJson(String str) =>
+      PurchaseData.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["business_id"] = businessId;
-    _data["user_id"] = userId;
-    _data["party_id"] = partyId;
-    _data["warehouse_id"] = warehouseId;
-    _data["invoice"] = invoice;
-    _data["purchase_invoice"] = purchaseInvoice;
-    _data["reward"] = reward;
-    _data["total_amount"] = totalAmount;
-    _data["discount"] = discount;
-    _data["discount_percent"] = discountPercent;
-    _data["vat_amount"] = vatAmount;
-    _data["vat_percent"] = vatPercent;
-    _data["paid_amount"] = paidAmount;
-    _data["due_amount"] = dueAmount;
-    _data["grand_total"] = grandTotal;
-    _data["paid_status"] = paidStatus;
-    _data["status"] = status;
-    _data["payment_type_id"] = paymentTypeId;
-    _data["payment_account_card"] = paymentAccountCard;
-    _data["purchase_date"] = purchaseDate;
-    _data["due_date"] = dueDate;
-    _data["note"] = note;
-    _data["image"] = image;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["deleted_at"] = deletedAt;
-    _data["laravel_through_key"] = laravelThroughKey;
-    if (party != null) {
-      _data["party"] = party?.toJson();
-    }
-    if (purchaseDetails != null) {
-      _data["purchase_details"] =
-          purchaseDetails?.map((e) => e.toJson()).toList();
-    }
-    return _data;
-  }
-}
+  String toRawJson() => json.encode(toJson());
 
-class PurchaseDetails {
-  int? id;
-  int? purchaseId;
-  int? productId;
-  List<String>? serialNo;
-  int? quantity;
-  int? freeQuantity;
-  int? purchasePrice;
-  int? totalPrice;
-  int? salePrice;
-  int? wholesalePrice;
-  int? dealerPrice;
-  List<dynamic>? variation;
-  String? createdAt;
-  String? updatedAt;
-  dynamic deletedAt;
-  Product? product;
+  factory PurchaseData.fromJson(Map<String, dynamic> json) => PurchaseData(
+        id: json["id"],
+        businessId: json["business_id"],
+        userId: json["user_id"],
+        partyId: json["party_id"],
+        warehouseId: json["warehouse_id"],
+        invoice: json["invoice"],
+        purchaseInvoice: json["purchase_invoice"],
+        reward: json["reward"],
+        totalAmount: json["total_amount"],
+        discount: json["discount"],
+        discountPercent: json["discount_percent"],
+        vatAmount: json["vat_amount"],
+        vatPercent: json["vat_percent"],
+        grandTotal: json["grand_total"],
+        paidStatus: json["paid_status"],
+        paidAmount: json["paid_amount"],
+        dueAmount: json["due_amount"],
+        status: json["status"],
+        paymentTypeId: json["payment_type_id"],
+        paymentAccountCard: json["payment_account_card"],
+        purchaseDate: json["purchase_date"] == null
+            ? null
+            : DateTime.parse(json["purchase_date"]),
+        dueDate:
+            json["due_date"] == null ? null : DateTime.parse(json["due_date"]),
+        note: json["note"],
+        image: json["image"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+        laravelThroughKey: json["laravel_through_key"],
+        party: json["party"] == null ? null : Party.fromJson(json["party"]),
+        purchaseDetails: json["purchase_details"] == null
+            ? []
+            : List<PurchaseDetail>.from(json["purchase_details"]!
+                .map((x) => PurchaseDetail.fromJson(x))),
+      );
 
-  PurchaseDetails(
-      {this.id,
-      this.purchaseId,
-      this.productId,
-      this.serialNo,
-      this.quantity,
-      this.freeQuantity,
-      this.purchasePrice,
-      this.totalPrice,
-      this.salePrice,
-      this.wholesalePrice,
-      this.dealerPrice,
-      this.variation,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.product});
-
-  PurchaseDetails.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["purchase_id"] is num) {
-      purchaseId = (json["purchase_id"] as num).toInt();
-    }
-    if (json["product_id"] is num) {
-      productId = (json["product_id"] as num).toInt();
-    }
-    if (json["serial_no"] is List<String>?) {
-      serialNo = json["serial_no"] ?? [];
-    }
-    if (json["quantity"] is num) {
-      quantity = (json["quantity"] as num).toInt();
-    }
-    if (json["free_quantity"] is num) {
-      freeQuantity = (json["free_quantity"] as num).toInt();
-    }
-    if (json["purchase_price"] is num) {
-      purchasePrice = (json["purchase_price"] as num).toInt();
-    }
-    if (json["total_price"] is num) {
-      totalPrice = (json["total_price"] as num).toInt();
-    }
-    if (json["sale_price"] is num) {
-      salePrice = (json["sale_price"] as num).toInt();
-    }
-    if (json["wholesale_price"] is num) {
-      wholesalePrice = (json["wholesale_price"] as num).toInt();
-    }
-    if (json["dealer_price"] is num) {
-      dealerPrice = (json["dealer_price"] as num).toInt();
-    }
-    if (json["variation"] is List) {
-      variation = json["variation"] ?? [];
-    }
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    deletedAt = json["deleted_at"];
-    if (json["product"] is Map) {
-      product =
-          json["product"] == null ? null : Product.fromJson(json["product"]);
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["purchase_id"] = purchaseId;
-    _data["product_id"] = productId;
-    if (serialNo != null) {
-      _data["serial_no"] = serialNo;
-    }
-    _data["quantity"] = quantity;
-    _data["free_quantity"] = freeQuantity;
-    _data["purchase_price"] = purchasePrice;
-    _data["total_price"] = totalPrice;
-    _data["sale_price"] = salePrice;
-    _data["wholesale_price"] = wholesalePrice;
-    _data["dealer_price"] = dealerPrice;
-    if (variation != null) {
-      _data["variation"] = variation;
-    }
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["deleted_at"] = deletedAt;
-    if (product != null) {
-      _data["product"] = product?.toJson();
-    }
-    return _data;
-  }
-}
-
-class Product {
-  int? id;
-  int? businessId;
-  int? productCategoryId;
-  dynamic brandId;
-  dynamic pModelId;
-  dynamic unitId;
-  dynamic warehouseId;
-  String? name;
-  int? quantity;
-  int? freeQuantity;
-  int? lowQuantity;
-  int? purchasePrice;
-  int? unitPrice;
-  int? salePrice;
-  int? wholesalePrice;
-  int? dealerPrice;
-  dynamic discountType;
-  int? discount;
-  int? discountPercent;
-  int? vat;
-  List<dynamic>? serialNo;
-  dynamic skuCode;
-  dynamic warranty;
-  List<String>? image;
-  dynamic manufacturer;
-  dynamic capacity;
-  int? status;
-  String? createdAt;
-  String? updatedAt;
-  dynamic deletedAt;
-
-  Product(
-      {this.id,
-      this.businessId,
-      this.productCategoryId,
-      this.brandId,
-      this.pModelId,
-      this.unitId,
-      this.warehouseId,
-      this.name,
-      this.quantity,
-      this.freeQuantity,
-      this.lowQuantity,
-      this.purchasePrice,
-      this.unitPrice,
-      this.salePrice,
-      this.wholesalePrice,
-      this.dealerPrice,
-      this.discountType,
-      this.discount,
-      this.discountPercent,
-      this.vat,
-      this.serialNo,
-      this.skuCode,
-      this.warranty,
-      this.image,
-      this.manufacturer,
-      this.capacity,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt});
-
-  Product.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["business_id"] is num) {
-      businessId = (json["business_id"] as num).toInt();
-    }
-    if (json["product_category_id"] is num) {
-      productCategoryId = (json["product_category_id"] as num).toInt();
-    }
-    brandId = json["brand_id"];
-    pModelId = json["p_model_id"];
-    unitId = json["unit_id"];
-    warehouseId = json["warehouse_id"];
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    if (json["quantity"] is num) {
-      quantity = (json["quantity"] as num).toInt();
-    }
-    if (json["free_quantity"] is num) {
-      freeQuantity = (json["free_quantity"] as num).toInt();
-    }
-    if (json["low_quantity"] is num) {
-      lowQuantity = (json["low_quantity"] as num).toInt();
-    }
-    if (json["purchase_price"] is num) {
-      purchasePrice = (json["purchase_price"] as num).toInt();
-    }
-    if (json["unit_price"] is num) {
-      unitPrice = (json["unit_price"] as num).toInt();
-    }
-    if (json["sale_price"] is num) {
-      salePrice = (json["sale_price"] as num).toInt();
-    }
-    if (json["wholesale_price"] is num) {
-      wholesalePrice = (json["wholesale_price"] as num).toInt();
-    }
-    if (json["dealer_price"] is num) {
-      dealerPrice = (json["dealer_price"] as num).toInt();
-    }
-    discountType = json["discount_type"];
-    if (json["discount"] is num) {
-      discount = (json["discount"] as num).toInt();
-    }
-    if (json["discount_percent"] is num) {
-      discountPercent = (json["discount_percent"] as num).toInt();
-    }
-    if (json["vat"] is num) {
-      vat = (json["vat"] as num).toInt();
-    }
-    if (json["serial_no"] is List) {
-      serialNo = json["serial_no"] ?? [];
-    }
-    skuCode = json["sku_code"];
-    warranty = json["warranty"];
-    if (json["image"] is List) {
-      image = json["image"] == null ? null : List<String>.from(json["image"]);
-    }
-    manufacturer = json["manufacturer"];
-    capacity = json["capacity"];
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    deletedAt = json["deleted_at"];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["business_id"] = businessId;
-    _data["product_category_id"] = productCategoryId;
-    _data["brand_id"] = brandId;
-    _data["p_model_id"] = pModelId;
-    _data["unit_id"] = unitId;
-    _data["warehouse_id"] = warehouseId;
-    _data["name"] = name;
-    _data["quantity"] = quantity;
-    _data["free_quantity"] = freeQuantity;
-    _data["low_quantity"] = lowQuantity;
-    _data["purchase_price"] = purchasePrice;
-    _data["unit_price"] = unitPrice;
-    _data["sale_price"] = salePrice;
-    _data["wholesale_price"] = wholesalePrice;
-    _data["dealer_price"] = dealerPrice;
-    _data["discount_type"] = discountType;
-    _data["discount"] = discount;
-    _data["discount_percent"] = discountPercent;
-    _data["vat"] = vat;
-    if (serialNo != null) {
-      _data["serial_no"] = serialNo;
-    }
-    _data["sku_code"] = skuCode;
-    _data["warranty"] = warranty;
-    if (image != null) {
-      _data["image"] = image;
-    }
-    _data["manufacturer"] = manufacturer;
-    _data["capacity"] = capacity;
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["deleted_at"] = deletedAt;
-    return _data;
-  }
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "user_id": userId,
+        "party_id": partyId,
+        "warehouse_id": warehouseId,
+        "invoice": invoice,
+        "purchase_invoice": purchaseInvoice,
+        "reward": reward,
+        "total_amount": totalAmount,
+        "discount": discount,
+        "discount_percent": discountPercent,
+        "vat_amount": vatAmount,
+        "vat_percent": vatPercent,
+        "grand_total": grandTotal,
+        "paid_status": paidStatus,
+        "paid_amount": paidAmount,
+        "due_amount": dueAmount,
+        "status": status,
+        "payment_type_id": paymentTypeId,
+        "payment_account_card": paymentAccountCard,
+        "purchase_date":
+            "${purchaseDate!.year.toString().padLeft(4, '0')}-${purchaseDate!.month.toString().padLeft(2, '0')}-${purchaseDate!.day.toString().padLeft(2, '0')}",
+        "due_date":
+            "${dueDate!.year.toString().padLeft(4, '0')}-${dueDate!.month.toString().padLeft(2, '0')}-${dueDate!.day.toString().padLeft(2, '0')}",
+        "note": note,
+        "image": image,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+        "laravel_through_key": laravelThroughKey,
+        "party": party?.toJson(),
+        "purchase_details": purchaseDetails == null
+            ? []
+            : List<dynamic>.from(purchaseDetails!.map((x) => x.toJson())),
+      };
 }
 
 class Party {
   int? id;
   int? businessId;
   String? name;
-  dynamic email;
+  String? email;
   String? phone;
   String? partyType;
-  dynamic address;
-  int? balance;
-  int? creditLimit;
+  String? address;
+  num? balance;
+  num? creditLimit;
   BalanceInfo? balanceInfo;
-  String? date;
-  dynamic image;
+  DateTime? date;
+  String? image;
   String? nidPassportImage;
-  dynamic reference;
+  List<Reference>? reference;
   int? status;
-  String? createdAt;
-  String? updatedAt;
-  int? totalAmount;
-  int? totalPaid;
-  int? totalDue;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  num? totalAmount;
+  num? totalPaid;
+  num? totalDue;
 
-  Party(
-      {this.id,
-      this.businessId,
-      this.name,
-      this.email,
-      this.phone,
-      this.partyType,
-      this.address,
-      this.balance,
-      this.creditLimit,
-      this.balanceInfo,
-      this.date,
-      this.image,
-      this.nidPassportImage,
-      this.reference,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.totalAmount,
-      this.totalPaid,
-      this.totalDue});
+  Party({
+    this.id,
+    this.businessId,
+    this.name,
+    this.email,
+    this.phone,
+    this.partyType,
+    this.address,
+    this.balance,
+    this.creditLimit,
+    this.balanceInfo,
+    this.date,
+    this.image,
+    this.nidPassportImage,
+    this.reference,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.totalAmount,
+    this.totalPaid,
+    this.totalDue,
+  });
 
-  Party.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
-      id = (json["id"] as num).toInt();
-    }
-    if (json["business_id"] is num) {
-      businessId = (json["business_id"] as num).toInt();
-    }
-    if (json["name"] is String) {
-      name = json["name"];
-    }
-    email = json["email"];
-    if (json["phone"] is String) {
-      phone = json["phone"];
-    }
-    if (json["party_type"] is String) {
-      partyType = json["party_type"];
-    }
-    address = json["address"];
-    if (json["balance"] is num) {
-      balance = (json["balance"] as num).toInt();
-    }
-    if (json["credit_limit"] is num) {
-      creditLimit = (json["credit_limit"] as num).toInt();
-    }
-    if (json["balance_info"] is Map) {
-      balanceInfo = json["balance_info"] == null
-          ? null
-          : BalanceInfo.fromJson(json["balance_info"]);
-    }
-    if (json["date"] is String) {
-      date = json["date"];
-    }
-    image = json["image"];
-    if (json["nid_passport_image"] is String) {
-      nidPassportImage = json["nid_passport_image"];
-    }
-    reference = json["reference"];
-    if (json["status"] is num) {
-      status = (json["status"] as num).toInt();
-    }
-    if (json["created_at"] is String) {
-      createdAt = json["created_at"];
-    }
-    if (json["updated_at"] is String) {
-      updatedAt = json["updated_at"];
-    }
-    if (json["total-amount"] is num) {
-      totalAmount = (json["total-amount"] as num).toInt();
-    }
-    if (json["total-paid"] is num) {
-      totalPaid = (json["total-paid"] as num).toInt();
-    }
-    if (json["total-due"] is num) {
-      totalDue = (json["total-due"] as num).toInt();
-    }
-  }
+  factory Party.fromRawJson(String str) => Party.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["business_id"] = businessId;
-    _data["name"] = name;
-    _data["email"] = email;
-    _data["phone"] = phone;
-    _data["party_type"] = partyType;
-    _data["address"] = address;
-    _data["balance"] = balance;
-    _data["credit_limit"] = creditLimit;
-    if (balanceInfo != null) {
-      _data["balance_info"] = balanceInfo?.toJson();
-    }
-    _data["date"] = date;
-    _data["image"] = image;
-    _data["nid_passport_image"] = nidPassportImage;
-    _data["reference"] = reference;
-    _data["status"] = status;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    _data["total-amount"] = totalAmount;
-    _data["total-paid"] = totalPaid;
-    _data["total-due"] = totalDue;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Party.fromJson(Map<String, dynamic> json) => Party(
+        id: json["id"],
+        businessId: json["business_id"],
+        name: json["name"],
+        email: json["email"],
+        phone: json["phone"],
+        partyType: json["party_type"],
+        address: json["address"],
+        balance: json["balance"],
+        creditLimit: json["credit_limit"],
+        balanceInfo: json["balance_info"] == null
+            ? null
+            : BalanceInfo.fromJson(json["balance_info"]),
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        image: json["image"],
+        nidPassportImage: json["nid_passport_image"],
+        reference: json["reference"] == null
+            ? []
+            : List<Reference>.from(
+                json["reference"]!.map((x) => Reference.fromJson(x))),
+        status: json["status"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        totalAmount: json["total-amount"],
+        totalPaid: json["total-paid"],
+        totalDue: json["total-due"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "name": name,
+        "email": email,
+        "phone": phone,
+        "party_type": partyType,
+        "address": address,
+        "balance": balance,
+        "credit_limit": creditLimit,
+        "balance_info": balanceInfo?.toJson(),
+        "date": date?.toIso8601String(),
+        "image": image,
+        "nid_passport_image": nidPassportImage,
+        "reference": reference == null
+            ? []
+            : List<dynamic>.from(reference!.map((x) => x.toJson())),
+        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "total-amount": totalAmount,
+        "total-paid": totalPaid,
+        "total-due": totalDue,
+      };
 }
 
 class BalanceInfo {
   String? openingBalance;
   String? openingBalanceType;
 
-  BalanceInfo({this.openingBalance, this.openingBalanceType});
+  BalanceInfo({
+    this.openingBalance,
+    this.openingBalanceType,
+  });
 
-  BalanceInfo.fromJson(Map<String, dynamic> json) {
-    if (json["opening_balance"] is String) {
-      openingBalance = json["opening_balance"];
-    }
-    if (json["opening_balance_type"] is String) {
-      openingBalanceType = json["opening_balance_type"];
-    }
-  }
+  factory BalanceInfo.fromRawJson(String str) =>
+      BalanceInfo.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["opening_balance"] = openingBalance;
-    _data["opening_balance_type"] = openingBalanceType;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
+        openingBalance: json["opening_balance"],
+        openingBalanceType: json["opening_balance_type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "opening_balance": openingBalance,
+        "opening_balance_type": openingBalanceType,
+      };
+}
+
+class Reference {
+  String? name;
+  String? phone;
+  String? email;
+  String? address;
+  String? nidPassImage;
+
+  Reference({
+    this.name,
+    this.phone,
+    this.email,
+    this.address,
+    this.nidPassImage,
+  });
+
+  factory Reference.fromRawJson(String str) =>
+      Reference.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Reference.fromJson(Map<String, dynamic> json) => Reference(
+        name: json["name"],
+        phone: json["phone"],
+        email: json["email"],
+        address: json["address"],
+        nidPassImage: json["nid_pass_image"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "phone": phone,
+        "email": email,
+        "address": address,
+        "nid_pass_image": nidPassImage,
+      };
+}
+
+class PurchaseDetail {
+  int? id;
+  int? purchaseId;
+  int? productId;
+  List<String>? serialNo;
+  int? quantity;
+  int? freeQuantity;
+  num? purchasePrice;
+  num? totalPrice;
+  num? salePrice;
+  num? wholesalePrice;
+  num? dealerPrice;
+  List<dynamic>? variation;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
+  Product? product;
+
+  PurchaseDetail({
+    this.id,
+    this.purchaseId,
+    this.productId,
+    this.serialNo,
+    this.quantity,
+    this.freeQuantity,
+    this.purchasePrice,
+    this.totalPrice,
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
+    this.variation,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.product,
+  });
+
+  factory PurchaseDetail.fromRawJson(String str) =>
+      PurchaseDetail.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PurchaseDetail.fromJson(Map<String, dynamic> json) => PurchaseDetail(
+        id: json["id"],
+        purchaseId: json["purchase_id"],
+        productId: json["product_id"],
+        serialNo: json["serial_no"] == null
+            ? []
+            : List<String>.from(json["serial_no"]!.map((x) => x)),
+        quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
+        purchasePrice: json["purchase_price"],
+        totalPrice: json["total_price"],
+        salePrice: json["sale_price"],
+        wholesalePrice: json["wholesale_price"],
+        dealerPrice: json["dealer_price"],
+        variation: json["variation"] == null
+            ? []
+            : List<dynamic>.from(json["variation"]!.map((x) => x)),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+        product:
+            json["product"] == null ? null : Product.fromJson(json["product"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "purchase_id": purchaseId,
+        "product_id": productId,
+        "serial_no":
+            serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
+        "quantity": quantity,
+        "free_quantity": freeQuantity,
+        "purchase_price": purchasePrice,
+        "total_price": totalPrice,
+        "sale_price": salePrice,
+        "wholesale_price": wholesalePrice,
+        "dealer_price": dealerPrice,
+        "variation": variation == null
+            ? []
+            : List<dynamic>.from(variation!.map((x) => x)),
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+        "product": product?.toJson(),
+      };
+}
+
+class Product {
+  int? id;
+  int? businessId;
+  int? productCategoryId;
+  int? brandId;
+  int? pModelId;
+  int? unitId;
+  int? warehouseId;
+  String? name;
+  String? productType;
+  int? quantity;
+  int? freeQuantity;
+  int? lowQuantity;
+  num? purchasePrice;
+  num? unitPrice;
+  num? salePrice;
+  num? wholesalePrice;
+  num? dealerPrice;
+  String? discountType;
+  num? discount;
+  num? discountPercent;
+  num? vat;
+  List<String>? serialNo;
+  String? skuCode;
+  int? warrantyId;
+  List<String>? image;
+  String? manufacturer;
+  int? status;
+  DateTime? manufacturerDate;
+  DateTime? expireDate;
+  String? description;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
+
+  Product({
+    this.id,
+    this.businessId,
+    this.productCategoryId,
+    this.brandId,
+    this.pModelId,
+    this.unitId,
+    this.warehouseId,
+    this.name,
+    this.productType,
+    this.quantity,
+    this.freeQuantity,
+    this.lowQuantity,
+    this.purchasePrice,
+    this.unitPrice,
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
+    this.discountType,
+    this.discount,
+    this.discountPercent,
+    this.vat,
+    this.serialNo,
+    this.skuCode,
+    this.warrantyId,
+    this.image,
+    this.manufacturer,
+    this.status,
+    this.manufacturerDate,
+    this.expireDate,
+    this.description,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+  });
+
+  factory Product.fromRawJson(String str) => Product.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+        id: json["id"],
+        businessId: json["business_id"],
+        productCategoryId: json["product_category_id"],
+        brandId: json["brand_id"],
+        pModelId: json["p_model_id"],
+        unitId: json["unit_id"],
+        warehouseId: json["warehouse_id"],
+        name: json["name"],
+        productType: json["product_type"],
+        quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
+        lowQuantity: json["low_quantity"],
+        purchasePrice: json["purchase_price"],
+        unitPrice: json["unit_price"],
+        salePrice: json["sale_price"],
+        wholesalePrice: json["wholesale_price"],
+        dealerPrice: json["dealer_price"],
+        discountType: json["discount_type"],
+        discount: json["discount"],
+        discountPercent: json["discount_percent"],
+        vat: json["vat"],
+        serialNo: json["serial_no"] == null
+            ? []
+            : List<String>.from(json["serial_no"]!.map((x) => x)),
+        skuCode: json["sku_code"],
+        warrantyId: json["warranty_id"],
+        image: json["image"] == null
+            ? []
+            : List<String>.from(json["image"]!.map((x) => x)),
+        manufacturer: json["manufacturer"],
+        status: json["status"],
+        manufacturerDate: json["manufacturer_date"] == null
+            ? null
+            : DateTime.parse(json["manufacturer_date"]),
+        expireDate: json["expire_date"] == null
+            ? null
+            : DateTime.parse(json["expire_date"]),
+        description: json["description"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "product_category_id": productCategoryId,
+        "brand_id": brandId,
+        "p_model_id": pModelId,
+        "unit_id": unitId,
+        "warehouse_id": warehouseId,
+        "name": name,
+        "product_type": productType,
+        "quantity": quantity,
+        "free_quantity": freeQuantity,
+        "low_quantity": lowQuantity,
+        "purchase_price": purchasePrice,
+        "unit_price": unitPrice,
+        "sale_price": salePrice,
+        "wholesale_price": wholesalePrice,
+        "dealer_price": dealerPrice,
+        "discount_type": discountType,
+        "discount": discount,
+        "discount_percent": discountPercent,
+        "vat": vat,
+        "serial_no":
+            serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
+        "sku_code": skuCode,
+        "warranty_id": warrantyId,
+        "image": image == null ? [] : List<dynamic>.from(image!.map((x) => x)),
+        "manufacturer": manufacturer,
+        "status": status,
+        "manufacturer_date":
+            "${manufacturerDate!.year.toString().padLeft(4, '0')}-${manufacturerDate!.month.toString().padLeft(2, '0')}-${manufacturerDate!.day.toString().padLeft(2, '0')}",
+        "expire_date":
+            "${expireDate!.year.toString().padLeft(4, '0')}-${expireDate!.month.toString().padLeft(2, '0')}-${expireDate!.day.toString().padLeft(2, '0')}",
+        "description": description,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+      };
+}
+
+class Link {
+  String? url;
+  String? label;
+  bool? active;
+
+  Link({
+    this.url,
+    this.label,
+    this.active,
+  });
+
+  factory Link.fromRawJson(String str) => Link.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Link.fromJson(Map<String, dynamic> json) => Link(
+        url: json["url"],
+        label: json["label"],
+        active: json["active"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "url": url,
+        "label": label,
+        "active": active,
+      };
+}
+
+class PurchaseFilterTotal {
+  num? purchaseTotal;
+  num? purchasePaid;
+  num? purchaseDue;
+
+  PurchaseFilterTotal({
+    this.purchaseTotal,
+    this.purchasePaid,
+    this.purchaseDue,
+  });
+
+  factory PurchaseFilterTotal.fromRawJson(String str) =>
+      PurchaseFilterTotal.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PurchaseFilterTotal.fromJson(Map<String, dynamic> json) =>
+      PurchaseFilterTotal(
+        purchaseTotal: json["purchase_total"],
+        purchasePaid: json["purchase_paid"],
+        purchaseDue: json["purchase_due"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "purchase_total": purchaseTotal,
+        "purchase_paid": purchasePaid,
+        "purchase_due": purchaseDue,
+      };
+}
+
+class PurchaseGrandInfo {
+  num? purchaseTotalAmount;
+  num? purchasePaidAmount;
+  num? purchaseDueAmount;
+
+  PurchaseGrandInfo({
+    this.purchaseTotalAmount,
+    this.purchasePaidAmount,
+    this.purchaseDueAmount,
+  });
+
+  factory PurchaseGrandInfo.fromRawJson(String str) =>
+      PurchaseGrandInfo.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PurchaseGrandInfo.fromJson(Map<String, dynamic> json) =>
+      PurchaseGrandInfo(
+        purchaseTotalAmount: json["purchase_total_amount"],
+        purchasePaidAmount: json["purchase_paid_amount"],
+        purchaseDueAmount: json["purchase_due_amount"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "purchase_total_amount": purchaseTotalAmount,
+        "purchase_paid_amount": purchasePaidAmount,
+        "purchase_due_amount": purchaseDueAmount,
+      };
 }
 
 class Message {
   String? message;
   String? alertType;
 
-  Message({this.message, this.alertType});
+  Message({
+    this.message,
+    this.alertType,
+  });
 
-  Message.fromJson(Map<String, dynamic> json) {
-    if (json["message"] is String) {
-      message = json["message"];
-    }
-    if (json["alert-type"] is String) {
-      alertType = json["alert-type"];
-    }
-  }
+  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["message"] = message;
-    _data["alert-type"] = alertType;
-    return _data;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
+      };
 }
