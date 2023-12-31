@@ -1,6 +1,5 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -15,7 +14,7 @@ class AcnooSearchInputField extends StatefulWidget {
   AcnooSearchInputField({
     Key? key,
     this.onChanged,
-    this.debounceTime,
+    this.debounceTime = const Duration(milliseconds: 350),
     this.onFilterTap,
   }) : super(key: key);
 
@@ -35,7 +34,7 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
       (value) {
         widget.onChanged?.call(value);
       },
-      time: widget.debounceTime ?? const Duration(milliseconds: 350),
+      time: widget.debounceTime,
     );
   }
 
@@ -43,7 +42,7 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
   Widget build(BuildContext context) {
     return TextField(
       decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
+        prefixIcon: Icon(FeatherIcons.search, size: 24),
         hintText: 'Search here...',
         suffixIcon: InkWell(
           onTap: widget.onFilterTap,
@@ -64,9 +63,8 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
 
   Widget _buildFilterButton() {
     return Container(
-      margin: REdgeInsets.all(4),
-      height: 44.h,
-      width: 44.h,
+      margin: const EdgeInsets.all(4),
+      width: 40,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -75,7 +73,7 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
       child: Icon(
         MdiIcons.tuneVariant,
         color: AcnooAppColors.kWhite,
-        size: 24.sp,
+        size: 24,
       ),
     );
   }
