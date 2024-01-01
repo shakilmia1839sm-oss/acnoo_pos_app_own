@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/generate_excel_report.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -29,11 +31,12 @@ class PurchaseReportView extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: () async {
+                        print(controller.purchaseRepo.purchaseLists.length);
                         // TODO: [@devprinxe] fix this for purchase report
-                        // var data = await GenerateExcelReport()
-                        //     .generateSellReport(controller.PurchasesList);
-                        // await Share.shareXFiles([XFile(data)],
-                        //     text: 'Purchase Report');
+                        var data = await GenerateExcelReport()
+                            .generatePurchaseReport(controller.purchaseRepo.purchaseLists.value);
+                        await Share.shareXFiles([XFile(data)],
+                            text: 'Purchase Report');
                       },
                       child: Container(
                         height: 30.h,

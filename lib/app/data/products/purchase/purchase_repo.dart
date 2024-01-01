@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
+import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
@@ -20,7 +21,7 @@ class _PurchaseRepository {
   List<PurchaseItem> items = <PurchaseItem>[];
   PurchaseListModel? purchaseList;
 
-  List<PurchaseData> purchaseLists = <PurchaseData>[];
+ var purchaseLists = <PurchaseData>[].obs;
 
   //Handle converting image to base64 string
   Future<String> _imageToBase64(File image) async {
