@@ -111,10 +111,11 @@ class DueListView extends StatelessWidget {
                   shrinkWrap: true,
                   addAutomaticKeepAlives: false,
                   itemCount:
-                      controller.dueListRepo.dueListModel?.data?.length ?? 0,
+                      controller.dueListRepo.dueListModel?.data?.data?.length ??
+                          0,
                   itemBuilder: (context, index) {
                     final transactionInfo =
-                        controller.dueListRepo.dueListModel?.data?[index];
+                        controller.dueListRepo.dueListModel?.data?.data?[index];
 
                     return TransactionInfoWidget(
                       customerName: transactionInfo?.party?.name,

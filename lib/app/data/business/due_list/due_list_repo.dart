@@ -49,10 +49,8 @@ class _DueListRepository {
       print(response.statusCode);
 
       if (response.statusCode == 200) {
-        DueListModel _dueListModel = DueListModel.fromJson(
-          jsonDecode(response.body),
-        );
-        print(_dueListModel.data?.length);
+        DueListModel _dueListModel =
+            DueListModel.fromJson(jsonDecode(response.body));
         return _dueListModel;
       }
       return null;

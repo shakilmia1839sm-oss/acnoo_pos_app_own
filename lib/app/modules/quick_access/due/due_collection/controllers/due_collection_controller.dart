@@ -124,7 +124,7 @@ class DueCollectionController extends GetxController {
   void getDuePartyList() {
     List<partyModel.Party> _dueParties = partiesRepo.partiesList
         .where((party) =>
-            dueListRepo.dueListModel?.data
+            dueListRepo.dueListModel?.data?.data
                 ?.any((element) => element.partyId == party.id) ??
             false)
         .toList();
@@ -140,7 +140,7 @@ class DueCollectionController extends GetxController {
 
     if (party == null) return;
 
-    for (var _dueData in dueListRepo.dueListModel!.data!) {
+    for (var _dueData in dueListRepo.dueListModel!.data!.data!) {
       if (_dueData.partyId == party.id) {
         partyDueData.addIf(!partyDueData.contains(_dueData), _dueData);
       }
