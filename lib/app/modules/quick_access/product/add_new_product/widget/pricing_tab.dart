@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
 import '../controllers/add_new_product_controller.dart';
@@ -58,7 +59,8 @@ class PricingTab extends StatelessWidget {
                 ),
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
+                AcnooInputNumberFormatter.commaSeparator,
+                AcnooInputNumberFormatter.decimalFilter,
               ],
             ).marginOnly(bottom: 20),
           ),
@@ -160,8 +162,8 @@ class PricingTab extends StatelessWidget {
                 return null;
               },
               inputFormatters: controller.selectedDiscountType.value == "Fixed"
-                  ? null
-                  : [FilteringTextInputFormatter.allow(RegExp(r'[.0-9]'))],
+                  ? [AcnooInputNumberFormatter.commaSeparator]
+                  : [AcnooInputNumberFormatter.decimalFilter],
             ).marginOnly(bottom: 20),
           ),
 

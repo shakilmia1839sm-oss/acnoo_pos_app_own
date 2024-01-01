@@ -187,7 +187,12 @@ class AcnooUtils {
 
     String pattern = "###,###";
     if (decimalPlaces > 0) {
-      pattern += "." + "0" * decimalPlaces;
+      if (inputNumber % 1 == 0) {
+        // If the number is an integer, don't show decimal places
+        return NumberFormat(pattern, locale).format(inputNumber.toInt());
+      } else {
+        pattern += "." + "0" * decimalPlaces;
+      }
     }
 
     return NumberFormat(pattern, locale).format(inputNumber);

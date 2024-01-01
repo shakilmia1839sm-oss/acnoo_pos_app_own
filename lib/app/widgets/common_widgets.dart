@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/helpers/number_formatter.dart';
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';
 
@@ -467,7 +468,8 @@ class AcnooDiscountChip extends StatelessWidget {
             maxLength: maxLength,
             keyboardType: TextInputType.number,
             inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[.0-9]'))
+              AcnooInputNumberFormatter.commaSeparator,
+              AcnooInputNumberFormatter.decimalFilter,
             ],
           ),
         ),

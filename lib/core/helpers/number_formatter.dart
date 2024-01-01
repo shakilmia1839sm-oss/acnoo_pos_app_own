@@ -1,6 +1,15 @@
 import 'package:flutter/services.dart';
 
-class NumberInputFormatter extends TextInputFormatter {
+class AcnooInputNumberFormatter {
+  //-------------------Comma Separator-------------------//
+  static _NumberInputFormatter get commaSeparator => _NumberInputFormatter();
+
+  //-------------------Decimal Separator-------------------//
+  static FilteringTextInputFormatter get decimalFilter =>
+      FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'));
+}
+
+class _NumberInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
     TextEditingValue oldValue,

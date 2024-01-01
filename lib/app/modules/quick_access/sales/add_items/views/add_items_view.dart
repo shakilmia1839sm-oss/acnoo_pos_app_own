@@ -380,7 +380,8 @@ class AddItemsView extends StatelessWidget {
                                             inputFormatters: <TextInputFormatter>[
                                               FilteringTextInputFormatter
                                                   .digitsOnly,
-                                              NumberInputFormatter(),
+                                              AcnooInputNumberFormatter
+                                                  .commaSeparator,
                                             ],
                                             validator: (value) {
                                               int? quantity =
@@ -449,7 +450,8 @@ class AddItemsView extends StatelessWidget {
                                             inputFormatters: <TextInputFormatter>[
                                               FilteringTextInputFormatter
                                                   .digitsOnly,
-                                              NumberInputFormatter(),
+                                              AcnooInputNumberFormatter
+                                                  .commaSeparator,
                                             ],
                                             validator: (value) {
                                               if (value != null ||
@@ -533,7 +535,8 @@ class AddItemsView extends StatelessWidget {
                                                   .purchasePriceController,
                                             ),
                                             inputFormatters: [
-                                              NumberInputFormatter()
+                                              AcnooInputNumberFormatter
+                                                  .commaSeparator,
                                             ],
                                           ),
                                         ),
@@ -575,7 +578,8 @@ class AddItemsView extends StatelessWidget {
                                               controller.salesPriceController,
                                             ),
                                             inputFormatters: [
-                                              NumberInputFormatter()
+                                              AcnooInputNumberFormatter
+                                                  .commaSeparator,
                                             ],
                                           ),
                                         ),
@@ -619,7 +623,8 @@ class AddItemsView extends StatelessWidget {
                                               controller.dealerPriceController,
                                             ),
                                             inputFormatters: [
-                                              NumberInputFormatter()
+                                              AcnooInputNumberFormatter
+                                                  .commaSeparator,
                                             ],
                                           ),
                                         ),
@@ -655,7 +660,8 @@ class AddItemsView extends StatelessWidget {
                                                   .wholesalePriceController,
                                             ),
                                             inputFormatters: [
-                                              NumberInputFormatter()
+                                              AcnooInputNumberFormatter
+                                                  .commaSeparator,
                                             ],
                                           ),
                                         ),
@@ -800,7 +806,9 @@ class AddItemsView extends StatelessWidget {
                                     onTap: () => AcnooUtils.clearIfZero(
                                       controller.discountSalesPriceController,
                                     ),
-                                    inputFormatters: [NumberInputFormatter()],
+                                    inputFormatters: [
+                                      AcnooInputNumberFormatter.commaSeparator,
+                                    ],
                                   ),
                                   RSizedBox(height: 20),
                                 ],

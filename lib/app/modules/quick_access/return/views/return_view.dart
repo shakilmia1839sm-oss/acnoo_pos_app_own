@@ -9,6 +9,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../core/helpers/number_formatter.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../sales/add_sales/widgets/added_item_widget.dart';
@@ -451,9 +452,9 @@ class ReturnView extends StatelessWidget {
                                           .copyWith(hintText: '\$0'),
                                       keyboardType: TextInputType.number,
                                       inputFormatters: <TextInputFormatter>[
-                                        FilteringTextInputFormatter.allow(
-                                          RegExp(r'^\d*\.?\d{0,2}'),
-                                        )
+                                        AcnooInputNumberFormatter
+                                            .commaSeparator,
+                                        AcnooInputNumberFormatter.decimalFilter,
                                       ],
                                     ),
                                   )
