@@ -68,7 +68,7 @@ class WarehouseListView extends StatelessWidget {
                 ? Center(child: CircularProgressIndicator())
                 : controller.warehouseRepo.warehouseList.isEmpty
                     ? AcnooEmptyScreen(
-                        yourMsg: 'No Category Added',
+                        yourMsg: 'No Warehouse Added',
                       )
                     : ListView.builder(
                         keyboardDismissBehavior:
@@ -111,7 +111,7 @@ class WarehouseListView extends StatelessWidget {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            //Category Title
+                                            //Warehouse Title
                                             Text(
                                               warehouse.name,
                                               style: AcnooTextStyle
