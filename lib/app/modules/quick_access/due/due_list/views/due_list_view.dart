@@ -28,7 +28,11 @@ class DueListView extends StatelessWidget {
             Padding(
               padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: AcnooDateFilterDropdown(
-                onChanged: ({fromDate, toDate}) {},
+                onChanged: ({fromDate, toDate}) {
+                  controller.fromDate = fromDate;
+                  controller.toDate = toDate;
+                  controller.pagingController.refresh();
+                },
               ),
             )
           ],
@@ -83,7 +87,7 @@ class DueListView extends StatelessWidget {
                   builder: (context) => AcnooFilterBottomSheet<String?>(
                     filters: [
                       AcnooCustomFilters(
-                        title: 'Sales Type*',
+                        title: 'Party Type',
                         filterItems: controller.filters.entries
                             .map(
                               (filter) => DropdownMenuItem<String?>(
@@ -94,9 +98,9 @@ class DueListView extends StatelessWidget {
                             .toList(),
                       ),
                     ],
-                    selectedValues: {'Sales Type*': controller.selectedFilter},
+                    selectedValues: {'Party Type': controller.selectedFilter},
                     onChanged: (value) {
-                      controller.selectedFilter = value?['Sales Type*'];
+                      controller.selectedFilter = value?['Party Type'];
                       controller.pagingController.refresh();
                     },
                   ),

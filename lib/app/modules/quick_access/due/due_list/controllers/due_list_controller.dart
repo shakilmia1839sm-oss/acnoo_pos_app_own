@@ -24,11 +24,10 @@ class DueListController extends GetxController {
   String? selectedFilter;
   //Filter By Frequency
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Sales': null,
-    'Due Sales': 'Due',
-    'Paid Sales': 'Paid',
-    'Return Sales': 'Return',
-    'Loan Sales': 'Loan',
+    "All Parties": null,
+    "Dealer": "2",
+    "Retailer": "3",
+    "Wholesaler": "4",
   };
   //------------Sales List Filter Properties------------//
 
