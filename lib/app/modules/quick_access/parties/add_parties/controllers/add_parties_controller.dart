@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:bootstrap_icons/bootstrap_icons.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -24,12 +27,12 @@ class AddPartiesController extends GetxController
   bool isEditMode = false;
   Party? editPartyValue;
 
-  bool isAllRefFieldsEmpty() {
-    return referenceFullNameController.text.isEmpty &&
-        referenceEmailController.text.isEmpty &&
-        referencePhoneNumberController.text.isEmpty &&
-        referenceAddressController.text.isEmpty;
-  }
+  // bool isAllRefFieldsEmpty() {
+  //   return referenceFullNameController.text.isEmpty &&
+  //       referenceEmailController.text.isEmpty &&
+  //       referencePhoneNumberController.text.isEmpty &&
+  //       referenceAddressController.text.isEmpty;
+  // }
 
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
@@ -137,61 +140,170 @@ class AddPartiesController extends GetxController
 
   //Reference Tab
   final GlobalKey<FormState> referenceFormKey = GlobalKey<FormState>();
-  final TextEditingController referenceFullNameController =
-      TextEditingController();
-  final TextEditingController referencePhoneNumberController =
-      TextEditingController();
-  final TextEditingController referenceEmailController =
-      TextEditingController();
-  final TextEditingController referenceAddressController =
-      TextEditingController();
+  var referenceFullNameController =
+  <TextEditingController>[].obs;
+  var referencePhoneNumberController =
+  <TextEditingController>[].obs;
+  var referenceEmailController =
+  <TextEditingController>[].obs;
+  var referenceAddressController =
+  <TextEditingController>[].obs;
   Rx<File?> refNidPassportImage = Rx<File?>(null);
 
   RxList<AddPartyReferenceModel> partyReferences =
       <AddPartyReferenceModel>[].obs;
 
+  RxList<Widget> partyForms =
+      <Widget>[].obs;
+
+
+  Widget partForms(){
+    final TextEditingController referenceFullName =
+    TextEditingController();
+    final TextEditingController referencePhoneNumber =
+    TextEditingController();
+    final TextEditingController referenceEmail =
+    TextEditingController();
+    final TextEditingController referenceAddress =
+    TextEditingController();
+    referenceFullNameController.add(referenceFullName);
+    referencePhoneNumberController.add(referencePhoneNumber);
+    referenceEmailController.add(referenceEmail);
+    referenceAddressController.add(referenceAddress);
+    return Column(
+      children: [
+        TextFormField(
+          controller: referenceFullName,
+          keyboardType: TextInputType.name,
+          decoration: InputDecoration(
+            labelText: 'Full Name*',
+            hintText: 'Enter full name',
+          ),
+          validator: (value) {
+            if (value == null || value.isEmpty) {
+              return "Please enter full name";
+            }
+            return null;
+          },
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          controller: referencePhoneNumber,
+          keyboardType: TextInputType.phone,
+          decoration: InputDecoration(
+            labelText: 'Mobile Number*',
+            hintText: 'Enter mobile number',
+          ),
+          validator: (value) {
+            if (value == null || value.isEmpty) {
+              return "Please enter mobile number";
+            }
+            return null;
+          },
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          controller: referenceEmail,
+          keyboardType: TextInputType.emailAddress,
+          decoration: InputDecoration(
+            labelText: 'Email',
+            hintText: 'Enter email',
+          ),
+        ),
+        RSizedBox(height: 20),
+        TextFormField(
+          controller: referenceAddress,
+          keyboardType: TextInputType.streetAddress,
+          decoration: InputDecoration(
+            labelText: 'Address',
+            hintText: 'Enter address',
+          ),
+        ),
+        RSizedBox(height: 20),
+        Text(
+          'NID/ Passport*',
+          style: AcnooTextStyle.kSubtitleText
+              .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
+        ),
+        RSizedBox(height: 8),
+        DottedBorder(
+          color: AcnooAppColors.k03,
+          radius: Radius.circular(4),
+          dashPattern: [5, 5, 5],
+          borderType: BorderType.RRect,
+          child: AspectRatio(
+            aspectRatio: 322 / 204,
+            child: Container(
+              // height: 120.h,
+              // width: 366.w,
+              padding: REdgeInsets.all(38),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                image: refNidPassportImage.value != null
+                    ? DecorationImage(
+                  fit: BoxFit.fitWidth,
+                  image: FileImage(
+                    refNidPassportImage.value!,
+                  ),
+                )
+                    : editRefModel.value?.nidPassImage != null
+                    ? DecorationImage(
+                  image: NetworkImage(
+                    apiConf.imageBaseUrl +
+                        'storage/' +
+                        editRefModel.value!.nidPassImage!,
+                  ),
+                  fit: BoxFit.fitWidth,
+                )
+                    : null,
+              ),
+              child: InkWell(
+                onTap: () => showDialog(
+                  context: Get.context!,
+                  builder: (context) => AcnooImagePickerPopup(
+                    galleryImage: () => addNidPassportImage(
+                      initImage: refNidPassportImage,
+                    ),
+                    cameraImage: () => addNidPassportImage(
+                      initImage: refNidPassportImage,
+                      isCamera: true,
+                    ),
+                  ),
+                ),
+                child: Container(
+                  height: 44.h,
+                  width: 44.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AcnooAppColors.kPrimary,
+                  ),
+                  child: Icon(
+                    BootstrapIcons.camera,
+                    size: 20.spMax,
+                    color: AcnooAppColors.kWhite,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   //Handle Adding Reference to post request method
-  void handleAddReference({
-    required String fullName,
-    required String mobileNumber,
-    String? email,
-    String? address,
-    File? nidPassportImage,
-  }) async {
+  void handleAddReference() async {
     try {
       // Create a new reference model
-      AddPartyReferenceModel reference = AddPartyReferenceModel(
-        id: partyReferences.length,
-        name: fullName,
-        phone: mobileNumber,
-        email: email,
-        address: address,
-        imageFile: nidPassportImage,
-      );
-
-      // Check if the reference limit has been reached
-      if (partyReferences.length >= 3) {
-        showScaffoldToast(
-          context: Get.context!,
-          message: 'Reference limit reached',
-        );
-        return;
-      }
-
-      // Check if the reference is already added
-      bool alreadyAdded = partyReferences.any(
-        (element) => element.phone == mobileNumber && element.name == fullName,
-      );
-
-      if (!alreadyAdded) {
-        // Add the reference to the list
-        partyReferences.add(reference);
-        clearReferenceFields();
-      } else {
-        showScaffoldToast(
-          context: Get.context!,
-          message: 'Reference already added',
-        );
+      for(int i =0; i< partyForms.length;i++){
+        partyReferences.value.add(AddPartyReferenceModel(
+          id: partyReferences.length,
+          name: referenceFullNameController.value[i].text,
+          phone: referencePhoneNumberController.value[i].text,
+          email: referenceEmailController.value[i].text,
+          address: referenceAddressController.value[i].text,
+          imageFile: refNidPassportImage.value,
+        ));
       }
     } catch (e) {
       showScaffoldToast(
@@ -253,32 +365,32 @@ class AddPartiesController extends GetxController
   }
 
   Rx<AddPartyReferenceModel?> editRefModel = Rx<AddPartyReferenceModel?>(null);
-  //Set reference fields
-  void setReferenceFields(int refID) {
-    refNidPassportImage.value = null;
-
-    AddPartyReferenceModel? _referenceModel =
-        partyReferences.firstWhere((element) => element.id == refID);
-    try {
-      for (var ref in partyReferences) {
-        if (!(ref.id == refID)) ref.editing = false;
-        break;
-      }
-      editRefModel.value = _referenceModel;
-    } catch (e) {
-      print(e);
-    } finally {
-      referenceFullNameController.text = editRefModel.value?.name ?? '';
-      referencePhoneNumberController.text = editRefModel.value?.phone ?? '';
-      referenceEmailController.text = editRefModel.value?.email ?? '';
-      referenceAddressController.text = editRefModel.value?.address ?? '';
-      refNidPassportImage(_referenceModel.imageFile);
-      _referenceModel.editing = true;
-
-      print(editRefModel.value?.nidPassImage);
-      update();
-    }
-  }
+  // //Set reference fields
+  // void setReferenceFields(int refID) {
+  //   refNidPassportImage.value = null;
+  //
+  //   AddPartyReferenceModel? _referenceModel =
+  //       partyReferences.firstWhere((element) => element.id == refID);
+  //   try {
+  //     for (var ref in partyReferences) {
+  //       if (!(ref.id == refID)) ref.editing = false;
+  //       break;
+  //     }
+  //     editRefModel.value = _referenceModel;
+  //   } catch (e) {
+  //     print(e);
+  //   } finally {
+  //     referenceFullNameController.text = editRefModel.value?.name ?? '';
+  //     referencePhoneNumberController.text = editRefModel.value?.phone ?? '';
+  //     referenceEmailController.text = editRefModel.value?.email ?? '';
+  //     referenceAddressController.text = editRefModel.value?.address ?? '';
+  //     refNidPassportImage(_referenceModel.imageFile);
+  //     _referenceModel.editing = true;
+  //
+  //     print(editRefModel.value?.nidPassImage);
+  //     update();
+  //   }
+  // }
 
   //-----------Selected Options------------//
   int? selectedPartyType;
@@ -286,6 +398,7 @@ class AddPartiesController extends GetxController
   DateTime? selectedAsOfDate;
 
   void handleAddParties({Widget? loadingWidget}) async {
+    handleAddReference();
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await partiesRepo.addParty(

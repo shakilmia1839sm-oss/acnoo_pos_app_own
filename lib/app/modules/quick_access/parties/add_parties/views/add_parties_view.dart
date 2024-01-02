@@ -16,6 +16,7 @@ import '../controllers/add_parties_controller.dart';
 
 class AddPartiesView extends StatelessWidget {
   const AddPartiesView({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AddPartiesController>(
@@ -48,13 +49,13 @@ class AddPartiesView extends StatelessWidget {
               }
 
               // Check if editRefModel is not null.
-              if (!controller.isAllRefFieldsEmpty()) {
-                showScaffoldToast(
-                  context: context,
-                  message: 'Please Save All References',
-                );
-                return;
-              }
+              // if (!controller.isAllRefFieldsEmpty()) {
+              //   showScaffoldToast(
+              //     context: context,
+              //     message: 'Please Save All References',
+              //   );
+              //   return;
+              // }
 
               // Call handleUpdateParties or handleAddParties based on isEditMode.
               if (controller.isEditMode) {
@@ -232,7 +233,9 @@ class AddPartiesView extends StatelessWidget {
 
 class BalanceTab extends StatelessWidget {
   const BalanceTab({super.key, required this.controller});
+
   final AddPartiesController controller;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -346,6 +349,7 @@ class BalanceTab extends StatelessWidget {
 
 class AddressTab extends StatelessWidget {
   const AddressTab({super.key, required this.controller});
+
   final AddPartiesController controller;
 
   @override
@@ -446,6 +450,7 @@ class AddressTab extends StatelessWidget {
 
 class ReferenceTab extends StatelessWidget {
   const ReferenceTab({super.key, required this.controller});
+
   final AddPartiesController controller;
 
   @override
@@ -478,218 +483,97 @@ class ReferenceTab extends StatelessWidget {
           ),
           const Gap(8),
 
-          //Reference Counter
-          Visibility(
-            visible: controller.partyReferences.isNotEmpty,
-            child: Column(
-              children:
-                  List.generate(controller.partyReferences.length, (index) {
-                final reference = controller.partyReferences[index];
+          // //Reference Counter
+          // Visibility(
+          //   visible: controller.partyReferences.isNotEmpty,
+          //   child: Column(
+          //     children:
+          //         List.generate(controller.partyReferences.length, (index) {
+          //       final reference = controller.partyReferences[index];
+          //       return Padding(
+          //         padding: EdgeInsets.only(
+          //           bottom:
+          //               index + 1 == controller.partyReferences.length ? 0 : 8,
+          //         ),
+          //         child: DecoratedBox(
+          //           decoration: BoxDecoration(
+          //             border: Border.all(
+          //               color: AcnooAppColors.kLine,
+          //               width: 1.4,
+          //             ),
+          //             borderRadius: BorderRadius.circular(4),
+          //           ),
+          //           child: ListTile(
+          //             contentPadding:
+          //                 const EdgeInsets.symmetric(horizontal: 16),
+          //             visualDensity:
+          //                 VisualDensity(horizontal: -4, vertical: -4),
+          //             title: Text(
+          //               reference.name,
+          //               style: AcnooTextStyle.kSubtitleText.copyWith(
+          //                 fontSize: 16,
+          //                 fontWeight: FontWeight.w600,
+          //               ),
+          //             ),
+          //             subtitle: Text(
+          //               reference.phone,
+          //               style: AcnooTextStyle.kSubtitleText.copyWith(
+          //                 fontSize: 14,
+          //                 color: AcnooAppColors.kParagraphColor,
+          //               ),
+          //             ),
+          //             trailing: reference.editing
+          //                 ? Text('Editing')
+          //                 : Material(
+          //                     child: Row(
+          //                       mainAxisSize: MainAxisSize.min,
+          //                       children: [
+          //                         InkWell(
+          //                           onTap: () => controller
+          //                               .setReferenceFields(reference.id!),
+          //                           child: Icon(
+          //                             IconlyLight.edit,
+          //                             color: AcnooAppColors.k09,
+          //                           ),
+          //                         ),
+          //                         const Gap(14),
+          //                         InkWell(
+          //                           onTap: () => controller
+          //                               .handleDeleteReference(reference.id!),
+          //                           child: Icon(
+          //                             IconlyLight.delete,
+          //                             color: AcnooAppColors.k06,
+          //                           ),
+          //                         ),
+          //                       ],
+          //                     ),
+          //                   ),
+          //           ),
+          //         ),
+          //       );
+          //     }),
+          //   ),
+          // ),
+          RSizedBox(height: 8 * 2),
+          ListView.builder(
+              itemCount: controller.partyForms.length,
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemBuilder: (_, i) {
                 return Padding(
-                  padding: EdgeInsets.only(
-                    bottom:
-                        index + 1 == controller.partyReferences.length ? 0 : 8,
-                  ),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kLine,
-                        width: 1.4,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: ListTile(
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 16),
-                      visualDensity:
-                          VisualDensity(horizontal: -4, vertical: -4),
-                      title: Text(
-                        reference.name,
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      subtitle: Text(
-                        reference.phone,
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14,
-                          color: AcnooAppColors.kParagraphColor,
-                        ),
-                      ),
-                      trailing: reference.editing
-                          ? Text('Editing')
-                          : Material(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  InkWell(
-                                    onTap: () => controller
-                                        .setReferenceFields(reference.id!),
-                                    child: Icon(
-                                      IconlyLight.edit,
-                                      color: AcnooAppColors.k09,
-                                    ),
-                                  ),
-                                  const Gap(14),
-                                  InkWell(
-                                    onTap: () => controller
-                                        .handleDeleteReference(reference.id!),
-                                    child: Icon(
-                                      IconlyLight.delete,
-                                      color: AcnooAppColors.k06,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                    ),
-                  ),
+                  padding: const EdgeInsets.only(bottom: 10.0),
+                  child: controller.partyForms[i],
                 );
               }),
-            ),
-          ),
-          RSizedBox(height: 8 * 2),
-          TextFormField(
-            controller: controller.referenceFullNameController,
-            keyboardType: TextInputType.name,
-            decoration: InputDecoration(
-              labelText: 'Full Name*',
-              hintText: 'Enter full name',
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return "Please enter full name";
-              }
-              return null;
-            },
-          ),
-          RSizedBox(height: 20),
-          TextFormField(
-            controller: controller.referencePhoneNumberController,
-            keyboardType: TextInputType.phone,
-            decoration: InputDecoration(
-              labelText: 'Mobile Number*',
-              hintText: 'Enter mobile number',
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return "Please enter mobile number";
-              }
-              return null;
-            },
-          ),
-          RSizedBox(height: 20),
-          TextFormField(
-            controller: controller.referenceEmailController,
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(
-              labelText: 'Email',
-              hintText: 'Enter email',
-            ),
-          ),
-          RSizedBox(height: 20),
-          TextFormField(
-            controller: controller.referenceAddressController,
-            keyboardType: TextInputType.streetAddress,
-            decoration: InputDecoration(
-              labelText: 'Address',
-              hintText: 'Enter address',
-            ),
-          ),
-          RSizedBox(height: 20),
-          Text(
-            'NID/ Passport*',
-            style: AcnooTextStyle.kSubtitleText
-                .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
-          ),
-          RSizedBox(height: 8),
-          DottedBorder(
-            color: AcnooAppColors.k03,
-            radius: Radius.circular(4),
-            dashPattern: [5, 5, 5],
-            borderType: BorderType.RRect,
-            child: AspectRatio(
-              aspectRatio: 322 / 204,
-              child: Container(
-                // height: 120.h,
-                // width: 366.w,
-                padding: REdgeInsets.all(38),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  image: controller.refNidPassportImage.value != null
-                      ? DecorationImage(
-                          fit: BoxFit.fitWidth,
-                          image: FileImage(
-                            controller.refNidPassportImage.value!,
-                          ),
-                        )
-                      : controller.editRefModel.value?.nidPassImage != null
-                          ? DecorationImage(
-                              image: NetworkImage(
-                                controller.apiConf.imageBaseUrl +
-                                    'storage/' +
-                                    controller
-                                        .editRefModel.value!.nidPassImage!,
-                              ),
-                              fit: BoxFit.fitWidth,
-                            )
-                          : null,
-                ),
-                child: InkWell(
-                  onTap: () => showDialog(
-                    context: context,
-                    builder: (context) => AcnooImagePickerPopup(
-                      galleryImage: () => controller.addNidPassportImage(
-                        initImage: controller.refNidPassportImage,
-                      ),
-                      cameraImage: () => controller.addNidPassportImage(
-                        initImage: controller.refNidPassportImage,
-                        isCamera: true,
-                      ),
-                    ),
-                  ),
-                  child: Container(
-                    height: 44.h,
-                    width: 44.h,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AcnooAppColors.kPrimary,
-                    ),
-                    child: Icon(
-                      BootstrapIcons.camera,
-                      size: 20.spMax,
-                      color: AcnooAppColors.kWhite,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
           RSizedBox(height: 8 * 2),
 
           //Add Reference Button
           InkWell(
             onTap: () {
-              if (controller.referenceFormKey.currentState!.validate()) {
-                FocusScope.of(context).unfocus();
-                controller.editRefModel.value == null
-                    ? controller.handleAddReference(
-                        fullName: controller.referenceFullNameController.text,
-                        mobileNumber:
-                            controller.referencePhoneNumberController.text,
-                        email: controller.referenceEmailController.text,
-                        nidPassportImage: controller.refNidPassportImage.value,
-                        address: controller.referenceAddressController.text,
-                      )
-                    : controller.handleEditingReference(
-                        fullName: controller.referenceFullNameController.text,
-                        mobileNumber:
-                            controller.referencePhoneNumberController.text,
-                        email: controller.referenceEmailController.text,
-                        nidPassportImage: controller.refNidPassportImage.value,
-                        address: controller.referenceAddressController.text,
-                      );
+              if (controller.partyForms.length < 4) {
+                controller.partyForms.add(controller.partForms());
+                controller.partyForms.refresh();
+                controller.update();
               }
             },
             child: Row(
