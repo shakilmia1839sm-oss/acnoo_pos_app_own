@@ -52,7 +52,7 @@ class _BrandRepository {
     }
   }
 
-  Future<void> deleteBrand(int brandID) async {
+  Future<Map<String, dynamic>?> deleteBrand(int brandID) async {
     String token = await _getJWT();
     try {
       http.Response response = await http.delete(
@@ -63,11 +63,16 @@ class _BrandRepository {
         },
       );
 
-      updateBrandList();
-
-      print(response.body);
-    } catch (e) {
+      return {
+        "statusCode": response.statusCode,
+        "message": response.body.isNotEmpty ? jsonDecode(response.body) : null,
+      };
+    } on http.ClientException catch (e) {
       print(e);
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
     }
   }
 
