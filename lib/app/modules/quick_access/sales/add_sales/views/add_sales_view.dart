@@ -1388,6 +1388,9 @@ class AddSalesView extends StatelessWidget {
                                                       );
                                                       controller.update();
                                                     },
+                                                    onTap: () => AcnooUtils
+                                                        .clearIfZero(controller
+                                                            .receivedAmountController),
                                                     // validator: (value) {
                                                     //   if (value == null ||
                                                     //       value.isEmpty) {

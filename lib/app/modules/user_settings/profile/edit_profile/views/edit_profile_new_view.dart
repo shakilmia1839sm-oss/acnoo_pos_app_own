@@ -256,6 +256,9 @@ class EditProfileNewView extends StatelessWidget {
                                 labelText: 'Opening Balance (Optional)',
                                 hintText: 'Enter opening balance',
                               ),
+                              onTap: () => AcnooUtils.clearIfZero(
+                                controller.businessOpeningBalanceController,
+                              ),
                             ),
                             const Gap(16),
 

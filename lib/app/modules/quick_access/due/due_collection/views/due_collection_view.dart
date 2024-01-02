@@ -608,6 +608,9 @@ class DueCollectionView extends StatelessWidget {
                                                 }
                                                 return null;
                                               },
+                                              onTap: () => AcnooUtils
+                                                  .clearIfZero(controller
+                                                      .paidAmountController),
                                             ),
                                           )
                                         ],

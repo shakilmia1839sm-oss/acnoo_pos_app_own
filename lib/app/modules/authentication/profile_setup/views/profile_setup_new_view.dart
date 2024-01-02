@@ -105,6 +105,8 @@ class ProfileSetupNewView extends StatelessWidget {
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly
                             ],
+                            onTap: () => AcnooUtils.clearIfZero(
+                                controller.businessOpeningBalanceController),
                           ),
                           const Gap(24),
 

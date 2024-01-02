@@ -530,14 +530,15 @@ class AddItemsView extends StatelessWidget {
                                               }
                                               return null;
                                             },
-                                            onTap: () => AcnooUtils.clearIfZero(
-                                              controller
-                                                  .purchasePriceController,
-                                            ),
+
                                             inputFormatters: [
                                               AcnooInputNumberFormatter
                                                   .commaSeparator,
                                             ],
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller
+                                                  .purchasePriceController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -574,13 +575,13 @@ class AddItemsView extends StatelessWidget {
                                               }
                                               return null;
                                             },
-                                            onTap: () => AcnooUtils.clearIfZero(
-                                              controller.salesPriceController,
-                                            ),
                                             inputFormatters: [
                                               AcnooInputNumberFormatter
                                                   .commaSeparator,
                                             ],
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller.salesPriceController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -619,13 +620,13 @@ class AddItemsView extends StatelessWidget {
                                               labelText: 'Dealer Price',
                                               hintText: 'Ex. 1000',
                                             ),
-                                            onTap: () => AcnooUtils.clearIfZero(
-                                              controller.dealerPriceController,
-                                            ),
                                             inputFormatters: [
                                               AcnooInputNumberFormatter
                                                   .commaSeparator,
                                             ],
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller.dealerPriceController,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -655,14 +656,14 @@ class AddItemsView extends StatelessWidget {
                                               labelText: 'Wholesale Price',
                                               hintText: 'Ex. 1000',
                                             ),
-                                            onTap: () => AcnooUtils.clearIfZero(
-                                              controller
-                                                  .wholesalePriceController,
-                                            ),
                                             inputFormatters: [
                                               AcnooInputNumberFormatter
                                                   .commaSeparator,
                                             ],
+                                            onTap: () => AcnooUtils.clearIfZero(
+                                              controller
+                                                  .wholesalePriceController,
+                                            ),
                                           ),
                                         ),
                                       ),

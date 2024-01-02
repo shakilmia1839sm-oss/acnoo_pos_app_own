@@ -166,6 +166,9 @@ class AddBankAccountView extends StatelessWidget {
                       labelText: "Opening Balance",
                       hintText: "Enter opening blance",
                     ),
+                    onTap: () => AcnooUtils.clearIfZero(
+                      controller.openingBalanceController,
+                    ),
                   ),
                 ],
               ),

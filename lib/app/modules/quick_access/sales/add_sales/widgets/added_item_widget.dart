@@ -190,104 +190,106 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
 
                       // QTY Field
                       TextFormField(
-                          keyboardType: TextInputType.number,
-                          controller: _returnQTYCtrl,
-                          decoration:
-                              AcnooInputDecoration.kUnstyledTextField.copyWith(
-                            hintText: '0',
-                            constraints: BoxConstraints.tight(Size(92, 30)),
-                            prefixIcon: InkWell(
-                              onTap: () => setState(() {
-                                if (!(_returnqty <= 0)) _returnqty--;
-                                widget.onPrefixTap != null
-                                    ? widget.onPrefixTap!(_returnqty)
-                                    : null;
-                                setQty();
-                              }),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: AcnooAppColors.kPrimary,
-                                  borderRadius: BorderRadius.horizontal(
-                                    left: Radius.circular(6),
-                                  ),
-                                ),
-                                child: Icon(
-                                  Icons.remove,
-                                  color: _returnqty <= 0
-                                      ? Colors.grey[400]
-                                      : Colors.white,
-                                ),
-                              ),
-                            ),
-                            suffixIcon: InkWell(
-                              onTap: () => setState(() {
-                                if (!(widget.selectedQty <= _returnqty))
-                                  _returnqty++;
-                                widget.onSuffixTap != null
-                                    ? widget.onSuffixTap!(_returnqty)
-                                    : null;
-                                setQty();
-                              }),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: AcnooAppColors.kPrimary,
-                                  borderRadius: BorderRadius.horizontal(
-                                    right: Radius.circular(6),
-                                  ),
-                                ),
-                                child: Icon(
-                                  Icons.add,
-                                  color: widget.selectedQty == _returnqty
-                                      ? Colors.grey[400]
-                                      : Colors.white,
-                                ),
-                              ),
-                            ),
-                            prefixIconConstraints: BoxConstraints.tight(
-                              Size(24, 30),
-                            ),
-                            suffixIconConstraints: BoxConstraints.tight(
-                              Size(24, 30),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                        keyboardType: TextInputType.number,
+                        controller: _returnQTYCtrl,
+                        decoration:
+                            AcnooInputDecoration.kUnstyledTextField.copyWith(
+                          hintText: '0',
+                          constraints: BoxConstraints.tight(Size(92, 30)),
+                          prefixIcon: InkWell(
+                            onTap: () => setState(() {
+                              if (!(_returnqty <= 0)) _returnqty--;
+                              widget.onPrefixTap != null
+                                  ? widget.onPrefixTap!(_returnqty)
+                                  : null;
+                              setQty();
+                            }),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
                                 color: AcnooAppColors.kPrimary,
-                                width: 1.75,
+                                borderRadius: BorderRadius.horizontal(
+                                  left: Radius.circular(6),
+                                ),
                               ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: AcnooAppColors.kPrimary,
-                                width: 1.75,
+                              child: Icon(
+                                Icons.remove,
+                                color: _returnqty <= 0
+                                    ? Colors.grey[400]
+                                    : Colors.white,
                               ),
                             ),
                           ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          textAlign: TextAlign.center,
-                          onChanged: (value) {
-                            int _enteredQty = int.tryParse(value) ?? 0;
-
-                            if (widget.selectedQty < _enteredQty) {
-                              showScaffoldToast(
-                                context: context,
-                                message: 'Invalid return quantity',
-                              );
-                              return;
-                            } else {
-                              widget.onReturnChange != null
-                                  ? widget.onReturnChange!(_enteredQty)
+                          suffixIcon: InkWell(
+                            onTap: () => setState(() {
+                              if (!(widget.selectedQty <= _returnqty))
+                                _returnqty++;
+                              widget.onSuffixTap != null
+                                  ? widget.onSuffixTap!(_returnqty)
                                   : null;
-
-                              _returnqty = _enteredQty;
-
                               setQty();
-                            }
-                          },
-                          onEditingComplete: () {
-                            setState(() => FocusScope.of(context).unfocus());
-                          }),
+                            }),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: AcnooAppColors.kPrimary,
+                                borderRadius: BorderRadius.horizontal(
+                                  right: Radius.circular(6),
+                                ),
+                              ),
+                              child: Icon(
+                                Icons.add,
+                                color: widget.selectedQty == _returnqty
+                                    ? Colors.grey[400]
+                                    : Colors.white,
+                              ),
+                            ),
+                          ),
+                          prefixIconConstraints: BoxConstraints.tight(
+                            Size(24, 30),
+                          ),
+                          suffixIconConstraints: BoxConstraints.tight(
+                            Size(24, 30),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: AcnooAppColors.kPrimary,
+                              width: 1.75,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: AcnooAppColors.kPrimary,
+                              width: 1.75,
+                            ),
+                          ),
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        textAlign: TextAlign.center,
+                        onChanged: (value) {
+                          int _enteredQty = int.tryParse(value) ?? 0;
+
+                          if (widget.selectedQty < _enteredQty) {
+                            showScaffoldToast(
+                              context: context,
+                              message: 'Invalid return quantity',
+                            );
+                            return;
+                          } else {
+                            widget.onReturnChange != null
+                                ? widget.onReturnChange!(_enteredQty)
+                                : null;
+
+                            _returnqty = _enteredQty;
+
+                            setQty();
+                          }
+                        },
+                        onEditingComplete: () {
+                          setState(() => FocusScope.of(context).unfocus());
+                        },
+                        onTap: () => AcnooUtils.clearIfZero(_returnQTYCtrl!),
+                      ),
                     ],
                   )
                 ],

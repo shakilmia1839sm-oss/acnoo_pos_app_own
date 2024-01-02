@@ -1430,6 +1430,9 @@ class AddPurchaseView extends StatelessWidget {
                                                     //   }
                                                     //   return null;
                                                     // },
+                                                    onTap: () => AcnooUtils
+                                                        .clearIfZero(controller
+                                                            .receivedAmountController),
                                                   ),
                                                 )
                                               ],

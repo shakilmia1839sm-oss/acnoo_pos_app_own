@@ -256,6 +256,8 @@ class BalanceTab extends StatelessWidget {
                   }
                   return null;
                 },
+                onTap: () =>
+                    AcnooUtils.clearIfZero(controller.openingBalanceController),
               ),
             ),
             RSizedBox(width: 14),
@@ -304,6 +306,8 @@ class BalanceTab extends StatelessWidget {
                   labelText: 'Credit Limit',
                   hintText: 'Ex. 20',
                 ),
+                onTap: () =>
+                    AcnooUtils.clearIfZero(controller.creditLimitController),
               ),
             ),
             RSizedBox(width: 14),

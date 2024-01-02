@@ -278,6 +278,8 @@ class ProfileSetupView extends StatelessWidget {
                           labelText: 'Opening Balance',
                           hintText: 'Enter Balance',
                         ),
+                        onTap: () => AcnooUtils.clearIfZero(
+                            controller.businessOpeningBalanceController),
                       ),
                       RSizedBox(height: 16),
                     ],

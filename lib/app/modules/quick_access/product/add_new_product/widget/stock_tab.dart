@@ -58,6 +58,8 @@ class StockTab extends StatelessWidget {
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
               ],
+              onTap: () =>
+                  AcnooUtils.clearIfZero(controller.productQtyController),
             ).marginOnly(bottom: 20),
           ),
 
@@ -75,6 +77,7 @@ class StockTab extends StatelessWidget {
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
               ],
+              onTap: () => AcnooUtils.clearIfZero(controller.freeQtyController),
             ).marginOnly(bottom: 20),
           ),
 
@@ -207,6 +210,8 @@ class StockTab extends StatelessWidget {
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
                       ],
+                      onTap: () =>
+                          AcnooUtils.clearIfZero(controller.lowStockController),
                     ),
                   ),
                 ),
