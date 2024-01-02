@@ -17,7 +17,10 @@ class QtySerialPopup extends StatefulWidget {
   }) : super(key: key);
 
   final String? productName;
+
+  // For Purchase Item
   final List<String>? previousSLNo;
+
   final List<String> serialNumbers;
   final List<String>? saleSerialNumbers;
   final int maxLimit;
@@ -64,12 +67,32 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
 
   @override
   void initState() {
-    tempSerialNumbers.addAll(widget.serialNumbers);
     if (widget.fromSales) {
-      tempSaleSerialNumbers.addAll(widget.isEditMode
-          ? (widget.previousSLNo ?? [])
-          : (widget.saleSerialNumbers ?? []));
+      if (widget.isEditMode) {
+        // Use a Set to eliminate duplicates while preserving order
+        final uniqueSerialNumbers = Set<String>.from(
+            [...(widget.saleSerialNumbers ?? []), ...widget.serialNumbers]);
+
+        // Convert the Set back to a List and add to tempSerialNumbers
+        tempSerialNumbers.addAll(uniqueSerialNumbers.toList());
+
+        // Add saleSerialNumbers to tempSaleSerialNumbers
+        tempSaleSerialNumbers.addAll(widget.saleSerialNumbers ?? []);
+      } else {
+        // For non-edit mode, use a Set to eliminate duplicates while preserving order
+        final uniqueSerialNumbers = Set<String>.from(widget.serialNumbers);
+
+        // Convert the Set back to a List and add to tempSerialNumbers
+        tempSerialNumbers.addAll(uniqueSerialNumbers.toList());
+      }
+    } else {
+      // For the case when not coming from sales, use a Set to eliminate duplicates while preserving order
+      final uniqueSerialNumbers = Set<String>.from(widget.serialNumbers);
+
+      // Convert the Set back to a List and add to tempSerialNumbers
+      tempSerialNumbers.addAll(uniqueSerialNumbers.toList());
     }
+
     super.initState();
   }
 

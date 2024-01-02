@@ -1,12 +1,12 @@
-import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
-import 'package:electronics_pos/app/data/products/products/products_model.dart';
-import 'package:electronics_pos/app/data/products/purchase/add_purchase_model.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/products/products_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/purchase/add_purchase_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 
 class AddItemsController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
@@ -40,6 +40,8 @@ class AddItemsController extends GetxController {
         serialNumbers = fromPurchase
             ? (editItem?.serialNo ?? [])
             : (selectedProduct.value?.serialNo ?? []);
+
+        saleSerialNumbers = fromPurchase ? [] : (editItem?.serialNo ?? []);
       }
     }
   }
