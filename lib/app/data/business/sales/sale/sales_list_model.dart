@@ -544,8 +544,8 @@ class SaleDetails {
     if (json["product_id"] is num) {
       productId = json["product_id"];
     }
-    if (json["serial_no"] is List<String?>?) {
-      serialNo = json["serial_no"] ?? [];
+    if (json["serial_no"] != null && json["serial_no"] is List) {
+      serialNo = List<String>.from(json["serial_no"]?.map((sl) => sl));
     }
     if (json["quantity"] is num) {
       quantity = json["quantity"];
