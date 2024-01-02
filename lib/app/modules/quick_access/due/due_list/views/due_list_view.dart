@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
@@ -96,64 +97,63 @@ class DueListView extends StatelessWidget {
                     selectedValues: {'Sales Type*': controller.selectedFilter},
                     onChanged: (value) {
                       controller.selectedFilter = value?['Sales Type*'];
+                      controller.pagingController.refresh();
                     },
                   ),
                 ),
                 onChanged: (value) {
                   controller.searchController.text = value;
+                  controller.pagingController.refresh();
                 },
               ),
             ],
           ).paddingOnly(top: 20, left: 20, right: 20),
-          child: controller.isLoading.value
-              ? Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  shrinkWrap: true,
-                  addAutomaticKeepAlives: false,
-                  itemCount:
-                      controller.dueListRepo.dueListModel?.data?.data?.length ??
-                          0,
-                  itemBuilder: (context, index) {
-                    final transactionInfo =
-                        controller.dueListRepo.dueListModel?.data?.data?[index];
-
-                    return TransactionInfoWidget(
-                      customerName: transactionInfo?.party?.name,
-                      transactionID: transactionInfo?.invoice ?? '',
-                      totalAmount: transactionInfo?.grandTotal ?? 0,
-                      paidAmount: transactionInfo?.paidAmount ?? 0,
-                      dueAmount: transactionInfo?.payableDueAmount ?? 0,
-                      dateTime: transactionInfo?.saleDate,
-                      status: "Due",
-                      customOptions: ["Collect", "History"],
-                      customAction: (value) async {
-                        switch (value) {
-                          case "Collect":
-                            {
-                              await Get.toNamed('/due-collection', arguments: {
-                                'singleCollect': true,
-                                'dueData': transactionInfo,
-                              })?.then((value) => controller.update());
-                            }
-                            break;
-
-                          case "History":
-                            {
-                              showDialog(
-                                context: context,
-                                builder: (popupContext) =>
-                                    _PaymentHistoryDialog(
-                                  dueData: transactionInfo,
-                                ),
-                              );
-                            }
-                            break;
-                          default:
+          child: RefreshIndicator.adaptive(
+            onRefresh: () =>
+                Future.sync(() => controller.pagingController.refresh()),
+            child: PagedListView(
+              pagingController: controller.pagingController,
+              padding: EdgeInsets.only(bottom: 80),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              builderDelegate: PagedChildBuilderDelegate<DueData?>(
+                itemBuilder: (context, transactionInfo, index) =>
+                    TransactionInfoWidget(
+                  customerName: transactionInfo?.party?.name,
+                  transactionID: transactionInfo?.invoice ?? '',
+                  totalAmount: transactionInfo?.grandTotal ?? 0,
+                  paidAmount: transactionInfo?.paidAmount ?? 0,
+                  dueAmount: transactionInfo?.payableDueAmount ?? 0,
+                  dateTime: transactionInfo?.saleDate,
+                  status: "Due",
+                  customOptions: ["Collect", "History"],
+                  customAction: (value) async {
+                    switch (value) {
+                      case "Collect":
+                        {
+                          await Get.toNamed('/due-collection', arguments: {
+                            'singleCollect': true,
+                            'dueData': transactionInfo,
+                          })?.then((value) => controller.update());
                         }
-                      },
-                    );
+                        break;
+
+                      case "History":
+                        {
+                          showDialog(
+                            context: context,
+                            builder: (popupContext) => _PaymentHistoryDialog(
+                              dueData: transactionInfo,
+                            ),
+                          );
+                        }
+                        break;
+                      default:
+                    }
                   },
                 ),
+              ),
+            ),
+          ),
         ),
       ),
     );

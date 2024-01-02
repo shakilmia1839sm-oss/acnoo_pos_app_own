@@ -34,12 +34,54 @@ class _DueListRepository {
     return loadingComplete;
   }
 
-  Future<DueListModel?> _fetchDueData() async {
-    String _token = await _getJWT();
+  Future<Map<String, dynamic>?> searchDueList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    bool _loading = true;
 
+    var _data = await _fetchDueData(
+      fromDate: fromDate,
+      toDate: toDate,
+      filter: filter,
+      searchQuery: searchQuery,
+      nextPage: nextPage,
+    );
+    _loading = false;
+
+    return {"loading": _loading, "data": _data};
+  }
+
+  Future<DueListModel?> _fetchDueData({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    String _token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "search": searchQuery,
+      "page": nextPage,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.dueList).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
     try {
       http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.dueList),
+        _uri,
         headers: {
           "Authorization": "Bearer $_token",
           "Accept": "application/json",
