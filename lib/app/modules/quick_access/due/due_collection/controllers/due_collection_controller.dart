@@ -15,6 +15,7 @@ import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../due_list/controllers/due_list_controller.dart';
 
 class DueCollectionController extends GetxController {
   GlobalKey<FormFieldState> invoiceDropdownKey = GlobalKey<FormFieldState>();
@@ -31,8 +32,9 @@ class DueCollectionController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getApiData() async {
     isLoading(true);
-    bool _completed =
-        await paymentTypeRepo.getPaymentTypes() && await bankRepo.getBankList();
+    bool _completed = await paymentTypeRepo.getPaymentTypes() &&
+        await bankRepo.getBankList() &&
+        await dueListRepo.getDueList();
 
     isLoading(!_completed);
   }
@@ -201,6 +203,9 @@ class DueCollectionController extends GetxController {
             await dueListRepo.updateDueList();
             await saleRepo.updateSalesList();
             await partiesRepo.updatePartiesList();
+            var _dueListPage = Get.find<DueListController>();
+            _dueListPage.pagingController.refresh();
+
             Get.dialog(
               statusWidget,
               barrierDismissible: false,
