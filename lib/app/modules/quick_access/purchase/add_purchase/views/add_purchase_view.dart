@@ -15,6 +15,7 @@ import 'package:unicons/unicons.dart';
 import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
@@ -312,12 +313,36 @@ class AddPurchaseView extends StatelessWidget {
                                   child: Column(
                                     children: [
                                       //Party Balance
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            'Party Balance:  ',
+                                      Align(
+                                        alignment: Alignment.topRight,
+                                        child: ObxValue(
+                                          (party) => Text.rich(
+                                            TextSpan(
+                                              text: 'Party Balance:  ',
+                                              children: [
+                                                TextSpan(
+                                                  text:
+                                                      '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    color: switch (controller
+                                                        .selectedParty
+                                                        .value
+                                                        ?.balanceInfo
+                                                        ?.openingBalanceType) {
+                                                      "Advance" =>
+                                                        AcnooAppColors.k10,
+                                                      "Due" =>
+                                                        AcnooAppColors.k05,
+                                                      _ => AcnooAppColors.k05
+                                                    },
+                                                    fontSize: 13,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                )
+                                              ],
+                                            ),
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               color: AcnooAppColors.k03,
@@ -325,280 +350,209 @@ class AddPurchaseView extends StatelessWidget {
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
-                                          Obx(
-                                            () => Text(
-                                              '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                color: switch (controller
-                                                    .selectedParty
-                                                    .value
-                                                    ?.balanceInfo
-                                                    ?.openingBalanceType) {
-                                                  "Advance" =>
-                                                    AcnooAppColors.k10,
-                                                  "Due" => AcnooAppColors.k05,
-                                                  _ => AcnooAppColors.k05
-                                                },
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                          controller.selectedParty,
+                                        ),
                                       ),
+
                                       RSizedBox(height: 6),
 
                                       //Party List
-                                      SearchField<Party>(
-                                        controller:
-                                            controller.partyListController,
-                                        inputType: TextInputType.name,
-                                        searchInputDecoration: InputDecoration(
-                                          labelText: 'Parties*',
-                                          hintText: 'Select Parties',
-                                        ),
-                                        // enabled: !controller.isEditMode,
-                                        validator: (value) {
-                                          if (value == null || value.isEmpty) {
-                                            return "Please select a party";
-                                          }
-                                          return null;
-                                        },
-                                        maxSuggestionsInViewPort: 4,
-                                        scrollbarAlwaysVisible: false,
-                                        offset: Offset(0, kToolbarHeight),
-                                        itemHeight: (57 + 10).h,
-                                        emptyWidget: Padding(
-                                          padding: REdgeInsets.symmetric(
-                                              horizontal: 16, vertical: 10),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                'Party not found',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 15.sp,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: AcnooAppColors.k02,
-                                                ),
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.add_circle,
-                                                    color:
-                                                        AcnooAppColors.kPrimary,
-                                                    size: 20.sp,
+                                      ObxValue(
+                                        (supplierList) => SearchField<Party>(
+                                          controller:
+                                              controller.partyListController,
+                                          inputType: TextInputType.name,
+                                          searchInputDecoration:
+                                              InputDecoration(
+                                            labelText: 'Parties*',
+                                            hintText: 'Select Parties',
+                                          ),
+                                          // enabled: !controller.isEditMode,
+
+                                          validator: (value) {
+                                            if (value == null ||
+                                                value.isEmpty) {
+                                              return "Please select a party";
+                                            }
+                                            return null;
+                                          },
+
+                                          maxSuggestionsInViewPort: 4,
+                                          scrollbarAlwaysVisible: false,
+                                          offset: Offset(0, kToolbarHeight),
+                                          itemHeight: (57),
+                                          emptyWidget: Padding(
+                                            padding: REdgeInsets.symmetric(
+                                                horizontal: 16, vertical: 10),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  'Party not found',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    fontSize: 15.sp,
+                                                    fontWeight: FontWeight.w500,
+                                                    color: AcnooAppColors.k02,
                                                   ),
-                                                  RSizedBox(width: 4),
-                                                  Text(
-                                                    'Add New',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 15.sp,
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons.add_circle,
                                                       color: AcnooAppColors
                                                           .kPrimary,
+                                                      size: 20.sp,
                                                     ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                        suggestions: [
-                                          //First Item
-                                          SearchFieldListItem(
-                                            '',
-                                            item: null,
-                                            child: Padding(
-                                              padding: REdgeInsets.symmetric(
-                                                  horizontal: 16, vertical: 10),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    'Showing saved Parties',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 15.sp,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: AcnooAppColors.k02,
-                                                    ),
-                                                  ),
-                                                  InkWell(
-                                                    onTap: () async {
-                                                      FocusScope.of(context)
-                                                          .unfocus();
-                                                      controller
-                                                          .selectedParty(null);
-                                                      controller
-                                                          .partyListController
-                                                          .clear();
-                                                      await Get.toNamed(
-                                                              '/parties-list')!
-                                                          .then((value) {
-                                                        controller
-                                                            .getSupplierList();
-                                                        controller.update();
-                                                      });
-                                                    },
-                                                    child: Padding(
-                                                      padding:
-                                                          REdgeInsets.fromLTRB(
-                                                              8, 12, 0, 12),
-                                                      child: Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons.add_circle,
-                                                            color:
-                                                                AcnooAppColors
-                                                                    .kPrimary,
-                                                            size: 20.sp,
-                                                          ),
-                                                          RSizedBox(width: 4),
-                                                          Text(
-                                                            'Add New',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 15.sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color:
-                                                                  AcnooAppColors
-                                                                      .kPrimary,
-                                                            ),
-                                                          ),
-                                                        ],
+                                                    RSizedBox(width: 4),
+                                                    Text(
+                                                      'Add New',
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 15.sp,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color: AcnooAppColors
+                                                            .kPrimary,
                                                       ),
                                                     ),
-                                                  )
-                                                ],
-                                              ),
+                                                  ],
+                                                )
+                                              ],
                                             ),
                                           ),
 
-                                          //Parties List
-                                          ...controller.supplierList
-                                              .map(
-                                                (party) => SearchFieldListItem(
-                                                  party.name!,
-                                                  item: party,
-                                                  child: Padding(
-                                                    padding:
-                                                        REdgeInsets.symmetric(
-                                                            horizontal: 10),
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Column(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              party.name!,
-                                                              style: AcnooTextStyle
-                                                                  .kSubtitleText
-                                                                  .copyWith(
-                                                                fontSize: 14.sp,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color: Color(
-                                                                    0xff1A1A1A),
-                                                              ),
-                                                            ),
-                                                            RSizedBox(
-                                                                height: 4),
-                                                            Text(
-                                                              party.phone ?? '',
-                                                              style: AcnooTextStyle
-                                                                  .kSubtitleText
-                                                                  .copyWith(
-                                                                fontSize: 13.sp,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color:
-                                                                    AcnooAppColors
-                                                                        .k03,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .end,
-                                                          children: [
-                                                            Text(
-                                                              'Balance',
-                                                              style: AcnooTextStyle
-                                                                  .kSubtitleText
-                                                                  .copyWith(
-                                                                fontSize: 13.sp,
-                                                                color:
-                                                                    AcnooAppColors
-                                                                        .k03,
-                                                              ),
-                                                            ),
-                                                            RSizedBox(
-                                                                height: 4),
-                                                            Text(
-                                                              "\$${(party.balance ?? 0).abs()}",
-                                                              style: AcnooTextStyle
-                                                                  .kSubtitleText
-                                                                  .copyWith(
-                                                                fontSize: 13.sp,
-                                                                color: switch (party
-                                                                    .balanceInfo
-                                                                    ?.openingBalanceType) {
-                                                                  "Advance" =>
-                                                                    AcnooAppColors
-                                                                        .k10,
-                                                                  "Due" =>
-                                                                    AcnooAppColors
-                                                                        .k05,
-                                                                  _ =>
-                                                                    AcnooAppColors
-                                                                        .k05
-                                                                },
-                                                              ),
-                                                            )
-                                                          ],
-                                                        )
-                                                      ],
+                                          suggestions: [
+                                            // First Item
+                                            AcnooDropdownSearchItem.firstItem<
+                                                Party>(
+                                              title: 'Showing Saved Parties',
+                                              subTitle: 'Add New',
+                                              onTap: () async {
+                                                FocusScope.of(context)
+                                                    .unfocus();
+                                                await Get.toNamed(
+                                                  '/parties-list',
+                                                )?.then(
+                                                  (value) => controller
+                                                      .getSupplierList(),
+                                                );
+                                              },
+                                            ),
+
+                                            //Parties List
+                                            ...controller.supplierList
+                                                .map(
+                                                  (party) =>
+                                                      AcnooDropdownSearchItem
+                                                          .otherItems<Party>(
+                                                    searchKey: party.name!,
+                                                    leadingTitle: Text(
+                                                      party.name ?? '',
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color:
+                                                            Color(0xff1A1A1A),
+                                                      ),
+                                                    ),
+                                                    leadingSubtitle: Text(
+                                                      party.phone ?? '',
+                                                    ),
+                                                    tralingTitle: Text(
+                                                      'Balance',
+                                                    ),
+                                                    tralingSubtitle: Text(
+                                                      "\$${(party.balance ?? 0).abs()}",
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14,
+                                                        color: switch (party
+                                                            .balanceInfo
+                                                            ?.openingBalanceType) {
+                                                          "Advance" =>
+                                                            AcnooAppColors.k10,
+                                                          "Due" =>
+                                                            AcnooAppColors.k05,
+                                                          _ =>
+                                                            AcnooAppColors.k05
+                                                        },
+                                                      ),
+                                                    ),
+                                                    item: party,
+                                                  ),
+                                                )
+                                                .toList(),
+                                          ],
+
+                                          onSearchTextChanged: (query) {
+                                            controller.selectedParty.value =
+                                                null;
+                                            controller.searchKey(query);
+
+                                            return controller.supplierList
+                                                .map(
+                                                  (party) =>
+                                                      AcnooDropdownSearchItem
+                                                          .otherItems<Party>(
+                                                    searchKey: party.name!,
+                                                    leadingTitle: Text(
+                                                      party.name ?? '',
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color:
+                                                            Color(0xff1A1A1A),
+                                                      ),
+                                                    ),
+                                                    leadingSubtitle: Text(
+                                                      party.phone ?? '',
+                                                    ),
+                                                    tralingTitle: Text(
+                                                      'Balance',
+                                                    ),
+                                                    tralingSubtitle: Text(
+                                                      "\$${(party.balance ?? 0).abs()}",
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 14,
+                                                        color: switch (party
+                                                            .balanceInfo
+                                                            ?.openingBalanceType) {
+                                                          "Advance" =>
+                                                            AcnooAppColors.k10,
+                                                          "Due" =>
+                                                            AcnooAppColors.k05,
+                                                          _ =>
+                                                            AcnooAppColors.k05
+                                                        },
+                                                      ),
                                                     ),
                                                   ),
-                                                ),
-                                              )
-                                              .toList(),
-                                        ],
-
-                                        onSuggestionTap: (selected) {
-                                          FocusScope.of(context).unfocus();
-                                          controller
-                                              .selectedParty(selected.item);
-                                        },
+                                                )
+                                                .toList();
+                                          },
+                                          onSuggestionTap: (selected) {
+                                            FocusScope.of(context).unfocus();
+                                            controller.selectedParty(
+                                              selected.item,
+                                            );
+                                            controller.getSupplierList();
+                                          },
+                                        ),
+                                        controller.supplierList,
                                       ),
                                       RSizedBox(height: 20),
                                     ],
@@ -1817,7 +1771,7 @@ class AddPurchaseView extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-
+                                /*
                                 //Collection
                                 Visibility(
                                   visible: controller
@@ -2027,6 +1981,7 @@ class AddPurchaseView extends StatelessWidget {
                                     ),
                                   ),
                                 )
+                              */
                               ],
                             ),
                           ),

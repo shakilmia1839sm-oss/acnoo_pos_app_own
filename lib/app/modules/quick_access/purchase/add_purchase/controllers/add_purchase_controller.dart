@@ -240,50 +240,33 @@ class AddPurchaseController extends GetxController {
 
   //-------------Add Purchase Form Field Controlelrs--------------//
 
-  // List<String> purchaseMode = ['Credit', 'Cash'];
-  // RxString selectedMode = ''.obs;
-
-  List<String> installmentFrequencies = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-  ];
-
-  RxString selectedinstallmentFrequency = ''.obs;
-
-  Map<int, String> weekday = {
-    1: 'Sun',
-    2: 'Mon',
-    3: 'Tue',
-    4: 'Wed',
-    5: 'Thu',
-    6: 'Fri',
-    7: 'Sat',
-  };
-  Map<int, String> months = {
-    1: 'Jan',
-    2: 'Feb',
-    3: 'Mar',
-    4: 'Apr',
-    5: 'May',
-    6: 'Jun',
-    7: 'Jul',
-    8: 'Aug',
-    9: 'Sep',
-    10: 'Oct',
-    11: 'Nov',
-    12: 'Dec',
-  };
-
   //--------Get Supplier's List---------//
-  List<partiesModel.Party> supplierList = <partiesModel.Party>[];
-  void getSupplierList() {
-    //Filtering only the suppliers from all party list
-    supplierList = partiesRepo.partiesList
-        .where((element) => element.partyType == '1')
-        .toList();
+  //--------Get Salable Customer's List---------//
+  RxList<partiesModel.Party> supplierList = RxList<partiesModel.Party>([]);
+  // ignore: unused_field
+  late final Worker _debounceWorker;
+  Rx<String?> searchKey = Rx<String?>(null);
+  Future<void> getSupplierList({String? query}) async {
+    try {
+      var _data = await partiesRepo.searchPartiesList(
+        searchQuery: query,
+        extend: 'Purchase',
+      );
+
+      if (_data == null) {
+        supplierList([]);
+        return;
+      }
+
+      var _dataList = _data["data"] as partiesModel.PartiesModel?;
+
+      supplierList(_dataList?.data?.parties?.data ?? <partiesModel.Party>[]);
+    } catch (error) {
+      print('Error fetching customer list: $error');
+      supplierList([]);
+    }
   }
+  //--------Get Salable Customer's List---------//
   //--------Get Supplier's List---------//
 
   //-----------Selected Option-------------//
@@ -599,11 +582,18 @@ class AddPurchaseController extends GetxController {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
 
-    selectedinstallmentFrequency.value = installmentFrequencies.first;
     isEditMode = Get.arguments['isEditMode'] ?? false;
 
+    //------------------Search Debouncer-------------------//
+    getSupplierList();
+    _debounceWorker = debounce(
+      searchKey,
+      (callback) async => await getSupplierList(query: callback),
+      time: Duration(milliseconds: 300),
+    );
+    //------------------Search Debouncer-------------------//
+
     await getAPIData().then((value) {
-      print(paymentTypeRepo.paymentTypes.first.name);
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
       var invoiceNumber = purchaseRepo.purchaseLists.isNotEmpty
           ? (purchaseRepo.purchaseLists.first.invoice ?? "")
@@ -611,8 +601,6 @@ class AddPurchaseController extends GetxController {
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       update();
     });
-
-    getSupplierList();
 
     //Get The added item list
     selectedProducts(purchaseRepo.items);
