@@ -490,7 +490,6 @@ class AddPurchaseController extends GetxController {
             purchaseRepo.updatePurchaseList();
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
-            Get.find<PurchaseListController>().pagingController.refresh();
 
             PurchaseData? _purchaseInvoiceData =
                 PurchaseData.fromJson(result['message']?['data']?['purchase']);
@@ -544,7 +543,6 @@ class AddPurchaseController extends GetxController {
             purchaseRepo.updatePurchaseList();
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
-            Get.find<PurchaseListController>().pagingController.refresh();
 
             PurchaseData? _purchaseInvoiceData =
                 PurchaseData.fromJson(result['message']?['data']?['purchase']);
