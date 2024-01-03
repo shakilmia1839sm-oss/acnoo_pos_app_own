@@ -1,8 +1,10 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/generate_excel_report.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/common_widgets.dart';
@@ -27,6 +29,12 @@ class StockListView extends StatelessWidget {
                 child: Row(
                   children: [
                     InkWell(
+                      onTap: () async {
+
+                        var data = await GenerateExcelReport().generateStockReport(controller.showableList);
+                        await Share.shareXFiles([XFile(data)],
+                            text: 'Stock Report');
+                      },
                       child: Container(
                         height: 30.h,
                         width: 30.h,
@@ -46,6 +54,7 @@ class StockListView extends StatelessWidget {
                     ),
                     RSizedBox.horizontal(16),
                     InkWell(
+
                       child: Container(
                         height: 30.h,
                         width: 30.h,

@@ -62,18 +62,12 @@ class AddPartiesController extends GetxController
         partyEmailController.text = editPartyValue?.email ?? '';
 
         if (editPartyValue != null && editPartyValue!.reference!.isNotEmpty) {
-          for (var reference in editPartyValue!.reference!) {
-            partyReferences.add(
-              AddPartyReferenceModel(
-                id: partyReferences.length,
-                name: reference.name ?? "",
-                phone: reference.phone ?? "",
-                email: reference.email,
-                address: reference.address,
-                nidPassImage: reference.nidPassImage,
-                editing: false,
-              ),
-            );
+          for (int i =0;i<editPartyValue!.reference!.length;i++) {
+            partyForms.add(partForms());
+            referenceFullNameController.value[i].text = editPartyValue!.reference![i].name ?? "";
+            referencePhoneNumberController.value[i].text = editPartyValue!.reference![i].phone ?? "";
+            referenceEmailController.value[i].text = editPartyValue!.reference![i].email ?? "";
+            referenceAddressController.value[i].text = editPartyValue!.reference![i].address ?? "";
           }
         }
 
@@ -442,6 +436,7 @@ class AddPartiesController extends GetxController
 
   void handleUpdateParties({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
+          handleAddReference();
           Map<String, dynamic>? result = await partiesRepo.updateParty(
             partyID: editPartyValue!.id!,
             partyName: partyNameController.text,
@@ -456,7 +451,7 @@ class AddPartiesController extends GetxController
             nidPassportImage: partyNidPassportImage.value != null
                 ? partyNidPassportImage.value
                 : null,
-            reference: partyReferences,
+            reference: partyReferences.value,
           );
 
           if (result != null) {
