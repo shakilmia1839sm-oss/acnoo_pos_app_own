@@ -17,7 +17,6 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../../../../widgets/success_dialog.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/add_purchase_controller.dart';
 import '../widgets/add_purchase_drawer_settings.dart';
@@ -93,30 +92,10 @@ class AddPurchaseView extends StatelessWidget {
                           // } else {
                           if (controller.isEditMode) {
                             controller.handleEditPurchase(
-                              statusWidget: StatusDialog(
-                                message: 'Purchase Updated Successfully',
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Get.close(2),
-                                    style: AcnooButtonStyle.kPrimaryTextButton,
-                                    child: Text('Go Back'),
-                                  ),
-                                ],
-                              ),
                               loadingWidget: AcnooLoadingWidget(),
                             );
                           } else {
                             controller.handleAddPurchase(
-                              statusWidget: StatusDialog(
-                                message: 'Purchase Added Successfully',
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Get.close(2),
-                                    style: AcnooButtonStyle.kPrimaryTextButton,
-                                    child: Text('Go Back'),
-                                  ),
-                                ],
-                              ),
                               loadingWidget: AcnooLoadingWidget(),
                             );
                           }

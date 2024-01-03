@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/parties/parties_model.dart'
@@ -16,6 +15,7 @@ import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart';
+import '../../purchase_list/controllers/purchase_list_controller.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
@@ -451,20 +451,7 @@ class AddPurchaseController extends GetxController {
   //---------Amount Calculations----------//
 
   //---------Add Purchase Function----------//
-  Future<void> handleAddPurchase({
-    Widget? loadingWidget,
-    required Widget statusWidget,
-  }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection!',
-      );
-      return;
-    }
-
+  void handleAddPurchase({Widget? loadingWidget}) {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.addPurchase(
@@ -494,7 +481,6 @@ class AddPurchaseController extends GetxController {
 
         if (result != null) {
           if (result['statusCode'] != 201) {
-            print(result);
             showScaffoldToast(
               context: Get.context!,
               message: result['message']?['message'],
@@ -503,9 +489,14 @@ class AddPurchaseController extends GetxController {
             purchaseRepo.items.clear();
             purchaseRepo.updatePurchaseList();
             productRepo.updateProductList();
-            Get.dialog(
-              statusWidget,
-              barrierDismissible: false,
+            partiesRepo.updatePartiesList();
+            Get.find<PurchaseListController>().pagingController.refresh();
+
+            PurchaseData? _purchaseInvoiceData =
+                PurchaseData.fromJson(result['message']?['data']?['purchase']);
+            Get.offNamed(
+              'invoice-print-setting',
+              arguments: {'invoiceData': _purchaseInvoiceData},
             );
           }
         }
@@ -516,20 +507,7 @@ class AddPurchaseController extends GetxController {
   //---------Add Purchase Function----------//
 
   //---------Edit Purchase Function----------//
-  Future<void> handleEditPurchase({
-    Widget? loadingWidget,
-    required Widget statusWidget,
-  }) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-
-    if (!hasConnection) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection!',
-      );
-      return;
-    }
-
+  void handleEditPurchase({Widget? loadingWidget}) {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
@@ -565,9 +543,14 @@ class AddPurchaseController extends GetxController {
             purchaseRepo.items.clear();
             purchaseRepo.updatePurchaseList();
             productRepo.updateProductList();
-            Get.dialog(
-              statusWidget,
-              barrierDismissible: false,
+            partiesRepo.updatePartiesList();
+            Get.find<PurchaseListController>().pagingController.refresh();
+
+            PurchaseData? _purchaseInvoiceData =
+                PurchaseData.fromJson(result['message']?['data']?['purchase']);
+            Get.offNamed(
+              'invoice-print-setting',
+              arguments: {'invoiceData': _purchaseInvoiceData},
             );
           }
         }
