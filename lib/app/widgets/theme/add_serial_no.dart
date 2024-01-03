@@ -259,11 +259,12 @@ class _QtySerialPopupState extends State<QtySerialPopup> {
                         ),
                       ),
                       RSizedBox.horizontal(8),
-                      Flexible(
+                      Expanded(
                         flex: 2,
                         child: AspectRatio(
-                          aspectRatio: 1,
+                          aspectRatio: 16 / 14,
                           child: Container(
+                            alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: AcnooAppColors.kPrimary.withOpacity(0.25),
                               borderRadius: BorderRadius.circular(8),
