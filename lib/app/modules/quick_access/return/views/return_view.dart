@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/theme/add_serial_no.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -297,14 +298,37 @@ class ReturnView extends StatelessWidget {
                                                     value.toString();
                                                 controller.update();
                                               },
+                                              returnQTY:
+                                                  int.tryParse(item.quantity) ??
+                                                      0,
                                               onReturnChange: (value) {
                                                 item.quantity =
                                                     value.toString();
-                                                print(value);
                                               },
-                                              onSerialTap: () {
-                                                print('object');
-                                              },
+                                              onSerialTap: () async =>
+                                                  await showDialog(
+                                                context: context,
+                                                builder: (context) =>
+                                                    QtySerialPopup(
+                                                  fromSales: true,
+                                                  isEditMode: true,
+                                                  serialNumbers:
+                                                      refItem.serialNo ?? [],
+                                                  maxLimit:
+                                                      item.serialNo?.length ??
+                                                          0,
+                                                  saleSerialNumbers:
+                                                      item.serialNo,
+                                                  productName: item.productName,
+                                                ),
+                                              ).then((value) {
+                                                int _tempQty =
+                                                    item.serialNo?.length ?? 0;
+                                                item.quantity =
+                                                    _tempQty.toString();
+
+                                                controller.update();
+                                              }),
                                               showItemName: true,
                                               showItemPrice: true,
                                               showItemQty: true,

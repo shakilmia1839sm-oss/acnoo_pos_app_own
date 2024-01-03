@@ -28,6 +28,7 @@ class AddedItemWidget extends StatefulWidget {
     // Return Props
     this.onSerialTap,
     this.hasSerialNo = false,
+    this.returnQTY = 0,
 
     //Visible Settings
     required this.showItemName,
@@ -56,6 +57,7 @@ class AddedItemWidget extends StatefulWidget {
   final void Function(int value)? onSuffixTap;
   final void Function(int value)? onPrefixTap;
   final void Function(int value)? onReturnChange;
+  final int returnQTY;
 
   //Visible Settings
   final bool showItemName;
@@ -84,6 +86,8 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
 
   @override
   Widget build(BuildContext context) {
+    _returnqty = widget.returnQTY;
+    setQty();
     return InkWell(
       onTap: widget.onTap,
       child: Container(
@@ -192,18 +196,21 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                       TextFormField(
                         keyboardType: TextInputType.number,
                         controller: _returnQTYCtrl,
+                        readOnly: widget.hasSerialNo,
                         decoration:
                             AcnooInputDecoration.kUnstyledTextField.copyWith(
                           hintText: '0',
                           constraints: BoxConstraints.tight(Size(92, 30)),
                           prefixIcon: InkWell(
-                            onTap: () => setState(() {
-                              if (!(_returnqty <= 0)) _returnqty--;
-                              widget.onPrefixTap != null
-                                  ? widget.onPrefixTap!(_returnqty)
-                                  : null;
-                              setQty();
-                            }),
+                            onTap: widget.hasSerialNo
+                                ? widget.onSerialTap
+                                : () => setState(() {
+                                      if (!(_returnqty <= 0)) _returnqty--;
+                                      widget.onPrefixTap != null
+                                          ? widget.onPrefixTap!(_returnqty)
+                                          : null;
+                                      setQty();
+                                    }),
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color: AcnooAppColors.kPrimary,
@@ -213,21 +220,23 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                               ),
                               child: Icon(
                                 Icons.remove,
-                                color: _returnqty <= 0
+                                color: _returnqty <= 0 || widget.hasSerialNo
                                     ? Colors.grey[400]
                                     : Colors.white,
                               ),
                             ),
                           ),
                           suffixIcon: InkWell(
-                            onTap: () => setState(() {
-                              if (!(widget.selectedQty <= _returnqty))
-                                _returnqty++;
-                              widget.onSuffixTap != null
-                                  ? widget.onSuffixTap!(_returnqty)
-                                  : null;
-                              setQty();
-                            }),
+                            onTap: widget.hasSerialNo
+                                ? widget.onSerialTap
+                                : () => setState(() {
+                                      if (!(widget.selectedQty <= _returnqty))
+                                        _returnqty++;
+                                      widget.onSuffixTap != null
+                                          ? widget.onSuffixTap!(_returnqty)
+                                          : null;
+                                      setQty();
+                                    }),
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color: AcnooAppColors.kPrimary,
@@ -237,7 +246,8 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                               ),
                               child: Icon(
                                 Icons.add,
-                                color: widget.selectedQty == _returnqty
+                                color: widget.selectedQty == _returnqty ||
+                                        widget.hasSerialNo
                                     ? Colors.grey[400]
                                     : Colors.white,
                               ),
@@ -250,6 +260,12 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                             Size(24, 30),
                           ),
                           enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: AcnooAppColors.kPrimary,
+                              width: 1.75,
+                            ),
+                          ),
+                          disabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: AcnooAppColors.kPrimary,
                               width: 1.75,

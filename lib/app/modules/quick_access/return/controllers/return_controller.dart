@@ -128,7 +128,7 @@ class ReturnController extends GetxController {
             //TODO:Need to fix this after api update
             wholesalePrice: "0", //"${sale}",
             dealerPrice: "0", //"${sale.dealerPrice}",
-            serialNo: _item.serialNo,
+            serialNo: <String>[],
             discountInPercent: null,
             unit: _d.unit,
           ),
