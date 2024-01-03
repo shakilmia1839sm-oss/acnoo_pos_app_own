@@ -570,7 +570,7 @@ class ReferenceTab extends StatelessWidget {
           //Add Reference Button
           InkWell(
             onTap: () {
-              if (controller.partyForms.length < 4) {
+              if (controller.partyForms.length < 3) {
                 controller.partyForms.add(controller.partForms());
                 controller.partyForms.refresh();
                 controller.update();
