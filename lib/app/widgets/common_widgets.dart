@@ -469,7 +469,6 @@ class AcnooDiscountChip extends StatelessWidget {
             keyboardType: TextInputType.number,
             inputFormatters: [
               AcnooInputNumberFormatter.commaSeparator,
-              AcnooInputNumberFormatter.decimalFilter,
             ],
           ),
         ),

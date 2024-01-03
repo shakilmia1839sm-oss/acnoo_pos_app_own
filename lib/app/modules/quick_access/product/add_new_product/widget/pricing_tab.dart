@@ -60,7 +60,6 @@ class PricingTab extends StatelessWidget {
               ),
               inputFormatters: [
                 AcnooInputNumberFormatter.commaSeparator,
-                AcnooInputNumberFormatter.decimalFilter,
               ],
               onTap: () =>
                   AcnooUtils.clearIfZero(controller.purchasePriceController),
@@ -167,7 +166,7 @@ class PricingTab extends StatelessWidget {
               },
               inputFormatters: controller.selectedDiscountType.value == "Fixed"
                   ? [AcnooInputNumberFormatter.commaSeparator]
-                  : [AcnooInputNumberFormatter.decimalFilter],
+                  : [AcnooInputNumberFormatter.percentSeparator],
               onTap: () =>
                   AcnooUtils.clearIfZero(controller.discountController),
             ).marginOnly(bottom: 20),

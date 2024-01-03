@@ -478,7 +478,6 @@ class ReturnView extends StatelessWidget {
                                       inputFormatters: <TextInputFormatter>[
                                         AcnooInputNumberFormatter
                                             .commaSeparator,
-                                        AcnooInputNumberFormatter.decimalFilter,
                                       ],
                                     ),
                                   )
