@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -6,12 +5,13 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/constants.dart';
+import '../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
+import '../widget/custom_invoice_table.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 
 class InvoicePrintSettingView extends StatelessWidget {
@@ -21,11 +21,7 @@ class InvoicePrintSettingView extends StatelessWidget {
     return GetBuilder<InvoicePrintSettingController>(
       init: InvoicePrintSettingController(),
       builder: (controller) => Scaffold(
-        onEndDrawerChanged: (open) {
-          if (!open) {
-            controller.saveSettings();
-          }
-        },
+        onEndDrawerChanged: (open) => !open ? controller.saveSettings() : null,
         key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
@@ -516,158 +512,6 @@ class InvoicePrintSettingView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class CustomTable extends StatelessWidget {
-  const CustomTable({
-    super.key,
-    this.productNames,
-    this.quantities,
-    this.unitPrices,
-  });
-  final List<String?>? productNames;
-  final List<num>? quantities;
-  final List<num>? unitPrices;
-
-  @override
-  Widget build(BuildContext context) {
-    int itemCount = productNames?.length ?? 2;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        //Serial No
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            //Title
-            Text(
-              'SL',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            RSizedBox.vertical(8),
-
-            ...List.generate(
-              itemCount,
-              (index) => Text(
-                "${index + 1}",
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                ),
-              ),
-            )
-          ],
-        ),
-
-        //Product Name
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            //Title
-            Text(
-              'Product Name',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            RSizedBox.vertical(8),
-
-            ...List.generate(
-              itemCount,
-              (index) => Text(
-                productNames?[index] ?? "Pen",
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                ),
-              ),
-            )
-          ],
-        ),
-
-        //Quantity
-        Column(
-          children: [
-            //Title
-            Text(
-              'QTY',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            RSizedBox.vertical(8),
-            ...List.generate(
-              itemCount,
-              (index) => Text(
-                "${quantities?[index] ?? '0'}",
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                ),
-              ),
-            )
-          ],
-        ),
-
-        //Unit Price
-        Column(
-          children: [
-            //Title
-            Text(
-              'U. PRICE',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            RSizedBox.vertical(8),
-
-            ...List.generate(
-              itemCount,
-              (index) => Text(
-                '\$${unitPrices?[index].toStringAsFixed(2) ?? "0"}',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                  color: AcnooAppColors.kParagraphColor,
-                ),
-              ),
-            )
-          ],
-        ),
-
-        //Total Price
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            //Title
-            Text(
-              'TOTAL',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-
-            RSizedBox.vertical(8),
-
-            ...List.generate(
-              itemCount,
-              (index) => Text(
-                '\$${((unitPrices?[index] ?? 0) * (quantities?[index] ?? 0)).toStringAsFixed(2)}',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 12.spMax,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            )
-          ],
-        ),
-      ],
     );
   }
 }

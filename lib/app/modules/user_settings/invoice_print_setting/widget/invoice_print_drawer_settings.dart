@@ -1,17 +1,14 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 
 class InvoicePrintDrawerSettings extends StatelessWidget {
-  const InvoicePrintDrawerSettings({Key? key, required this.controller})
-      : super(key: key);
+  const InvoicePrintDrawerSettings({
+    super.key,
+    required this.controller,
+  });
 
   final InvoicePrintSettingController controller;
 
@@ -46,9 +43,7 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                         fontSize: 16.spMax, fontWeight: FontWeight.w500),
                   ),
                   InkWell(
-                    onTap: () {
-                     controller.closeDrawer();
-                    },
+                    onTap: () => controller.closeDrawer(),
                     child: Icon(Icons.close),
                   ),
                 ],
