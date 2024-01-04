@@ -12,7 +12,6 @@ class PurchaseListController extends GetxController
 
   //------------Purchase List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
-  final int pageSize = 4;
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
 
@@ -24,12 +23,12 @@ class PurchaseListController extends GetxController
     'Due Purchase': 'Due',
     'Return Purchase': 'Return',
   };
-
   //------------Purchase List Filter Properties------------//
 
   //------------Purchase List Pagination Properties------------//
   final PagingController<int, PurchaseData> pagingController =
       PagingController(firstPageKey: 1);
+  bool _isLastPage = false;
 
   Future<List<PurchaseData>> getPurchaseList(int pageKey) async {
     PurchaseListModel? _data;
@@ -44,6 +43,8 @@ class PurchaseListController extends GetxController
 
       if (result != null) {
         _data = result['data'] as PurchaseListModel;
+        _isLastPage =
+            _data.data?.purchase?.currentPage == _data.data?.purchase?.lastPage;
 
         return _data.data?.purchase?.data ?? [];
       }
@@ -60,9 +61,7 @@ class PurchaseListController extends GetxController
     try {
       final newItems = await getPurchaseList(pageKey);
 
-      final isLastPage = newItems.length < pageSize;
-
-      if (isLastPage) {
+      if (_isLastPage) {
         pagingController.appendLastPage(newItems);
       } else {
         final nextPageKey = pageKey + 1;
