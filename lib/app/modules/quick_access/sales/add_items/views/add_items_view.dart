@@ -401,7 +401,7 @@ class AddItemsView extends StatelessWidget {
                                                           .value !=
                                                       null &&
                                                   !controller.fromPurchase) {
-                                                int productQuantity = controller
+                                                num productQuantity = controller
                                                         .selectedProduct
                                                         .value!
                                                         .quantity ??
@@ -464,7 +464,7 @@ class AddItemsView extends StatelessWidget {
                                                           null &&
                                                       !controller
                                                           .fromPurchase) {
-                                                    int productFreeQuantity =
+                                                    num productFreeQuantity =
                                                         controller
                                                                 .selectedProduct
                                                                 .value!

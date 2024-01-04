@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/capacity/capacities_model.dart' as cp;
@@ -30,7 +31,7 @@ import '../../../../../widgets/common_widgets.dart';
 
 class AddNewProductController extends GetxController
     with GetTickerProviderStateMixin {
-//----------API Data Providers---------//
+  //----------API Data Providers---------//
   final productRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
   final brandRepo = BrandRepositorySingleton.instance;
@@ -54,8 +55,8 @@ class AddNewProductController extends GetxController
     return true;
   }
 
-  List<int> deletedIndex = [];
-  List<int> variationQuantity = [];
+  List<num> deletedIndex = [];
+  List<num> variationQuantity = [];
   List<ProductColor> colorList = [];
   List<ProductSize> sizeList = [];
   List<wm.Weight> weightList = [];
@@ -147,11 +148,12 @@ class AddNewProductController extends GetxController
         }
 
         //Product Stock Info
-        productQtyController.text = editProductValue?.quantity.toString() ?? '';
+        productQtyController.text =
+            editProductValue?.quantity?.addCommaSeparator ?? '';
         freeQtyController.text =
-            editProductValue?.freeQuantity.toString() ?? '';
+            editProductValue?.freeQuantity?.addCommaSeparator ?? '';
         lowStockController.text =
-            editProductValue?.lowQuantity.toString() ?? '';
+            editProductValue?.lowQuantity?.addCommaSeparator ?? '';
         serialNumbers = editProductValue?.serialNo ?? [];
         selectedUnit(editProductValue?.unitId);
         selectedWarehouse(editProductValue?.warehouseId);
@@ -170,20 +172,20 @@ class AddNewProductController extends GetxController
 
         //Product Pricing Info
         purchasePriceController.text =
-            editProductValue?.purchasePrice.toString() ?? '';
+            editProductValue?.purchasePrice?.addCommaSeparator ?? '';
         salesPriceController.text =
-            editProductValue?.unitPrice.toString() ?? '';
+            editProductValue?.unitPrice?.addCommaSeparator ?? '';
 
         selectedDiscountType(editProductValue?.discountType);
 
         discountController.text = selectedDiscountType.value == "Fixed"
-            ? (editProductValue?.discount ?? "").toString()
-            : (editProductValue?.discountPercent ?? "").toString();
+            ? (editProductValue?.discount?.addCommaSeparator ?? "")
+            : (editProductValue?.discountPercent?.addCommaSeparator ?? "");
 
         dealerPriceController.text =
-            editProductValue?.dealerPrice.toString() ?? '';
+            editProductValue?.dealerPrice?.addCommaSeparator ?? '';
         wholeSalePriceController.text =
-            editProductValue?.wholesalePrice.toString() ?? '';
+            editProductValue?.wholesalePrice?.addCommaSeparator ?? '';
       }
     }
   }
@@ -228,13 +230,13 @@ class AddNewProductController extends GetxController
 
   //------Selected Options-------//
   // Basic Info
-  Rx<int?> selectedCategory = Rx<int?>(null);
+  Rx<num?> selectedCategory = Rx<num?>(null);
   Rx<String?> selectedProductType = Rx<String?>('Standard');
-  Rx<int?> selectedBrand = Rx<int?>(null);
-  Rx<int?> selectedBrandModel = Rx<int?>(null);
-  Rx<int?> selectedWarranty = Rx<int?>(null);
+  Rx<num?> selectedBrand = Rx<num?>(null);
+  Rx<num?> selectedBrandModel = Rx<num?>(null);
+  Rx<num?> selectedWarranty = Rx<num?>(null);
 
-  List<brandModel.BrandModel> getBrandModelList(int? brandID) {
+  List<brandModel.BrandModel> getBrandModelList(num? brandID) {
     if (brandID == null) return [];
 
     var _tempList = brandModelRepo.productBrandModels
@@ -246,8 +248,8 @@ class AddNewProductController extends GetxController
   // Basic Info
 
   // Stock Info
-  Rx<int?> selectedUnit = Rx<int?>(null);
-  Rx<int?> selectedWarehouse = Rx<int?>(null);
+  Rx<num?> selectedUnit = Rx<num?>(null);
+  Rx<num?> selectedWarehouse = Rx<num?>(null);
   List<String> serialNumbers = <String>[];
   RxList<CustomVariation> variations = <CustomVariation>[].obs;
   // Stock Info
@@ -349,12 +351,12 @@ class AddNewProductController extends GetxController
             images: productImages,
 
             // Stock Info
-            quantity: productQtyController.text,
+            quantity: productQtyController.text.removeComma,
             serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
-            freeQuantity: freeQtyController.text,
+            freeQuantity: freeQtyController.text.removeComma,
             unitID: selectedUnit.value?.toString(),
             warehouseID: selectedWarehouse.value?.toString(),
-            lowQuantity: lowStockController.text,
+            lowQuantity: lowStockController.text.removeComma,
             expireDate: expireDateController.text,
             manufacturer: manufactureController.text,
             manufacturingDate: manufacturingDateController.text,
@@ -363,14 +365,14 @@ class AddNewProductController extends GetxController
             // Stock Info
 
             // Pricing Info
-            purchasePrice: purchasePriceController.text,
-            salePrice: salesPriceController.text,
+            purchasePrice: purchasePriceController.text.removeComma,
+            salePrice: salesPriceController.text.removeComma,
             discountType: selectedDiscountType.value,
             discount: discountController.text.isNotEmpty
-                ? discountController.text
+                ? discountController.text.removeComma
                 : "0",
-            dealerPrice: dealerPriceController.text,
-            wholesalePrice: wholeSalePriceController.text,
+            dealerPrice: dealerPriceController.text.removeComma,
+            wholesalePrice: wholeSalePriceController.text.removeComma,
             // Pricing Info
 
             // TODO:Add Variation Later
@@ -408,12 +410,12 @@ class AddNewProductController extends GetxController
             oldImages: oldImages,
 
             // Stock Info
-            quantity: productQtyController.text,
+            quantity: productQtyController.text.removeComma,
             serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
-            freeQuantity: freeQtyController.text,
+            freeQuantity: freeQtyController.text.removeComma,
             unitID: selectedUnit.value?.toString(),
             warehouseID: selectedWarehouse.value?.toString(),
-            lowQuantity: lowStockController.text,
+            lowQuantity: lowStockController.text.removeComma,
             expireDate: expireDateController.text,
             manufacturer: manufactureController.text,
             manufacturingDate: manufacturingDateController.text,
@@ -421,14 +423,14 @@ class AddNewProductController extends GetxController
             // Stock Info
 
             // Pricing Info
-            purchasePrice: purchasePriceController.text,
-            salePrice: salesPriceController.text,
+            purchasePrice: purchasePriceController.text.removeComma,
+            salePrice: salesPriceController.text.removeComma,
             discountType: selectedDiscountType.value,
             discount: discountController.text.isNotEmpty
-                ? discountController.text
+                ? discountController.text.removeComma
                 : "0",
-            dealerPrice: dealerPriceController.text,
-            wholesalePrice: wholeSalePriceController.text,
+            dealerPrice: dealerPriceController.text.removeComma,
+            wholesalePrice: wholeSalePriceController.text.removeComma,
             // Pricing Info
 
             // TODO:Add Variation Later

@@ -30,8 +30,8 @@ class StockListView extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: () async {
-
-                        var data = await GenerateExcelReport().generateStockReport(controller.showableList);
+                        var data = await GenerateExcelReport()
+                            .generateStockReport(controller.showableList);
                         await Share.shareXFiles([XFile(data)],
                             text: 'Stock Report');
                       },
@@ -54,7 +54,6 @@ class StockListView extends StatelessWidget {
                     ),
                     RSizedBox.horizontal(16),
                     InkWell(
-
                       child: Container(
                         height: 30.h,
                         width: 30.h,
@@ -414,8 +413,8 @@ class StockCard extends StatelessWidget {
   final String? category;
   final num purchasePrice;
   final num salesPrice;
-  final int stockQty;
-  final int? lowStockQTY;
+  final num stockQty;
+  final num? lowStockQTY;
 
   @override
   Widget build(BuildContext context) {

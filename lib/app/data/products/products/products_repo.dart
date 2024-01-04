@@ -470,7 +470,7 @@ class _ProductRepository {
   }*/
 
   Future<Map<String, dynamic>?> editProduct({
-    required int productID,
+    required num productID,
     required String productName,
     required String productCategoryID,
     String? brandID,
@@ -568,7 +568,7 @@ class _ProductRepository {
     }
   }
 
-  Future<void> deleteProduct(int productID) async {
+  Future<void> deleteProduct(num productID) async {
     String token = await _getJWT();
     try {
       http.Response response = await http.delete(

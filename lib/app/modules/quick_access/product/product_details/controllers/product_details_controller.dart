@@ -37,7 +37,7 @@ class ProductDetailsController extends GetxController {
     };
   }
 
-  Future<void> deleteProduct(int productID) async {
+  Future<void> deleteProduct(num productID) async {
     await Get.showOverlay(
       asyncFunction: () async {
         try {

@@ -48,7 +48,7 @@ class StockListController extends GetxController {
   RxDouble stockValue = RxDouble(0);
 
   void handleOverviewCalculation(List<Product> currentList) {
-    List<int> lowStockProducts = [];
+    List<num> lowStockProducts = [];
     List<double> productPrices = [];
 
     for (var product in showableList) {

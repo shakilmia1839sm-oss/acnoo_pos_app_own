@@ -18,13 +18,13 @@ class ProductCard extends StatelessWidget {
   }) : super(key: key);
   final Function()? onTap;
   final String productName;
-  final int freeQty;
+  final num freeQty;
   final dynamic articleCode;
   final num purchasePrice;
   final num salesPrice;
   final num? discountPrice;
-  final int stockQty;
-  final int? lowStockQty;
+  final num stockQty;
+  final num? lowStockQty;
 
   @override
   Widget build(BuildContext context) {
