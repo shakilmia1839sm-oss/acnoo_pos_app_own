@@ -79,7 +79,10 @@ class SignupWithEmailController extends GetxController {
 
         if (result != null) {
           int statusCode = result['statusCode'];
-          if (statusCode != 200) {
+
+          if (statusCode == 401) {
+            return 'Invalid OTP';
+          } else if (statusCode != 200) {
             return result['data']['message']['message'].toString();
             // showScaffoldToast(
             //   context: Get.context!,
