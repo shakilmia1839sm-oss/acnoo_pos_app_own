@@ -1,7 +1,8 @@
 extension RemoveComma on String {
-  String _removeComma() {
-    return this.replaceAll(',', '');
-  }
+  String get removeComma => this.replaceAll(',', '');
+}
 
-  String get removeComma => _removeComma();
+extension AddCommaSeparator on num {
+  String get addCommaSeparator => this.toString().replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
 }
