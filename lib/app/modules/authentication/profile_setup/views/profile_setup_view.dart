@@ -1,3 +1,4 @@
+/*
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +9,9 @@ import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/profile_setup_controller.dart';
+*/
 
+/*
 class ProfileSetupView extends StatelessWidget {
   const ProfileSetupView({Key? key}) : super(key: key);
   @override
@@ -290,3 +293,4 @@ class ProfileSetupView extends StatelessWidget {
     );
   }
 }
+*/

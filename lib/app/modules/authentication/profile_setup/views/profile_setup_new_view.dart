@@ -1,11 +1,11 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../core/helpers/number_formatter.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
@@ -103,7 +103,7 @@ class ProfileSetupNewView extends StatelessWidget {
                               hintText: 'Enter balance',
                             ),
                             inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly
+                              AcnooInputNumberFormatter.commaSeparator,
                             ],
                             onTap: () => AcnooUtils.clearIfZero(
                                 controller.businessOpeningBalanceController),

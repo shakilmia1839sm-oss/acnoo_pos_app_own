@@ -57,25 +57,9 @@ class ProfileSetupController extends GetxController {
       <businessCategory.BusinessCategory>[].obs;
   Rx<int?> selectedCategoryId = Rx<int?>(null);
 
-  RxString selectedLanguage = RxString("");
-  List<String> languages = [
-    "Bangla",
-    "English",
-    "Spanish",
-    "French",
-    "German",
-    "Italian",
-    "Chinese",
-    "Japanese",
-    "Arabic",
-    "Russian",
-    "Portuguese"
-  ];
-
   String bearer_token = '';
   void handleSubmit({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
-          print(bearer_token);
           Map<String, dynamic>? _result = await userInfoRepo.editProfile(
             token: bearer_token,
             // fullName: fullNameController.text,
@@ -107,8 +91,6 @@ class ProfileSetupController extends GetxController {
 
   @override
   void onInit() async {
-    selectedLanguage.value = languages[1];
-
     getAPIData().then((value) async {
       bearer_token = await _box.readData(storageKeys.bearerToken);
       categoryList(userInfoRepo.businessCategory);

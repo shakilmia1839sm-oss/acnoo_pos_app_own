@@ -14,9 +14,6 @@ void main() async {
   await ScreenUtil.ensureScreenSize();
   await Get.putAsync(() => AcnooLocalStorageService().init());
 
-  // final GetStorage box = GetStorage();
-
-  // bool isDarkMode = box.read('isDarkMode') ?? false;
   runApp(
     ScreenUtilInit(
       builder: (context, child) => ThemeProvider(
