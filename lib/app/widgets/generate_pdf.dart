@@ -42,7 +42,7 @@ FutureOr<String> generateSaleDocument(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
               ///________Company_Name_________________________________________________________
-              !settings.printCompanyInfo!.companyName!
+              !(settings.printCompanyInfo?.companyName ?? false)
                   ? pw.SizedBox()
                   : pw.Container(
                       width: double.infinity,
@@ -411,7 +411,7 @@ FutureOr<String> generateSaleDocument(
                   ),
                 ]),
           ),
-          !settings.printCompanyInfo!.address!
+          !(settings.printCompanyInfo?.address ?? false)
               ? pw.SizedBox()
               : pw.Container(
                   width: double.infinity,
@@ -596,7 +596,7 @@ FutureOr<String> generateSaleDocument(
                           pw.SizedBox(height: 2),
 
                           ///________vat_______________________________________________
-                          !settings.printTaxes!.vatgst!
+                          !(settings.printTaxes?.vatgst ?? false)
                               ? pw.SizedBox()
                               : pw.Row(children: [
                                   pw.SizedBox(
@@ -911,7 +911,7 @@ FutureOr<String> generatePurchaseDocument(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
               ///________Company_Name_________________________________________________________
-              !settings.printCompanyInfo!.companyName!
+              !(settings.printCompanyInfo?.companyName ?? false)
                   ? pw.SizedBox()
                   : pw.Container(
                       width: double.infinity,
@@ -1282,7 +1282,7 @@ FutureOr<String> generatePurchaseDocument(
                   ),
                 ]),
           ),
-          !settings.printCompanyInfo!.address!
+          !(settings.printCompanyInfo?.address ?? false)
               ? pw.SizedBox()
               : pw.Container(
                   width: double.infinity,
@@ -1470,7 +1470,7 @@ FutureOr<String> generatePurchaseDocument(
                           pw.SizedBox(height: 2),
 
                           ///________vat_______________________________________________
-                          !settings.printTaxes!.vatgst!
+                          !(settings.printTaxes?.vatgst ?? false)
                               ? pw.SizedBox()
                               : pw.Row(children: [
                                   pw.SizedBox(
@@ -1728,6 +1728,76 @@ FutureOr<String> generatePurchaseDocument(
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
+
+FutureOr<String> generateSalesReportPdf(
+    {required List<List<String>> salesReport}) async {
+  final pw.Document doc = pw.Document();
+
+  doc.addPage(
+    pw.MultiPage(
+      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
+      margin: pw.EdgeInsets.all(30),
+      crossAxisAlignment: pw.CrossAxisAlignment.center,
+      mainAxisAlignment: pw.MainAxisAlignment.start,
+      build: (pw.Context context) => <pw.Widget>[
+        pw.TableHelper.fromTextArray(data: salesReport),
+      ],
+    ),
+  );
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path = '$dir/salesreport.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
+FutureOr<String> generatePurchaseReportPdf(
+    {required List<List<String>> purchaseReport}) async {
+  final pw.Document doc = pw.Document();
+
+  doc.addPage(
+    pw.MultiPage(
+      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
+      margin: pw.EdgeInsets.all(30),
+      crossAxisAlignment: pw.CrossAxisAlignment.center,
+      mainAxisAlignment: pw.MainAxisAlignment.start,
+      build: (pw.Context context) => <pw.Widget>[
+        pw.TableHelper.fromTextArray(data: purchaseReport),
+      ],
+    ),
+  );
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path = '$dir/purchasereport.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
+FutureOr<String> generateStockReportPdf(
+    {required List<List<String>> stockReport}) async {
+  final pw.Document doc = pw.Document();
+
+  doc.addPage(
+    pw.MultiPage(
+      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
+      margin: pw.EdgeInsets.all(30),
+      crossAxisAlignment: pw.CrossAxisAlignment.center,
+      mainAxisAlignment: pw.MainAxisAlignment.start,
+      build: (pw.Context context) => <pw.Widget>[
+        pw.TableHelper.fromTextArray(data: stockReport),
+      ],
+    ),
+  );
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path = '$dir/stockreport.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
 
 String amountToWords(int amount) {
   final List<String> units = [

@@ -34,8 +34,7 @@ class PurchaseReportView extends StatelessWidget {
                         print(controller.purchaseRepo.purchaseLists.length);
                         // TODO: [@devprinxe] fix this for purchase report
                         var data = await GenerateExcelReport()
-                            .generatePurchaseReport(
-                                controller.purchaseRepo.purchaseLists.value);
+                            .generatePurchaseReport(controller.purchaseLists);
                         await Share.shareXFiles([XFile(data)],
                             text: 'Purchase Report');
                       },
@@ -58,6 +57,7 @@ class PurchaseReportView extends StatelessWidget {
                     ),
                     RSizedBox.horizontal(16),
                     InkWell(
+                      onTap: controller.getPdfPurchaseReport,
                       child: Container(
                         height: 30.h,
                         width: 30.h,

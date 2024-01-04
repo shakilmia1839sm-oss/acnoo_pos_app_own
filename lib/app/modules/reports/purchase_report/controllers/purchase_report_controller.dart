@@ -1,6 +1,8 @@
+import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/products/purchase/purchase_repo.dart';
@@ -8,6 +10,7 @@ import '../../../../data/products/purchase/purchase_repo.dart';
 class PurchaseReportController extends GetxController {
   //-------------Api Repo-------------//
   final purchaseRepo = PurchaseRepoSingleton.instance;
+  RxList<PurchaseData> purchaseLists = <PurchaseData>[].obs;
   //-------------Api Repo-------------//
 
   String? fromDate;
@@ -40,6 +43,8 @@ class PurchaseReportController extends GetxController {
 
         _isLastPage =
             _data.data?.purchase?.lastPage == _data.data?.purchase?.currentPage;
+        purchaseLists.addAll(_data.data?.purchase?.data ?? []);
+        purchaseLists.refresh();
         return _data.data?.purchase?.data ?? [];
       }
     } catch (error) {
@@ -48,6 +53,31 @@ class PurchaseReportController extends GetxController {
 
     return [];
   }
+
+
+  getPdfPurchaseReport() async {
+    List<List<String>> purchaseReport = [
+      ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
+    ];
+    // List<String> tableHeader = [
+    //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
+    // ];
+    for (int i = 0; i < purchaseLists.length; i++) {
+      purchaseReport.add([
+        i.toString(),
+        purchaseLists[i].purchaseDate!.toString(),
+        purchaseLists[i].invoice!,
+        purchaseLists[i].party?.name ?? "N/A",
+        purchaseLists[i].grandTotal.toString(),
+        purchaseLists[i].paidAmount.toString(),
+        purchaseLists[i].dueAmount.toString(),
+        purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
+      ]);
+    }
+    var data = await generatePurchaseReportPdf(purchaseReport: purchaseReport);
+    await Share.shareXFiles([XFile(data)], text: 'Purchase Report');
+  }
+
 
   Future<void> pagination({required int pageKey}) async {
     try {

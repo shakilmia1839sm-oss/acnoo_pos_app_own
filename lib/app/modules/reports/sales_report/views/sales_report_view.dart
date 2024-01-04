@@ -55,6 +55,7 @@ class SalesReportView extends StatelessWidget {
                   ),
                   RSizedBox.horizontal(16),
                   InkWell(
+                    onTap: controller.getPdfSalesReport,
                     child: Container(
                       height: 30.h,
                       width: 30.h,

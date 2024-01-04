@@ -1,6 +1,8 @@
+import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/products/products_model.dart';
@@ -40,6 +42,30 @@ class StockListController extends GetxController {
         await categoryRepo.getCategoryList();
     complete ? isLoading(false) : isLoading(true);
   }
+
+  getPdfStockReport() async {
+    List<List<String>> stockReport = [[
+      'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
+    ]];
+    // List<String> tableHeader = [
+    //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
+    // ];
+    for(int i=0;i<showableList.length;i++){ {
+      stockReport.add([
+        i.toString(),
+        showableList[i].name!,
+        showableList[i].productCategory!.name!,
+        showableList[i].salePrice.toString(),
+        showableList[i].purchasePrice.toString(),
+        (showableList[i].quantity! * showableList[i].purchasePrice!).toString(),
+        showableList[i].quantity!.toInt().toString(),
+        showableList[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
+      ]);
+    }
+    var data = await generateStockReportPdf(stockReport: stockReport);
+    await Share.shareXFiles([XFile(data)],
+        text: 'Stock Report');
+  }}
 
   late final TextEditingController searchController = TextEditingController();
   RxBool foundStock = RxBool(false);

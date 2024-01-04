@@ -54,6 +54,7 @@ class StockListView extends StatelessWidget {
                     ),
                     RSizedBox.horizontal(16),
                     InkWell(
+                      onTap: controller.getPdfStockReport,
                       child: Container(
                         height: 30.h,
                         width: 30.h,
