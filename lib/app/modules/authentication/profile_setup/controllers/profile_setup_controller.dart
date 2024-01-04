@@ -1,12 +1,13 @@
 import "dart:io";
 
-import "package:electronics_pos/app/widgets/common_widgets.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 
 import "../../../../../services/storage_service/local_storage_service.dart";
 import "../../../../data/user_info/user_info_repo.dart";
 import "../../../../shared_controller/image_picker_controller.dart";
+import "../../../../widgets/common_widgets.dart";
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/auth/business_categories.dart' as businessCategory;
 
 class ProfileSetupController extends GetxController {
@@ -61,17 +62,19 @@ class ProfileSetupController extends GetxController {
   void handleSubmit({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
           Map<String, dynamic>? _result = await userInfoRepo.editProfile(
-            token: bearer_token,
-            // fullName: fullNameController.text,
-            businessCategoryID: selectedCategoryId.value!,
-            businessName: businessNameController.text,
-            // phoneNumber: businessPhoneNumberController.text,
-            // companyAddress: businessAddressController.text,
-            // lang: selectedLanguage.value,
-            openingBalance:
-                double.tryParse(businessOpeningBalanceController.text) ?? 0,
-            // profileImage: profileImage.value,
-          );
+              token: bearer_token,
+              // fullName: fullNameController.text,
+              businessCategoryID: selectedCategoryId.value!,
+              businessName: businessNameController.text,
+              // phoneNumber: businessPhoneNumberController.text,
+              // companyAddress: businessAddressController.text,
+              // lang: selectedLanguage.value,
+              openingBalance: num.tryParse(
+                      businessOpeningBalanceController.text.removeComma) ??
+                  0
+
+              // profileImage: profileImage.value,
+              );
 
           if (_result != null) {
             int _statusCode = _result['statusCode'];

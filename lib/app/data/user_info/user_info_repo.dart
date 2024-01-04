@@ -138,7 +138,7 @@ class _UserInfoRepo {
     String? phoneNumber,
     String? companyAddress,
     String? lang,
-    double? openingBalance,
+    num? openingBalance,
     File? profileImage,
   }) async {
     http.MultipartRequest request = http.MultipartRequest(
