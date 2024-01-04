@@ -34,7 +34,8 @@ class PurchaseReportView extends StatelessWidget {
                         print(controller.purchaseRepo.purchaseLists.length);
                         // TODO: [@devprinxe] fix this for purchase report
                         var data = await GenerateExcelReport()
-                            .generatePurchaseReport(controller.purchaseRepo.purchaseLists.value);
+                            .generatePurchaseReport(
+                                controller.purchaseRepo.purchaseLists.value);
                         await Share.shareXFiles([XFile(data)],
                             text: 'Purchase Report');
                       },
@@ -165,7 +166,7 @@ class PurchaseReportView extends StatelessWidget {
                     totalAmount: ((purchaseData.grandTotal ?? 0)).toInt(),
                     paidAmount: purchaseData.paidAmount?.round(),
                     dueAmount: purchaseData.dueAmount?.round(),
-                    transactionID: purchaseData.invoice,
+                    transactionID: purchaseData.purchaseInvoice,
                     dateTime: purchaseData.purchaseDate,
                     status: (purchaseData.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
                   ),
