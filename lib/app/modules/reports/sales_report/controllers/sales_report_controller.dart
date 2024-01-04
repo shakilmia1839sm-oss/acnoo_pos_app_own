@@ -24,11 +24,10 @@ class SalesReportController extends GetxController {
   };
 
   //------------Sales List Pagination Properties------------//
-  final int pageSize = 4;
 
   final PagingController<int, SaleData> pagingController =
       PagingController(firstPageKey: 1);
-
+  bool _isLastPage = false;
   Future<List<SaleData>> getSalesList(int pageKey) async {
     try {
       final result = await salesRepo.searchSalesList(
@@ -41,7 +40,8 @@ class SalesReportController extends GetxController {
 
       if (result != null) {
         var _data = result['data'] as SalesListModel;
-
+        _isLastPage =
+            _data.data?.sale?.currentPage == _data.data?.sale?.lastPage;
         return _data.data?.sale?.data ?? [];
       }
     } catch (error) {
@@ -55,9 +55,7 @@ class SalesReportController extends GetxController {
     try {
       final newItems = await getSalesList(pageKey);
 
-      final isLastPage = newItems.length < pageSize;
-
-      if (isLastPage) {
+      if (_isLastPage) {
         pagingController.appendLastPage(newItems);
       } else {
         final nextPageKey = pageKey + 1;

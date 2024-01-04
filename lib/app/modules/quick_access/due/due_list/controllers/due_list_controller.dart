@@ -1,9 +1,9 @@
-import 'package:electronics_pos/app/data/business/due_list/due_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 
 class DueListController extends GetxController {
@@ -18,7 +18,6 @@ class DueListController extends GetxController {
 
   //------------Sales List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
-  final int pageSize = 4;
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? selectedFilter;
@@ -34,6 +33,7 @@ class DueListController extends GetxController {
   //------------Sales List Pagination Properties------------//
   final PagingController<int, DueData> pagingController =
       PagingController(firstPageKey: 1);
+  bool _isLastPage = false;
 
   Future<List<DueData>> getSalesList(int pageKey) async {
     DueListModel? _data;
@@ -48,6 +48,8 @@ class DueListController extends GetxController {
 
       if (result != null) {
         _data = result['data'] as DueListModel;
+
+        _isLastPage = _data.data?.currentPage == _data.data?.lastPage;
         return _data.data?.data ?? [];
       }
     } catch (error) {
@@ -60,9 +62,7 @@ class DueListController extends GetxController {
     try {
       final newItems = await getSalesList(pageKey);
 
-      final isLastPage = newItems.length < pageSize;
-
-      if (isLastPage) {
+      if (_isLastPage) {
         pagingController.appendLastPage(newItems);
       } else {
         final nextPageKey = pageKey + 1;

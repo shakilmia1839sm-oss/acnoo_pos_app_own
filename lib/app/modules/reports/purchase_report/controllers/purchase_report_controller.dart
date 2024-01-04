@@ -22,10 +22,9 @@ class PurchaseReportController extends GetxController {
   };
 
   //------------Purchases List Pagination Properties------------//
-  final int pageSize = 4;
   final PagingController<int, PurchaseData> pagingController =
       PagingController(firstPageKey: 1);
-
+  bool _isLastPage = false;
   Future<List<PurchaseData>> getPurchasesList(int pageKey) async {
     try {
       final result = await purchaseRepo.searchPurchaseList(
@@ -39,6 +38,8 @@ class PurchaseReportController extends GetxController {
       if (result != null) {
         var _data = result['data'] as PurchaseListModel;
 
+        _isLastPage =
+            _data.data?.purchase?.lastPage == _data.data?.purchase?.currentPage;
         return _data.data?.purchase?.data ?? [];
       }
     } catch (error) {
@@ -52,9 +53,7 @@ class PurchaseReportController extends GetxController {
     try {
       final newItems = await getPurchasesList(pageKey);
 
-      final isLastPage = newItems.length < pageSize;
-
-      if (isLastPage) {
+      if (_isLastPage) {
         pagingController.appendLastPage(newItems);
       } else {
         final nextPageKey = pageKey + 1;
