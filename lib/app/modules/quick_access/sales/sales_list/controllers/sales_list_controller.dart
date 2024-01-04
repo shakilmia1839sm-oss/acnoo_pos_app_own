@@ -11,7 +11,6 @@ class SalesListController extends GetxController {
 
   //------------Sales List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
-  final int pageSize = 4;
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? selectedFilter;
@@ -29,6 +28,8 @@ class SalesListController extends GetxController {
   final PagingController<int, SaleData> pagingController =
       PagingController(firstPageKey: 1);
 
+  bool _isLastPage = false;
+
   Future<List<SaleData>> getSalesList(int pageKey) async {
     SalesListModel? _data;
     try {
@@ -42,6 +43,9 @@ class SalesListController extends GetxController {
 
       if (result != null) {
         _data = result['data'] as SalesListModel;
+
+        _isLastPage =
+            _data.data?.sale?.lastPage == _data.data?.sale?.currentPage;
         return _data.data?.sale?.data ?? [];
       }
     } catch (error) {
@@ -56,9 +60,7 @@ class SalesListController extends GetxController {
     try {
       final newItems = await getSalesList(pageKey);
 
-      final isLastPage = newItems.length < pageSize;
-
-      if (isLastPage) {
+      if (_isLastPage) {
         pagingController.appendLastPage(newItems);
       } else {
         final nextPageKey = pageKey + 1;
@@ -98,8 +100,6 @@ class SalesListController extends GetxController {
     );
   }
 
-  RxBool foundSale = RxBool(false);
-
   RxNum totalSale = RxNum(0);
   RxNum totalDue = RxNum(0);
   RxNum totalReturn = RxNum(0);
@@ -116,10 +116,10 @@ class SalesListController extends GetxController {
 
   @override
   void onInit() async {
-    super.onInit();
-
     pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
     );
+
+    super.onInit();
   }
 }
