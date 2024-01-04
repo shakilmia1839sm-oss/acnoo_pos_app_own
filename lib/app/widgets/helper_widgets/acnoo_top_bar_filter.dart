@@ -147,7 +147,7 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
         ),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Row(
             children: [
@@ -181,10 +181,11 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
               )
             ],
           ),
+
           VerticalDivider(
             color: AcnooAppColors.kParagraphColor,
             width: 2.5,
-          ).marginSymmetric(vertical: 10),
+          ).marginSymmetric(vertical: 10, horizontal: 6),
 
           // Frequency filter
           DropdownButton2(
