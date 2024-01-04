@@ -6,8 +6,9 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../widgets/theme/add_serial_no.dart';
+import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/theme/add_serial_no.dart';
 import '../controllers/add_new_product_controller.dart';
 
 class StockTab extends StatelessWidget {
@@ -57,6 +58,7 @@ class StockTab extends StatelessWidget {
               ),
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
+                AcnooInputNumberFormatter.commaSeparator,
               ],
               onTap: () =>
                   AcnooUtils.clearIfZero(controller.productQtyController),
@@ -76,6 +78,7 @@ class StockTab extends StatelessWidget {
               ),
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
+                AcnooInputNumberFormatter.commaSeparator,
               ],
               onTap: () => AcnooUtils.clearIfZero(controller.freeQtyController),
             ).marginOnly(bottom: 20),
@@ -209,6 +212,7 @@ class StockTab extends StatelessWidget {
                       ),
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
+                        AcnooInputNumberFormatter.commaSeparator,
                       ],
                       onTap: () =>
                           AcnooUtils.clearIfZero(controller.lowStockController),

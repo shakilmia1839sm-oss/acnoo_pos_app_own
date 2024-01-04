@@ -103,7 +103,7 @@ class PricingTab extends StatelessWidget {
                 ),
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
+                AcnooInputNumberFormatter.commaSeparator,
               ],
               onTap: () =>
                   AcnooUtils.clearIfZero(controller.salesPriceController),
@@ -209,7 +209,7 @@ class PricingTab extends StatelessWidget {
                 ),
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
+                AcnooInputNumberFormatter.commaSeparator,
               ],
               onTap: () =>
                   AcnooUtils.clearIfZero(controller.dealerPriceController),
@@ -294,7 +294,7 @@ class PricingTab extends StatelessWidget {
                 ),
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
+                AcnooInputNumberFormatter.commaSeparator,
               ],
               onTap: () =>
                   AcnooUtils.clearIfZero(controller.wholeSalePriceController),
