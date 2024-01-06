@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -9,15 +8,18 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/custom_invoice_table.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 
 part 'company_header.dart';
+part 'customer_overview.dart';
+part 'invoice_type_widget.dart';
 
 class InvoicePrintSettingView extends StatelessWidget {
-  const InvoicePrintSettingView({Key? key}) : super(key: key);
+  const InvoicePrintSettingView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<InvoicePrintSettingController>(
@@ -40,7 +42,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                   controller.scaffoldKey.currentState?.openEndDrawer(),
               icon: Icon(
                 IconlyLight.setting,
-                size: 24.spMax,
+                size: 24,
               ),
             ),
           ],
@@ -60,7 +62,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                     //TODO:Add Print Action
                     onTap: () => print('Print'),
                     child: Container(
-                      height: 87.h,
+                      height: 87,
                       alignment: Alignment.center,
                       color: AcnooAppColors.kbg,
                       child: Column(
@@ -68,15 +70,15 @@ class InvoicePrintSettingView extends StatelessWidget {
                         children: [
                           Image.asset(
                             'assets/images/acnoo_assets/printer_icon.png',
-                            height: 32.h,
-                            width: 32.h,
+                            height: 32,
+                            width: 32,
                             color: AcnooAppColors.kPrimary,
                           ),
-                          RSizedBox.vertical(5),
+                          Gap(5),
                           Text(
                             'Print',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
+                              fontSize: 16,
                               color: AcnooAppColors.kPrimary,
                             ),
                           ),
@@ -91,21 +93,21 @@ class InvoicePrintSettingView extends StatelessWidget {
                     controller.drawerSettings['Action']!['Pos Print']!.value,
                 child: Expanded(
                   child: Container(
-                    height: 87.h,
+                    height: 87,
                     color: Color(0xffF5EAFF),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(
                           'assets/images/acnoo_assets/pos_icon.png',
-                          height: 32.h,
-                          width: 32.h,
+                          height: 32,
+                          width: 32,
                         ),
-                        RSizedBox.vertical(5),
+                        const Gap(5),
                         Text(
                           'POS Print',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
+                            fontSize: 16,
                             color: Color(0xff9D31FF),
                           ),
                         ),
@@ -149,7 +151,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                       }
                     },
                     child: Container(
-                      height: 87.h,
+                      height: 87,
                       color: AcnooAppColors.k05.withOpacity(0.15),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -157,13 +159,13 @@ class InvoicePrintSettingView extends StatelessWidget {
                           Icon(
                             MdiIcons.share,
                             color: AcnooAppColors.k05,
-                            size: 32.spMax,
+                            size: 32,
                           ),
-                          RSizedBox.vertical(5),
+                          const Gap(5),
                           Text(
                             'Share',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.spMax,
+                              fontSize: 16,
                               color: AcnooAppColors.k05,
                             ),
                           ),
@@ -179,334 +181,76 @@ class InvoicePrintSettingView extends StatelessWidget {
 
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.fromLTRB(16, 20, 16, 16),
+            padding: EdgeInsets.fromLTRB(16, 20, 16, 16),
             child: Column(
               children: [
                 //Heading
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: Column(
-                    children: [
-                      //Company Name
-                      Visibility(
-                        visible: controller
-                            .drawerSettings['Print Company Info']![
-                                'Company Name']!
-                            .value,
-                        child: Text(
-                          controller.userInfo?.business?.name ??
-                              'Business Name',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16.spMax,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ).marginOnly(bottom: 4.h),
-                      ),
-
-                      //Mobile Number
-                      Visibility(
-                        visible: controller
-                            .drawerSettings['Print Company Info']![
-                                'Mobile number']!
-                            .value,
-                        child: Text(
-                          'Mobile: ${controller.userInfo?.phone ?? '12345678'}',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12.spMax,
-                            color: AcnooAppColors.kParagraphColor,
-                          ),
-                        ).marginOnly(bottom: 4.h),
-                      ),
-
-                      //Address
-                      Visibility(
-                        visible: controller
-                                .drawerSettings['Print Company Info']![
-                                    'Address']!
-                                .value &&
-                            controller.userInfo?.business?.businessAddress !=
-                                null,
-                        child: Text(
-                          controller.saleInvoice == null &&
-                                  controller.purchaseInvoice == null
-                              ? 'Business Address'
-                              : (controller
-                                      .userInfo?.business?.businessAddress ??
-                                  ""),
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12.spMax,
-                            color: AcnooAppColors.kParagraphColor,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                _CompanyHeader(
+                  controller: controller,
+                  companyName: controller.userInfo?.business?.name ?? '',
+                  companyPhoneNumber: controller.userInfo?.phone ?? '',
+                  companyAddress:
+                      controller.userInfo?.business?.businessAddress ?? "",
+                  companyEmailAddress: controller.userInfo?.email ?? '',
                 ),
 
+                // Customer Overview
+                _PartyOverview(
+                  controller: controller,
+                  partyName: controller.saleInvoice?.party?.name ??
+                      controller.purchaseInvoice?.party?.name,
+                  partyPhoneNumber: controller.saleInvoice?.party?.phone ??
+                      controller.purchaseInvoice?.party?.phone,
+                  invoiceNumber: controller.saleInvoice?.invoice ??
+                      controller.purchaseInvoice?.invoice,
+                  invoiceDate: controller.purchaseInvoice?.purchaseDate ??
+                      DateTime.tryParse(
+                        controller.saleInvoice?.saleDate ?? '20230110 242000',
+                      ),
+                  paymentID: controller.saleInvoice?.paymentTypeId ??
+                      controller.purchaseInvoice?.paymentTypeId,
+                ),
+                const Gap(30),
+
+                // Invoice Widget
+                switch (controller.invoiceType) {
+                  AcnooInvoiceType.DUE => _DueInvoice(
+                      controller: controller,
+                      descriptions: List.generate(
+                        5,
+                        (index) => 'Received Amount',
+                      ),
+                      amounts: List.generate(5, (index) => 1000 * (index + 1)),
+                    ),
+                  AcnooInvoiceType.SALE ||
+                  AcnooInvoiceType.PURCHASE =>
+                    _SalePurchaseInvoice(
+                      controller: controller,
+                    ),
+                },
+
                 //Divider
-                Container(
-                  height: 1,
-                  width: ScreenUtil().screenWidth,
-                  margin: REdgeInsets.symmetric(vertical: 18),
+                Divider(
                   color: AcnooAppColors.kLine,
-                ),
-
-                //Customer Overview
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Name: ${controller.saleInvoice?.party?.name ?? controller.purchaseInvoice?.party?.name ?? 'John Doe'}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      "#${controller.saleInvoice?.invoice ?? controller.purchaseInvoice?.invoice ?? '01INV20'}",
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-                RSizedBox.vertical(4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Mobile: ${controller.saleInvoice?.party?.phone ?? controller.purchaseInvoice?.party?.phone ?? '+1 212 5462 1826'}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12.spMax,
-                      ),
-                    ),
-                    Text(
-                      DateFormat('dd MMM yyyy').format(
-                        controller.purchaseInvoice?.purchaseDate ??
-                            DateTime.tryParse(
-                                controller.saleInvoice?.saleDate ??
-                                    '20230110 242000')!,
-                      ),
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12.spMax,
-                      ),
-                    ),
-                  ],
-                ),
-                RSizedBox.vertical(4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Payment : ${switch (controller.saleInvoice?.paymentTypeId ?? controller.purchaseInvoice?.paymentTypeId) {
-                        1 => "Cash",
-                        2 => "Bank",
-                        3 => "Cheque",
-                        4 => "Mobile Banking",
-                        5 => "Loan",
-                        _ => "Cash"
-                      }}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12.spMax,
-                      ),
-                    ),
-                    Text(
-                      'Time: ${DateFormat('hh:mm a').format(controller.purchaseInvoice?.purchaseDate ?? DateTime.tryParse(controller.saleInvoice?.saleDate ?? '20230110 242000')!)}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12.spMax,
-                      ),
-                    ),
-                  ],
-                ),
-                RSizedBox.vertical(30),
-
-                //Item Overview
-                CustomTable(
-                  productNames: controller.saleInvoice?.saleDetails
-                          ?.map((sale) => sale.product?.name)
-                          .toList() ??
-                      controller.purchaseInvoice?.purchaseDetails
-                          ?.map((purchase) => purchase.product?.name)
-                          .toList(),
-                  quantities: controller.saleInvoice?.saleDetails
-                          ?.map((sale) => sale.quantity ?? 0)
-                          .toList() ??
-                      controller.purchaseInvoice?.purchaseDetails
-                          ?.map((purchase) => purchase.quantity ?? 0)
-                          .toList(),
-                  unitPrices: controller.saleInvoice?.saleDetails
-                          ?.map((sale) => sale.salePrice ?? 0)
-                          .toList() ??
-                      controller.purchaseInvoice?.purchaseDetails
-                          ?.map((purchase) => purchase.purchasePrice ?? 0)
-                          .toList(),
-                ),
-
-                //Divider
-                Container(
-                  height: 1,
-                  width: ScreenUtil().screenWidth,
-                  margin: REdgeInsets.symmetric(vertical: 18),
-                  color: AcnooAppColors.kLine,
-                ),
-
-                //Sub Total Amount
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    //Titles
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          'Sub Total',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                        Text(
-                          'Discount ${controller.saleInvoice?.discountPercent ?? controller.purchaseInvoice?.discountPercent ?? 0}%',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                        Visibility(
-                          visible: controller
-                              .drawerSettings['Print Taxes']!['VAT/GST']!.value,
-                          child: Text(
-                            'Total Vat',
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(fontSize: 12.spMax),
-                          ).marginOnly(bottom: 4.h),
-                        ),
-                        Text(
-                          'Delivery Charge',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ),
-                      ],
-                    ),
-                    RSizedBox.horizontal(48),
-                    //Values
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        //Subtotal Amount
-                        Text(
-                          '\$${(controller.saleInvoice?.totalAmount ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                        Text(
-                          '\$${controller.saleInvoice?.discount ?? controller.purchaseInvoice?.discount ?? 0}',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                        Text(
-                          '\$${controller.saleInvoice?.vatAmount ?? controller.purchaseInvoice?.vatAmount ?? 0}',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-
-                        //Delivery Charge
-                        Text(
-                          '\$${0}',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-                //Divider
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    height: 1,
-                    width: ScreenUtil().screenWidth / 1.5,
-                    margin: REdgeInsets.symmetric(vertical: 8),
-                    color: AcnooAppColors.kLine,
-                  ),
-                ),
-
-                // Total Payable
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    //Titles
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          'Total Payable',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12.spMax,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ).marginOnly(bottom: 4.h),
-                        Text(
-                          'Paid',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                        Text(
-                          'Due',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                      ],
-                    ),
-                    RSizedBox.horizontal(48),
-                    //Values
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        //Total Payble Amount
-                        Text(
-                          '\$${(controller.saleInvoice?.grandTotal ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12.spMax,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ).marginOnly(bottom: 4.h),
-
-                        //Paid Amount
-                        Text(
-                          '\$${(controller.saleInvoice?.paidAmount ?? controller.purchaseInvoice?.paidAmount)?.toStringAsFixed(2) ?? 0}',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-
-                        //Due Amount
-                        Text(
-                          '\$${(controller.saleInvoice?.dueAmount ?? controller.purchaseInvoice?.dueAmount)?.toStringAsFixed(2) ?? 0}',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 12.spMax),
-                        ).marginOnly(bottom: 4.h),
-                      ],
-                    )
-                  ],
-                ),
-
-                //Divider
-                Container(
-                  height: 1,
-                  width: ScreenUtil().screenWidth,
-                  margin: REdgeInsets.symmetric(vertical: 30),
-                  color: AcnooAppColors.kLine,
+                  height: 15 * 2,
+                  thickness: 1,
                 ),
 
                 //Thank you message
                 Text(
-                  'Thank you for your purchase',
+                  'Thank you for ${switch (controller.invoiceType) {
+                    AcnooInvoiceType.DUE => 'the payment',
+                    _ => 'your purchase'
+                  }}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12.spMax,
+                    fontSize: 12,
                   ),
                 ),
                 const Gap(10),
                 Text(
                   'Powered By: Acnoo.com',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12.spMax,
+                    fontSize: 12,
                   ),
                 )
               ],
