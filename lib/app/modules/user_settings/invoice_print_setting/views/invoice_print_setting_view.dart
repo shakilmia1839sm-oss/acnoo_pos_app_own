@@ -14,6 +14,8 @@ import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/custom_invoice_table.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 
+part 'company_header.dart';
+
 class InvoicePrintSettingView extends StatelessWidget {
   const InvoicePrintSettingView({Key? key}) : super(key: key);
   @override
