@@ -75,7 +75,7 @@ class SalesReportController extends GetxController {
         salesList[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
       ]);
     }
-    var data = await generateSalesReportPdf(salesReport: salesReport);
+    var data = await generateSalesReportPdf(salesReport: salesReport,fromDate: fromDate ?? DateTime.now().toString().substring(0,10),toDate: toDate ?? DateTime.now().toString().substring(0,10));
     await Share.shareXFiles([XFile(data)], text: 'Sales Report');
   }
 
