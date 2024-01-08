@@ -9,32 +9,28 @@ class OnboardController extends GetxController {
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
 
-  final int onboardItemsLength = AcnooOnboardData.onboardItem.length;
+  late final PageController imageController = PageController(initialPage: 0);
+  late final PageController textController = PageController(initialPage: 0);
+  RxInt currentPage = 0.obs;
 
-  late final PageController pageController =
-      PageController(initialPage: currentIndex.value);
-  late final RxInt currentIndex = 0.obs;
-
-  void nextPage() async {
-    if (currentIndex == onboardItemsLength - 1) {
+  void handleNext() async {
+    if (currentPage.value < onboardItems.length - 1) {
+      imageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+      textController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    } else {
       await _box.writeDataIfNull(storageKeys.onboardComplete, true);
       Get.offAllNamed('/welcome');
-    } else {
-      pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.ease,
-      );
     }
   }
 
   void handleSkip() async {
     await _box.writeDataIfNull(storageKeys.onboardComplete, true);
     Get.offAllNamed('/welcome');
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-    pageController.dispose();
   }
 }
