@@ -97,8 +97,9 @@ class DueCollectionView extends StatelessWidget {
                                                 hintText: 'Invoice',
                                                 labelText: 'Invoice',
                                               ),
-                                              child: Text(controller
-                                                      .dueData.value?.invoice ??
+                                              child: Text(
+                                                  // controller
+                                                  //       .dueData.value?.invoice ??
                                                   ''),
                                             )
                                           : DropdownButtonFormField2(
@@ -120,11 +121,11 @@ class DueCollectionView extends StatelessWidget {
                                                 controller.partyDueData.length,
                                                 (index) => DropdownMenuItem(
                                                   child: Obx(() => Text(
-                                                      controller
-                                                              .partyDueData[
-                                                                  index]
-                                                              .invoice ??
-                                                          '')),
+                                                      // controller
+                                                      //         .partyDueData[
+                                                      //             index]
+                                                      //         .invoice ??
+                                                      '')),
                                                   value: controller
                                                           .singleCollect
                                                       ? controller.dueData.value
@@ -136,13 +137,13 @@ class DueCollectionView extends StatelessWidget {
                                               //     ? controller.dueData.value
                                               //     : null,
                                               onChanged: (value) {
-                                                controller.invoiceDueAmount(
-                                                    value?.payableDueAmount);
-                                                controller.dueAmount(
-                                                    value?.payableDueAmount);
-                                                controller.dueData(value);
-                                                controller.paidAmountController
-                                                    .clear();
+                                                // controller.invoiceDueAmount(
+                                                //     value?.payableDueAmount);
+                                                // controller.dueAmount(
+                                                //     value?.payableDueAmount);
+                                                // controller.dueData(value);
+                                                // controller.paidAmountController
+                                                //     .clear();
                                               },
                                               validator: (value) {
                                                 if (value == null) {
@@ -228,7 +229,9 @@ class DueCollectionView extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          '\$${controller.partyDueData.fold<num>(0, (previousValue, element) => previousValue + (element.payableDueAmount ?? 0))}',
+                                          // '\$${controller.partyDueData.fold<num>(0, (previousValue, element) => previousValue + (element.payableDueAmount ?? 0))}',
+
+                                          '',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             color: switch (controller

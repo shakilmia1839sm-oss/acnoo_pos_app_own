@@ -9,13 +9,6 @@ import '../../../../../data/business/due_list/due_list_repo.dart';
 class DueListController extends GetxController {
   final dueListRepo = DueListRepoSingleton.instance;
 
-  RxBool isLoading = false.obs;
-  Future<void> getDueListData() async {
-    isLoading(true);
-    bool complete = await dueListRepo.getDueList();
-    complete ? isLoading(false) : isLoading(true);
-  }
-
   //------------Sales List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
@@ -24,6 +17,7 @@ class DueListController extends GetxController {
   //Filter By Frequency
   Map<String, dynamic> filters = <String, dynamic>{
     "All Parties": null,
+    "Supplier": "1",
     "Dealer": "2",
     "Retailer": "3",
     "Wholesaler": "4",
@@ -37,6 +31,7 @@ class DueListController extends GetxController {
 
   Future<List<DueData>> getSalesList(int pageKey) async {
     DueListModel? _data;
+
     try {
       final result = await dueListRepo.searchDueList(
         nextPage: pageKey.toString(),
@@ -49,8 +44,13 @@ class DueListController extends GetxController {
       if (result != null) {
         _data = result['data'] as DueListModel;
 
-        _isLastPage = _data.data?.currentPage == _data.data?.lastPage;
-        return _data.data?.data ?? [];
+        _isLastPage =
+            _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
+        var _dueList = _makeDueList(_data.data?.dueList?.data ?? []);
+
+        purchaseDue(_data.data?.purchaseDue);
+        salesDue(_data.data?.saleDue);
+        return _dueList;
       }
     } catch (error) {
       print('Error fetching sales list: $error');
@@ -59,31 +59,103 @@ class DueListController extends GetxController {
   }
 
   Future<void> pagination({required int pageKey}) async {
-    try {
-      final newItems = await getSalesList(pageKey);
+    // try {
+    final newItems = await getSalesList(pageKey);
 
-      if (_isLastPage) {
-        pagingController.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + 1;
-        pagingController.appendPage(newItems, nextPageKey);
-      }
-    } catch (error) {
-      pagingController.error = error;
+    if (_isLastPage) {
+      pagingController.appendLastPage(newItems);
+    } else {
+      final nextPageKey = pageKey + 1;
+      pagingController.appendPage(newItems, nextPageKey);
     }
+    // } catch (error) {
+    //   pagingController.error = error;
+    // }
   }
   //------------Sales List Pagination Properties------------//
 
+  List<DueData> _makeDueList(List<DueParty> dp) {
+    if (dp.isEmpty) return [];
+
+    List<DueData> _tempDueData = [];
+
+    dp.forEach(
+      (dueParty) {
+        // Means Supplier's due
+        if (dueParty.partyType == '1') {
+          dueParty.purchase?.forEach((purchaseDue) {
+            _tempDueData.add(
+              DueData(
+                partyName: dueParty.name,
+                invoiceID: purchaseDue.purchaseInvoice,
+                invoiceDate: purchaseDue.purchaseDate,
+                totalAmount: purchaseDue.grandTotal ?? 0,
+                paidAmount: purchaseDue.paidAmount ?? 0,
+                dueAmount: purchaseDue.dueAmount ?? 0,
+                dueType: DueType.PURCHASE,
+
+                // TODO: Fix this Later
+                history: [],
+              ),
+            );
+          });
+        } else {
+          dueParty.sales?.forEach((salesDue) {
+            _tempDueData.add(
+              DueData(
+                partyName: dueParty.name,
+                invoiceID: salesDue.invoice,
+                invoiceDate: salesDue.saleDate,
+                totalAmount: salesDue.grandTotal ?? 0,
+                paidAmount: salesDue.paidAmount ?? 0,
+                dueAmount: salesDue.payableDueAmount ?? 0,
+                dueType: salesDue.paymentTypeId == 5
+                    ? DueType.INSTALLMENT
+                    : DueType.SALES,
+                history: salesDue.dueCollects ?? [],
+              ),
+            );
+          });
+        }
+      },
+    );
+
+    return _tempDueData;
+  }
+
   //-----------Amount Calculation-----------//
-  RxNum totalDue = RxNum(0);
-  RxNum dueCollected = RxNum(0);
+  RxNum salesDue = RxNum(0);
+  RxNum purchaseDue = RxNum(0);
   //-----------Amount Calculation-----------//
 
   @override
-  void onInit() async {
+  void onInit() {
     pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
     );
     super.onInit();
   }
 }
+
+class DueData {
+  final String? partyName;
+  final String? invoiceID;
+  final DateTime? invoiceDate;
+  final num totalAmount;
+  final num paidAmount;
+  final num dueAmount;
+  final List<DueCollect> history;
+  final DueType dueType;
+  DueData({
+    this.partyName,
+    this.invoiceID,
+    this.invoiceDate,
+    required this.totalAmount,
+    required this.paidAmount,
+    required this.dueAmount,
+    required this.history,
+    required this.dueType,
+  });
+}
+
+enum DueType { SALES, PURCHASE, INSTALLMENT }
