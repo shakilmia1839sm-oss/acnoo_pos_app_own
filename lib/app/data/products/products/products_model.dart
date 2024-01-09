@@ -142,10 +142,10 @@ class Product {
         ? Warehouse.fromJson(json['warehouse'])
         : null;
     if (json['product_stocks'] != null) {
-      productStocks = [];
-      json['product_stocks'].forEach((v) {
-        productStocks?.add(v);
-      });
+      var _stocks = json['product_stocks'] as List;
+      if (_stocks.isNotEmpty) {
+        productStocks = _stocks.map((e) => ProductStocks.fromJson(e)).toList();
+      }
     }
   }
   num? id;
