@@ -422,6 +422,7 @@ class AddNewProductController extends GetxController
             brandID: selectedBrand.value?.toString(),
             pModelID: selectedBrandModel.value?.toString(),
             warrantyID: selectedWarranty.value?.toString(),
+            oldImages: oldImages,
             images: productImages,
 
             // Stock Info
