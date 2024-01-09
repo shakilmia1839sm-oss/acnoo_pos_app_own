@@ -75,9 +75,10 @@ class AddPurchaseController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
-    bool complete = await paymentTypeRepo.getPaymentTypes() &&
-        await purchaseRepo.getPurchaseData();
+    bool complete = await paymentTypeRepo.getPaymentTypes();
     complete ? isLoading(false) : isLoading(true);
+    purchaseRepo.getPurchaseData();
+    bankRepo.getBankList();
   }
   //--------Get API Data---------//
 
