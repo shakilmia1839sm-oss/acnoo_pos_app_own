@@ -136,17 +136,26 @@ class AddNewProductController extends GetxController
 
         //Basic Product Info
         productNameController.text = editProductValue?.name ?? '';
-        selectedCategory(editProductValue?.productCategoryId);
+
         articleCodeController.text = editProductValue?.skuCode ?? '';
 
-        await brandRepo.getBrandList().then(
+        categoryRepo.getCategoryList().then(
+              (value) => selectedCategory(editProductValue?.productCategoryId),
+            );
+        brandRepo.getBrandList().then(
               (value) => selectedBrand(editProductValue?.brandId),
             );
-        await brandModelRepo.getProductBrandModelList().then(
+        brandModelRepo.getProductBrandModelList().then(
               (value) => selectedBrandModel(editProductValue?.pModelId),
             );
-        await productWarrantyRepo.getWarrantyList().then(
+        productWarrantyRepo.getWarrantyList().then(
               (value) => selectedWarranty(editProductValue?.warrantyId),
+            );
+        unitRepo.getUnitList().then(
+              (value) => selectedUnit(editProductValue?.unitId),
+            );
+        warehouseRepo.getWarehouseList().then(
+              (value) => selectedWarehouse(editProductValue?.warehouseId),
             );
 
         if (editProductValue?.image != null) {
@@ -163,8 +172,7 @@ class AddNewProductController extends GetxController
         lowStockController.text =
             editProductValue?.lowQuantity?.addCommaSeparator ?? '';
         serialNumbers = editProductValue?.serialNo ?? [];
-        selectedUnit(editProductValue?.unitId);
-        selectedWarehouse(editProductValue?.warehouseId);
+
         if (editProductValue?.expireDate != null) {
           var _expDate = DateTime.parse(editProductValue!.expireDate!);
           expireDateController.text = DateFormat('dd/MM/yyyy').format(_expDate);
