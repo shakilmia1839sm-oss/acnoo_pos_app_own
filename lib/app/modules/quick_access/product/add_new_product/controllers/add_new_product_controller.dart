@@ -68,8 +68,11 @@ class AddNewProductController extends GetxController
     isLoading(true);
 
     // Loading Repos that are required immediately
-    bool isComplete = await categoryRepo.getCategoryList() &&
-        await brandModelRepo.getProductBrandModelList() &&
+    bool isComplete = await categoryRepo.getCategoryList();
+    isComplete ? isLoading(false) : isLoading(true);
+    update();
+
+    await brandModelRepo.getProductBrandModelList() &&
         await brandRepo.getBrandList() &&
         await unitRepo.getUnitList() &&
         await warehouseRepo.getWarehouseList() &&
@@ -79,8 +82,6 @@ class AddNewProductController extends GetxController
         await productTypeRepo.getTypeList() &&
         await productSizeRepo.getSizeList() &&
         await productWarrantyRepo.getWarrantyList();
-
-    isComplete ? isLoading(false) : isLoading(true);
     update();
   }
   //----------API Data Providers---------//
@@ -137,9 +138,16 @@ class AddNewProductController extends GetxController
         productNameController.text = editProductValue?.name ?? '';
         selectedCategory(editProductValue?.productCategoryId);
         articleCodeController.text = editProductValue?.skuCode ?? '';
-        selectedBrand(editProductValue?.brandId);
-        selectedBrandModel(editProductValue?.pModelId);
-        selectedWarranty(editProductValue?.warrantyId);
+
+        await brandRepo.getBrandList().then(
+              (value) => selectedBrand(editProductValue?.brandId),
+            );
+        await brandModelRepo.getProductBrandModelList().then(
+              (value) => selectedBrandModel(editProductValue?.pModelId),
+            );
+        await productWarrantyRepo.getWarrantyList().then(
+              (value) => selectedWarranty(editProductValue?.warrantyId),
+            );
 
         if (editProductValue?.image != null) {
           for (var image in editProductValue!.image!) {
@@ -407,7 +415,6 @@ class AddNewProductController extends GetxController
             pModelID: selectedBrandModel.value?.toString(),
             warrantyID: selectedWarranty.value?.toString(),
             images: productImages,
-            oldImages: oldImages,
 
             // Stock Info
             quantity: productQtyController.text.removeComma,
@@ -420,6 +427,7 @@ class AddNewProductController extends GetxController
             manufacturer: manufactureController.text,
             manufacturingDate: manufacturingDateController.text,
             description: descriptionController.text,
+
             // Stock Info
 
             // Pricing Info
