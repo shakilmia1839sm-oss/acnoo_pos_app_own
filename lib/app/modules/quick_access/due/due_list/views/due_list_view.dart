@@ -52,26 +52,24 @@ class DueListView extends StatelessWidget {
           topBar: Column(
             children: [
               //Overview Containers
-              Obx(
-                () => Row(
-                  children: [
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: controller.salesDue.value,
-                        title: 'Sales Due',
-                        bgColor: Color(0xffFFD9D9),
-                      ),
+              Row(
+                children: [
+                  Expanded(
+                    child: OverviewContainer(
+                      amount: controller.salesDue,
+                      title: 'Sales Due',
+                      bgColor: Color(0xffFFD9D9),
                     ),
-                    const Gap(10),
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: controller.purchaseDue.value,
-                        title: 'Purchase Due',
-                        bgColor: Color(0xffD7FFEE),
-                      ),
+                  ),
+                  const Gap(10),
+                  Expanded(
+                    child: OverviewContainer(
+                      amount: controller.purchaseDue,
+                      title: 'Purchase Due',
+                      bgColor: Color(0xffD7FFEE),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
               const Gap(16),
 

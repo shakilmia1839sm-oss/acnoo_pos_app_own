@@ -31,7 +31,8 @@ class DueListController extends GetxController {
 
   Future<List<DueData>> getSalesList(int pageKey) async {
     DueListModel? _data;
-
+    purchaseDue = 0;
+    salesDue = 0;
     try {
       final result = await dueListRepo.searchDueList(
         nextPage: pageKey.toString(),
@@ -48,13 +49,16 @@ class DueListController extends GetxController {
             _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
         var _dueList = _makeDueList(_data.data?.dueList?.data ?? []);
 
-        purchaseDue(_data.data?.purchaseDue);
-        salesDue(_data.data?.saleDue);
+        purchaseDue = _data.data?.purchaseDue ?? 0;
+        salesDue = _data.data?.saleDue ?? 0;
+        update();
         return _dueList;
       }
     } catch (error) {
       print('Error fetching sales list: $error');
-    } finally {}
+    }
+
+    update();
     return [];
   }
 
@@ -130,8 +134,8 @@ class DueListController extends GetxController {
   }
 
   //-----------Amount Calculation-----------//
-  RxNum salesDue = RxNum(0);
-  RxNum purchaseDue = RxNum(0);
+  num salesDue = 0;
+  num purchaseDue = 0;
   //-----------Amount Calculation-----------//
 
   @override
