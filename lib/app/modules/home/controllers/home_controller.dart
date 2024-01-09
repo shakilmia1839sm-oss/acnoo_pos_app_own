@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../data/business/parties/parties_repo.dart';
+import '../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../data/products/brands/brands_repo.dart';
 import '../../../data/products/category/categories_repo.dart';
 import '../../../data/products/colors/colors_repo.dart';
@@ -27,6 +28,9 @@ class HomeController extends GetxController {
 
     //----------Parties Related Repos----------//
     PartiesRepoSingleton.instance.getPartiesList();
+
+    //----------Payment Repos----------//
+    PaymentTypesRepoSingleton.instance.getPaymentTypes();
   }
 
   void handleOntap(int value) => currentIndex.value = value;
