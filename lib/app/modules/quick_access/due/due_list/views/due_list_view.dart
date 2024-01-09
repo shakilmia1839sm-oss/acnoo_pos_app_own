@@ -3,11 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:intl/intl.dart';
 
-import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -57,16 +54,16 @@ class DueListView extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OverviewContainer(
-                        amount: controller.totalDue.value,
-                        title: 'Total Due',
+                        amount: controller.salesDue.value,
+                        title: 'Sales Due',
                         bgColor: Color(0xffFFD9D9),
                       ),
                     ),
                     const Gap(10),
                     Expanded(
                       child: OverviewContainer(
-                        amount: controller.dueCollected.value,
-                        title: 'Due Collected',
+                        amount: controller.purchaseDue.value,
+                        title: 'Purchase Due',
                         bgColor: Color(0xffD7FFEE),
                       ),
                     ),
@@ -120,41 +117,42 @@ class DueListView extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 80),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               builderDelegate: PagedChildBuilderDelegate<DueData?>(
-                itemBuilder: (context, transactionInfo, index) =>
-                    TransactionInfoWidget(
-                  customerName: transactionInfo?.party?.name,
-                  transactionID: transactionInfo?.invoice ?? '',
-                  totalAmount: transactionInfo?.grandTotal ?? 0,
-                  paidAmount: transactionInfo?.paidAmount ?? 0,
-                  dueAmount: transactionInfo?.payableDueAmount ?? 0,
-                  dateTime: transactionInfo?.saleDate,
-                  status: "Due",
-                  customOptions: ["Collect", "History"],
-                  customAction: (value) async {
-                    switch (value) {
-                      case "Collect":
-                        {
-                          await Get.toNamed('/due-collection', arguments: {
-                            'singleCollect': true,
-                            'dueData': transactionInfo,
-                          })?.then((value) => controller.update());
-                        }
-                        break;
+                itemBuilder: (context, transactionInfo, index) {
+                  return TransactionInfoWidget(
+                    customerName: transactionInfo?.partyName,
+                    transactionID: transactionInfo?.invoiceID ?? '',
+                    totalAmount: transactionInfo?.totalAmount ?? 0,
+                    paidAmount: transactionInfo?.paidAmount ?? 0,
+                    dueAmount: transactionInfo?.dueAmount ?? 0,
+                    dateTime: transactionInfo?.invoiceDate,
+                    status: "Due",
+                    customOptions: ["Collect", "History"],
+                    customAction: (value) async {
+                      switch (value) {
+                        case "Collect":
+                          {
+                            await Get.toNamed('/due-collection', arguments: {
+                              'singleCollect': true,
+                              'dueData': transactionInfo,
+                            })?.then((value) => controller.update());
+                          }
+                          break;
 
-                      case "History":
-                        {
-                          showDialog(
-                            context: context,
-                            builder: (popupContext) => _PaymentHistoryDialog(
-                              dueData: transactionInfo,
-                            ),
-                          );
-                        }
-                        break;
-                      default:
-                    }
-                  },
-                ),
+                        case "History":
+                          {
+                            // showDialog(
+                            //   context: context,
+                            //   builder: (popupContext) => _PaymentHistoryDialog(
+                            //     dueData: transactionInfo,
+                            //   ),
+                            // );
+                          }
+                          break;
+                        default:
+                      }
+                    },
+                  );
+                },
               ),
             ),
           ),
@@ -164,6 +162,7 @@ class DueListView extends StatelessWidget {
   }
 }
 
+/*
 class _PaymentHistoryDialog extends StatelessWidget {
   const _PaymentHistoryDialog({super.key, this.dueData});
 
@@ -350,3 +349,4 @@ class _PaymentHistoryDialog extends StatelessWidget {
     );
   }
 }
+*/

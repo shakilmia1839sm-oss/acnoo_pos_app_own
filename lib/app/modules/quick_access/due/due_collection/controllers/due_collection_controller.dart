@@ -80,23 +80,23 @@ class DueCollectionController extends GetxController {
   void handleSingleCollect() {
     singleCollect = Get.arguments?['singleCollect'] ?? false;
 
-    if (!singleCollect) return;
-    var _data = Get.arguments?['dueData'];
-    if (_data != null && _data is DueData) {
-      partyListController.text = _data.party?.name ?? '';
+    // if (!singleCollect) return;
+    // var _data = Get.arguments?['dueData'];
+    // if (_data != null && _data is DueData) {
+    //   partyListController.text = _data.party?.name ?? '';
 
-      final _party = partiesRepo.partiesList
-          .firstWhere((element) => element.id == _data.partyId);
+    //   final _party = partiesRepo.partiesList
+    //       .firstWhere((element) => element.id == _data.partyId);
 
-      getPartyDue(_party);
-      invoiceDueAmount(_data.payableDueAmount);
-      dueAmount(_data.payableDueAmount);
-      dueData(_data);
-    }
+    //   getPartyDue(_party);
+    //   invoiceDueAmount(_data.payableDueAmount);
+    //   dueAmount(_data.payableDueAmount);
+    //   dueData(_data);
+    // }
   }
 
   //Due Data
-  Rx<DueData?> dueData = Rx<DueData?>(null);
+  Rx<String?> dueData = Rx<String?>(null);
 
   //Selected Party
   Rx<partyModel.Party?> selectedParty = Rx<partyModel.Party?>(null);
@@ -110,7 +110,7 @@ class DueCollectionController extends GetxController {
   RxNum dueAmount = RxNum(0);
   void handleDueCalculation(String value) {
     num _paidPaidAmount = num.tryParse(value) ?? 0;
-    num _dueAmount = dueData.value?.payableDueAmount ?? 0;
+    num _dueAmount = 0; //dueData.value?.payableDueAmount ?? 0;
     if (_paidPaidAmount > _dueAmount) {
       paidAmountController.clear();
       dueAmount(_dueAmount);
@@ -124,29 +124,29 @@ class DueCollectionController extends GetxController {
   //-------Due List Parties--------//
   List<partyModel.Party> duePartyList = [];
   void getDuePartyList() {
-    List<partyModel.Party> _dueParties = partiesRepo.partiesList
-        .where((party) =>
-            dueListRepo.dueListModel?.data?.data
-                ?.any((element) => element.partyId == party.id) ??
-            false)
-        .toList();
+    // List<partyModel.Party> _dueParties = partiesRepo.partiesList
+    //     .where((party) =>
+    //         dueListRepo.dueListModel?.data?.data
+    //             ?.any((element) => element.partyId == party.id) ??
+    //         false)
+    //     .toList();
 
-    duePartyList = _dueParties;
+    // duePartyList = _dueParties;
   }
   //-------Due List Parties--------//
 
   //-------Party Due Data--------//
-  RxList<DueData> partyDueData = <DueData>[].obs;
+  RxList<String> partyDueData = <String>[].obs;
   void getPartyDue(partyModel.Party? party) {
-    partyDueData.clear();
+    // partyDueData.clear();
 
-    if (party == null) return;
+    // if (party == null) return;
 
-    for (var _dueData in dueListRepo.dueListModel!.data!.data!) {
-      if (_dueData.partyId == party.id) {
-        partyDueData.addIf(!partyDueData.contains(_dueData), _dueData);
-      }
-    }
+    // for (var _dueData in dueListRepo.dueListModel!.data!.data!) {
+    //   if (_dueData.partyId == party.id) {
+    //     partyDueData.addIf(!partyDueData.contains(_dueData), _dueData);
+    //   }
+    // }
   }
   //-------Party Due Data--------//
 
@@ -180,7 +180,7 @@ class DueCollectionController extends GetxController {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await dueListRepo.collectDue(
-          saleID: dueData.value!.id!,
+          saleID: 2, //dueData.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
           paidAmount: num.tryParse(paidAmountController.text) ?? 0,
           collectDate: dateController.text,
