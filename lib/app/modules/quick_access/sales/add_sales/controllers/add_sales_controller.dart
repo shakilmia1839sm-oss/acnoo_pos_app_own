@@ -51,11 +51,16 @@ class AddSalesController extends GetxController {
   Future<void> getAPIData() async {
     isLoading(true);
     getCustomerList();
-    bool complete = await installmentDaysRepo.getInstallmentDays() &&
-        await paymentTypeRepo.getPaymentTypes() &&
-        await installmentTypeRepo.getInstallmentType();
+    bool complete = await paymentTypeRepo.getPaymentTypes();
+
     complete ? isLoading(false) : isLoading(true);
+    update();
+    await installmentDaysRepo.getInstallmentDays();
     await bankRepo.getBankList();
+
+    await installmentTypeRepo.getInstallmentType();
+
+    update();
   }
   //--------Get API Data---------//
 

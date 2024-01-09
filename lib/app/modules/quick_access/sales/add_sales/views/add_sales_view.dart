@@ -1491,12 +1491,13 @@ class AddSalesView extends StatelessWidget {
                                       children: [
                                         Text(
                                           controller
-                                              .paymentTypeRepo.paymentTypes
-                                              .firstWhere((element) =>
-                                                  element.id ==
-                                                  controller
-                                                      .selectedPaymentType)
-                                              .name,
+                                                  .paymentTypeRepo.paymentTypes
+                                                  .firstWhereOrNull((element) =>
+                                                      element.id ==
+                                                      controller
+                                                          .selectedPaymentType)
+                                                  ?.name ??
+                                              '',
                                         ),
                                         RSizedBox(width: 6),
                                         Icon(
@@ -1871,13 +1872,17 @@ class AddSalesView extends StatelessWidget {
                                                     children: [
                                                       Text(
                                                         controller
-                                                            .installmentTypeRepo
-                                                            .installmentType
-                                                            .firstWhere((element) =>
-                                                                element.id ==
-                                                                controller
-                                                                    .selectedinstallmentType)
-                                                            .name,
+                                                                .installmentTypeRepo
+                                                                .installmentType
+                                                                .firstWhereOrNull(
+                                                                  (element) =>
+                                                                      element
+                                                                          .id ==
+                                                                      controller
+                                                                          .selectedinstallmentType,
+                                                                )
+                                                                ?.name ??
+                                                            '',
                                                       ),
                                                       Icon(
                                                         UniconsLine.angle_down,
