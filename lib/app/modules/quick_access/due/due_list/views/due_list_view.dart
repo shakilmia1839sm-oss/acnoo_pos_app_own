@@ -1,10 +1,13 @@
+import 'package:electronics_pos/app/data/business/due_list/due_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -140,12 +143,14 @@ class DueListView extends StatelessWidget {
 
                         case "History":
                           {
-                            // showDialog(
-                            //   context: context,
-                            //   builder: (popupContext) => _PaymentHistoryDialog(
-                            //     dueData: transactionInfo,
-                            //   ),
-                            // );
+                            showDialog(
+                              context: context,
+                              builder: (popupContext) => _PaymentHistoryDialog(
+                                totalDue: transactionInfo?.dueAmount ?? 0,
+                                totalPaid: transactionInfo?.paidAmount ?? 0,
+                                dueData: transactionInfo?.history,
+                              ),
+                            );
                           }
                           break;
                         default:
@@ -162,11 +167,17 @@ class DueListView extends StatelessWidget {
   }
 }
 
-/*
 class _PaymentHistoryDialog extends StatelessWidget {
-  const _PaymentHistoryDialog({super.key, this.dueData});
+  const _PaymentHistoryDialog({
+    super.key,
+    required this.totalDue,
+    required this.totalPaid,
+    this.dueData,
+  });
 
-  final DueData? dueData;
+  final num totalDue;
+  final num totalPaid;
+  final List<DueCollect>? dueData;
 
   @override
   Widget build(BuildContext popupContext) {
@@ -219,7 +230,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                     children: [
                       Expanded(
                         child: OverviewContainer(
-                          amount: dueData?.paidAmount ?? 0,
+                          amount: totalPaid,
                           title: 'Received During Sale',
                           bgColor: Color(0xffFFD9D9),
                         ),
@@ -227,7 +238,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                       Gap(14),
                       Expanded(
                         child: OverviewContainer(
-                          amount: dueData?.payableDueAmount ?? 0,
+                          amount: totalDue,
                           title: 'Due Amount',
                           bgColor: Color(0xffD7FFEE),
                         ),
@@ -237,7 +248,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                   const Gap(16),
 
                   // History
-                  if (dueData?.dueCollects?.isEmpty ?? false)
+                  if (dueData?.isEmpty ?? false)
                     ConstrainedBox(
                       constraints:
                           BoxConstraints.tight(Size(double.maxFinite, 120)),
@@ -278,9 +289,9 @@ class _PaymentHistoryDialog extends StatelessWidget {
                               DataColumn(label: Text('Amount')),
                             ],
                             rows: List.generate(
-                              dueData?.dueCollects?.length ?? 0,
+                              dueData?.length ?? 0,
                               (index) {
-                                final _history = dueData?.dueCollects![index];
+                                final _history = dueData?[index];
                                 return DataRow(
                                   cells: [
                                     DataCell(
@@ -349,4 +360,3 @@ class _PaymentHistoryDialog extends StatelessWidget {
     );
   }
 }
-*/

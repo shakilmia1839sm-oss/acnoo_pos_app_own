@@ -87,6 +87,9 @@ class DueListController extends GetxController {
             _tempDueData.add(
               DueData(
                 partyName: dueParty.name,
+                partyID: dueParty.id!,
+                // TODO:Add Party Balance from api
+                partyBalance: 0,
                 invoiceID: purchaseDue.purchaseInvoice,
                 invoiceDate: purchaseDue.purchaseDate,
                 totalAmount: purchaseDue.grandTotal ?? 0,
@@ -104,6 +107,9 @@ class DueListController extends GetxController {
             _tempDueData.add(
               DueData(
                 partyName: dueParty.name,
+                partyID: dueParty.id!,
+                // TODO:Add Party Balance from api
+                partyBalance: 0,
                 invoiceID: salesDue.invoice,
                 invoiceDate: salesDue.saleDate,
                 totalAmount: salesDue.grandTotal ?? 0,
@@ -139,6 +145,8 @@ class DueListController extends GetxController {
 
 class DueData {
   final String? partyName;
+  final int partyID;
+  final num partyBalance;
   final String? invoiceID;
   final DateTime? invoiceDate;
   final num totalAmount;
@@ -148,6 +156,8 @@ class DueData {
   final DueType dueType;
   DueData({
     this.partyName,
+    required this.partyID,
+    required this.partyBalance,
     this.invoiceID,
     this.invoiceDate,
     required this.totalAmount,
