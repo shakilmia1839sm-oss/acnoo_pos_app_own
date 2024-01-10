@@ -1,17 +1,18 @@
-import 'package:electronics_pos/app/widgets/empty_view.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconly/iconly.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../data/products/products/products_model.dart';
+import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
+import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/product_card.dart';
 
 class ProductListView extends StatelessWidget {
-  const ProductListView({Key? key}) : super(key: key);
+  const ProductListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ProductListController>(
@@ -48,13 +49,10 @@ class ProductListView extends StatelessWidget {
               onPressed: () async => await Get.toNamed(
                 '/add-new-product',
                 arguments: {"isEditMode": false},
-              )!
-                  .then(
-                (value) {
-                  controller.getProductCategories();
-                  controller.handleTabController();
-                  controller.update();
-                },
+              )?.then(
+                (value) => value == null
+                    ? null
+                    : controller.pagingController.refresh(),
               ),
               style: AcnooButtonStyle.kPrimaryTextButton,
               child: Text('Add New Product'),
@@ -62,129 +60,51 @@ class ProductListView extends StatelessWidget {
           ),
 
           body: AcnooScaffoldContainer(
-            topBar: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                controller.isLoading.value
-                    ? SizedBox()
-
-                    //Product Category Tabs
-                    : Container(
-                        width: ScreenUtil().screenWidth,
-                        decoration: BoxDecoration(color: AcnooAppColors.kbg),
-                        child: TabBar(
-                          controller: controller.tabController,
-                          isScrollable: true,
-                          labelColor: AcnooAppColors.kPrimary,
-                          unselectedLabelColor: AcnooAppColors.k03,
-                          indicatorColor: Color(0xFF577EF1),
-                          tabs: List.generate(
-                            controller.productCategory.length,
-                            (index) => Tab(
-                              child: Text(controller.productCategory[index]!),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                //Search Field
-                Padding(
-                  padding: REdgeInsets.fromLTRB(20, 16, 20, 0),
-                  child: TextFormField(
-                      controller: controller.searchController,
-                      decoration:
-                          AcnooInputDecoration.kSearchTextField.copyWith(
-                        prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                        hintText: 'Search here...',
-                        suffixIcon: InkResponse(
-                          child: Container(
-                            margin: REdgeInsets.all(4),
-                            height: 44.h,
-                            width: 44.h,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: AcnooAppColors.kPrimary,
-                            ),
-                            child: Icon(
-                              IconlyBold.scan,
-                              color: AcnooAppColors.kWhite,
-                              size: 24.sp,
-                            ),
-                          ),
-                        ),
-                      ),
-                      onChanged: (value) {
-                        controller.handleSearch(
-                          query: value,
-                          productList: controller.currentList,
-                        );
-                      }),
-                ),
-              ],
-            ),
-            child: controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
-                : TabBarView(
-                    controller: controller.tabController,
-                    children: List.generate(
-                      controller.productCategory.length,
-                      (index) => controller.productsRepo.productList.isEmpty
-                          ? AcnooEmptyScreen(yourMsg: 'No Product Found')
-                          :
-                          // !controller.foundProduct.value
-                          //     ? AcnooEmptyScreen(yourMsg: "No Product Found"):
-                          ListView.builder(
-                              keyboardDismissBehavior:
-                                  ScrollViewKeyboardDismissBehavior.onDrag,
-                              addAutomaticKeepAlives: false,
-                              itemCount:
-                                  controller.productsRepo.productList.length,
-                              itemBuilder: (context, productIndex) {
-                                final _product = controller
-                                    .productsRepo.productList[productIndex];
-
-                                controller.foundProduct(
-                                  controller.searchController.text.isEmpty
-                                      ? true
-                                      : _product.name?.toLowerCase().contains(
-                                            controller.searchController.text
-                                                .toLowerCase(),
-                                          ),
-                                );
-                                return Visibility(
-                                  visible:
-                                      controller.productCategory[index] == "All"
-                                          ? true
-                                          : _product.productCategory?.name ==
-                                              controller.productCategory[index],
-                                  child: Visibility(
-                                    visible: controller.foundProduct.value,
-                                    child: Padding(
-                                      padding: REdgeInsets.only(
-                                          top: index == 0 ? 16 : 8),
-                                      child: ProductCard(
-                                        productName: _product.name ?? '',
-                                        articleCode: _product.skuCode,
-                                        freeQty: _product.freeQuantity ?? 0,
-                                        purchasePrice:
-                                            _product.purchasePrice ?? 0,
-                                        salesPrice: _product.salePrice ?? 0,
-                                        stockQty: _product.quantity ?? 0,
-                                        lowStockQty: _product.lowQuantity,
-
-                                        // Action
-                                        onTap: () async => await Get.toNamed(
-                                          '/product-details',
-                                          arguments: {"productID": _product.id},
-                                        )?.then((value) => controller.update()),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              }),
-                    ),
+            topBar: AcnooSearchInputField(
+              onFilterTap: () => showModalBottomSheet(
+                context: context,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(30),
                   ),
+                ),
+                builder: (context) => AcnooFilterBottomSheet(
+                  filters: [],
+                  onChanged: (value) {},
+                ),
+              ),
+              onChanged: (value) {
+                controller.searchController.text = value;
+                controller.pagingController.refresh();
+              },
+            ).marginSymmetric(horizontal: 20, vertical: 16),
+            child: RefreshIndicator.adaptive(
+              onRefresh: () =>
+                  Future.sync(() => controller.pagingController.refresh()),
+              child: PagedListView(
+                pagingController: controller.pagingController,
+                padding: EdgeInsets.only(bottom: 80),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                builderDelegate: PagedChildBuilderDelegate<Product>(
+                  itemBuilder: (context, product, index) => ProductCard(
+                    productName: product.name ?? '',
+                    articleCode: product.skuCode,
+                    freeQty: product.freeQuantity ?? 0,
+                    purchasePrice: product.purchasePrice ?? 0,
+                    salesPrice: product.salePrice ?? 0,
+                    stockQty: product.quantity ?? 0,
+                    lowStockQty: product.lowQuantity,
+
+                    // Action
+                    onTap: () async => await Get.toNamed(
+                      '/product-details',
+                      arguments: {"productID": product.id},
+                    )?.then((value) => controller.update()),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

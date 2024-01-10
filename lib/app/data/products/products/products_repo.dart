@@ -35,44 +35,79 @@ class _ProductRepository {
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<void> updateProductList() async {
-    productList = await fetchProducts();
+    // productList = await _fetchProducts();
   }
 
   Future<bool> getProductList() async {
     bool loadingComplete = true;
     if (productList.isEmpty) {
       loadingComplete = false;
-      productList = await fetchProducts();
+      await _fetchProducts().then(
+        (value) => productList = value?.data?.products?.data ?? [],
+      );
       loadingComplete = true;
     }
     return loadingComplete;
   }
 
-  Future<List<Product>> fetchProducts() async {
+  Future<Map<String, dynamic>?> searchProductList({
+    String? searchQuery,
+    String? nextPage,
+    int perPage = 5,
+  }) async {
+    bool _loading = true;
+
+    var _data = await _fetchProducts(
+      searchQuery: searchQuery,
+      nextPage: nextPage,
+      perPage: perPage.toString(),
+    );
+    _loading = false;
+
+    return {"loading": _loading, "data": _data};
+  }
+
+  Future<ProductsModel?> _fetchProducts({
+    String? searchQuery,
+    String? nextPage,
+    String? perPage,
+  }) async {
+    String token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "search": searchQuery,
+      "page": nextPage,
+      "per_page": perPage,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.productList).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
+
     try {
-      String token = await _getJWT();
       http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productList),
+        _uri,
         headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          "Authorization": "Bearer $token",
+          "Accept": "application/json",
         },
-      ).timeout(
-        Duration(seconds: 20),
-        onTimeout: () => http.Response('Connection timeout', 408),
       );
 
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
+      if (response.statusCode == 200 || response.statusCode == 404) {
+        ProductsModel productsModel =
+            ProductsModel.fromJson(jsonDecode(response.body));
 
-        ProductsModel productsModel = ProductsModel.fromJson(responseData);
-        return productsModel.data?.products?.data ?? [];
+        return productsModel;
       } else {
-        return [];
+        return null;
       }
-    } catch (e) {
-      print(e.runtimeType);
-      throw Exception("Error fetching products: $e");
+    } on http.ClientException catch (e) {
+      print(e);
+      return null;
     }
   }
 

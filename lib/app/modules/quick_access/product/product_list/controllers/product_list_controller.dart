@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/products/products_model.dart';
@@ -37,8 +38,8 @@ class ProductListController extends GetxController
   RxBool isLoading = false.obs;
   Future<void> getProductData() async {
     isLoading(true);
-    bool complete = await productsRepo.getProductList() &&
-        await categoryRepo.getCategoryList();
+    bool complete = await categoryRepo.getCategoryList();
+    complete ? isLoading(false) : isLoading(true);
 
     //Other Product Data
     brandRepo.getBrandList();
@@ -47,59 +48,59 @@ class ProductListController extends GetxController
     warehouseRepo.getWarehouseList();
     productColorRepo.getColorList();
     productSizeRepo.getSizeList();
-
-    complete ? isLoading(false) : isLoading(true);
   }
 
   late TabController tabController;
 
-  List<String?> productCategory = [];
-  void getProductCategories() {
-    productCategory.clear();
-    productCategory.add("All");
-    for (var product in productsRepo.productList) {
-      if (!productCategory.contains(product.productCategory?.name)) {
-        productCategory.add(product.productCategory?.name);
+  //------------Product List Pagination Properties------------//
+  final PagingController<int, Product> pagingController =
+      PagingController(firstPageKey: 1);
+
+  bool _isLastPage = false;
+  late final TextEditingController searchController = TextEditingController();
+  Future<List<Product>> getProductList(int pageKey) async {
+    ProductsModel? _data;
+    try {
+      final result = await productsRepo.searchProductList(
+        nextPage: pageKey.toString(),
+        searchQuery: searchController.text,
+      );
+
+      if (result != null) {
+        _data = result['data'] as ProductsModel;
+
+        _isLastPage =
+            _data.data?.products?.lastPage == _data.data?.products?.currentPage;
+        return _data.data?.products?.data ?? [];
       }
+    } catch (error) {
+      print('Error fetching product list: $error');
     }
+    return [];
   }
 
-  void handleTabController() {
-    tabController = TabController(
-      length: productCategory.length,
-      vsync: this,
-    );
-  }
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getProductList(pageKey);
 
-  //---------Handle Search---------//
-  RxList<Product> currentList = <Product>[].obs;
-  final TextEditingController searchController = TextEditingController();
-  RxList<Product> searchResults = <Product>[].obs;
-  RxBool foundProduct = true.obs;
-  void handleSearch({
-    required String query,
-    required List<Product> productList,
-  }) {
-    searchResults.clear();
-    if (query.isNotEmpty) {
-      productList.forEach((product) {
-        if (product.name!.toLowerCase().contains(query.toLowerCase())) {
-          searchResults.add(product);
-        }
-      });
+      if (_isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
     }
-    update();
   }
+  //------------Product List Pagination Properties------------//
 
   @override
   void onInit() async {
-    await getProductData().then((_) {
-      // handleGroupingProducts();
-      getProductCategories();
-      handleTabController();
-
-      update();
-    });
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
+    await getProductData().then((_) => update());
 
     super.onInit();
   }
