@@ -13,6 +13,13 @@ class AcnooAppApi {
   final String languages = '/language';
   final String countries = '/countries';
 
+  // Overviews
+  final String itemOverview = "/item-overview";
+  final String saleOverview = "/sale-overview";
+  final String purchaseOverview = "/purchase-overview";
+  final String incomeExpenseOverview = "/income-expense-overview";
+  final String lossProfitOverview = "/loss-profit-overview";
+
   //Products
   final String productList = '/products';
   final String categorylist = '/product-category';

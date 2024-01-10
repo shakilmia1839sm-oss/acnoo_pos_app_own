@@ -28,23 +28,6 @@ class HomeScreenController extends GetxController {
 
   RxBool showDashboardOverview = false.obs;
 
-  Map<String, dynamic> overviewData = {
-    "Total Item": 50,
-    "Item Category": 20,
-    "Stock Value": 55000,
-    "Low Stock": 10,
-    "Total Sales": 250000,
-    "Paid Sale": 120000,
-    "Due Sale": 250000 - 120000,
-    "Total Purchase": 250000,
-    "Paid Purchase": 120000,
-    "Due Purchase": 250000 - 120120,
-    "Total Profit": 24810,
-    "Total Loss": 20850,
-    "Total Expense": 85750,
-    "Total Income": 135000,
-  };
-
   @override
   void onInit() async {
     super.onInit();
