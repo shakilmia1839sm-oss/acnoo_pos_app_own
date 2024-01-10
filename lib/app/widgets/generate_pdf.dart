@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 // import 'dart:typed_data';
 import 'package:electronics_pos/app/data/invoice_print_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
@@ -768,34 +769,6 @@ FutureOr<String> generateSaleDocument(
                               width: 100.0,
                               child: pw.Text(
                                 'Received Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.paidAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 150.0,
-                              child: pw.Text(
-                                'Previous Due Amount',
                                 style: pw.Theme.of(context)
                                     .defaultTextStyle
                                     .copyWith(
@@ -1731,45 +1704,64 @@ FutureOr<String> generatePurchaseDocument(
 }
 
 FutureOr<String> generateSalesReportPdf(
-    {required List<List<String>> salesReport, required String fromDate, required String toDate}) async {
+    {required List<List<String>> salesReport,
+    required String fromDate,
+    required String toDate}) async {
   final pw.Document doc = pw.Document();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   doc.addPage(
     pw.MultiPage(
-      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
+        // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
 
-      margin: pw.EdgeInsets.all(20),
-      crossAxisAlignment: pw.CrossAxisAlignment.center,
-      mainAxisAlignment: pw.MainAxisAlignment.start,
-      build: (pw.Context context) => <pw.Widget>[
-        pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Column(
-                  children: [
-                    pw.Text('aPOS', style: pw.TextStyle(fontSize: 20,fontWeight: pw.FontWeight.bold)),
-                    pw.Text('Total In Solution', style: pw.TextStyle(fontSize: 14)),
-                  ]
-              ),
-              pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Text(userInfo?.business?.name ?? "N/A", style: pw.TextStyle(fontSize: 20,fontWeight: pw.FontWeight.bold)),
-                    pw.Text(userInfo?.business?.businessAddress ?? "N/A", style: pw.TextStyle(fontSize: 14)),
-                    pw.Text('Phone: ${userInfo?.phone ?? "N/A"}', style: pw.TextStyle(fontSize: 14)),
-                  ]
-              )
-            ]
-        ),
-        pw.SizedBox(height: 10),
-        pw.Divider(),
-        pw.SizedBox(height: 10),
-        pw.Text('Sales Report', style: pw.TextStyle(fontSize: 20,fontWeight: pw.FontWeight.bold)),
-        pw.Text('Date Range: $fromDate - $toDate', style: pw.TextStyle(fontSize: 14)),
-        pw.SizedBox(height: 10),
-        pw.TableHelper.fromTextArray(data: salesReport),
-      ],
-    ),
+        margin: pw.EdgeInsets.all(20),
+        crossAxisAlignment: pw.CrossAxisAlignment.center,
+        mainAxisAlignment: pw.MainAxisAlignment.start,
+        header: (pw.Context context) {
+          return pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Column(children: [
+                  pw.Text('aPOS',
+                      style: pw.TextStyle(
+                          fontSize: 20, fontWeight: pw.FontWeight.bold)),
+                  pw.Text('Total In Solution',
+                      style: pw.TextStyle(fontSize: 14)),
+                ]),
+                pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(userInfo?.business?.name ?? "N/A",
+                          style: pw.TextStyle(
+                              fontSize: 20, fontWeight: pw.FontWeight.bold)),
+                      pw.Text(userInfo?.business?.businessAddress ?? "N/A",
+                          style: pw.TextStyle(fontSize: 14)),
+                      pw.Text('Phone: ${userInfo?.phone ?? "N/A"}',
+                          style: pw.TextStyle(fontSize: 14)),
+                    ])
+              ]);
+        },
+        build: (pw.Context context) => <pw.Widget>[
+              pw.SizedBox(height: 10),
+              pw.Divider(),
+              pw.SizedBox(height: 10),
+              pw.Text('Sales Report',
+                  style: pw.TextStyle(
+                      fontSize: 20, fontWeight: pw.FontWeight.bold)),
+              pw.Text('Date Range: $fromDate - $toDate',
+                  style: pw.TextStyle(fontSize: 14)),
+              pw.SizedBox(height: 10),
+              pw.TableHelper.fromTextArray(data: salesReport),
+            ],
+        footer: (pw.Context context) {
+          return pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Text('Developed by: Acnoo.com',
+                    style: pw.TextStyle(fontSize: 10)),
+                pw.Text('Page ${context.pageNumber}',
+                    style: pw.TextStyle(fontSize: 10)),
+              ]);
+        }),
   );
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/salesreport.pdf';
@@ -1780,44 +1772,63 @@ FutureOr<String> generateSalesReportPdf(
 }
 
 FutureOr<String> generatePurchaseReportPdf(
-    {required List<List<String>> purchaseReport, required String fromDate, required String toDate}) async {
+    {required List<List<String>> purchaseReport,
+    required String fromDate,
+    required String toDate}) async {
   final pw.Document doc = pw.Document();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   doc.addPage(
     pw.MultiPage(
-      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
-      margin: pw.EdgeInsets.all(30),
-      crossAxisAlignment: pw.CrossAxisAlignment.center,
-      mainAxisAlignment: pw.MainAxisAlignment.start,
-      build: (pw.Context context) => <pw.Widget>[
-        pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Column(
-                  children: [
-                    pw.Text('aPOS', style: pw.TextStyle(fontSize: 20,fontWeight: pw.FontWeight.bold)),
-                    pw.Text('Total In Solution', style: pw.TextStyle(fontSize: 14)),
-                  ]
-              ),
-              pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Text(userInfo?.business?.name ?? "N/A", style: pw.TextStyle(fontSize: 20,fontWeight: pw.FontWeight.bold)),
-                    pw.Text(userInfo?.business?.businessAddress ?? "N/A", style: pw.TextStyle(fontSize: 14)),
-                    pw.Text('Phone: ${userInfo?.phone ?? "N/A"}', style: pw.TextStyle(fontSize: 14)),
-                  ]
-              )
-            ]
-        ),
-        pw.SizedBox(height: 10),
-        pw.Divider(),
-        pw.SizedBox(height: 10),
-        pw.Text('Purchase Report', style: pw.TextStyle(fontSize: 20,fontWeight: pw.FontWeight.bold)),
-        pw.Text('Date Range: $fromDate - $toDate', style: pw.TextStyle(fontSize: 14)),
-        pw.SizedBox(height: 10),
-        pw.TableHelper.fromTextArray(data: purchaseReport),
-      ],
-    ),
+        // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
+        margin: pw.EdgeInsets.all(30),
+        crossAxisAlignment: pw.CrossAxisAlignment.center,
+        mainAxisAlignment: pw.MainAxisAlignment.start,
+        header: (pw.Context context) {
+          return pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Column(children: [
+                  pw.Text('aPOS',
+                      style: pw.TextStyle(
+                          fontSize: 20, fontWeight: pw.FontWeight.bold)),
+                  pw.Text('Total In Solution',
+                      style: pw.TextStyle(fontSize: 14)),
+                ]),
+                pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(userInfo?.business?.name ?? "N/A",
+                          style: pw.TextStyle(
+                              fontSize: 20, fontWeight: pw.FontWeight.bold)),
+                      pw.Text(userInfo?.business?.businessAddress ?? "N/A",
+                          style: pw.TextStyle(fontSize: 14)),
+                      pw.Text('Phone: ${userInfo?.phone ?? "N/A"}',
+                          style: pw.TextStyle(fontSize: 14)),
+                    ])
+              ]);
+        },
+        build: (pw.Context context) => <pw.Widget>[
+              pw.SizedBox(height: 10),
+              pw.Divider(),
+              pw.SizedBox(height: 10),
+              pw.Text('Purchase Report',
+                  style: pw.TextStyle(
+                      fontSize: 20, fontWeight: pw.FontWeight.bold)),
+              pw.Text('Date Range: $fromDate - $toDate',
+                  style: pw.TextStyle(fontSize: 14)),
+              pw.SizedBox(height: 10),
+              pw.TableHelper.fromTextArray(data: purchaseReport),
+            ],
+        footer: (pw.Context context) {
+          return pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Text('Developed by: Acnoo.com',
+                    style: pw.TextStyle(fontSize: 10)),
+                pw.Text('Page ${context.pageNumber}',
+                    style: pw.TextStyle(fontSize: 10)),
+              ]);
+        }),
   );
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/purchasereport.pdf';
@@ -1830,17 +1841,58 @@ FutureOr<String> generatePurchaseReportPdf(
 FutureOr<String> generateStockReportPdf(
     {required List<List<String>> stockReport}) async {
   final pw.Document doc = pw.Document();
-
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
   doc.addPage(
     pw.MultiPage(
-      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
-      margin: pw.EdgeInsets.all(30),
-      crossAxisAlignment: pw.CrossAxisAlignment.center,
-      mainAxisAlignment: pw.MainAxisAlignment.start,
-      build: (pw.Context context) => <pw.Widget>[
-        pw.TableHelper.fromTextArray(data: stockReport),
-      ],
-    ),
+        // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
+        margin: pw.EdgeInsets.all(30),
+        crossAxisAlignment: pw.CrossAxisAlignment.center,
+        mainAxisAlignment: pw.MainAxisAlignment.start,
+        header: (pw.Context context) {
+          return pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Column(children: [
+                  pw.Text('aPOS',
+                      style: pw.TextStyle(
+                          fontSize: 20, fontWeight: pw.FontWeight.bold)),
+                  pw.Text('Total In Solution',
+                      style: pw.TextStyle(fontSize: 14)),
+                ]),
+                pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(userInfo?.business?.name ?? "N/A",
+                          style: pw.TextStyle(
+                              fontSize: 20, fontWeight: pw.FontWeight.bold)),
+                      pw.Text(userInfo?.business?.businessAddress ?? "N/A",
+                          style: pw.TextStyle(fontSize: 14)),
+                      pw.Text('Phone: ${userInfo?.phone ?? "N/A"}',
+                          style: pw.TextStyle(fontSize: 14)),
+                    ])
+              ]);
+        },
+        build: (pw.Context context) => <pw.Widget>[
+          pw.SizedBox(height: 10),
+          pw.Divider(),
+          pw.SizedBox(height: 10),
+          pw.Text('Stock Report',
+
+              style: pw.TextStyle(
+                  fontSize: 20, fontWeight: pw.FontWeight.bold)),
+          pw.SizedBox(height: 10),
+              pw.TableHelper.fromTextArray(data: stockReport),
+            ],
+        footer: (pw.Context context) {
+          return pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Text('Developed by: Acnoo.com',
+                    style: pw.TextStyle(fontSize: 10)),
+                pw.Text('Page ${context.pageNumber}',
+                    style: pw.TextStyle(fontSize: 10)),
+              ]);
+        }),
   );
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/stockreport.pdf';
@@ -1849,7 +1901,6 @@ FutureOr<String> generateStockReportPdf(
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
-
 
 String amountToWords(int amount) {
   final List<String> units = [

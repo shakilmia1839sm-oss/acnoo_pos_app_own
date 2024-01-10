@@ -1,10 +1,12 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:electronics_pos/app/widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -133,6 +135,19 @@ class PurchaseListView extends StatelessWidget {
                     customOptions: ["Return", "Edit"],
                     onReceived: () => print("On Received"),
                     onReturn: () => print("On Return"),
+                    onShareTap: () async {
+                      var paths = await generatePurchaseDocument(
+                        saleInvoice: item,
+                        userInfo: controller.userInfo!,
+                        settings: controller.invoiceSettings,
+                      );
+                      final result = await Share.shareXFiles([XFile(paths)],
+                          text: 'Invoice');
+
+                      if (result.status == ShareResultStatus.success) {
+                        print('Thank you for sharing the invoice!');
+                      }
+                    },
                     onEdit: () async => await Get.toNamed(
                       '/add-purchase',
                       arguments: {

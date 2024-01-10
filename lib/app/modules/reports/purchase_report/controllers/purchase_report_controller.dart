@@ -1,22 +1,30 @@
+import 'dart:convert';
+
 import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
-
+import '../../../../data/invoice_print_model.dart' as settings;
+import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../data/user_info/user_info_repo.dart';
 
 class PurchaseReportController extends GetxController {
+  final GetStorage _box = GetStorage();
+
+  final _storageKeys = AcnooLocalStorageKeys();
   //-------------Api Repo-------------//
   final purchaseRepo = PurchaseRepoSingleton.instance;
   RxList<PurchaseData> purchaseLists = <PurchaseData>[].obs;
   //-------------Api Repo-------------//
-
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
   String? fromDate;
   String? toDate;
   String? selectedPurchaseType;
-
+  var invoiceSettings = settings.InvoicePrintModel();
   Map<String, dynamic> filters = <String, dynamic>{
     'All Purchase': null,
     'Paid Purchase': 'Paid',
@@ -102,6 +110,58 @@ class PurchaseReportController extends GetxController {
     pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
     );
+    getInvoiceSettings();
     super.onInit();
+  }
+
+  //Drawer Settings
+  Map<String, Map<String, RxBool>> drawerSettings = {
+    'Print Company Info': {
+      "Company Name": true.obs,
+      "Mobile number": true.obs,
+      "Email": true.obs,
+      "Address": true.obs,
+    },
+    'Print Taxes': {
+      "Total Item Quantity": true.obs,
+      "VAT/GST": true.obs,
+    },
+    'Action': {
+      "Print": true.obs,
+      "Pos Print": true.obs,
+      "Share": true.obs,
+    },
+  };
+
+  void getInvoiceSettings() {
+    if(_box.read(_storageKeys.invoiceSettings) != null){
+      invoiceSettings = settings.InvoicePrintModel.fromJson(
+          jsonDecode(_box.read(_storageKeys.invoiceSettings)));
+    }else{
+      var data = settings.InvoicePrintModel(
+          action: settings.Action(
+            print: drawerSettings['Action']!['Print']!.value,
+            share: drawerSettings['Action']!['Pos Print']!.value,
+            posPrint: drawerSettings['Action']!['Share']!.value,
+          ),
+          printCompanyInfo: settings.PrintCompanyInfo(
+            companyName:
+            drawerSettings['Print Company Info']!['Company Name']!.value,
+            mobilenumber:
+            drawerSettings['Print Company Info']!['Mobile number']!.value,
+            address: drawerSettings['Print Company Info']!['Email']!.value,
+            email: drawerSettings['Print Company Info']!['Address']!.value,
+          ),
+          printTaxes: settings.PrintTaxes(
+            totalItemQuantity:
+            drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+            vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
+          ));
+      print(jsonEncode(data.toJson()));
+      var settingsData = jsonEncode(data.toJson()).toString();
+      invoiceSettings = settings.InvoicePrintModel.fromJson(
+          jsonDecode(settingsData));
+    }
+
   }
 }

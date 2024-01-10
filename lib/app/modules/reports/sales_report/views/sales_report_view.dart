@@ -8,6 +8,7 @@ import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/generate_excel_report.dart';
+import '../../../../widgets/generate_pdf.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -340,6 +341,19 @@ class SalesReportView extends StatelessWidget {
                   transactionID: salesData.invoice,
                   dateTime: DateTime.tryParse(salesData.saleDate ?? ''),
                   status: (salesData.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
+                  onShareTap: () async {
+                    var paths = await generateSaleDocument(
+                      saleInvoice: salesData,
+                      userInfo: controller.userInfo!,
+                      settings: controller.invoiceSettings,
+                    );
+                    final result = await Share.shareXFiles([XFile(paths)],
+                        text: 'Invoice');
+
+                    if (result.status == ShareResultStatus.success) {
+                      print('Thank you for sharing the invoice!');
+                    }
+                  },
                 ),
               ),
             ),
