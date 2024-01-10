@@ -1,58 +1,170 @@
-class ProductsModel {
-  ProductsModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+import 'dart:convert';
 
-  ProductsModel.fromJson(dynamic json) {
-    success = json['success'];
-    message =
-        json['message'] != null ? Message.fromJson(json['message']) : null;
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
-  }
+class ProductsModel {
   bool? success;
   Message? message;
   Data? data;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['success'] = success;
-    if (message != null) {
-      map['message'] = message?.toJson();
-    }
-    if (data != null) {
-      map['data'] = data?.toJson();
-    }
-    return map;
-  }
+  ProductsModel({this.success, this.message, this.data});
+
+  factory ProductsModel.fromRawJson(String str) =>
+      ProductsModel.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory ProductsModel.fromJson(Map<String, dynamic> json) => ProductsModel(
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message?.toJson(),
+        "data": data?.toJson(),
+      };
 }
 
 class Data {
-  Data({
-    this.products,
+  Products? products;
+
+  Data({this.products});
+
+  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+        products: json["products"] == null
+            ? null
+            : Products.fromJson(json["products"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "products": products?.toJson(),
+      };
+}
+
+class Products {
+  int? currentPage;
+  List<Product>? data;
+  String? firstPageUrl;
+  int? from;
+  int? lastPage;
+  String? lastPageUrl;
+  List<Link>? links;
+  String? nextPageUrl;
+  String? path;
+  int? perPage;
+  String? prevPageUrl;
+  int? to;
+  int? total;
+
+  Products({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
   });
 
-  Data.fromJson(dynamic json) {
-    if (json['products'] != null) {
-      products = [];
-      json['products'].forEach((v) {
-        products?.add(Product.fromJson(v));
-      });
-    }
-  }
-  List<Product>? products;
+  factory Products.fromRawJson(String str) =>
+      Products.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    if (products != null) {
-      map['products'] = products?.map((v) => v.toJson()).toList();
-    }
-    return map;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory Products.fromJson(Map<String, dynamic> json) => Products(
+        currentPage: json["current_page"],
+        data: json["data"] == null
+            ? []
+            : List<Product>.from(json["data"]!.map((x) => Product.fromJson(x))),
+        firstPageUrl: json["first_page_url"],
+        from: json["from"],
+        lastPage: json["last_page"],
+        lastPageUrl: json["last_page_url"],
+        links: json["links"] == null
+            ? []
+            : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
+        nextPageUrl: json["next_page_url"],
+        path: json["path"],
+        perPage: json["per_page"],
+        prevPageUrl: json["prev_page_url"],
+        to: json["to"],
+        total: json["total"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "current_page": currentPage,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "first_page_url": firstPageUrl,
+        "from": from,
+        "last_page": lastPage,
+        "last_page_url": lastPageUrl,
+        "links": links == null
+            ? []
+            : List<dynamic>.from(links!.map((x) => x.toJson())),
+        "next_page_url": nextPageUrl,
+        "path": path,
+        "per_page": perPage,
+        "prev_page_url": prevPageUrl,
+        "to": to,
+        "total": total,
+      };
 }
 
 class Product {
+  int? id;
+  int? businessId;
+  int? productCategoryId;
+  int? brandId;
+  int? pModelId;
+  int? unitId;
+  int? warehouseId;
+  String? name;
+  String? productType;
+  num? quantity;
+  num? freeQuantity;
+  num? lowQuantity;
+  num? purchasePrice;
+  num? unitPrice;
+  num? salePrice;
+  num? wholesalePrice;
+  num? dealerPrice;
+  String? discountType;
+  num? discount;
+  num? discountPercent;
+  num? vat;
+  List<String>? serialNo;
+  String? skuCode;
+  int? warrantyId;
+  List<String>? image;
+  String? manufacturer;
+  int? status;
+  DateTime? manufacturerDate;
+  DateTime? expireDate;
+  String? description;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  DateTime? deletedAt;
+  int? laravelThroughKey;
+  Brand? brand;
+  PModel? pModel;
+  ProductCategory? productCategory;
+  Unit? unit;
+  Warehouse? warehouse;
+  List<ProductStocks>? productStocks;
+
   Product({
     this.id,
     this.businessId,
@@ -96,286 +208,213 @@ class Product {
     this.productStocks,
   });
 
-  Product.fromJson(dynamic json) {
-    id = json['id'];
-    businessId = json['business_id'];
-    productCategoryId = json['product_category_id'];
-    brandId = json['brand_id'];
-    pModelId = json['p_model_id'];
-    unitId = json['unit_id'];
-    warehouseId = json['warehouse_id'];
-    name = json['name'];
-    productType = json['product_type'];
-    quantity = json['quantity'];
-    freeQuantity = json['free_quantity'];
-    lowQuantity = json['low_quantity'];
-    purchasePrice = json['purchase_price'];
-    unitPrice = json['unit_price'];
-    salePrice = json['sale_price'];
-    wholesalePrice = json['wholesale_price'];
-    dealerPrice = json['dealer_price'];
-    discountType = json['discount_type'];
-    discount = json['discount'];
-    discountPercent = json['discount_percent'];
-    vat = json['vat'];
-    serialNo =
-        json['serial_no'] != null ? json['serial_no'].cast<String>() : [];
-    skuCode = json['sku_code'];
-    warrantyId = json['warranty_id'];
-    image = json['image'] != null ? json['image'].cast<String>() : [];
-    manufacturer = json['manufacturer'];
-    status = json['status'];
-    manufacturerDate = json['manufacturer_date'];
-    expireDate = json['expire_date'];
-    description = json['description'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    deletedAt = json['deleted_at'];
-    laravelThroughKey = json['laravel_through_key'];
-    brand = json['brand'] != null ? Brand.fromJson(json['brand']) : null;
-    pModel = json['p_model'] != null ? PModel.fromJson(json['p_model']) : null;
-    productCategory = json['product_category'] != null
-        ? ProductCategory.fromJson(json['product_category'])
-        : null;
-    unit = json['unit'] != null ? Unit.fromJson(json['unit']) : null;
-    warehouse = json['warehouse'] != null
-        ? Warehouse.fromJson(json['warehouse'])
-        : null;
-    if (json['product_stocks'] != null) {
-      var _stocks = json['product_stocks'] as List;
-      if (_stocks.isNotEmpty) {
-        productStocks = _stocks.map((e) => ProductStocks.fromJson(e)).toList();
-      }
-    }
-  }
-  num? id;
-  num? businessId;
-  num? productCategoryId;
-  num? brandId;
-  num? pModelId;
-  num? unitId;
-  num? warehouseId;
-  String? name;
-  String? productType;
-  num? quantity;
-  num? freeQuantity;
-  num? lowQuantity;
-  num? purchasePrice;
-  num? unitPrice;
-  num? salePrice;
-  num? wholesalePrice;
-  num? dealerPrice;
-  String? discountType;
-  num? discount;
-  num? discountPercent;
-  num? vat;
-  List<String>? serialNo;
-  String? skuCode;
-  num? warrantyId;
-  List<String>? image;
-  String? manufacturer;
-  num? status;
-  String? manufacturerDate;
-  String? expireDate;
-  String? description;
-  String? createdAt;
-  String? updatedAt;
-  dynamic deletedAt;
-  num? laravelThroughKey;
-  Brand? brand;
-  PModel? pModel;
-  ProductCategory? productCategory;
-  Unit? unit;
-  Warehouse? warehouse;
-  List<ProductStocks>? productStocks;
+  factory Product.fromRawJson(String str) => Product.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['business_id'] = businessId;
-    map['product_category_id'] = productCategoryId;
-    map['brand_id'] = brandId;
-    map['p_model_id'] = pModelId;
-    map['unit_id'] = unitId;
-    map['warehouse_id'] = warehouseId;
-    map['name'] = name;
-    map['product_type'] = productType;
-    map['quantity'] = quantity;
-    map['free_quantity'] = freeQuantity;
-    map['low_quantity'] = lowQuantity;
-    map['purchase_price'] = purchasePrice;
-    map['unit_price'] = unitPrice;
-    map['sale_price'] = salePrice;
-    map['wholesale_price'] = wholesalePrice;
-    map['dealer_price'] = dealerPrice;
-    map['discount_type'] = discountType;
-    map['discount'] = discount;
-    map['discount_percent'] = discountPercent;
-    map['vat'] = vat;
-    map['serial_no'] = serialNo;
-    map['sku_code'] = skuCode;
-    map['warranty_id'] = warrantyId;
-    map['image'] = image;
-    map['manufacturer'] = manufacturer;
-    map['status'] = status;
-    map['manufacturer_date'] = manufacturerDate;
-    map['expire_date'] = expireDate;
-    map['description'] = description;
-    map['created_at'] = createdAt;
-    map['updated_at'] = updatedAt;
-    map['deleted_at'] = deletedAt;
-    map['laravel_through_key'] = laravelThroughKey;
-    if (brand != null) {
-      map['brand'] = brand?.toJson();
-    }
-    if (pModel != null) {
-      map['p_model'] = pModel?.toJson();
-    }
-    if (productCategory != null) {
-      map['product_category'] = productCategory?.toJson();
-    }
-    if (unit != null) {
-      map['unit'] = unit?.toJson();
-    }
-    if (warehouse != null) {
-      map['warehouse'] = warehouse?.toJson();
-    }
-    if (productStocks != null) {
-      map['product_stocks'] = productStocks?.map((v) => v.toJson()).toList();
-    }
-    return map;
-  }
-}
+  String toRawJson() => json.encode(toJson());
 
-class Warehouse {
-  Warehouse({
-    this.id,
-    this.name,
-  });
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+        id: json["id"],
+        businessId: json["business_id"],
+        productCategoryId: json["product_category_id"],
+        brandId: json["brand_id"],
+        pModelId: json["p_model_id"],
+        unitId: json["unit_id"],
+        warehouseId: json["warehouse_id"],
+        name: json["name"],
+        productType: json["product_type"],
+        quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
+        lowQuantity: json["low_quantity"],
+        purchasePrice: json["purchase_price"],
+        unitPrice: json["unit_price"],
+        salePrice: json["sale_price"],
+        wholesalePrice: json["wholesale_price"],
+        dealerPrice: json["dealer_price"],
+        discountType: json["discount_type"],
+        discount: json["discount"],
+        discountPercent: json["discount_percent"],
+        vat: json["vat"],
+        serialNo: json["serial_no"] == null
+            ? []
+            : List<String>.from(json["serial_no"]!.map((x) => x)),
+        skuCode: json["sku_code"],
+        warrantyId: json["warranty_id"],
+        image: json["image"] == null
+            ? []
+            : List<String>.from(json["image"]!.map((x) => x)),
+        manufacturer: json["manufacturer"],
+        status: json["status"],
+        manufacturerDate: json["manufacturer_date"] == null
+            ? null
+            : DateTime.parse(json["manufacturer_date"]),
+        expireDate: json["expire_date"] == null
+            ? null
+            : DateTime.parse(json["expire_date"]),
+        description: json["description"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
+        laravelThroughKey: json["laravel_through_key"],
+        brand: json["brand"] == null ? null : Brand.fromJson(json["brand"]),
+        pModel:
+            json["p_model"] == null ? null : PModel.fromJson(json["p_model"]),
+        productCategory: json["product_category"] == null
+            ? null
+            : ProductCategory.fromJson(json["product_category"]),
+        unit: json["unit"] == null ? null : Unit.fromJson(json["unit"]),
+        warehouse: json["warehouse"] == null
+            ? null
+            : Warehouse.fromJson(json["warehouse"]),
+        productStocks: json["product_stocks"] == null
+            ? []
+            : List<ProductStocks>.from(json["product_stocks"]!.map((x) => x)),
+      );
 
-  Warehouse.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-  }
-  num? id;
-  String? name;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    return map;
-  }
-}
-
-class Unit {
-  Unit({
-    this.id,
-    this.name,
-  });
-
-  Unit.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-  }
-  num? id;
-  String? name;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    return map;
-  }
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "product_category_id": productCategoryId,
+        "brand_id": brandId,
+        "p_model_id": pModelId,
+        "unit_id": unitId,
+        "warehouse_id": warehouseId,
+        "name": name,
+        "product_type": productType,
+        "quantity": quantity,
+        "free_quantity": freeQuantity,
+        "low_quantity": lowQuantity,
+        "purchase_price": purchasePrice,
+        "unit_price": unitPrice,
+        "sale_price": salePrice,
+        "wholesale_price": wholesalePrice,
+        "dealer_price": dealerPrice,
+        "discount_type": discountType,
+        "discount": discount,
+        "discount_percent": discountPercent,
+        "vat": vat,
+        "serial_no":
+            serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
+        "sku_code": skuCode,
+        "warranty_id": warrantyId,
+        "image": image == null ? [] : List<dynamic>.from(image!.map((x) => x)),
+        "manufacturer": manufacturer,
+        "status": status,
+        "manufacturer_date": manufacturerDate?.toIso8601String(),
+        "expire_date": expireDate?.toIso8601String(),
+        "description": description,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "deleted_at": deletedAt?.toIso8601String(),
+        "laravel_through_key": laravelThroughKey,
+        "brand": brand?.toJson(),
+        "p_model": pModel?.toJson(),
+        "product_category": productCategory?.toJson(),
+        "unit": unit?.toJson(),
+        "warehouse": warehouse?.toJson(),
+        "product_stocks": productStocks == null
+            ? []
+            : List<dynamic>.from(productStocks!.map((x) => x)),
+      };
 }
 
 class ProductCategory {
-  ProductCategory({
-    this.id,
-    this.name,
-  });
-
-  ProductCategory.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-  }
-  num? id;
+  int? id;
   String? name;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    return map;
-  }
+  ProductCategory({this.id, this.name});
+
+  factory ProductCategory.fromRawJson(String str) =>
+      ProductCategory.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory ProductCategory.fromJson(Map<String, dynamic> json) =>
+      ProductCategory(id: json["id"], name: json["name"]);
+
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
+}
+
+class Brand {
+  int? id;
+  String? name;
+
+  Brand({this.id, this.name});
+
+  factory Brand.fromRawJson(String str) => Brand.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Brand.fromJson(Map<String, dynamic> json) =>
+      Brand(id: json["id"], name: json["name"]);
+
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
+}
+
+class Unit {
+  int? id;
+  String? name;
+
+  Unit({this.id, this.name});
+
+  factory Unit.fromRawJson(String str) => Unit.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Unit.fromJson(Map<String, dynamic> json) =>
+      Unit(id: json["id"], name: json["name"]);
+
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
 }
 
 class PModel {
+  int? id;
+  int? brandId;
+  String? name;
+
   PModel({
     this.id,
     this.brandId,
     this.name,
   });
 
-  PModel.fromJson(dynamic json) {
-    id = json['id'];
-    brandId = json['brand_id'];
-    name = json['name'];
-  }
-  num? id;
-  num? brandId;
-  String? name;
+  factory PModel.fromRawJson(String str) => PModel.fromJson(json.decode(str));
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['brand_id'] = brandId;
-    map['name'] = name;
-    return map;
-  }
+  String toRawJson() => json.encode(toJson());
+
+  factory PModel.fromJson(Map<String, dynamic> json) => PModel(
+        id: json["id"],
+        brandId: json["brand_id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "brand_id": brandId,
+        "name": name,
+      };
 }
 
-class Brand {
-  Brand({
-    this.id,
-    this.name,
-  });
-
-  Brand.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-  }
-  num? id;
+class Warehouse {
+  int? id;
   String? name;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    return map;
-  }
-}
+  Warehouse({this.id, this.name});
 
-class Message {
-  Message({
-    this.message,
-    this.alerttype,
-  });
+  factory Warehouse.fromRawJson(String str) =>
+      Warehouse.fromJson(json.decode(str));
 
-  Message.fromJson(dynamic json) {
-    message = json['message'];
-    alerttype = json['alert-type'];
-  }
+  String toRawJson() => json.encode(toJson());
 
-  String? message;
-  String? alerttype;
+  factory Warehouse.fromJson(Map<String, dynamic> json) =>
+      Warehouse(id: json["id"], name: json["name"]);
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['message'] = message;
-    map['alert-type'] = alerttype;
-    return map;
-  }
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
 }
 
 class ProductStocks {
@@ -589,6 +628,58 @@ class Capacity {
     _data["name"] = name;
     return _data;
   }
+}
+
+class Link {
+  String? url;
+  String? label;
+  bool? active;
+
+  Link({
+    this.url,
+    this.label,
+    this.active,
+  });
+
+  factory Link.fromRawJson(String str) => Link.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Link.fromJson(Map<String, dynamic> json) => Link(
+        url: json["url"],
+        label: json["label"],
+        active: json["active"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "url": url,
+        "label": label,
+        "active": active,
+      };
+}
+
+class Message {
+  String? message;
+  String? alertType;
+
+  Message({
+    this.message,
+    this.alertType,
+  });
+
+  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
+      };
 }
 
 class CustomVariation {

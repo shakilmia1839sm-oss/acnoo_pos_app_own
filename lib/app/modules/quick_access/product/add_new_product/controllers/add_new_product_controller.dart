@@ -174,15 +174,14 @@ class AddNewProductController extends GetxController
         serialNumbers = editProductValue?.serialNo ?? [];
 
         if (editProductValue?.expireDate != null) {
-          var _expDate = DateTime.parse(editProductValue!.expireDate!);
-          expireDateController.text = DateFormat('dd/MM/yyyy').format(_expDate);
+          expireDateController.text =
+              DateFormat('dd/MM/yyyy').format(editProductValue!.expireDate!);
         }
         manufactureController.text = editProductValue?.manufacturer ?? '';
 
         if (editProductValue?.manufacturerDate != null) {
-          var _mnfDate = DateTime.parse(editProductValue!.manufacturerDate!);
-          manufacturingDateController.text =
-              DateFormat('dd/MM/yyyy').format(_mnfDate);
+          manufacturingDateController.text = DateFormat('dd/MM/yyyy')
+              .format(editProductValue!.manufacturerDate!);
         }
         descriptionController.text = editProductValue?.description ?? '';
 
