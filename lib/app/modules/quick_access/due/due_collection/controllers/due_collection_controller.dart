@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../data/business/due_list/due_list_model.dart';
+import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
+import '../../model/due_model.dart' as dd;
 import '../../../../../data/business/due_list/due_list_repo.dart';
-import '../../../../../data/business/parties/parties_model.dart' as partyModel;
-import '../../../../../data/business/parties/parties_repo.dart';
+
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
@@ -18,11 +18,9 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../due_list/controllers/due_list_controller.dart';
 
 class DueCollectionController extends GetxController {
-  GlobalKey<FormFieldState> invoiceDropdownKey = GlobalKey<FormFieldState>();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   //---------Api Repos----------//
-  final partiesRepo = PartiesRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   final dueListRepo = DueListRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
@@ -32,11 +30,11 @@ class DueCollectionController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getApiData() async {
     isLoading(true);
-    bool _completed = await paymentTypeRepo.getPaymentTypes() &&
-        await bankRepo.getBankList() &&
-        await dueListRepo.getDueList();
-
+    bool _completed = await paymentTypeRepo.getPaymentTypes();
     isLoading(!_completed);
+
+    bankRepo.getBankList();
+    dueListRepo.getDueList();
   }
   //---------Api Repos----------//
 
@@ -96,10 +94,10 @@ class DueCollectionController extends GetxController {
   }
 
   //Due Data
-  Rx<String?> dueData = Rx<String?>(null);
+  Rx<dd.DueData?> dueInvoice = Rx<dd.DueData?>(null);
 
   //Selected Party
-  Rx<partyModel.Party?> selectedParty = Rx<partyModel.Party?>(null);
+  Rx<dlm.DueParty?> selectedParty = Rx<dlm.DueParty?>(null);
 
   //Selected Payment Type
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
@@ -110,7 +108,7 @@ class DueCollectionController extends GetxController {
   RxNum dueAmount = RxNum(0);
   void handleDueCalculation(String value) {
     num _paidPaidAmount = num.tryParse(value) ?? 0;
-    num _dueAmount = 0; //dueData.value?.payableDueAmount ?? 0;
+    num _dueAmount = dueInvoice.value?.dueAmount ?? 0;
     if (_paidPaidAmount > _dueAmount) {
       paidAmountController.clear();
       dueAmount(_dueAmount);
@@ -122,31 +120,56 @@ class DueCollectionController extends GetxController {
   //-----------Selected Data-----------//
 
   //-------Due List Parties--------//
-  List<partyModel.Party> duePartyList = [];
-  void getDuePartyList() {
-    // List<partyModel.Party> _dueParties = partiesRepo.partiesList
-    //     .where((party) =>
-    //         dueListRepo.dueListModel?.data?.data
-    //             ?.any((element) => element.partyId == party.id) ??
-    //         false)
-    //     .toList();
+  RxList<dlm.DueParty> customerList = RxList<dlm.DueParty>([]);
+  // ignore: unused_field
+  late final Worker _debounceWorker;
+  Rx<String?> searchKey = Rx<String?>(null);
+  Future<void> getCustomerList({String? query}) async {
+    try {
+      var _data = await dueListRepo.searchDueList(
+        searchQuery: query,
+      );
 
-    // duePartyList = _dueParties;
+      if (_data == null) {
+        customerList([]);
+        return;
+      }
+
+      var _dataList = _data["data"] as dlm.DueListModel?;
+
+      customerList(_dataList?.data?.dueList?.data ?? <dlm.DueParty>[]);
+    } catch (error) {
+      print('Error fetching customer list: $error');
+      customerList([]);
+    }
   }
   //-------Due List Parties--------//
 
   //-------Party Due Data--------//
-  RxList<String> partyDueData = <String>[].obs;
-  void getPartyDue(partyModel.Party? party) {
-    // partyDueData.clear();
+  RxList<dd.DueData> partyDueData = <dd.DueData>[].obs;
+  void getPartyDue(dlm.DueParty? party) {
+    partyDueData.clear();
+    if (party == null) return;
 
-    // if (party == null) return;
-
-    // for (var _dueData in dueListRepo.dueListModel!.data!.data!) {
-    //   if (_dueData.partyId == party.id) {
-    //     partyDueData.addIf(!partyDueData.contains(_dueData), _dueData);
-    //   }
-    // }
+    if (party.partyType == "1") {
+      for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
+        partyDueData.add(dd.DueData(
+          partyID: party.id!,
+          invoiceID: dueInv.purchaseInvoice,
+          dueAmount: dueInv.dueAmount ?? 0,
+          dueType: dd.DueType.PURCHASE,
+        ));
+      }
+    } else {
+      for (var dueInv in party.sales ?? <dlm.Sale>[]) {
+        partyDueData.add(dd.DueData(
+          partyID: party.id!,
+          invoiceID: dueInv.invoice,
+          dueAmount: dueInv.payableDueAmount ?? 0,
+          dueType: dd.DueType.SALES,
+        ));
+      }
+    }
   }
   //-------Party Due Data--------//
 
@@ -202,7 +225,6 @@ class DueCollectionController extends GetxController {
           } else {
             await dueListRepo.updateDueList();
             await saleRepo.updateSalesList();
-            await partiesRepo.updatePartiesList();
             var _dueListPage = Get.find<DueListController>();
             _dueListPage.pagingController.refresh();
 
@@ -222,9 +244,17 @@ class DueCollectionController extends GetxController {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
 
+    //------------------Search Debouncer-------------------//
+    _debounceWorker = debounce(
+      searchKey,
+      (callback) async => await getCustomerList(query: callback),
+      time: Duration(milliseconds: 300),
+    );
+    //------------------Search Debouncer-------------------//
+
     await getApiData().then((value) {
-      getDuePartyList();
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
+      getCustomerList();
 
       handleSingleCollect();
       update();

@@ -1,5 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:feather_icons/feather_icons.dart';
+import 'package:electronics_pos/core/helpers/extensions.dart';
+import 'package:electronics_pos/core/helpers/number_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,9 +11,11 @@ import 'package:intl/intl.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
+import '../../model/due_model.dart' as dd;
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../controllers/due_collection_controller.dart';
@@ -97,61 +100,52 @@ class DueCollectionView extends StatelessWidget {
                                                 hintText: 'Invoice',
                                                 labelText: 'Invoice',
                                               ),
-                                              child: Text(
-                                                  // controller
-                                                  //       .dueData.value?.invoice ??
+                                              child: Text(controller.dueInvoice
+                                                      .value?.invoiceID ??
                                                   ''),
                                             )
-                                          : DropdownButtonFormField2(
-                                              key:
-                                                  controller.invoiceDropdownKey,
-                                              buttonStyleData: ButtonStyleData(
-                                                  width: 0,
-                                                  padding: EdgeInsets.zero),
-                                              decoration: InputDecoration(
-                                                hintText: 'Invoice',
-                                                labelText: 'Invoice',
+                                          : ObxValue(
+                                              (selectedInvoice) =>
+                                                  DropdownButtonFormField2<
+                                                      dd.DueData?>(
+                                                isExpanded: true,
+                                                style: AcnooDropdownStyle
+                                                    .textStyle,
+                                                iconStyleData:
+                                                    AcnooDropdownStyle
+                                                        .iconStyle,
+                                                buttonStyleData:
+                                                    AcnooDropdownStyle
+                                                        .buttonStyle,
+                                                dropdownStyleData:
+                                                    AcnooDropdownStyle
+                                                        .dropdownStyle,
+                                                menuItemStyleData:
+                                                    AcnooDropdownStyle
+                                                        .menuItemStyle,
+                                                value: selectedInvoice.value,
+                                                items: controller.partyDueData
+                                                    .map(
+                                                      (element) =>
+                                                          DropdownMenuItem<
+                                                              dd.DueData?>(
+                                                        child: Text(
+                                                            element.invoiceID ??
+                                                                ''),
+                                                        value: element,
+                                                      ),
+                                                    )
+                                                    .toList(),
+                                                onChanged: (value) {
+                                                  FocusScope.of(context)
+                                                      .unfocus();
+                                                  controller.invoiceDueAmount(
+                                                      value?.dueAmount ?? 0);
+                                                  controller.dueAmount(0);
+                                                  selectedInvoice.value = value;
+                                                },
                                               ),
-                                              iconStyleData: IconStyleData(
-                                                icon: Icon(
-                                                    FeatherIcons.chevronDown),
-                                                iconSize: 16.sp,
-                                              ),
-                                              items: List.generate(
-                                                controller.partyDueData.length,
-                                                (index) => DropdownMenuItem(
-                                                  child: Obx(() => Text(
-                                                      // controller
-                                                      //         .partyDueData[
-                                                      //             index]
-                                                      //         .invoice ??
-                                                      '')),
-                                                  value: controller
-                                                          .singleCollect
-                                                      ? controller.dueData.value
-                                                      : controller
-                                                          .partyDueData[index],
-                                                ),
-                                              ),
-                                              // value: controller.singleCollect
-                                              //     ? controller.dueData.value
-                                              //     : null,
-                                              onChanged: (value) {
-                                                // controller.invoiceDueAmount(
-                                                //     value?.payableDueAmount);
-                                                // controller.dueAmount(
-                                                //     value?.payableDueAmount);
-                                                // controller.dueData(value);
-                                                // controller.paidAmountController
-                                                //     .clear();
-                                              },
-                                              validator: (value) {
-                                                if (value == null) {
-                                                  return "Please Select Due Invoice";
-                                                }
-
-                                                return null;
-                                              },
+                                              controller.dueInvoice,
                                             ),
                                     ),
                                     RSizedBox.horizontal(16),
@@ -215,12 +209,35 @@ class DueCollectionView extends StatelessWidget {
 
                                 Column(
                                   children: [
-                                    //Party Due
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        Text(
-                                          'Party Due:  ',
+                                    //Party Balance
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: ObxValue(
+                                        (party) => Text.rich(
+                                          TextSpan(
+                                            text: 'Party Balance:  ',
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    '\$${controller.selectedParty.value?.totalDue?.abs() ?? 0}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  color: switch (controller
+                                                      .selectedParty
+                                                      .value
+                                                      ?.email) {
+                                                    "Advance" =>
+                                                      AcnooAppColors.k10,
+                                                    "Due" => AcnooAppColors.k05,
+                                                    _ => AcnooAppColors.k05
+                                                  },
+                                                  fontSize: 13,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              )
+                                            ],
+                                          ),
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             color: AcnooAppColors.k03,
@@ -228,291 +245,199 @@ class DueCollectionView extends StatelessWidget {
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
-                                        Text(
-                                          // '\$${controller.partyDueData.fold<num>(0, (previousValue, element) => previousValue + (element.payableDueAmount ?? 0))}',
-
-                                          '',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            color: switch (controller
-                                                .selectedParty
-                                                .value
-                                                ?.balanceInfo
-                                                ?.openingBalanceType) {
-                                              "Advance" => AcnooAppColors.k10,
-                                              "Due" => AcnooAppColors.k05,
-                                              _ => AcnooAppColors.k05
-                                            },
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ],
+                                        controller.selectedParty,
+                                      ),
                                     ),
                                     RSizedBox(height: 6),
 
                                     //Party List
-                                    SearchField<Party>(
-                                      controller:
-                                          controller.partyListController,
-                                      enabled: !controller.singleCollect,
-                                      inputType: TextInputType.name,
-                                      searchInputDecoration: InputDecoration(
-                                        labelText: 'Parties*',
-                                        hintText: 'Select Parties',
-                                      ),
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return "Please select a party";
-                                        }
-                                        return null;
-                                      },
-                                      maxSuggestionsInViewPort: 4,
-                                      scrollbarAlwaysVisible: false,
-                                      offset: Offset(0, kToolbarHeight),
-                                      itemHeight: (57 + 10).h,
-                                      emptyWidget: Padding(
-                                        padding: REdgeInsets.symmetric(
-                                            horizontal: 16, vertical: 10),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Party not found',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 15.sp,
-                                                fontWeight: FontWeight.w500,
-                                                color: AcnooAppColors.k02,
-                                              ),
-                                            ),
-                                            Row(
-                                              children: [
-                                                Icon(
-                                                  Icons.add_circle,
-                                                  color:
-                                                      AcnooAppColors.kPrimary,
-                                                  size: 20.sp,
+                                    ObxValue(
+                                      (customerList) =>
+                                          SearchField<dlm.DueParty>(
+                                        controller:
+                                            controller.partyListController,
+                                        inputType: TextInputType.name,
+                                        searchInputDecoration: InputDecoration(
+                                          labelText: 'Parties*',
+                                          hintText: 'Select Parties',
+                                        ),
+                                        validator: (value) {
+                                          if (value == null || value.isEmpty) {
+                                            return "Please select a party";
+                                          }
+                                          return null;
+                                        },
+                                        maxSuggestionsInViewPort: 4,
+                                        scrollbarAlwaysVisible: false,
+                                        offset: Offset(0, kToolbarHeight),
+                                        itemHeight: (57),
+                                        emptyWidget: Padding(
+                                          padding: REdgeInsets.symmetric(
+                                              horizontal: 16, vertical: 10),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Party not found',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 15.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AcnooAppColors.k02,
                                                 ),
-                                                RSizedBox(width: 4),
-                                                Text(
-                                                  'Add New',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 15.sp,
-                                                    fontWeight: FontWeight.w500,
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.add_circle,
                                                     color:
                                                         AcnooAppColors.kPrimary,
+                                                    size: 20.sp,
                                                   ),
-                                                ),
-                                              ],
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      suggestions: [
-                                        //First Item
-                                        SearchFieldListItem(
-                                          '',
-                                          item: null,
-                                          child: Padding(
-                                            padding: REdgeInsets.symmetric(
-                                                horizontal: 16, vertical: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  'Showing saved Parties',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 15.sp,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: AcnooAppColors.k02,
-                                                  ),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    FocusScope.of(context)
-                                                        .unfocus();
-                                                    controller
-                                                        .selectedParty(null);
-                                                    controller
-                                                        .partyListController
-                                                        .clear();
-                                                    await Get.toNamed(
-                                                            '/parties-list')!
-                                                        .then((value) {
-                                                      controller
-                                                          .getDuePartyList();
-                                                      controller.update();
-                                                    });
-                                                  },
-                                                  child: Padding(
-                                                    padding:
-                                                        REdgeInsets.fromLTRB(
-                                                            8, 12, 0, 12),
-                                                    child: Row(
-                                                      children: [
-                                                        Icon(
-                                                          Icons.add_circle,
-                                                          color: AcnooAppColors
-                                                              .kPrimary,
-                                                          size: 20.sp,
-                                                        ),
-                                                        RSizedBox(width: 4),
-                                                        Text(
-                                                          'Add New',
-                                                          style: AcnooTextStyle
-                                                              .kSubtitleText
-                                                              .copyWith(
-                                                            fontSize: 15.sp,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            color:
-                                                                AcnooAppColors
-                                                                    .kPrimary,
-                                                          ),
-                                                        ),
-                                                      ],
+                                                  RSizedBox(width: 4),
+                                                  Text(
+                                                    'Add New',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 15.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: AcnooAppColors
+                                                          .kPrimary,
                                                     ),
                                                   ),
-                                                )
-                                              ],
-                                            ),
+                                                ],
+                                              )
+                                            ],
                                           ),
                                         ),
+                                        suggestions: [
+                                          // First Item
+                                          AcnooDropdownSearchItem.firstItem<
+                                              dlm.DueParty>(
+                                            title: 'Showing Saved Parties',
+                                            subTitle: 'Add New',
+                                            onTap: () async {
+                                              FocusScope.of(context).unfocus();
+                                              await Get.toNamed(
+                                                '/parties-list',
+                                              )?.then((value) =>
+                                                  controller.update());
+                                            },
+                                          ),
 
-                                        //Parties List
-                                        ...controller.duePartyList
-                                            .map(
-                                              (party) => SearchFieldListItem(
-                                                party.name!,
-                                                item: party,
-                                                child: Padding(
-                                                  padding:
-                                                      REdgeInsets.symmetric(
-                                                          horizontal: 10),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .center,
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          Text(
-                                                            party.name!,
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 14.sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color: Color(
-                                                                  0xff1A1A1A),
-                                                            ),
-                                                          ),
-                                                          RSizedBox(height: 4),
-                                                          Text(
-                                                            party.phone ?? '',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 13.sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color:
-                                                                  AcnooAppColors
-                                                                      .k03,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .end,
-                                                        children: [
-                                                          Text(
-                                                            'Balance',
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 13.sp,
-                                                              color:
-                                                                  AcnooAppColors
-                                                                      .k03,
-                                                            ),
-                                                          ),
-                                                          RSizedBox(height: 4),
-                                                          Text(
-                                                            "\$${(party.balance ?? 0).abs()}",
-                                                            style: AcnooTextStyle
-                                                                .kSubtitleText
-                                                                .copyWith(
-                                                              fontSize: 13.sp,
-                                                              color: switch (party
-                                                                  .balanceInfo
-                                                                  ?.openingBalanceType) {
-                                                                "Advance" =>
-                                                                  AcnooAppColors
-                                                                      .k10,
-                                                                "Due" =>
-                                                                  AcnooAppColors
-                                                                      .k05,
-                                                                _ =>
-                                                                  AcnooAppColors
-                                                                      .k05
-                                                              },
-                                                            ),
-                                                          )
-                                                        ],
-                                                      )
-                                                    ],
+                                          //Parties List
+                                          ...controller.customerList
+                                              .map(
+                                                (dueParty) =>
+                                                    AcnooDropdownSearchItem
+                                                        .otherItems<
+                                                            dlm.DueParty>(
+                                                  searchKey: dueParty.name!,
+                                                  leadingTitle: Text(
+                                                    dueParty.name ?? '',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: Color(0xff1A1A1A),
+                                                    ),
+                                                  ),
+                                                  leadingSubtitle: Text(
+                                                    dueParty.phone ?? '',
+                                                  ),
+                                                  tralingTitle: Text(
+                                                    'Balance',
+                                                  ),
+                                                  tralingSubtitle: Text(
+                                                    "\$${(0).abs()}",
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      color: switch (
+                                                          dueParty.email) {
+                                                        "Advance" =>
+                                                          AcnooAppColors.k10,
+                                                        "Due" =>
+                                                          AcnooAppColors.k05,
+                                                        _ => AcnooAppColors.k05
+                                                      },
+                                                    ),
+                                                  ),
+                                                  item: dueParty,
+                                                ),
+                                              )
+                                              .toList(),
+                                        ],
+                                        onSearchTextChanged: (query) {
+                                          controller.selectedParty.value = null;
+                                          controller.searchKey(query);
+
+                                          return controller.customerList
+                                              .map(
+                                                (party) =>
+                                                    AcnooDropdownSearchItem
+                                                        .otherItems<
+                                                            dlm.DueParty>(
+                                                  searchKey: party.name!,
+                                                  leadingTitle: Text(
+                                                    party.name ?? '',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: Color(0xff1A1A1A),
+                                                    ),
+                                                  ),
+                                                  leadingSubtitle: Text(
+                                                    party.phone ?? '',
+                                                  ),
+                                                  tralingTitle: Text(
+                                                    'Balance',
+                                                  ),
+                                                  tralingSubtitle: Text(
+                                                    "\$${(0).abs()}",
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      color: switch (
+                                                          party.email) {
+                                                        "Advance" =>
+                                                          AcnooAppColors.k10,
+                                                        "Due" =>
+                                                          AcnooAppColors.k05,
+                                                        _ => AcnooAppColors.k05
+                                                      },
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                            )
-                                            .toList(),
-                                      ],
-                                      onSuggestionTap: (selected) {
-                                        FocusScope.of(context).unfocus();
-
-                                        if (selected.item != null) {
-                                          if (selected.item !=
-                                              controller.selectedParty.value) {
-                                            controller.dueAmount(0);
-                                            controller.invoiceDueAmount(0);
-                                            controller
-                                                .invoiceDropdownKey.currentState
-                                                ?.reset();
-
-                                            controller
-                                                .selectedParty(selected.item);
-                                            controller
-                                                .getPartyDue(selected.item);
-                                          } else {
-                                            return;
-                                          }
-                                        }
-                                      },
+                                              )
+                                              .toList();
+                                        },
+                                        onSuggestionTap: (selected) {
+                                          controller.dueInvoice.value = null;
+                                          controller.invoiceDueAmount(0);
+                                          FocusScope.of(context).unfocus();
+                                          controller
+                                              .selectedParty(selected.item);
+                                          controller.getPartyDue(selected.item);
+                                        },
+                                      ),
+                                      controller.customerList,
                                     ),
                                     RSizedBox(height: 20),
                                   ],
                                 ),
+
                                 RSizedBox(height: 20),
 
                                 //Reference Optional
@@ -592,10 +517,8 @@ class DueCollectionView extends StatelessWidget {
                                                   TextInputType.number,
                                               textAlign: TextAlign.end,
                                               inputFormatters: [
-                                                FilteringTextInputFormatter
-                                                    .allow(
-                                                  RegExp(r'^\d*\.?\d{0,2}'),
-                                                )
+                                                AcnooInputNumberFormatter
+                                                    .commaSeparator
                                               ],
                                               decoration: AcnooInputDecoration
                                                   .kUnstyledTextField
@@ -603,7 +526,9 @@ class DueCollectionView extends StatelessWidget {
                                                 hintText: 'Ex. 1000',
                                               ),
                                               onChanged: (value) => controller
-                                                  .handleDueCalculation(value),
+                                                  .handleDueCalculation(
+                                                value.removeComma,
+                                              ),
                                               validator: (value) {
                                                 if (value == null ||
                                                     value.isEmpty) {
@@ -762,7 +687,7 @@ class DueCollectionView extends StatelessWidget {
                                       title: 'Select Bank',
                                       actionTitle: '+ Add New',
                                       onTap: () async {
-                                        controller.selectedBank = null;
+                                        controller.selectedMobileBank = null;
                                         await Get.offNamed(
                                           '/bank-accounts',
                                         )?.then((value) => controller.update());
