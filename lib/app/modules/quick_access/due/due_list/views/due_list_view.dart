@@ -13,6 +13,7 @@ import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
+import '../../model/due_model.dart';
 import '../controllers/due_list_controller.dart';
 
 class DueListView extends StatelessWidget {
