@@ -100,9 +100,13 @@ class DueCollectionView extends StatelessWidget {
                                                 hintText: 'Invoice',
                                                 labelText: 'Invoice',
                                               ),
-                                              child: Text(controller.dueInvoice
-                                                      .value?.invoiceNumber ??
-                                                  ''),
+                                              child: Text(
+                                                controller.dueInvoice.value
+                                                        ?.invoiceNumber ??
+                                                    '',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                             )
                                           : ObxValue(
                                               (selectedInvoice) =>
