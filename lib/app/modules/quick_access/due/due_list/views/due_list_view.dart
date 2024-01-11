@@ -155,6 +155,7 @@ class DueListView extends StatelessWidget {
                         default:
                       }
                     },
+                    onPrintTap: () => controller.getInvData(transactionInfo),
                   );
                 },
               ),

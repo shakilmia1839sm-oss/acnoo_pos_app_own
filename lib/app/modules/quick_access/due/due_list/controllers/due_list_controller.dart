@@ -135,6 +135,12 @@ class DueListController extends GetxController {
   num purchaseDue = 0;
   //-----------Amount Calculation-----------//
 
+  void getInvData(DueData? baseData) {
+    if (baseData == null) return;
+  }
+
+  _createInv(DueData baseData) {}
+
   @override
   void onInit() {
     pagingController.addPageRequestListener(
