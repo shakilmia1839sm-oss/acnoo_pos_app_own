@@ -173,12 +173,14 @@ class _DueInvoice extends StatelessWidget {
     required this.controller,
     this.descriptions,
     this.amounts,
+    this.note,
   });
 
   final InvoicePrintSettingController controller;
 
   final List<String>? descriptions;
   final List<num>? amounts;
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -194,96 +196,59 @@ class _DueInvoice extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         // Description & Received Amount
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: AcnooAppColors.k01.withOpacity(0.15),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Description',
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                'Amount',
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ).marginSymmetric(horizontal: 6),
+        ).marginOnly(bottom: 6),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Flexible(
-              flex: 6,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Serial No.
-                  Flexible(
-                    flex: 1,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'SL',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const Gap(8),
-                        ...List.generate(
-                          (descriptions?.length ?? 0),
-                          (index) => Text('${index + 1}'),
-                        )
-                      ],
-                    ),
-                  ),
-                  const Gap(24),
-
-                  // Description
-                  Flexible(
-                    flex: 7,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Description',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const Gap(8),
-                        ...List.generate(
-                          (descriptions?.length ?? 0),
-                          (index) => Text(descriptions?[index] ?? ''),
-                        )
-                      ],
-                    ),
-                  ),
-                ],
+            Column(
+              children: List.generate(
+                (descriptions?.length ?? 0),
+                (index) => Text(descriptions?[index] ?? ''),
               ),
             ),
-            Flexible(
-              flex: 2,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    'Amount',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const Gap(8),
-                  ...List.generate(
-                    (amounts?.length ?? 0),
-                    (index) => Text(
-                      '\$${AcnooUtils.numberFormatter(inputNumber: amounts?[index] ?? 0)}',
-                    ),
-                  )
-                ],
+            Column(
+              children: List.generate(
+                (amounts?.length ?? 0),
+                (index) => Text(
+                  '\$${AcnooUtils.numberFormatter(inputNumber: amounts?[index] ?? 0)}',
+                ),
               ),
-            ),
+            )
           ],
-        ),
+        ).marginSymmetric(horizontal: 6),
+
+        const Gap(14),
 
         // Divider
-        Divider(
-          thickness: 1,
-          height: 6 * 2,
-          color: AcnooAppColors.kLine,
-        ),
+        // Divider(
+        //   thickness: 1,
+        //   height: 6 * 2,
+        //   color: AcnooAppColors.kLine,
+        // ),
+
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -293,36 +258,44 @@ class _DueInvoice extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Amounts in word',
+                  amountToWords(
+                    (amounts?.fold<num>(
+                              0,
+                              (previousValue, element) =>
+                                  ((previousValue) + element),
+                            ) ??
+                            0)
+                        .toInt(),
+                  ).toTitleCase,
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14,
-                  ),
-                ),
-                const Gap(4),
-                Text(
-                  amountToWords(1000).toTitleCase,
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
                     backgroundColor: AcnooAppColors.kbg,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const Gap(10),
-                Text(
-                  'Note',
+                const Gap(20),
+                Text.rich(
+                  TextSpan(
+                    text: 'Note: ',
+                    children: [
+                      TextSpan(
+                        text: note ?? 'N/A',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  ),
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14,
-                  ),
-                ),
-                const Gap(4),
-                Text(
-                  'N/A',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    backgroundColor: AcnooAppColors.kbg,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
             Text(
-              '\$1000',
+              '\$${amounts?.fold<num>(0, (previousValue, element) => previousValue + element)}',
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -331,6 +304,6 @@ class _DueInvoice extends StatelessWidget {
           ],
         )
       ],
-    );
+    ).marginSymmetric(horizontal: 6);
   }
 }

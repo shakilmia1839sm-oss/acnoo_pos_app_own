@@ -202,7 +202,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                   partyPhoneNumber: controller.saleInvoice?.party?.phone ??
                       controller.purchaseInvoice?.party?.phone,
                   invoiceNumber: controller.saleInvoice?.invoice ??
-                      controller.purchaseInvoice?.invoice,
+                      controller.purchaseInvoice?.invoice ??
+                      controller.dueInvoice?.invoice,
                   invoiceDate: controller.purchaseInvoice?.purchaseDate ??
                       DateTime.tryParse(
                         controller.saleInvoice?.saleDate ?? '20230110 242000',
@@ -216,11 +217,11 @@ class InvoicePrintSettingView extends StatelessWidget {
                 switch (controller.invoiceType) {
                   AcnooInvoiceType.DUE => _DueInvoice(
                       controller: controller,
-                      descriptions: List.generate(
-                        5,
-                        (index) => 'Received Amount',
-                      ),
-                      amounts: List.generate(5, (index) => 1000 * (index + 1)),
+                      descriptions: [controller.dueInvoice?.note ?? ''],
+                      note: controller.dueInvoice?.note,
+                      amounts: [
+                        num.tryParse(controller.dueInvoice?.amount ?? '') ?? 0
+                      ],
                     ),
                   AcnooInvoiceType.SALE ||
                   AcnooInvoiceType.PURCHASE =>
@@ -229,30 +230,33 @@ class InvoicePrintSettingView extends StatelessWidget {
                     ),
                 },
 
-                //Divider
-                Divider(
-                  color: AcnooAppColors.kLine,
-                  height: 15 * 2,
-                  thickness: 1,
+                // Credit Info
+                Column(
+                  children: [
+                    Divider(
+                      color: AcnooAppColors.kLine,
+                      height: 15 * 2,
+                      thickness: 1,
+                    ),
+                    //Thank you message
+                    Text(
+                      'Thank you for ${switch (controller.invoiceType) {
+                        AcnooInvoiceType.DUE => 'the payment',
+                        _ => 'your purchase'
+                      }}',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 12,
+                      ),
+                    ),
+                    const Gap(10),
+                    Text(
+                      'Powered By: Acnoo.com',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 12,
+                      ),
+                    )
+                  ],
                 ),
-
-                //Thank you message
-                Text(
-                  'Thank you for ${switch (controller.invoiceType) {
-                    AcnooInvoiceType.DUE => 'the payment',
-                    _ => 'your purchase'
-                  }}',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12,
-                  ),
-                ),
-                const Gap(10),
-                Text(
-                  'Powered By: Acnoo.com',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12,
-                  ),
-                )
               ],
             ),
           ),

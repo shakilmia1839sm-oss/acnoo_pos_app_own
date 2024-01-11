@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../data/business/due_list/due_invoice_model.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../data/products/purchase/purchase_list_model.dart';
@@ -40,6 +41,7 @@ class InvoicePrintSettingController extends GetxController {
   bool fromTransaction = true;
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
+  DueSaleInvoice? dueInvoice;
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
   final GetStorage _box = GetStorage();
 
@@ -79,8 +81,13 @@ class InvoicePrintSettingController extends GetxController {
     if (_data != null) {
       if (_data is SaleData) {
         saleInvoice = _data;
+        invoiceType = AcnooInvoiceType.SALE;
       } else if (_data is PurchaseData) {
         purchaseInvoice = _data;
+        invoiceType = AcnooInvoiceType.PURCHASE;
+      } else if (_data is DueSaleInvoice) {
+        dueInvoice = _data;
+        invoiceType = AcnooInvoiceType.DUE;
       } else {
         return;
       }
