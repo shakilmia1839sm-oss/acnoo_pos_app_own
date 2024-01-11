@@ -1,0 +1,267 @@
+import 'dart:convert';
+
+class DueSaleInvoiceModel {
+  bool? success;
+  Message? message;
+  DueSaleInvoice? data;
+
+  DueSaleInvoiceModel({this.success, this.message, this.data});
+
+  factory DueSaleInvoiceModel.fromRawJson(String str) =>
+      DueSaleInvoiceModel.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory DueSaleInvoiceModel.fromJson(Map<String, dynamic> json) =>
+      DueSaleInvoiceModel(
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data:
+            json["data"] == null ? null : DueSaleInvoice.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message?.toJson(),
+        "data": data?.toJson(),
+      };
+}
+
+class DueSaleInvoice {
+  String? saleId;
+  String? userId;
+  String? amount;
+  String? paymentTypeId;
+  String? note;
+  String? bankId;
+  String? transactionid;
+  DateTime? collectDate;
+  int? status;
+  String? invoice;
+  DateTime? updatedAt;
+  DateTime? createdAt;
+  int? id;
+  User? user;
+  PaymentType? paymentType;
+  Sale? sale;
+
+  DueSaleInvoice({
+    this.saleId,
+    this.userId,
+    this.amount,
+    this.paymentTypeId,
+    this.note,
+    this.bankId,
+    this.transactionid,
+    this.collectDate,
+    this.status,
+    this.invoice,
+    this.updatedAt,
+    this.createdAt,
+    this.id,
+    this.user,
+    this.paymentType,
+    this.sale,
+  });
+
+  factory DueSaleInvoice.fromRawJson(String str) =>
+      DueSaleInvoice.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory DueSaleInvoice.fromJson(Map<String, dynamic> json) => DueSaleInvoice(
+        saleId: json["sale_id"],
+        userId: json["user_id"],
+        amount: json["amount"],
+        paymentTypeId: json["payment_type_id"],
+        note: json["note"],
+        bankId: json["bank_id"],
+        transactionid: json["transactionid"],
+        collectDate: json["collect_date"] == null
+            ? null
+            : DateTime.parse(json["collect_date"]),
+        status: json["status"],
+        invoice: json["invoice"],
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        id: json["id"],
+        user: json["user"] == null ? null : User.fromJson(json["user"]),
+        paymentType: json["payment_type"] == null
+            ? null
+            : PaymentType.fromJson(json["payment_type"]),
+        sale: json["sale"] == null ? null : Sale.fromJson(json["sale"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "sale_id": saleId,
+        "user_id": userId,
+        "amount": amount,
+        "payment_type_id": paymentTypeId,
+        "note": note,
+        "bank_id": bankId,
+        "transactionid": transactionid,
+        "collect_date": collectDate?.toIso8601String(),
+        "status": status,
+        "invoice": invoice,
+        "updated_at": updatedAt?.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "id": id,
+        "user": user?.toJson(),
+        "payment_type": paymentType?.toJson(),
+        "sale": sale?.toJson(),
+      };
+}
+
+class PaymentType {
+  int? id;
+  String? name;
+
+  PaymentType({
+    this.id,
+    this.name,
+  });
+
+  factory PaymentType.fromRawJson(String str) =>
+      PaymentType.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PaymentType.fromJson(Map<String, dynamic> json) => PaymentType(
+        id: json["id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+      };
+}
+
+class Sale {
+  int? id;
+  int? partyId;
+  Party? party;
+
+  Sale({
+    this.id,
+    this.partyId,
+    this.party,
+  });
+
+  factory Sale.fromRawJson(String str) => Sale.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Sale.fromJson(Map<String, dynamic> json) => Sale(
+        id: json["id"],
+        partyId: json["party_id"],
+        party: json["party"] == null ? null : Party.fromJson(json["party"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "party_id": partyId,
+        "party": party?.toJson(),
+      };
+}
+
+class Party {
+  int? id;
+  String? name;
+  String? phone;
+  int? totalAmount;
+  int? totalPaid;
+  int? totalDue;
+
+  Party({
+    this.id,
+    this.name,
+    this.phone,
+    this.totalAmount,
+    this.totalPaid,
+    this.totalDue,
+  });
+
+  factory Party.fromRawJson(String str) => Party.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Party.fromJson(Map<String, dynamic> json) => Party(
+        id: json["id"],
+        name: json["name"],
+        phone: json["phone"],
+        totalAmount: json["total-amount"],
+        totalPaid: json["total-paid"],
+        totalDue: json["total-due"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "phone": phone,
+        "total-amount": totalAmount,
+        "total-paid": totalPaid,
+        "total-due": totalDue,
+      };
+}
+
+class User {
+  int? id;
+  dynamic name;
+  String? email;
+  dynamic phone;
+
+  User({
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+  });
+
+  factory User.fromRawJson(String str) => User.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory User.fromJson(Map<String, dynamic> json) => User(
+        id: json["id"],
+        name: json["name"],
+        email: json["email"],
+        phone: json["phone"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "email": email,
+        "phone": phone,
+      };
+}
+
+class Message {
+  String? message;
+  String? alertType;
+
+  Message({
+    this.message,
+    this.alertType,
+  });
+
+  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
+      };
+}

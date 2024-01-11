@@ -101,7 +101,7 @@ class DueCollectionView extends StatelessWidget {
                                                 labelText: 'Invoice',
                                               ),
                                               child: Text(controller.dueInvoice
-                                                      .value?.invoiceID ??
+                                                      .value?.invoiceNumber ??
                                                   ''),
                                             )
                                           : ObxValue(
@@ -129,9 +129,9 @@ class DueCollectionView extends StatelessWidget {
                                                       (element) =>
                                                           DropdownMenuItem<
                                                               dd.DueData?>(
-                                                        child: Text(
-                                                            element.invoiceID ??
-                                                                ''),
+                                                        child: Text(element
+                                                                .invoiceNumber ??
+                                                            ''),
                                                         value: element,
                                                       ),
                                                     )
@@ -219,14 +219,15 @@ class DueCollectionView extends StatelessWidget {
                                             children: [
                                               TextSpan(
                                                 text:
-                                                    '\$${controller.selectedParty.value?.totalDue?.abs() ?? 0}',
+                                                    '\$${(controller.selectedParty.value?.balance?.abs() ?? 0).addCommaSeparator}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
                                                   color: switch (controller
                                                       .selectedParty
                                                       .value
-                                                      ?.email) {
+                                                      ?.balanceInfo
+                                                      ?.openingBalanceType) {
                                                     "Advance" =>
                                                       AcnooAppColors.k10,
                                                     "Due" => AcnooAppColors.k05,
@@ -261,6 +262,7 @@ class DueCollectionView extends StatelessWidget {
                                           labelText: 'Parties*',
                                           hintText: 'Select Parties',
                                         ),
+                                        enabled: !controller.singleCollect,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
                                             return "Please select a party";
@@ -355,13 +357,14 @@ class DueCollectionView extends StatelessWidget {
                                                     'Balance',
                                                   ),
                                                   tralingSubtitle: Text(
-                                                    "\$${(0).abs()}",
+                                                    "\$${(dueParty.balance ?? 0).abs()}",
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
                                                       fontSize: 14,
-                                                      color: switch (
-                                                          dueParty.email) {
+                                                      color: switch (dueParty
+                                                          .balanceInfo
+                                                          ?.openingBalanceType) {
                                                         "Advance" =>
                                                           AcnooAppColors.k10,
                                                         "Due" =>
@@ -377,6 +380,8 @@ class DueCollectionView extends StatelessWidget {
                                         ],
                                         onSearchTextChanged: (query) {
                                           controller.selectedParty.value = null;
+                                          controller.dueInvoice.value = null;
+                                          controller.partyDueData.clear();
                                           controller.searchKey(query);
 
                                           return controller.customerList
@@ -404,13 +409,14 @@ class DueCollectionView extends StatelessWidget {
                                                     'Balance',
                                                   ),
                                                   tralingSubtitle: Text(
-                                                    "\$${(0).abs()}",
+                                                    "\$${(party.balance ?? 0).abs()}",
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
                                                       fontSize: 14,
-                                                      color: switch (
-                                                          party.email) {
+                                                      color: switch (party
+                                                          .balanceInfo
+                                                          ?.openingBalanceType) {
                                                         "Advance" =>
                                                           AcnooAppColors.k10,
                                                         "Due" =>

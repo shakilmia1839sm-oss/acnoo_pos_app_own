@@ -4,10 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/due_list/due_invoice_model.dart' as dInv;
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
-import '../../model/due_model.dart' as dd;
 import '../../../../../data/business/due_list/due_list_repo.dart';
-
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
@@ -16,6 +15,7 @@ import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../due_list/controllers/due_list_controller.dart';
+import '../../model/due_model.dart' as dd;
 
 class DueCollectionController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -77,20 +77,18 @@ class DueCollectionController extends GetxController {
   bool singleCollect = false;
   void handleSingleCollect() {
     singleCollect = Get.arguments?['singleCollect'] ?? false;
+    if (!singleCollect) return;
 
-    // if (!singleCollect) return;
-    // var _data = Get.arguments?['dueData'];
-    // if (_data != null && _data is DueData) {
-    //   partyListController.text = _data.party?.name ?? '';
+    var _data = Get.arguments?['dueData'];
+    if (_data != null && _data is dd.DueData) {
+      dueInvoice.value = _data;
 
-    //   final _party = partiesRepo.partiesList
-    //       .firstWhere((element) => element.id == _data.partyId);
-
-    //   getPartyDue(_party);
-    //   invoiceDueAmount(_data.payableDueAmount);
-    //   dueAmount(_data.payableDueAmount);
-    //   dueData(_data);
-    // }
+      getPartyDue(dueInvoice.value?.party);
+      selectedParty.value = _data.party;
+      partyListController.text = selectedParty.value?.name ?? '';
+      invoiceDueAmount(_data.dueAmount);
+      dueAmount(_data.dueAmount);
+    }
   }
 
   //Due Data
@@ -154,8 +152,9 @@ class DueCollectionController extends GetxController {
     if (party.partyType == "1") {
       for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
         partyDueData.add(dd.DueData(
-          partyID: party.id!,
-          invoiceID: dueInv.purchaseInvoice,
+          party: party,
+          invoiceID: dueInv.id,
+          invoiceNumber: dueInv.purchaseInvoice,
           dueAmount: dueInv.dueAmount ?? 0,
           dueType: dd.DueType.PURCHASE,
         ));
@@ -163,8 +162,9 @@ class DueCollectionController extends GetxController {
     } else {
       for (var dueInv in party.sales ?? <dlm.Sale>[]) {
         partyDueData.add(dd.DueData(
-          partyID: party.id!,
-          invoiceID: dueInv.invoice,
+          party: party,
+          invoiceID: dueInv.id,
+          invoiceNumber: dueInv.invoice,
           dueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.SALES,
         ));
@@ -203,7 +203,7 @@ class DueCollectionController extends GetxController {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await dueListRepo.collectDue(
-          saleID: 2, //dueData.value!.id!,
+          saleID: dueInvoice.value!.invoiceID!,
           userID: userInfoRepo.userInfo!.id!,
           paidAmount: num.tryParse(paidAmountController.text) ?? 0,
           collectDate: dateController.text,
@@ -228,9 +228,15 @@ class DueCollectionController extends GetxController {
             var _dueListPage = Get.find<DueListController>();
             _dueListPage.pagingController.refresh();
 
-            Get.dialog(
-              statusWidget,
-              barrierDismissible: false,
+            var _invoiceData = result['message'];
+
+            dInv.DueSaleInvoiceModel _invoiceModel =
+                dInv.DueSaleInvoiceModel.fromJson(
+              _invoiceData as Map<String, dynamic>,
+            );
+            Get.offNamed(
+              'invoice-print-setting',
+              arguments: {'invoiceData': _invoiceModel.data},
             );
           }
         }
