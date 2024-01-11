@@ -170,9 +170,9 @@ class DueParty {
         phone: json["phone"],
         partyType: json["party_type"],
         balance: json["balance"],
-        balanceInfo: json["balance-info"] == null
+        balanceInfo: json["balance_info"] == null
             ? null
-            : BalanceInfo.fromJson(json["balance-info"]),
+            : BalanceInfo.fromJson(json["balance_info"]),
         totalAmount: json["total-amount"],
         totalPaid: json["total-paid"],
         totalDue: json["total-due"],
@@ -192,7 +192,7 @@ class DueParty {
         "phone": phone,
         "party_type": partyType,
         "balance": balance,
-        "balance-info": balanceInfo?.toJson(),
+        "balance_info": balanceInfo?.toJson(),
         "total-amount": totalAmount,
         "total-paid": totalPaid,
         "total-due": totalDue,
