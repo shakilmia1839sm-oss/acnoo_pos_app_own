@@ -135,6 +135,8 @@ class DueParty {
   String? email;
   String? phone;
   String? partyType;
+  num? balance;
+  BalanceInfo? balanceInfo;
   num? totalAmount;
   num? totalPaid;
   num? totalDue;
@@ -147,6 +149,8 @@ class DueParty {
     this.email,
     this.phone,
     this.partyType,
+    this.balance,
+    this.balanceInfo,
     this.totalAmount,
     this.totalPaid,
     this.totalDue,
@@ -165,6 +169,10 @@ class DueParty {
         email: json["email"],
         phone: json["phone"],
         partyType: json["party_type"],
+        balance: json["balance"],
+        balanceInfo: json["balance-info"] == null
+            ? null
+            : BalanceInfo.fromJson(json["balance-info"]),
         totalAmount: json["total-amount"],
         totalPaid: json["total-paid"],
         totalDue: json["total-due"],
@@ -183,6 +191,8 @@ class DueParty {
         "email": email,
         "phone": phone,
         "party_type": partyType,
+        "balance": balance,
+        "balance-info": balanceInfo?.toJson(),
         "total-amount": totalAmount,
         "total-paid": totalPaid,
         "total-due": totalDue,
@@ -192,6 +202,26 @@ class DueParty {
         "sales": sales == null
             ? []
             : List<dynamic>.from(sales!.map((x) => x.toJson())),
+      };
+}
+
+class BalanceInfo {
+  String? openingBalance;
+  String? openingBalanceType;
+
+  BalanceInfo({
+    this.openingBalance,
+    this.openingBalanceType,
+  });
+
+  factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
+        openingBalance: json["opening_balance"],
+        openingBalanceType: json["opening_balance_type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "opening_balance": openingBalance,
+        "opening_balance_type": openingBalanceType,
       };
 }
 
