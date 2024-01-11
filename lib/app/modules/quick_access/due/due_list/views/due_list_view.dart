@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/data/business/due_list/due_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -6,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
@@ -121,8 +121,8 @@ class DueListView extends StatelessWidget {
               builderDelegate: PagedChildBuilderDelegate<DueData?>(
                 itemBuilder: (context, transactionInfo, index) {
                   return TransactionInfoWidget(
-                    customerName: transactionInfo?.partyName,
-                    transactionID: transactionInfo?.invoiceID ?? '',
+                    customerName: transactionInfo?.party?.name,
+                    transactionID: transactionInfo?.invoiceNumber ?? '',
                     totalAmount: transactionInfo?.totalAmount ?? 0,
                     paidAmount: transactionInfo?.paidAmount ?? 0,
                     dueAmount: transactionInfo?.dueAmount ?? 0,
