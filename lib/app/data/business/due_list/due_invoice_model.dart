@@ -125,10 +125,7 @@ class PaymentType {
   int? id;
   String? name;
 
-  PaymentType({
-    this.id,
-    this.name,
-  });
+  PaymentType({this.id, this.name});
 
   factory PaymentType.fromRawJson(String str) =>
       PaymentType.fromJson(json.decode(str));
@@ -179,11 +176,7 @@ class Purchase {
   int? partyId;
   Party? party;
 
-  Purchase({
-    this.id,
-    this.partyId,
-    this.party,
-  });
+  Purchase({this.id, this.partyId, this.party});
 
   factory Purchase.fromRawJson(String str) =>
       Purchase.fromJson(json.decode(str));
@@ -207,9 +200,9 @@ class Party {
   int? id;
   String? name;
   String? phone;
-  int? totalAmount;
-  int? totalPaid;
-  int? totalDue;
+  num? totalAmount;
+  num? totalPaid;
+  num? totalDue;
 
   Party({
     this.id,
