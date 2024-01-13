@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +19,9 @@ class AddedItemWidget extends StatefulWidget {
     required this.productUnit,
     required this.freeQty,
     required this.discount,
+    this.discountInPercent = 0,
+    this.tax = 0,
+    this.taxInPercent = 0,
     this.fromReturn = false,
     this.prefixIcon,
     this.suffixIcon,
@@ -47,7 +51,10 @@ class AddedItemWidget extends StatefulWidget {
   final int selectedQty;
   final String? productUnit;
   final int freeQty;
-  final int discount;
+  final num discount;
+  final num discountInPercent;
+  final num tax;
+  final num taxInPercent;
   final bool fromReturn;
   final Icon? suffixIcon;
   final Icon? prefixIcon;
@@ -127,7 +134,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                 Visibility(
                   visible: widget.showItemPrice,
                   child: Text(
-                    '\$${widget.salePrice}',
+                    '\$${(widget.salePrice).addCommaSeparator}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
@@ -143,19 +150,25 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
               visible: widget.showItemQty,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Item Subtotal',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 14.sp,
-                      color: AcnooAppColors.k03,
+                  Flexible(
+                    child: Text(
+                      'Item Subtotal',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.sp,
+                        color: AcnooAppColors.k03,
+                      ),
                     ),
                   ),
-                  Text(
-                    '${widget.fromReturn ? widget.selectedQty - _returnqty : widget.selectedQty}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${widget.salePrice} = \$${((widget.fromReturn ? (widget.selectedQty - _returnqty) : widget.selectedQty) * widget.salePrice).toStringAsFixed(2)}',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 14.sp,
-                      color: AcnooAppColors.k03,
+                  Flexible(
+                    child: Text(
+                      '${(widget.fromReturn ? widget.selectedQty - _returnqty : widget.selectedQty).addCommaSeparator}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${(widget.salePrice).addCommaSeparator} = \$${num.tryParse(((widget.fromReturn ? (widget.selectedQty - _returnqty) : widget.selectedQty) * widget.salePrice).toStringAsFixed(2))?.addCommaSeparator ?? 0}',
+                      textAlign: TextAlign.end,
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.sp,
+                        color: AcnooAppColors.k03,
+                      ),
                     ),
                   )
                 ],
@@ -311,6 +324,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                 ],
               ).marginOnly(bottom: 8),
             ),
+
             //Item Free Qty
             Visibility(
               visible: widget.showFreeQty,
@@ -325,7 +339,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     ),
                   ),
                   Text(
-                    '${widget.freeQty} ${widget.productUnit != null ? " ${widget.productUnit}" : ''}',
+                    '${widget.freeQty.addCommaSeparator} ${widget.productUnit != null ? " ${widget.productUnit}" : ''}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
@@ -344,14 +358,14 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Discount (%) 0',
+                        'Discount (%) ${widget.discountInPercent}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.sp,
                           color: AcnooAppColors.k05,
                         ),
                       ),
                       Text(
-                        '\$0',
+                        '\$${widget.discount.addCommaSeparator}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.sp,
                           color: AcnooAppColors.k05,
@@ -371,14 +385,14 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Tax: 0%',
+                    'Tax: ${widget.taxInPercent}%',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
                     ),
                   ),
                   Text(
-                    '\$0',
+                    '\$${widget.tax.addCommaSeparator}',
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14.sp,
                       color: AcnooAppColors.k03,
