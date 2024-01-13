@@ -11,6 +11,7 @@ import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/theme/add_serial_no.dart';
 import '../controllers/add_items_controller.dart';
@@ -384,16 +385,14 @@ class AddItemsView extends StatelessWidget {
                                                   .commaSeparator,
                                             ],
                                             validator: (value) {
-                                              int? quantity =
-                                                  int.tryParse(value ?? "0");
-
                                               if (value == null ||
                                                   value.isEmpty) {
                                                 return "Please enter quantity";
                                               }
+                                              int quantity =
+                                                  int.parse(value.removeComma);
 
-                                              if (quantity == null ||
-                                                  quantity <= 0) {
+                                              if (quantity <= 0) {
                                                 return "Quantity cannot be 0";
                                               }
 

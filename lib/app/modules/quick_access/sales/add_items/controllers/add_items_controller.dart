@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -76,11 +77,16 @@ class AddItemsController extends GetxController {
     selectedProduct(product);
     !fromPurchase ? serialNumbers.addAll(product?.serialNo ?? []) : null;
     itemNameController.text = product?.name ?? '';
-    purchasePriceController.text = "${product?.purchasePrice ?? ""}";
-    salesPriceController.text = "${product?.salePrice ?? ""}";
-    dealerPriceController.text = "${product?.dealerPrice ?? ""}";
-    wholesalePriceController.text = "${product?.wholesalePrice ?? ""}";
-    discountSalesPriceController.text = "${product?.discount ?? ""}";
+    purchasePriceController.text =
+        "${product?.purchasePrice?.addCommaSeparator ?? ""}";
+    salesPriceController.text =
+        "${product?.salePrice?.addCommaSeparator ?? ""}";
+    dealerPriceController.text =
+        "${product?.dealerPrice?.addCommaSeparator ?? ""}";
+    wholesalePriceController.text =
+        "${product?.wholesalePrice?.addCommaSeparator ?? ""}";
+    discountSalesPriceController.text =
+        "${product?.discount?.addCommaSeparator ?? ""}";
     selectedDiscountType = product?.discountType ?? 'Percentage';
   }
 
@@ -113,7 +119,7 @@ class AddItemsController extends GetxController {
       discountInPercent: int.parse(
         discountSalesPriceController.text.isEmpty
             ? "0"
-            : discountSalesPriceController.text,
+            : discountSalesPriceController.text.removeComma,
       ),
     );
 
