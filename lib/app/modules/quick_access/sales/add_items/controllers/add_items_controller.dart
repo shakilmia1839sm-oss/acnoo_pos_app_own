@@ -31,12 +31,16 @@ class AddItemsController extends GetxController {
         );
 
         handleItemChanging(selectedProduct.value);
-        quantityController.text = editItem?.quantity ?? "";
-        freeQuantityController.text = editItem?.freeQuantity ?? "";
-        purchasePriceController.text = editItem?.purchasePrice ?? "";
-        salesPriceController.text = editItem?.salePrice ?? "";
-        dealerPriceController.text = editItem?.dealerPrice ?? "";
-        wholesalePriceController.text = editItem?.wholesalePrice ?? "";
+        quantityController.text = editItem?.quantity.addCommaSeparator ?? "";
+        freeQuantityController.text =
+            editItem?.freeQuantity.addCommaSeparator ?? "";
+        purchasePriceController.text =
+            editItem?.purchasePrice.addCommaSeparator ?? "";
+        salesPriceController.text = editItem?.salePrice.addCommaSeparator ?? "";
+        dealerPriceController.text =
+            editItem?.dealerPrice.addCommaSeparator ?? "";
+        wholesalePriceController.text =
+            editItem?.wholesalePrice.addCommaSeparator ?? "";
 
         serialNumbers = fromPurchase
             ? (editItem?.serialNo ?? [])
@@ -106,14 +110,16 @@ class AddItemsController extends GetxController {
     final item = PurchaseItem(
       productId: product.id.toString(),
       productName: product.name ?? '',
-      quantity: quantityController.text,
+      quantity: num.tryParse(quantityController.text.removeComma) ?? 0,
       freeQuantity: freeQuantityController.text.isEmpty
-          ? "0"
-          : freeQuantityController.text,
-      purchasePrice: purchasePriceController.text,
-      salePrice: salesPriceController.text,
-      wholesalePrice: wholesalePriceController.text,
-      dealerPrice: dealerPriceController.text,
+          ? 0
+          : num.tryParse(freeQuantityController.text) ?? 0,
+      purchasePrice:
+          num.tryParse(purchasePriceController.text.removeComma) ?? 0,
+      salePrice: num.tryParse(salesPriceController.text.removeComma) ?? 0,
+      wholesalePrice:
+          num.tryParse(wholesalePriceController.text.removeComma) ?? 0,
+      dealerPrice: num.tryParse(dealerPriceController.text.removeComma) ?? 0,
       serialNo: fromPurchase ? serialNumbers : saleSerialNumbers,
       unit: product.unit,
       discountInPercent: int.parse(
