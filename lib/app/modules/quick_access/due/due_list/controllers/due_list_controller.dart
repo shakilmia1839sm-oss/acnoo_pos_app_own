@@ -99,9 +99,7 @@ class DueListController extends GetxController {
                 paidAmount: purchaseDue.paidAmount ?? 0,
                 dueAmount: purchaseDue.dueAmount ?? 0,
                 dueType: DueType.PURCHASE,
-
-                // TODO: Fix this Later
-                history: [],
+                history: purchaseDue.dueCollects ?? [],
               ),
             );
           });
