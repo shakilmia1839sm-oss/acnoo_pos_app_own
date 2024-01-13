@@ -271,16 +271,15 @@ class ReturnView extends StatelessWidget {
                                             child: AddedItemWidget(
                                               serialNo: index + 1,
                                               productName: refItem.productName,
-                                              salePrice:
-                                                  num.parse(refItem.salePrice),
+                                              salePrice: refItem.salePrice,
                                               selectedQty:
-                                                  int.parse(refItem.quantity),
+                                                  refItem.quantity.toInt(),
                                               hasSerialNo: refItem
                                                       .serialNo?.isNotEmpty ??
                                                   true,
                                               productUnit: refItem.unit?.name,
-                                              freeQty: int.parse(
-                                                  refItem.freeQuantity),
+                                              freeQty:
+                                                  refItem.freeQuantity.toInt(),
                                               discount:
                                                   refItem.discountInPercent ??
                                                       0,
@@ -288,22 +287,19 @@ class ReturnView extends StatelessWidget {
                                                 FocusScope.of(context)
                                                     .unfocus();
                                                 addedItems[index].quantity =
-                                                    value.toString();
+                                                    value;
                                                 controller.update();
                                               },
                                               onPrefixTap: (value) {
                                                 FocusScope.of(context)
                                                     .unfocus();
                                                 addedItems[index].quantity =
-                                                    value.toString();
+                                                    value;
                                                 controller.update();
                                               },
-                                              returnQTY:
-                                                  int.tryParse(item.quantity) ??
-                                                      0,
+                                              returnQTY: item.quantity.toInt(),
                                               onReturnChange: (value) {
-                                                item.quantity =
-                                                    value.toString();
+                                                item.quantity = value;
                                               },
                                               onSerialTap: () async =>
                                                   await showDialog(
@@ -324,8 +320,7 @@ class ReturnView extends StatelessWidget {
                                               ).then((value) {
                                                 int _tempQty =
                                                     item.serialNo?.length ?? 0;
-                                                item.quantity =
-                                                    _tempQty.toString();
+                                                item.quantity = _tempQty;
 
                                                 controller.update();
                                               }),

@@ -87,15 +87,15 @@ class ReturnController extends GetxController {
   int calculateTotalQty() {
     int currQTY = addedItems.fold(
       0,
-      (previousValue, element) => previousValue + int.parse(element.quantity),
+      (previousValue, element) => previousValue + element.quantity.toInt(),
     );
     return currQTY;
   }
 
   num calculcateSubtotal() {
     num total = addedItems.fold(0, (previousValue, element) {
-      int _qty = int.tryParse(element.quantity) ?? 0;
-      num _salePrice = num.tryParse(element.salePrice) ?? 0;
+      int _qty = element.quantity.toInt();
+      num _salePrice = element.salePrice;
       num _itemPrice = _qty * _salePrice;
 
       return previousValue + _itemPrice;
@@ -120,14 +120,14 @@ class ReturnController extends GetxController {
           PurchaseItem(
             productId: "${_item.product?.id ?? 0}",
             productName: _item.product?.name ?? '',
-            quantity: "0", //"${_item.quantity}",
-            freeQuantity: "${_item.freeQuantity}",
-            purchasePrice: "${_item.purchasePrice}",
-            salePrice: "${_item.salePrice}",
+            quantity: 0, //"${_item.quantity}",
+            freeQuantity: _item.freeQuantity?.toInt() ?? 0,
+            purchasePrice: _item.purchasePrice ?? 0,
+            salePrice: _item.salePrice ?? 0,
 
             //TODO:Need to fix this after api update
-            wholesalePrice: "0", //"${sale}",
-            dealerPrice: "0", //"${sale.dealerPrice}",
+            wholesalePrice: 0, //"${sale}",
+            dealerPrice: 0, //"${sale.dealerPrice}",
             serialNo: <String>[],
             discountInPercent: null,
             unit: _d.unit,
@@ -137,14 +137,14 @@ class ReturnController extends GetxController {
           PurchaseItem(
             productId: "${_item.product?.id ?? 0}",
             productName: _item.product?.name ?? '',
-            quantity: "${_item.quantity}",
-            freeQuantity: "${_item.freeQuantity}",
-            purchasePrice: "${_item.purchasePrice}",
-            salePrice: "${_item.salePrice}",
+            quantity: _item.quantity ?? 0,
+            freeQuantity: _item.freeQuantity ?? 0,
+            purchasePrice: _item.purchasePrice ?? 0,
+            salePrice: _item.salePrice ?? 0,
 
             //TODO:Need to fix this after api update
-            wholesalePrice: "0", //"${sale}",
-            dealerPrice: "0", //"${sale.dealerPrice}",
+            wholesalePrice: 0, //"${sale}",
+            dealerPrice: 0, //"${sale.dealerPrice}",
             serialNo: _item.serialNo,
             discountInPercent: null,
             unit: _d.unit,
@@ -183,20 +183,20 @@ class ReturnController extends GetxController {
   //-------API Requests--------//
   void handleReturning() => Get.showOverlay(
         asyncFunction: () async {
-          Map<String, dynamic>? result = await salesRepo.returnSale(
-            saleID: saleInvoice!.id!,
-            partyID: saleInvoice!.partyId!,
-            userID: userInfoRepo.userInfo!.id!,
-            returnDate: dateController.text,
-            items: addedItems,
-            warehouseID: saleInvoice?.warehouseId,
-            totalAmount: calculcateSubtotal(),
-            grandTotal: 0,
-            paidAmount: paidAmount,
-            paymentBy: selectedPayment.value,
-            note: descriptionController.text,
-            image: image.value,
-          );
+          // Map<String, dynamic>? result = await salesRepo.returnSale(
+          //   saleID: saleInvoice!.id!,
+          //   partyID: saleInvoice!.partyId!,
+          //   userID: userInfoRepo.userInfo!.id!,
+          //   returnDate: dateController.text,
+          //   items: addedItems,
+          //   warehouseID: saleInvoice?.warehouseId,
+          //   totalAmount: calculcateSubtotal(),
+          //   grandTotal: 0,
+          //   paidAmount: paidAmount,
+          //   paymentBy: selectedPayment.value,
+          //   note: descriptionController.text,
+          //   image: image.value,
+          // );
         },
       );
   //-------API Requests--------//
