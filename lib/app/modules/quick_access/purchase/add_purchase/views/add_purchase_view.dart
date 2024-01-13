@@ -1,4 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/core/helpers/extensions.dart';
+import 'package:electronics_pos/core/helpers/number_formatter.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -116,9 +118,7 @@ class AddPurchaseView extends StatelessWidget {
             ),
           ),
 
-          endDrawer: AddPurchaseDrawerSettings(
-            controller: controller,
-          ),
+          endDrawer: AddPurchaseDrawerSettings(controller: controller),
 
           body: AcnooScaffoldContainer(
             child: controller.isLoading.value
@@ -301,7 +301,7 @@ class AddPurchaseView extends StatelessWidget {
                                               children: [
                                                 TextSpan(
                                                   text:
-                                                      '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
+                                                      '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -449,7 +449,7 @@ class AddPurchaseView extends StatelessWidget {
                                                       'Balance',
                                                     ),
                                                     tralingSubtitle: Text(
-                                                      "\$${(party.balance ?? 0).abs()}",
+                                                      "\$${(party.balance ?? 0).abs().addCommaSeparator}",
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
                                                           .copyWith(
@@ -502,7 +502,7 @@ class AddPurchaseView extends StatelessWidget {
                                                       'Balance',
                                                     ),
                                                     tralingSubtitle: Text(
-                                                      "\$${(party.balance ?? 0).abs()}",
+                                                      "\$${(party.balance ?? 0).abs().addCommaSeparator}",
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
                                                           .copyWith(
@@ -644,9 +644,6 @@ class AddPurchaseView extends StatelessWidget {
                                 ),
 
                                 RSizedBox(height: 16),
-                                //DONE:Scrolling Behavior Changed as per suggestion {24/08/2023 3:43 PM}
-
-                                // add a RSizedBox with the height of  height: ((124 + 16) * 3.5).h, to get back to previous design
 
                                 //Item Added
                                 Column(
@@ -754,16 +751,16 @@ class AddPurchaseView extends StatelessWidget {
                                                         serialNo: index + 1,
                                                         productName:
                                                             product.productName,
-                                                        freeQty: int.parse(
-                                                          product.freeQuantity,
-                                                        ),
+                                                        freeQty: product
+                                                            .freeQuantity
+                                                            .toInt(),
                                                         productUnit:
                                                             product.unit?.name,
-                                                        salePrice: num.parse(
-                                                            product
-                                                                .purchasePrice),
-                                                        selectedQty: int.parse(
-                                                            product.quantity),
+                                                        salePrice: product
+                                                            .purchasePrice,
+                                                        selectedQty: product
+                                                            .quantity
+                                                            .toInt(),
                                                         discount: product
                                                                 .discountInPercent ??
                                                             0,
@@ -830,6 +827,7 @@ class AddPurchaseView extends StatelessWidget {
                                       ),
                                     ),
                                     RSizedBox(height: 12),
+
                                     //Subtotal Amount
                                     Row(
                                       mainAxisAlignment:
@@ -844,7 +842,7 @@ class AddPurchaseView extends StatelessWidget {
                                               children: [
                                                 TextSpan(
                                                   text:
-                                                      '\$${controller.discountAmount}',
+                                                      '\$${controller.discountAmount.addCommaSeparator}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -879,48 +877,60 @@ class AddPurchaseView extends StatelessWidget {
                                       child: Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Text.rich(
-                                            TextSpan(
-                                              text: 'Total Qty: ',
-                                              children: [
-                                                TextSpan(
-                                                  text:
-                                                      '${controller.calculateTotalQty()}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: AcnooAppColors.k02,
-                                                    fontWeight: FontWeight.w600,
+                                          Flexible(
+                                            child: Text.rich(
+                                              TextSpan(
+                                                text: 'Total Qty: ',
+                                                children: [
+                                                  TextSpan(
+                                                    text:
+                                                        '${controller.calculateTotalQty().addCommaSeparator}',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      color: AcnooAppColors.k02,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
                                                   ),
+                                                ],
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  color: AcnooAppColors.k03,
                                                 ),
-                                              ],
+                                              ),
+                                              textAlign: TextAlign.start,
+                                            ),
+                                          ),
+                                          Flexible(
+                                            child: Text.rich(
+                                              TextSpan(
+                                                text: 'Subtotal: ',
+                                                children: [
+                                                  TextSpan(
+                                                    text:
+                                                        '\$${controller.subtotalAmount.addCommaSeparator}',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      color: AcnooAppColors.k02,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
                                                 color: AcnooAppColors.k03,
                                               ),
+                                              textAlign: TextAlign.end,
                                             ),
-                                          ),
-                                          Text.rich(
-                                            TextSpan(
-                                              text: 'Subtotal: ',
-                                              children: [
-                                                TextSpan(
-                                                  text:
-                                                      '\$${controller.subtotalAmount}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: AcnooAppColors.k02,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                                    color: AcnooAppColors.k03),
                                           ),
                                         ],
                                       ),
@@ -1061,8 +1071,9 @@ class AddPurchaseView extends StatelessWidget {
                                                               style: AcnooTextStyle
                                                                   .kSubtitleText
                                                                   .copyWith(
-                                                                      fontSize:
-                                                                          14.spMax),
+                                                                fontSize:
+                                                                    14.spMax,
+                                                              ),
                                                             ),
                                                             Row(
                                                               children: [
@@ -1105,7 +1116,8 @@ class AddPurchaseView extends StatelessWidget {
                                                                   },
                                                                 ),
                                                                 RSizedBox(
-                                                                    width: 10),
+                                                                  width: 10,
+                                                                ),
 
                                                                 //Discount In Cash
                                                                 AcnooDiscountChip(
@@ -1255,7 +1267,11 @@ class AddPurchaseView extends StatelessWidget {
                                       //Paid Amount
                                       Container(
                                         padding: REdgeInsets.fromLTRB(
-                                            10, 12, 10, 16),
+                                          10,
+                                          12,
+                                          10,
+                                          16,
+                                        ),
                                         color: AcnooAppColors.kbg2,
                                         child: Column(
                                           children: [
@@ -1280,7 +1296,7 @@ class AddPurchaseView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField,
                                                     child: Text(
-                                                      "\$${controller.grandTotal}",
+                                                      "\$${controller.grandTotal.addCommaSeparator}",
                                                       textAlign: TextAlign.end,
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
@@ -1372,9 +1388,11 @@ class AddPurchaseView extends StatelessWidget {
                                                     keyboardType:
                                                         TextInputType.number,
                                                     inputFormatters: <TextInputFormatter>[
-                                                      FilteringTextInputFormatter
-                                                          .allow(RegExp(
-                                                              r'^\d*\.?\d{0,2}'))
+                                                      // FilteringTextInputFormatter
+                                                      //     .allow(RegExp(
+                                                      //         r'^\d*\.?\d{0,2}'))
+                                                      AcnooInputNumberFormatter
+                                                          .commaSeparator
                                                     ],
                                                     decoration:
                                                         AcnooInputDecoration
@@ -1428,13 +1446,15 @@ class AddPurchaseView extends StatelessWidget {
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
-                                                            color: Color(
-                                                                0xff1a1a1a)),
+                                                      color: Color(
+                                                        0xff1a1a1a,
+                                                      ),
+                                                    ),
                                                   ),
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${controller.dueAmount.toStringAsFixed(2)}',
+                                                    '\$${num.tryParse(controller.dueAmount.toStringAsFixed(2))?.addCommaSeparator ?? 0}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText

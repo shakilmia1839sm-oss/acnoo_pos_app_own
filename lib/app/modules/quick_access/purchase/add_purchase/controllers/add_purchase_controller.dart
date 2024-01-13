@@ -8,6 +8,7 @@ import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/products/purchase/add_purchase_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
@@ -15,7 +16,6 @@ import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart';
-import '../../purchase_list/controllers/purchase_list_controller.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
@@ -147,14 +147,14 @@ class AddPurchaseController extends GetxController {
             PurchaseItem(
               productId: "${purchase.product?.id ?? 0}",
               productName: purchase.product?.name ?? '',
-              quantity: "${purchase.quantity}",
-              freeQuantity: "${purchase.freeQuantity}",
-              purchasePrice: "${purchase.purchasePrice}",
-              salePrice: "${purchase.salePrice}",
+              quantity: purchase.quantity ?? 0,
+              freeQuantity: purchase.freeQuantity ?? 0,
+              purchasePrice: purchase.purchasePrice ?? 0,
+              salePrice: purchase.salePrice ?? 0,
 
               //TODO:Need to fix this after api update
-              wholesalePrice: "0", //"${sale}",
-              dealerPrice: "0", //"${sale.dealerPrice}",
+              wholesalePrice: 0, //"${sale}",
+              dealerPrice: 0, //"${sale.dealerPrice}",
               serialNo: purchase.serialNo,
               discountInPercent: null,
               unit: null,
@@ -296,7 +296,7 @@ class AddPurchaseController extends GetxController {
     bool isPercentDiscount = false,
     bool isPercentTax = false,
   }) {
-    num _receivedAmount = num.tryParse(receivedAmount) ?? 0;
+    num _receivedAmount = num.tryParse(receivedAmount.removeComma) ?? 0;
     num _subtotal = calculateSubtotalAmount();
     num _discountAmount = handleDiscountAmount(
       subtotal: _subtotal,
@@ -330,8 +330,8 @@ class AddPurchaseController extends GetxController {
   //-----Calculate Subtotal-----//
   num calculateSubtotalAmount() {
     num _subtotalAmount = selectedProducts.fold(0, (previousValue, element) {
-      num _purchasePrice = num.tryParse(element.purchasePrice) ?? 0;
-      int _quantity = int.tryParse(element.quantity) ?? 0;
+      num _purchasePrice = element.purchasePrice;
+      num _quantity = element.quantity;
       return previousValue + (_purchasePrice * _quantity);
     });
     subtotalAmount = _subtotalAmount;
@@ -343,7 +343,7 @@ class AddPurchaseController extends GetxController {
   int calculateTotalQty() {
     return selectedProducts.fold(
       0,
-      (previousValue, element) => previousValue + int.parse(element.quantity),
+      (previousValue, element) => previousValue + element.quantity.toInt(),
     );
   }
   //-----Calculate Item Qty-----//
@@ -356,21 +356,25 @@ class AddPurchaseController extends GetxController {
     num _discountAmount = 0;
     if (isPercent) {
       num _percentDiscount =
-          num.tryParse(discountInPercentController.text) ?? 0;
+          num.tryParse(discountInPercentController.text.removeComma) ?? 0;
       if (subtotal == 0) {
         _discountAmount = 0;
-        discountInCashController.text = _discountAmount.toString();
+        discountInCashController.text = _discountAmount.addCommaSeparator;
         discountInPercentController.text = _discountAmount.toString();
       } else {
         num _discountInCash = (_percentDiscount * subtotal) / 100;
-        discountInCashController.text = _discountInCash.toStringAsFixed(2);
+        discountInCashController.text =
+            num.tryParse(_discountInCash.toStringAsFixed(2))
+                    ?.addCommaSeparator ??
+                '0';
         _discountAmount = _discountInCash;
       }
     } else {
-      num _cashDiscount = num.tryParse(discountInCashController.text) ?? 0;
+      num _cashDiscount =
+          num.tryParse(discountInCashController.text.removeComma) ?? 0;
       if (subtotal == 0) {
         _discountAmount = 0;
-        discountInCashController.text = _discountAmount.toString();
+        discountInCashController.text = _discountAmount.addCommaSeparator;
         discountInPercentController.text = _discountAmount.toString();
       } else if (_cashDiscount > subtotal) {
         _discountAmount = 0;
