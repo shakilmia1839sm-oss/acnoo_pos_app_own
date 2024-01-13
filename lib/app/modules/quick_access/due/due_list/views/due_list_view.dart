@@ -148,6 +148,18 @@ class DueListView extends StatelessWidget {
                                 totalDue: transactionInfo?.dueAmount ?? 0,
                                 totalPaid: transactionInfo?.paidAmount ?? 0,
                                 dueData: transactionInfo?.history,
+                                onDateTap: (index) {
+                                  Navigator.pop(popupContext);
+                                  Get.toNamed(
+                                    '/invoice-print-setting',
+                                    arguments: {
+                                      'invoiceData': controller.getInvData(
+                                        index,
+                                        transactionInfo,
+                                      ),
+                                    },
+                                  );
+                                },
                               ),
                             );
                           }
@@ -155,7 +167,6 @@ class DueListView extends StatelessWidget {
                         default:
                       }
                     },
-                    onPrintTap: () => controller.getInvData(transactionInfo),
                   );
                 },
               ),
@@ -173,11 +184,13 @@ class _PaymentHistoryDialog extends StatelessWidget {
     required this.totalDue,
     required this.totalPaid,
     this.dueData,
+    this.onDateTap,
   });
 
   final num totalDue;
   final num totalPaid;
   final List<DueCollect>? dueData;
+  final void Function(int index)? onDateTap;
 
   @override
   Widget build(BuildContext popupContext) {
@@ -307,12 +320,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                                           decoration: TextDecoration.underline,
                                         ),
                                       ),
-                                      onTap: () => Get.toNamed(
-                                        '/invoice-print-setting',
-                                        arguments: {
-                                          'invoiceData': _history,
-                                        },
-                                      ),
+                                      onTap: () => onDateTap?.call(index),
                                     ),
                                     DataCell(
                                       Text(_history?.invoice ?? ''),

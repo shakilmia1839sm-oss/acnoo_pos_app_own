@@ -4,6 +4,8 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
+import '../../../../../data/business/due_list/due_invoice_model.dart'
+    as dueInvModel;
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../model/due_model.dart';
 
@@ -135,11 +137,47 @@ class DueListController extends GetxController {
   num purchaseDue = 0;
   //-----------Amount Calculation-----------//
 
-  void getInvData(DueData? baseData) {
-    if (baseData == null) return;
-  }
+  dueInvModel.DueInvoice? getInvData(int index, DueData? baseData) {
+    if (baseData == null) return null;
 
-  _createInv(DueData baseData) {}
+    var _dueInv = baseData.history?[index];
+
+    var _partyInfo = baseData.party;
+
+    dueInvModel.DueInvoice _invData = dueInvModel.DueInvoice(
+      purchase: baseData.dueType == DueType.PURCHASE
+          ? dueInvModel.Purchase(
+              partyId: _partyInfo?.id,
+              party: dueInvModel.Party(
+                id: _partyInfo?.id,
+                name: _partyInfo?.name,
+                phone: _partyInfo?.phone,
+              ),
+            )
+          : null,
+      sale: baseData.dueType == DueType.SALES
+          ? dueInvModel.Sale(
+              partyId: _partyInfo?.id,
+              party: dueInvModel.Party(
+                id: _partyInfo?.id,
+                name: _partyInfo?.name,
+                phone: _partyInfo?.phone,
+              ),
+            )
+          : null,
+      invoice: _dueInv?.invoice,
+      invoiceID: _dueInv?.id?.toString(),
+      amount: _dueInv?.amount.toString(),
+      paymentType: dueInvModel.PaymentType(
+        id: _dueInv?.paymentTypeId,
+        name: _dueInv?.paymentType,
+      ),
+      collectDate: _dueInv?.collectDate,
+      note: _dueInv?.note,
+    );
+
+    return _invData;
+  }
 
   @override
   void onInit() {
