@@ -374,6 +374,7 @@ class DueCollect {
   int? invoiceId;
   int? userId;
   String? invoice;
+  String? paymentType;
   int? paymentTypeId;
   num? amount;
   DateTime? collectDate;
@@ -391,6 +392,7 @@ class DueCollect {
     this.invoiceId,
     this.userId,
     this.invoice,
+    this.paymentType,
     this.paymentTypeId,
     this.amount,
     this.collectDate,
@@ -415,6 +417,7 @@ class DueCollect {
       invoiceId: json["sale_id"] ?? json["purchase_id"],
       userId: json["user_id"],
       invoice: json["invoice"],
+      paymentType: json["payment_type"],
       paymentTypeId: json["payment_type_id"],
       amount: json["amount"]?.toDouble(),
       collectDate: json["collect_date"] == null
