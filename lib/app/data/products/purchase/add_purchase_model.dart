@@ -6,12 +6,12 @@ class PurchaseItem {
   Unit? unit;
   int? discountInPercent;
   double? tax;
-  String quantity;
-  String freeQuantity;
-  String purchasePrice;
-  String salePrice;
-  String wholesalePrice;
-  String dealerPrice;
+  num quantity;
+  num freeQuantity;
+  num purchasePrice;
+  num salePrice;
+  num wholesalePrice;
+  num dealerPrice;
   List<String>? serialNo;
   List<Variation>? variation;
 
