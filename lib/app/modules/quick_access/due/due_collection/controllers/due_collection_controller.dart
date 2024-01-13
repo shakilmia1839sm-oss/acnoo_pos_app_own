@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -203,9 +204,10 @@ class DueCollectionController extends GetxController {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await dueListRepo.collectDue(
-          saleID: dueInvoice.value!.invoiceID!,
+          isSaleDue: dueInvoice.value?.dueType == dd.DueType.SALES,
+          dueId: dueInvoice.value!.invoiceID!,
           userID: userInfoRepo.userInfo!.id!,
-          paidAmount: num.tryParse(paidAmountController.text) ?? 0,
+          paidAmount: num.tryParse(paidAmountController.text.removeComma) ?? 0,
           collectDate: dateController.text,
           paymentTypeID: selectedPaymentType.value!.id,
           bankID: _bankId,
@@ -230,8 +232,7 @@ class DueCollectionController extends GetxController {
 
             var _invoiceData = result['message'];
 
-            dInv.DueSaleInvoiceModel _invoiceModel =
-                dInv.DueSaleInvoiceModel.fromJson(
+            dInv.DueInvoiceModel _invoiceModel = dInv.DueInvoiceModel.fromJson(
               _invoiceData as Map<String, dynamic>,
             );
             Get.offNamed(
