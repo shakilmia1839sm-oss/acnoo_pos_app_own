@@ -249,59 +249,65 @@ class _DueInvoice extends StatelessWidget {
         //   color: AcnooAppColors.kLine,
         // ),
 
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  amountToWords(
-                    (amounts?.fold<num>(
-                              0,
-                              (previousValue, element) =>
-                                  ((previousValue) + element),
-                            ) ??
-                            0)
-                        .toInt(),
-                  ).toTitleCase,
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 14,
-                    backgroundColor: AcnooAppColors.kbg,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const Gap(20),
-                Text.rich(
-                  TextSpan(
-                    text: 'Note: ',
-                    children: [
-                      TextSpan(
-                        text: note ?? 'N/A',
+        Flexible(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        amountToWords(
+                          (amounts?.fold<num>(
+                                    0,
+                                    (previousValue, element) =>
+                                        ((previousValue) + element),
+                                  ) ??
+                                  0)
+                              .toInt(),
+                        ).toTitleCase,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14,
-                          fontWeight: FontWeight.w400,
+                          backgroundColor: AcnooAppColors.kbg,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
-                  ),
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                    ),
+                    const Gap(20),
+                    Text.rich(
+                      TextSpan(
+                        text: 'Note: ',
+                        children: [
+                          TextSpan(
+                            text: note ?? 'N/A',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            Text(
-              '\$${amounts?.fold<num>(0, (previousValue, element) => previousValue + element)}',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
               ),
-            )
-          ],
+              Text(
+                '\$${amounts?.fold<num>(0, (previousValue, element) => previousValue + element)}',
+                style: AcnooTextStyle.kSubtitleText.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              )
+            ],
+          ),
         )
       ],
     ).marginSymmetric(horizontal: 6);
