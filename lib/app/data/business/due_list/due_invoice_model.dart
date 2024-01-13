@@ -1,24 +1,23 @@
 import 'dart:convert';
 
-class DueSaleInvoiceModel {
+class DueInvoiceModel {
   bool? success;
   Message? message;
-  DueSaleInvoice? data;
+  DueInvoice? data;
 
-  DueSaleInvoiceModel({this.success, this.message, this.data});
+  DueInvoiceModel({this.success, this.message, this.data});
 
-  factory DueSaleInvoiceModel.fromRawJson(String str) =>
-      DueSaleInvoiceModel.fromJson(json.decode(str));
+  factory DueInvoiceModel.fromRawJson(String str) =>
+      DueInvoiceModel.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory DueSaleInvoiceModel.fromJson(Map<String, dynamic> json) =>
-      DueSaleInvoiceModel(
+  factory DueInvoiceModel.fromJson(Map<String, dynamic> json) =>
+      DueInvoiceModel(
         success: json["success"],
         message:
             json["message"] == null ? null : Message.fromJson(json["message"]),
-        data:
-            json["data"] == null ? null : DueSaleInvoice.fromJson(json["data"]),
+        data: json["data"] == null ? null : DueInvoice.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -28,8 +27,8 @@ class DueSaleInvoiceModel {
       };
 }
 
-class DueSaleInvoice {
-  String? saleId;
+class DueInvoice {
+  String? invoiceID;
   String? userId;
   String? amount;
   String? paymentTypeId;
@@ -45,9 +44,10 @@ class DueSaleInvoice {
   User? user;
   PaymentType? paymentType;
   Sale? sale;
+  Purchase? purchase;
 
-  DueSaleInvoice({
-    this.saleId,
+  DueInvoice({
+    this.invoiceID,
     this.userId,
     this.amount,
     this.paymentTypeId,
@@ -63,15 +63,16 @@ class DueSaleInvoice {
     this.user,
     this.paymentType,
     this.sale,
+    this.purchase,
   });
 
-  factory DueSaleInvoice.fromRawJson(String str) =>
-      DueSaleInvoice.fromJson(json.decode(str));
+  factory DueInvoice.fromRawJson(String str) =>
+      DueInvoice.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory DueSaleInvoice.fromJson(Map<String, dynamic> json) => DueSaleInvoice(
-        saleId: json["sale_id"],
+  factory DueInvoice.fromJson(Map<String, dynamic> json) => DueInvoice(
+        invoiceID: json["sale_id"] ?? json["purchase_id"],
         userId: json["user_id"],
         amount: json["amount"],
         paymentTypeId: json["payment_type_id"],
@@ -95,10 +96,13 @@ class DueSaleInvoice {
             ? null
             : PaymentType.fromJson(json["payment_type"]),
         sale: json["sale"] == null ? null : Sale.fromJson(json["sale"]),
+        purchase: json["purchase"] == null
+            ? null
+            : Purchase.fromJson(json["purchase"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "sale_id": saleId,
+        "sale_id": invoiceID,
         "user_id": userId,
         "amount": amount,
         "payment_type_id": paymentTypeId,
@@ -158,6 +162,35 @@ class Sale {
   String toRawJson() => json.encode(toJson());
 
   factory Sale.fromJson(Map<String, dynamic> json) => Sale(
+        id: json["id"],
+        partyId: json["party_id"],
+        party: json["party"] == null ? null : Party.fromJson(json["party"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "party_id": partyId,
+        "party": party?.toJson(),
+      };
+}
+
+class Purchase {
+  int? id;
+  int? partyId;
+  Party? party;
+
+  Purchase({
+    this.id,
+    this.partyId,
+    this.party,
+  });
+
+  factory Purchase.fromRawJson(String str) =>
+      Purchase.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Purchase.fromJson(Map<String, dynamic> json) => Purchase(
         id: json["id"],
         partyId: json["party_id"],
         party: json["party"] == null ? null : Party.fromJson(json["party"]),
