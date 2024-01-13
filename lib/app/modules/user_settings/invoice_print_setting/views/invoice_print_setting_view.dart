@@ -198,9 +198,13 @@ class InvoicePrintSettingView extends StatelessWidget {
                 _PartyOverview(
                   controller: controller,
                   partyName: controller.saleInvoice?.party?.name ??
-                      controller.purchaseInvoice?.party?.name,
+                      controller.purchaseInvoice?.party?.name ??
+                      (controller.dueInvoice?.purchase?.party?.name ??
+                          controller.dueInvoice?.sale?.party?.name),
                   partyPhoneNumber: controller.saleInvoice?.party?.phone ??
-                      controller.purchaseInvoice?.party?.phone,
+                      controller.purchaseInvoice?.party?.phone ??
+                      (controller.dueInvoice?.purchase?.party?.phone ??
+                          controller.dueInvoice?.sale?.party?.phone),
                   invoiceNumber: controller.saleInvoice?.invoice ??
                       controller.purchaseInvoice?.invoice ??
                       controller.dueInvoice?.invoice,

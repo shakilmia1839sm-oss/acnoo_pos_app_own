@@ -41,7 +41,7 @@ class InvoicePrintSettingController extends GetxController {
   bool fromTransaction = true;
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
-  DueSaleInvoice? dueInvoice;
+  DueInvoice? dueInvoice;
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
   final GetStorage _box = GetStorage();
 
@@ -85,7 +85,7 @@ class InvoicePrintSettingController extends GetxController {
       } else if (_data is PurchaseData) {
         purchaseInvoice = _data;
         invoiceType = AcnooInvoiceType.PURCHASE;
-      } else if (_data is DueSaleInvoice) {
+      } else if (_data is DueInvoice) {
         dueInvoice = _data;
         invoiceType = AcnooInvoiceType.DUE;
       } else {
