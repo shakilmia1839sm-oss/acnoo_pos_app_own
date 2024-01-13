@@ -95,11 +95,12 @@ class DueListController extends GetxController {
                 invoiceID: purchaseDue.id,
                 invoiceNumber: purchaseDue.purchaseInvoice,
                 invoiceDate: purchaseDue.purchaseDate,
-                totalAmount: purchaseDue.grandTotal ?? 0,
-                paidAmount: purchaseDue.paidAmount ?? 0,
-                dueAmount: purchaseDue.dueAmount ?? 0,
+                totalAmount: purchaseDue.dueAmount ?? 0,
+                paidAmount: ((purchaseDue.dueAmount ?? 0) -
+                    (purchaseDue.payableDueAmount ?? 0)),
+                dueAmount: purchaseDue.payableDueAmount ?? 0,
                 dueType: DueType.PURCHASE,
-                history: purchaseDue.dueCollects ?? [],
+                history: (purchaseDue.dueCollects ?? []).reversed.toList(),
               ),
             );
           });
@@ -112,12 +113,13 @@ class DueListController extends GetxController {
                 invoiceNumber: salesDue.invoice,
                 invoiceDate: salesDue.saleDate,
                 totalAmount: salesDue.grandTotal ?? 0,
-                paidAmount: salesDue.paidAmount ?? 0,
+                paidAmount: ((salesDue.grandTotal ?? 0) -
+                    (salesDue.payableDueAmount ?? 0)),
                 dueAmount: salesDue.payableDueAmount ?? 0,
                 dueType: salesDue.paymentTypeId == 5
                     ? DueType.INSTALLMENT
                     : DueType.SALES,
-                history: salesDue.dueCollects ?? [],
+                history: (salesDue.dueCollects ?? []).reversed.toList(),
               ),
             );
           });
