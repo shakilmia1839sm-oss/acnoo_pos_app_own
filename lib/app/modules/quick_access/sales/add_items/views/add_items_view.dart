@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import 'package:feather_icons/feather_icons.dart';
 
 import 'package:flutter/material.dart';
@@ -259,12 +260,56 @@ class AddItemsView extends StatelessWidget {
                                       //All Products
                                       ...controller.productsRepo.productList
                                           .map(
-                                            (product) => SearchFieldListItem(
-                                              product.name!,
-                                              item: product,
-                                              child: SearchDropdownItem(
-                                                product: product,
+                                            (product) => AcnooDropdownSearchItem
+                                                .otherItems<Product>(
+                                              searchKey: product.name ?? '',
+                                              leadingTitle:
+                                                  Text(product.name ?? ''),
+                                              leadingSubtitle: Text(
+                                                'Purchase: \$${product.purchasePrice}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 13,
+                                                  color: AcnooAppColors.k03,
+                                                ),
                                               ),
+                                              tralingTitle: Text(
+                                                "Sale: \$${product.salePrice}",
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 13,
+                                                  color: AcnooAppColors.k03,
+                                                ),
+                                              ),
+                                              tralingSubtitle: Text.rich(
+                                                TextSpan(
+                                                  text: ' Stock: ',
+                                                  style: AcnooTextStyle
+                                                      .kSubtitleText
+                                                      .copyWith(
+                                                    fontSize: 13.sp,
+                                                    color: AcnooAppColors.k03,
+                                                  ),
+                                                  children: [
+                                                    TextSpan(
+                                                      text:
+                                                          "${product.quantity}",
+                                                      style: AcnooTextStyle
+                                                          .kSubtitleText
+                                                          .copyWith(
+                                                        fontSize: 13.sp,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color:
+                                                            AcnooAppColors.k09,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              item: product,
                                             ),
                                           )
                                           .toList()
