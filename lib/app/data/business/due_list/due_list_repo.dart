@@ -103,7 +103,8 @@ class _DueListRepository {
   }
 
   Future<Map<String, dynamic>?> collectDue({
-    required int saleID,
+    required int dueId,
+    bool isSaleDue = true,
     required int userID,
     required num paidAmount,
     required String collectDate,
@@ -117,7 +118,7 @@ class _DueListRepository {
   }) async {
     String _token = await _getJWT();
     dio.FormData _dueData = dio.FormData.fromMap({
-      "sale_id": saleID,
+      (isSaleDue ? "sale_id" : 'purchase_id'): dueId,
       "user_id": userID,
       "amount": paidAmount,
       "collect_date": collectDate,
@@ -128,9 +129,16 @@ class _DueListRepository {
       if (image != null) "image": await dio.MultipartFile.fromFile(image.path),
     });
 
+    Map<String, String> reqRes = {};
+    for (var field in _dueData.fields) {
+      reqRes[field.key] = field.value;
+    }
+    print(reqRes);
+
     try {
       dio.Response response = await dioClient.post(
-        _apiConf.baseUrl + _apiConf.dueCollect,
+        _apiConf.baseUrl +
+            (isSaleDue ? _apiConf.dueCollect : _apiConf.duePayment),
         options: dio.Options(
           headers: {
             "Authorization": "Bearer $_token",
@@ -140,7 +148,6 @@ class _DueListRepository {
         data: _dueData,
       );
       print('Due status${response.statusCode}');
-      print(response.data);
       return {
         "statusCode": response.statusCode,
         "message": response.data,
