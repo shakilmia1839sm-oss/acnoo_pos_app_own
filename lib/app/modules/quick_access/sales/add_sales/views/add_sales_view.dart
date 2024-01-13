@@ -1,4 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/core/helpers/extensions.dart';
+import 'package:electronics_pos/core/helpers/number_formatter.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -315,7 +317,7 @@ class AddSalesView extends StatelessWidget {
                                                     children: [
                                                       TextSpan(
                                                         text:
-                                                            '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
+                                                            '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
                                                         style: AcnooTextStyle
                                                             .kSubtitleText
                                                             .copyWith(
@@ -479,7 +481,7 @@ class AddSalesView extends StatelessWidget {
                                                             'Balance',
                                                           ),
                                                           tralingSubtitle: Text(
-                                                            "\$${(party.balance ?? 0).abs()}",
+                                                            "\$${(party.balance ?? 0).abs().addCommaSeparator}",
                                                             style: AcnooTextStyle
                                                                 .kSubtitleText
                                                                 .copyWith(
@@ -538,7 +540,7 @@ class AddSalesView extends StatelessWidget {
                                                             'Balance',
                                                           ),
                                                           tralingSubtitle: Text(
-                                                            "\$${(party.balance ?? 0).abs()}",
+                                                            "\$${(party.balance ?? 0).abs().addCommaSeparator}",
                                                             style: AcnooTextStyle
                                                                 .kSubtitleText
                                                                 .copyWith(
@@ -733,15 +735,16 @@ class AddSalesView extends StatelessWidget {
                                                         serialNo: index + 1,
                                                         productName:
                                                             product.productName,
-                                                        freeQty: int.parse(
-                                                          product.freeQuantity,
-                                                        ),
+                                                        freeQty: product
+                                                            .freeQuantity
+                                                            .toInt(),
                                                         productUnit:
                                                             product.unit?.name,
-                                                        salePrice: int.parse(
-                                                            product.salePrice),
-                                                        selectedQty: int.parse(
-                                                            product.quantity),
+                                                        salePrice:
+                                                            product.salePrice,
+                                                        selectedQty: product
+                                                            .quantity
+                                                            .toInt(),
                                                         discount: product
                                                                 .discountInPercent ??
                                                             0,
@@ -830,7 +833,7 @@ class AddSalesView extends StatelessWidget {
                                               children: [
                                                 TextSpan(
                                                   text:
-                                                      '\$${controller.discountAmount}',
+                                                      '\$${controller.discountAmount.addCommaSeparator}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -865,48 +868,60 @@ class AddSalesView extends StatelessWidget {
                                       child: Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Text.rich(
-                                            TextSpan(
-                                              text: 'Total Qty: ',
-                                              children: [
-                                                TextSpan(
-                                                  text:
-                                                      '${controller.calculateTotalQty()}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: AcnooAppColors.k02,
-                                                    fontWeight: FontWeight.w600,
+                                          Flexible(
+                                            child: Text.rich(
+                                              TextSpan(
+                                                text: 'Total Qty: ',
+                                                children: [
+                                                  TextSpan(
+                                                    text:
+                                                        '${controller.calculateTotalQty().addCommaSeparator}',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      color: AcnooAppColors.k02,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
                                                   ),
+                                                ],
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  color: AcnooAppColors.k03,
                                                 ),
-                                              ],
+                                              ),
+                                              textAlign: TextAlign.start,
+                                            ),
+                                          ),
+                                          Flexible(
+                                            child: Text.rich(
+                                              TextSpan(
+                                                text: 'Subtotal: ',
+                                                children: [
+                                                  TextSpan(
+                                                    text:
+                                                        '\$${controller.subtotalAmount.addCommaSeparator}',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      color: AcnooAppColors.k02,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
                                                 color: AcnooAppColors.k03,
                                               ),
+                                              textAlign: TextAlign.end,
                                             ),
-                                          ),
-                                          Text.rich(
-                                            TextSpan(
-                                              text: 'Subtotal: ',
-                                              children: [
-                                                TextSpan(
-                                                  text:
-                                                      '\$${controller.subtotalAmount}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: AcnooAppColors.k02,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                                    color: AcnooAppColors.k03),
                                           ),
                                         ],
                                       ),
@@ -1266,7 +1281,7 @@ class AddSalesView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField,
                                                     child: Text(
-                                                      "\$${controller.grandTotal.toStringAsFixed(2)}",
+                                                      "\$${num.tryParse(controller.grandTotal.toStringAsFixed(2))?.addCommaSeparator ?? 0}",
                                                       textAlign: TextAlign.end,
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
@@ -1358,9 +1373,11 @@ class AddSalesView extends StatelessWidget {
                                                     keyboardType:
                                                         TextInputType.number,
                                                     inputFormatters: <TextInputFormatter>[
-                                                      FilteringTextInputFormatter
-                                                          .allow(RegExp(
-                                                              r'^\d*\.?\d{0,2}'))
+                                                      // FilteringTextInputFormatter
+                                                      //     .allow(RegExp(
+                                                      //         r'^\d*\.?\d{0,2}'))
+                                                      AcnooInputNumberFormatter
+                                                          .commaSeparator,
                                                     ],
                                                     decoration:
                                                         AcnooInputDecoration
@@ -1422,7 +1439,7 @@ class AddSalesView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${(controller.dueAmount < 0 ? (num.parse(controller.receivedAmountController.text) - controller.grandTotal) : controller.dueAmount).toStringAsFixed(2)}',
+                                                    '\$${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.grandTotal) : controller.dueAmount).toStringAsFixed(2)}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText

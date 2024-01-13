@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -136,14 +137,14 @@ class AddSalesController extends GetxController {
             PurchaseItem(
               productId: "${sale.product?.id ?? 0}",
               productName: sale.product?.name ?? '',
-              quantity: "${sale.quantity}",
-              freeQuantity: "${sale.freeQuantity}",
-              purchasePrice: "${sale.purchasePrice}",
-              salePrice: "${sale.salePrice}",
+              quantity: sale.quantity ?? 0,
+              freeQuantity: sale.freeQuantity ?? 0,
+              purchasePrice: sale.purchasePrice ?? 0,
+              salePrice: sale.salePrice ?? 0,
 
               //TODO:Need to fix this after api update
-              wholesalePrice: "0", //"${sale}",
-              dealerPrice: "0", //"${sale.dealerPrice}",
+              wholesalePrice: 0, //"${sale}",
+              dealerPrice: 0, //"${sale.dealerPrice}",
               serialNo: sale.serialNo,
               discountInPercent: null,
               unit: _d.unit,
@@ -395,7 +396,7 @@ class AddSalesController extends GetxController {
     bool isPercentDiscount = false,
     bool isPercentTax = false,
   }) {
-    num _receivedAmount = num.tryParse(receivedAmount) ?? 0;
+    num _receivedAmount = num.tryParse(receivedAmount.removeComma) ?? 0;
     num _subtotal = calculateSubtotalAmount();
     num _discountAmount = handleDiscountAmount(
       subtotal: _subtotal,
@@ -436,8 +437,8 @@ class AddSalesController extends GetxController {
   //-----Calculate Subtotal-----//
   num calculateSubtotalAmount() {
     num _subtotalAmount = selectedProducts.fold(0, (previousValue, element) {
-      num _salePrice = num.tryParse(element.salePrice) ?? 0;
-      int _quantity = int.tryParse(element.quantity) ?? 0;
+      num _salePrice = element.salePrice;
+      int _quantity = element.quantity.toInt();
       return previousValue + (_salePrice * _quantity);
     });
     subtotalAmount = _subtotalAmount;
@@ -449,7 +450,7 @@ class AddSalesController extends GetxController {
   int calculateTotalQty() {
     return selectedProducts.fold(
       0,
-      (previousValue, element) => previousValue + int.parse(element.quantity),
+      (previousValue, element) => previousValue + element.quantity.toInt(),
     );
   }
   //-----Calculate Item Qty-----//
@@ -465,7 +466,7 @@ class AddSalesController extends GetxController {
           num.tryParse(discountInPercentController.text) ?? 0;
       if (subtotal == 0) {
         _discountAmount = 0;
-        discountInCashController.text = _discountAmount.toString();
+        discountInCashController.text = _discountAmount.addCommaSeparator;
         discountInPercentController.text = _discountAmount.toString();
       } else {
         num _discountInCash = (_percentDiscount * subtotal) / 100;
@@ -521,11 +522,19 @@ class AddSalesController extends GetxController {
         _totalVatAmount = _vatInCash;
       }
     } else {
-      num _cashVAT = num.tryParse(vatInCashController.text) ?? 0;
+      num _cashVAT = num.tryParse(vatInCashController.text.removeComma) ?? 0;
       if (total == 0) {
         _totalVatAmount = 0;
         vatInCashController.text = _totalVatAmount.toString();
         vatInPercentController.text = _totalVatAmount.toString();
+      } else if (_cashVAT > total) {
+        _totalVatAmount = 0;
+        vatInCashController.clear();
+        vatInPercentController.clear();
+        showScaffoldToast(
+          context: Get.context!,
+          message: "Enter valid VAT amount",
+        );
       } else {
         num _vatInPercent = (_cashVAT / total) * 100;
         vatInPercentController.text = _vatInPercent.toStringAsFixed(2);

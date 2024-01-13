@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 
 import 'dart:io';
 import 'package:path/path.dart' as path;
@@ -187,8 +186,7 @@ class _SalesRepository {
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
 
-      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-          (num.tryParse(item.quantity) ?? 0);
+      num? _totalPrice = item.salePrice * item.quantity;
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -318,8 +316,7 @@ class _SalesRepository {
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
 
-      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-          (num.tryParse(item.quantity) ?? 0);
+      num? _totalPrice = item.salePrice * item.quantity;
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -403,7 +400,8 @@ class _SalesRepository {
   //------Edit Sale-------//
 
   //------Return Sale-------//
-  Future<Map<String, dynamic>?> returnSale({
+
+  /* Future<Map<String, dynamic>?> returnSale({
     required int saleID,
     required int partyID,
     required int userID,
@@ -425,8 +423,7 @@ class _SalesRepository {
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
 
-      num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-          (num.tryParse(item.quantity) ?? 0);
+      num? _totalPrice = item.salePrice * item.quantity;
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -480,7 +477,7 @@ class _SalesRepository {
     //     "message": e.response?.data,
     //   };
     // }
-  }
+  } */
   //------Return Sale-------//
 
   //------Delete Sale-------//
