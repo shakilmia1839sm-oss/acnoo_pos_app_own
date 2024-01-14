@@ -83,7 +83,7 @@ class ProductListView extends StatelessWidget {
                   Future.sync(() => controller.pagingController.refresh()),
               child: PagedListView(
                 pagingController: controller.pagingController,
-                padding: EdgeInsets.only(bottom: 80),
+                // padding: EdgeInsets.only(bottom: 80),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<Product>(
@@ -101,7 +101,7 @@ class ProductListView extends StatelessWidget {
                       '/product-details',
                       arguments: {"productID": product.id},
                     )?.then((value) => controller.update()),
-                  ),
+                  ).marginSymmetric(vertical: 6),
                 ),
               ),
             ),
