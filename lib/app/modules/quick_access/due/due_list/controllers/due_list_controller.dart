@@ -98,7 +98,8 @@ class DueListController extends GetxController {
                 invoiceNumber: purchaseDue.purchaseInvoice,
                 invoiceDate: purchaseDue.purchaseDate,
                 totalAmount: purchaseDue.dueAmount ?? 0,
-                paidAmount: ((purchaseDue.dueAmount ?? 0) -
+                paidAmount: purchaseDue.paidAmount,
+                totalPaidAmount: ((purchaseDue.dueAmount ?? 0) -
                     (purchaseDue.payableDueAmount ?? 0)),
                 dueAmount: purchaseDue.payableDueAmount ?? 0,
                 dueType: DueType.PURCHASE,
@@ -115,7 +116,8 @@ class DueListController extends GetxController {
                 invoiceNumber: salesDue.invoice,
                 invoiceDate: salesDue.saleDate,
                 totalAmount: salesDue.grandTotal ?? 0,
-                paidAmount: ((salesDue.grandTotal ?? 0) -
+                paidAmount: salesDue.paidAmount,
+                totalPaidAmount: ((salesDue.grandTotal ?? 0) -
                     (salesDue.payableDueAmount ?? 0)),
                 dueAmount: salesDue.payableDueAmount ?? 0,
                 dueType: salesDue.paymentTypeId == 5

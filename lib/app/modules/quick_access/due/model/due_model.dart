@@ -8,6 +8,7 @@ class DueData {
   final DateTime? invoiceDate;
   final num? totalAmount;
   final num? paidAmount;
+  final num? totalPaidAmount;
   final num? dueAmount;
   final List<DueCollect>? history;
   final DueType dueType;
@@ -18,6 +19,7 @@ class DueData {
     this.invoiceDate,
     this.totalAmount,
     this.paidAmount,
+    this.totalPaidAmount,
     this.dueAmount,
     this.history,
     required this.dueType,
@@ -32,6 +34,7 @@ class DueData {
             : DateTime.parse(json["invoice_date"]),
         totalAmount: json["total_amount"],
         paidAmount: json["paid_amount"],
+        totalPaidAmount: json["total_paid_amount"],
         dueAmount: json["due_amount"],
         history: json["history"] == null
             ? []
@@ -48,6 +51,7 @@ class DueData {
         "invoice_date": invoiceDate?.toIso8601String(),
         "total_amount": totalAmount,
         "paid_amount": paidAmount,
+        "total_paid_amount": totalPaidAmount,
         "due_amount": dueAmount,
         "history": history == null
             ? []
