@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
@@ -377,7 +376,7 @@ class AddressTab extends StatelessWidget {
         ),
         RSizedBox(height: 20),
         Text(
-          'NID/ Passport*',
+          'NID/Passport',
           style: AcnooTextStyle.kSubtitleText
               .copyWith(fontSize: 14.spMax, fontWeight: FontWeight.w500),
         ),
