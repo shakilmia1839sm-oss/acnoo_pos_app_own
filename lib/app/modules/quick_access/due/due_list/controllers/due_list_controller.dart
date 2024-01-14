@@ -170,7 +170,7 @@ class DueListController extends GetxController {
       amount: _dueInv?.amount.toString(),
       paymentType: dueInvModel.PaymentType(
         id: _dueInv?.paymentTypeId,
-        name: _dueInv?.paymentType,
+        name: _dueInv?.paymentType?.name,
       ),
       collectDate: _dueInv?.collectDate,
       note: _dueInv?.note,

@@ -374,7 +374,7 @@ class DueCollect {
   int? invoiceId;
   int? userId;
   String? invoice;
-  String? paymentType;
+  PaymentType? paymentType;
   int? paymentTypeId;
   num? amount;
   DateTime? collectDate;
@@ -417,7 +417,9 @@ class DueCollect {
       invoiceId: json["sale_id"] ?? json["purchase_id"],
       userId: json["user_id"],
       invoice: json["invoice"],
-      paymentType: json["payment_type"],
+      paymentType: json["payment_type"] == null
+          ? null
+          : PaymentType.fromJson(json["payment_type"]),
       paymentTypeId: json["payment_type_id"],
       amount: json["amount"]?.toDouble(),
       collectDate: json["collect_date"] == null
@@ -456,6 +458,28 @@ class DueCollect {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt?.toIso8601String(),
+      };
+}
+
+class PaymentType {
+  int? id;
+  String? name;
+
+  PaymentType({this.id, this.name});
+
+  factory PaymentType.fromRawJson(String str) =>
+      PaymentType.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PaymentType.fromJson(Map<String, dynamic> json) => PaymentType(
+        id: json["id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
       };
 }
 
