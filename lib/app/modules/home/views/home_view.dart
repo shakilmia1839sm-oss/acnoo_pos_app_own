@@ -39,40 +39,49 @@ class HomeView extends StatelessWidget {
                 child: Material(
                   child: InkWell(
                     onTap: () => controller.currentIndex(index),
-                    child: AspectRatio(
-                      aspectRatio: 83 / 72,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: index == controller.currentIndex.value
-                              ? AcnooAppColors.kbg
-                              : null,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              item.value,
-                              color: index == controller.currentIndex.value
-                                  ? AcnooAppColors.kPrimary
-                                  : AcnooAppColors.kParagraphColor,
-                            ),
-                            Gap(4),
-                            Text(
-                              item.key,
-                              style: Theme.of(context)
-                                  .bottomNavigationBarTheme
-                                  .unselectedLabelStyle
-                                  ?.copyWith(
-                                    color:
-                                        index == controller.currentIndex.value
+                    child: Tooltip(
+                      message: item.key,
+                      child: AspectRatio(
+                        aspectRatio: 83 / 72,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: index == controller.currentIndex.value
+                                ? AcnooAppColors.kbg
+                                : null,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Icon(
+                                  item.value,
+                                  color: index == controller.currentIndex.value
+                                      ? AcnooAppColors.kPrimary
+                                      : AcnooAppColors.kParagraphColor,
+                                ),
+                              ),
+                              Gap(4),
+                              Flexible(
+                                child: Text(
+                                  item.key,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context)
+                                      .bottomNavigationBarTheme
+                                      .unselectedLabelStyle
+                                      ?.copyWith(
+                                        color: index ==
+                                                controller.currentIndex.value
                                             ? AcnooAppColors.kPrimary
                                             : AcnooAppColors.kParagraphColor,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                  ),
-                            ),
-                          ],
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 12,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
