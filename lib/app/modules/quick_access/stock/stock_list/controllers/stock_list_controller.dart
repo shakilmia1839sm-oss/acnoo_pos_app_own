@@ -44,38 +44,49 @@ class StockListController extends GetxController {
   }
 
   getPdfStockReport() async {
-    List<List<String>> stockReport = [[
-      'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
-    ]];
+    List<List<String>> stockReport = [
+      [
+        'S.L',
+        'Name',
+        'Category',
+        'Sale Price',
+        'Purchase Price',
+        'Stock Value',
+        'Stock',
+        'Status'
+      ]
+    ];
     // List<String> tableHeader = [
     //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
     // ];
-    for(int i=0;i<showableList.length;i++){ {
-      stockReport.add([
-        i.toString(),
-        showableList[i].name!,
-        showableList[i].productCategory!.name!,
-        showableList[i].salePrice.toString(),
-        showableList[i].purchasePrice.toString(),
-        (showableList[i].quantity! * showableList[i].purchasePrice!).toString(),
-        showableList[i].quantity!.toInt().toString(),
-        showableList[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
-      ]);
+    for (int i = 0; i < showableList.length; i++) {
+      {
+        stockReport.add([
+          i.toString(),
+          showableList[i].name!,
+          showableList[i].productCategory!.name!,
+          showableList[i].salePrice.toString(),
+          showableList[i].purchasePrice.toString(),
+          (showableList[i].quantity! * showableList[i].purchasePrice!)
+              .toString(),
+          showableList[i].quantity!.toInt().toString(),
+          showableList[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
+        ]);
+      }
+      var data = await generateStockReportPdf(stockReport: stockReport);
+      await Share.shareXFiles([XFile(data)], text: 'Stock Report');
     }
-    var data = await generateStockReportPdf(stockReport: stockReport);
-    await Share.shareXFiles([XFile(data)],
-        text: 'Stock Report');
-  }}
+  }
 
   late final TextEditingController searchController = TextEditingController();
   RxBool foundStock = RxBool(false);
 
   RxInt lowStockValue = RxInt(0);
-  RxDouble stockValue = RxDouble(0);
+  RxNum stockValue = RxNum(0);
 
   void handleOverviewCalculation(List<Product> currentList) {
     List<num> lowStockProducts = [];
-    List<double> productPrices = [];
+    List<num> productPrices = [];
 
     for (var product in showableList) {
       if (product.lowQuantity! >= product.quantity!) {
@@ -83,8 +94,7 @@ class StockListController extends GetxController {
       }
 
       if (product.quantity! > 0) {
-        productPrices
-            .add((product.purchasePrice! * product.quantity!).toDouble());
+        productPrices.add(((product.salePrice ?? 0) * (product.quantity ?? 0)));
       }
     }
 
