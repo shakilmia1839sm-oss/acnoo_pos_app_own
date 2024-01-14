@@ -1,24 +1,11 @@
-// To parse this JSON data, do
-//
-//     final partiesModel = partiesModelFromJson(jsonString);
-
 import 'dart:convert';
-
-PartiesModel partiesModelFromJson(String str) =>
-    PartiesModel.fromJson(json.decode(str));
-
-String partiesModelToJson(PartiesModel data) => json.encode(data.toJson());
 
 class PartiesModel {
   bool? success;
   Message? message;
   Data? data;
 
-  PartiesModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+  PartiesModel({this.success, this.message, this.data});
 
   factory PartiesModel.fromJson(Map<String, dynamic> json) => PartiesModel(
         success: json["success"],
@@ -37,9 +24,7 @@ class PartiesModel {
 class Data {
   Parties? parties;
 
-  Data({
-    this.parties,
-  });
+  Data({this.parties});
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         parties:
@@ -131,11 +116,11 @@ class Party {
   String? phone;
   String? partyType;
   String? address;
-  int? balance;
-  int? creditLimit;
+  num? balance;
+  num? creditLimit;
   BalanceInfo? balanceInfo;
   DateTime? date;
-  dynamic image;
+  String? image;
   String? nidPassportImage;
   List<Reference>? reference;
   int? status;
@@ -250,10 +235,7 @@ class BalanceInfo {
   String? openingBalance;
   String? openingBalanceType;
 
-  BalanceInfo({
-    this.openingBalance,
-    this.openingBalanceType,
-  });
+  BalanceInfo({this.openingBalance, this.openingBalanceType});
 
   factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
         openingBalance: json["opening_balance"],
@@ -303,11 +285,7 @@ class Link {
   String? label;
   bool? active;
 
-  Link({
-    this.url,
-    this.label,
-    this.active,
-  });
+  Link({this.url, this.label, this.active});
 
   factory Link.fromJson(Map<String, dynamic> json) => Link(
         url: json["url"],
@@ -326,10 +304,7 @@ class Message {
   String? message;
   String? alertType;
 
-  Message({
-    this.message,
-    this.alertType,
-  });
+  Message({this.message, this.alertType});
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],
