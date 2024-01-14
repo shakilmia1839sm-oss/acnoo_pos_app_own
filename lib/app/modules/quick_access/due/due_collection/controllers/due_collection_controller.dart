@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
 import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -54,6 +55,27 @@ class DueCollectionController extends GetxController {
     }
   }
   //-----------Image Picker Functions----------//
+
+  bool updateDataSource() {
+    DueListController? _dueListController;
+    SalesListController? _salesListController;
+    if (Get.isRegistered<DueListController>() &&
+        Get.isRegistered<SalesListController>()) {
+      _dueListController = Get.find<DueListController>();
+      _salesListController = Get.find<SalesListController>();
+    } else {
+      _dueListController = Get.put(DueListController());
+      _salesListController = Get.put(SalesListController());
+    }
+
+    if (_dueListController == null || _salesListController == null) {
+      return false;
+    }
+
+    _dueListController.pagingController.refresh();
+    _salesListController.pagingController.refresh();
+    return true;
+  }
 
   //------------TextFormField Controller------------//
   late final TextEditingController dateController = TextEditingController();
@@ -222,23 +244,24 @@ class DueCollectionController extends GetxController {
           if (statusCode != 201) {
             print(result['message']);
             showScaffoldToast(
-              context: Get.context!, message: 'Error', //result["message"],
+              context: Get.context!,
+              message: result["message"],
             );
           } else {
             await dueListRepo.updateDueList();
             await saleRepo.updateSalesList();
-            var _dueListPage = Get.find<DueListController>();
-            _dueListPage.pagingController.refresh();
+            if (updateDataSource()) {
+              var _invoiceData = result['message'];
 
-            var _invoiceData = result['message'];
-
-            dInv.DueInvoiceModel _invoiceModel = dInv.DueInvoiceModel.fromJson(
-              _invoiceData as Map<String, dynamic>,
-            );
-            Get.offNamed(
-              'invoice-print-setting',
-              arguments: {'invoiceData': _invoiceModel.data},
-            );
+              dInv.DueInvoiceModel _invoiceModel =
+                  dInv.DueInvoiceModel.fromJson(
+                _invoiceData as Map<String, dynamic>,
+              );
+              Get.offNamed(
+                'invoice-print-setting',
+                arguments: {'invoiceData': _invoiceModel.data},
+              );
+            }
           }
         }
       },
