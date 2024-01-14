@@ -139,7 +139,8 @@ class SalesListView extends StatelessWidget {
                     customerName: item.party?.name,
                     totalAmount:
                         ((item.grandTotal ?? 0) + (item.interestAmount ?? 0)),
-                    paidAmount: item.paidAmount,
+                    paidAmount:
+                        (item.grandTotal ?? 0) - (item.payableDueAmount ?? 0),
                     dueAmount: item.payableDueAmount,
                     transactionID: item.invoice,
                     dateTime: DateTime.tryParse(item.saleDate ?? ''),
