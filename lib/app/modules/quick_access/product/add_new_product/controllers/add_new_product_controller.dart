@@ -401,7 +401,9 @@ class AddNewProductController extends GetxController
                 message: result['message']!['message'],
               );
             } else {
-              await productRepo.updateProductList().then((value) => Get.back());
+              await productRepo
+                  .updateProductList()
+                  .then((value) => Get.back(closeOverlays: true, result: true));
             }
           }
         },
@@ -462,7 +464,7 @@ class AddNewProductController extends GetxController
               );
             } else {
               await productRepo.updateProductList();
-              Get.back(closeOverlays: true);
+              Get.back(closeOverlays: true, result: true);
             }
           }
         },
