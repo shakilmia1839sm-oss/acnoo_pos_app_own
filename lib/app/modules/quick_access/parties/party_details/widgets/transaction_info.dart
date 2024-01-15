@@ -213,42 +213,45 @@ class TransactionInfoWidget extends StatelessWidget {
                         color: AcnooAppColors.k03,
                       ),
                     ),
-                    RSizedBox(width: 16),
-                    !showOptions
-                        ? SizedBox.shrink()
-                        : PopupMenuButton<String>(
-                            child: Icon(MdiIcons.dotsVertical,
-                                color: AcnooAppColors.k03, size: 24.spMax),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4)),
-                            onSelected: customAction ??
-                                (String action) {
-                                  switch (action) {
-                                    case 'Received':
-                                      onReceived?.call();
-                                      break;
-                                    case 'Return':
-                                      onReturn?.call();
-                                      break;
-                                    case 'Edit':
-                                      onEdit?.call();
-                                      break;
-                                    case 'Delete':
-                                      onDelete?.call();
-                                      break;
-                                  }
-                                },
-                            itemBuilder: (BuildContext context) {
-                              return (customOptions ?? popupButtonActions)
-                                  .map(
-                                    (String choice) => PopupMenuItem<String>(
-                                      value: choice,
-                                      child: Text(choice),
-                                    ),
-                                  )
-                                  .toList();
-                            },
-                          ),
+                    if (!showOptions)
+                      SizedBox.shrink()
+                    else
+                      Padding(
+                        padding: const EdgeInsets.only(left: 16),
+                        child: PopupMenuButton<String>(
+                          child: Icon(MdiIcons.dotsVertical,
+                              color: AcnooAppColors.k03, size: 24.spMax),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4)),
+                          onSelected: customAction ??
+                              (String action) {
+                                switch (action) {
+                                  case 'Received':
+                                    onReceived?.call();
+                                    break;
+                                  case 'Return':
+                                    onReturn?.call();
+                                    break;
+                                  case 'Edit':
+                                    onEdit?.call();
+                                    break;
+                                  case 'Delete':
+                                    onDelete?.call();
+                                    break;
+                                }
+                              },
+                          itemBuilder: (BuildContext context) {
+                            return (customOptions ?? popupButtonActions)
+                                .map(
+                                  (String choice) => PopupMenuItem<String>(
+                                    value: choice,
+                                    child: Text(choice),
+                                  ),
+                                )
+                                .toList();
+                          },
+                        ),
+                      ),
                   ],
                 )
               ],
