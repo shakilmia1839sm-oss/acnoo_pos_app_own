@@ -22,7 +22,7 @@ class OverviewContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     //Number formatter
     String formatAmount(num amount) =>
-        NumberFormat('#,###,###,###,###').format(amount);
+        NumberFormat('#,###,###,###,###.##').format(amount);
 
     return LayoutBuilder(builder: (context, constraints) {
       return Container(
