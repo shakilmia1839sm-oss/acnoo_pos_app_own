@@ -40,6 +40,9 @@ class OverviewContainer extends StatelessWidget {
           children: [
             Text(
               showDollaSign ? "\$${formatAmount(amount)}" : "$amount",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 16.spMax,
@@ -48,6 +51,9 @@ class OverviewContainer extends StatelessWidget {
             RSizedBox(height: 4),
             Text(
               title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 14.spMax,
               ),
