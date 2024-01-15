@@ -280,7 +280,8 @@ class AppPages {
       bindings: [
         HomeBinding(),
         HomeScreenBinding(),
-        SalesListBinding(),
+        // SalesListBinding(),
+        DashboardBinding(),
         ReportsBinding(),
         OnlineStoreBinding(),
         UserSettingsBinding(),

@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/modules/user_settings/dashboard/views/dashboard_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -6,7 +7,6 @@ import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../widgets/constants.dart';
-import '../../quick_access/sales/sales_list/views/sales_list_view.dart';
 import '../controllers/home_controller.dart';
 import '../modules/home_screen/views/home_screen_view.dart';
 import '../modules/online_store/views/online_store_view.dart';
@@ -19,7 +19,8 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     Map<String, IconData> navItems = <String, IconData>{
       "Home": FeatherIcons.home,
-      "Sales List": FeatherIcons.shoppingCart,
+      // "Sales List": FeatherIcons.shoppingCart,
+      "Dashboard": IconlyLight.category,
       "Reports": IconlyLight.document,
       "Online Store": MdiIcons.storefrontOutline,
       "Profile": IconlyLight.profile,
@@ -95,7 +96,7 @@ class HomeView extends StatelessWidget {
           index: controller.currentIndex.value,
           children: [
             HomeScreenView(),
-            SalesListView(),
+            DashboardView(),
             ReportsView(),
             OnlineStoreView(),
             UserSettingsView(),
