@@ -25,8 +25,8 @@ class SalesListView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            leading: SizedBox(),
-            leadingWidth: 24.w,
+            // leading: SizedBox(),
+            // leadingWidth: 24.w,
             title: Text('Sales List'),
             actions: [
               Padding(
