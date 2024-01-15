@@ -49,9 +49,8 @@ class Data {
               .map((e) => SaleFilterTotal.fromJson(e))
               .toList();
     }
-    if (json["sale_return_total"] != null) {
-      num _totalReturn = num.tryParse(json["sale_return_total"]) ?? 0;
-      saleReturnTotal = _totalReturn;
+    if (json["sale_return_total"] is num) {
+      saleReturnTotal = json["sale_return_total"];
     }
   }
 
