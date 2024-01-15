@@ -34,7 +34,7 @@ class UserSettingsView extends StatelessWidget {
         'icon': FeatherIcons.grid,
         'color': 0xffB218C9,
         'navigation': '/dashboard',
-        'arguments': null,
+        'arguments': {'fromSettings': true},
       },
       {
         'title': 'Employee',
