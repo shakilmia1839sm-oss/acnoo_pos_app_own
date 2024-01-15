@@ -184,6 +184,7 @@ class PurchaseReportView extends StatelessWidget {
                         print('Thank you for sharing the invoice!');
                       }
                     },
+                    showOptions: false,
                   ),
                 ),
               ),
