@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
 import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -842,6 +843,7 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
+            _updateDependencies();
 
             var _saleInvoiceJson = result['message']['data']['sale'];
             SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
@@ -1023,6 +1025,7 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
+            _updateDependencies();
 
             var _saleInvoiceJson = result['message']['data']['sale'];
             SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
@@ -1044,6 +1047,20 @@ class AddSalesController extends GetxController {
     );
   }
   //--------Edit Sales Function--------//
+
+  //--------Update Dependencies--------//
+  void _updateDependencies() {
+    SalesListController? _salesListController;
+    if (Get.isRegistered<SalesListController>()) {
+      _salesListController = Get.find<SalesListController>();
+    } else {
+      _salesListController = Get.put(SalesListController());
+    }
+    if (_salesListController == null) return;
+
+    _salesListController.pagingController.refresh();
+  }
+  //--------Update Dependencies--------//
 
   @override
   void onInit() async {
