@@ -364,9 +364,8 @@ class StockListView extends StatelessWidget {
                                 padding: REdgeInsets.only(bottom: 16),
                                 child: StockCard(
                                   productName: productInfo.name ?? "",
-                                  stockValue:
-                                      ((productInfo.purchasePrice ?? 0) *
-                                          (productInfo.quantity ?? 0)),
+                                  stockValue: ((productInfo.salePrice ?? 0) *
+                                      (productInfo.quantity ?? 0)),
                                   category: productInfo.productCategory?.name,
                                   purchasePrice: productInfo.purchasePrice ?? 0,
                                   salesPrice: productInfo.salePrice ?? 0,
