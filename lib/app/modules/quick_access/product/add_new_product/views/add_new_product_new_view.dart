@@ -1,7 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/modules/quick_access/product/product_color_list/controllers/product_color_list_controller.dart';
 import 'package:expansion_widget/expansion_widget.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -263,67 +261,73 @@ class AddNewProductNewView extends StatelessWidget {
                                 const Gap(20),
 
                                 // Product Category
-                                ObxValue(
-                                  (selectedCategory) =>
-                                      DropdownButtonFormField2<num?>(
-                                    buttonStyleData:
-                                        AcnooDropdownStyle.buttonStyle,
-                                    iconStyleData: AcnooDropdownStyle.iconStyle,
-                                    dropdownStyleData:
-                                        AcnooDropdownStyle.dropdownStyle,
-                                    style: AcnooDropdownStyle.textStyle,
-                                    decoration: InputDecoration(
-                                      labelText: 'Product category*',
-                                    ),
-                                    hint: Text('Select Product Category'),
-                                    value: selectedCategory.value,
-                                    items: [
-                                      // First Item
-                                      AcnooDropdownStyle.firstItem(
-                                        title: 'Select Category',
-                                        actionTitle: '+ Add New',
-                                        value: null,
-                                        onTap: () async {
-                                          selectedCategory.value = null;
-                                          await Get.offNamed(
-                                            '/category-list',
-                                            //Sending blank object to trigger !=null condition on CategoryListView
-                                            arguments: {},
-                                          )?.then(
-                                            (value) {
-                                              selectedCategory(value);
-                                              controller.update();
-                                            },
-                                          );
-                                        },
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings['Items Section']![
+                                          'Item Category']!
+                                      .value,
+                                  child: ObxValue(
+                                    (selectedCategory) =>
+                                        DropdownButtonFormField2<num?>(
+                                      buttonStyleData:
+                                          AcnooDropdownStyle.buttonStyle,
+                                      iconStyleData:
+                                          AcnooDropdownStyle.iconStyle,
+                                      dropdownStyleData:
+                                          AcnooDropdownStyle.dropdownStyle,
+                                      style: AcnooDropdownStyle.textStyle,
+                                      decoration: InputDecoration(
+                                        labelText: 'Product category*',
                                       ),
+                                      hint: Text('Select Product Category'),
+                                      value: selectedCategory.value,
+                                      items: [
+                                        // First Item
+                                        AcnooDropdownStyle.firstItem(
+                                          title: 'Select Category',
+                                          actionTitle: '+ Add New',
+                                          value: null,
+                                          onTap: () async {
+                                            selectedCategory.value = null;
+                                            await Get.offNamed(
+                                              '/category-list',
+                                              //Sending blank object to trigger !=null condition on CategoryListView
+                                              arguments: {},
+                                            )?.then(
+                                              (value) {
+                                                selectedCategory(value);
+                                                controller.update();
+                                              },
+                                            );
+                                          },
+                                        ),
 
-                                      // Category List
-                                      ...List.generate(
-                                        controller
-                                            .categoryRepo.categories.length,
-                                        (index) {
-                                          final category = controller
-                                              .categoryRepo.categories[index];
-                                          return DropdownMenuItem(
-                                            child: Text(category.name),
-                                            value: category.id,
-                                          );
-                                        },
-                                      )
-                                    ],
-                                    onChanged: (value) =>
-                                        selectedCategory(value),
-                                    validator: (value) {
-                                      if (value == null) {
-                                        return 'Please select product category';
-                                      }
-                                      return null;
-                                    },
+                                        // Category List
+                                        ...List.generate(
+                                          controller
+                                              .categoryRepo.categories.length,
+                                          (index) {
+                                            final category = controller
+                                                .categoryRepo.categories[index];
+                                            return DropdownMenuItem(
+                                              child: Text(category.name),
+                                              value: category.id,
+                                            );
+                                          },
+                                        )
+                                      ],
+                                      onChanged: (value) =>
+                                          selectedCategory(value),
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return 'Please select product category';
+                                        }
+                                        return null;
+                                      },
+                                    ).marginOnly(bottom: 16),
+                                    controller.selectedCategory,
                                   ),
-                                  controller.selectedCategory,
                                 ),
-                                const Gap(20),
 
                                 // Article Code / Product Code / SKU Code
                                 Visibility(
@@ -489,27 +493,33 @@ class AddNewProductNewView extends StatelessWidget {
                                     visible: !controller.deletedIndex
                                         .contains(index),
                                     child: Slidable(
-                                      endActionPane: ActionPane(motion: const ScrollMotion(), children: [
-                                        SlidableAction(
-                                          onPressed: (context) {
-                                            controller.deletedIndex
-                                                .add(index);
-                                            controller.update();
-                                          },
-                                          backgroundColor: Colors.red.withOpacity(0.3),
-                                          icon: Icons.delete,
-                                          foregroundColor: Colors.red,
-                                        )
-                                      ],),
+                                      endActionPane: ActionPane(
+                                        motion: const ScrollMotion(),
+                                        children: [
+                                          SlidableAction(
+                                            onPressed: (context) {
+                                              controller.deletedIndex
+                                                  .add(index);
+                                              controller.update();
+                                            },
+                                            backgroundColor:
+                                                Colors.red.withOpacity(0.3),
+                                            icon: Icons.delete,
+                                            foregroundColor: Colors.red,
+                                          )
+                                        ],
+                                      ),
                                       child: Padding(
                                         padding: const EdgeInsets.all(8.0),
                                         child: Row(
                                           children: [
                                             Expanded(
                                               child: LayoutBuilder(
-                                                builder: (context, constraints) {
-                                                  final windowSize = Size.fromWidth(
-                                                      constraints.maxWidth);
+                                                builder:
+                                                    (context, constraints) {
+                                                  final windowSize =
+                                                      Size.fromWidth(
+                                                          constraints.maxWidth);
 
                                                   return Wrap(
                                                     children: [
@@ -520,22 +530,25 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   'Color']!
                                                               .value
                                                           ? SizedBox(
-                                                              width:
-                                                                  windowSize.width /
-                                                                      3,
+                                                              width: windowSize
+                                                                      .width /
+                                                                  3,
                                                               child:
                                                                   DropdownButtonFormField2(
                                                                 iconStyleData:
                                                                     commonIconStyle,
                                                                 buttonStyleData:
                                                                     ButtonStyleData(
-                                                                        width: 0),
+                                                                        width:
+                                                                            0),
                                                                 style:
                                                                     commonTextStyle,
-                                                                hint: Text('Color'),
+                                                                hint: Text(
+                                                                    'Color'),
                                                                 decoration:
                                                                     InputDecoration(
-                                                                  hintText: 'Color',
+                                                                  hintText:
+                                                                      'Color',
                                                                   hintStyle:
                                                                       commonTextStyle,
                                                                   enabledBorder:
@@ -551,7 +564,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                                 items: [
                                                                   // First Item
                                                                   DropdownMenuItem(
-                                                                    enabled: false,
+                                                                    enabled:
+                                                                        false,
                                                                     child: Row(
                                                                       mainAxisAlignment:
                                                                           MainAxisAlignment
@@ -564,31 +578,27 @@ class AddNewProductNewView extends StatelessWidget {
                                                                               .copyWith(
                                                                             fontSize:
                                                                                 10.sp,
-                                                                            color: AcnooAppColors
-                                                                                .k03,
+                                                                            color:
+                                                                                AcnooAppColors.k03,
                                                                           ),
                                                                         ),
                                                                         Text.rich(
                                                                           TextSpan(
                                                                             text:
                                                                                 '+ Add New',
-                                                                            style: AcnooTextStyle
-                                                                                .kSubtitleText
-                                                                                .copyWith(
-                                                                              fontSize:
-                                                                                  10.sp,
-                                                                              color:
-                                                                                  AcnooAppColors.kPrimary,
+                                                                            style:
+                                                                                AcnooTextStyle.kSubtitleText.copyWith(
+                                                                              fontSize: 10.sp,
+                                                                              color: AcnooAppColors.kPrimary,
                                                                             ),
-                                                                            recognizer:
-                                                                                TapGestureRecognizer()
-                                                                                  ..onTap = () async {
-                                                                                    await Get.offNamed(
-                                                                                      '/product-color-list',
-                                                                                      //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                                      arguments: {},
-                                                                                    );
-                                                                                  },
+                                                                            recognizer: TapGestureRecognizer()
+                                                                              ..onTap = () async {
+                                                                                await Get.offNamed(
+                                                                                  '/product-color-list',
+                                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
+                                                                                  arguments: {},
+                                                                                );
+                                                                              },
                                                                           ),
                                                                         )
                                                                       ],
@@ -602,11 +612,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       .value
                                                                       .map(
                                                                         (brand) =>
-                                                                            DropdownMenuItem<
-                                                                                ProductColor>(
-                                                                          child: Text(
-                                                                              brand.name ??
-                                                                                  ''),
+                                                                            DropdownMenuItem<ProductColor>(
+                                                                          child:
+                                                                              Text(brand.name ?? ''),
                                                                           value:
                                                                               brand,
                                                                           onTap:
@@ -615,14 +623,17 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       )
                                                                       .toList()
                                                                 ],
-                                                                onChanged: (value) {
+                                                                onChanged:
+                                                                    (value) {
                                                                   if (controller
                                                                           .colorList
                                                                           .length <
-                                                                      index + 1) {
+                                                                      index +
+                                                                          1) {
                                                                     controller
                                                                         .colorList
-                                                                        .add(value);
+                                                                        .add(
+                                                                            value);
                                                                   } else {
                                                                     controller.colorList[
                                                                             index] =
@@ -640,22 +651,25 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   'Size']!
                                                               .value
                                                           ? SizedBox(
-                                                              width:
-                                                                  windowSize.width /
-                                                                      3,
+                                                              width: windowSize
+                                                                      .width /
+                                                                  3,
                                                               child:
                                                                   DropdownButtonFormField2(
                                                                 iconStyleData:
                                                                     commonIconStyle,
                                                                 buttonStyleData:
                                                                     ButtonStyleData(
-                                                                        width: 0),
+                                                                        width:
+                                                                            0),
                                                                 style:
                                                                     commonTextStyle,
-                                                                hint: Text('Size'),
+                                                                hint: Text(
+                                                                    'Size'),
                                                                 decoration:
                                                                     InputDecoration(
-                                                                  hintText: 'Size',
+                                                                  hintText:
+                                                                      'Size',
                                                                   hintStyle:
                                                                       commonTextStyle,
                                                                   enabledBorder:
@@ -671,7 +685,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                                 items: [
                                                                   // First Item
                                                                   DropdownMenuItem(
-                                                                    enabled: false,
+                                                                    enabled:
+                                                                        false,
                                                                     child: Row(
                                                                       mainAxisAlignment:
                                                                           MainAxisAlignment
@@ -684,31 +699,27 @@ class AddNewProductNewView extends StatelessWidget {
                                                                               .copyWith(
                                                                             fontSize:
                                                                                 10.sp,
-                                                                            color: AcnooAppColors
-                                                                                .k03,
+                                                                            color:
+                                                                                AcnooAppColors.k03,
                                                                           ),
                                                                         ),
                                                                         Text.rich(
                                                                           TextSpan(
                                                                             text:
                                                                                 '+ Add New',
-                                                                            style: AcnooTextStyle
-                                                                                .kSubtitleText
-                                                                                .copyWith(
-                                                                              fontSize:
-                                                                                  10.sp,
-                                                                              color:
-                                                                                  AcnooAppColors.kPrimary,
+                                                                            style:
+                                                                                AcnooTextStyle.kSubtitleText.copyWith(
+                                                                              fontSize: 10.sp,
+                                                                              color: AcnooAppColors.kPrimary,
                                                                             ),
-                                                                            recognizer:
-                                                                                TapGestureRecognizer()
-                                                                                  ..onTap = () async {
-                                                                                    await Get.offNamed(
-                                                                                      '/product-size-list',
-                                                                                      //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                                      arguments: {},
-                                                                                    );
-                                                                                  },
+                                                                            recognizer: TapGestureRecognizer()
+                                                                              ..onTap = () async {
+                                                                                await Get.offNamed(
+                                                                                  '/product-size-list',
+                                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
+                                                                                  arguments: {},
+                                                                                );
+                                                                              },
                                                                           ),
                                                                         )
                                                                       ],
@@ -722,11 +733,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       .value
                                                                       .map(
                                                                         (brand) =>
-                                                                            DropdownMenuItem<
-                                                                                ProductSize>(
-                                                                          child: Text(
-                                                                              brand.name ??
-                                                                                  ''),
+                                                                            DropdownMenuItem<ProductSize>(
+                                                                          child:
+                                                                              Text(brand.name ?? ''),
                                                                           value:
                                                                               brand,
                                                                           onTap:
@@ -735,14 +744,17 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       )
                                                                       .toList()
                                                                 ],
-                                                                onChanged: (value) {
+                                                                onChanged:
+                                                                    (value) {
                                                                   if (controller
                                                                           .sizeList
                                                                           .length <
-                                                                      index + 1) {
+                                                                      index +
+                                                                          1) {
                                                                     controller
                                                                         .sizeList
-                                                                        .add(value);
+                                                                        .add(
+                                                                            value);
                                                                   } else {
                                                                     controller.sizeList[
                                                                             index] =
@@ -760,20 +772,21 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   'Weight']!
                                                               .value
                                                           ? SizedBox(
-                                                              width:
-                                                                  windowSize.width /
-                                                                      3,
+                                                              width: windowSize
+                                                                      .width /
+                                                                  3,
                                                               child:
                                                                   DropdownButtonFormField2(
                                                                 iconStyleData:
                                                                     commonIconStyle,
                                                                 buttonStyleData:
                                                                     ButtonStyleData(
-                                                                        width: 0),
+                                                                        width:
+                                                                            0),
                                                                 style:
                                                                     commonTextStyle,
-                                                                hint:
-                                                                    Text('Weight'),
+                                                                hint: Text(
+                                                                    'Weight'),
                                                                 decoration:
                                                                     InputDecoration(
                                                                   hintText:
@@ -793,7 +806,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                                 items: [
                                                                   // First Item
                                                                   DropdownMenuItem(
-                                                                    enabled: false,
+                                                                    enabled:
+                                                                        false,
                                                                     child: Row(
                                                                       mainAxisAlignment:
                                                                           MainAxisAlignment
@@ -806,31 +820,27 @@ class AddNewProductNewView extends StatelessWidget {
                                                                               .copyWith(
                                                                             fontSize:
                                                                                 10.sp,
-                                                                            color: AcnooAppColors
-                                                                                .k03,
+                                                                            color:
+                                                                                AcnooAppColors.k03,
                                                                           ),
                                                                         ),
                                                                         Text.rich(
                                                                           TextSpan(
                                                                             text:
                                                                                 '+ Add New',
-                                                                            style: AcnooTextStyle
-                                                                                .kSubtitleText
-                                                                                .copyWith(
-                                                                              fontSize:
-                                                                                  10.sp,
-                                                                              color:
-                                                                                  AcnooAppColors.kPrimary,
+                                                                            style:
+                                                                                AcnooTextStyle.kSubtitleText.copyWith(
+                                                                              fontSize: 10.sp,
+                                                                              color: AcnooAppColors.kPrimary,
                                                                             ),
-                                                                            recognizer:
-                                                                                TapGestureRecognizer()
-                                                                                  ..onTap = () async {
-                                                                                    await Get.offNamed(
-                                                                                      '/product-weight-list',
-                                                                                      //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                                      arguments: {},
-                                                                                    );
-                                                                                  },
+                                                                            recognizer: TapGestureRecognizer()
+                                                                              ..onTap = () async {
+                                                                                await Get.offNamed(
+                                                                                  '/product-weight-list',
+                                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
+                                                                                  arguments: {},
+                                                                                );
+                                                                              },
                                                                           ),
                                                                         )
                                                                       ],
@@ -843,25 +853,26 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       .productWeights
                                                                       .map(
                                                                         (brand) =>
-                                                                            DropdownMenuItem<
-                                                                                Weight>(
-                                                                          child: Text(
-                                                                              brand.name ??
-                                                                                  ''),
+                                                                            DropdownMenuItem<Weight>(
+                                                                          child:
+                                                                              Text(brand.name ?? ''),
                                                                           value:
                                                                               brand,
                                                                         ),
                                                                       )
                                                                       .toList()
                                                                 ],
-                                                                onChanged: (value) {
+                                                                onChanged:
+                                                                    (value) {
                                                                   if (controller
                                                                           .weightList
                                                                           .length <
-                                                                      index + 1) {
+                                                                      index +
+                                                                          1) {
                                                                     controller
                                                                         .weightList
-                                                                        .add(value);
+                                                                        .add(
+                                                                            value);
                                                                   } else {
                                                                     controller.weightList[
                                                                             index] =
@@ -879,16 +890,17 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   'Capacity']!
                                                               .value
                                                           ? SizedBox(
-                                                              width:
-                                                                  windowSize.width /
-                                                                      3,
+                                                              width: windowSize
+                                                                      .width /
+                                                                  3,
                                                               child:
                                                                   DropdownButtonFormField2(
                                                                 iconStyleData:
                                                                     commonIconStyle,
                                                                 buttonStyleData:
                                                                     ButtonStyleData(
-                                                                        width: 0),
+                                                                        width:
+                                                                            0),
                                                                 hint: Text(
                                                                     'Capacity'),
                                                                 style:
@@ -912,7 +924,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                                 items: [
                                                                   // First Item
                                                                   DropdownMenuItem(
-                                                                    enabled: false,
+                                                                    enabled:
+                                                                        false,
                                                                     child: Row(
                                                                       mainAxisAlignment:
                                                                           MainAxisAlignment
@@ -925,31 +938,27 @@ class AddNewProductNewView extends StatelessWidget {
                                                                               .copyWith(
                                                                             fontSize:
                                                                                 10.sp,
-                                                                            color: AcnooAppColors
-                                                                                .k03,
+                                                                            color:
+                                                                                AcnooAppColors.k03,
                                                                           ),
                                                                         ),
                                                                         Text.rich(
                                                                           TextSpan(
                                                                             text:
                                                                                 '+ Add New',
-                                                                            style: AcnooTextStyle
-                                                                                .kSubtitleText
-                                                                                .copyWith(
-                                                                              fontSize:
-                                                                                  10.sp,
-                                                                              color:
-                                                                                  AcnooAppColors.kPrimary,
+                                                                            style:
+                                                                                AcnooTextStyle.kSubtitleText.copyWith(
+                                                                              fontSize: 10.sp,
+                                                                              color: AcnooAppColors.kPrimary,
                                                                             ),
-                                                                            recognizer:
-                                                                                TapGestureRecognizer()
-                                                                                  ..onTap = () async {
-                                                                                    await Get.offNamed(
-                                                                                      '/product-capacity-list',
-                                                                                      //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                                      arguments: {},
-                                                                                    );
-                                                                                  },
+                                                                            recognizer: TapGestureRecognizer()
+                                                                              ..onTap = () async {
+                                                                                await Get.offNamed(
+                                                                                  '/product-capacity-list',
+                                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
+                                                                                  arguments: {},
+                                                                                );
+                                                                              },
                                                                           ),
                                                                         )
                                                                       ],
@@ -962,25 +971,26 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       .productCapacitys
                                                                       .map(
                                                                         (brand) =>
-                                                                            DropdownMenuItem<
-                                                                                Capacity>(
-                                                                          child: Text(
-                                                                              brand.name ??
-                                                                                  ''),
+                                                                            DropdownMenuItem<Capacity>(
+                                                                          child:
+                                                                              Text(brand.name ?? ''),
                                                                           value:
                                                                               brand,
                                                                         ),
                                                                       )
                                                                       .toList()
                                                                 ],
-                                                                onChanged: (value) {
+                                                                onChanged:
+                                                                    (value) {
                                                                   if (controller
                                                                           .capacityList
                                                                           .length <
-                                                                      index + 1) {
+                                                                      index +
+                                                                          1) {
                                                                     controller
                                                                         .capacityList
-                                                                        .add(value);
+                                                                        .add(
+                                                                            value);
                                                                   } else {
                                                                     controller.capacityList[
                                                                             index] =
@@ -998,22 +1008,25 @@ class AddNewProductNewView extends StatelessWidget {
                                                                   'Type']!
                                                               .value
                                                           ? SizedBox(
-                                                              width:
-                                                                  windowSize.width /
-                                                                      3,
+                                                              width: windowSize
+                                                                      .width /
+                                                                  3,
                                                               child:
                                                                   DropdownButtonFormField2(
                                                                 iconStyleData:
                                                                     commonIconStyle,
                                                                 buttonStyleData:
                                                                     ButtonStyleData(
-                                                                        width: 0),
+                                                                        width:
+                                                                            0),
                                                                 style:
                                                                     commonTextStyle,
-                                                                hint: Text('Type'),
+                                                                hint: Text(
+                                                                    'Type'),
                                                                 decoration:
                                                                     InputDecoration(
-                                                                  hintText: 'Type',
+                                                                  hintText:
+                                                                      'Type',
                                                                   hintStyle:
                                                                       commonTextStyle,
                                                                   enabledBorder:
@@ -1030,7 +1043,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                                 items: [
                                                                   // First Item
                                                                   DropdownMenuItem(
-                                                                    enabled: false,
+                                                                    enabled:
+                                                                        false,
                                                                     child: Row(
                                                                       mainAxisAlignment:
                                                                           MainAxisAlignment
@@ -1043,31 +1057,27 @@ class AddNewProductNewView extends StatelessWidget {
                                                                               .copyWith(
                                                                             fontSize:
                                                                                 10.sp,
-                                                                            color: AcnooAppColors
-                                                                                .k03,
+                                                                            color:
+                                                                                AcnooAppColors.k03,
                                                                           ),
                                                                         ),
                                                                         Text.rich(
                                                                           TextSpan(
                                                                             text:
                                                                                 '+ Add New',
-                                                                            style: AcnooTextStyle
-                                                                                .kSubtitleText
-                                                                                .copyWith(
-                                                                              fontSize:
-                                                                                  10.sp,
-                                                                              color:
-                                                                                  AcnooAppColors.kPrimary,
+                                                                            style:
+                                                                                AcnooTextStyle.kSubtitleText.copyWith(
+                                                                              fontSize: 10.sp,
+                                                                              color: AcnooAppColors.kPrimary,
                                                                             ),
-                                                                            recognizer:
-                                                                                TapGestureRecognizer()
-                                                                                  ..onTap = () async {
-                                                                                    await Get.offNamed(
-                                                                                      '/product-type-list',
-                                                                                      //Sending blank object to trigger !=null condition on ProductBrandModelListView
-                                                                                      arguments: {},
-                                                                                    );
-                                                                                  },
+                                                                            recognizer: TapGestureRecognizer()
+                                                                              ..onTap = () async {
+                                                                                await Get.offNamed(
+                                                                                  '/product-type-list',
+                                                                                  //Sending blank object to trigger !=null condition on ProductBrandModelListView
+                                                                                  arguments: {},
+                                                                                );
+                                                                              },
                                                                           ),
                                                                         )
                                                                       ],
@@ -1080,25 +1090,26 @@ class AddNewProductNewView extends StatelessWidget {
                                                                       .productTypes
                                                                       .map(
                                                                         (brand) =>
-                                                                            DropdownMenuItem<
-                                                                                Types>(
-                                                                          child: Text(
-                                                                              brand.name ??
-                                                                                  ''),
+                                                                            DropdownMenuItem<Types>(
+                                                                          child:
+                                                                              Text(brand.name ?? ''),
                                                                           value:
                                                                               brand,
                                                                         ),
                                                                       )
                                                                       .toList()
                                                                 ],
-                                                                onChanged: (value) {
+                                                                onChanged:
+                                                                    (value) {
                                                                   if (controller
                                                                           .typeList
                                                                           .length <
-                                                                      index + 1) {
+                                                                      index +
+                                                                          1) {
                                                                     controller
                                                                         .typeList
-                                                                        .add(value);
+                                                                        .add(
+                                                                            value);
                                                                   } else {
                                                                     controller.typeList[
                                                                             index] =
@@ -1111,18 +1122,23 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                       //-------Quantity Field-------//
                                                       SizedBox(
-                                                        width: windowSize.width / 3,
+                                                        width:
+                                                            windowSize.width /
+                                                                3,
                                                         child: TextFormField(
                                                           onChanged: (val) {
-                                                            if (val.length == 1) {
+                                                            if (val.length ==
+                                                                1) {
                                                               controller
                                                                   .variationQuantity
-                                                                  .add(int.parse(
-                                                                      val));
+                                                                  .add(
+                                                                      int.parse(
+                                                                          val));
                                                             } else {
                                                               controller.variationQuantity[
                                                                       index] =
-                                                                  int.parse(val);
+                                                                  int.parse(
+                                                                      val);
                                                             }
                                                             print(controller
                                                                 .variationQuantity
