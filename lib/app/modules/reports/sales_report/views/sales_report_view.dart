@@ -354,6 +354,7 @@ class SalesReportView extends StatelessWidget {
                       print('Thank you for sharing the invoice!');
                     }
                   },
+                  showOptions: false,
                 ),
               ),
             ),
