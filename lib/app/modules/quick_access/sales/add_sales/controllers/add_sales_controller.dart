@@ -10,8 +10,6 @@ import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 
-import '../../sales_list/controllers/sales_list_controller.dart';
-
 import '../../../../../widgets/constants.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
@@ -844,7 +842,6 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
-            Get.find<SalesListController>().pagingController.refresh();
 
             var _saleInvoiceJson = result['message']['data']['sale'];
             SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
@@ -1026,7 +1023,6 @@ class AddSalesController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
             dueListRepo.updateDueList();
-            Get.find<SalesListController>().pagingController.refresh();
 
             var _saleInvoiceJson = result['message']['data']['sale'];
             SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
