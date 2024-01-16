@@ -702,6 +702,14 @@ class AddSalesController extends GetxController {
     int? _bankID;
     String? _tranctionID;
 
+    //Format Installment Start Date
+    String _formatedDate = "";
+    if (installmentStartDate.text.isNotEmpty) {
+      DateTime _installmentStartDateRaw =
+          DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
+      _formatedDate = DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+    }
+
     //Check Payment id
     switch (selectedPaymentType) {
       // Bank Payment
@@ -785,15 +793,6 @@ class AddSalesController extends GetxController {
 
     Get.showOverlay(
       asyncFunction: () async {
-        //Format Installment Start Date
-        String _formatedDate = "";
-        if (installmentStartDate.text.isNotEmpty) {
-          DateTime _installmentStartDateRaw =
-              DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
-          _formatedDate =
-              DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
-        }
-
         Map<String, dynamic>? result = await salesRepo.addSale(
           saleMode: selectedSalesMode.value,
           partyID: selectedParty.value?.id,
@@ -801,7 +800,7 @@ class AddSalesController extends GetxController {
           buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
           warehouseID: selectedWarehouse,
-          saleDate: dateController.text,
+          saleDate: dateController.text.addTimeWithDate(timeController.text),
           items: salesRepo.items,
           subtotalAmount: subtotalAmount,
           discountInPercent:
@@ -835,7 +834,7 @@ class AddSalesController extends GetxController {
           if (result["statusCode"] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: result["message"]?.toString() ?? 'Unknown error',
             );
           } else {
             salesRepo.items.clear();
@@ -984,7 +983,7 @@ class AddSalesController extends GetxController {
           buyerPhoneNumber: buyerPhoneController.text,
           userID: userInfoRepo.userInfo!.id!,
           warehouseID: selectedWarehouse,
-          saleDate: dateController.text,
+          saleDate: dateController.text.addTimeWithDate(timeController.text),
           items: salesRepo.items,
           subtotalAmount: subtotalAmount,
           discountInPercent:
