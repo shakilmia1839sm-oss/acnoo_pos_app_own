@@ -11,12 +11,12 @@ import '../../../../widgets/constants.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
-import '../widget/custom_invoice_table.dart';
+import 'thermal_print/custom_invoice_table.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 
-part 'company_header.dart';
-part 'customer_overview.dart';
 part 'invoice_type_widget.dart';
+
+part 'thermal_print/thermal_invoice.dart';
 
 class InvoicePrintSettingView extends StatelessWidget {
   const InvoicePrintSettingView({super.key});
@@ -180,89 +180,11 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         body: AcnooScaffoldContainer(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(16, 20, 16, 16),
-            child: Column(
-              children: [
-                //Heading
-                _CompanyHeader(
-                  controller: controller,
-                  companyName: controller.userInfo?.business?.name ?? '',
-                  companyPhoneNumber: controller.userInfo?.phone ?? '',
-                  companyAddress:
-                      controller.userInfo?.business?.businessAddress ?? "",
-                  companyEmailAddress: controller.userInfo?.email ?? '',
-                ),
-
-                // Customer Overview
-                _PartyOverview(
-                  controller: controller,
-                  partyName: controller.saleInvoice?.party?.name ??
-                      controller.purchaseInvoice?.party?.name ??
-                      (controller.dueInvoice?.purchase?.party?.name ??
-                          controller.dueInvoice?.sale?.party?.name),
-                  partyPhoneNumber: controller.saleInvoice?.party?.phone ??
-                      controller.purchaseInvoice?.party?.phone ??
-                      (controller.dueInvoice?.purchase?.party?.phone ??
-                          controller.dueInvoice?.sale?.party?.phone),
-                  invoiceNumber: controller.saleInvoice?.invoice ??
-                      controller.purchaseInvoice?.invoice ??
-                      controller.dueInvoice?.invoice,
-                  invoiceDate: controller.purchaseInvoice?.purchaseDate ??
-                      DateTime.tryParse(
-                        controller.saleInvoice?.saleDate ?? '20230110 242000',
-                      ),
-                  paymentID: controller.saleInvoice?.paymentTypeId ??
-                      controller.purchaseInvoice?.paymentTypeId,
-                ),
-                const Gap(30),
-
-                // Invoice Widget
-                switch (controller.invoiceType) {
-                  AcnooInvoiceType.DUE => _DueInvoice(
-                      controller: controller,
-                      descriptions: [controller.dueInvoice?.note ?? ''],
-                      note: controller.dueInvoice?.note,
-                      amounts: [
-                        num.tryParse(controller.dueInvoice?.amount ?? '') ?? 0
-                      ],
-                    ),
-                  AcnooInvoiceType.SALE ||
-                  AcnooInvoiceType.PURCHASE =>
-                    _SalePurchaseInvoice(
-                      controller: controller,
-                    ),
-                },
-
-                // Credit Info
-                Column(
-                  children: [
-                    Divider(
-                      color: AcnooAppColors.kLine,
-                      height: 15 * 2,
-                      thickness: 1,
-                    ),
-                    //Thank you message
-                    Text(
-                      'Thank you for ${switch (controller.invoiceType) {
-                        AcnooInvoiceType.DUE => 'the payment',
-                        _ => 'your purchase'
-                      }}',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12,
-                      ),
-                    ),
-                    const Gap(10),
-                    Text(
-                      'Powered By: Acnoo.com',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 12,
-                      ),
-                    )
-                  ],
-                ),
-              ],
-            ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+            child: (1 == 1)
+                ? AcnooThermalPrintPreview(controller: controller)
+                : SizedBox(),
           ),
         ),
       ),

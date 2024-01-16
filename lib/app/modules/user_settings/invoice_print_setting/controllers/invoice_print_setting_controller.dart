@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import '../../../../../services/api_services/api_const.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/business/due_list/due_invoice_model.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
@@ -17,6 +18,7 @@ class InvoicePrintSettingController extends GetxController {
 //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Print Company Info': {
+      "Company Logo": false.obs,
       "Company Name": true.obs,
       "Mobile number": true.obs,
       "Email": true.obs,
@@ -34,6 +36,7 @@ class InvoicePrintSettingController extends GetxController {
   };
 
   //--------------API Repos--------------//
+  final apiConf = AcnooAppApi();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   var invoiceSettings = settings.InvoicePrintModel();
   //--------------API Repos--------------//
