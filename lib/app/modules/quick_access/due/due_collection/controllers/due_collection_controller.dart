@@ -1,11 +1,10 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/due_list/due_invoice_model.dart' as dInv;
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -16,6 +15,7 @@ import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../sales/sales_list/controllers/sales_list_controller.dart';
 import '../../due_list/controllers/due_list_controller.dart';
 import '../../model/due_model.dart' as dd;
 
@@ -55,27 +55,6 @@ class DueCollectionController extends GetxController {
     }
   }
   //-----------Image Picker Functions----------//
-
-  bool updateDataSource() {
-    DueListController? _dueListController;
-    SalesListController? _salesListController;
-    if (Get.isRegistered<DueListController>() &&
-        Get.isRegistered<SalesListController>()) {
-      _dueListController = Get.find<DueListController>();
-      _salesListController = Get.find<SalesListController>();
-    } else {
-      _dueListController = Get.put(DueListController());
-      _salesListController = Get.put(SalesListController());
-    }
-
-    if (_dueListController == null || _salesListController == null) {
-      return false;
-    }
-
-    _dueListController.pagingController.refresh();
-    _salesListController.pagingController.refresh();
-    return true;
-  }
 
   //------------TextFormField Controller------------//
   late final TextEditingController dateController = TextEditingController();
@@ -230,7 +209,7 @@ class DueCollectionController extends GetxController {
           dueId: dueInvoice.value!.invoiceID!,
           userID: userInfoRepo.userInfo!.id!,
           paidAmount: num.tryParse(paidAmountController.text.removeComma) ?? 0,
-          collectDate: dateController.text,
+          collectDate: dateController.text.addTimeWithDate(timeController.text),
           paymentTypeID: selectedPaymentType.value!.id,
           bankID: _bankId,
           transactionID: _transactionID,
@@ -245,29 +224,57 @@ class DueCollectionController extends GetxController {
             print(result['message']);
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"],
+              message: result["message"]?.toString() ?? 'Something went wrong',
             );
           } else {
             await dueListRepo.updateDueList();
             await saleRepo.updateSalesList();
-            if (updateDataSource()) {
-              var _invoiceData = result['message'];
+            _updateDependency();
 
-              dInv.DueInvoiceModel _invoiceModel =
-                  dInv.DueInvoiceModel.fromJson(
-                _invoiceData as Map<String, dynamic>,
-              );
-              Get.offNamed(
-                'invoice-print-setting',
-                arguments: {'invoiceData': _invoiceModel.data},
-              );
-            }
+            var _invoiceData = result['message'];
+
+            dInv.DueInvoiceModel _invoiceModel = dInv.DueInvoiceModel.fromJson(
+              _invoiceData as Map<String, dynamic>,
+            );
+            Get.offNamed(
+              'invoice-print-setting',
+              arguments: {'invoiceData': _invoiceModel.data},
+            );
           }
         }
       },
       loadingWidget: loadingWidget,
     );
   }
+  //-------Handle Due Collection--------//
+
+  //-------Update Dependency--------//
+  DueListController? _dueListController;
+  SalesListController? _salesListController;
+  void _findDepency() {
+    if (Get.isRegistered<SalesListController>()) {
+      _salesListController = Get.find<SalesListController>();
+    } else {
+      _salesListController =
+          Get.put<SalesListController>(SalesListController());
+    }
+    if (Get.isRegistered<DueListController>()) {
+      _dueListController = Get.find<DueListController>();
+    } else {
+      _dueListController = Get.put<DueListController>(DueListController());
+    }
+  }
+
+  void _updateDependency() {
+    _findDepency();
+    if (_dueListController != null) {
+      _dueListController!.pagingController.refresh();
+    }
+    if (_salesListController != null) {
+      _salesListController!.pagingController.refresh();
+    }
+  }
+  //-------Update Dependency--------//
 
   @override
   void onInit() async {
