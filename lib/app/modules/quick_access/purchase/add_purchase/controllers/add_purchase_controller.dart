@@ -464,7 +464,8 @@ class AddPurchaseController extends GetxController {
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
           warehouseID: selectedWarehouse.value?.id,
-          purchaseDate: dateController.text,
+          purchaseDate:
+              dateController.text.addTimeWithDate(timeController.text),
           dueDate: dueDateController.text,
           items: purchaseRepo.items,
 
@@ -488,7 +489,8 @@ class AddPurchaseController extends GetxController {
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']?['message'],
+              message:
+                  result['message']?['message']?.toString() ?? 'Unknown Error',
             );
           } else {
             purchaseRepo.items.clear();
@@ -521,7 +523,8 @@ class AddPurchaseController extends GetxController {
           userID: userInfoRepo.userInfo!.id!,
           purchaseInvoice: invoiceNoController.text,
           warehouseID: selectedWarehouse.value?.id,
-          purchaseDate: dateController.text,
+          purchaseDate:
+              dateController.text.addTimeWithDate(timeController.text),
           dueDate: dueDateController.text,
           items: purchaseRepo.items,
           totalAmount: totalAmount,
@@ -541,7 +544,8 @@ class AddPurchaseController extends GetxController {
           if (result['statusCode'] != 200) {
             showScaffoldToast(
               context: Get.context!,
-              message: 'check', //result['message']?['message'],
+              message:
+                  result['message']?['message']?.toString() ?? 'Unknown Error',
             );
           } else {
             purchaseRepo.items.clear();
