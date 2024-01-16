@@ -3,9 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
-import 'package:electronics_pos/app/widgets/constants.dart';
-
+import '../../../../../data/products/products/products_model.dart'
+    as productsModel;
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/product_details_controller.dart';
 
 class ProductDetailsView extends StatelessWidget {
@@ -25,8 +26,11 @@ class ProductDetailsView extends StatelessWidget {
                 "editProductValue": controller.product,
               })?.then(
                 (value) {
-                  controller.assignProduct();
-                  controller.update();
+                  if (value != null && value is productsModel.Product) {
+                    controller.product = value;
+                    controller.assignProductInfo(value);
+                    controller.update();
+                  }
                 },
               ),
               icon: Icon(IconlyBold.edit),
@@ -110,7 +114,7 @@ class ProductDetailsView extends StatelessWidget {
                     ),
                   ),
                   child: Column(
-                    children: controller.demoProductDetails!.entries.map((e) {
+                    children: controller.demoProductDetails.entries.map((e) {
                       return Visibility(
                         visible: e.value != null,
                         child: AcnooInfoRow(

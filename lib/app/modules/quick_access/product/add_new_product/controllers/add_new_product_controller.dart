@@ -15,7 +15,8 @@ import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_model.dart'
     as brandModel;
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
-import '../../../../../data/products/products/products_model.dart';
+import '../../../../../data/products/products/products_model.dart'
+    as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/sizes/sizes_model.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
@@ -123,7 +124,7 @@ class AddNewProductController extends GetxController
 
   //-------------Product Editing Functions-------------//
   bool isEditMode = false;
-  Product? editProductValue;
+  productsModel.Product? editProductValue;
   RxList<String> oldImages = <String>[].obs;
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
@@ -131,7 +132,7 @@ class AddNewProductController extends GetxController
       var argumentValue = Get.arguments?["editProductValue"];
 
       // Check if the argumentValue is not null and is of type Product
-      if (argumentValue != null && argumentValue is Product) {
+      if (argumentValue != null && argumentValue is productsModel.Product) {
         editProductValue = argumentValue;
 
         //Basic Product Info
@@ -266,7 +267,8 @@ class AddNewProductController extends GetxController
   Rx<num?> selectedUnit = Rx<num?>(null);
   Rx<num?> selectedWarehouse = Rx<num?>(null);
   List<String> serialNumbers = <String>[];
-  RxList<CustomVariation> variations = <CustomVariation>[].obs;
+  RxList<productsModel.CustomVariation> variations =
+      <productsModel.CustomVariation>[].obs;
   // Stock Info
 
   // Pricing Info
@@ -294,8 +296,8 @@ class AddNewProductController extends GetxController
     return variationIndex.isEmpty;
   }
 
-  List<CustomVariation> dataList = [
-    CustomVariation(quantity: 0),
+  List<productsModel.CustomVariation> dataList = [
+    productsModel.CustomVariation(quantity: 0),
   ];
   //--------Variation Related Fields--------//
   //-------------Form Fields Props-------------//
@@ -464,7 +466,12 @@ class AddNewProductController extends GetxController
               );
             } else {
               await productRepo.updateProductList();
-              Get.back(closeOverlays: true, result: true);
+              var _decodedData = result['message']?['data'];
+
+              productsModel.Product? _product =
+                  productsModel.Product.fromJson(_decodedData);
+              print(_product.toJson());
+              Get.back(closeOverlays: true, result: _product);
             }
           }
         },

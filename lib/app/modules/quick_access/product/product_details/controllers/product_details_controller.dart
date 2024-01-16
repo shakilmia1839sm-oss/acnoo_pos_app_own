@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../data/products/products/products_model.dart';
+import '../../../../../data/products/products/products_model.dart'
+    as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
 
 class ProductDetailsController extends GetxController {
@@ -10,29 +11,26 @@ class ProductDetailsController extends GetxController {
   final TextEditingController purchasePriceController = TextEditingController();
   final TextEditingController salesPriceController = TextEditingController();
 
-  late Product product;
-  Map<String, String?>? demoProductDetails;
+  late productsModel.Product product;
+  Map<String, String?> demoProductDetails = {};
 
   final productsRepo = ProductRepoSingleton.instance;
 
-  void assignProduct() {
-    int productID = Get.arguments['productID'];
-    product = productsRepo.productList
-        .firstWhere((element) => element.id == productID);
-
-    num stockValue = ((product.quantity ?? 0) * (product.purchasePrice ?? 0));
+  void assignProductInfo(productsModel.Product newProduct) {
+    num stockValue =
+        ((newProduct.quantity ?? 0) * (newProduct.purchasePrice ?? 0));
     demoProductDetails = {
-      "Category": product.productCategory?.name,
-      "Brand": product.brand?.name,
+      "Category": newProduct.productCategory?.name,
+      "Brand": newProduct.brand?.name,
       // "Sizes": "30, 31, 32, 35, 38, 40",
       // "Colors": "Black, White, Red",
-      "Unit": product.unit?.name,
-      "Purchase Price": "\$${product.purchasePrice}",
-      "Retail Price": "\$${product.salePrice}",
-      "Wholesale Price": "\$${product.wholesalePrice}",
-      "Dealer Price": "\$${product.dealerPrice}",
-      "Stock Qty": "${product.quantity}",
-      "Free Qty": "${product.freeQuantity}",
+      "Unit": newProduct.unit?.name,
+      "Purchase Price": "\$${newProduct.purchasePrice}",
+      "Retail Price": "\$${newProduct.salePrice}",
+      "Wholesale Price": "\$${newProduct.wholesalePrice}",
+      "Dealer Price": "\$${newProduct.dealerPrice}",
+      "Stock Qty": "${newProduct.quantity}",
+      "Free Qty": "${newProduct.freeQuantity}",
       "Stock value": "\$${stockValue}",
     };
   }
@@ -58,8 +56,11 @@ class ProductDetailsController extends GetxController {
 
   @override
   void onInit() {
-    assignProduct();
-
+    var _data = Get.arguments?['product'];
+    if (_data != null && _data is productsModel.Product) {
+      product = _data;
+    }
+    assignProductInfo(product);
     super.onInit();
   }
 }
