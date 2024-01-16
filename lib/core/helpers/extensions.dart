@@ -21,3 +21,9 @@ extension AddCommaSeparator on num {
   String get addCommaSeparator => this.toString().replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
 }
+
+extension DateTimeExtension on String {
+  String addTimeWithDate(String time) {
+    return "$this ${time.replaceAll('AM', ':00').replaceAll('PM', ':00').replaceAll(' ', '')}";
+  }
+}
