@@ -62,12 +62,16 @@ class AddPartiesController extends GetxController
         partyEmailController.text = editPartyValue?.email ?? '';
 
         if (editPartyValue != null && editPartyValue!.reference!.isNotEmpty) {
-          for (int i =0;i<editPartyValue!.reference!.length;i++) {
+          for (int i = 0; i < editPartyValue!.reference!.length; i++) {
             partyForms.add(partForms());
-            referenceFullNameController.value[i].text = editPartyValue!.reference![i].name ?? "";
-            referencePhoneNumberController.value[i].text = editPartyValue!.reference![i].phone ?? "";
-            referenceEmailController.value[i].text = editPartyValue!.reference![i].email ?? "";
-            referenceAddressController.value[i].text = editPartyValue!.reference![i].address ?? "";
+            referenceFullNameController.value[i].text =
+                editPartyValue!.reference![i].name ?? "";
+            referencePhoneNumberController.value[i].text =
+                editPartyValue!.reference![i].phone ?? "";
+            referenceEmailController.value[i].text =
+                editPartyValue!.reference![i].email ?? "";
+            referenceAddressController.value[i].text =
+                editPartyValue!.reference![i].address ?? "";
           }
         }
 
@@ -134,32 +138,22 @@ class AddPartiesController extends GetxController
 
   //Reference Tab
   final GlobalKey<FormState> referenceFormKey = GlobalKey<FormState>();
-  var referenceFullNameController =
-  <TextEditingController>[].obs;
-  var referencePhoneNumberController =
-  <TextEditingController>[].obs;
-  var referenceEmailController =
-  <TextEditingController>[].obs;
-  var referenceAddressController =
-  <TextEditingController>[].obs;
+  var referenceFullNameController = <TextEditingController>[].obs;
+  var referencePhoneNumberController = <TextEditingController>[].obs;
+  var referenceEmailController = <TextEditingController>[].obs;
+  var referenceAddressController = <TextEditingController>[].obs;
   Rx<File?> refNidPassportImage = Rx<File?>(null);
 
   RxList<AddPartyReferenceModel> partyReferences =
       <AddPartyReferenceModel>[].obs;
 
-  RxList<Widget> partyForms =
-      <Widget>[].obs;
+  RxList<Widget> partyForms = <Widget>[].obs;
 
-
-  Widget partForms(){
-    final TextEditingController referenceFullName =
-    TextEditingController();
-    final TextEditingController referencePhoneNumber =
-    TextEditingController();
-    final TextEditingController referenceEmail =
-    TextEditingController();
-    final TextEditingController referenceAddress =
-    TextEditingController();
+  Widget partForms() {
+    final TextEditingController referenceFullName = TextEditingController();
+    final TextEditingController referencePhoneNumber = TextEditingController();
+    final TextEditingController referenceEmail = TextEditingController();
+    final TextEditingController referenceAddress = TextEditingController();
     referenceFullNameController.add(referenceFullName);
     referencePhoneNumberController.add(referencePhoneNumber);
     referenceEmailController.add(referenceEmail);
@@ -235,21 +229,21 @@ class AddPartiesController extends GetxController
               decoration: BoxDecoration(
                 image: refNidPassportImage.value != null
                     ? DecorationImage(
-                  fit: BoxFit.fitWidth,
-                  image: FileImage(
-                    refNidPassportImage.value!,
-                  ),
-                )
+                        fit: BoxFit.fitWidth,
+                        image: FileImage(
+                          refNidPassportImage.value!,
+                        ),
+                      )
                     : editRefModel.value?.nidPassImage != null
-                    ? DecorationImage(
-                  image: NetworkImage(
-                    apiConf.imageBaseUrl +
-                        'storage/' +
-                        editRefModel.value!.nidPassImage!,
-                  ),
-                  fit: BoxFit.fitWidth,
-                )
-                    : null,
+                        ? DecorationImage(
+                            image: NetworkImage(
+                              apiConf.imageBaseUrl +
+                                  'storage/' +
+                                  editRefModel.value!.nidPassImage!,
+                            ),
+                            fit: BoxFit.fitWidth,
+                          )
+                        : null,
               ),
               child: InkWell(
                 onTap: () => showDialog(
@@ -289,7 +283,7 @@ class AddPartiesController extends GetxController
   void handleAddReference() async {
     try {
       // Create a new reference model
-      for(int i =0; i< partyForms.length;i++){
+      for (int i = 0; i < partyForms.length; i++) {
         partyReferences.value.add(AddPartyReferenceModel(
           id: partyReferences.length,
           name: referenceFullNameController.value[i].text,
@@ -418,12 +412,8 @@ class AddPartiesController extends GetxController
               message: result['message']?['message'],
             );
           } else {
-            try {
-              var partiesListController = Get.find<PartiesListController>();
-              partiesListController.getParties();
-            } catch (e) {
-              print(e);
-            }
+            _updateDependency();
+
             await partiesRepo
                 .updatePartiesList()
                 .then((value) => Get.back(closeOverlays: true));
@@ -495,15 +485,8 @@ class AddPartiesController extends GetxController
                 reference: allRefs,
               );
 
-              try {
-                var partiesListController = Get.find<PartiesListController>();
-                partiesListController.getParties();
-              } catch (e) {
-                print(e);
-              }
+              _updateDependency();
               await partiesRepo.updatePartiesList().then((value) async {
-                var partyController = Get.find<PartyDetailsController>();
-                partyController.getParty(editPartyValue!.id!);
                 Get.back(result: party);
               });
               update();
@@ -514,6 +497,25 @@ class AddPartiesController extends GetxController
         opacity: 0.35,
         opacityColor: AcnooAppColors.k02,
       );
+
+  void _updateDependency() {
+    PartyDetailsController? _partyDetailsController;
+    PartiesListController? _partiesListController;
+    if (Get.isRegistered<PartyDetailsController>() &&
+        Get.isRegistered<PartiesListController>()) {
+      _partyDetailsController = Get.find<PartyDetailsController>();
+      _partiesListController = Get.find<PartiesListController>();
+    } else {
+      _partyDetailsController = Get.put(PartyDetailsController());
+      _partiesListController = Get.put(PartiesListController());
+    }
+
+    if (_partiesListController == null || _partyDetailsController == null) {
+      return;
+    }
+
+    _partiesListController.getParties();
+  }
 
   @override
   void onInit() {
