@@ -80,7 +80,7 @@ class AddItemsController extends GetxController {
 
       productList(_dataList?.data?.products?.data ?? <productsModel.Product>[]);
     } catch (error) {
-      print('Error fetching customer list: $error');
+      print('Error fetching product list: $error');
       productList([]);
     }
   }
@@ -149,7 +149,7 @@ class AddItemsController extends GetxController {
       );
       return;
     }
-    print(selectedItem.selectedSerialNo);
+
     final _currentItem = selectedItem.copyWith(
       quantity: num.tryParse(quantityController.text.removeComma) ?? 0,
       freeQuantity: freeQuantityController.text.isEmpty
@@ -203,9 +203,6 @@ class AddItemsController extends GetxController {
   }
 
   //--------Handle Product Selection---------//
-  void testFunc() {
-    print(selectedProduct.value?.selectedSerialNo);
-  }
 
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {

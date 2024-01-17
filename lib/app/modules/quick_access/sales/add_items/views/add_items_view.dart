@@ -727,8 +727,6 @@ class AddItemsView extends StatelessWidget {
               ),
             ),
           ),
-          floatingActionButton:
-              FloatingActionButton(onPressed: controller.testFunc),
         ),
       ),
     );
