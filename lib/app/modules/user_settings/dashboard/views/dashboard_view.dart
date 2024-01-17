@@ -13,7 +13,14 @@ class DashboardView extends StatelessWidget {
     return GetBuilder<DashboardController>(
       init: DashboardController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Dashboard')),
+        appBar: AppBar(
+          leading: ((Get.arguments?['fromSettings'] as bool?) ?? false)
+              ? null
+              : SizedBox(),
+          leadingWidth:
+              ((Get.arguments?['fromSettings'] as bool?) ?? false) ? null : 20,
+          title: Text('Dashboard'),
+        ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
             child: AcnooDashboardOverview(),
