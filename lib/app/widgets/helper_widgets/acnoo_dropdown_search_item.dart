@@ -106,4 +106,48 @@ class AcnooDropdownSearchItem<T> {
       '',
     );
   }
+
+  static Widget emptyItem({
+    required String notFoundText,
+    void Function()? onTrailingTap,
+    String? trailingText,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            notFoundText,
+            style: AcnooTextStyle.kSubtitleText.copyWith(
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+              color: AcnooAppColors.k02,
+            ),
+          ),
+          InkWell(
+            onTap: onTrailingTap,
+            child: Row(
+              children: [
+                Icon(
+                  Icons.add_circle,
+                  color: AcnooAppColors.kPrimary,
+                  size: 20,
+                ),
+                SizedBox(width: 4),
+                Text(
+                  trailingText ?? 'Add New',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color: AcnooAppColors.kPrimary,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
 }
