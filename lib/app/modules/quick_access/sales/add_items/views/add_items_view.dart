@@ -745,6 +745,7 @@ class AddItemsView extends StatelessWidget {
       var _slResult = await showDialog(
         context: context,
         builder: (popupContext) => ProductSerialNoPopup(
+          fromPurchase: controller.fromPurchase,
           productName: controller.itemNameController.text,
           productSerialNo: controller.selectedProduct.value?.serialNo ?? [],
           selectedSL: controller.selectedProduct.value?.selectedSerialNo,
