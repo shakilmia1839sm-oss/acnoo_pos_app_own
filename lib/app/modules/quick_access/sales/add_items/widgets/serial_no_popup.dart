@@ -10,6 +10,7 @@ class ProductSerialNoPopup extends StatefulWidget {
     required this.productSerialNo,
     this.selectedSL,
     this.fromPurchase = false,
+    this.isEditMode = false,
     this.maxLimit,
     required this.onSave,
   });
@@ -17,6 +18,7 @@ class ProductSerialNoPopup extends StatefulWidget {
   final List<String> productSerialNo;
   final List<String>? selectedSL;
   final bool fromPurchase;
+  final bool isEditMode;
   final int? maxLimit;
   final void Function(List<String> updatedSL)? onSave;
 
