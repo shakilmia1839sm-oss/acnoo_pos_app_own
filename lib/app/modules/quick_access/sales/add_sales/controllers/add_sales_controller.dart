@@ -1,7 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/modules/quick_access/sales/sales_list/controllers/sales_list_controller.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -16,6 +14,8 @@ import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
 
+import '../../sales_list/controllers/sales_list_controller.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
 import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
