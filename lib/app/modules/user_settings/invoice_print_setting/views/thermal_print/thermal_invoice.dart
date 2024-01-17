@@ -13,83 +13,86 @@ class AcnooThermalPrintPreview extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final Size _size = constraints.biggest;
-        return Column(
-          children: [
-            // Company Header
-            Align(
-              child: __TCompanyHeader(
-                logo: (controller.userInfo?.image
-                            ?.split('storage/')
-                            .join('')
-                            .isNotEmpty ??
-                        false)
-                    ? NetworkImage(
-                        controller.apiConf.imageBaseUrl +
-                            controller.userInfo!.image!,
-                      )
-                    : null,
-                companyName: 'Maan Technology',
-                companyPhoneNumber: '1234567890',
-                companyAddress: 'RH Home Cener, 2nd floor',
-                showLogo: controller
-                    .drawerSettings['Print Company Info']!['Company Logo']!
-                    .value,
-                showName: controller
-                    .drawerSettings['Print Company Info']!['Company Name']!
-                    .value,
-                showPhoneNumber: controller
-                    .drawerSettings['Print Company Info']!['Mobile number']!
-                    .value,
-                showAddress: controller
-                        .drawerSettings['Print Company Info']!['Address']!
-                        .value &&
-                    controller.userInfo?.business?.businessAddress != null,
-              ).marginOnly(bottom: _size.width * 0.018),
-            ),
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              // Company Header
+              Align(
+                child: __TCompanyHeader(
+                  logo: (controller.userInfo?.image
+                              ?.split('storage/')
+                              .join('')
+                              .isNotEmpty ??
+                          false)
+                      ? NetworkImage(
+                          controller.apiConf.imageBaseUrl +
+                              controller.userInfo!.image!,
+                        )
+                      : null,
+                  companyName: controller.userInfo?.business?.name,
+                  companyPhoneNumber: controller.userInfo?.phone ?? '',
+                  companyAddress:
+                      controller.userInfo?.business?.businessAddress ?? '',
+                  showLogo: controller
+                      .drawerSettings['Print Company Info']!['Company Logo']!
+                      .value,
+                  showName: controller
+                      .drawerSettings['Print Company Info']!['Company Name']!
+                      .value,
+                  showPhoneNumber: controller
+                      .drawerSettings['Print Company Info']!['Mobile number']!
+                      .value,
+                  showAddress: controller
+                          .drawerSettings['Print Company Info']!['Address']!
+                          .value &&
+                      controller.userInfo?.business?.businessAddress != null,
+                ).marginOnly(bottom: _size.width * 0.018),
+              ),
 
-            // Customer & Transaction Info
-            __TPartyTransactionInfo(
-              partyName: controller.saleInvoice?.party?.name ??
-                  controller.purchaseInvoice?.party?.name ??
-                  (controller.dueInvoice?.purchase?.party?.name ??
-                      controller.dueInvoice?.sale?.party?.name),
-              partyPhoneNumber: controller.saleInvoice?.party?.phone ??
-                  controller.purchaseInvoice?.party?.phone ??
-                  (controller.dueInvoice?.purchase?.party?.phone ??
-                      controller.dueInvoice?.sale?.party?.phone),
-              invoiceNumber: controller.saleInvoice?.invoice ??
-                  controller.purchaseInvoice?.invoice ??
-                  controller.dueInvoice?.invoice,
-              invoiceDate: controller.purchaseInvoice?.purchaseDate ??
-                  DateTime.tryParse(
-                    controller.saleInvoice?.saleDate ?? '20240110 242000',
+              // Customer & Transaction Info
+              __TPartyTransactionInfo(
+                partyName: controller.saleInvoice?.party?.name ??
+                    controller.purchaseInvoice?.party?.name ??
+                    (controller.dueInvoice?.purchase?.party?.name ??
+                        controller.dueInvoice?.sale?.party?.name),
+                partyPhoneNumber: controller.saleInvoice?.party?.phone ??
+                    controller.purchaseInvoice?.party?.phone ??
+                    (controller.dueInvoice?.purchase?.party?.phone ??
+                        controller.dueInvoice?.sale?.party?.phone),
+                invoiceNumber: controller.saleInvoice?.invoice ??
+                    controller.purchaseInvoice?.invoice ??
+                    controller.dueInvoice?.invoice,
+                invoiceDate: controller.purchaseInvoice?.purchaseDate ??
+                    DateTime.tryParse(
+                      controller.saleInvoice?.saleDate ?? '20240110 242000',
+                    ),
+                paymentID: controller.saleInvoice?.paymentTypeId ??
+                    controller.purchaseInvoice?.paymentTypeId,
+              ).marginOnly(bottom: _size.width * 0.032),
+
+              // Invoice Widget
+              switch (controller.invoiceType) {
+                AcnooInvoiceType.DUE => _DueInvoice(
+                    controller: controller,
+                    descriptions: [controller.dueInvoice?.note ?? ''],
+                    note: controller.dueInvoice?.note,
+                    amounts: [
+                      num.tryParse(controller.dueInvoice?.amount ?? '') ?? 0
+                    ],
                   ),
-              paymentID: controller.saleInvoice?.paymentTypeId ??
-                  controller.purchaseInvoice?.paymentTypeId,
-            ).marginOnly(bottom: _size.width * 0.032),
+                AcnooInvoiceType.SALE ||
+                AcnooInvoiceType.PURCHASE =>
+                  _SalePurchaseInvoice(
+                    controller: controller,
+                  ),
+              },
 
-            // Invoice Widget
-            switch (controller.invoiceType) {
-              AcnooInvoiceType.DUE => _DueInvoice(
-                  controller: controller,
-                  descriptions: [controller.dueInvoice?.note ?? ''],
-                  note: controller.dueInvoice?.note,
-                  amounts: [
-                    num.tryParse(controller.dueInvoice?.amount ?? '') ?? 0
-                  ],
-                ),
-              AcnooInvoiceType.SALE ||
-              AcnooInvoiceType.PURCHASE =>
-                _SalePurchaseInvoice(
-                  controller: controller,
-                ),
-            },
-
-            // Credit & Thank you message
-            __TCopyrightInfo(
-              invoiceType: controller.invoiceType,
-            ).marginOnly(top: _size.width * 0.072),
-          ],
+              // Credit & Thank you message
+              __TCopyrightInfo(
+                invoiceType: controller.invoiceType,
+              ).marginOnly(top: _size.width * 0.072),
+            ],
+          ),
         );
       },
     );
@@ -100,18 +103,18 @@ class __TCompanyHeader extends StatelessWidget {
   const __TCompanyHeader({
     super.key,
     this.logo,
-    this.companyName = 'Maan Technology',
-    this.companyPhoneNumber = '1234567890',
-    this.companyAddress = 'RH Home Cener, 2nd floor',
+    this.companyName,
+    this.companyPhoneNumber,
+    this.companyAddress,
     this.showLogo = true,
     this.showName = true,
     this.showPhoneNumber = true,
     this.showAddress = true,
   });
   final ImageProvider<Object>? logo;
-  final String companyName;
-  final String companyPhoneNumber;
-  final String companyAddress;
+  final String? companyName;
+  final String? companyPhoneNumber;
+  final String? companyAddress;
 
   final bool showLogo;
   final bool showName;
@@ -145,7 +148,7 @@ class __TCompanyHeader extends StatelessWidget {
             Visibility(
               visible: showName,
               child: Text(
-                companyName,
+                companyName ?? 'Maan Technology',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                       fontSize: 16,
@@ -157,7 +160,7 @@ class __TCompanyHeader extends StatelessWidget {
             Visibility(
               visible: showPhoneNumber,
               child: Text(
-                "Mobile: ${companyPhoneNumber}",
+                "Mobile: ${companyPhoneNumber ?? '1234567890'}",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 12,
                     ),
@@ -168,7 +171,7 @@ class __TCompanyHeader extends StatelessWidget {
             Visibility(
               visible: showAddress,
               child: Text(
-                companyAddress,
+                companyAddress ?? 'RH Home Cener, 2nd floor',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 12,
                     ),
