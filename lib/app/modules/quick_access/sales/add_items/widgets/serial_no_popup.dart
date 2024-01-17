@@ -36,14 +36,16 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
 
     // Trim whitespace from both sides for accurate comparison
     bool _alreadyAdded =
-        _productSerial.any((element) => element.trim() == value.trim());
+        (widget.fromPurchase ? _newSerial + _productSerial : _productSerial)
+            .any((element) => element.trim() == value.trim());
 
     if (_alreadyAdded) {
       return 'Serial No. already added';
     }
 
     if (widget.maxLimit != null) {
-      if (_productSerial.length >= widget.maxLimit!) {
+      if ((widget.fromPurchase ? _newSerial : _productSerial).length >=
+          widget.maxLimit!) {
         return 'Max Limit exceeded';
       }
     }
@@ -52,7 +54,7 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
   }
 
   void _addSerial(TextEditingController controller) {
-    _productSerial.add(controller.text);
+    (widget.fromPurchase ? _newSerial : _productSerial).add(controller.text);
     controller.clear();
 
     setState(() => _productSerial);
@@ -70,16 +72,10 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
     setState(() => _newSerial);
   }
 
-  List<String> onSave({bool fromPurchase = false}) {
-    var _finalSL = fromPurchase ? _productSerial : _newSerial;
-    return _finalSL;
-  }
-
   @override
   void initState() {
     _productSerial.addAll(widget.productSerialNo.reversed.toList());
-
-    widget.fromPurchase ? null : _newSerial.addAll(widget.selectedSL ?? []);
+    _newSerial.addAll(widget.selectedSL ?? []);
 
     super.initState();
   }
@@ -152,8 +148,8 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
                   Flexible(
                     child: Text.rich(
                       TextSpan(
-                        text: widget.maxLimit != null && widget.fromPurchase
-                            ? '${widget.productSerialNo.length} '
+                        text: widget.maxLimit != null || widget.fromPurchase
+                            ? '${_newSerial.length} '
                             : '${_newSerial.length}/${widget.productSerialNo.length} ',
                         children: [
                           TextSpan(
@@ -245,7 +241,8 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
                   ),
                   borderRadius: BorderRadius.circular(4),
                 ),
-                child: _productSerial.isEmpty
+                child: (widget.fromPurchase ? _newSerial : _productSerial)
+                        .isEmpty
                     ? Center(child: Text('No Serial Added'))
                     : RawScrollbar(
                         controller: scrollController,
@@ -260,15 +257,21 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(
-                              _productSerial.length,
+                              (widget.fromPurchase
+                                      ? _newSerial
+                                      : _productSerial)
+                                  .length,
                               (index) {
-                                final _serialNo = _productSerial[index];
+                                final _serialNo = (widget.fromPurchase
+                                    ? _newSerial
+                                    : _productSerial)[index];
                                 _foundSerial =
                                     _serialNo.trim().toLowerCase().contains(
                                           _serialController.text
                                               .trim()
                                               .toLowerCase(),
                                         );
+
                                 return Visibility(
                                   visible: !widget.fromPurchase
                                       ? _foundSerial
@@ -279,7 +282,10 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
                                       serialNo: _serialNo,
                                       fromPurchase: widget.fromPurchase,
                                       onDelete: () => setState(
-                                        () => _productSerial.removeWhere(
+                                        () => (widget.fromPurchase
+                                                ? _newSerial
+                                                : _productSerial)
+                                            .removeWhere(
                                           (element) => element == _serialNo,
                                         ),
                                       ),
@@ -315,10 +321,8 @@ class _ProductSerialNoPopupState extends State<ProductSerialNoPopup> {
               Expanded(
                 child: TextButton(
                   onPressed: () {
-                    final _sl = onSave(fromPurchase: widget.fromPurchase);
-
-                    Navigator.pop(popupContext, _sl.length);
-                    widget.onSave?.call(_sl);
+                    Navigator.pop(popupContext, _newSerial.length);
+                    widget.onSave?.call(_newSerial);
                   },
                   style: AcnooButtonStyle.kPrimaryTextButton,
                   child: Text('Save'),
