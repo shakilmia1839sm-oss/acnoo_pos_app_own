@@ -1,9 +1,10 @@
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
-import '../../../../../data/products/products/products_model.dart';
+import '../../../../../data/products/products/products_model.dart'
+    as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/purchase/add_purchase_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
@@ -18,19 +19,16 @@ class AddItemsController extends GetxController {
 
   bool isEditMode = false;
   PurchaseItem? editItem;
+  bool fromPurchase = true;
 
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
       // If in edit mode, try to get the value associated with the key
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is PurchaseItem) {
-        selectedProduct(
-          productsRepo.productList.firstWhere(
-            (element) => element.id == int.parse(editItem!.productId),
-          ),
-        );
+        selectedProduct(editItem);
+        itemNameController.text = editItem?.productName ?? '';
 
-        handleItemChanging(selectedProduct.value);
         quantityController.text = editItem?.quantity.addCommaSeparator ?? "";
         freeQuantityController.text =
             editItem?.freeQuantity.addCommaSeparator ?? "";
@@ -41,25 +39,11 @@ class AddItemsController extends GetxController {
             editItem?.dealerPrice.addCommaSeparator ?? "";
         wholesalePriceController.text =
             editItem?.wholesalePrice.addCommaSeparator ?? "";
-
-        serialNumbers = fromPurchase
-            ? (editItem?.serialNo ?? [])
-            : (selectedProduct.value?.serialNo ?? []);
-
-        saleSerialNumbers = fromPurchase ? [] : (editItem?.serialNo ?? []);
       }
     }
   }
 
-  RxBool isLoading = false.obs;
-  Future<void> getProducts() async {
-    isLoading(true);
-    bool complete = await productsRepo.getProductList();
-    complete ? isLoading(false) : isLoading(true);
-  }
-
-  bool fromPurchase = true;
-
+  //--------Form Field Props---------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController itemNameController = TextEditingController();
   final TextEditingController quantityController = TextEditingController();
@@ -72,44 +56,100 @@ class AddItemsController extends GetxController {
   final TextEditingController discountSalesPriceController =
       TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  //--------Form Field Props---------//
 
-  List<String> serialNumbers = <String>[];
-  List<String> saleSerialNumbers = <String>[];
+  //--------Get Product List---------//
+  RxList<productsModel.Product> productList = RxList<productsModel.Product>([]);
 
-  void handleItemChanging(Product? product) {
-    serialNumbers.clear();
-    selectedProduct(product);
-    !fromPurchase ? serialNumbers.addAll(product?.serialNo ?? []) : null;
-    itemNameController.text = product?.name ?? '';
+  // ignore: unused_field
+  late final Worker _debounceWorker;
+  Rx<String?> searchKey = Rx<String?>(null);
+  Future<void> getProductList({String? query}) async {
+    try {
+      var _data = await productsRepo.searchProductList(
+        searchQuery: query,
+        perPage: 25,
+      );
+
+      if (_data == null) {
+        productList([]);
+        return;
+      }
+
+      var _dataList = _data["data"] as productsModel.ProductsModel?;
+
+      productList(_dataList?.data?.products?.data ?? <productsModel.Product>[]);
+    } catch (error) {
+      print('Error fetching customer list: $error');
+      productList([]);
+    }
+  }
+  //--------Get Product List---------//
+
+  //--------Selected Options---------//
+  Rx<PurchaseItem?> selectedProduct = Rx<PurchaseItem?>(null);
+  String? selectedDiscountType;
+  //--------Selected Options---------//
+
+  //--------Handle Product Selection---------//
+  PurchaseItem _handleConvertingItem(productsModel.Product product) =>
+      PurchaseItem(
+        productId: product.id.toString(),
+        productName: product.name ?? '',
+        quantity: product.quantity ?? 0,
+        freeQuantity: product.freeQuantity ?? 0,
+        purchasePrice: product.purchasePrice ?? 0,
+        salePrice: product.salePrice ?? 0,
+        wholesalePrice: product.wholesalePrice ?? 0,
+        dealerPrice: product.dealerPrice ?? 0,
+        unit: product.unit,
+        serialNo: product.serialNo ?? [],
+      );
+
+  void handleItemChanging(productsModel.Product? product) {
+    if (product == null) return;
+
+    quantityController.clear();
+    freeQuantityController.clear();
+
+    itemNameController.text = product.name ?? '';
     purchasePriceController.text =
-        "${product?.purchasePrice?.addCommaSeparator ?? ""}";
-    salesPriceController.text =
-        "${product?.salePrice?.addCommaSeparator ?? ""}";
+        "${product.purchasePrice?.addCommaSeparator ?? ""}";
+    salesPriceController.text = "${product.salePrice?.addCommaSeparator ?? ""}";
     dealerPriceController.text =
-        "${product?.dealerPrice?.addCommaSeparator ?? ""}";
+        "${product.dealerPrice?.addCommaSeparator ?? ""}";
     wholesalePriceController.text =
-        "${product?.wholesalePrice?.addCommaSeparator ?? ""}";
+        "${product.wholesalePrice?.addCommaSeparator ?? ""}";
     discountSalesPriceController.text =
-        "${product?.discount?.addCommaSeparator ?? ""}";
-    selectedDiscountType = product?.discountType ?? 'Percentage';
+        "${product.discount?.addCommaSeparator ?? ""}";
+    selectedDiscountType = product.discountType ?? 'Percentage';
+
+    selectedProduct(_handleConvertingItem(product));
   }
 
-  //--------Selected Options--------//
-  Rx<Product?> selectedProduct = Rx<Product?>(null);
-  String? selectedDiscountType;
+  void clearIfProductisNull(PurchaseItem? item) {
+    if (item != null) return;
 
-  void handleAddingProduct(Product? product) {
-    if (product == null) {
+    quantityController.clear();
+    freeQuantityController.clear();
+    purchasePriceController.clear();
+    salesPriceController.clear();
+    dealerPriceController.clear();
+    wholesalePriceController.clear();
+    discountSalesPriceController.clear();
+    descriptionController.clear();
+  }
+
+  void handleAddingProduct(PurchaseItem? selectedItem) {
+    if (selectedItem == null) {
       showScaffoldToast(
         context: Get.context!,
         message: 'Please select a product first',
       );
       return;
     }
-
-    final item = PurchaseItem(
-      productId: product.id.toString(),
-      productName: product.name ?? '',
+    print(selectedItem.selectedSerialNo);
+    final _currentItem = selectedItem.copyWith(
       quantity: num.tryParse(quantityController.text.removeComma) ?? 0,
       freeQuantity: freeQuantityController.text.isEmpty
           ? 0
@@ -120,8 +160,7 @@ class AddItemsController extends GetxController {
       wholesalePrice:
           num.tryParse(wholesalePriceController.text.removeComma) ?? 0,
       dealerPrice: num.tryParse(dealerPriceController.text.removeComma) ?? 0,
-      serialNo: fromPurchase ? serialNumbers : saleSerialNumbers,
-      unit: product.unit,
+      unit: selectedItem.unit,
       discountInPercent: int.parse(
         discountSalesPriceController.text.isEmpty
             ? "0"
@@ -129,15 +168,18 @@ class AddItemsController extends GetxController {
       ),
     );
 
-    final List<PurchaseItem> itemList =
+    // Get the list of items
+    final List<PurchaseItem> _addedItemList =
         fromPurchase ? purchaseRepo.items : salesRepo.items;
 
-    final bool alreadyAdded = itemList.any((element) {
-      return element.productId == item.productId;
-    });
+    // Check if the item is already added
+    final bool _alreadyAdded = _addedItemList.any(
+      (element) => element.productId == _currentItem.productId,
+    );
 
+    // Return if the item is already added
     if (!isEditMode) {
-      if (alreadyAdded) {
+      if (_alreadyAdded) {
         showScaffoldToast(
           context: Get.context!,
           message: 'Product already added.',
@@ -147,34 +189,21 @@ class AddItemsController extends GetxController {
       }
     }
 
-    if (product.serialNo!.isNotEmpty ||
-        (editItem?.serialNo?.isNotEmpty ?? false)) {
-      if (item.serialNo == null || item.serialNo!.isEmpty) {
-        showScaffoldToast(
-          context: Get.context!,
-          message: 'Please select serial numbers.',
-        );
-        return;
-      }
-      if (item.serialNo!.length !=
-          int.parse(quantityController.text) +
-              (int.tryParse(freeQuantityController.text) ?? 0)) {
-        showScaffoldToast(
-          context: Get.context!,
-          message:
-              'Please select ${int.parse(quantityController.text) + (int.tryParse(freeQuantityController.text) ?? 0)} serial numbers',
-        );
-        return;
-      }
-    }
+    // Check if serial numbers are selected
+    // if(!fromPurchase && selecte)
 
     if (isEditMode) {
-      int itemIndex = itemList.indexOf(editItem!);
-      itemList[itemIndex] = item;
+      int itemIndex = _addedItemList.indexOf(editItem!);
+      _addedItemList[itemIndex] = _currentItem;
     } else {
-      itemList.add(item);
+      _addedItemList.add(_currentItem);
     }
     Get.back();
+  }
+
+  //--------Handle Product Selection---------//
+  void testFunc() {
+    print(selectedProduct.value?.selectedSerialNo);
   }
 
   //Drawer Settings
@@ -199,13 +228,17 @@ class AddItemsController extends GetxController {
   void onInit() async {
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    await getProducts().then((value) => update());
-    super.onInit();
-  }
+    await checkIfEditMode(isEditMode).then((value) => update());
 
-  @override
-  void onReady() async {
-    checkIfEditMode(isEditMode).then((value) => update());
-    super.onReady();
+    await getProductList();
+    //------------------Search Debouncer-------------------//
+    _debounceWorker = debounce(
+      searchKey,
+      (callback) async => await getProductList(query: callback),
+      time: Duration(milliseconds: 300),
+    );
+    //------------------Search Debouncer-------------------//
+
+    super.onInit();
   }
 }

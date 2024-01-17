@@ -13,6 +13,8 @@ class PurchaseItem {
   num wholesalePrice;
   num dealerPrice;
   List<String>? serialNo;
+  List<String>? selectedSerialNo;
+
   List<Variation>? variation;
 
   PurchaseItem({
@@ -28,8 +30,42 @@ class PurchaseItem {
     required this.wholesalePrice,
     required this.dealerPrice,
     required this.serialNo,
+    this.selectedSerialNo,
     this.variation,
   });
+
+  PurchaseItem copyWith({
+    String? productId,
+    String? productName,
+    Unit? unit,
+    int? discountInPercent,
+    double? tax,
+    num? quantity,
+    num? freeQuantity,
+    num? purchasePrice,
+    num? salePrice,
+    num? wholesalePrice,
+    num? dealerPrice,
+    List<String>? serialNo,
+    List<String>? selectedSerialNo,
+    List<Variation>? variation,
+  }) {
+    return PurchaseItem(
+      productId: productId ?? this.productId,
+      productName: productName ?? this.productName,
+      unit: unit ?? this.unit,
+      discountInPercent: discountInPercent ?? this.discountInPercent,
+      tax: tax ?? this.tax,
+      quantity: quantity ?? this.quantity,
+      freeQuantity: freeQuantity ?? this.freeQuantity,
+      purchasePrice: purchasePrice ?? this.purchasePrice,
+      salePrice: salePrice ?? this.salePrice,
+      wholesalePrice: wholesalePrice ?? this.wholesalePrice,
+      dealerPrice: dealerPrice ?? this.dealerPrice,
+      serialNo: serialNo ?? this.serialNo,
+      variation: variation ?? this.variation,
+    );
+  }
 }
 
 class Variation {
