@@ -10,7 +10,7 @@ import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
-import '../../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
@@ -144,7 +144,7 @@ class AddPurchaseController extends GetxController {
         for (var purchase in editPurchaseValue!.purchaseDetails!) {
           //Adding Product to list
           purchaseRepo.items.add(
-            PurchaseItem(
+            TransactionableProduct(
               productId: "${purchase.product?.id ?? 0}",
               productName: purchase.product?.name ?? '',
               quantity: purchase.quantity ?? 0,
@@ -272,7 +272,8 @@ class AddPurchaseController extends GetxController {
 
   //-----------Selected Option-------------//
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
-  RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
+  RxList<TransactionableProduct> selectedProducts =
+      <TransactionableProduct>[].obs;
   Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
   Rx<Warehouse?> selectedWarehouse = Rx<Warehouse?>(null);
   int? selectedBank;

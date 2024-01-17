@@ -10,7 +10,7 @@ import 'package:path/path.dart' as path;
 
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import 'add_purchase_model.dart';
+import '../products/transactionable_product_model.dart';
 import 'purchase_list_model.dart';
 
 class _PurchaseRepository {
@@ -18,10 +18,10 @@ class _PurchaseRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  List<PurchaseItem> items = <PurchaseItem>[];
+  List<TransactionableProduct> items = <TransactionableProduct>[];
   PurchaseListModel? purchaseList;
 
- var purchaseLists = <PurchaseData>[].obs;
+  var purchaseLists = <PurchaseData>[].obs;
 
   //Handle converting image to base64 string
   Future<String> _imageToBase64(File image) async {
@@ -56,7 +56,7 @@ class _PurchaseRepository {
     int? warehouseID,
     required String purchaseDate,
     String? dueDate,
-    required List<PurchaseItem> items,
+    required List<TransactionableProduct> items,
     required num totalAmount,
     num? discountAmount,
     num? discountInPercent,
@@ -153,7 +153,7 @@ class _PurchaseRepository {
     int? warehouseID,
     required String purchaseDate,
     String? dueDate,
-    required List<PurchaseItem> items,
+    required List<TransactionableProduct> items,
     required num totalAmount,
     num? discountAmount,
     num? discountInPercent,

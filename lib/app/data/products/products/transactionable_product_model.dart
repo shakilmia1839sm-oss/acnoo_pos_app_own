@@ -1,6 +1,6 @@
-import '../products/products_model.dart';
+import 'products_model.dart';
 
-class PurchaseItem {
+class TransactionableProduct {
   String productId;
   String productName;
   Unit? unit;
@@ -17,7 +17,7 @@ class PurchaseItem {
 
   List<Variation>? variation;
 
-  PurchaseItem({
+  TransactionableProduct({
     required this.productId,
     required this.productName,
     this.unit,
@@ -34,7 +34,7 @@ class PurchaseItem {
     this.variation,
   });
 
-  PurchaseItem copyWith({
+  TransactionableProduct copyWith({
     String? productId,
     String? productName,
     Unit? unit,
@@ -50,7 +50,7 @@ class PurchaseItem {
     List<String>? selectedSerialNo,
     List<Variation>? variation,
   }) {
-    return PurchaseItem(
+    return TransactionableProduct(
       productId: productId ?? this.productId,
       productName: productName ?? this.productName,
       unit: unit ?? this.unit,
@@ -63,6 +63,7 @@ class PurchaseItem {
       wholesalePrice: wholesalePrice ?? this.wholesalePrice,
       dealerPrice: dealerPrice ?? this.dealerPrice,
       serialNo: serialNo ?? this.serialNo,
+      selectedSerialNo: selectedSerialNo ?? this.selectedSerialNo,
       variation: variation ?? this.variation,
     );
   }

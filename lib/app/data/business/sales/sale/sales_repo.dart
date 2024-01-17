@@ -8,7 +8,7 @@ import 'package:dio/dio.dart' as dio;
 
 import '../../../../../services/api_services/api_const.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
-import '../../../products/purchase/add_purchase_model.dart';
+import '../../../products/products/transactionable_product_model.dart';
 import '../installment_days/days_model.dart' as daysModel;
 import 'sales_list_model.dart';
 
@@ -17,7 +17,7 @@ class _SalesRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  List<PurchaseItem> items = <PurchaseItem>[];
+  List<TransactionableProduct> items = <TransactionableProduct>[];
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
@@ -148,7 +148,7 @@ class _SalesRepository {
     required int userID,
     int? warehouseID,
     required String saleDate,
-    required List<PurchaseItem> items,
+    required List<TransactionableProduct> items,
     required num subtotalAmount,
     num? discountAmount,
     num? discountInPercent,
@@ -279,7 +279,7 @@ class _SalesRepository {
     required int userID,
     int? warehouseID,
     required String saleDate,
-    required List<PurchaseItem> items,
+    required List<TransactionableProduct> items,
     required num subtotalAmount,
     num? discountAmount,
     num? discountInPercent,

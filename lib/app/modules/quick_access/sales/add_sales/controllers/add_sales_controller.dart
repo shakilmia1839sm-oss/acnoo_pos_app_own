@@ -22,7 +22,7 @@ import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/products/products_repo.dart';
-import '../../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
@@ -133,7 +133,7 @@ class AddSalesController extends GetxController {
               .firstWhere((element) => element.id == sale.productId);
           //Adding Product to list
           salesRepo.items.add(
-            PurchaseItem(
+            TransactionableProduct(
               productId: "${sale.product?.id ?? 0}",
               productName: sale.product?.name ?? '',
               quantity: sale.quantity ?? 0,
@@ -369,7 +369,8 @@ class AddSalesController extends GetxController {
 
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
 
-  RxList<PurchaseItem> selectedProducts = <PurchaseItem>[].obs;
+  RxList<TransactionableProduct> selectedProducts =
+      <TransactionableProduct>[].obs;
   int? selectedWarehouse;
   int? selectedPaymentType;
   int? selectedBank;

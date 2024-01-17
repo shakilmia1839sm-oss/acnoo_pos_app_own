@@ -6,7 +6,7 @@ import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
-import '../../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 
@@ -18,14 +18,14 @@ class AddItemsController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
 
   bool isEditMode = false;
-  PurchaseItem? editItem;
+  TransactionableProduct? editItem;
   bool fromPurchase = true;
 
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
       // If in edit mode, try to get the value associated with the key
       editItem = Get.arguments?["item"];
-      if (editItem != null && editItem is PurchaseItem) {
+      if (editItem != null && editItem is TransactionableProduct) {
         selectedProduct(editItem);
         itemNameController.text = editItem?.productName ?? '';
 
@@ -87,13 +87,14 @@ class AddItemsController extends GetxController {
   //--------Get Product List---------//
 
   //--------Selected Options---------//
-  Rx<PurchaseItem?> selectedProduct = Rx<PurchaseItem?>(null);
+  Rx<TransactionableProduct?> selectedProduct =
+      Rx<TransactionableProduct?>(null);
   String? selectedDiscountType;
   //--------Selected Options---------//
 
   //--------Handle Product Selection---------//
-  PurchaseItem _handleConvertingItem(productsModel.Product product) =>
-      PurchaseItem(
+  TransactionableProduct _handleConvertingItem(productsModel.Product product) =>
+      TransactionableProduct(
         productId: product.id.toString(),
         productName: product.name ?? '',
         quantity: product.quantity ?? 0,
@@ -127,7 +128,7 @@ class AddItemsController extends GetxController {
     selectedProduct(_handleConvertingItem(product));
   }
 
-  void clearIfProductisNull(PurchaseItem? item) {
+  void clearIfProductisNull(TransactionableProduct? item) {
     if (item != null) return;
 
     quantityController.clear();
@@ -140,7 +141,7 @@ class AddItemsController extends GetxController {
     descriptionController.clear();
   }
 
-  void handleAddingProduct(PurchaseItem? selectedItem) {
+  void handleAddingProduct(TransactionableProduct? selectedItem) {
     if (selectedItem == null) {
       showScaffoldToast(
         context: Get.context!,
@@ -169,7 +170,7 @@ class AddItemsController extends GetxController {
     );
 
     // Get the list of items
-    final List<PurchaseItem> _addedItemList =
+    final List<TransactionableProduct> _addedItemList =
         fromPurchase ? purchaseRepo.items : salesRepo.items;
 
     // Check if the item is already added

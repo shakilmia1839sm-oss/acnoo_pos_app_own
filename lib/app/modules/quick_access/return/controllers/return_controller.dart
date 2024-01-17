@@ -9,7 +9,7 @@ import '../../../../data/business/parties/parties_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/products/products/products_repo.dart';
-import '../../../../data/products/purchase/add_purchase_model.dart';
+import '../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/user_info/user_info_repo.dart';
 import '../../../../shared_controller/image_picker_controller.dart';
@@ -81,8 +81,8 @@ class ReturnController extends GetxController {
         .toList();
   }
 
-  RxList<PurchaseItem> addedItems = <PurchaseItem>[].obs;
-  List<PurchaseItem> refItems = <PurchaseItem>[];
+  RxList<TransactionableProduct> addedItems = <TransactionableProduct>[].obs;
+  List<TransactionableProduct> refItems = <TransactionableProduct>[];
 
   int calculateTotalQty() {
     int currQTY = addedItems.fold(
@@ -117,7 +117,7 @@ class ReturnController extends GetxController {
             .firstWhere((element) => element.id == _item.productId);
         //Adding Product to list
         addedItems.add(
-          PurchaseItem(
+          TransactionableProduct(
             productId: "${_item.product?.id ?? 0}",
             productName: _item.product?.name ?? '',
             quantity: 0, //"${_item.quantity}",
@@ -134,7 +134,7 @@ class ReturnController extends GetxController {
           ),
         );
         refItems.add(
-          PurchaseItem(
+          TransactionableProduct(
             productId: "${_item.product?.id ?? 0}",
             productName: _item.product?.name ?? '',
             quantity: _item.quantity ?? 0,
