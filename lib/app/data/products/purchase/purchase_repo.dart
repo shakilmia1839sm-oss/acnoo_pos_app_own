@@ -93,7 +93,7 @@ class _PurchaseRepository {
         "sale_price": item.salePrice,
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
-        "serial_no": item.serialNo ?? [],
+        "serial_no": item.selectedSerialNo ?? [],
         "variation": item.variation ?? [],
       };
     });
@@ -188,7 +188,7 @@ class _PurchaseRepository {
         "sale_price": item.salePrice,
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
-        "serial_no": item.serialNo ?? [],
+        "serial_no": item.selectedSerialNo ?? [],
         "variation": item.variation ?? [],
       };
     });

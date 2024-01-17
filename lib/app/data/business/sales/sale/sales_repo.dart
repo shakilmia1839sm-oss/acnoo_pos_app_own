@@ -194,7 +194,7 @@ class _SalesRepository {
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
         "total_price": "$_totalPrice",
-        "serial_no": item.serialNo ?? [],
+        "serial_no": item.selectedSerialNo ?? [],
         "variation": item.variation ?? [],
       };
     });
@@ -324,7 +324,7 @@ class _SalesRepository {
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
         "total_price": "$_totalPrice",
-        "serial_no": item.serialNo ?? [],
+        "serial_no": item.selectedSerialNo ?? [],
         "variation": item.variation ?? [],
       };
     });
