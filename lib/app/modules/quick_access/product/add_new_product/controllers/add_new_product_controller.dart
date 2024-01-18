@@ -322,7 +322,7 @@ class AddNewProductController extends GetxController
       "Manufacturing Date": false.obs,
     },
     'Items Variation': {
-      "Variation": true.obs,
+      // "Variation": true.obs,
       "Size": true.obs,
       "Color": true.obs,
       "Weight": true.obs,
