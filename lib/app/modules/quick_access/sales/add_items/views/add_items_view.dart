@@ -744,18 +744,28 @@ class AddItemsView extends StatelessWidget {
     } else {
       var _slResult = await showDialog(
         context: context,
-        builder: (popupContext) => ProductSerialNoPopup(
-          fromPurchase: controller.fromPurchase,
-          isEditMode: controller.isEditMode,
-          productName: controller.itemNameController.text,
-          productSerialNo: controller.selectedProduct.value?.serialNo ?? [],
-          selectedSL: controller.selectedProduct.value?.selectedSerialNo,
-          onSave: (updatedSL) {
-            controller.selectedProduct.value?.selectedSerialNo = updatedSL;
-
-            controller.update();
-          },
-        ),
+        builder: (popupContext) => controller.fromPurchase
+            ? PurchaseProductSerialNoPopup(
+                productName: controller.itemNameController.text,
+                previousSerialNumbers:
+                    controller.selectedProduct.value?.serialNo ?? [],
+                newlyAddedSerials:
+                    controller.selectedProduct.value?.selectedSerialNo ?? [],
+                onSave: (updatedSL) {
+                  controller.selectedProduct.value?.selectedSerialNo =
+                      updatedSL;
+                },
+              )
+            : SaleProductSerialNoPopup(
+                productName: controller.itemNameController.text,
+                availableSerials: controller.availableSerial,
+                selectedSerials: controller.selectedSerial,
+                isEditMode: controller.isEditMode,
+                onSave: (updatedSL) {
+                  controller.selectedSerial(updatedSL);
+                  controller.update();
+                },
+              ),
       );
 
       if (_slResult != null && _slResult is int) {

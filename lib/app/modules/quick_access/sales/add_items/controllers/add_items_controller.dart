@@ -23,10 +23,20 @@ class AddItemsController extends GetxController {
 
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
+      availableSerial.clear();
+      selectedSerial.clear();
       // If in edit mode, try to get the value associated with the key
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
-        selectedProduct(editItem);
+        selectedProduct(
+          fromPurchase
+              ? editItem?.copyWith(selectedSerialNo: editItem?.serialNo)
+              : editItem,
+        );
+
+        availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
+        selectedSerial.addAll(selectedProduct.value?.selectedSerialNo ?? []);
+
         itemNameController.text = editItem?.productName ?? '';
 
         quantityController.text = editItem?.quantity.addCommaSeparator ?? "";
@@ -89,6 +99,8 @@ class AddItemsController extends GetxController {
   //--------Selected Options---------//
   Rx<TransactionableProduct?> selectedProduct =
       Rx<TransactionableProduct?>(null);
+  RxList<String> availableSerial = RxList(<String>[]);
+  RxList<String> selectedSerial = RxList(<String>[]);
   String? selectedDiscountType;
   //--------Selected Options---------//
 
@@ -109,7 +121,8 @@ class AddItemsController extends GetxController {
 
   void handleItemChanging(productsModel.Product? product) {
     if (product == null) return;
-
+    availableSerial.clear();
+    selectedSerial.clear();
     quantityController.clear();
     freeQuantityController.clear();
 
@@ -125,10 +138,14 @@ class AddItemsController extends GetxController {
         "${product.discount?.addCommaSeparator ?? ""}";
     selectedDiscountType = product.discountType ?? 'Percentage';
 
+    availableSerial.addAll(product.serialNo ?? []);
+
     selectedProduct(_handleConvertingItem(product));
   }
 
   void clearIfProductisNull(TransactionableProduct? item) {
+    availableSerial.clear();
+    selectedSerial.clear();
     if (item != null) return;
 
     quantityController.clear();
@@ -162,6 +179,7 @@ class AddItemsController extends GetxController {
           num.tryParse(wholesalePriceController.text.removeComma) ?? 0,
       dealerPrice: num.tryParse(dealerPriceController.text.removeComma) ?? 0,
       unit: selectedItem.unit,
+      selectedSerialNo: selectedSerial,
       discountInPercent: int.parse(
         discountSalesPriceController.text.isEmpty
             ? "0"
