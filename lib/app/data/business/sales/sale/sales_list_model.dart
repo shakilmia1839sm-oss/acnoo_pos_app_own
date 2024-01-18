@@ -515,24 +515,25 @@ class SaleDetails {
   String? deletedAt;
   Product? product;
 
-  SaleDetails(
-      {this.id,
-      this.saleId,
-      this.productId,
-      this.serialNo,
-      this.quantity,
-      this.freeQuantity,
-      this.purchasePrice,
-      this.salePrice,
-      this.discount,
-      this.discountType,
-      this.totalPrice,
-      this.lossProfit,
-      this.variation,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.product});
+  SaleDetails({
+    this.id,
+    this.saleId,
+    this.productId,
+    this.serialNo,
+    this.quantity,
+    this.freeQuantity,
+    this.purchasePrice,
+    this.salePrice,
+    this.discount,
+    this.discountType,
+    this.totalPrice,
+    this.lossProfit,
+    this.variation,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.product,
+  });
 
   SaleDetails.fromJson(Map<String, dynamic> json) {
     if (json["id"] is num) {
@@ -621,15 +622,25 @@ class SaleDetails {
 class Product {
   int? id;
   String? name;
+  int? quantity;
+  List<String>? serialNo;
 
-  Product({this.id, this.name});
+  Product({this.id, this.name, this.quantity, this.serialNo});
 
   Product.fromJson(Map<String, dynamic> json) {
-    if (json["id"] is num) {
+    if (json["id"] is int) {
       id = json["id"];
     }
     if (json["name"] is String) {
       name = json["name"];
+    }
+    if (json["quantity"] is int) {
+      quantity = json["quantity"];
+    }
+    if (json["serial_no"] is List?) {
+      serialNo = json["serial_no"] == null
+          ? null
+          : List<String>.from(json["serial_no"]);
     }
   }
 
@@ -637,6 +648,10 @@ class Product {
     final Map<String, dynamic> _data = <String, dynamic>{};
     _data["id"] = id;
     _data["name"] = name;
+    _data["quantity"] = quantity;
+    if (serialNo != null) {
+      _data["serial_no"] = serialNo;
+    }
     return _data;
   }
 }
