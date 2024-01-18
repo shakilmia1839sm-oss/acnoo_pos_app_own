@@ -273,7 +273,9 @@ class Product {
             : Warehouse.fromJson(json["warehouse"]),
         productStocks: json["product_stocks"] == null
             ? []
-            : List<ProductStocks>.from(json["product_stocks"]!.map((x) => x)),
+            : (json["product_stocks"] as List)
+                .map((x) => ProductStocks.fromJson(x))
+                .toList(),
       );
 
   Map<String, dynamic> toJson() => {
