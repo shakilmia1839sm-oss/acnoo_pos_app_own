@@ -54,9 +54,12 @@ class ReturnController extends GetxController {
             element.id == (saleInvoice?.partyId ?? purchaseInvoice?.partyId),
       ),
     );
-
-    paidAmount = saleInvoice?.paidAmount ?? purchaseInvoice?.paidAmount ?? 0;
-    dueBalance = saleInvoice?.dueAmount ?? purchaseInvoice?.dueAmount ?? 0;
+    invoiceTotalAmount =
+        saleInvoice?.grandTotal ?? purchaseInvoice?.grandTotal ?? 0;
+    invoicePaidAmount =
+        saleInvoice?.paidAmount ?? purchaseInvoice?.paidAmount ?? 0;
+    invoiceDueAmount =
+        saleInvoice?.dueAmount ?? purchaseInvoice?.dueAmount ?? 0;
   }
 
   //--------Form Controller---------//
@@ -83,6 +86,7 @@ class ReturnController extends GetxController {
 
   RxList<TransactionableProduct> addedItems = <TransactionableProduct>[].obs;
   List<TransactionableProduct> refItems = <TransactionableProduct>[];
+  List<TransactionableProduct> returnItems = <TransactionableProduct>[];
 
   int calculateTotalQty() {
     int currQTY = addedItems.fold(
@@ -154,8 +158,14 @@ class ReturnController extends GetxController {
     }
   }
 
-  num paidAmount = 0;
-  num dueBalance = 0;
+  bool makeReturnItems(List<TransactionableProduct> addedItemList) {
+    returnItems = addedItemList.where((item) => item.quantity > 0).toList();
+    return returnItems.isEmpty;
+  }
+
+  num invoicePaidAmount = 0;
+  num invoiceDueAmount = 0;
+  num invoiceTotalAmount = 0;
   num calculateDueAmount() {
     return 0;
   }

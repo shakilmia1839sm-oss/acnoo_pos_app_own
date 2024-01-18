@@ -1,8 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/theme/add_serial_no.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -10,9 +8,10 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../core/helpers/number_formatter.dart';
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/theme/add_serial_no.dart';
 import '../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/return_controller.dart';
 
@@ -53,47 +52,16 @@ class ReturnView extends StatelessWidget {
                     child: TextButton(
                       onPressed: () {
                         if (controller.formKey.currentState!.validate()) {
-                          controller.handleReturning();
+                          if (controller
+                              .makeReturnItems(controller.addedItems)) {
+                            showScaffoldToast(
+                              context: context,
+                              message: 'Please select return item quantity',
+                            );
+                            return;
+                          }
 
-                          // if (controller.isEditMode) {
-                          //   controller.handleEditingSales(
-                          //     loadingWidget: Center(
-                          //       child: LoadingAnimationWidget.inkDrop(
-                          //         color: AcnooAppColors.kPrimary,
-                          //         size: 50,
-                          //       ),
-                          //     ),
-                          //     statusWidget: StatusDialog(
-                          //       message: 'Sales Updated Successfully',
-                          //       actions: [
-                          //         TextButton(
-                          //           onPressed: () => Get.close(2),
-                          //           style: AcnooButtonStyle.kPrimaryTextButton,
-                          //           child: Text('Go Back'),
-                          //         ),
-                          //       ],
-                          //     ),
-                          //   );
-                          // } else {
-                          //   controller.handleAddingSales(
-                          //     loadingWidget: Center(
-                          //       child: LoadingAnimationWidget.inkDrop(
-                          //         color: AcnooAppColors.kPrimary,
-                          //         size: 50,
-                          //       ),
-                          //     ),
-                          //     statusWidget: StatusDialog(
-                          //       message: 'Sales Added Successfully',
-                          //       actions: [
-                          //         TextButton(
-                          //           onPressed: () => Get.close(2),
-                          //           style: AcnooButtonStyle.kPrimaryTextButton,
-                          //           child: Text('Go Back'),
-                          //         ),
-                          //       ],
-                          //     ),
-                          //   );
-                          // }
+                          controller.handleReturning();
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
@@ -177,7 +145,7 @@ class ReturnView extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '\$${controller.selectedParty.value?.balance?.abs() ?? 0}',
+                              '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 color: switch (controller.selectedParty.value
                                     ?.balanceInfo?.openingBalanceType) {
@@ -369,7 +337,7 @@ class ReturnView extends StatelessWidget {
                                     children: [
                                       TextSpan(
                                         text:
-                                            '\$${controller.calculcateSubtotal().toStringAsFixed(2)}',
+                                            '\$${controller.calculcateSubtotal().addCommaSeparator}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           color: AcnooAppColors.k02,
@@ -399,106 +367,83 @@ class ReturnView extends StatelessWidget {
                           ),
                           child: Column(
                             children: [
-                              //Paid Amount
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    'Paid Amount',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      // fontSize: 16.spMax,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 178.w,
-                                    child: InputDecorator(
-                                      decoration: AcnooInputDecoration
-                                          .kUnstyledTextField,
-                                      child: Text(
-                                        '\$${controller.paidAmount.toStringAsFixed(2)}',
-                                        textAlign: TextAlign.end,
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                              const Gap(16),
-
-                              //Returned Amount
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Row(
-                                    children: [
-                                      ObxValue(
-                                          (isReceived) => SizedBox(
-                                                width: 16,
-                                                height: 16,
-                                                child: Checkbox(
-                                                  value: isReceived.value,
-                                                  onChanged: isReceived,
-                                                  visualDensity: VisualDensity(
-                                                      horizontal: -4,
-                                                      vertical: -4),
-                                                ),
-                                              ),
-                                          false.obs),
-                                      const Gap(6),
-                                      Text(
-                                        'Returned',
-                                        style: AcnooTextStyle.kSubtitleText,
-                                      )
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    width: 178.w,
-                                    child: TextFormField(
+                                  Flexible(
+                                    child: Text(
+                                      'Invoice Total',
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
                                         fontWeight: FontWeight.w500,
                                       ),
-                                      textAlign: TextAlign.end,
-                                      decoration: AcnooInputDecoration
-                                          .kUnstyledTextField
-                                          .copyWith(hintText: '\$0'),
-                                      keyboardType: TextInputType.number,
-                                      inputFormatters: <TextInputFormatter>[
-                                        AcnooInputNumberFormatter
-                                            .commaSeparator,
-                                      ],
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: Text(
+                                      controller
+                                          .invoiceTotalAmount.addCommaSeparator,
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
                                   )
                                 ],
                               ),
-                              const Gap(16),
-
-                              //Due Balance
+                              const Gap(8),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    'Balance Due',
-                                    style: AcnooTextStyle.kSubtitleText,
+                                  Flexible(
+                                    child: Text(
+                                      'Invoice Due',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                   ),
-                                  Text(
-                                    '\$${controller.dueBalance.toStringAsFixed(2)}',
-                                    textAlign: TextAlign.end,
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontWeight: FontWeight.w500,
+                                  Flexible(
+                                    child: Text(
+                                      controller
+                                          .invoiceDueAmount.addCommaSeparator,
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
                                   )
                                 ],
-                              )
+                              ),
+                              const Gap(8),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      'Invoice Paid',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: Text(
+                                      controller
+                                          .invoicePaidAmount.addCommaSeparator,
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
                             ],
                           ),
                         )
