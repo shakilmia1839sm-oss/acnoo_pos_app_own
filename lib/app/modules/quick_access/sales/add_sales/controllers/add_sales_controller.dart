@@ -129,8 +129,6 @@ class AddSalesController extends GetxController {
 
         //Retrive Added Items
         for (var sale in editSaleValue!.saleDetails!) {
-          var _d = productRepo.productList
-              .firstWhere((element) => element.id == sale.productId);
           //Adding Product to list
           salesRepo.items.add(
             TransactionableProduct(
@@ -144,9 +142,10 @@ class AddSalesController extends GetxController {
               //TODO:Need to fix this after api update
               wholesalePrice: 0, //"${sale}",
               dealerPrice: 0, //"${sale.dealerPrice}",
-              serialNo: sale.serialNo,
+              serialNo: (sale.product?.serialNo ?? []) + (sale.serialNo ?? []),
+              selectedSerialNo: sale.serialNo,
               discountInPercent: null,
-              unit: _d.unit,
+              unit: null,
             ),
           );
         }
