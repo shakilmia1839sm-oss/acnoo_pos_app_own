@@ -309,7 +309,7 @@ class AddPurchaseController extends GetxController {
     );
 
     num _vatAmount = handleVatAmount(
-      total: _totalAmount,
+      subTotal: _subtotal,
       isPercent: isPercentTax,
     );
 
@@ -406,27 +406,27 @@ class AddPurchaseController extends GetxController {
   //-----Calculate Total Amount-----//
 
   //-----Calculate VAT Amount-----//
-  num handleVatAmount({bool isPercent = false, required num total}) {
+  num handleVatAmount({bool isPercent = false, required num subTotal}) {
     num _totalVatAmount = 0;
     if (isPercent) {
       num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
-      if (total == 0) {
+      if (subTotal == 0) {
         _totalVatAmount = 0;
         vatInCashController.text = _totalVatAmount.toString();
         vatInPercentController.text = _totalVatAmount.toString();
       } else {
-        num _vatInCash = (_percentVAT * total) / 100;
+        num _vatInCash = (_percentVAT * subTotal) / 100;
         vatInCashController.text = _vatInCash.toStringAsFixed(2);
         _totalVatAmount = _vatInCash;
       }
     } else {
       num _cashVAT = num.tryParse(vatInCashController.text) ?? 0;
-      if (total == 0) {
+      if (subTotal == 0) {
         _totalVatAmount = 0;
         vatInCashController.text = _totalVatAmount.toString();
         vatInPercentController.text = _totalVatAmount.toString();
       } else {
-        num _vatInPercent = (_cashVAT / total) * 100;
+        num _vatInPercent = (_cashVAT / subTotal) * 100;
         vatInPercentController.text = _vatInPercent.toStringAsFixed(2);
         _totalVatAmount = _cashVAT;
       }
