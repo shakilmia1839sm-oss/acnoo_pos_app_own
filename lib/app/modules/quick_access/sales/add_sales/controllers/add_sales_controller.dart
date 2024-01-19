@@ -407,7 +407,7 @@ class AddSalesController extends GetxController {
     );
 
     num _vatAmount = handleVatAmount(
-      total: _totalAmount,
+      subTotal: _subtotal,
       isPercent: isPercentTax,
     );
 
@@ -507,35 +507,27 @@ class AddSalesController extends GetxController {
   //-----Calculate Total Amount-----//
 
   //-----Calculate VAT Amount-----//
-  num handleVatAmount({bool isPercent = false, required num total}) {
+  num handleVatAmount({bool isPercent = false, required num subTotal}) {
     num _totalVatAmount = 0;
     if (isPercent) {
       num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
-      if (total == 0) {
+      if (subTotal == 0) {
         _totalVatAmount = 0;
         vatInCashController.text = _totalVatAmount.toString();
         vatInPercentController.text = _totalVatAmount.toString();
       } else {
-        num _vatInCash = (_percentVAT * total) / 100;
+        num _vatInCash = (_percentVAT * subTotal) / 100;
         vatInCashController.text = _vatInCash.toStringAsFixed(2);
         _totalVatAmount = _vatInCash;
       }
     } else {
       num _cashVAT = num.tryParse(vatInCashController.text.removeComma) ?? 0;
-      if (total == 0) {
+      if (subTotal == 0) {
         _totalVatAmount = 0;
         vatInCashController.text = _totalVatAmount.toString();
         vatInPercentController.text = _totalVatAmount.toString();
-      } else if (_cashVAT > total) {
-        _totalVatAmount = 0;
-        vatInCashController.clear();
-        vatInPercentController.clear();
-        showScaffoldToast(
-          context: Get.context!,
-          message: "Enter valid VAT amount",
-        );
       } else {
-        num _vatInPercent = (_cashVAT / total) * 100;
+        num _vatInPercent = (_cashVAT / subTotal) * 100;
         vatInPercentController.text = _vatInPercent.toStringAsFixed(2);
         _totalVatAmount = _cashVAT;
       }

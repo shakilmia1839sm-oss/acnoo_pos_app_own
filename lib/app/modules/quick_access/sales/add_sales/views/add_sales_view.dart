@@ -1043,112 +1043,7 @@ class AddSalesView extends StatelessWidget {
                                               color: AcnooAppColors.kWhite,
                                               child: Column(
                                                 children: [
-                                                  //Discount
-                                                  Visibility(
-                                                    visible: controller
-                                                        .drawerSettings[
-                                                            'Taxes, Discount & Total']![
-                                                            'Discount']!
-                                                        .value,
-                                                    child: Column(
-                                                      children: [
-                                                        Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceBetween,
-                                                          children: [
-                                                            Text(
-                                                              'Discount',
-                                                              style: AcnooTextStyle
-                                                                  .kSubtitleText
-                                                                  .copyWith(
-                                                                      fontSize:
-                                                                          14.spMax),
-                                                            ),
-                                                            Row(
-                                                              children: [
-                                                                //Discount In Percent
-                                                                AcnooDiscountChip(
-                                                                  chipController:
-                                                                      controller
-                                                                          .discountInPercentController,
-                                                                  maxLength: 3,
-                                                                  height: 35,
-                                                                  chipColor:
-                                                                      AcnooAppColors
-                                                                          .k05,
-                                                                  onTap: () =>
-                                                                      AcnooUtils
-                                                                          .clearIfZero(
-                                                                    controller
-                                                                        .discountInPercentController,
-                                                                  ),
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    controller
-                                                                        .handleDiscountAmount(
-                                                                      subtotal:
-                                                                          controller
-                                                                              .subtotalAmount,
-                                                                      isPercent:
-                                                                          true,
-                                                                    );
-
-                                                                    controller
-                                                                        .handleUpdatingValues(
-                                                                      receivedAmount: controller
-                                                                          .receivedAmountController
-                                                                          .text,
-                                                                      isPercentDiscount:
-                                                                          true,
-                                                                    );
-
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                ),
-                                                                RSizedBox(
-                                                                    width: 10),
-
-                                                                //Discount In Cash
-                                                                AcnooDiscountChip(
-                                                                  chipController:
-                                                                      controller
-                                                                          .discountInCashController,
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    controller
-                                                                        .handleDiscountAmount(
-                                                                      subtotal:
-                                                                          controller
-                                                                              .subtotalAmount,
-                                                                    );
-                                                                    controller
-                                                                        .handleUpdatingValues(
-                                                                      receivedAmount: controller
-                                                                          .receivedAmountController
-                                                                          .text,
-                                                                    );
-                                                                    controller
-                                                                        .update();
-                                                                  },
-                                                                  onTap: () => AcnooUtils
-                                                                      .clearIfZero(
-                                                                          controller
-                                                                              .discountInCashController),
-                                                                  height: 35,
-                                                                  chipUnit:
-                                                                      '\$',
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        RSizedBox(height: 12),
-                                                      ],
-                                                    ),
-                                                  ),
-
+                                                  // VAT Amount
                                                   Visibility(
                                                     visible: controller
                                                         .drawerSettings[
@@ -1184,8 +1079,9 @@ class AddSalesView extends StatelessWidget {
                                                                   (value) {
                                                                 controller
                                                                     .handleVatAmount(
-                                                                  total: controller
-                                                                      .totalAmount,
+                                                                  subTotal:
+                                                                      controller
+                                                                          .subtotalAmount,
                                                                   isPercent:
                                                                       true,
                                                                 );
@@ -1223,8 +1119,9 @@ class AddSalesView extends StatelessWidget {
                                                                   (value) {
                                                                 controller
                                                                     .handleVatAmount(
-                                                                  total: controller
-                                                                      .totalAmount,
+                                                                  subTotal:
+                                                                      controller
+                                                                          .subtotalAmount,
                                                                 );
                                                                 controller
                                                                     .handleUpdatingValues(
@@ -1244,8 +1141,110 @@ class AddSalesView extends StatelessWidget {
                                                           ],
                                                         ),
                                                       ],
+                                                    ).marginOnly(bottom: 12),
+                                                  ),
+
+                                                  //Discount
+                                                  Visibility(
+                                                    visible: controller
+                                                        .drawerSettings[
+                                                            'Taxes, Discount & Total']![
+                                                            'Discount']!
+                                                        .value,
+                                                    child: Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          'Discount',
+                                                          style: AcnooTextStyle
+                                                              .kSubtitleText
+                                                              .copyWith(
+                                                                  fontSize:
+                                                                      14.spMax),
+                                                        ),
+                                                        Row(
+                                                          children: [
+                                                            //Discount In Percent
+                                                            AcnooDiscountChip(
+                                                              chipController:
+                                                                  controller
+                                                                      .discountInPercentController,
+                                                              maxLength: 3,
+                                                              height: 35,
+                                                              chipColor:
+                                                                  AcnooAppColors
+                                                                      .k05,
+                                                              onTap: () =>
+                                                                  AcnooUtils
+                                                                      .clearIfZero(
+                                                                controller
+                                                                    .discountInPercentController,
+                                                              ),
+                                                              onChanged:
+                                                                  (value) {
+                                                                controller
+                                                                    .handleDiscountAmount(
+                                                                  subtotal:
+                                                                      controller
+                                                                          .subtotalAmount,
+                                                                  isPercent:
+                                                                      true,
+                                                                );
+
+                                                                controller
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                  isPercentDiscount:
+                                                                      true,
+                                                                );
+
+                                                                controller
+                                                                    .update();
+                                                              },
+                                                            ),
+                                                            RSizedBox(
+                                                                width: 10),
+
+                                                            //Discount In Cash
+                                                            AcnooDiscountChip(
+                                                              chipController:
+                                                                  controller
+                                                                      .discountInCashController,
+                                                              onChanged:
+                                                                  (value) {
+                                                                controller
+                                                                    .handleDiscountAmount(
+                                                                  subtotal:
+                                                                      controller
+                                                                          .subtotalAmount,
+                                                                );
+                                                                controller
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                );
+                                                                controller
+                                                                    .update();
+                                                              },
+                                                              onTap: () => AcnooUtils
+                                                                  .clearIfZero(
+                                                                      controller
+                                                                          .discountInCashController),
+                                                              height: 35,
+                                                              chipUnit: '\$',
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ],
                                                     ),
-                                                  )
+                                                  ),
                                                 ],
                                               ),
                                             ),
