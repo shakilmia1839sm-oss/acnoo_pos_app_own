@@ -291,59 +291,60 @@ class AddItemsView extends StatelessWidget {
                                         'Quantity']!
                                     .value,
                                 child: Expanded(
-                                  child: InkWell(
-                                    onTap: () => _getSerialPopup(
-                                      context,
-                                      controller: controller,
-                                    ),
-                                    child: TextFormField(
-                                      controller: controller.quantityController,
-                                      keyboardType: TextInputType.number,
-                                      enabled: controller.selectedProduct.value
-                                              ?.serialNo?.isEmpty ??
-                                          true,
-                                      decoration: InputDecoration(
-                                        labelText: 'Quantity*',
-                                        hintText: 'Enter quantity',
-                                        suffixIcon: IconButton(
-                                          icon: Icon(FeatherIcons.list),
-                                          onPressed: () => _getSerialPopup(
-                                            context,
-                                            controller: controller,
-                                          ),
+                                  child: TextFormField(
+                                    controller: controller.quantityController,
+                                    keyboardType: TextInputType.number,
+                                    readOnly: controller.selectedProduct.value
+                                            ?.serialNo?.isNotEmpty ??
+                                        true,
+                                    decoration: InputDecoration(
+                                      labelText: 'Quantity*',
+                                      hintText: 'Enter quantity',
+                                      suffixIcon: IconButton(
+                                        icon: Icon(FeatherIcons.list),
+                                        onPressed: () => _getSerialPopup(
+                                          context,
+                                          controller: controller,
                                         ),
                                       ),
-                                      inputFormatters: <TextInputFormatter>[
-                                        FilteringTextInputFormatter.digitsOnly,
-                                        AcnooInputNumberFormatter
-                                            .commaSeparator,
-                                      ],
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return "Please enter quantity";
-                                        }
-                                        int quantity =
-                                            int.parse(value.removeComma);
-
-                                        if (quantity <= 0) {
-                                          return "Quantity cannot be 0";
-                                        }
-
-                                        if (controller.selectedProduct.value !=
-                                                null &&
-                                            !controller.fromPurchase) {
-                                          num productQuantity = controller
-                                              .selectedProduct.value!.quantity;
-                                          if (productQuantity < quantity) {
-                                            return "Invalid quantity";
-                                          }
-                                        }
-
-                                        return null;
-                                      },
-                                      onTap: () => AcnooUtils.clearIfZero(
-                                          controller.quantityController),
                                     ),
+                                    inputFormatters: <TextInputFormatter>[
+                                      FilteringTextInputFormatter.digitsOnly,
+                                      AcnooInputNumberFormatter.commaSeparator,
+                                    ],
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return "Please enter quantity";
+                                      }
+                                      int quantity =
+                                          int.parse(value.removeComma);
+
+                                      if (quantity <= 0) {
+                                        return "Quantity cannot be 0";
+                                      }
+
+                                      if (controller.selectedProduct.value !=
+                                              null &&
+                                          !controller.fromPurchase) {
+                                        num productQuantity = controller
+                                            .selectedProduct.value!.quantity;
+                                        if (productQuantity < quantity) {
+                                          return "Invalid quantity";
+                                        }
+                                      }
+
+                                      return null;
+                                    },
+                                    onTap: () => (controller.selectedProduct
+                                                .value?.serialNo?.isNotEmpty ??
+                                            true)
+                                        ? _getSerialPopup(
+                                            context,
+                                            controller: controller,
+                                          )
+                                        : AcnooUtils.clearIfZero(
+                                            controller.quantityController,
+                                          ),
                                   ),
                                 ),
                               ),

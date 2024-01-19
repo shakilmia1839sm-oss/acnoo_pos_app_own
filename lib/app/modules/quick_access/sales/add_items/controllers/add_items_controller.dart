@@ -196,14 +196,16 @@ class AddItemsController extends GetxController {
       (element) => element.productId == _currentItem.productId,
     );
 
-    final num _totalQTY = _currentItem.quantity + _currentItem.freeQuantity;
+    if (_currentItem.serialNo?.isNotEmpty ?? false) {
+      final num _totalQTY = _currentItem.quantity + _currentItem.freeQuantity;
 
-    if (_totalQTY > (_currentItem.selectedSerialNo ?? []).length) {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'Please select ${_totalQTY} product serial numbers',
-      );
-      return;
+      if (_totalQTY > (_currentItem.selectedSerialNo ?? []).length) {
+        showScaffoldToast(
+          context: Get.context!,
+          message: 'Please select ${_totalQTY} product serial numbers',
+        );
+        return;
+      }
     }
 
     // Return if the item is already added
