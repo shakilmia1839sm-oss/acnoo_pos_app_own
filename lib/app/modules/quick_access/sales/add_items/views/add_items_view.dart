@@ -748,13 +748,12 @@ class AddItemsView extends StatelessWidget {
         builder: (popupContext) => controller.fromPurchase
             ? PurchaseProductSerialNoPopup(
                 productName: controller.itemNameController.text,
-                previousSerialNumbers:
-                    controller.selectedProduct.value?.serialNo ?? [],
-                newlyAddedSerials:
-                    controller.selectedProduct.value?.selectedSerialNo ?? [],
+                previousSerialNumbers: controller.availableSerial,
+                newlyAddedSerials: controller.selectedSerial,
+                isEditMode: controller.isEditMode,
                 onSave: (updatedSL) {
-                  controller.selectedProduct.value?.selectedSerialNo =
-                      updatedSL;
+                  controller.selectedSerial(updatedSL);
+                  controller.update();
                 },
               )
             : SaleProductSerialNoPopup(

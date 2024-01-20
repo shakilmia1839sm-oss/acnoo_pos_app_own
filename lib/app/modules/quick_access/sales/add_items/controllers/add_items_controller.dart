@@ -28,11 +28,7 @@ class AddItemsController extends GetxController {
       // If in edit mode, try to get the value associated with the key
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
-        selectedProduct(
-          fromPurchase
-              ? editItem?.copyWith(selectedSerialNo: editItem?.serialNo)
-              : editItem,
-        );
+        selectedProduct(editItem);
 
         availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
         selectedSerial.addAll(selectedProduct.value?.selectedSerialNo ?? []);
@@ -78,7 +74,7 @@ class AddItemsController extends GetxController {
     try {
       var _data = await productsRepo.searchProductList(
         searchQuery: query,
-        perPage: 25,
+        perPage: 250,
       );
 
       if (_data == null) {
@@ -136,7 +132,7 @@ class AddItemsController extends GetxController {
         "${product.wholesalePrice?.addCommaSeparator ?? ""}";
     discountSalesPriceController.text =
         "${product.discount?.addCommaSeparator ?? ""}";
-    selectedDiscountType = product.discountType ?? 'Percentage';
+    selectedDiscountType = product.discountType?.trim() ?? 'Percentage';
 
     availableSerial.addAll(product.serialNo ?? []);
 
