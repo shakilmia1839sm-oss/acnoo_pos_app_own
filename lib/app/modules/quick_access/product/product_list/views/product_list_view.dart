@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../data/products/products/products_model.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
-import '../../../../../widgets/constants.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/product_card.dart';
 
@@ -49,10 +48,6 @@ class ProductListView extends StatelessWidget {
               onPressed: () async => await Get.toNamed(
                 '/add-new-product',
                 arguments: {"isEditMode": false},
-              )?.then(
-                (value) => value == null
-                    ? null
-                    : controller.pagingController.refresh(),
               ),
               style: AcnooButtonStyle.kPrimaryTextButton,
               child: Text('Add New Product'),
@@ -69,42 +64,59 @@ class ProductListView extends StatelessWidget {
                   ),
                 ),
                 builder: (context) => AcnooFilterBottomSheet(
-                  filters: [],
-                  onChanged: (value) {},
+                  filters: [
+                    AcnooCustomFilters(
+                      title: 'Category',
+                      filterItems: [
+                        DropdownMenuItem(child: Text('All'), value: -1),
+                        ...controller.categoryRepo.categories.map(
+                          (category) => DropdownMenuItem(
+                              child: Text(category.name), value: category.id),
+                        )
+                      ],
+                    )
+                  ],
+                  selectedValues: {
+                    "Category": controller.selectedCategoryFilter.value
+                  },
+                  onChanged: (value) {
+                    controller.selectedCategoryFilter(value?["Category"]);
+                  },
                 ),
               ),
-              onChanged: (value) {
-                controller.searchController.text = value;
-                controller.pagingController.refresh();
-              },
+              onChanged: (value) => controller.handleSearch(query: value),
             ).marginSymmetric(horizontal: 20, vertical: 16),
-            child: RefreshIndicator.adaptive(
-              onRefresh: () =>
-                  Future.sync(() => controller.pagingController.refresh()),
-              child: PagedListView(
-                pagingController: controller.pagingController,
-                // padding: EdgeInsets.only(bottom: 80),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                builderDelegate: PagedChildBuilderDelegate<Product>(
-                  itemBuilder: (context, product, index) => ProductCard(
-                    productName: product.name ?? '',
-                    articleCode: product.skuCode,
-                    freeQty: product.freeQuantity ?? 0,
-                    purchasePrice: product.purchasePrice ?? 0,
-                    salesPrice: product.salePrice ?? 0,
-                    stockQty: product.quantity ?? 0,
-                    lowStockQty: product.lowQuantity,
+            child: controller.isLoading.value
+                ? Center(child: CircularProgressIndicator())
+                : ObxValue(
+                    (productList) => productList.isEmpty
+                        ? AcnooEmptyScreen(
+                            yourMsg: 'No Product Found',
+                          )
+                        : ListView.builder(
+                            itemCount: productList.length,
+                            itemBuilder: (context, index) {
+                              final _product = productList[index];
 
-                    // Action
-                    onTap: () async => await Get.toNamed(
-                      '/product-details',
-                      arguments: {"product": product},
-                    )?.then((value) => controller.update()),
-                  ).marginSymmetric(vertical: 6),
-                ),
-              ),
-            ),
+                              return ProductCard(
+                                productName: _product.name ?? '',
+                                articleCode: _product.skuCode,
+                                freeQty: _product.freeQuantity ?? 0,
+                                purchasePrice: _product.purchasePrice ?? 0,
+                                salesPrice: _product.salePrice ?? 0,
+                                stockQty: _product.quantity ?? 0,
+                                lowStockQty: _product.lowQuantity,
+
+                                // Action
+                                onTap: () async => await Get.toNamed(
+                                  '/product-details',
+                                  arguments: {"product": _product},
+                                )?.then((value) => controller.update()),
+                              ).marginSymmetric(vertical: 6);
+                            },
+                          ),
+                    controller.productList,
+                  ),
           ),
         ),
       ),
