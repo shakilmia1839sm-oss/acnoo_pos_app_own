@@ -74,16 +74,16 @@ class AddNewProductController extends GetxController
     isComplete ? isLoading(false) : isLoading(true);
     update();
 
-    await brandModelRepo.getProductBrandModelList() &&
-        await brandRepo.getBrandList() &&
-        await unitRepo.getUnitList() &&
-        await warehouseRepo.getWarehouseList() &&
-        await updateColorList() &&
-        await productWeightRepo.getWeightList() &&
-        await productSizeRepo.getSizeList() &&
-        await productTypeRepo.getTypeList() &&
-        await productSizeRepo.getSizeList() &&
-        await productWarrantyRepo.getWarrantyList();
+    await brandModelRepo.getProductBrandModelList();
+    await brandRepo.getBrandList();
+    await unitRepo.getUnitList();
+    await warehouseRepo.getWarehouseList();
+    await updateColorList();
+    await productWeightRepo.getWeightList();
+    await productSizeRepo.getSizeList();
+    await productTypeRepo.getTypeList();
+    await productSizeRepo.getSizeList();
+    await productWarrantyRepo.getWarrantyList();
     update();
   }
   //----------API Data Providers---------//
