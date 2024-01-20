@@ -101,11 +101,7 @@ class ProductListController extends GetxController
 
   @override
   void onInit() async {
-    await getProductData().then((_) {
-      handleSearch();
-      update();
-    });
-
+    await getProductData().then((_) => handleSearch()).then((_) => update());
     super.onInit();
   }
 }

@@ -44,9 +44,7 @@ class _ProductRepository {
     bool loadingComplete = true;
     if (productList.isEmpty) {
       loadingComplete = false;
-      await _fetchProducts(
-        perPage: 2500.toString(),
-      ).then(
+      await _fetchProducts().then(
         (value) => productList = value?.data?.products?.data ?? [],
       );
       loadingComplete = true;
@@ -80,7 +78,7 @@ class _ProductRepository {
     Map<String, dynamic> queryParam = {
       "search": searchQuery,
       "page": nextPage,
-      "per_page": perPage,
+      "per_page": 2500.toString(), //perPage,
     };
 
     Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.productList).replace(
