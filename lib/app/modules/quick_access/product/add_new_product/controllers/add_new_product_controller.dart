@@ -14,6 +14,7 @@ import '../../../../../data/products/colors/colors_model.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_model.dart'
     as brandModel;
+import '../../product_list/controllers/product_list_controller.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
@@ -403,9 +404,10 @@ class AddNewProductController extends GetxController
                 message: result['message']!['message'],
               );
             } else {
-              await productRepo
-                  .updateProductList()
-                  .then((value) => Get.back(closeOverlays: true, result: true));
+              await productRepo.updateProductList().then(
+                    (value) => _updateDependency(),
+                  );
+              Get.back(closeOverlays: true, result: true);
             }
           }
         },
@@ -465,12 +467,13 @@ class AddNewProductController extends GetxController
                     result['message']?['message'] ?? 'Unknown Error Occured',
               );
             } else {
-              await productRepo.updateProductList();
+              await productRepo.updateProductList().then(
+                    (value) => _updateDependency(),
+                  );
               var _decodedData = result['message']?['data'];
 
               productsModel.Product? _product =
                   productsModel.Product.fromJson(_decodedData);
-              print(_product.toJson());
               Get.back(closeOverlays: true, result: _product);
             }
           }
@@ -478,6 +481,25 @@ class AddNewProductController extends GetxController
         loadingWidget: loadingWidget,
       );
   //-------------Edit Product Function--------------//
+
+  //-------Update Dependency--------//
+  ProductListController? _productListController;
+  void _findDepency() {
+    if (Get.isRegistered<ProductListController>()) {
+      _productListController = Get.find<ProductListController>();
+    } else {
+      _productListController =
+          Get.put<ProductListController>(ProductListController());
+    }
+  }
+
+  void _updateDependency() {
+    _findDepency();
+    if (_productListController != null) {
+      _productListController!.handleSearch();
+    }
+  }
+  //-------Update Dependency--------//
 
   @override
   void onInit() async {
