@@ -53,7 +53,7 @@ class ProductCategory {
   DateTime createdAt;
   DateTime updatedAt;
   int laravelThroughKey;
-  List<dynamic> products;
+  // List<dynamic> products;
 
   ProductCategory({
     required this.id,
@@ -63,7 +63,7 @@ class ProductCategory {
     required this.createdAt,
     required this.updatedAt,
     required this.laravelThroughKey,
-    required this.products,
+    // required this.products,
   });
 
   factory ProductCategory.fromJson(Map<String, dynamic> json) =>
@@ -75,7 +75,7 @@ class ProductCategory {
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
         laravelThroughKey: json["laravel_through_key"],
-        products: List<dynamic>.from(json["products"].map((x) => x)),
+        // products: List<dynamic>.from(json["products"].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
@@ -86,6 +86,6 @@ class ProductCategory {
         "created_at": createdAt.toIso8601String(),
         "updated_at": updatedAt.toIso8601String(),
         "laravel_through_key": laravelThroughKey,
-        "products": List<dynamic>.from(products.map((x) => x)),
+        // "products": List<dynamic>.from(products.map((x) => x)),
       };
 }
