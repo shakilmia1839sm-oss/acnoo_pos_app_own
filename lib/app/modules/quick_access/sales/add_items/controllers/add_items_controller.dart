@@ -66,30 +66,6 @@ class AddItemsController extends GetxController {
 
   //--------Get Product List---------//
   RxList<productsModel.Product> productList = RxList<productsModel.Product>([]);
-
-  // ignore: unused_field
-  late final Worker _debounceWorker;
-  Rx<String?> searchKey = Rx<String?>(null);
-  Future<void> getProductList({String? query}) async {
-    try {
-      var _data = await productsRepo.searchProductList(
-        searchQuery: query,
-        perPage: 250,
-      );
-
-      if (_data == null) {
-        productList([]);
-        return;
-      }
-
-      var _dataList = _data["data"] as productsModel.ProductsModel?;
-
-      productList(_dataList?.data?.products?.data ?? <productsModel.Product>[]);
-    } catch (error) {
-      print('Error fetching product list: $error');
-      productList([]);
-    }
-  }
   //--------Get Product List---------//
 
   //--------Selected Options---------//
@@ -230,6 +206,26 @@ class AddItemsController extends GetxController {
 
   //--------Handle Product Selection---------//
 
+  List<productsModel.Product> handleSearch({required String query}) {
+    String _trimmedQuery = query.trim().toLowerCase();
+
+    var _foundList = productsRepo.productList.where((element) {
+      var _foundProduct = (element.name
+                  ?.trim()
+                  .toLowerCase()
+                  .contains(_trimmedQuery) ??
+              false) ||
+          (element.skuCode?.trim().toLowerCase().contains(_trimmedQuery) ??
+              false) ||
+          (element.pModel?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
+              false);
+
+      return _foundProduct;
+    }).toList();
+
+    return _foundList;
+  }
+
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Items Section': {
@@ -252,16 +248,8 @@ class AddItemsController extends GetxController {
   void onInit() async {
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
     isEditMode = Get.arguments['isEditMode'] ?? false;
+    productList(productsRepo.productList);
     await checkIfEditMode(isEditMode).then((value) => update());
-
-    await getProductList();
-    //------------------Search Debouncer-------------------//
-    _debounceWorker = debounce(
-      searchKey,
-      (callback) async => await getProductList(query: callback),
-      time: Duration(milliseconds: 300),
-    );
-    //------------------Search Debouncer-------------------//
 
     super.onInit();
   }

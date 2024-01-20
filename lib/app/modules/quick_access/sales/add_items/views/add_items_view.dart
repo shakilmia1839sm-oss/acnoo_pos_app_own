@@ -105,7 +105,7 @@ class AddItemsView extends StatelessWidget {
                           ),
                           inputType: TextInputType.name,
                           itemHeight: kToolbarHeight,
-                          offset: Offset(0, kToolbarHeight),
+                          offset: Offset(0, kToolbarHeight - 8),
                           suggestions: [
                             // First Item
                             AcnooDropdownSearchItem.firstItem<
@@ -181,6 +181,7 @@ class AddItemsView extends StatelessWidget {
                               },
                             )
                           ],
+                          maxSuggestionsInViewPort: 4,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return "Please select a product first";
@@ -199,75 +200,69 @@ class AddItemsView extends StatelessWidget {
                             controller.clearIfProductisNull(
                               controller.selectedProduct.value,
                             );
-                            controller.searchKey(query);
+                            final _filteredList =
+                                controller.handleSearch(query: query);
 
-                            return List.generate(
-                              controller.productList.length,
-                              (index) {
-                                final sProduct = controller.productList[index];
-                                return AcnooDropdownSearchItem.otherItems<
-                                    productsModel.Product>(
-                                  searchKey: sProduct.name ?? '',
-                                  leadingTitle: Text(
-                                    sProduct.name ?? '',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                            return List.generate(_filteredList.length, (index) {
+                              final _sProduct = _filteredList[index];
+                              return AcnooDropdownSearchItem.otherItems<
+                                  productsModel.Product>(
+                                searchKey: _sProduct.name ?? '',
+                                item: _sProduct,
+                                leadingTitle: Text(
+                                  _sProduct.name ?? '',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
                                   ),
-                                  leadingSubtitle: Text(
-                                    'Purchase: \$${sProduct.purchasePrice}',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 13,
-                                      color: AcnooAppColors.k03,
-                                    ),
+                                ),
+                                leadingSubtitle: Text(
+                                  'Purchase: \$${_sProduct.purchasePrice}',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 13,
+                                    color: AcnooAppColors.k03,
                                   ),
-                                  tralingTitle: Text(
-                                    "Sale: \$${sProduct.salePrice}",
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 13,
-                                      color: AcnooAppColors.k03,
-                                    ),
+                                ),
+                                tralingTitle: Text(
+                                  "Sale: \$${_sProduct.salePrice}",
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 13,
+                                    color: AcnooAppColors.k03,
                                   ),
-                                  tralingSubtitle: Text.rich(
-                                    TextSpan(
-                                      text: 'Stock: ',
-                                      children: [
-                                        TextSpan(
-                                          text: '${sProduct.quantity}',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontSize: 13,
-                                            color: (sProduct.quantity ?? 0) <=
-                                                    (sProduct.lowQuantity ?? 0)
-                                                ? AcnooAppColors.k05
-                                                : AcnooAppColors.k09,
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w500,
-                                      color: AcnooAppColors.k03,
-                                    ),
+                                ),
+                                tralingSubtitle: Text.rich(
+                                  TextSpan(
+                                    text: 'Stock: ',
+                                    children: [
+                                      TextSpan(
+                                        text: '${_sProduct.quantity}',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 13,
+                                          color: (_sProduct.quantity ?? 0) <=
+                                                  (_sProduct.lowQuantity ?? 0)
+                                              ? AcnooAppColors.k05
+                                              : AcnooAppColors.k09,
+                                        ),
+                                      )
+                                    ],
                                   ),
-                                );
-                              },
-                            );
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ),
+                              );
+                            });
                           },
                           onSuggestionTap: (selected) {
                             FocusScope.of(context).unfocus();
                             controller.handleItemChanging(selected.item);
-                            controller.getProductList();
                           },
                         ),
                         controller.productList,
-                      ).marginOnly(bottom: 16),
+                      ).marginOnly(bottom: 20),
                     ),
 
                     //Quantity & Free Qty
