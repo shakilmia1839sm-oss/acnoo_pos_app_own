@@ -87,7 +87,7 @@ class OnboardView extends StatelessWidget {
 
                   // Indicator
                   Positioned(
-                    bottom: (_size.height * 0.130) + 50,
+                    bottom: (_size.height * 0.106) + (_size.height * 0.044),
                     left: 0,
                     right: 0,
                     child: ObxValue(
