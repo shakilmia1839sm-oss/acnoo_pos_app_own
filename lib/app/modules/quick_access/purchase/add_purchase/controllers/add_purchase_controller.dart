@@ -142,7 +142,6 @@ class AddPurchaseController extends GetxController {
 
         //Retrive Added Items
         for (var purchase in editPurchaseValue!.purchaseDetails!) {
-          //Adding Product to list
           purchaseRepo.items.add(
             TransactionableProduct(
               productId: "${purchase.product?.id ?? 0}",
@@ -155,7 +154,8 @@ class AddPurchaseController extends GetxController {
               //TODO:Need to fix this after api update
               wholesalePrice: 0, //"${sale}",
               dealerPrice: 0, //"${sale.dealerPrice}",
-              serialNo: purchase.serialNo,
+              serialNo: purchase.product?.serialNo,
+              selectedSerialNo: purchase.serialNo,
               discountInPercent: null,
               unit: null,
             ),
