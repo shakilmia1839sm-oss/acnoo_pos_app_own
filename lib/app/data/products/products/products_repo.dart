@@ -35,14 +35,18 @@ class _ProductRepository {
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   Future<void> updateProductList() async {
-    // productList = await _fetchProducts();
+    productList = await _fetchProducts().then(
+      (value) => productList = value?.data?.products?.data ?? [],
+    );
   }
 
   Future<bool> getProductList() async {
     bool loadingComplete = true;
     if (productList.isEmpty) {
       loadingComplete = false;
-      await _fetchProducts().then(
+      await _fetchProducts(
+        perPage: 2500.toString(),
+      ).then(
         (value) => productList = value?.data?.products?.data ?? [],
       );
       loadingComplete = true;
