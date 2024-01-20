@@ -89,15 +89,15 @@ class SplashController extends GetxController
 
   @override
   void onInit() async {
-    super.onInit();
     await _initAnimation();
     await _executeSplashLogic();
     await _registerConnectivityService();
+    super.onInit();
   }
 
   @override
   void onClose() {
-    super.onClose();
     _animationController.dispose();
+    super.onClose();
   }
 }
