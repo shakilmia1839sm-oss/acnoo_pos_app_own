@@ -1,6 +1,3 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/generate_pdf.dart';
-import 'package:electronics_pos/app/widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -10,8 +7,9 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
+import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
@@ -168,105 +166,6 @@ class PurchaseListView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _FilterBottomSheet extends StatefulWidget {
-  const _FilterBottomSheet({
-    super.key,
-    this.selectedValue,
-    required this.onChanged,
-  });
-
-  final String? selectedValue;
-  final ValueChanged<String?> onChanged;
-
-  @override
-  State<_FilterBottomSheet> createState() => __FilterBottomSheetState();
-}
-
-class __FilterBottomSheetState extends State<_FilterBottomSheet> {
-  String? _selectedValue;
-  @override
-  void initState() {
-    super.initState();
-    _selectedValue = widget.selectedValue;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          padding: REdgeInsets.symmetric(horizontal: 24),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Filter'),
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: Icon(Icons.close),
-              )
-            ],
-          ),
-        ),
-        Column(
-          children: [
-            DropdownButtonFormField2(
-              value: _selectedValue,
-              buttonStyleData: ButtonStyleData(width: 0),
-              items: [
-                DropdownMenuItem(
-                  child: Text('All Purchase'),
-                  value: null,
-                ),
-                DropdownMenuItem(
-                  child: Text('Due Purchase'),
-                  value: 'Due',
-                ),
-                DropdownMenuItem(
-                  child: Text('Paid Purchase'),
-                  value: 'Paid',
-                ),
-                DropdownMenuItem(
-                  child: Text('Return Purchase'),
-                  value: 'Return',
-                ),
-              ],
-              onChanged: (value) => _selectedValue = value,
-            ),
-            const Gap(24),
-            //Action Buttons
-            Row(
-              children: [
-                //Cancel Button
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => Get.back(),
-                    style: AcnooButtonStyle.kTertiaryButton,
-                    child: Text('Cancel'),
-                  ),
-                ),
-                const Gap(18),
-
-                //Apply Button
-                Expanded(
-                  child: TextButton(
-                    onPressed: () {
-                      widget.onChanged(_selectedValue);
-                      Navigator.pop(context);
-                    },
-                    style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text('Apply'),
-                  ),
-                ),
-              ],
-            )
-          ],
-        ).paddingSymmetric(horizontal: 20, vertical: 16)
-      ],
     );
   }
 }
