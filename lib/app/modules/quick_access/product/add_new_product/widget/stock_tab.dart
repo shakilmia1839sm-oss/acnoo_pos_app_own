@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/constants.dart';
-import '../../../../../widgets/theme/add_serial_no.dart';
+import '../../../sales/add_items/widgets/serial_no_popup.dart';
 import '../controllers/add_new_product_controller.dart';
 
 class StockTab extends StatelessWidget {
@@ -39,18 +39,9 @@ class StockTab extends StatelessWidget {
                   visible: controller
                       .drawerSettings['Items Stock']!['Serial No']!.value,
                   child: IconButton(
-                    onPressed: () => Get.dialog(
-                      QtySerialPopup(
-                        productName: controller.productNameController.text,
-                        serialNumbers: controller.serialNumbers,
-                        maxLimit: int.parse(
-                                controller.productQtyController.text.isEmpty
-                                    ? '0'
-                                    : controller.productQtyController.text) +
-                            int.parse(controller.freeQtyController.text.isEmpty
-                                ? '0'
-                                : controller.freeQtyController.text),
-                      ),
+                    onPressed: () => _getSerialPopup(
+                      context,
+                      controller: controller,
                     ),
                     icon: Icon(FeatherIcons.list),
                   ),
@@ -344,5 +335,28 @@ class StockTab extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _getSerialPopup(
+    BuildContext context, {
+    required AddNewProductController controller,
+  }) async {
+    var _slResult = await showDialog(
+      context: context,
+      builder: (popupContext) => PurchaseProductSerialNoPopup(
+        productName: controller.productNameController.text,
+        previousSerialNumbers: controller.serialNumbers,
+        newlyAddedSerials: controller.serialNumbers,
+        isEditMode: controller.isEditMode,
+        onSave: (updatedSL) {
+          controller.serialNumbers = updatedSL;
+          controller.update();
+        },
+      ),
+    );
+
+    if (_slResult != null && _slResult is int) {
+      controller.productQtyController.text = _slResult.toString();
+    }
   }
 }
