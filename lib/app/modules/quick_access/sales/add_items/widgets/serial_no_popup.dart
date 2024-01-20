@@ -553,15 +553,19 @@ class _PurchaseProductSerialNoPopupState
                               (index) {
                                 final _serialNo = _newSerialNo[index];
                                 return Padding(
-                                  padding: const EdgeInsets.only(left: 18),
-                                  child: _buildSerialNoWidget(
-                                    serialNo: _serialNo,
-                                    onDelete: () => setState(
-                                      () => _newSerialNo.removeWhere(
-                                        (element) => element == _serialNo,
-                                      ),
-                                    ),
+                                  padding: const EdgeInsets.only(
+                                    left: 18,
+                                    right: 12,
                                   ),
+                                  child: _buildSerialNoWidget(
+                                      serialNo: _serialNo,
+                                      onDelete: () {
+                                        _newSerialNo.removeWhere(
+                                          (element) => element == _serialNo,
+                                        );
+
+                                        setState(() => _newSerialNo);
+                                      }),
                                 );
                               },
                             ),
