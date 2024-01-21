@@ -58,7 +58,8 @@ class OnlineStoreDrawerSettings extends GetView<OnlineStoreController> {
                       title: controller.drawerSettings['Store Settings']!.keys
                           .toList()[index],
                       value: controller.drawerSettings['Store Settings']!.values
-                          .toList()[index],
+                          .toList()[index]
+                          .value,
                       onChanged: (value) {
                         controller.drawerSettings['Store Settings']!.values
                             .toList()[index]

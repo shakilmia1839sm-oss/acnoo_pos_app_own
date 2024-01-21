@@ -82,7 +82,8 @@ class ProductSettingsDrawer extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Items Section']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Items Section']!.values
@@ -186,7 +187,8 @@ class ProductSettingsDrawer extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Items Stock']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Items Stock']!.values
@@ -224,7 +226,8 @@ class ProductSettingsDrawer extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Items Variation']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Items Variation']!
@@ -263,7 +266,8 @@ class ProductSettingsDrawer extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Items Price']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Items Price']!.values
@@ -302,7 +306,8 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   value: controller
                                       .drawerSettings['Taxes & Discount']!
                                       .values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Taxes & Discount']!

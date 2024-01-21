@@ -85,7 +85,8 @@ class AddPurchaseDrawerSettings extends StatelessWidget {
                                   value: controller
                                       .drawerSettings['Transaction Header']!
                                       .values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Transaction Header']!
@@ -124,7 +125,8 @@ class AddPurchaseDrawerSettings extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Items Section']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Items Section']!.values
@@ -168,7 +170,8 @@ class AddPurchaseDrawerSettings extends StatelessWidget {
                                       .drawerSettings[
                                           'Taxes, Discount & Total']!
                                       .values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings[
@@ -207,7 +210,8 @@ class AddPurchaseDrawerSettings extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Loan']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller.drawerSettings['Loan']!.values
                                         .toList()[index]

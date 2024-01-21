@@ -86,7 +86,8 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                   value: controller
                                       .drawerSettings['Print Company Info']!
                                       .values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Print Company Info']!
@@ -125,7 +126,8 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Print Taxes']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller
                                         .drawerSettings['Print Taxes']!.values
@@ -163,7 +165,8 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                       .toList()[index],
                                   value: controller
                                       .drawerSettings['Action']!.values
-                                      .toList()[index],
+                                      .toList()[index]
+                                      .value,
                                   onChanged: (value) {
                                     controller.drawerSettings['Action']!.values
                                         .toList()[index]
