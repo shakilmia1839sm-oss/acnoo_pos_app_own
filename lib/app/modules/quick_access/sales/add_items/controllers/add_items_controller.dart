@@ -29,6 +29,7 @@ class AddItemsController extends GetxController {
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
         selectedProduct(editItem);
+        bool? _isPercent = editItem?.isPercentDiscount;
 
         availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
         selectedSerial.addAll(selectedProduct.value?.selectedSerialNo ?? []);
@@ -45,6 +46,11 @@ class AddItemsController extends GetxController {
             editItem?.dealerPrice.addCommaSeparator ?? "";
         wholesalePriceController.text =
             editItem?.wholesalePrice.addCommaSeparator ?? "";
+        discountSalesPriceController.text = (_isPercent ?? false)
+            ? editItem?.discountInPercent?.toString() ?? ''
+            : editItem?.discount?.addCommaSeparator ?? '';
+        selectedDiscountType =
+            (editItem?.isPercentDiscount ?? false) ? 'Percentage' : 'Fixed';
       }
     }
   }
@@ -130,6 +136,28 @@ class AddItemsController extends GetxController {
     descriptionController.clear();
   }
 
+  num _calculateDiscount({
+    required num basePrice,
+    required num value,
+    bool isPercent = false,
+  }) {
+    if (isPercent) {
+      // If the discount is in percentage
+      if (value >= 0 && value <= 100) {
+        num _discountInCash = (value * basePrice) / 100;
+        return _discountInCash;
+      }
+    } else {
+      // If the discount is a fixed value
+      if (value >= 0) {
+        num _discountInPercent = (value / basePrice) * 100;
+        return _discountInPercent;
+      }
+    }
+
+    return 0;
+  }
+
   void handleAddingProduct(TransactionableProduct? selectedItem) {
     if (selectedItem == null) {
       showScaffoldToast(
@@ -138,6 +166,14 @@ class AddItemsController extends GetxController {
       );
       return;
     }
+    bool _isPercentage = selectedDiscountType == 'Percentage';
+
+    num _discountAmount = _calculateDiscount(
+      basePrice:
+          fromPurchase ? selectedItem.purchasePrice : selectedItem.salePrice,
+      value: 5,
+      isPercent: _isPercentage,
+    );
 
     final _currentItem = selectedItem.copyWith(
       quantity: num.tryParse(quantityController.text.removeComma) ?? 0,
@@ -152,11 +188,13 @@ class AddItemsController extends GetxController {
       dealerPrice: num.tryParse(dealerPriceController.text.removeComma) ?? 0,
       unit: selectedItem.unit,
       selectedSerialNo: selectedSerial,
-      discountInPercent: int.parse(
-        discountSalesPriceController.text.isEmpty
-            ? "0"
-            : discountSalesPriceController.text.removeComma,
-      ),
+      discount: _isPercentage
+          ? _discountAmount
+          : (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0),
+      discountInPercent: _isPercentage
+          ? (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0)
+          : _discountAmount,
+      isPercentDiscount: _isPercentage,
     );
 
     // Get the list of items
@@ -203,9 +241,9 @@ class AddItemsController extends GetxController {
     }
     Get.back();
   }
-
   //--------Handle Product Selection---------//
 
+  //--------Handle Product Search---------//
   List<productsModel.Product> handleSearch({required String query}) {
     String _trimmedQuery = query.trim().toLowerCase();
 
@@ -225,6 +263,7 @@ class AddItemsController extends GetxController {
 
     return _foundList;
   }
+  //--------Handle Product Search---------//
 
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
