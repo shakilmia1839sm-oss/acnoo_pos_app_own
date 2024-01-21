@@ -522,7 +522,6 @@ class AddPurchaseController extends GetxController {
           purchaseID: editPurchaseValue!.id!,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
-          purchaseInvoice: invoiceNoController.text,
           warehouseID: selectedWarehouse.value?.id,
           purchaseDate:
               dateController.text.addTimeWithDate(timeController.text),
@@ -532,6 +531,8 @@ class AddPurchaseController extends GetxController {
           grandTotalAmount: grandTotal,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,
+          vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
+          vatAmount: vatAmount,
           discountAmount: discountAmount,
           paidAmount: paidAmount,
           dueAmount: dueAmount,

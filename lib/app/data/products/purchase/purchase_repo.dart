@@ -145,11 +145,10 @@ class _PurchaseRepository {
   }
 
   Future<Map<String, dynamic>?> updatePurchase({
-    required String invoiceNumber,
     required int purchaseID,
+    required String invoiceNumber,
     required int partyID,
     required int userID,
-    required String purchaseInvoice,
     int? warehouseID,
     required String purchaseDate,
     String? dueDate,
@@ -157,6 +156,8 @@ class _PurchaseRepository {
     required num totalAmount,
     num? discountAmount,
     num? discountInPercent,
+    num? vatAmount,
+    num? vatInPercent,
     required num paidAmount,
     required num dueAmount,
     required num grandTotalAmount,
@@ -205,6 +206,8 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
+      "vat": vatAmount,
+      "vat_percent": vatInPercent,
       "grand_total": grandTotalAmount,
       "paid_amount": paidAmount,
       "due_amount": dueAmount,
