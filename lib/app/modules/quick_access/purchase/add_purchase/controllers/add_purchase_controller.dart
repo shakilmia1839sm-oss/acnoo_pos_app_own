@@ -118,7 +118,7 @@ class AddPurchaseController extends GetxController {
         partyListController.text = editPurchaseValue?.party?.name ?? '';
 
         // Set Basic Info
-        invoiceNoController.text = editPurchaseValue?.invoice ?? '';
+        invoiceNoController.text = editPurchaseValue?.purchaseInvoice ?? '';
 
         dateController.text = editPurchaseValue?.purchaseDate != null
             ? DateFormat("dd/MM/yyyy").format(editPurchaseValue!.purchaseDate!)
