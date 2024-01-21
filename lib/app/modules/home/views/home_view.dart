@@ -1,5 +1,3 @@
-import 'package:electronics_pos/app/modules/user_settings/dashboard/views/dashboard_view.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -7,6 +5,7 @@ import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../widgets/constants.dart';
+import '../../user_settings/dashboard/views/dashboard_view.dart';
 import '../controllers/home_controller.dart';
 import '../modules/home_screen/views/home_screen_view.dart';
 import '../modules/online_store/views/online_store_view.dart';
@@ -17,31 +16,82 @@ class HomeView extends StatelessWidget {
   const HomeView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    Map<String, IconData> navItems = <String, IconData>{
-      "Home": FeatherIcons.home,
-      // "Sales List": FeatherIcons.shoppingCart,
-      "Dashboard": IconlyLight.category,
-      "Reports": IconlyLight.document,
-      "Online Store": MdiIcons.storefrontOutline,
-      "Profile": IconlyLight.profile,
-    };
+    final _activeColor = AcnooAppColors.kPrimary;
+    final _inactiveColor = AcnooAppColors.kParagraphColor;
+    List<BottomNavigationBarItem> navItems = [
+      BottomNavigationBarItem(
+        icon: Icon(
+          IconlyLight.home,
+          color: _inactiveColor,
+        ),
+        activeIcon: Icon(
+          IconlyBold.home,
+          color: _activeColor,
+        ),
+        label: 'Home',
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(
+          IconlyLight.category,
+          color: _inactiveColor,
+        ),
+        activeIcon: Icon(
+          IconlyBold.category,
+          color: _activeColor,
+        ),
+        label: 'Dashboard',
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(
+          IconlyLight.document,
+          color: _inactiveColor,
+        ),
+        activeIcon: Icon(
+          IconlyBold.document,
+          color: _activeColor,
+        ),
+        label: 'Reports',
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(
+          MdiIcons.storefrontOutline,
+          color: _inactiveColor,
+        ),
+        activeIcon: Icon(
+          MdiIcons.storefront,
+          color: _activeColor,
+        ),
+        label: 'Online Store',
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(
+          IconlyLight.profile,
+          color: _inactiveColor,
+        ),
+        activeIcon: Icon(
+          IconlyBold.profile,
+          color: _activeColor,
+        ),
+        label: 'Profile',
+      ),
+    ];
     return GetX<HomeController>(
       init: HomeController(),
       builder: (controller) => Scaffold(
         bottomNavigationBar: Container(
-          height: 72,
+          height: MediaQuery.of(context).size.height * 0.095,
           decoration: BoxDecoration(
             color: AcnooAppColors.kWhite,
           ),
           child: Row(
             children: List.generate(navItems.length, (index) {
-              final item = navItems.entries.toList()[index];
+              final item = navItems[index];
               return Expanded(
                 child: Material(
                   child: InkWell(
                     onTap: () => controller.currentIndex(index),
                     child: Tooltip(
-                      message: item.key,
+                      message: item.label,
                       child: AspectRatio(
                         aspectRatio: 83 / 72,
                         child: DecoratedBox(
@@ -55,17 +105,14 @@ class HomeView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Flexible(
-                                child: Icon(
-                                  item.value,
-                                  color: index == controller.currentIndex.value
-                                      ? AcnooAppColors.kPrimary
-                                      : AcnooAppColors.kParagraphColor,
-                                ),
+                                child: index == controller.currentIndex.value
+                                    ? item.activeIcon
+                                    : item.icon,
                               ),
                               Gap(4),
                               Flexible(
                                 child: Text(
-                                  item.key,
+                                  item.label ?? '',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context)
