@@ -4,7 +4,9 @@ class TransactionableProduct {
   String productId;
   String productName;
   Unit? unit;
-  int? discountInPercent;
+  num? discount;
+  num? discountInPercent;
+  bool? isPercentDiscount;
   double? tax;
   num quantity;
   num freeQuantity;
@@ -21,7 +23,9 @@ class TransactionableProduct {
     required this.productId,
     required this.productName,
     this.unit,
+    this.discount,
     this.discountInPercent,
+    this.isPercentDiscount,
     this.tax,
     required this.quantity,
     required this.freeQuantity,
@@ -38,7 +42,9 @@ class TransactionableProduct {
     String? productId,
     String? productName,
     Unit? unit,
-    int? discountInPercent,
+    num? discount,
+    num? discountInPercent,
+    bool? isPercentDiscount,
     double? tax,
     num? quantity,
     num? freeQuantity,
@@ -54,7 +60,9 @@ class TransactionableProduct {
       productId: productId ?? this.productId,
       productName: productName ?? this.productName,
       unit: unit ?? this.unit,
+      discount: discount ?? this.discount,
       discountInPercent: discountInPercent ?? this.discountInPercent,
+      isPercentDiscount: isPercentDiscount ?? this.isPercentDiscount,
       tax: tax ?? this.tax,
       quantity: quantity ?? this.quantity,
       freeQuantity: freeQuantity ?? this.freeQuantity,
