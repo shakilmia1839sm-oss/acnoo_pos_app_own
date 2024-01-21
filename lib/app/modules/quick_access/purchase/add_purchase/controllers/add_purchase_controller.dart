@@ -527,7 +527,7 @@ class AddPurchaseController extends GetxController {
               dateController.text.addTimeWithDate(timeController.text),
           dueDate: dueDateController.text,
           items: purchaseRepo.items,
-          totalAmount: totalAmount,
+          totalAmount: subtotalAmount,
           grandTotalAmount: grandTotal,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,

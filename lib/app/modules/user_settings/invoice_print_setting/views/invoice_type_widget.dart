@@ -140,7 +140,7 @@ class _SalePurchaseInvoice extends StatelessWidget {
               children: [
                 //Total Payble Amount
                 Text(
-                  '\$${(controller.saleInvoice?.grandTotal ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
+                  '\$${(controller.saleInvoice?.grandTotal ?? controller.purchaseInvoice?.grandTotal)?.toStringAsFixed(2) ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
