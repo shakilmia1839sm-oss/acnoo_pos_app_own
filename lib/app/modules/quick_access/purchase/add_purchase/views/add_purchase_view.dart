@@ -761,7 +761,10 @@ class AddPurchaseView extends StatelessWidget {
                                                         selectedQty: product
                                                             .quantity
                                                             .toInt(),
-                                                        discount: product
+                                                        discount:
+                                                            product.discount ??
+                                                                0,
+                                                        discountInPercent: product
                                                                 .discountInPercent ??
                                                             0,
                                                         showItemName: controller
