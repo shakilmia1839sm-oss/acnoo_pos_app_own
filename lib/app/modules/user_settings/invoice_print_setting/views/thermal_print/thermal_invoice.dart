@@ -60,7 +60,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                     (controller.dueInvoice?.purchase?.party?.phone ??
                         controller.dueInvoice?.sale?.party?.phone),
                 invoiceNumber: controller.saleInvoice?.invoice ??
-                    controller.purchaseInvoice?.invoice ??
+                    controller.purchaseInvoice?.purchaseInvoice ??
                     controller.dueInvoice?.invoice,
                 invoiceDate: controller.purchaseInvoice?.purchaseDate ??
                     DateTime.tryParse(
