@@ -1,12 +1,11 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
-import 'package:electronics_pos/app/data/business/parties/parties_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/helpers/number_formatter.dart';
+import '../data/business/parties/parties_model.dart';
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';
 
@@ -649,8 +648,8 @@ class BuildToggleRow extends StatelessWidget {
     required this.onChanged,
   }) : super(key: key);
   final String title;
-  final RxBool value;
-  final Function(bool) onChanged;
+  final bool value;
+  final Function(bool value) onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -668,14 +667,12 @@ class BuildToggleRow extends StatelessWidget {
             title,
             style: AcnooTextStyle.kSubtitleText,
           ),
-          Obx(
-            () => AcnooSwitch.medium(
-              value: value.value,
-              onChanged: onChanged,
-              inactiveThumbColor: AcnooAppColors.kWhite,
-              inactiveTrackColor: Color(0xff9F9F9F),
-            ),
-          )
+          AcnooSwitch.medium(
+            value: value,
+            onChanged: onChanged,
+            inactiveThumbColor: AcnooAppColors.kWhite,
+            inactiveTrackColor: Color(0xff9F9F9F),
+          ),
         ],
       ),
     );
