@@ -32,7 +32,6 @@ class _ProductColorsRepository {
       productColor.clear();
       productColor.value = value;
     });
-
   }
 
   Future<List<ProductColor>> fetchColors() async {
@@ -45,8 +44,6 @@ class _ProductColorsRepository {
           'Authorization': 'Bearer $token',
         },
       );
-
-      print(response.body);
 
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
