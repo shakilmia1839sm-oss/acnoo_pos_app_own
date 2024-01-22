@@ -23,8 +23,8 @@ class PricingTab extends StatelessWidget {
         children: [
           // Product Purchase Price
           Visibility(
-            visible: controller
-                .drawerSettings['Items Price']!['Purchase Price']!.value,
+            visible:
+                controller.drawerSettings["Item Price"]!["Purchase Price"]!,
             child: TextFormField(
               controller: controller.purchasePriceController,
               keyboardType: TextInputType.number,
@@ -32,10 +32,8 @@ class PricingTab extends StatelessWidget {
                 labelText: 'Purchase Price*',
                 hintText: 'Enter Purchase Price',
                 suffixIcon: Visibility(
-                  visible: controller
-                      .drawerSettings['Taxes & Discount']![
-                          'Purchase Price Tax']!
-                      .value,
+                  visible: controller.drawerSettings['Taxes & Discount']![
+                      'Purchase Price Tax']!,
                   child: ObxValue(
                     (selected) => AcnooDropdownSuffix<String?>(
                       value: selected.value,
@@ -68,8 +66,7 @@ class PricingTab extends StatelessWidget {
 
           // Product Sales Price
           Visibility(
-            visible:
-                controller.drawerSettings['Items Price']!['Sale Price']!.value,
+            visible: controller.drawerSettings["Item Price"]!["Sale Price"]!,
             child: TextFormField(
               controller: controller.salesPriceController,
               keyboardType: TextInputType.number,
@@ -78,8 +75,7 @@ class PricingTab extends StatelessWidget {
                 hintText: 'Enter Sales Price',
                 suffixIcon: Visibility(
                   visible: controller
-                      .drawerSettings['Taxes & Discount']!['Sale Price Tax']!
-                      .value,
+                      .drawerSettings['Taxes & Discount']!['Sale Price Tax']!,
                   child: ObxValue(
                     (selected) => AcnooDropdownSuffix<String?>(
                       value: selected.value,
@@ -112,8 +108,8 @@ class PricingTab extends StatelessWidget {
 
           // Product Discount Sales Price
           Visibility(
-            visible: controller
-                .drawerSettings['Items Price']!['Discount Sales Price']!.value,
+            visible:
+                controller.drawerSettings["Item Price"]!["Product Discount"]!,
             child: TextFormField(
               controller: controller.discountController,
               keyboardType: TextInputType.number,
@@ -174,8 +170,7 @@ class PricingTab extends StatelessWidget {
 
           // Dealer Price
           Visibility(
-            visible: controller
-                .drawerSettings['Items Price']!['Dealer Price']!.value,
+            visible: controller.drawerSettings["Item Price"]!["Dealer Price"]!,
             child: TextFormField(
               controller: controller.dealerPriceController,
               keyboardType: TextInputType.number,
@@ -184,8 +179,7 @@ class PricingTab extends StatelessWidget {
                 hintText: 'Enter Sales Price',
                 suffixIcon: Visibility(
                   visible: controller
-                      .drawerSettings['Taxes & Discount']!['Dealer Price Tax']!
-                      .value,
+                      .drawerSettings['Taxes & Discount']!['Dealer Price Tax']!,
                   child: ObxValue(
                     (selected) => AcnooDropdownSuffix<String?>(
                       value: selected.value,
@@ -219,11 +213,9 @@ class PricingTab extends StatelessWidget {
           // Add Wholesale Price premium button
           InkWell(
             onTap: () {
-              controller.drawerSettings['Items Price']!['Wholesale Price']!
-                      .value =
-                  !controller
-                      .drawerSettings['Items Price']!['Wholesale Price']!.value;
-              // controller.update();
+              controller.drawerSettings["Item Price"]!["Wholesale Price"] =
+                  !controller.drawerSettings["Item Price"]!["Wholesale Price"]!;
+              controller.update();
             },
             child: Row(
               children: [
@@ -258,8 +250,8 @@ class PricingTab extends StatelessWidget {
 
           // Wholesale Price
           Visibility(
-            visible: controller
-                .drawerSettings['Items Price']!['Wholesale Price']!.value,
+            visible:
+                controller.drawerSettings["Item Price"]!["Wholesale Price"]!,
             child: TextFormField(
               controller: controller.wholeSalePriceController,
               keyboardType: TextInputType.number,
@@ -267,10 +259,8 @@ class PricingTab extends StatelessWidget {
                 labelText: 'Wholesale Price',
                 hintText: 'Enter Wholesale Price',
                 suffixIcon: Visibility(
-                  visible: controller
-                      .drawerSettings['Taxes & Discount']![
-                          'Wholesale Price Tax']!
-                      .value,
+                  visible: controller.drawerSettings['Taxes & Discount']![
+                      'Wholesale Price Tax']!,
                   child: ObxValue(
                     (selected) => AcnooDropdownSuffix<String?>(
                       value: selected.value,

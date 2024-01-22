@@ -74,21 +74,19 @@ class ProductSettingsDrawer extends StatelessWidget {
                               ),
                               RSizedBox(height: 4),
                               ...List.generate(
-                                controller.drawerSettings['Items Section']!
+                                controller.drawerSettings["Items Section"]!
                                     .entries.length,
                                 (index) => BuildToggleRow(
                                   title: controller
-                                      .drawerSettings['Items Section']!.keys
+                                      .drawerSettings["Items Section"]!.keys
                                       .toList()[index],
                                   value: controller
-                                      .drawerSettings['Items Section']!.values
-                                      .toList()[index]
-                                      .value,
+                                      .drawerSettings["Items Section"]!.values
+                                      .toList()[index],
                                   onChanged: (value) {
                                     controller
-                                        .drawerSettings['Items Section']!.values
-                                        .toList()[index]
-                                        .value = value;
+                                        .drawerSettings["Items Section"]!.values
+                                        .toList()[index] = value;
                                     controller.update();
                                   },
                                 ),
@@ -96,10 +94,8 @@ class ProductSettingsDrawer extends StatelessWidget {
 
                               //Barcode Scanner Type
                               Visibility(
-                                visible: controller
-                                    .drawerSettings['Items Section']![
-                                        'Barcode scanning for items']!
-                                    .value,
+                                visible: controller.drawerSettings[
+                                    "Items Section"]!["Barcode Scanning"]!,
                                 child: Container(
                                   padding: REdgeInsets.symmetric(vertical: 12),
                                   decoration: BoxDecoration(
@@ -179,21 +175,19 @@ class ProductSettingsDrawer extends StatelessWidget {
                               ),
                               RSizedBox(height: 4),
                               ...List.generate(
-                                controller.drawerSettings['Items Stock']!
-                                    .entries.length,
+                                controller.drawerSettings["Item Stock"]!.entries
+                                    .length,
                                 (index) => BuildToggleRow(
                                   title: controller
-                                      .drawerSettings['Items Stock']!.keys
+                                      .drawerSettings["Item Stock"]!.keys
                                       .toList()[index],
                                   value: controller
-                                      .drawerSettings['Items Stock']!.values
-                                      .toList()[index]
-                                      .value,
+                                      .drawerSettings["Item Stock"]!.values
+                                      .toList()[index],
                                   onChanged: (value) {
                                     controller
-                                        .drawerSettings['Items Stock']!.values
-                                        .toList()[index]
-                                        .value = value;
+                                        .drawerSettings["Item Stock"]!.values
+                                        .toList()[index] = value;
                                     controller.update();
                                   },
                                 ),
@@ -218,22 +212,19 @@ class ProductSettingsDrawer extends StatelessWidget {
                               ),
                               RSizedBox(height: 4),
                               ...List.generate(
-                                controller.drawerSettings['Items Variation']!
-                                    .entries.length,
+                                controller.drawerSettings["Variation"]!.entries
+                                    .length,
                                 (index) => BuildToggleRow(
                                   title: controller
-                                      .drawerSettings['Items Variation']!.keys
+                                      .drawerSettings["Variation"]!.keys
                                       .toList()[index],
                                   value: controller
-                                      .drawerSettings['Items Variation']!.values
-                                      .toList()[index]
-                                      .value,
+                                      .drawerSettings["Variation"]!.values
+                                      .toList()[index],
                                   onChanged: (value) {
                                     controller
-                                        .drawerSettings['Items Variation']!
-                                        .values
-                                        .toList()[index]
-                                        .value = value;
+                                        .drawerSettings["Variation"]!.values
+                                        .toList()[index] = value;
                                     controller.update();
                                   },
                                 ),
@@ -258,21 +249,19 @@ class ProductSettingsDrawer extends StatelessWidget {
                               ),
                               RSizedBox(height: 4),
                               ...List.generate(
-                                controller.drawerSettings['Items Price']!
-                                    .entries.length,
+                                controller.drawerSettings["Item Price"]!.entries
+                                    .length,
                                 (index) => BuildToggleRow(
                                   title: controller
-                                      .drawerSettings['Items Price']!.keys
+                                      .drawerSettings["Item Price"]!.keys
                                       .toList()[index],
                                   value: controller
-                                      .drawerSettings['Items Price']!.values
-                                      .toList()[index]
-                                      .value,
+                                      .drawerSettings["Item Price"]!.values
+                                      .toList()[index],
                                   onChanged: (value) {
                                     controller
-                                        .drawerSettings['Items Price']!.values
-                                        .toList()[index]
-                                        .value = value;
+                                        .drawerSettings["Item Price"]!.values
+                                        .toList()[index] = value;
                                     controller.update();
                                   },
                                 ),
@@ -297,23 +286,21 @@ class ProductSettingsDrawer extends StatelessWidget {
                               ),
                               RSizedBox(height: 4),
                               ...List.generate(
-                                controller.drawerSettings['Taxes & Discount']!
+                                controller.drawerSettings["Taxes & Discount"]!
                                     .entries.length,
                                 (index) => BuildToggleRow(
                                   title: controller
-                                      .drawerSettings['Taxes & Discount']!.keys
+                                      .drawerSettings["Taxes & Discount"]!.keys
                                       .toList()[index],
                                   value: controller
-                                      .drawerSettings['Taxes & Discount']!
+                                      .drawerSettings["Taxes & Discount"]!
                                       .values
-                                      .toList()[index]
-                                      .value,
+                                      .toList()[index],
                                   onChanged: (value) {
                                     controller
-                                        .drawerSettings['Taxes & Discount']!
+                                        .drawerSettings["Taxes & Discount"]!
                                         .values
-                                        .toList()[index]
-                                        .value = value;
+                                        .toList()[index] = value;
                                     controller.update();
                                   },
                                 ),

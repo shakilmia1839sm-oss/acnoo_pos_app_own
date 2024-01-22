@@ -304,50 +304,53 @@ class AddNewProductController extends GetxController
   //-------------Form Fields Props-------------//
 
   //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Items Section': {
-      "Item Category": true.obs,
-      "Description": false.obs,
-      "Brand": false.obs,
-      "Barcode scanning for items": false.obs,
+  Map<String, Map<String, bool>> drawerSettings = {
+    "Items Section": {
+      "Warehouse": false,
+      "Product Code": false,
+      "Product Name": false,
+      "Product Category": true,
+      "Brand": true,
+      "Model": false,
+      "Shipping/Service Charge": false,
+      "Image": true,
+      "Warranty": false,
+      "Description": false,
+      "Barcode Scanning": false
     },
-    'Items Stock': {
-      "Quantity": true.obs,
-      "Serial No": false.obs,
-      "Free Items Qty": false.obs,
-      "Product Units": false.obs,
-      "Warehouse": false.obs,
-      "Low Stock QTY": false.obs,
-      "Expire Date": false.obs,
-      "Manufacture": false.obs,
-      "Manufacturing Date": false.obs,
+    "Item Price": {
+      "Sale Price": true,
+      "Purchase Price": true,
+      "Wholesale Price": true,
+      "Dealer Price": true,
+      "Product Discount": true
     },
-    'Items Variation': {
-      // "Variation": true.obs,
-      "Size": true.obs,
-      "Color": true.obs,
-      "Weight": true.obs,
-      "Capacity": true.obs,
-      "Type": true.obs,
-      "Warranty": false.obs,
-      "Model": false.obs,
-      "Low Stock QTY": false.obs,
-      "Expire Date": false.obs,
+    "Taxes & Discount": {
+      "Vat Invoice": true,
+      "Purchase Price Tax": false,
+      "Sale Price Tax": true,
+      "Dealer Price Tax": false,
+      "Wholesale Price Tax": false,
+      "Tax Rate": true,
     },
-    'Items Price': {
-      "Sale Price": true.obs,
-      "Purchase Price": true.obs,
-      "Discount Sales Price": false.obs,
-      "Dealer Price": false.obs,
-      "Wholesale Price": false.obs,
+    "Variation": {
+      "Variation Menu": true,
+      "Size": false,
+      "Color": true,
+      "Weight": false,
+      "Type": false,
+      "Capacity": false
     },
-    'Taxes & Discount': {
-      "Sale Price Tax": false.obs,
-      "Purchase Price Tax": false.obs,
-      "Dealer Price Tax": false.obs,
-      "Wholesale Price Tax": false.obs,
-      // "Tax Rate": true.obs,
-    },
+    "Item Stock": {
+      "Unit": true,
+      "Quantity": true,
+      "Serial No": true,
+      "Free Quantity": false,
+      "Low Quantity": true,
+      "Expire Date": false,
+      "Manufacturer": false,
+      "Manufacturer Date": false
+    }
   };
   List<String> barcodeScannerType = [
     "USB Scanner",
