@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/add_new_product_controller.dart';
 
 class ProductSettingsDrawer extends StatelessWidget {
-  const ProductSettingsDrawer({Key? key, required this.controller});
+  const ProductSettingsDrawer({
+    super.key,
+    required this.controller,
+  });
   final AddNewProductController controller;
 
   @override
@@ -23,7 +25,7 @@ class ProductSettingsDrawer extends StatelessWidget {
           children: [
             //Title
             Container(
-              padding: REdgeInsets.fromLTRB(16, 24, 16, 16),
+              padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
@@ -37,11 +39,11 @@ class ProductSettingsDrawer extends StatelessWidget {
                 children: [
                   Text(
                     'Item Settings ',
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 16.spMax, fontWeight: FontWeight.w500),
+                    style: AcnooTextStyle.kSubtitleText
+                        .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
                   ),
                   InkWell(
-                    onTap: () => Get.close(1),
+                    onTap: () => Navigator.pop(context),
                     child: Icon(Icons.close),
                   ),
                 ],
@@ -54,7 +56,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: REdgeInsets.symmetric(horizontal: 12),
+                      padding: EdgeInsets.symmetric(horizontal: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -64,40 +66,40 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                padding: EdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Items Section',
+                                  'Add Product/Item',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings["Items Section"]!
-                                    .entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings["Items Section"]!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings["Items Section"]!.values
-                                      .toList()[index],
+                              SizedBox(height: 4),
+                              ...controller.drawerSettings["item_info"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.PRODUCT.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings["Items Section"]!.values
-                                        .toList()[index] = value;
+                                    controller.drawerSettings["item_info"]![
+                                        entry.key] = value;
                                     controller.update();
                                   },
                                 ),
                               ),
-
-                              //Barcode Scanner Type
+                              /*
+                                //Barcode Scanner Type
                               Visibility(
-                                visible: controller.drawerSettings[
-                                    "Items Section"]!["Barcode Scanning"]!,
+                                visible: controller.drawerSettings["item_info"]![
+                                        "barcode_scanning"]!
+                                    ,
                                 child: Container(
-                                  padding: REdgeInsets.symmetric(vertical: 12),
+                                  padding: EdgeInsets.symmetric(vertical: 12),
                                   decoration: BoxDecoration(
                                     border: Border(
                                       bottom: BorderSide(
@@ -113,32 +115,35 @@ class ProductSettingsDrawer extends StatelessWidget {
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(fontSize: 16.spMax),
                                       ),
-                                      RSizedBox(height: 12),
+                                      SizedBox(height: 12),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
-                                        children: controller.barcodeScannerType
+                                        children: widget
+                                            .controller.barcodeScannerType
                                             .map(
                                               (e) => Row(
                                                 children: [
-                                                  RSizedBox(
+                                                  SizedBox(
                                                     height: 18,
                                                     width: 18,
                                                     child: Obx(
                                                       () => Radio<String>(
                                                         value: e,
-                                                        groupValue: controller
+                                                        groupValue: widget
+                                                            .controller
                                                             .selectedBarcodeScannerType
-                                                            .value,
+                                                            ,
                                                         onChanged: (value) {
-                                                          controller
+                                                          widget
+                                                              .controller
                                                               .selectedBarcodeScannerType
                                                               .value = value!;
                                                         },
                                                       ),
                                                     ),
                                                   ),
-                                                  RSizedBox(width: 10),
+                                                  SizedBox(width: 10),
                                                   Text(
                                                     e,
                                                     style: AcnooTextStyle
@@ -155,9 +160,11 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               )
+                            
+                            */
                             ],
                           ),
-                          RSizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           //Items Stock
                           Column(
@@ -165,36 +172,36 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                padding: EdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Items Stock',
+                                  'Product Items Stock',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings["Item Stock"]!.entries
-                                    .length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings["Item Stock"]!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings["Item Stock"]!.values
-                                      .toList()[index],
+                              SizedBox(height: 4),
+                              ...controller
+                                  .drawerSettings["item_stock"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.PRODUCT.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings["Item Stock"]!.values
-                                        .toList()[index] = value;
+                                    controller.drawerSettings["item_stock"]![
+                                        entry.key] = value;
                                     controller.update();
                                   },
                                 ),
                               ),
                             ],
                           ),
-                          RSizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           //Items Variation
                           Column(
@@ -202,36 +209,35 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                padding: EdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Items Variation',
+                                  'Product Items Variation',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings["Variation"]!.entries
-                                    .length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings["Variation"]!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings["Variation"]!.values
-                                      .toList()[index],
+                              SizedBox(height: 4),
+                              ...controller.drawerSettings["variation"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.PRODUCT.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings["Variation"]!.values
-                                        .toList()[index] = value;
+                                    controller.drawerSettings["variation"]![
+                                        entry.key] = value;
                                     controller.update();
                                   },
                                 ),
                               ),
                             ],
                           ),
-                          RSizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           //Items Price
                           Column(
@@ -239,36 +245,41 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                padding: EdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Items Price',
+                                  'Product Items Price',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings["Item Price"]!.entries
-                                    .length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings["Item Price"]!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings["Item Price"]!.values
-                                      .toList()[index],
-                                  onChanged: (value) {
-                                    controller
-                                        .drawerSettings["Item Price"]!.values
-                                        .toList()[index] = value;
-                                    controller.update();
-                                  },
+                              SizedBox(height: 4),
+                              ...controller.drawerSettings["price"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.PRODUCT.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.key == 'sale_price' ||
+                                          entry.key == 'purchase_price'
+                                      ? true
+                                      : entry.value,
+                                  onChanged: entry.key == 'sale_price' ||
+                                          entry.key == 'purchase_price'
+                                      ? null
+                                      : (value) {
+                                          controller.drawerSettings["price"]![
+                                              entry.key] = value;
+                                          controller.update();
+                                        },
                                 ),
                               ),
                             ],
                           ),
-                          RSizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           //Taxes & Discount
                           Column(
@@ -276,38 +287,35 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                padding: EdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Taxes & Discount',
+                                  'Vat, Taxes & Discount',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings["Taxes & Discount"]!
-                                    .entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings["Taxes & Discount"]!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings["Taxes & Discount"]!
-                                      .values
-                                      .toList()[index],
+                              SizedBox(height: 4),
+                              ...controller
+                                  .drawerSettings["taxes_discount"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.PRODUCT.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings["Taxes & Discount"]!
-                                        .values
-                                        .toList()[index] = value;
+                                    controller.drawerSettings[
+                                        "taxes_discount"]![entry.key] = value;
                                     controller.update();
                                   },
                                 ),
                               ),
                             ],
                           ),
-                          RSizedBox(height: 24),
                         ],
                       ),
                     )

@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/capacity/capacities_model.dart' as cp;
 import '../../../../../data/products/capacity/capacity_repo.dart';
@@ -90,6 +91,30 @@ class AddNewProductController extends GetxController
 
   //-----------Providers----------//
   final imagePickerController = Get.put(AcnooImagePickerController());
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+
+  Future<void> handleSavingSettings({
+    required bool isOpened,
+    Function(String error)? onError,
+  }) async {
+    if (!isOpened) {
+      try {
+        String? _savedSettings = await businessSettings.updateBusinessSettings(
+          settingsType: ABSettingsType.PRODUCT,
+          settings: drawerSettings,
+        );
+
+        if (_savedSettings != null) {
+          await onError?.call(_savedSettings);
+        }
+      } catch (error) {
+        await onError?.call(
+          'An unexpected error occurred while saving settings.',
+        );
+      }
+    }
+  }
+
   //-----------Providers----------//
 
   final apiConf = AcnooAppApi();
@@ -304,54 +329,8 @@ class AddNewProductController extends GetxController
   //-------------Form Fields Props-------------//
 
   //Drawer Settings
-  Map<String, Map<String, bool>> drawerSettings = {
-    "Items Section": {
-      "Warehouse": false,
-      "Product Code": false,
-      "Product Name": false,
-      "Product Category": true,
-      "Brand": true,
-      "Model": false,
-      "Shipping/Service Charge": false,
-      "Image": true,
-      "Warranty": false,
-      "Description": false,
-      "Barcode Scanning": false
-    },
-    "Item Price": {
-      "Sale Price": true,
-      "Purchase Price": true,
-      "Wholesale Price": true,
-      "Dealer Price": true,
-      "Product Discount": true
-    },
-    "Taxes & Discount": {
-      "Vat Invoice": true,
-      "Purchase Price Tax": false,
-      "Sale Price Tax": true,
-      "Dealer Price Tax": false,
-      "Wholesale Price Tax": false,
-      "Tax Rate": true,
-    },
-    "Variation": {
-      "Variation Menu": true,
-      "Size": false,
-      "Color": true,
-      "Weight": false,
-      "Type": false,
-      "Capacity": false
-    },
-    "Item Stock": {
-      "Unit": true,
-      "Quantity": true,
-      "Serial No": true,
-      "Free Quantity": false,
-      "Low Quantity": true,
-      "Expire Date": false,
-      "Manufacturer": false,
-      "Manufacturer Date": false
-    }
-  };
+  Map<String, Map<String, bool>> drawerSettings = {};
+
   List<String> barcodeScannerType = [
     "USB Scanner",
     "Phone camera",
@@ -512,6 +491,17 @@ class AddNewProductController extends GetxController
 
     isEditMode = Get.arguments['isEditMode'] ?? false;
     checkIfEditMode(isEditMode).then((value) => update());
+
+    businessSettings.cloudSettings?.product.toJson().forEach((key, value) {
+      Map<String, Map<String, bool>> _temp = {};
+      _temp[key] = {};
+      value.forEach((innerKey, innerValue) {
+        if (innerValue is bool) {
+          _temp[key]![innerKey] = innerValue;
+        }
+      });
+      drawerSettings.addAll(_temp);
+    });
 
     await fetchRepoData().then((value) => update());
 

@@ -43,24 +43,27 @@ class AddNewProductNewView extends StatelessWidget {
               actions: [
                 // Add Product Image Button
                 Visibility(
-                  visible: controller.isEditMode
-                      ? controller.oldImages.isEmpty &&
-                          controller.productImages.isEmpty
-                      : controller.productImages.isEmpty,
-                  child: IconButton(
-                    onPressed: () => Get.dialog(
-                      AcnooImagePickerPopup(
-                        galleryImage: () async =>
-                            await controller.addProductImage(false),
-                        cameraImage: () async =>
-                            await controller.addProductImage(true),
+                  visible: controller.drawerSettings["item_info"]!["image"]!,
+                  child: Visibility(
+                    visible: controller.isEditMode
+                        ? controller.oldImages.isEmpty &&
+                            controller.productImages.isEmpty
+                        : controller.productImages.isEmpty,
+                    child: IconButton(
+                      onPressed: () => Get.dialog(
+                        AcnooImagePickerPopup(
+                          galleryImage: () async =>
+                              await controller.addProductImage(false),
+                          cameraImage: () async =>
+                              await controller.addProductImage(true),
+                        ),
+                        transitionDuration: Duration.zero,
+                        transitionCurve: Curves.linear,
                       ),
-                      transitionDuration: Duration.zero,
-                      transitionCurve: Curves.linear,
-                    ),
-                    icon: Image.asset(
-                      'assets/images/acnoo_assets/camera.png',
-                      height: 24,
+                      icon: Image.asset(
+                        'assets/images/acnoo_assets/camera.png',
+                        height: 24,
+                      ),
                     ),
                   ),
                 ),
@@ -79,6 +82,15 @@ class AddNewProductNewView extends StatelessWidget {
 
             // Settings Drawer
             endDrawer: ProductSettingsDrawer(controller: controller),
+            onEndDrawerChanged: (isOpened) {
+              controller.handleSavingSettings(
+                isOpened: isOpened,
+                onError: (error) => showScaffoldToast(
+                  context: context,
+                  message: error,
+                ),
+              );
+            },
 
             // Action Button
             bottomNavigationBar: Container(
@@ -112,126 +124,134 @@ class AddNewProductNewView extends StatelessWidget {
                           // Product Images
                           SliverToBoxAdapter(
                             child: Visibility(
-                              visible: controller.isEditMode
-                                  ? controller.oldImages.isNotEmpty ||
-                                      controller.productImages.isNotEmpty
-                                  : controller.productImages.isNotEmpty,
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: SingleChildScrollView(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                                  reverse: true,
-                                  scrollDirection: Axis.horizontal,
-                                  child: Row(
-                                    // crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      ...List.generate(
-                                          controller.isEditMode
-                                              ? (controller.oldImages.length +
-                                                  controller
-                                                      .productImages.length)
-                                              : controller.productImages.length,
-                                          (index) {
-                                        List images = [];
-                                        if (controller.isEditMode) {
-                                          images.addAll(controller.oldImages);
-                                          images
-                                              .addAll(controller.productImages);
-                                        } else {
-                                          images
-                                              .addAll(controller.productImages);
-                                        }
-                                        final image = images[index];
+                              visible: controller
+                                  .drawerSettings["item_info"]!["image"]!,
+                              child: Visibility(
+                                visible: controller.isEditMode
+                                    ? controller.oldImages.isNotEmpty ||
+                                        controller.productImages.isNotEmpty
+                                    : controller.productImages.isNotEmpty,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: SingleChildScrollView(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        20, 20, 20, 0),
+                                    reverse: true,
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      // crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        ...List.generate(
+                                            controller.isEditMode
+                                                ? (controller.oldImages.length +
+                                                    controller
+                                                        .productImages.length)
+                                                : controller.productImages
+                                                    .length, (index) {
+                                          List images = [];
+                                          if (controller.isEditMode) {
+                                            images.addAll(controller.oldImages);
+                                            images.addAll(
+                                                controller.productImages);
+                                          } else {
+                                            images.addAll(
+                                                controller.productImages);
+                                          }
+                                          final image = images[index];
 
-                                        return Padding(
-                                          padding:
-                                              const EdgeInsets.only(right: 12),
+                                          return Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 12),
+                                            child: Container(
+                                              height: 64,
+                                              width: 64,
+                                              alignment: Alignment.topRight,
+                                              decoration: BoxDecoration(
+                                                image:
+                                                    image.runtimeType == String
+                                                        ? DecorationImage(
+                                                            image: NetworkImage(
+                                                              controller.apiConf
+                                                                      .imageBaseUrl +
+                                                                  image,
+                                                            ),
+                                                            fit: BoxFit.cover,
+                                                          )
+                                                        : DecorationImage(
+                                                            fit: BoxFit.cover,
+                                                            image: FileImage(
+                                                                images[index]!),
+                                                          ),
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                border: Border.all(
+                                                    color: AcnooAppColors
+                                                        .kPrimary
+                                                        .withOpacity(0.10)),
+                                              ),
+                                              child: InkWell(
+                                                onTap: () => Get.dialog(
+                                                  ShowRemoveAlert(
+                                                    msg:
+                                                        'Are you sure you want to delete this photo?',
+                                                    onCancel: () =>
+                                                        Get.close(1),
+                                                    onYes: () {
+                                                      if (image.runtimeType ==
+                                                          String) {
+                                                        controller.oldImages
+                                                            .remove(image);
+                                                      } else {
+                                                        controller.productImages
+                                                            .remove(image);
+                                                      }
+
+                                                      controller.update();
+                                                      Get.close(1);
+                                                    },
+                                                  ),
+                                                ),
+                                                child: Icon(
+                                                  MdiIcons.closeCircleOutline,
+                                                  color: AcnooAppColors.k06,
+                                                  size: 20,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }),
+
+                                        //Add Image Button
+                                        InkWell(
+                                          onTap: () => Get.dialog(
+                                            AcnooImagePickerPopup(
+                                              galleryImage: () async =>
+                                                  await controller
+                                                      .addProductImage(false),
+                                              cameraImage: () async =>
+                                                  await controller
+                                                      .addProductImage(true),
+                                            ),
+                                          ),
                                           child: Container(
                                             height: 64,
                                             width: 64,
-                                            alignment: Alignment.topRight,
+                                            alignment: Alignment.center,
                                             decoration: BoxDecoration(
-                                              image: image.runtimeType == String
-                                                  ? DecorationImage(
-                                                      image: NetworkImage(
-                                                        controller.apiConf
-                                                                .imageBaseUrl +
-                                                            image,
-                                                      ),
-                                                      fit: BoxFit.cover,
-                                                    )
-                                                  : DecorationImage(
-                                                      fit: BoxFit.cover,
-                                                      image: FileImage(
-                                                          images[index]!),
-                                                    ),
                                               borderRadius:
                                                   BorderRadius.circular(5),
                                               border: Border.all(
-                                                  color: AcnooAppColors.kPrimary
-                                                      .withOpacity(0.10)),
+                                                  color:
+                                                      AcnooAppColors.kPrimary),
                                             ),
-                                            child: InkWell(
-                                              onTap: () => Get.dialog(
-                                                ShowRemoveAlert(
-                                                  msg:
-                                                      'Are you sure you want to delete this photo?',
-                                                  onCancel: () => Get.close(1),
-                                                  onYes: () {
-                                                    if (image.runtimeType ==
-                                                        String) {
-                                                      controller.oldImages
-                                                          .remove(image);
-                                                    } else {
-                                                      controller.productImages
-                                                          .remove(image);
-                                                    }
-
-                                                    controller.update();
-                                                    Get.close(1);
-                                                  },
-                                                ),
-                                              ),
-                                              child: Icon(
-                                                MdiIcons.closeCircleOutline,
-                                                color: AcnooAppColors.k06,
-                                                size: 20,
-                                              ),
+                                            child: Icon(
+                                              Icons.add,
+                                              color: AcnooAppColors.kPrimary,
                                             ),
                                           ),
-                                        );
-                                      }),
-
-                                      //Add Image Button
-                                      InkWell(
-                                        onTap: () => Get.dialog(
-                                          AcnooImagePickerPopup(
-                                            galleryImage: () async =>
-                                                await controller
-                                                    .addProductImage(false),
-                                            cameraImage: () async =>
-                                                await controller
-                                                    .addProductImage(true),
-                                          ),
                                         ),
-                                        child: Container(
-                                          height: 64,
-                                          width: 64,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            border: Border.all(
-                                                color: AcnooAppColors.kPrimary),
-                                          ),
-                                          child: Icon(
-                                            Icons.add,
-                                            color: AcnooAppColors.kPrimary,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -244,26 +264,30 @@ class AddNewProductNewView extends StatelessWidget {
                             sliver: SliverList.list(
                               children: [
                                 // Product Name
-                                TextFormField(
-                                  controller: controller.productNameController,
-                                  keyboardType: TextInputType.name,
-                                  decoration: InputDecoration(
-                                    labelText: 'Product name*',
-                                    hintText: 'Enter Product Name',
-                                  ),
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) {
-                                      return "Please enter product name";
-                                    }
-                                    return null;
-                                  },
+                                Visibility(
+                                  visible: controller
+                                      .drawerSettings["item_info"]!["name"]!,
+                                  child: TextFormField(
+                                    controller:
+                                        controller.productNameController,
+                                    keyboardType: TextInputType.name,
+                                    decoration: InputDecoration(
+                                      labelText: 'Product name*',
+                                      hintText: 'Enter Product Name',
+                                    ),
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return "Please enter product name";
+                                      }
+                                      return null;
+                                    },
+                                  ).marginOnly(bottom: 20),
                                 ),
-                                const Gap(20),
 
                                 // Product Category
                                 Visibility(
                                   visible: controller.drawerSettings[
-                                      "Items Section"]!["Product Category"]!,
+                                      "item_info"]!["category"]!,
                                   child: ObxValue(
                                     (selectedCategory) =>
                                         DropdownButtonFormField2<num?>(
@@ -330,43 +354,60 @@ class AddNewProductNewView extends StatelessWidget {
                                 // Article Code / Product Code / SKU Code
                                 Visibility(
                                   visible: controller.drawerSettings[
-                                      "Items Section"]!["Barcode Scanning"]!,
+                                          "item_info"]!["sku_code"]! ||
+                                      controller.drawerSettings["item_info"]![
+                                          "barcode_scanning"]!,
                                   child: Row(
                                     children: [
                                       // SKU Code Field
-                                      Expanded(
-                                        flex: 6,
-                                        child: TextFormField(
-                                          controller:
-                                              controller.articleCodeController,
-                                          decoration: InputDecoration(
-                                            labelText: 'Article Code',
-                                            hintText: 'Enter article code',
+                                      Visibility(
+                                        visible: controller.drawerSettings[
+                                            "item_info"]!["sku_code"]!,
+                                        child: Expanded(
+                                          flex: 6,
+                                          child: TextFormField(
+                                            controller: controller
+                                                .articleCodeController,
+                                            decoration: InputDecoration(
+                                              labelText: 'Article Code',
+                                              hintText: 'Enter article code',
+                                            ),
                                           ),
                                         ),
                                       ),
-                                      Gap(14),
+                                      Visibility(
+                                        visible: controller.drawerSettings[
+                                                "item_info"]!["sku_code"]! &&
+                                            controller.drawerSettings[
+                                                    "item_info"]![
+                                                "barcode_scanning"]!,
+                                        child: const Gap(14),
+                                      ),
 
                                       // Scan Button
-                                      Expanded(
-                                        flex: 1,
-                                        child: InkResponse(
-                                          //TODO: Add Barcode scan
-                                          onTap: () => print('Scan Barcode'),
-                                          child: Container(
-                                            padding: const EdgeInsets.all(10),
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                  color: AcnooAppColors
-                                                      .kTextFiledBorder),
-                                              borderRadius:
-                                                  BorderRadius.circular(4),
-                                            ),
-                                            child: Icon(
-                                              MdiIcons.barcodeScan,
-                                              size: 24,
-                                              color: AcnooAppColors.kPrimary,
+                                      Visibility(
+                                        visible: controller.drawerSettings[
+                                            "item_info"]!["barcode_scanning"]!,
+                                        child: Expanded(
+                                          flex: 1,
+                                          child: InkResponse(
+                                            //TODO: Add Barcode scan
+                                            onTap: () => print('Scan Barcode'),
+                                            child: Container(
+                                              padding: const EdgeInsets.all(10),
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                border: Border.all(
+                                                    color: AcnooAppColors
+                                                        .kTextFiledBorder),
+                                                borderRadius:
+                                                    BorderRadius.circular(4),
+                                              ),
+                                              child: Icon(
+                                                MdiIcons.barcodeScan,
+                                                size: 24,
+                                                color: AcnooAppColors.kPrimary,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -376,39 +417,43 @@ class AddNewProductNewView extends StatelessWidget {
                                 ),
 
                                 // Product Type
-                                ObxValue(
-                                  (selectedProductType) =>
-                                      DropdownButtonFormField2<String?>(
-                                    buttonStyleData:
-                                        AcnooDropdownStyle.buttonStyle,
-                                    iconStyleData: AcnooDropdownStyle.iconStyle,
-                                    dropdownStyleData:
-                                        AcnooDropdownStyle.dropdownStyle,
-                                    menuItemStyleData:
-                                        AcnooDropdownStyle.menuItemStyle,
-                                    style: AcnooDropdownStyle.textStyle,
-                                    decoration: InputDecoration(
-                                      labelText: 'Product type',
+                                Visibility(
+                                  visible: controller.drawerSettings[
+                                      "variation"]!["variation_menu"]!,
+                                  child: ObxValue(
+                                    (selectedProductType) =>
+                                        DropdownButtonFormField2<String?>(
+                                      buttonStyleData:
+                                          AcnooDropdownStyle.buttonStyle,
+                                      iconStyleData:
+                                          AcnooDropdownStyle.iconStyle,
+                                      dropdownStyleData:
+                                          AcnooDropdownStyle.dropdownStyle,
+                                      menuItemStyleData:
+                                          AcnooDropdownStyle.menuItemStyle,
+                                      style: AcnooDropdownStyle.textStyle,
+                                      decoration: InputDecoration(
+                                        labelText: 'Product type',
+                                      ),
+                                      isExpanded: true,
+                                      value: selectedProductType.value,
+                                      items: [
+                                        DropdownMenuItem<String?>(
+                                          child: Text('Standard'),
+                                          value: 'Standard',
+                                        ),
+                                        DropdownMenuItem<String?>(
+                                          child: Text('Variation'),
+                                          value: 'Variation',
+                                        ),
+                                      ],
+                                      // Disabling dropdown if Variation is turned off
+                                      onChanged: (value) =>
+                                          selectedProductType.value = value,
                                     ),
-                                    isExpanded: true,
-                                    value: selectedProductType.value,
-                                    items: [
-                                      DropdownMenuItem<String?>(
-                                        child: Text('Standard'),
-                                        value: 'Standard',
-                                      ),
-                                      DropdownMenuItem<String?>(
-                                        child: Text('Variation'),
-                                        value: 'Variation',
-                                      ),
-                                    ],
-                                    // Disabling dropdown if Variation is turned off
-                                    onChanged: (value) =>
-                                        selectedProductType.value = value,
-                                  ),
-                                  controller.selectedProductType,
+                                    controller.selectedProductType,
+                                  ).marginOnly(bottom: 16),
                                 ),
-                                const Gap(16),
                               ],
                             ),
                           ),
@@ -417,7 +462,9 @@ class AddNewProductNewView extends StatelessWidget {
                           SliverToBoxAdapter(
                             child: ObxValue(
                               (productType) => Visibility(
-                                visible: productType.value == 'Variation',
+                                visible: productType.value == 'Variation' &&
+                                    controller.drawerSettings["variation"]![
+                                        "variation_menu"]!,
                                 child: ExpansionWidget(
                                   titleBuilder: (animationValue, easeInValue,
                                           isExpanded, toggleFunction) =>
@@ -518,8 +565,8 @@ class AddNewProductNewView extends StatelessWidget {
                                                       children: [
                                                         //-------Color Dropdown-------//
                                                         controller.drawerSettings[
-                                                                    'Items Variation']![
-                                                                'Color']!
+                                                                    "variation"]![
+                                                                "color"]!
                                                             ? SizedBox(
                                                                 width: windowSize
                                                                         .width /
@@ -632,8 +679,8 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                         //-------Size Dropdown-------//
                                                         controller.drawerSettings[
-                                                                    'Items Variation']![
-                                                                'Size']!
+                                                                    "variation"]![
+                                                                "size"]!
                                                             ? SizedBox(
                                                                 width: windowSize
                                                                         .width /
@@ -747,8 +794,8 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                         //-------Weight Dropdown-------//
                                                         controller.drawerSettings[
-                                                                    'Items Variation']![
-                                                                'Weight']!
+                                                                    "variation"]![
+                                                                "weight"]!
                                                             ? SizedBox(
                                                                 width: windowSize
                                                                         .width /
@@ -858,8 +905,8 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                         //-------Capacity Dropdown-------//
                                                         controller.drawerSettings[
-                                                                    'Items Variation']![
-                                                                'Capacity']!
+                                                                    "variation"]![
+                                                                'capacity']!
                                                             ? SizedBox(
                                                                 width: windowSize
                                                                         .width /
@@ -969,8 +1016,8 @@ class AddNewProductNewView extends StatelessWidget {
 
                                                         //-------Type Dropdown-------//
                                                         controller.drawerSettings[
-                                                                    'Items Variation']![
-                                                                'Type']!
+                                                                    "variation"]![
+                                                                "type"]!
                                                             ? SizedBox(
                                                                 width: windowSize
                                                                         .width /
@@ -1159,15 +1206,15 @@ class AddNewProductNewView extends StatelessWidget {
                                 // Brand & Model
                                 Visibility(
                                   visible: controller.drawerSettings[
-                                          "Items Section"]!["Model"]! ||
-                                      controller.drawerSettings[
-                                          "Items Section"]!["Brand"]!,
+                                          "item_info"]!["model"]! ||
+                                      controller.drawerSettings["item_info"]![
+                                          "brand"]!,
                                   child: Row(
                                     children: [
                                       // Brand Dropdown
                                       Visibility(
                                         visible: controller.drawerSettings[
-                                            "Items Section"]!["Brand"]!,
+                                            "item_info"]!["brand"]!,
                                         child: Expanded(
                                           child: ObxValue(
                                             (selectedBrand) =>
@@ -1191,12 +1238,12 @@ class AddNewProductNewView extends StatelessWidget {
                                               items: [
                                                 // First Item
                                                 AcnooDropdownStyle.firstItem(
-                                                  title: controller
-                                                                  .drawerSettings[
-                                                              "Items Section"]![
-                                                          "Model"]!
-                                                      ? '#'
-                                                      : 'Select Brand',
+                                                  title:
+                                                      controller.drawerSettings[
+                                                                  "item_info"]![
+                                                              "model"]!
+                                                          ? '#'
+                                                          : 'Select Brand',
                                                   actionTitle: '+Add New',
                                                   onTap: () async {
                                                     controller.selectedBrand
@@ -1244,16 +1291,16 @@ class AddNewProductNewView extends StatelessWidget {
                                       // Middle Gap
                                       Visibility(
                                         visible: controller.drawerSettings[
-                                                "Items Section"]!["Model"]! &&
+                                                "item_info"]!["model"]! &&
                                             controller.drawerSettings[
-                                                "Items Section"]!["Brand"]!,
+                                                "item_info"]!["brand"]!,
                                         child: const Gap(16),
                                       ),
 
                                       // Model Dropdown
                                       Visibility(
                                         visible: controller.drawerSettings[
-                                            "Items Section"]!["Model"]!,
+                                            "item_info"]!["model"]!,
                                         child: Expanded(
                                           child: ObxValue(
                                             (selectedModel) =>
@@ -1277,12 +1324,12 @@ class AddNewProductNewView extends StatelessWidget {
                                               items: [
                                                 // First Item
                                                 AcnooDropdownStyle.firstItem(
-                                                  title: controller
-                                                                  .drawerSettings[
-                                                              'Items Section']![
-                                                          'Brand']!
-                                                      ? '#'
-                                                      : 'Select Model',
+                                                  title:
+                                                      controller.drawerSettings[
+                                                                  'item_info']![
+                                                              'brand']!
+                                                          ? '#'
+                                                          : 'Select Model',
                                                   actionTitle: '+Add New',
                                                   onTap: () async {
                                                     controller
@@ -1353,18 +1400,18 @@ class AddNewProductNewView extends StatelessWidget {
                                 // Product Warrenty Dropdown
                                 Visibility(
                                   visible: controller.drawerSettings[
-                                      "Items Section"]!['Warranty']!,
+                                      "item_info"]!["warranty"]!,
 
                                   // ||controller
                                   // .drawerSettings['Items Variation']![
                                   //     'Type']!
-                                  // .value,
+                                  // ,
                                   child: Row(
                                     children: [
                                       // Product Warrenty Dropdown
                                       Visibility(
                                         visible: controller.drawerSettings[
-                                            "Items Section"]!['Warranty']!,
+                                            "item_info"]!['warranty']!,
                                         child: Expanded(
                                           child: ObxValue(
                                             (selectedWarranty) =>

@@ -24,7 +24,7 @@ class StockTab extends StatelessWidget {
         children: [
           // Product Quantity Field
           Visibility(
-            visible: controller.drawerSettings["Item Stock"]!["Quantity"]!,
+            visible: controller.drawerSettings["item_stock"]!["quantity"]!,
             child: TextFormField(
               controller: controller.productQtyController,
               keyboardType: TextInputType.number,
@@ -36,7 +36,7 @@ class StockTab extends StatelessWidget {
                 // Add Serial No.
                 suffixIcon: Visibility(
                   visible:
-                      controller.drawerSettings["Item Stock"]!["Serial No"]!,
+                      controller.drawerSettings["item_stock"]!["serial_no"]!,
                   child: IconButton(
                     onPressed: () => _getSerialPopup(
                       context,
@@ -57,7 +57,7 @@ class StockTab extends StatelessWidget {
 
           // Product Free Quantity
           Visibility(
-            visible: controller.drawerSettings["Item Stock"]!["Free Quantity"]!,
+            visible: controller.drawerSettings["item_stock"]!["free_quantity"]!,
             child: TextFormField(
               controller: controller.freeQtyController,
               keyboardType: TextInputType.number,
@@ -75,7 +75,7 @@ class StockTab extends StatelessWidget {
 
           // Product Unit
           Visibility(
-            visible: controller.drawerSettings["Item Stock"]!["Unit"]!,
+            visible: controller.drawerSettings["item_stock"]!["unit"]!,
             child: ObxValue(
               (selectedUnit) => DropdownButtonFormField2(
                 buttonStyleData: AcnooDropdownStyle.buttonStyle,
@@ -126,7 +126,7 @@ class StockTab extends StatelessWidget {
 
           // Warehouse Dropdown
           Visibility(
-            visible: controller.drawerSettings["Items Section"]!["Warehouse"]!,
+            visible: controller.drawerSettings["item_info"]!["warehouse"]!,
             child: ObxValue(
               (selectedWarehourse) => DropdownButtonFormField2(
                 buttonStyleData: AcnooDropdownStyle.buttonStyle,
@@ -181,14 +181,14 @@ class StockTab extends StatelessWidget {
           // Low Stock QTY & Expiry Date
           Visibility(
             visible:
-                controller.drawerSettings["Item Stock"]!["Low Quantity"]! ||
-                    controller.drawerSettings["Item Stock"]!["Expire Date"]!,
+                controller.drawerSettings["item_stock"]!["low_quantity"]! ||
+                    controller.drawerSettings["item_stock"]!["expire_date"]!,
             child: Row(
               children: [
                 // Low Stock Quantity
                 Visibility(
                   visible:
-                      controller.drawerSettings["Item Stock"]!["Low Quantity"]!,
+                      controller.drawerSettings["item_stock"]!["low_quantity"]!,
                   child: Expanded(
                     child: TextFormField(
                       controller: controller.lowStockController,
@@ -210,15 +210,15 @@ class StockTab extends StatelessWidget {
                 // Middle Gap
                 Visibility(
                   visible: controller
-                          .drawerSettings["Item Stock"]!["Low Quantity"]! &&
-                      controller.drawerSettings["Item Stock"]!["Expire Date"]!,
+                          .drawerSettings["item_stock"]!["low_quantity"]! &&
+                      controller.drawerSettings["item_stock"]!["expire_date"]!,
                   child: const Gap(16),
                 ),
 
                 // Expiry Date
                 Visibility(
                   visible:
-                      controller.drawerSettings["Item Stock"]!["Expire Date"]!,
+                      controller.drawerSettings["item_stock"]!["expire_date"]!,
                   child: Expanded(
                     child: TextFormField(
                       readOnly: true,
@@ -249,14 +249,14 @@ class StockTab extends StatelessWidget {
           // Manufacturer & Manufacturing Date
           Visibility(
             visible: controller
-                    .drawerSettings["Item Stock"]!["Manufacturer"]! ||
-                controller.drawerSettings["Item Stock"]!["Manufacturer Date"]!,
+                    .drawerSettings["item_stock"]!["manufacturer"]! ||
+                controller.drawerSettings["item_stock"]!["manufacturer_date"]!,
             child: Row(
               children: [
                 // Manufacture Field
                 Visibility(
                   visible:
-                      controller.drawerSettings["Item Stock"]!["Manufacturer"]!,
+                      controller.drawerSettings["item_stock"]!["manufacturer"]!,
                   child: Expanded(
                     child: TextFormField(
                       controller: controller.manufactureController,
@@ -272,16 +272,16 @@ class StockTab extends StatelessWidget {
                 // Middle Gap
                 Visibility(
                   visible: controller
-                          .drawerSettings["Item Stock"]!["Manufacturer"]! &&
+                          .drawerSettings["item_stock"]!["manufacturer"]! &&
                       controller
-                          .drawerSettings["Item Stock"]!["Manufacturer Date"]!,
+                          .drawerSettings["item_stock"]!["manufacturer_date"]!,
                   child: const Gap(16),
                 ),
 
                 // Manufacturing Date
                 Visibility(
                   visible: controller
-                      .drawerSettings["Item Stock"]!["Manufacturer Date"]!,
+                      .drawerSettings["item_stock"]!["manufacturer_date"]!,
                   child: Expanded(
                     child: TextFormField(
                       readOnly: true,
@@ -311,8 +311,7 @@ class StockTab extends StatelessWidget {
 
           //Description
           Visibility(
-            visible:
-                controller.drawerSettings["Items Section"]!["Description"]!,
+            visible: controller.drawerSettings["item_info"]!["description"]!,
             child: TextFormField(
               controller: controller.descriptionController,
               maxLines: 3,
