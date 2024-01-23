@@ -138,7 +138,7 @@ class AcnooSwitch extends StatefulWidget {
   const AcnooSwitch._({
     required this.key,
     required this.value,
-    required this.onChanged,
+    this.onChanged,
     required this.height,
     required this.width,
     this.customPadding,
@@ -152,7 +152,7 @@ class AcnooSwitch extends StatefulWidget {
 
   final Key? key;
   final bool value;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool>? onChanged;
   final double height;
   final double width;
   final EdgeInsetsGeometry? customPadding;
@@ -192,7 +192,7 @@ class AcnooSwitch extends StatefulWidget {
   const AcnooSwitch.medium({
     Key? key,
     required bool value,
-    required ValueChanged<bool> onChanged,
+    ValueChanged<bool>? onChanged,
     Color? activeTrackColor,
     Color? activeThumbColor,
     Color? inactiveTrackColor,
@@ -250,11 +250,11 @@ class _AcnooSwitchState extends State<AcnooSwitch> {
       child: GestureDetector(
         onTap: () {
           final newValue = !widget.value;
-          widget.onChanged(newValue);
+          widget.onChanged?.call(newValue);
         },
         onPanEnd: (_) {
           final newValue = !widget.value;
-          widget.onChanged(newValue);
+          widget.onChanged?.call(newValue);
         },
         child: AnimatedContainer(
           height: widget.height,
@@ -645,11 +645,11 @@ class BuildToggleRow extends StatelessWidget {
     super.key,
     required this.title,
     required this.value,
-    required this.onChanged,
+    this.onChanged,
   });
   final String title;
   final bool value;
-  final Function(bool value) onChanged;
+  final void Function(bool value)? onChanged;
 
   @override
   Widget build(BuildContext context) {
