@@ -2,9 +2,12 @@ import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'business_settings_mode.dart' as bsm;
+
+part 'business_settings_title_dict.dart';
 
 class BusinessSettingsRepository extends GetxService {
   final _apiConf = AcnooAppApi();
@@ -29,6 +32,7 @@ class BusinessSettingsRepository extends GetxService {
 
     return headers;
   }
+
   //-----------Request Header-------------//
 
   //----------Http Client----------//
@@ -47,7 +51,9 @@ class BusinessSettingsRepository extends GetxService {
       ),
     );
   //----------Http Client---------//
+
   bsm.BaseSettings? cloudSettings;
+  late final titleDict = AcnooSettingsDict();
 
   //-----------Get Settings-------------//
   Future<void> getBusinessSettings({
@@ -72,8 +78,76 @@ class BusinessSettingsRepository extends GetxService {
       print(e);
     }
   }
-
   //-----------Get Settings-------------//
+
+  //-----------Update Settings-------------//
+  Future<String?> updateBusinessSettings({
+    required ABSettingsType settingsType,
+    required Map<String, Map<String, bool>> settings,
+  }) async {
+    Map<String, Map<String, Map<String, bool>>> _newSettings = {};
+    switch (settingsType) {
+      case ABSettingsType.PRODUCT:
+        _newSettings[ABSettingsType.PRODUCT.postPrefix] = settings;
+        break;
+      case ABSettingsType.SALE:
+        _newSettings[ABSettingsType.SALE.postPrefix] = settings;
+        break;
+      case ABSettingsType.PURCHASE:
+        _newSettings[ABSettingsType.PURCHASE.postPrefix] = settings;
+        break;
+      case ABSettingsType.PARTY:
+        _newSettings[ABSettingsType.PARTY.postPrefix] = settings;
+        break;
+      case ABSettingsType.INVOICE:
+        _newSettings[ABSettingsType.INVOICE.postPrefix] = settings;
+        break;
+      case ABSettingsType.SMS:
+        _newSettings[ABSettingsType.SMS.postPrefix] = settings;
+        break;
+      case ABSettingsType.ONLINE_STORE:
+        _newSettings[ABSettingsType.ONLINE_STORE.postPrefix] = settings;
+        break;
+      default:
+    }
+
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.businessSettings,
+        options: dio.Options(
+          headers: _getHeaders(token: _token),
+        ),
+        data: _newSettings,
+      )
+          .timeout(Duration(seconds: 20), onTimeout: () {
+        throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+      });
+      if (_response.statusCode == 200) {
+        await getBusinessSettings(reloadSettings: true);
+        return null;
+      }
+      return 'Something went wrong, please try again';
+    } on dio.DioException catch (e) {
+      String? _errorMessage;
+      switch (e.type) {
+        case dio.DioExceptionType.sendTimeout ||
+              dio.DioExceptionType.receiveTimeout ||
+              dio.DioExceptionType.connectionTimeout:
+          _errorMessage = 'Could not save settings, please try again';
+          break;
+
+        case dio.DioExceptionType.unknown:
+          _errorMessage = 'Could not save settings, please try again';
+          break;
+        default:
+      }
+
+      return _errorMessage;
+    }
+  }
+  //-----------Update Settings-------------//
+
   @override
   void onInit() {
     _token = _box.readData(_storageKeys.bearerToken);

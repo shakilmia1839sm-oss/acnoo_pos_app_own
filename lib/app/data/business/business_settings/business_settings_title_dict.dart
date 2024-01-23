@@ -1,0 +1,190 @@
+part of 'business_settings_repo.dart';
+
+class AcnooSettingsDict {
+  Map<String, String> _refSettings = <String, String>{
+    // Product Section
+    "product_item_info": "Item Info",
+    "product_warehouse": "Warehouse",
+    "product_sku_code": "Product Code",
+    "product_name": "Product Name",
+    "product_category": "Product Category",
+    "product_brand": "Brand",
+    "product_model": "Model",
+    "product_shipping_service_charge": "Shipping/Service Charge",
+    "product_image": "Image",
+    "product_warranty": "Warranty",
+    "product_description": "Description",
+    "product_barcode_scanning": "Barcode Scanning",
+    "product_price": "Price",
+    "product_sale_price": "Sale Price",
+    "product_purchase_price": "Purchase Price",
+    "product_wholesale_price": "Wholesale Price",
+    "product_dealer_price": "Dealer Price",
+    "product_product_discount": "Product Discount",
+    "product_taxes_discount": "Tax & Discount",
+    "product_vat_invoice": "Vat Invoice",
+    "product_purchase_price_tax": "Purchase Price Tax",
+    "product_sale_price_tax": "Sale Price Tax",
+    "product_variation": "Variation",
+    "product_variation_menu": "Variation Menu",
+    "product_size": "Size",
+    "product_color": "Color",
+    "product_weight": "Weight",
+    "product_type": "Type",
+    "product_capacity": "Capacity",
+    "product_item_stock": "Item Stock",
+    "product_unit": "Unit",
+    "product_quantity": "Quantity",
+    "product_serial_no": "Serial No",
+    "product_free_quantity": "Free Quantity",
+    "product_low_quantity": "Low Quantity",
+    "product_expire_date": "Expire Date",
+    "product_manufacturer": "Manufacturer",
+    "product_manufacturer_date": "Manufacturer Date",
+    "product_bulk_product": "Bulk Product",
+    "product_download_form": "Download Form",
+    "product_upload_form": "Upload Form",
+
+    // Sales Settings
+    "sale_transaction_header": "Transaction Header",
+    "sale_invoice_no": "Invoice No",
+    "sale_date": "Date",
+    "sale_time": "Time",
+    "sale_parties_name": "Parties Name",
+    "sale_sales_by": "Sales By",
+    "sale_description": "Descriptiom",
+    "sale_image": "Image",
+    "sale_taxes_discount_total": "Total Taxes & Discount",
+    "sale_discount": "Discount",
+    "sale_tax": "Tax",
+    "sale_loan": "Loan",
+    "sale_interest": "Interest",
+    "sale_Number_of_installment": "Number of Installment",
+    "sale_amount_of_installment": "Installment Amount",
+    "sale_collect": "Collect",
+    "sale_installment_start_date": "Installment Start Date",
+
+    // Purchase Settings
+    "purchase_transaction_header": "Transaction Header",
+    "purchase_invoice_no": "Invoice No",
+    "purchase_date": "Date",
+    "purchase_time": "Time",
+    "purchase_parties_name": "Parties Name",
+    "purchase_sales_by": "Sales By",
+    "purchase_description": "Description",
+    "purchase_image": "Image",
+    "purchase_taxes_discount_total": "Total Taxes & Discount",
+    "purchase_discount": "Discount",
+    "purchase_tax": "Tax",
+
+    // Party Settings
+    "party_party_section": "Party Section",
+    "party_party_name": "Party Name",
+    "party_party_type": "Party Type",
+    "party_phone_sumber": "Phone Number",
+    "party_Email": "Email",
+    "party_balance": "Party Balance",
+    "party_opening_balance": "Opening Balance",
+    "party_advance": "Advance",
+    "party_credit_limit": "Credit Limit",
+    "party_date": "Date",
+    "party_address": "Party Address",
+    "party_email": "Email",
+    "party_nid_passport": "NID/Passport",
+    "party_reference": "Party Reference",
+    "party_full_name": "Full Name",
+    "party_mobile_number": "Mobile Number",
+
+    // Invoice Print Settings
+    "invoice_printer_settings": "Printer Settings",
+    "invoice_print_text_size": "Print Text Size",
+    "invoice_page_size": "Page Size",
+    "invoice_company_info": "Company Info",
+    "invoice_logo": "Company Logo",
+    "invoice_name": "Company Name",
+    "invoice_name_text_size": "Name Text Size",
+    "invoice_mobile": "Mobile Number",
+    "invoice_email": "Email Address",
+    "invoice_address": "Business Address",
+    "invoice_print_taxes": "Print Taxes",
+    "invoice_sl_no": "Serial No",
+    "invoice_product_details": "Product Details",
+    "invoice_total_item_quantity": "Total Item Qty",
+    "invoice_unit_amount": "Unit Amount",
+    "invoice_total_amount": "Total Amount",
+    "invoice_discount": "Discount",
+    "invoice_vat": "Vat",
+    "invoice_received_amount": "Received Amount",
+    "invoice_due_amount": "Due Amount",
+    "invoice_action": "Actions",
+    "invoice_print": "Print",
+    "invoice_pos_print": "POS Print",
+    "invoice_share": "Share",
+
+    // SMS Settings
+    "sms_use_sms_systems": "Use SMS System",
+    "sms_pos_system": "POS System",
+    "sms_personal_use": "Personal Use",
+    "sms_other_business": "Other Business",
+    "sms_menu": "Menu",
+    "sms_send_sms": "Send SMS",
+    "sms_group": "Group",
+    "sms_schedule": "Schedule",
+    "sms_sms_camping": "SMS Camping",
+    "sms_template": "Template",
+    "sms_report": "Report",
+    "sms_input_content": "Input Content",
+    "sms_select_sender_id": "Select Sender ID",
+    "sms_select_sms_type": "Select SMS Type",
+    "sms_enter_sms_content": "Enter SMS Content",
+    "sms_insert_sms_template": "Insett SMS Template",
+    "sms_schedule_sms": "Schedule SMS",
+
+    // Online Store
+    "online_store_accept_online_orders": "Accept Online Orders",
+    "online_store_delivery_charges": "Delivery Charges",
+    "online_store_tax": "Tax",
+    "online_store_item_discount": "Item Discount",
+    "online_store_in_stock": "In Stock",
+  };
+
+  String? getSettingsTitle(String? key) => _refSettings[key] ?? key;
+}
+
+enum ABSettingsType {
+  PRODUCT(
+    titlePrefix: 'product_',
+    postPrefix: 'product',
+  ),
+  SALE(
+    titlePrefix: 'sale_',
+    postPrefix: 'sale_settings',
+  ),
+  PURCHASE(
+    titlePrefix: 'purchase_',
+    postPrefix: 'purchase_settings',
+  ),
+  PARTY(
+    titlePrefix: 'party_',
+    postPrefix: 'party_settings',
+  ),
+  INVOICE(
+    titlePrefix: 'invoice_',
+    postPrefix: 'invoice_print_settings',
+  ),
+  SMS(
+    titlePrefix: 'sms_',
+    postPrefix: 'sms_settings',
+  ),
+  ONLINE_STORE(
+    titlePrefix: 'online_store_',
+    postPrefix: 'online_store_settings',
+  );
+
+  final String titlePrefix;
+  final String postPrefix;
+  const ABSettingsType({
+    required this.titlePrefix,
+    required this.postPrefix,
+  });
+}
