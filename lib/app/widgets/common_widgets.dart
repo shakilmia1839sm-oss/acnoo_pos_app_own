@@ -663,15 +663,23 @@ class BuildToggleRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: AcnooTextStyle.kSubtitleText,
+          Flexible(
+            flex: 8,
+            child: Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AcnooTextStyle.kSubtitleText,
+            ),
           ),
-          AcnooSwitch.medium(
-            value: value,
-            onChanged: onChanged,
-            inactiveThumbColor: AcnooAppColors.kWhite,
-            inactiveTrackColor: Color(0xff9F9F9F),
+          Flexible(
+            flex: 3,
+            child: AcnooSwitch.medium(
+              value: value,
+              onChanged: onChanged,
+              inactiveThumbColor: AcnooAppColors.kWhite,
+              inactiveTrackColor: Color(0xff9F9F9F),
+            ),
           ),
         ],
       ),
