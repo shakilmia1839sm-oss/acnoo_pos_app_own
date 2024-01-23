@@ -642,11 +642,11 @@ class AcnooInfoRow extends StatelessWidget {
 //Toggle Row
 class BuildToggleRow extends StatelessWidget {
   const BuildToggleRow({
-    Key? key,
+    super.key,
     required this.title,
     required this.value,
     required this.onChanged,
-  }) : super(key: key);
+  });
   final String title;
   final bool value;
   final Function(bool value) onChanged;
