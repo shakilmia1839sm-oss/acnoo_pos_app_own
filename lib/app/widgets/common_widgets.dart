@@ -1103,3 +1103,34 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
     );
   }
 }
+
+// Dashed Divider
+class AcnooDashedDivider extends StatelessWidget {
+  const AcnooDashedDivider({
+    super.key,
+    this.dashColor,
+  });
+  final Color? dashColor;
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final Size _size = constraints.biggest;
+        return Row(
+          children: List.generate(
+            (_size.width / 4).round(),
+            (index) => Expanded(
+              child: Text(
+                index % 2 == 0 ? '-' : (' '),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: dashColor,
+                    ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
