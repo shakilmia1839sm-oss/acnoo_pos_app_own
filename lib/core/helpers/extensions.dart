@@ -18,7 +18,7 @@ extension AcnooStringExtension on String {
 }
 
 extension AddCommaSeparator on num {
-  String get addCommaSeparator => this.toString().replaceAllMapped(
+  String get addCommaSeparator => this.toStringAsFixed(2).replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
 }
 
