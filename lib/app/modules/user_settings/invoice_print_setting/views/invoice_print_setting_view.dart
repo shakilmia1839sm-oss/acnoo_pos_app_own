@@ -180,12 +180,9 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         body: AcnooScaffoldContainer(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-            child: (1 == 1)
-                ? AcnooThermalPrintPreview(controller: controller)
-                : SizedBox(),
-          ),
+          child: (1 == 1)
+              ? AcnooThermalPrintPreview(controller: controller)
+              : SizedBox(),
         ),
       ),
     );

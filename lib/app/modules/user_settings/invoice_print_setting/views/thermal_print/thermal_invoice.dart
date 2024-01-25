@@ -12,14 +12,16 @@ class AcnooThermalPrintPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final Size _size = constraints.biggest;
+        final _size = constraints.biggest;
+
         return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: Column(
             children: [
               // Company Header
               Align(
-                child: __TCompanyHeader(
-                  logo: (controller.userInfo?.image
+                child: __THCompanyHeader(
+                  companyLogo: (controller.userInfo?.image
                               ?.split('storage/')
                               .join('')
                               .isNotEmpty ??
@@ -30,47 +32,62 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                         )
                       : null,
                   companyName: controller.userInfo?.business?.name,
-                  companyPhoneNumber: controller.userInfo?.phone ?? '',
+                  companyMobile: controller.userInfo?.phone,
+                  companyEmail: controller.userInfo?.email,
                   companyAddress:
-                      controller.userInfo?.business?.businessAddress ?? '',
-                  showLogo: controller
+                      controller.userInfo?.business?.businessAddress,
+                  showCompanyLogo: controller
                       .drawerSettings['Print Company Info']!['Company Logo']!
                       .value,
-                  showName: controller
+                  showCompanyName: controller
                       .drawerSettings['Print Company Info']!['Company Name']!
                       .value,
-                  showPhoneNumber: controller
+                  showCompanyMobile: controller
                       .drawerSettings['Print Company Info']!['Mobile number']!
                       .value,
-                  showAddress: controller
+                  showCompanyEmail: controller
+                      .drawerSettings['Print Company Info']!['Email']!.value,
+                  showCompanyAddress: controller
                           .drawerSettings['Print Company Info']!['Address']!
                           .value &&
                       controller.userInfo?.business?.businessAddress != null,
-                ).marginOnly(bottom: _size.width * 0.018),
+                ),
               ),
 
-              // Customer & Transaction Info
-              __TPartyTransactionInfo(
-                partyName: controller.saleInvoice?.party?.name ??
+              // Invoice Header
+              __THInvoiceHeader(
+                customerName: controller.saleInvoice?.party?.name ??
                     controller.purchaseInvoice?.party?.name ??
                     (controller.dueInvoice?.purchase?.party?.name ??
                         controller.dueInvoice?.sale?.party?.name),
-                partyPhoneNumber: controller.saleInvoice?.party?.phone ??
+                customerMobile: controller.saleInvoice?.party?.phone ??
                     controller.purchaseInvoice?.party?.phone ??
                     (controller.dueInvoice?.purchase?.party?.phone ??
                         controller.dueInvoice?.sale?.party?.phone),
                 invoiceNumber: controller.saleInvoice?.invoice ??
                     controller.purchaseInvoice?.purchaseInvoice ??
                     controller.dueInvoice?.invoice,
-                invoiceDate: controller.purchaseInvoice?.purchaseDate ??
-                    DateTime.tryParse(
-                      controller.saleInvoice?.saleDate ?? '20240110 242000',
-                    ),
-                paymentID: controller.saleInvoice?.paymentTypeId ??
-                    controller.purchaseInvoice?.paymentTypeId,
-              ).marginOnly(bottom: _size.width * 0.032),
+                invoiceDate: DateFormat('dd/MM/yyyy').format(
+                  controller.purchaseInvoice?.purchaseDate ??
+                      DateTime.tryParse(
+                        controller.saleInvoice?.saleDate ?? '20240110 242000',
+                      ) ??
+                      DateTime.now(),
+                ),
+                paymentType: switch (controller.saleInvoice?.paymentTypeId ??
+                    controller.purchaseInvoice?.paymentTypeId) {
+                  1 => "Cash",
+                  2 => "Bank",
+                  3 => "Cheque",
+                  4 => "Mobile Banking",
+                  5 => "Loan",
+                  _ => "Cash"
+                },
+                //TODO:Fix Sales By Later
+                salesBy: 'Acnoo',
+              ),
 
-              // Invoice Widget
+              // Invoice Items & Amount Calculations
               switch (controller.invoiceType) {
                 AcnooInvoiceType.DUE => _DueInvoice(
                     controller: controller,
@@ -82,15 +99,69 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                   ),
                 AcnooInvoiceType.SALE ||
                 AcnooInvoiceType.PURCHASE =>
-                  _SalePurchaseInvoice(
-                    controller: controller,
+                  __THInvoiceItems(
+                    itemNames: controller.saleInvoice?.saleDetails
+                            ?.map((sale) => sale.product?.name)
+                            .toList() ??
+                        controller.purchaseInvoice?.purchaseDetails
+                            ?.map((purchase) => purchase.product?.name)
+                            .toList() ??
+                        [],
+                    itemPrices: controller.saleInvoice?.saleDetails
+                            ?.map((sale) => sale.salePrice ?? 0)
+                            .toList() ??
+                        controller.purchaseInvoice?.purchaseDetails
+                            ?.map((purchase) => purchase.purchasePrice ?? 0)
+                            .toList() ??
+                        [],
+                    itemQuantities: controller.saleInvoice?.saleDetails
+                            ?.map((sale) => sale.quantity ?? 0)
+                            .toList() ??
+                        controller.purchaseInvoice?.purchaseDetails
+                            ?.map((purchase) => purchase.quantity ?? 0)
+                            .toList() ??
+                        [],
+                    itemSubtotals: controller.saleInvoice?.saleDetails
+                            ?.map((sale) => sale.totalPrice ?? 0)
+                            .toList() ??
+                        controller.purchaseInvoice?.purchaseDetails
+                            ?.map((purchase) => purchase.totalPrice ?? 0)
+                            .toList() ??
+                        [],
+                    invoiceSubtotal: controller.saleInvoice?.totalAmount ??
+                        controller.purchaseInvoice?.totalAmount ??
+                        0,
+                    invoiceDiscount: controller.saleInvoice?.discount ??
+                        controller.purchaseInvoice?.discount ??
+                        0,
+                    invoiceVAT: controller.saleInvoice?.vatAmount ??
+                        controller.purchaseInvoice?.vatAmount ??
+                        0,
+                    invoiceGrandTotal: controller.saleInvoice?.grandTotal ??
+                        controller.purchaseInvoice?.grandTotal ??
+                        0,
+                    invoicePaid: controller.saleInvoice?.paidAmount ??
+                        controller.purchaseInvoice?.paidAmount ??
+                        0,
+
+                    // TODO:Add Party Prvious Due Later
+                    previousDue: 0,
+                    invoiceDue: controller.saleInvoice?.dueAmount ??
+                        controller.purchaseInvoice?.dueAmount ??
+                        0,
                   ),
               },
 
-              // Credit & Thank you message
-              __TCopyrightInfo(
-                invoiceType: controller.invoiceType,
-              ).marginOnly(top: _size.width * 0.072),
+              Gap(_size.width * 0.096),
+
+              // Copyright & Message
+              __THCopyrightMessage(
+                transactionTime:
+                    DateTime.tryParse(controller.saleInvoice?.saleDate ?? '') ??
+                        controller.purchaseInvoice?.purchaseDate ??
+                        controller.dueInvoice?.collectDate ??
+                        DateTime.now(),
+              ),
             ],
           ),
         );
@@ -99,176 +170,255 @@ class AcnooThermalPrintPreview extends StatelessWidget {
   }
 }
 
-class __TCompanyHeader extends StatelessWidget {
-  const __TCompanyHeader({
+class __THCompanyHeader extends StatelessWidget {
+  const __THCompanyHeader({
     super.key,
-    this.logo,
+    this.companyLogo,
     this.companyName,
-    this.companyPhoneNumber,
+    this.companyMobile,
+    this.companyEmail,
     this.companyAddress,
-    this.showLogo = true,
-    this.showName = true,
-    this.showPhoneNumber = true,
-    this.showAddress = true,
+
+    // Visibility Props
+    this.showCompanyLogo = true,
+    this.showCompanyName = true,
+    this.showCompanyMobile = true,
+    this.showCompanyEmail = true,
+    this.showCompanyAddress = true,
   });
-  final ImageProvider<Object>? logo;
+
+  final ImageProvider<Object>? companyLogo;
   final String? companyName;
-  final String? companyPhoneNumber;
+  final String? companyMobile;
+  final String? companyEmail;
   final String? companyAddress;
 
-  final bool showLogo;
-  final bool showName;
-  final bool showPhoneNumber;
-  final bool showAddress;
+  // Visibility Props
+  final bool showCompanyLogo;
+  final bool showCompanyName;
+  final bool showCompanyMobile;
+  final bool showCompanyEmail;
+  final bool showCompanyAddress;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final Size _size = constraints.biggest;
+        final _size = constraints.biggest;
 
-        return Column(
-          children: [
-            // Company Logo
-            Visibility(
-              visible: showLogo,
-              child: Container(
-                height: _size.width * 0.2,
-                width: _size.width * 0.2,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
-                  shape: BoxShape.circle,
-                  image: logo != null ? DecorationImage(image: logo!) : null,
-                  color: logo != null ? null : AcnooAppColors.kStarColor,
-                ),
-              ).marginOnly(bottom: _size.width * 0.016),
-            ),
-
-            // Company Name
-            Visibility(
-              visible: showName,
-              child: Text(
-                companyName ?? 'Maan Technology',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
+        return SizedBox(
+          // width: _size.width - (_size.width * 0.05),
+          child: Column(
+            children: [
+              // Company Logo
+              Visibility(
+                visible: showCompanyLogo,
+                child: Align(
+                  child: Container(
+                    height: _size.width * 0.176,
+                    width: _size.width * 0.176,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: AcnooAppColors.kPrimary,
+                        width: 2,
+                      ),
+                      shape: BoxShape.circle,
+                      image: companyLogo != null
+                          ? DecorationImage(image: companyLogo!)
+                          : null,
+                      color: companyLogo != null
+                          ? null
+                          : AcnooAppColors.kStarColor,
                     ),
-              ).marginOnly(bottom: _size.width * 0.004),
-            ),
+                  ),
+                ).marginOnly(bottom: _size.width * 0.032),
+              ),
 
-            // Company Phone Number
-            Visibility(
-              visible: showPhoneNumber,
-              child: Text(
-                "Mobile: ${companyPhoneNumber ?? '1234567890'}",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: 12,
-                    ),
-              ).marginOnly(bottom: _size.width * 0.004),
-            ),
+              // Company Name
+              Visibility(
+                visible: showCompanyName,
+                child: Text(
+                  companyName ?? 'Store Name',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        height: 14.52 / 16,
+                      ),
+                ).marginOnly(bottom: _size.width * 0.016),
+              ),
 
-            // Company Address
-            Visibility(
-              visible: showAddress,
-              child: Text(
-                companyAddress ?? 'RH Home Cener, 2nd floor',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: 12,
-                    ),
-              ).marginOnly(bottom: _size.width * 0.016),
-            ),
-            Divider(color: AcnooAppColors.kLine, thickness: 1),
-          ],
+              //Company Mobile & Email
+              Visibility(
+                visible: showCompanyMobile || showCompanyEmail,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      if (showCompanyMobile) ...[
+                        TextSpan(
+                          text: 'Mobile: ',
+                          children: [
+                            TextSpan(
+                              text: companyMobile ?? 'N/A',
+                            ),
+                          ],
+                        ),
+                      ],
+                      if (showCompanyMobile && showCompanyEmail) ...[
+                        TextSpan(text: ' , ')
+                      ],
+                      if (showCompanyEmail) ...[
+                        TextSpan(
+                          text: 'Email: ',
+                          children: [
+                            TextSpan(
+                                text: companyEmail ?? 'N/A',
+                                semanticsLabel: 'asdasd'),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: 12,
+                        height: 9.68 / 12,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ).marginOnly(bottom: _size.width * 0.016),
+              ),
+
+              //Company Address
+              Visibility(
+                visible: showCompanyAddress,
+                child: Text(
+                  'Address : ${companyAddress ?? 'N/A'}',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: 12,
+                        height: 13.68 / 12,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ).marginOnly(bottom: _size.width * 0.016),
+              ),
+
+              // Divider
+              AcnooDashedDivider(
+                dashColor: AcnooAppColors.k03,
+              ),
+            ],
+          ),
         );
       },
     );
   }
 }
 
-class __TPartyTransactionInfo extends StatelessWidget {
-  const __TPartyTransactionInfo({
+class __THInvoiceHeader extends StatelessWidget {
+  const __THInvoiceHeader({
     super.key,
-    this.partyName,
-    this.partyPhoneNumber,
-    this.paymentID,
     this.invoiceNumber,
     this.invoiceDate,
+    this.invoiceDueDate,
+    this.customerName,
+    this.customerMobile,
+    this.paymentType,
+    this.salesBy,
   });
 
-  final String? partyName;
-  final String? partyPhoneNumber;
-  final int? paymentID;
-
   final String? invoiceNumber;
-  final DateTime? invoiceDate;
+  final String? invoiceDate;
+  final String? invoiceDueDate;
+  final String? customerName;
+  final String? customerMobile;
+  final String? paymentType;
+  final String? salesBy;
 
   @override
   Widget build(BuildContext context) {
+    final Map<String, dynamic> _invoiceInfo = {
+      'Invoice No.': invoiceNumber,
+      'Date': invoiceDate,
+      //  '' : invoiceDueDate,
+      'Customer': customerName,
+      'Mobile': customerMobile,
+      'Payment Type': paymentType,
+      'Sales By': salesBy,
+    };
     return LayoutBuilder(
       builder: (context, constraints) {
-        final Size _size = constraints.biggest;
+        final _size = constraints.biggest;
+
+        return SizedBox(
+          // width: _size.width - (_size.width * 0.05),
+          child: Column(
+            children: [
+              // Invoice Flag
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: _size.width * 0.032,
+                  vertical: _size.width * 0.016,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: AcnooAppColors.kParagraphColor,
+                  ),
+                  borderRadius: BorderRadius.circular(_size.width / 2),
+                ),
+                child: Text(
+                  'Invoice/Bill',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ).marginOnly(bottom: _size.width * 0.016),
+
+              ..._invoiceInfo.entries.map(
+                (e) => __infoRow(
+                  context,
+                  key: e.key,
+                  value: e.value ?? 'N/A',
+                ),
+              )
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget __infoRow(BuildContext context,
+      {required String key, required String value}) {
+    final TextStyle? _labelStyle =
+        Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 12,
+              height: 1.5,
+              fontWeight: FontWeight.w500,
+            );
+
+    final TextStyle? _valueStyle =
+        Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 12,
+              height: 1.5,
+              color: AcnooAppColors.kParagraphColor,
+            );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
         return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Name: ${partyName ?? 'John Doe'}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
-                SizedBox(height: _size.width * 0.004),
-                Text(
-                  'Mobile: ${partyPhoneNumber ?? '+1 212 5462 1826'}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 12,
-                      ),
-                ),
-                SizedBox(height: _size.width * 0.004),
-                Text(
-                  'Payment : ${switch (paymentID) {
-                    1 => "Cash",
-                    2 => "Bank",
-                    3 => "Cheque",
-                    4 => "Mobile Banking",
-                    5 => "Loan",
-                    _ => "Cash"
-                  }}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 12,
-                      ),
-                ),
-              ],
+            SizedBox(
+              width: _size.width * 0.35,
+              child: Text(
+                key,
+                style: _labelStyle,
+              ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  "#${invoiceNumber ?? '01INV20'}",
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
-                SizedBox(height: _size.width * 0.004),
-                Text(
-                  DateFormat('dd MMM yyyy')
-                      .format(invoiceDate ?? DateTime.now()),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 12,
-                      ),
-                ),
-                SizedBox(height: _size.width * 0.004),
-                Text(
-                  'Time : ${DateFormat('hh:mm').format(invoiceDate ?? DateTime.now())}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 12,
-                      ),
-                ),
-              ],
+            FractionallySizedBox(
+              child: Text(
+                ":  ${value}",
+                style: _valueStyle,
+              ),
             )
           ],
         );
@@ -277,13 +427,279 @@ class __TPartyTransactionInfo extends StatelessWidget {
   }
 }
 
-class __TCopyrightInfo extends StatelessWidget {
-  const __TCopyrightInfo({
+class __THInvoiceItems extends StatelessWidget {
+  const __THInvoiceItems({
     super.key,
-    required this.invoiceType,
+    required this.itemNames,
+    required this.itemQuantities,
+    required this.itemPrices,
+    required this.itemSubtotals,
+    this.invoiceSubtotal = 0,
+    this.invoiceDiscount = 0,
+    this.invoiceVAT = 0,
+    this.invoiceServiceCharge = 0,
+    this.invoiceGrandTotal = 0,
+    this.invoicePaid = 0,
+    this.previousDue = 0,
+    this.invoiceDue = 0,
   });
 
-  final AcnooInvoiceType invoiceType;
+  final List<String?> itemNames;
+  final List<int> itemQuantities;
+  final List<num> itemPrices;
+  final List<num> itemSubtotals;
+
+  final num invoiceSubtotal;
+  final num invoiceDiscount;
+  final num invoiceVAT;
+  final num invoiceServiceCharge;
+  final num invoiceGrandTotal;
+  final num invoicePaid;
+  final num previousDue;
+  final num invoiceDue;
+
+  TextStyle? _headerStyle(BuildContext context) =>
+      Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          );
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+        return Column(
+          children: [
+            //----------------Items----------------//
+            AcnooDashedDivider(dashColor: AcnooAppColors.kParagraphColor),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 7,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Item', style: _headerStyle(context)).marginOnly(
+                            bottom: _size.width * 0.016,
+                          ),
+
+                          // Item Names
+                          ...itemNames
+                              .map(
+                                (item) => Text(item ?? 'N/A'),
+                              )
+                              .toList()
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Column(
+                        children: [
+                          Text('QTY', style: _headerStyle(context)).marginOnly(
+                            bottom: _size.width * 0.016,
+                          ),
+
+                          // Item Quantities
+                          ...itemQuantities
+                              .map(
+                                (qty) => Text(qty.toString()),
+                              )
+                              .toList()
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      flex: 4,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text('Price', style: _headerStyle(context))
+                              .marginOnly(bottom: _size.width * 0.016),
+
+                          // Unit Prices
+                          ...itemPrices
+                              .map((price) => Text(
+                                    '${price.toString()}',
+                                    textAlign: TextAlign.start,
+                                  ))
+                              .toList()
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      flex: 4,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text('Amount', style: _headerStyle(context))
+                              .marginOnly(
+                            bottom: _size.width * 0.016,
+                          ),
+
+                          // Subtotals
+                          ...itemSubtotals.map(
+                            (amount) => Text(
+                              amount.addCommaSeparator,
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            AcnooDashedDivider(dashColor: AcnooAppColors.kParagraphColor),
+            //----------------Items----------------//
+
+            //----------------Calculations----------------//
+            // Subtotal
+            __infoRow(
+              context,
+              key: 'Sub-Total',
+              value: invoiceSubtotal,
+              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+              valueStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            // Discount Amount
+            __infoRow(
+              context,
+              key: 'Discount',
+              value: invoiceDiscount,
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            // VAT Amount
+            __infoRow(
+              context,
+              key: 'Added VAT',
+              value: invoiceVAT,
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            // Service/Shipping Charge
+            __infoRow(
+              context,
+              key: 'Added Service Charges',
+              value: invoiceServiceCharge,
+            ),
+            AcnooDashedDivider(
+              dashColor: AcnooAppColors.kParagraphColor,
+            ),
+
+            // Grand Total Amount
+            __infoRow(
+              context,
+              key: 'Total Amount',
+              value: invoiceGrandTotal,
+              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+              valueStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            // Receive Amount
+            __infoRow(
+              context,
+              key: 'Receive Amount',
+              value: invoicePaid,
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            // Previous Due
+            __infoRow(
+              context,
+              key: 'Previous Due',
+              value: 0,
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            AcnooDashedDivider(dashColor: AcnooAppColors.kParagraphColor),
+
+            // Current Due Amount
+            __infoRow(
+              context,
+              key: 'Current Due Amount',
+              value: invoiceDue,
+              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+              valueStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ).marginOnly(bottom: _size.width * 0.016),
+
+            //----------------Calculations----------------//
+          ],
+        );
+      },
+    );
+  }
+
+  Widget __infoRow(
+    BuildContext context, {
+    required String key,
+    required num value,
+    TextStyle? labelStyle,
+    TextStyle? valueStyle,
+  }) {
+    final TextStyle? _labelStyle =
+        Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 14,
+              height: 1.5,
+              fontWeight: FontWeight.w500,
+              color: AcnooAppColors.kParagraphColor,
+            );
+
+    final TextStyle? _valueStyle =
+        Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 14,
+              height: 1.5,
+              color: AcnooAppColors.kParagraphColor,
+            );
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Flexible(
+          child: Text(
+            key,
+            style: labelStyle ?? _labelStyle,
+          ),
+        ),
+        Flexible(
+          child: Text(
+            value.addCommaSeparator,
+            style: valueStyle ?? _valueStyle,
+          ),
+        )
+      ],
+    );
+  }
+}
+
+class __THCopyrightMessage extends StatelessWidget {
+  const __THCopyrightMessage({
+    super.key,
+    required this.transactionTime,
+  });
+
+  final DateTime transactionTime;
 
   @override
   Widget build(BuildContext context) {
@@ -292,24 +708,87 @@ class __TCopyrightInfo extends StatelessWidget {
         final Size _size = constraints.biggest;
         return Column(
           children: [
-            Divider(color: AcnooAppColors.kLine, thickness: 1),
-            SizedBox(height: _size.width * 0.020),
+            // Thank You Message
             Text(
-              'Thank you for ${switch (invoiceType) {
-                AcnooInvoiceType.DUE => 'the payment',
-                _ => 'your purchase'
-              }}',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 12,
-                    color: AcnooAppColors.k02,
+              'Thank You',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
                   ),
-            ),
-            SizedBox(height: _size.width * 0.016),
+            ).marginOnly(bottom: _size.width * 0.0032),
+
+            // Transaction Time
             Text(
-              'Powered By: Acnoo.com',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12,
+              DateFormat('yyyy-MM-dd HH:mm:ss.ms').format(transactionTime),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                  ),
+            ).marginOnly(bottom: _size.width * 0.044),
+
+            // Note
+            Text(
+              'Note: Goods once sold will not be taken back or exchanged.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    color: AcnooAppColors.kParagraphColor,
+                  ),
+            ).marginOnly(bottom: _size.width * 0.040),
+
+            // Credit & QR
+            Align(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // QR Code
+                  Container(
+                    constraints: BoxConstraints.tight(
+                      Size(_size.width * 0.248, _size.width * 0.248),
+                    ),
+                    child: Placeholder(),
+                  ).marginOnly(bottom: _size.width * 0.016),
+
+                  // Credit
+                  Text(
+                    'Developed by acnoo.com',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: 14,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                  )
+                ],
               ),
+            ).marginOnly(bottom: _size.width * 0.080),
+
+            // Signature of Customer & Authorized
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Divider(
+                        thickness: 2,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                      Text('Signature of Customer'),
+                    ],
+                  ),
+                ),
+                Gap(_size.width * 0.16),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Divider(
+                        thickness: 2,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                      Text('Signature of Customer'),
+                    ],
+                  ),
+                )
+              ],
             )
           ],
         );
