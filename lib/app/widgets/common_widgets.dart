@@ -1125,6 +1125,7 @@ class AcnooDashedDivider extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: dashColor,
+                      fontWeight: FontWeight.w500,
                     ),
               ),
             ),
