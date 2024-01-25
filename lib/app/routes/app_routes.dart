@@ -123,6 +123,7 @@ abstract class Routes {
   static const ADD_PRODUCT_TYPE = _Paths.ADD_PRODUCT_TYPE;
   static const PRODUCT_WARRANTY_LIST = _Paths.PRODUCT_WARRANTY_LIST;
   static const ADD_PRODUCT_WARRANTY = _Paths.ADD_PRODUCT_WARRANTY;
+  static const PRINT_INVOICE = _Paths.PRINT_INVOICE;
 }
 
 abstract class _Paths {
@@ -247,4 +248,5 @@ abstract class _Paths {
   static const ADD_PRODUCT_TYPE = '/add-product-type';
   static const PRODUCT_WARRANTY_LIST = '/product-warranty-list';
   static const ADD_PRODUCT_WARRANTY = '/add-product-warranty';
+  static const PRINT_INVOICE = '/print-invoice';
 }

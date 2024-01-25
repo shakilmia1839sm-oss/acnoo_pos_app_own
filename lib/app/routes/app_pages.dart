@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../modules/quick_access/product/product_warranty_list/modules/add_product_warranty/bindings/add_product_warranty_binding.dart';
-import '../modules/quick_access/product/product_warranty_list/modules/add_product_warranty/views/add_product_warranty_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -24,6 +22,8 @@ import '../modules/authentication/signup_with_email/bindings/signup_with_email_b
 import '../modules/authentication/signup_with_email/views/signup_with_email_view.dart';
 import '../modules/authentication/signup_with_phone/bindings/signup_with_phone_binding.dart';
 import '../modules/authentication/signup_with_phone/views/signup_with_phone_view.dart';
+import '../modules/authentication/splash/bindings/splash_binding.dart';
+import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_new_view.dart';
 import '../modules/home/bindings/home_binding.dart';
@@ -44,6 +44,8 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
+import '../modules/user_settings/invoice_printing/print_invoice/bindings/print_invoice_binding.dart';
+import '../modules/user_settings/invoice_printing/print_invoice/views/print_invoice_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -111,6 +113,8 @@ import '../modules/quick_access/product/product_type_list/modules/add_product_ty
 import '../modules/quick_access/product/product_type_list/modules/add_product_type/views/add_product_type_view.dart';
 import '../modules/quick_access/product/product_type_list/views/product_type_list_view.dart';
 import '../modules/quick_access/product/product_warranty_list/bindings/product_warranty_list_binding.dart';
+import '../modules/quick_access/product/product_warranty_list/modules/add_product_warranty/bindings/add_product_warranty_binding.dart';
+import '../modules/quick_access/product/product_warranty_list/modules/add_product_warranty/views/add_product_warranty_view.dart';
 import '../modules/quick_access/product/product_warranty_list/views/product_warranty_list_view.dart';
 import '../modules/quick_access/product/product_weight_list/bindings/product_weight_list_binding.dart';
 import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/bindings/add_product_weight_binding.dart';
@@ -240,8 +244,6 @@ import '../modules/user_settings/terms_conditions/bindings/terms_conditions_bind
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
 
 // Previous SplashView
-import '../modules/authentication/splash/views/splash_view.dart';
-import '../modules/authentication/splash/bindings/splash_binding.dart';
 
 // Previous WelcomeView
 // import '../modules/authentication/welcome/views/welcome_view.dart';
@@ -884,6 +886,11 @@ class AppPages {
       name: _Paths.ADD_PRODUCT_WARRANTY,
       page: () => const AddProductWarrantyView(),
       binding: AddProductWarrantyBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRINT_INVOICE,
+      page: () => const PrintInvoiceView(),
+      binding: PrintInvoiceBinding(),
     ),
   ];
 }
