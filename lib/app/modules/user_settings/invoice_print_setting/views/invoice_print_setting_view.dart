@@ -1,3 +1,4 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -11,12 +12,13 @@ import '../../../../widgets/constants.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
-import 'thermal_print/custom_invoice_table.dart';
 import '../widget/invoice_print_drawer_settings.dart';
+import 'thermal_print/custom_invoice_table.dart';
 
 part 'invoice_type_widget.dart';
-
 part 'thermal_print/thermal_invoice.dart';
+part 'a4_print/a4_invoice.dart';
+part 'a4_print/a4_invoice_items_table.dart';
 
 class InvoicePrintSettingView extends StatelessWidget {
   const InvoicePrintSettingView({super.key});
@@ -180,9 +182,9 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         body: AcnooScaffoldContainer(
-          child: (1 == 1)
+          child: (1 != 1)
               ? AcnooThermalPrintPreview(controller: controller)
-              : SizedBox(),
+              : AcnooA4PrintPreview(controller: controller),
         ),
       ),
     );
