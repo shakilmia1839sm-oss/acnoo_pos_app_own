@@ -44,6 +44,15 @@ class AddItemsView extends StatelessWidget {
           ),
 
           endDrawer: AddItemsSettingsDrawer(controller: controller),
+          onEndDrawerChanged: (isOpened) {
+            controller.handleSavingSettings(
+              isOpened: isOpened,
+              onError: (error) => showScaffoldToast(
+                context: context,
+                message: error,
+              ),
+            );
+          },
 
           //Action Button
           bottomNavigationBar: Container(
@@ -84,147 +93,64 @@ class AddItemsView extends StatelessWidget {
                 child: Column(
                   children: [
                     //Item Name
-                    Visibility(
-                      visible: controller
-                          .drawerSettings['Items Section']!['Item Name']!.value,
-                      child: ObxValue(
-                        (productList) => SearchField<productsModel.Product>(
-                          controller: controller.itemNameController,
-                          searchInputDecoration: InputDecoration(
-                            labelText: 'Item Name*',
-                            hintText: 'Enter Item Name',
-                          ),
-                          emptyWidget: AcnooDropdownSearchItem.emptyItem(
-                            notFoundText: 'Item Not Found!',
-                            onTrailingTap: () async {
+                    ObxValue(
+                      (productList) => SearchField<productsModel.Product>(
+                        controller: controller.itemNameController,
+                        searchInputDecoration: InputDecoration(
+                          labelText: 'Item Name*',
+                          hintText: 'Enter Item Name',
+                        ),
+                        emptyWidget: AcnooDropdownSearchItem.emptyItem(
+                          notFoundText: 'Item Not Found!',
+                          onTrailingTap: () async {
+                            FocusScope.of(context).unfocus();
+                            await Get.toNamed('/product-list')?.then(
+                              (value) => controller.update(),
+                            );
+                          },
+                        ),
+                        inputType: TextInputType.name,
+                        itemHeight: kToolbarHeight,
+                        offset: Offset(0, kToolbarHeight - 8),
+                        suggestions: [
+                          // First Item
+                          AcnooDropdownSearchItem.firstItem<
+                              productsModel.Product>(
+                            title: 'Showing saved products',
+                            subTitle: 'Add New',
+                            onTap: () async {
                               FocusScope.of(context).unfocus();
                               await Get.toNamed('/product-list')?.then(
                                 (value) => controller.update(),
                               );
                             },
                           ),
-                          inputType: TextInputType.name,
-                          itemHeight: kToolbarHeight,
-                          offset: Offset(0, kToolbarHeight - 8),
-                          suggestions: [
-                            // First Item
-                            AcnooDropdownSearchItem.firstItem<
-                                productsModel.Product>(
-                              title: 'Showing saved products',
-                              subTitle: 'Add New',
-                              onTap: () async {
-                                FocusScope.of(context).unfocus();
-                                await Get.toNamed('/product-list')?.then(
-                                  (value) => controller.update(),
-                                );
-                              },
-                            ),
 
-                            // Other Products
-                            ...List.generate(
-                              controller.productList.length,
-                              (index) {
-                                final sProduct = controller.productList[index];
-                                return AcnooDropdownSearchItem.otherItems<
-                                    productsModel.Product>(
-                                  item: sProduct,
-                                  searchKey: sProduct.name ?? '',
-                                  leadingTitle: Text(
-                                    sProduct.name ?? '',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  leadingSubtitle: Text(
-                                    'Purchase: \$${sProduct.purchasePrice}',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 13,
-                                      color: AcnooAppColors.k03,
-                                    ),
-                                  ),
-                                  tralingTitle: Text(
-                                    "Sale: \$${sProduct.salePrice}",
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 13,
-                                      color: AcnooAppColors.k03,
-                                    ),
-                                  ),
-                                  tralingSubtitle: Text.rich(
-                                    TextSpan(
-                                      text: 'Stock: ',
-                                      children: [
-                                        TextSpan(
-                                          text: '${sProduct.quantity}',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontSize: 13,
-                                            color: (sProduct.quantity ?? 0) <=
-                                                    (sProduct.lowQuantity ?? 0)
-                                                ? AcnooAppColors.k05
-                                                : AcnooAppColors.k09,
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w500,
-                                      color: AcnooAppColors.k03,
-                                    ),
-                                  ),
-                                );
-                              },
-                            )
-                          ],
-                          maxSuggestionsInViewPort: 4,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return "Please select a product first";
-                            }
-                            final selectedProduct =
-                                controller.selectedProduct.value;
-
-                            if (selectedProduct?.productName != value) {
-                              return "Please select a valid product";
-                            }
-
-                            return null;
-                          },
-                          onSearchTextChanged: (query) {
-                            controller.selectedProduct.value = null;
-                            controller.clearIfProductisNull(
-                              controller.selectedProduct.value,
-                            );
-                            final _filteredList =
-                                controller.handleSearch(query: query);
-
-                            return List.generate(_filteredList.length, (index) {
-                              final _sProduct = _filteredList[index];
+                          // Other Products
+                          ...List.generate(
+                            controller.productList.length,
+                            (index) {
+                              final sProduct = controller.productList[index];
                               return AcnooDropdownSearchItem.otherItems<
                                   productsModel.Product>(
-                                searchKey: _sProduct.name ?? '',
-                                item: _sProduct,
+                                item: sProduct,
+                                searchKey: sProduct.name ?? '',
                                 leadingTitle: Text(
-                                  _sProduct.name ?? '',
+                                  sProduct.name ?? '',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                                 leadingSubtitle: Text(
-                                  'Purchase: \$${_sProduct.purchasePrice}',
+                                  'Purchase: \$${sProduct.purchasePrice}',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 13,
                                     color: AcnooAppColors.k03,
                                   ),
                                 ),
                                 tralingTitle: Text(
-                                  "Sale: \$${_sProduct.salePrice}",
+                                  "Sale: \$${sProduct.salePrice}",
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 13,
                                     color: AcnooAppColors.k03,
@@ -235,12 +161,12 @@ class AddItemsView extends StatelessWidget {
                                     text: 'Stock: ',
                                     children: [
                                       TextSpan(
-                                        text: '${_sProduct.quantity}',
+                                        text: '${sProduct.quantity}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           fontSize: 13,
-                                          color: (_sProduct.quantity ?? 0) <=
-                                                  (_sProduct.lowQuantity ?? 0)
+                                          color: (sProduct.quantity ?? 0) <=
+                                                  (sProduct.lowQuantity ?? 0)
                                               ? AcnooAppColors.k05
                                               : AcnooAppColors.k09,
                                         ),
@@ -254,268 +180,277 @@ class AddItemsView extends StatelessWidget {
                                   ),
                                 ),
                               );
-                            });
-                          },
-                          onSuggestionTap: (selected) {
-                            FocusScope.of(context).unfocus();
-                            controller.handleItemChanging(selected.item);
-                          },
-                        ),
-                        controller.productList,
-                      ).marginOnly(bottom: 20),
-                    ),
+                            },
+                          )
+                        ],
+                        maxSuggestionsInViewPort: 4,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Please select a product first";
+                          }
+                          final selectedProduct =
+                              controller.selectedProduct.value;
+
+                          if (selectedProduct?.productName != value) {
+                            return "Please select a valid product";
+                          }
+
+                          return null;
+                        },
+                        onSearchTextChanged: (query) {
+                          controller.selectedProduct.value = null;
+                          controller.clearIfProductisNull(
+                            controller.selectedProduct.value,
+                          );
+                          final _filteredList =
+                              controller.handleSearch(query: query);
+
+                          return List.generate(_filteredList.length, (index) {
+                            final _sProduct = _filteredList[index];
+                            return AcnooDropdownSearchItem.otherItems<
+                                productsModel.Product>(
+                              searchKey: _sProduct.name ?? '',
+                              item: _sProduct,
+                              leadingTitle: Text(
+                                _sProduct.name ?? '',
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              leadingSubtitle: Text(
+                                'Purchase: \$${_sProduct.purchasePrice}',
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 13,
+                                  color: AcnooAppColors.k03,
+                                ),
+                              ),
+                              tralingTitle: Text(
+                                "Sale: \$${_sProduct.salePrice}",
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 13,
+                                  color: AcnooAppColors.k03,
+                                ),
+                              ),
+                              tralingSubtitle: Text.rich(
+                                TextSpan(
+                                  text: 'Stock: ',
+                                  children: [
+                                    TextSpan(
+                                      text: '${_sProduct.quantity}',
+                                      style:
+                                          AcnooTextStyle.kSubtitleText.copyWith(
+                                        fontSize: 13,
+                                        color: (_sProduct.quantity ?? 0) <=
+                                                (_sProduct.lowQuantity ?? 0)
+                                            ? AcnooAppColors.k05
+                                            : AcnooAppColors.k09,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: AcnooAppColors.k03,
+                                ),
+                              ),
+                            );
+                          });
+                        },
+                        onSuggestionTap: (selected) {
+                          FocusScope.of(context).unfocus();
+                          controller.handleItemChanging(selected.item);
+                        },
+                      ),
+                      controller.productList,
+                    ).marginOnly(bottom: 20),
 
                     //Quantity & Free Qty
-                    Visibility(
-                      visible: controller
-                              .drawerSettings['Items Section']!['Quantity']!
-                              .value ||
-                          controller
-                              .drawerSettings['Items Section']![
-                                  'Free Items Quantity']!
-                              .value,
-                      child: Column(
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              //Quanity
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Items Section']![
-                                        'Quantity']!
-                                    .value,
-                                child: Expanded(
-                                  child: TextFormField(
-                                    controller: controller.quantityController,
-                                    keyboardType: TextInputType.number,
-                                    readOnly: controller.selectedProduct.value
-                                            ?.serialNo?.isNotEmpty ??
-                                        true,
-                                    decoration: InputDecoration(
-                                      labelText: 'Quantity*',
-                                      hintText: 'Enter quantity',
-                                      suffixIcon: IconButton(
-                                        icon: Icon(FeatherIcons.list),
-                                        onPressed: () => _getSerialPopup(
-                                          context,
-                                          controller: controller,
-                                        ),
-                                      ),
-                                    ),
-                                    inputFormatters: <TextInputFormatter>[
-                                      FilteringTextInputFormatter.digitsOnly,
-                                      AcnooInputNumberFormatter.commaSeparator,
-                                    ],
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "Please enter quantity";
-                                      }
-                                      int quantity =
-                                          int.parse(value.removeComma);
-
-                                      if (quantity <= 0) {
-                                        return "Quantity cannot be 0";
-                                      }
-
-                                      if (controller.selectedProduct.value !=
-                                              null &&
-                                          !controller.fromPurchase) {
-                                        num productQuantity = controller
-                                            .selectedProduct.value!.quantity;
-                                        if (productQuantity < quantity) {
-                                          return "Invalid quantity";
-                                        }
-                                      }
-
-                                      return null;
-                                    },
-                                    onTap: () => (controller.selectedProduct
-                                                .value?.serialNo?.isNotEmpty ??
-                                            true)
-                                        ? _getSerialPopup(
-                                            context,
-                                            controller: controller,
-                                          )
-                                        : AcnooUtils.clearIfZero(
-                                            controller.quantityController,
-                                          ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        //Quanity
+                        Expanded(
+                          child: TextFormField(
+                            controller: controller.quantityController,
+                            keyboardType: TextInputType.number,
+                            readOnly: controller.selectedProduct.value?.serialNo
+                                    ?.isNotEmpty ??
+                                true,
+                            decoration: InputDecoration(
+                              labelText: 'Quantity*',
+                              hintText: 'Enter quantity',
+                              suffixIcon: Visibility(
+                                visible: controller.selectedProduct.value
+                                        ?.serialNo?.isNotEmpty ??
+                                    false,
+                                child: IconButton(
+                                  onPressed: () => _getSerialPopup(
+                                    context,
+                                    controller: controller,
                                   ),
+                                  icon: Icon(FeatherIcons.list),
                                 ),
                               ),
-
-                              //Free Quantity
-                              Visibility(
-                                visible: controller
-                                        .drawerSettings['Items Section']![
-                                            'Quantity']!
-                                        .value &&
-                                    controller
-                                        .drawerSettings['Items Section']![
-                                            'Free Items Quantity']!
-                                        .value,
-                                child: SizedBox(width: 16),
-                              ),
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Items Section']![
-                                        'Free Items Quantity']!
-                                    .value,
-                                child: Expanded(
-                                  child: TextFormField(
-                                    controller:
-                                        controller.freeQuantityController,
-                                    keyboardType: TextInputType.number,
-                                    decoration: InputDecoration(
-                                      labelText: 'Free Items Qty',
-                                      hintText: 'Ex. 0',
-                                    ),
-                                    inputFormatters: <TextInputFormatter>[
-                                      FilteringTextInputFormatter.digitsOnly,
-                                      AcnooInputNumberFormatter.commaSeparator,
-                                    ],
-                                    validator: (value) {
-                                      if (value != null || value!.isNotEmpty) {
-                                        if (!controller.fromPurchase) {
-                                          int freeQty =
-                                              int.tryParse(value) ?? 0;
-                                          if (controller
-                                                      .selectedProduct.value !=
-                                                  null &&
-                                              !controller.fromPurchase) {
-                                            num productFreeQuantity = controller
-                                                .selectedProduct
-                                                .value!
-                                                .freeQuantity;
-                                            if (productFreeQuantity < freeQty) {
-                                              return "Invalid quantity";
-                                            }
-                                          }
-                                        }
-                                      }
-                                      return null;
-                                    },
-                                    onTap: () => AcnooUtils.clearIfZero(
-                                      controller.freeQuantityController,
-                                    ),
-                                  ),
-                                ),
-                              ),
+                            ),
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.digitsOnly,
+                              AcnooInputNumberFormatter.commaSeparator,
                             ],
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Please enter quantity";
+                              }
+                              int quantity = int.parse(value.removeComma);
+
+                              if (quantity <= 0) {
+                                return "Quantity cannot be 0";
+                              }
+
+                              if (controller.selectedProduct.value != null &&
+                                  !controller.fromPurchase) {
+                                num productQuantity =
+                                    controller.selectedProduct.value!.quantity;
+                                if (productQuantity < quantity) {
+                                  return "Invalid quantity";
+                                }
+                              }
+
+                              return null;
+                            },
+                            onTap: () => (controller.selectedProduct.value
+                                        ?.serialNo?.isNotEmpty ??
+                                    true)
+                                ? _getSerialPopup(
+                                    context,
+                                    controller: controller,
+                                  )
+                                : AcnooUtils.clearIfZero(
+                                    controller.quantityController,
+                                  ),
                           ),
-                          const Gap(20),
-                        ],
-                      ),
-                    ),
+                        ),
+
+                        //Free Quantity
+                        Visibility(
+                          visible: controller
+                              .drawerSettings["item_stock"]!["free_quantity"]!,
+                          child: SizedBox(width: 16),
+                        ),
+                        Visibility(
+                          visible: controller
+                              .drawerSettings["item_stock"]!["free_quantity"]!,
+                          child: Expanded(
+                            child: TextFormField(
+                              controller: controller.freeQuantityController,
+                              keyboardType: TextInputType.number,
+                              decoration: InputDecoration(
+                                labelText: 'Free Items Qty',
+                                hintText: 'Ex. 0',
+                              ),
+                              inputFormatters: <TextInputFormatter>[
+                                FilteringTextInputFormatter.digitsOnly,
+                                AcnooInputNumberFormatter.commaSeparator,
+                              ],
+                              validator: (value) {
+                                if (value != null || value!.isNotEmpty) {
+                                  if (!controller.fromPurchase) {
+                                    int freeQty = int.tryParse(value) ?? 0;
+                                    if (controller.selectedProduct.value !=
+                                            null &&
+                                        !controller.fromPurchase) {
+                                      num productFreeQuantity = controller
+                                          .selectedProduct.value!.freeQuantity;
+                                      if (productFreeQuantity < freeQty) {
+                                        return "Invalid quantity";
+                                      }
+                                    }
+                                  }
+                                }
+                                return null;
+                              },
+                              onTap: () => AcnooUtils.clearIfZero(
+                                controller.freeQuantityController,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ).marginOnly(bottom: 20),
 
                     //Purchase Price & Sales Price
-                    Visibility(
-                      visible: controller
-                              .drawerSettings['Items Price']!['Purchase Price']!
-                              .value ||
-                          controller
-                              .drawerSettings['Items Price']!['Sales Price']!
-                              .value,
-                      child: Column(
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Items Price']![
-                                        'Purchase Price']!
-                                    .value,
-                                child: Expanded(
-                                  child: TextFormField(
-                                    controller:
-                                        controller.purchasePriceController,
-                                    keyboardType: TextInputType.number,
-                                    // readOnly: true,
-                                    decoration: InputDecoration(
-                                      labelText: 'Purchase Price*',
-                                      hintText: 'Ex. 10',
-                                    ),
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "Please enter purchase price";
-                                      }
-                                      return null;
-                                    },
+                    Column(
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                controller: controller.purchasePriceController,
+                                keyboardType: TextInputType.number,
+                                // readOnly: true,
+                                decoration: InputDecoration(
+                                  labelText: 'Purchase Price*',
+                                  hintText: 'Ex. 10',
+                                ),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter purchase price";
+                                  }
+                                  return null;
+                                },
 
-                                    inputFormatters: [
-                                      AcnooInputNumberFormatter.commaSeparator,
-                                    ],
-                                    onTap: () => AcnooUtils.clearIfZero(
-                                      controller.purchasePriceController,
-                                    ),
-                                  ),
+                                inputFormatters: [
+                                  AcnooInputNumberFormatter.commaSeparator,
+                                ],
+                                onTap: () => AcnooUtils.clearIfZero(
+                                  controller.purchasePriceController,
                                 ),
                               ),
-                              Visibility(
-                                visible: controller
-                                        .drawerSettings['Items Price']![
-                                            'Purchase Price']!
-                                        .value &&
-                                    controller
-                                        .drawerSettings['Items Price']![
-                                            'Sales Price']!
-                                        .value,
-                                child: SizedBox(width: 16),
-                              ),
-                              Visibility(
-                                visible: controller
-                                    .drawerSettings['Items Price']![
-                                        'Sales Price']!
-                                    .value,
-                                child: Expanded(
-                                  child: TextFormField(
-                                    controller: controller.salesPriceController,
-                                    keyboardType: TextInputType.number,
-                                    decoration: InputDecoration(
-                                      labelText: 'Sales Price*',
-                                      hintText: 'Ex. 10',
-                                    ),
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "Please enter sales price";
-                                      }
-                                      return null;
-                                    },
-                                    inputFormatters: [
-                                      AcnooInputNumberFormatter.commaSeparator,
-                                    ],
-                                    onTap: () => AcnooUtils.clearIfZero(
-                                      controller.salesPriceController,
-                                    ),
-                                  ),
+                            ),
+                            SizedBox(width: 16),
+                            Expanded(
+                              child: TextFormField(
+                                controller: controller.salesPriceController,
+                                keyboardType: TextInputType.number,
+                                decoration: InputDecoration(
+                                  labelText: 'Sales Price*',
+                                  hintText: 'Ex. 10',
+                                ),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter sales price";
+                                  }
+                                  return null;
+                                },
+                                inputFormatters: [
+                                  AcnooInputNumberFormatter.commaSeparator,
+                                ],
+                                onTap: () => AcnooUtils.clearIfZero(
+                                  controller.salesPriceController,
                                 ),
                               ),
-                            ],
-                          ),
-                          const Gap(20),
-                        ],
-                      ),
+                            ),
+                          ],
+                        ),
+                        const Gap(20),
+                      ],
                     ),
 
                     //Dealer Price & Wholesale Price
                     Visibility(
                       visible: controller
-                              .drawerSettings['Items Price']!['Dealer Price']!
-                              .value ||
+                              .drawerSettings["price"]!["dealer_price"]! ||
                           controller
-                              .drawerSettings['Items Price']![
-                                  'Wholesale Price']!
-                              .value,
+                              .drawerSettings["price"]!["wholesale_price"]!,
                       child: Column(
                         children: [
                           Row(
                             children: [
                               Visibility(
                                 visible: controller
-                                    .drawerSettings['Items Price']![
-                                        'Dealer Price']!
-                                    .value,
+                                    .drawerSettings["price"]!["dealer_price"]!,
                                 child: Expanded(
                                   child: TextFormField(
                                     controller:
@@ -535,21 +470,15 @@ class AddItemsView extends StatelessWidget {
                                 ),
                               ),
                               Visibility(
-                                visible: controller
-                                        .drawerSettings['Items Price']![
-                                            'Dealer Price']!
-                                        .value &&
-                                    controller
-                                        .drawerSettings['Items Price']![
-                                            'Wholesale Price']!
-                                        .value,
+                                visible: controller.drawerSettings["price"]![
+                                        "dealer_price"]! &&
+                                    controller.drawerSettings["price"]![
+                                        "wholesale_price"]!,
                                 child: SizedBox(width: 16),
                               ),
                               Visibility(
-                                visible: controller
-                                    .drawerSettings['Items Price']![
-                                        'Wholesale Price']!
-                                    .value,
+                                visible: controller.drawerSettings["price"]![
+                                    "wholesale_price"]!,
                                 child: Expanded(
                                   child: TextFormField(
                                     controller:
@@ -576,7 +505,7 @@ class AddItemsView extends StatelessWidget {
                     ),
 
                     //Without Tax
-                    Visibility(
+                    /*   Visibility(
                       visible: controller
                           .drawerSettings['Items Price']!['Tax Rate']!.value,
                       child: Column(
@@ -628,13 +557,12 @@ class AddItemsView extends StatelessWidget {
                         ],
                       ),
                     ),
+                  */
 
                     //Discount Sales Price
                     Visibility(
                       visible: controller
-                          .drawerSettings['Items Price']![
-                              'Discount sales price']!
-                          .value,
+                          .drawerSettings["price"]!["product_discount"]!,
                       child: Column(
                         children: [
                           TextFormField(
@@ -708,8 +636,7 @@ class AddItemsView extends StatelessWidget {
                     //Description
                     Visibility(
                       visible: controller
-                          .drawerSettings['Items Section']!['Description']!
-                          .value,
+                          .drawerSettings["item_info"]!["description"]!,
                       child: TextField(
                         maxLines: 3,
                         decoration: InputDecoration(

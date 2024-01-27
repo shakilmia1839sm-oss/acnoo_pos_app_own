@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
@@ -265,26 +266,58 @@ class AddItemsController extends GetxController {
   }
   //--------Handle Product Search---------//
 
-  //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Items Section': {
-      'Item Name': true.obs,
-      'Quantity': true.obs,
-      "Free Items Quantity": true.obs,
-      'Description': false.obs,
-    },
-    'Items Price': {
-      "Sales Price": true.obs,
-      "Discount sales price": true.obs,
-      "Purchase Price": true.obs,
-      "Dealer Price": true.obs,
-      "Wholesale Price": true.obs,
-      "Tax Rate": true.obs,
-    },
-  };
+  //--------Drawer Settings---------//
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  Future<void> handleSavingSettings({
+    required bool isOpened,
+    Function(String error)? onError,
+  }) async {
+    if (!isOpened) {
+      try {
+        String? _savedSettings = await businessSettings.updateBusinessSettings(
+          settingsType: ABSettingsType.PRODUCT,
+          settings: drawerSettings,
+        );
+
+        if (_savedSettings != null) {
+          await onError?.call(_savedSettings);
+        }
+      } catch (error) {
+        print(error);
+        await onError?.call(
+          'An unexpected error occurred while saving settings.',
+        );
+      }
+    }
+  }
+
+  Map<String, Map<String, bool>> drawerSettings = {};
+
+  List<String> fieldsNeeded = [
+    'free_quantity',
+    // 'serial_no',
+    'description',
+    'product_discount',
+    'dealer_price',
+    'wholesale_price',
+  ];
+  //--------Drawer Settings---------//
 
   @override
   void onInit() async {
+    businessSettings.cloudSettings?.product.toJson().forEach((key, value) {
+      Map<String, Map<String, bool>> _temp = {};
+      _temp[key] = {};
+      value.forEach((innerKey, innerValue) {
+        // if (_fieldsNeeded.contains(innerKey)) {
+        if (innerValue is bool) {
+          _temp[key]![innerKey] = innerValue;
+        }
+        // }
+      });
+      drawerSettings.addAll(_temp);
+    });
+
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
     isEditMode = Get.arguments['isEditMode'] ?? false;
     productList(productsRepo.productList);
