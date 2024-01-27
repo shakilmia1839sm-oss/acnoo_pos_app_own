@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -15,7 +16,7 @@ import '../../../../../data/user_info/user_info_repo.dart';
 class InvoicePrintSettingController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-//Drawer Settings
+  //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Print Company Info': {
       "Company Logo": false.obs,
@@ -34,6 +35,14 @@ class InvoicePrintSettingController extends GetxController {
       "Share": true.obs,
     },
   };
+
+  String qrString = '';
+  String _generateQRString(UserInfo? user) {
+    if (user == null) return '';
+    var _tempString =
+        'Shop Name : ${user.business?.name ?? ''}\nPhone : ${user.phone ?? ''}\nEmail : ${user.email ?? ''}';
+    return _tempString;
+  }
 
   //--------------API Repos--------------//
   final apiConf = AcnooAppApi();
@@ -115,6 +124,8 @@ class InvoicePrintSettingController extends GetxController {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;
     getData(fromTransaction);
     updateSettings();
+
+    qrString = _generateQRString(userInfo);
 
     super.onInit();
   }

@@ -511,6 +511,7 @@ class __A4ItemsWrapperWithCredit extends StatelessWidget {
                         controller.purchaseInvoice?.purchaseDate ??
                         controller.dueInvoice?.collectDate ??
                         DateTime.now(),
+                qrString: controller.qrString,
               ).marginOnly(
                 left: _size.width * 0.024,
                 right: _size.width * 0.024,

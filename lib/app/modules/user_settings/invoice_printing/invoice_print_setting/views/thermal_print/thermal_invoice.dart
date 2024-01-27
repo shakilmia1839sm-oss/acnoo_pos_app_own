@@ -165,6 +165,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                         controller.purchaseInvoice?.purchaseDate ??
                         controller.dueInvoice?.collectDate ??
                         DateTime.now(),
+                qrString: controller.qrString,
               ),
             ],
           ),
@@ -701,8 +702,9 @@ class __THCopyrightMessage extends StatelessWidget {
   const __THCopyrightMessage({
     super.key,
     required this.transactionTime,
+    required this.qrString,
   });
-
+  final String qrString;
   final DateTime transactionTime;
 
   @override
@@ -748,7 +750,9 @@ class __THCopyrightMessage extends StatelessWidget {
                     constraints: BoxConstraints.tight(
                       Size(_size.width * 0.248, _size.width * 0.248),
                     ),
-                    child: Placeholder(),
+                    child: PrettyQrView.data(
+                      data: qrString,
+                    ),
                   ).marginOnly(bottom: _size.width * 0.016),
 
                   // Credit
