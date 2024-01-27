@@ -650,23 +650,22 @@ class __A4InvoiceItems extends StatelessWidget {
             ),
 
             // Calculations
-            Row(
-              children: [
-                // Grand total in words
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    'Amount in words:\n${amountToWords(invoiceGrandTotal.toInt()).toTitleCase}',
-                  ).marginOnly(left: 12),
-                ),
+            Flexible(
+              child: Row(
+                children: [
+                  // Grand total in words
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      'Amount in words:\n${amountToWords(invoiceGrandTotal.toInt()).toTitleCase}',
+                    ).marginOnly(left: 12),
+                  ),
+                  Gap(_size.width * (0.016 * 2)),
 
-                // Amount Details
-                Expanded(
-                  flex: 5,
-                  child: Transform.translate(
-                    offset: Offset(_size.width * 0.10, 0),
+                  // Amount Details
+                  Expanded(
+                    flex: 5,
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Invoice Subtotal Amount
                         __infoRow(
@@ -738,8 +737,8 @@ class __A4InvoiceItems extends StatelessWidget {
                       ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         );
@@ -777,7 +776,7 @@ class __A4InvoiceItems extends StatelessWidget {
           mainAxisAlignment: mainAxisAlignment,
           children: [
             SizedBox(
-              width: _size.width * 0.50,
+              width: _size.width * 0.45,
               child: Text(
                 key,
                 style: _labelStyle,

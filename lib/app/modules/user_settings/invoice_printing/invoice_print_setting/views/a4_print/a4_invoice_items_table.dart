@@ -10,11 +10,11 @@ class __A4CustomTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool _moreThan10 = tableData[0].columnData.length >= 10;
+    // bool _moreThan10 = tableData[0].columnData.length >= 10;
 
     return SingleChildScrollView(
-      scrollDirection: _moreThan10 ? Axis.horizontal : Axis.vertical,
-      physics: _moreThan10 ? null : const NeverScrollableScrollPhysics(),
+      scrollDirection: Axis.horizontal,
+      // physics: _moreThan10 ? null : const NeverScrollableScrollPhysics(),
       child: DataTable(
         border: TableBorder(
           bottom: BorderSide(),
