@@ -329,7 +329,7 @@ class __A4InvoiceHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Flexible(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -344,7 +344,7 @@ class __A4InvoiceHeader extends StatelessWidget {
                         .toList(),
                   ),
                 ),
-                Flexible(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     mainAxisSize: MainAxisSize.min,
@@ -397,18 +397,19 @@ class __A4InvoiceHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: mainAxisAlignment,
           children: [
-            SizedBox(
-              width: _size.width * 0.40,
+            Expanded(
               child: Text(
-                key,
+                "${key} : ",
                 style: _labelStyle,
                 textAlign: textAlign,
               ),
             ),
-            Flexible(
+            SizedBox(
+              width: _size.width * 0.50,
               child: Text(
-                ":  ${value}",
+                value,
                 style: _valueStyle,
+                textAlign: textAlign,
               ),
             )
           ],
@@ -672,6 +673,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Sub-Total',
                           value: invoiceSubtotal.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Invoice Discount Amount
@@ -679,6 +682,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Discount',
                           value: invoiceDiscount.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Invoice VAT Amount
@@ -686,6 +691,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Added VAT',
                           value: invoiceVAT.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Invoice Service Charge
@@ -693,6 +700,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Add Service Charges',
                           value: invoiceServiceCharge.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Divider
@@ -706,6 +715,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Total Amount',
                           value: invoiceGrandTotal.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Paid Amount
@@ -713,6 +724,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Paid Amount',
                           value: invoicePaid.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Previous Due
@@ -720,6 +733,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Previous Due',
                           value: previousDue.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
 
                         // Divider
@@ -733,6 +748,8 @@ class __A4InvoiceItems extends StatelessWidget {
                           context,
                           key: 'Current Due Amount',
                           value: invoiceDue.addCommaSeparator,
+                          textAlign: TextAlign.end,
+                          mainAxisAlignment: MainAxisAlignment.end,
                         ),
                       ],
                     ),
@@ -775,18 +792,19 @@ class __A4InvoiceItems extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: mainAxisAlignment,
           children: [
-            SizedBox(
-              width: _size.width * 0.45,
+            Flexible(
               child: Text(
-                key,
+                "${key} : ",
                 style: _labelStyle,
                 textAlign: textAlign,
               ),
             ),
-            Flexible(
+            SizedBox(
+              width: _size.width * 0.50,
               child: Text(
-                ":  ${value}",
+                value,
                 style: _valueStyle,
+                textAlign: textAlign,
               ),
             )
           ],
