@@ -252,7 +252,6 @@ class Action {
 
 class CompanyInfo {
   bool logo;
-  bool name;
   String nameTextSize;
   bool mobile;
   bool email;
@@ -260,7 +259,6 @@ class CompanyInfo {
 
   CompanyInfo({
     required this.logo,
-    required this.name,
     required this.nameTextSize,
     required this.mobile,
     required this.email,
@@ -269,7 +267,6 @@ class CompanyInfo {
 
   CompanyInfo copyWith({
     bool? logo,
-    bool? name,
     String? nameTextSize,
     bool? mobile,
     bool? email,
@@ -277,7 +274,6 @@ class CompanyInfo {
   }) =>
       CompanyInfo(
         logo: logo ?? this.logo,
-        name: name ?? this.name,
         nameTextSize: nameTextSize ?? this.nameTextSize,
         mobile: mobile ?? this.mobile,
         email: email ?? this.email,
@@ -291,7 +287,6 @@ class CompanyInfo {
 
   factory CompanyInfo.fromJson(Map<String, dynamic> json) => CompanyInfo(
         logo: json["logo"],
-        name: json["name"],
         nameTextSize: json["name_text_size"],
         mobile: json["mobile"],
         email: json["email"],
@@ -300,7 +295,6 @@ class CompanyInfo {
 
   Map<String, dynamic> toJson() => {
         "logo": logo,
-        "name": name,
         "name_text_size": nameTextSize,
         "mobile": mobile,
         "email": email,
@@ -476,7 +470,7 @@ class PartySettings {
   PartySection partySection;
   Balance balance;
   Address address;
-  Reference reference;
+  Address reference;
 
   PartySettings({
     required this.partySection,
@@ -489,7 +483,7 @@ class PartySettings {
     PartySection? partySection,
     Balance? balance,
     Address? address,
-    Reference? reference,
+    Address? reference,
   }) =>
       PartySettings(
         partySection: partySection ?? this.partySection,
@@ -507,7 +501,7 @@ class PartySettings {
         partySection: PartySection.fromJson(json["party_section"]),
         balance: Balance.fromJson(json["balance"]),
         address: Address.fromJson(json["address"]),
-        reference: Reference.fromJson(json["reference"]),
+        reference: Address.fromJson(json["reference"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -558,27 +552,19 @@ class Address {
 }
 
 class Balance {
-  bool openingBalance;
-  bool advance;
   bool creditLimit;
   bool date;
 
   Balance({
-    required this.openingBalance,
-    required this.advance,
     required this.creditLimit,
     required this.date,
   });
 
   Balance copyWith({
-    bool? openingBalance,
-    bool? advance,
     bool? creditLimit,
     bool? date,
   }) =>
       Balance(
-        openingBalance: openingBalance ?? this.openingBalance,
-        advance: advance ?? this.advance,
         creditLimit: creditLimit ?? this.creditLimit,
         date: date ?? this.date,
       );
@@ -588,43 +574,31 @@ class Balance {
   String toRawJson() => json.encode(toJson());
 
   factory Balance.fromJson(Map<String, dynamic> json) => Balance(
-        openingBalance: json["opening_balance"],
-        advance: json["advance"],
         creditLimit: json["credit_limit"],
         date: json["date"],
       );
 
   Map<String, dynamic> toJson() => {
-        "opening_balance": openingBalance,
-        "advance": advance,
         "credit_limit": creditLimit,
         "date": date,
       };
 }
 
 class PartySection {
-  bool partySame;
-  bool partySype;
-  bool phoneSumber;
+  bool phoneNumber;
   bool email;
 
   PartySection({
-    required this.partySame,
-    required this.partySype,
-    required this.phoneSumber,
+    required this.phoneNumber,
     required this.email,
   });
 
   PartySection copyWith({
-    bool? partySame,
-    bool? partySype,
-    bool? phoneSumber,
+    bool? phoneNumber,
     bool? email,
   }) =>
       PartySection(
-        partySame: partySame ?? this.partySame,
-        partySype: partySype ?? this.partySype,
-        phoneSumber: phoneSumber ?? this.phoneSumber,
+        phoneNumber: phoneNumber ?? this.phoneNumber,
         email: email ?? this.email,
       );
 
@@ -634,69 +608,13 @@ class PartySection {
   String toRawJson() => json.encode(toJson());
 
   factory PartySection.fromJson(Map<String, dynamic> json) => PartySection(
-        partySame: json["party_same"],
-        partySype: json["party_sype"],
-        phoneSumber: json["phone_sumber"],
+        phoneNumber: json["phone_number"],
         email: json["Email"],
       );
 
   Map<String, dynamic> toJson() => {
-        "party_same": partySame,
-        "party_sype": partySype,
-        "phone_sumber": phoneSumber,
+        "phone_number": phoneNumber,
         "Email": email,
-      };
-}
-
-class Reference {
-  bool fullName;
-  bool mobileNumber;
-  bool email;
-  bool address;
-  bool nidPassport;
-
-  Reference({
-    required this.fullName,
-    required this.mobileNumber,
-    required this.email,
-    required this.address,
-    required this.nidPassport,
-  });
-
-  Reference copyWith({
-    bool? fullName,
-    bool? mobileNumber,
-    bool? email,
-    bool? address,
-    bool? nidPassport,
-  }) =>
-      Reference(
-        fullName: fullName ?? this.fullName,
-        mobileNumber: mobileNumber ?? this.mobileNumber,
-        email: email ?? this.email,
-        address: address ?? this.address,
-        nidPassport: nidPassport ?? this.nidPassport,
-      );
-
-  factory Reference.fromRawJson(String str) =>
-      Reference.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory Reference.fromJson(Map<String, dynamic> json) => Reference(
-        fullName: json["full_name"],
-        mobileNumber: json["mobile_number"],
-        email: json["email"],
-        address: json["address"],
-        nidPassport: json["nid_passport"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "full_name": fullName,
-        "mobile_number": mobileNumber,
-        "email": email,
-        "address": address,
-        "nid_passport": nidPassport,
       };
 }
 
@@ -707,6 +625,8 @@ class Product {
   Variation variation;
   ItemStock itemStock;
   BulkProduct bulkProduct;
+  Application application;
+  InvoicePrefix invoicePrefix;
 
   Product({
     required this.itemInfo,
@@ -715,6 +635,8 @@ class Product {
     required this.variation,
     required this.itemStock,
     required this.bulkProduct,
+    required this.application,
+    required this.invoicePrefix,
   });
 
   Product copyWith({
@@ -724,6 +646,8 @@ class Product {
     Variation? variation,
     ItemStock? itemStock,
     BulkProduct? bulkProduct,
+    Application? application,
+    InvoicePrefix? invoicePrefix,
   }) =>
       Product(
         itemInfo: itemInfo ?? this.itemInfo,
@@ -732,6 +656,8 @@ class Product {
         variation: variation ?? this.variation,
         itemStock: itemStock ?? this.itemStock,
         bulkProduct: bulkProduct ?? this.bulkProduct,
+        application: application ?? this.application,
+        invoicePrefix: invoicePrefix ?? this.invoicePrefix,
       );
 
   factory Product.fromRawJson(String str) => Product.fromJson(json.decode(str));
@@ -745,6 +671,8 @@ class Product {
         variation: Variation.fromJson(json["variation"]),
         itemStock: ItemStock.fromJson(json["item_stock"]),
         bulkProduct: BulkProduct.fromJson(json["bulk_product"]),
+        application: Application.fromJson(json["application"]),
+        invoicePrefix: InvoicePrefix.fromJson(json["invoice_prefix"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -754,6 +682,48 @@ class Product {
         "variation": variation.toJson(),
         "item_stock": itemStock.toJson(),
         "bulk_product": bulkProduct.toJson(),
+        "application": application.toJson(),
+        "invoice_prefix": invoicePrefix.toJson(),
+      };
+}
+
+class Application {
+  bool onlineSale;
+  bool backup;
+  bool tinNumber;
+
+  Application({
+    required this.onlineSale,
+    required this.backup,
+    required this.tinNumber,
+  });
+
+  Application copyWith({
+    bool? onlineSale,
+    bool? backup,
+    bool? tinNumber,
+  }) =>
+      Application(
+        onlineSale: onlineSale ?? this.onlineSale,
+        backup: backup ?? this.backup,
+        tinNumber: tinNumber ?? this.tinNumber,
+      );
+
+  factory Application.fromRawJson(String str) =>
+      Application.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Application.fromJson(Map<String, dynamic> json) => Application(
+        onlineSale: json["online_sale"],
+        backup: json["backup"],
+        tinNumber: json["tin_number"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "online_sale": onlineSale,
+        "backup": backup,
+        "tin_number": tinNumber,
       };
 }
 
@@ -791,11 +761,44 @@ class BulkProduct {
       };
 }
 
+class InvoicePrefix {
+  bool saleInvoicePrefix;
+  bool purchaseInvoicePrefix;
+
+  InvoicePrefix({
+    required this.saleInvoicePrefix,
+    required this.purchaseInvoicePrefix,
+  });
+
+  InvoicePrefix copyWith({
+    bool? saleInvoicePrefix,
+    bool? purchaseInvoicePrefix,
+  }) =>
+      InvoicePrefix(
+        saleInvoicePrefix: saleInvoicePrefix ?? this.saleInvoicePrefix,
+        purchaseInvoicePrefix:
+            purchaseInvoicePrefix ?? this.purchaseInvoicePrefix,
+      );
+
+  factory InvoicePrefix.fromRawJson(String str) =>
+      InvoicePrefix.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory InvoicePrefix.fromJson(Map<String, dynamic> json) => InvoicePrefix(
+        saleInvoicePrefix: json["sale_invoice_prefix"],
+        purchaseInvoicePrefix: json["purchase_invoice_prefix"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "sale_invoice_prefix": saleInvoicePrefix,
+        "purchase_invoice_prefix": purchaseInvoicePrefix,
+      };
+}
+
 class ItemInfo {
   bool warehouse;
   bool skuCode;
-  bool name;
-  bool category;
   bool brand;
   bool model;
   bool shippingServiceCharge;
@@ -807,8 +810,6 @@ class ItemInfo {
   ItemInfo({
     required this.warehouse,
     required this.skuCode,
-    required this.name,
-    required this.category,
     required this.brand,
     required this.model,
     required this.shippingServiceCharge,
@@ -821,8 +822,6 @@ class ItemInfo {
   ItemInfo copyWith({
     bool? warehouse,
     bool? skuCode,
-    bool? name,
-    bool? category,
     bool? brand,
     bool? model,
     bool? shippingServiceCharge,
@@ -834,8 +833,6 @@ class ItemInfo {
       ItemInfo(
         warehouse: warehouse ?? this.warehouse,
         skuCode: skuCode ?? this.skuCode,
-        name: name ?? this.name,
-        category: category ?? this.category,
         brand: brand ?? this.brand,
         model: model ?? this.model,
         shippingServiceCharge:
@@ -854,8 +851,6 @@ class ItemInfo {
   factory ItemInfo.fromJson(Map<String, dynamic> json) => ItemInfo(
         warehouse: json["warehouse"],
         skuCode: json["sku_code"],
-        name: json["name"],
-        category: json["category"],
         brand: json["brand"],
         model: json["model"],
         shippingServiceCharge: json["shipping_service_charge"],
@@ -868,8 +863,6 @@ class ItemInfo {
   Map<String, dynamic> toJson() => {
         "warehouse": warehouse,
         "sku_code": skuCode,
-        "name": name,
-        "category": category,
         "brand": brand,
         "model": model,
         "shipping_service_charge": shippingServiceCharge,
@@ -882,7 +875,6 @@ class ItemInfo {
 
 class ItemStock {
   bool unit;
-  bool quantity;
   bool serialNo;
   bool freeQuantity;
   bool lowQuantity;
@@ -892,7 +884,6 @@ class ItemStock {
 
   ItemStock({
     required this.unit,
-    required this.quantity,
     required this.serialNo,
     required this.freeQuantity,
     required this.lowQuantity,
@@ -903,7 +894,6 @@ class ItemStock {
 
   ItemStock copyWith({
     bool? unit,
-    bool? quantity,
     bool? serialNo,
     bool? freeQuantity,
     bool? lowQuantity,
@@ -913,7 +903,6 @@ class ItemStock {
   }) =>
       ItemStock(
         unit: unit ?? this.unit,
-        quantity: quantity ?? this.quantity,
         serialNo: serialNo ?? this.serialNo,
         freeQuantity: freeQuantity ?? this.freeQuantity,
         lowQuantity: lowQuantity ?? this.lowQuantity,
@@ -929,7 +918,6 @@ class ItemStock {
 
   factory ItemStock.fromJson(Map<String, dynamic> json) => ItemStock(
         unit: json["unit"],
-        quantity: json["quantity"],
         serialNo: json["serial_no"],
         freeQuantity: json["free_quantity"],
         lowQuantity: json["low_quantity"],
@@ -940,7 +928,6 @@ class ItemStock {
 
   Map<String, dynamic> toJson() => {
         "unit": unit,
-        "quantity": quantity,
         "serial_no": serialNo,
         "free_quantity": freeQuantity,
         "low_quantity": lowQuantity,
@@ -951,30 +938,22 @@ class ItemStock {
 }
 
 class Price {
-  bool salePrice;
-  bool purchasePrice;
   bool wholesalePrice;
   bool dealerPrice;
   bool productDiscount;
 
   Price({
-    required this.salePrice,
-    required this.purchasePrice,
     required this.wholesalePrice,
     required this.dealerPrice,
     required this.productDiscount,
   });
 
   Price copyWith({
-    bool? salePrice,
-    bool? purchasePrice,
     bool? wholesalePrice,
     bool? dealerPrice,
     bool? productDiscount,
   }) =>
       Price(
-        salePrice: salePrice ?? this.salePrice,
-        purchasePrice: purchasePrice ?? this.purchasePrice,
         wholesalePrice: wholesalePrice ?? this.wholesalePrice,
         dealerPrice: dealerPrice ?? this.dealerPrice,
         productDiscount: productDiscount ?? this.productDiscount,
@@ -985,16 +964,12 @@ class Price {
   String toRawJson() => json.encode(toJson());
 
   factory Price.fromJson(Map<String, dynamic> json) => Price(
-        salePrice: json["sale_price"],
-        purchasePrice: json["purchase_price"],
         wholesalePrice: json["wholesale_price"],
         dealerPrice: json["dealer_price"],
         productDiscount: json["product_discount"],
       );
 
   Map<String, dynamic> toJson() => {
-        "sale_price": salePrice,
-        "purchase_price": purchasePrice,
         "wholesale_price": wholesalePrice,
         "dealer_price": dealerPrice,
         "product_discount": productDiscount,
@@ -1102,19 +1077,23 @@ class Variation {
 class PurchaseSettings {
   TransactionHeader transactionHeader;
   TaxesDiscountTotal taxesDiscountTotal;
+  PurchaseSettingsSms sms;
 
   PurchaseSettings({
     required this.transactionHeader,
     required this.taxesDiscountTotal,
+    required this.sms,
   });
 
   PurchaseSettings copyWith({
     TransactionHeader? transactionHeader,
     TaxesDiscountTotal? taxesDiscountTotal,
+    PurchaseSettingsSms? sms,
   }) =>
       PurchaseSettings(
         transactionHeader: transactionHeader ?? this.transactionHeader,
         taxesDiscountTotal: taxesDiscountTotal ?? this.taxesDiscountTotal,
+        sms: sms ?? this.sms,
       );
 
   factory PurchaseSettings.fromRawJson(String str) =>
@@ -1128,11 +1107,48 @@ class PurchaseSettings {
             TransactionHeader.fromJson(json["transaction_header"]),
         taxesDiscountTotal:
             TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
+        sms: PurchaseSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader.toJson(),
         "taxes_discount_total": taxesDiscountTotal.toJson(),
+        "sms": sms.toJson(),
+      };
+}
+
+class PurchaseSettingsSms {
+  bool purchaseSms;
+  bool purchaseDueSms;
+
+  PurchaseSettingsSms({
+    required this.purchaseSms,
+    required this.purchaseDueSms,
+  });
+
+  PurchaseSettingsSms copyWith({
+    bool? purchaseSms,
+    bool? purchaseDueSms,
+  }) =>
+      PurchaseSettingsSms(
+        purchaseSms: purchaseSms ?? this.purchaseSms,
+        purchaseDueSms: purchaseDueSms ?? this.purchaseDueSms,
+      );
+
+  factory PurchaseSettingsSms.fromRawJson(String str) =>
+      PurchaseSettingsSms.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PurchaseSettingsSms.fromJson(Map<String, dynamic> json) =>
+      PurchaseSettingsSms(
+        purchaseSms: json["purchase_sms"],
+        purchaseDueSms: json["purchase_due_sms"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "purchase_sms": purchaseSms,
+        "purchase_due_sms": purchaseDueSms,
       };
 }
 
@@ -1172,41 +1188,33 @@ class TaxesDiscountTotal {
 }
 
 class TransactionHeader {
-  bool invoiceNo;
-  bool date;
   bool time;
-  bool partiesName;
   bool salesBy;
   bool description;
   bool image;
+  bool dueDate;
 
   TransactionHeader({
-    required this.invoiceNo,
-    required this.date,
     required this.time,
-    required this.partiesName,
     required this.salesBy,
     required this.description,
     required this.image,
+    required this.dueDate,
   });
 
   TransactionHeader copyWith({
-    bool? invoiceNo,
-    bool? date,
     bool? time,
-    bool? partiesName,
     bool? salesBy,
     bool? description,
     bool? image,
+    bool? dueDate,
   }) =>
       TransactionHeader(
-        invoiceNo: invoiceNo ?? this.invoiceNo,
-        date: date ?? this.date,
         time: time ?? this.time,
-        partiesName: partiesName ?? this.partiesName,
         salesBy: salesBy ?? this.salesBy,
         description: description ?? this.description,
         image: image ?? this.image,
+        dueDate: dueDate ?? this.dueDate,
       );
 
   factory TransactionHeader.fromRawJson(String str) =>
@@ -1216,23 +1224,19 @@ class TransactionHeader {
 
   factory TransactionHeader.fromJson(Map<String, dynamic> json) =>
       TransactionHeader(
-        invoiceNo: json["invoice_no"],
-        date: json["date"],
         time: json["time"],
-        partiesName: json["parties_name"],
         salesBy: json["sales_by"],
         description: json["description"],
         image: json["image"],
+        dueDate: json["due_date"],
       );
 
   Map<String, dynamic> toJson() => {
-        "invoice_no": invoiceNo,
-        "date": date,
         "time": time,
-        "parties_name": partiesName,
         "sales_by": salesBy,
         "description": description,
         "image": image,
+        "due_date": dueDate,
       };
 }
 
@@ -1240,22 +1244,26 @@ class SaleSettings {
   TransactionHeader transactionHeader;
   TaxesDiscountTotal taxesDiscountTotal;
   Loan loan;
+  SaleSettingsSms sms;
 
   SaleSettings({
     required this.transactionHeader,
     required this.taxesDiscountTotal,
     required this.loan,
+    required this.sms,
   });
 
   SaleSettings copyWith({
     TransactionHeader? transactionHeader,
     TaxesDiscountTotal? taxesDiscountTotal,
     Loan? loan,
+    SaleSettingsSms? sms,
   }) =>
       SaleSettings(
         transactionHeader: transactionHeader ?? this.transactionHeader,
         taxesDiscountTotal: taxesDiscountTotal ?? this.taxesDiscountTotal,
         loan: loan ?? this.loan,
+        sms: sms ?? this.sms,
       );
 
   factory SaleSettings.fromRawJson(String str) =>
@@ -1269,12 +1277,14 @@ class SaleSettings {
         taxesDiscountTotal:
             TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
         loan: Loan.fromJson(json["loan"]),
+        sms: SaleSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader.toJson(),
         "taxes_discount_total": taxesDiscountTotal.toJson(),
         "loan": loan.toJson(),
+        "sms": sms.toJson(),
       };
 }
 
@@ -1326,6 +1336,47 @@ class Loan {
         "amount_of_installment": amountOfInstallment,
         "collect": collect,
         "installment_start_date": installmentStartDate,
+      };
+}
+
+class SaleSettingsSms {
+  bool saleSms;
+  bool saleDueSms;
+  bool saleLoanSms;
+
+  SaleSettingsSms({
+    required this.saleSms,
+    required this.saleDueSms,
+    required this.saleLoanSms,
+  });
+
+  SaleSettingsSms copyWith({
+    bool? saleSms,
+    bool? saleDueSms,
+    bool? saleLoanSms,
+  }) =>
+      SaleSettingsSms(
+        saleSms: saleSms ?? this.saleSms,
+        saleDueSms: saleDueSms ?? this.saleDueSms,
+        saleLoanSms: saleLoanSms ?? this.saleLoanSms,
+      );
+
+  factory SaleSettingsSms.fromRawJson(String str) =>
+      SaleSettingsSms.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory SaleSettingsSms.fromJson(Map<String, dynamic> json) =>
+      SaleSettingsSms(
+        saleSms: json["sale_sms"],
+        saleDueSms: json["sale_due_sms"],
+        saleLoanSms: json["sale_loan_sms"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "sale_sms": saleSms,
+        "sale_due_sms": saleDueSms,
+        "sale_loan_sms": saleLoanSms,
       };
 }
 
