@@ -104,7 +104,7 @@ class AcnooA4PrintPreview extends StatelessWidget {
               Gap(_size.width * (0.024 * 4)),
 
               // Invoice Printing Options
-              __A4PrintingOption(),
+              // __A4PrintingOption(),
             ],
           ),
         );
