@@ -21,88 +21,82 @@ class PricingTab extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Product Purchase Price
-          Visibility(
-            visible: controller.drawerSettings["price"]!["purchase_price"]!,
-            child: TextFormField(
-              controller: controller.purchasePriceController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: 'Purchase Price*',
-                hintText: 'Enter Purchase Price',
-                suffixIcon: Visibility(
-                  visible: controller
-                      .drawerSettings['taxes_discount']!['purchase_price_tax']!,
-                  child: ObxValue(
-                    (selected) => AcnooDropdownSuffix<String?>(
-                      value: selected.value,
-                      items: [
-                        DropdownMenuItem(
-                            child: Text('With Tax'), value: 'With Tax'),
-                        DropdownMenuItem(
-                          child: Text('Without Tax'),
-                          value: 'Without Tax',
-                        ),
-                      ],
-                      onChanged: (value) {
-                        selected.value = value;
-                      },
-                    ).marginAll(8),
-                    controller.selectedPurchasePrice,
-                  ),
-                ),
-                suffixIconConstraints: BoxConstraints.loose(
-                  Size(136 + 8, 40 + 8),
+          TextFormField(
+            controller: controller.purchasePriceController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Purchase Price*',
+              hintText: 'Enter Purchase Price',
+              suffixIcon: Visibility(
+                visible: controller
+                    .drawerSettings['taxes_discount']!['purchase_price_tax']!,
+                child: ObxValue(
+                  (selected) => AcnooDropdownSuffix<String?>(
+                    value: selected.value,
+                    items: [
+                      DropdownMenuItem(
+                          child: Text('With Tax'), value: 'With Tax'),
+                      DropdownMenuItem(
+                        child: Text('Without Tax'),
+                        value: 'Without Tax',
+                      ),
+                    ],
+                    onChanged: (value) {
+                      selected.value = value;
+                    },
+                  ).marginAll(8),
+                  controller.selectedPurchasePrice,
                 ),
               ),
-              inputFormatters: [
-                AcnooInputNumberFormatter.commaSeparator,
-              ],
-              onTap: () =>
-                  AcnooUtils.clearIfZero(controller.purchasePriceController),
-            ).marginOnly(bottom: 20),
-          ),
+              suffixIconConstraints: BoxConstraints.loose(
+                Size(136 + 8, 40 + 8),
+              ),
+            ),
+            inputFormatters: [
+              AcnooInputNumberFormatter.commaSeparator,
+            ],
+            onTap: () =>
+                AcnooUtils.clearIfZero(controller.purchasePriceController),
+          ).marginOnly(bottom: 20),
 
           // Product Sales Price
-          Visibility(
-            visible: controller.drawerSettings["price"]!["sale_price"]!,
-            child: TextFormField(
-              controller: controller.salesPriceController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: 'Sales Price*',
-                hintText: 'Enter Sales Price',
-                suffixIcon: Visibility(
-                  visible: controller
-                      .drawerSettings["taxes_discount"]!["sale_price_tax"]!,
-                  child: ObxValue(
-                    (selected) => AcnooDropdownSuffix<String?>(
-                      value: selected.value,
-                      items: [
-                        DropdownMenuItem(
-                            child: Text('With Tax'), value: 'With Tax'),
-                        DropdownMenuItem(
-                          child: Text('Without Tax'),
-                          value: 'Without Tax',
-                        ),
-                      ],
-                      onChanged: (value) {
-                        selected.value = value;
-                      },
-                    ).marginAll(8),
-                    controller.selectedSalesPrice,
-                  ),
-                ),
-                suffixIconConstraints: BoxConstraints.loose(
-                  Size(136 + 8, 40 + 8),
+          TextFormField(
+            controller: controller.salesPriceController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Sales Price*',
+              hintText: 'Enter Sales Price',
+              suffixIcon: Visibility(
+                visible: controller
+                    .drawerSettings["taxes_discount"]!["sale_price_tax"]!,
+                child: ObxValue(
+                  (selected) => AcnooDropdownSuffix<String?>(
+                    value: selected.value,
+                    items: [
+                      DropdownMenuItem(
+                          child: Text('With Tax'), value: 'With Tax'),
+                      DropdownMenuItem(
+                        child: Text('Without Tax'),
+                        value: 'Without Tax',
+                      ),
+                    ],
+                    onChanged: (value) {
+                      selected.value = value;
+                    },
+                  ).marginAll(8),
+                  controller.selectedSalesPrice,
                 ),
               ),
-              inputFormatters: [
-                AcnooInputNumberFormatter.commaSeparator,
-              ],
-              onTap: () =>
-                  AcnooUtils.clearIfZero(controller.salesPriceController),
-            ).marginOnly(bottom: 20),
-          ),
+              suffixIconConstraints: BoxConstraints.loose(
+                Size(136 + 8, 40 + 8),
+              ),
+            ),
+            inputFormatters: [
+              AcnooInputNumberFormatter.commaSeparator,
+            ],
+            onTap: () =>
+                AcnooUtils.clearIfZero(controller.salesPriceController),
+          ).marginOnly(bottom: 20),
 
           // Product Discount Sales Price
           Visibility(

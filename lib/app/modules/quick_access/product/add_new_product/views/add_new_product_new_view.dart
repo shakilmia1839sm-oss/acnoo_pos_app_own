@@ -264,91 +264,81 @@ class AddNewProductNewView extends StatelessWidget {
                             sliver: SliverList.list(
                               children: [
                                 // Product Name
-                                Visibility(
-                                  visible: controller
-                                      .drawerSettings["item_info"]!["name"]!,
-                                  child: TextFormField(
-                                    controller:
-                                        controller.productNameController,
-                                    keyboardType: TextInputType.name,
+                                TextFormField(
+                                  controller: controller.productNameController,
+                                  keyboardType: TextInputType.name,
+                                  decoration: InputDecoration(
+                                    labelText: 'Product name*',
+                                    hintText: 'Enter Product Name',
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Please enter product name";
+                                    }
+                                    return null;
+                                  },
+                                ).marginOnly(bottom: 20),
+
+                                // Product Category
+                                ObxValue(
+                                  (selectedCategory) =>
+                                      DropdownButtonFormField2<num?>(
+                                    buttonStyleData:
+                                        AcnooDropdownStyle.buttonStyle,
+                                    iconStyleData: AcnooDropdownStyle.iconStyle,
+                                    dropdownStyleData:
+                                        AcnooDropdownStyle.dropdownStyle,
+                                    style: AcnooDropdownStyle.textStyle,
                                     decoration: InputDecoration(
-                                      labelText: 'Product name*',
-                                      hintText: 'Enter Product Name',
+                                      labelText: 'Product category*',
                                     ),
+                                    hint: Text('Select Product Category'),
+                                    value: selectedCategory.value,
+                                    items: [
+                                      // First Item
+                                      AcnooDropdownStyle.firstItem(
+                                        title: 'Select Category',
+                                        actionTitle: '+ Add New',
+                                        value: null,
+                                        onTap: () async {
+                                          selectedCategory.value = null;
+                                          await Get.offNamed(
+                                            '/category-list',
+                                            //Sending blank object to trigger !=null condition on CategoryListView
+                                            arguments: {},
+                                          )?.then(
+                                            (value) {
+                                              selectedCategory(value);
+                                              controller.update();
+                                            },
+                                          );
+                                        },
+                                      ),
+
+                                      // Category List
+                                      ...List.generate(
+                                        controller
+                                            .categoryRepo.categories.length,
+                                        (index) {
+                                          final category = controller
+                                              .categoryRepo.categories[index];
+                                          return DropdownMenuItem(
+                                            child: Text(category.name),
+                                            value: category.id,
+                                          );
+                                        },
+                                      )
+                                    ],
+                                    onChanged: (value) =>
+                                        selectedCategory(value),
                                     validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "Please enter product name";
+                                      if (value == null) {
+                                        return 'Please select product category';
                                       }
                                       return null;
                                     },
-                                  ).marginOnly(bottom: 20),
-                                ),
-
-                                // Product Category
-                                Visibility(
-                                  visible: controller.drawerSettings[
-                                      "item_info"]!["category"]!,
-                                  child: ObxValue(
-                                    (selectedCategory) =>
-                                        DropdownButtonFormField2<num?>(
-                                      buttonStyleData:
-                                          AcnooDropdownStyle.buttonStyle,
-                                      iconStyleData:
-                                          AcnooDropdownStyle.iconStyle,
-                                      dropdownStyleData:
-                                          AcnooDropdownStyle.dropdownStyle,
-                                      style: AcnooDropdownStyle.textStyle,
-                                      decoration: InputDecoration(
-                                        labelText: 'Product category*',
-                                      ),
-                                      hint: Text('Select Product Category'),
-                                      value: selectedCategory.value,
-                                      items: [
-                                        // First Item
-                                        AcnooDropdownStyle.firstItem(
-                                          title: 'Select Category',
-                                          actionTitle: '+ Add New',
-                                          value: null,
-                                          onTap: () async {
-                                            selectedCategory.value = null;
-                                            await Get.offNamed(
-                                              '/category-list',
-                                              //Sending blank object to trigger !=null condition on CategoryListView
-                                              arguments: {},
-                                            )?.then(
-                                              (value) {
-                                                selectedCategory(value);
-                                                controller.update();
-                                              },
-                                            );
-                                          },
-                                        ),
-
-                                        // Category List
-                                        ...List.generate(
-                                          controller
-                                              .categoryRepo.categories.length,
-                                          (index) {
-                                            final category = controller
-                                                .categoryRepo.categories[index];
-                                            return DropdownMenuItem(
-                                              child: Text(category.name),
-                                              value: category.id,
-                                            );
-                                          },
-                                        )
-                                      ],
-                                      onChanged: (value) =>
-                                          selectedCategory(value),
-                                      validator: (value) {
-                                        if (value == null) {
-                                          return 'Please select product category';
-                                        }
-                                        return null;
-                                      },
-                                    ).marginOnly(bottom: 16),
-                                    controller.selectedCategory,
-                                  ),
+                                  ).marginOnly(bottom: 16),
+                                  controller.selectedCategory,
                                 ),
 
                                 // Article Code / Product Code / SKU Code

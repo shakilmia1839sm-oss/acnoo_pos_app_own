@@ -24,7 +24,7 @@ class StockTab extends StatelessWidget {
         children: [
           // Product Quantity Field
           Visibility(
-            visible: controller.drawerSettings["item_stock"]!["quantity"]!,
+            // visible: controller.drawerSettings["item_stock"]!["quantity"]!,
             child: TextFormField(
               controller: controller.productQtyController,
               keyboardType: TextInputType.number,
