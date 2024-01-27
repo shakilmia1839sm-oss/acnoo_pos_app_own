@@ -231,6 +231,7 @@ class SaleData {
   num? discount;
   num? vatPercent;
   num? vatAmount;
+  num? serviceCharge;
   num? grandTotal;
   num? paidAmount;
   num? dueAmount;
@@ -258,52 +259,56 @@ class SaleData {
   String? updatedAt;
   String? deletedAt;
   int? laravelThroughKey;
+  num? previousDue;
   Party? party;
   List<DueInstallments>? dueInstallments;
   List<SaleDetails>? saleDetails;
 
-  SaleData(
-      {this.id,
-      this.businessId,
-      this.userId,
-      this.partyId,
-      this.warehouseId,
-      this.invoice,
-      this.totalAmount,
-      this.discountPercent,
-      this.discount,
-      this.vatPercent,
-      this.vatAmount,
-      this.grandTotal,
-      this.paidAmount,
-      this.dueAmount,
-      this.interestRate,
-      this.interestAmount,
-      this.payableDueAmount,
-      this.dueInstallmentAmount,
-      this.paymentTypeId,
-      this.bankId,
-      this.transactionid,
-      this.saleDate,
-      this.dueInstallmentDate,
-      this.numInstallment,
-      this.installmentAmount,
-      this.installmentTypeId,
-      this.daysId,
-      this.note,
-      this.image,
-      this.saleStatus,
-      this.creditCash,
-      this.paidStatus,
-      this.reward,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.laravelThroughKey,
-      this.party,
-      this.dueInstallments,
-      this.saleDetails});
+  SaleData({
+    this.id,
+    this.businessId,
+    this.userId,
+    this.partyId,
+    this.warehouseId,
+    this.invoice,
+    this.totalAmount,
+    this.discountPercent,
+    this.discount,
+    this.vatPercent,
+    this.vatAmount,
+    this.serviceCharge,
+    this.grandTotal,
+    this.paidAmount,
+    this.dueAmount,
+    this.interestRate,
+    this.interestAmount,
+    this.payableDueAmount,
+    this.dueInstallmentAmount,
+    this.paymentTypeId,
+    this.bankId,
+    this.transactionid,
+    this.saleDate,
+    this.dueInstallmentDate,
+    this.numInstallment,
+    this.installmentAmount,
+    this.installmentTypeId,
+    this.daysId,
+    this.note,
+    this.image,
+    this.saleStatus,
+    this.creditCash,
+    this.paidStatus,
+    this.reward,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.laravelThroughKey,
+    this.previousDue,
+    this.party,
+    this.dueInstallments,
+    this.saleDetails,
+  });
 
   SaleData.fromJson(Map<String, dynamic> json) {
     if (json["id"] is num) {
@@ -339,6 +344,10 @@ class SaleData {
     if (json["vat_amount"] is num) {
       vatAmount = json["vat_amount"];
     }
+    if (json["service_charge"] is num) {
+      serviceCharge = json["service_charge"];
+    }
+
     if (json["grand_total"] is num) {
       grandTotal = json["grand_total"];
     }
@@ -421,6 +430,9 @@ class SaleData {
     if (json["laravel_through_key"] is num) {
       laravelThroughKey = json["laravel_through_key"];
     }
+    if (json["previous_due"] is num) {
+      previousDue = json["previous_due"];
+    }
     if (json["party"] is Map) {
       party = json["party"] == null ? null : Party.fromJson(json["party"]);
     }
@@ -453,6 +465,7 @@ class SaleData {
     _data["discount"] = discount;
     _data["vat_percent"] = vatPercent;
     _data["vat_amount"] = vatAmount;
+    _data["service_charge"] = serviceCharge;
     _data["grand_total"] = grandTotal;
     _data["paid_amount"] = paidAmount;
     _data["due_amount"] = dueAmount;
@@ -482,6 +495,7 @@ class SaleData {
     _data["updated_at"] = updatedAt;
     _data["deleted_at"] = deletedAt;
     _data["laravel_through_key"] = laravelThroughKey;
+    _data["previous_due"] = previousDue;
     if (party != null) {
       _data["party"] = party?.toJson();
     }
