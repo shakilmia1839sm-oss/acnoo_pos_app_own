@@ -61,8 +61,10 @@ class InvoicePrintSettingView extends StatelessWidget {
                 visible: controller.drawerSettings['Action']!['Print']!.value,
                 child: Expanded(
                   child: InkWell(
-                    //TODO:Add Print Action
-                    onTap: () => print('Print'),
+                    onTap: () => Get.toNamed(
+                      '/print-invoice',
+                      arguments: {'print-type': 'A4'},
+                    ),
                     child: Container(
                       height: 87,
                       alignment: Alignment.center,
@@ -94,26 +96,32 @@ class InvoicePrintSettingView extends StatelessWidget {
                 visible:
                     controller.drawerSettings['Action']!['Pos Print']!.value,
                 child: Expanded(
-                  child: Container(
-                    height: 87,
-                    color: Color(0xffF5EAFF),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                          'assets/images/acnoo_assets/pos_icon.png',
-                          height: 32,
-                          width: 32,
-                        ),
-                        const Gap(5),
-                        Text(
-                          'POS Print',
-                          style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 16,
-                            color: Color(0xff9D31FF),
+                  child: InkWell(
+                    onTap: () => Get.toNamed(
+                      '/print-invoice',
+                      arguments: {'print-type': 'Thermal'},
+                    ),
+                    child: Container(
+                      height: 87,
+                      color: Color(0xffF5EAFF),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            'assets/images/acnoo_assets/pos_icon.png',
+                            height: 32,
+                            width: 32,
                           ),
-                        ),
-                      ],
+                          const Gap(5),
+                          Text(
+                            'POS Print',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 16,
+                              color: Color(0xff9D31FF),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -182,9 +190,8 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         body: AcnooScaffoldContainer(
-          child: (1 != 1)
-              ? AcnooThermalPrintPreview(controller: controller)
-              : AcnooA4PrintPreview(controller: controller),
+          child: AcnooThermalPrintPreview(controller: controller),
+          // : AcnooA4PrintPreview(controller: controller),
         ),
       ),
     );
