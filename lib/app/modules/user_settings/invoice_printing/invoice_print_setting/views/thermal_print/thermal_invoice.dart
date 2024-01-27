@@ -166,6 +166,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                         controller.dueInvoice?.collectDate ??
                         DateTime.now(),
                 qrString: controller.qrString,
+                showSignature: false,
               ),
             ],
           ),
@@ -703,9 +704,11 @@ class __THCopyrightMessage extends StatelessWidget {
     super.key,
     required this.transactionTime,
     required this.qrString,
+    this.showSignature = true,
   });
   final String qrString;
   final DateTime transactionTime;
+  final bool showSignature;
 
   @override
   Widget build(BuildContext context) {
@@ -768,36 +771,39 @@ class __THCopyrightMessage extends StatelessWidget {
             ).marginOnly(bottom: _size.width * 0.080),
 
             // Signature of Customer & Authorized
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Divider(
-                        thickness: 2,
-                        color: AcnooAppColors.kParagraphColor,
-                      ),
-                      Flexible(child: Text('Signature of Customer')),
-                    ],
+            Visibility(
+              visible: showSignature,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Divider(
+                          thickness: 2,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                        Flexible(child: Text('Signature of Customer')),
+                      ],
+                    ),
                   ),
-                ),
-                Gap(_size.width * 0.16),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Divider(
-                        thickness: 2,
-                        color: AcnooAppColors.kParagraphColor,
-                      ),
-                      Flexible(child: Text('Signature of Authorized')),
-                    ],
-                  ),
-                )
-              ],
+                  Gap(_size.width * 0.16),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Divider(
+                          thickness: 2,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                        Flexible(child: Text('Signature of Authorized')),
+                      ],
+                    ),
+                  )
+                ],
+              ),
             )
           ],
         );
