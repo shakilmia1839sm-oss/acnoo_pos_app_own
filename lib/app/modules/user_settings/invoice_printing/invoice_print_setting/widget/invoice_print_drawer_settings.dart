@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../widgets/common_widgets.dart';
-import '../../../../widgets/constants.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 
 class InvoicePrintDrawerSettings extends StatelessWidget {

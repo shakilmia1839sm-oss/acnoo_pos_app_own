@@ -7,10 +7,10 @@ import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../../widgets/common_widgets.dart';
-import '../../../../widgets/constants.dart';
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../widgets/generate_pdf.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 import 'thermal_print/custom_invoice_table.dart';

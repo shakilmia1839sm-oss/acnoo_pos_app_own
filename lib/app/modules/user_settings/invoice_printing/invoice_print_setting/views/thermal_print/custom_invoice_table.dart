@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 
-import '../../../../../widgets/constants.dart';
+import '../../../../../../widgets/constants.dart';
 
 class CustomTable extends StatelessWidget {
   const CustomTable({
