@@ -486,6 +486,9 @@ class __A4ItemsWrapperWithCredit extends StatelessWidget {
                 invoiceVAT: controller.saleInvoice?.vatAmount ??
                     controller.purchaseInvoice?.vatAmount ??
                     0,
+                // TODO: Fix Service Charge For Purchase Later
+                invoiceServiceCharge:
+                    controller.saleInvoice?.serviceCharge ?? 0,
                 invoiceGrandTotal: controller.saleInvoice?.grandTotal ??
                     controller.purchaseInvoice?.grandTotal ??
                     0,
@@ -493,8 +496,8 @@ class __A4ItemsWrapperWithCredit extends StatelessWidget {
                     controller.purchaseInvoice?.paidAmount ??
                     0,
 
-                // TODO:Add Party Prvious Due Later
-                previousDue: 0,
+                // TODO: Fix Previous Due For Purchase Later
+                previousDue: controller.saleInvoice?.previousDue ?? 0,
                 invoiceDue: controller.saleInvoice?.dueAmount ??
                     controller.purchaseInvoice?.dueAmount ??
                     0,

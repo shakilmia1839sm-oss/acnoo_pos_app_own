@@ -137,6 +137,10 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                     invoiceVAT: controller.saleInvoice?.vatAmount ??
                         controller.purchaseInvoice?.vatAmount ??
                         0,
+
+                    // TODO: Fix Service Charge For Purchase Later
+                    invoiceServiceCharge:
+                        controller.saleInvoice?.serviceCharge ?? 0,
                     invoiceGrandTotal: controller.saleInvoice?.grandTotal ??
                         controller.purchaseInvoice?.grandTotal ??
                         0,
@@ -144,8 +148,8 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                         controller.purchaseInvoice?.paidAmount ??
                         0,
 
-                    // TODO:Add Party Prvious Due Later
-                    previousDue: 0,
+                    // TODO: Fix Previous Due For Purchase Later
+                    previousDue: controller.saleInvoice?.previousDue ?? 0,
                     invoiceDue: controller.saleInvoice?.dueAmount ??
                         controller.purchaseInvoice?.dueAmount ??
                         0,
@@ -624,7 +628,7 @@ class __THInvoiceItems extends StatelessWidget {
             __infoRow(
               context,
               key: 'Previous Due',
-              value: 0,
+              value: previousDue,
             ).marginOnly(bottom: _size.width * 0.016),
 
             AcnooDashedDivider(dashColor: AcnooAppColors.kParagraphColor),
