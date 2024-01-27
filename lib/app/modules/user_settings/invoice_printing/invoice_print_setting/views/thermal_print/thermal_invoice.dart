@@ -761,6 +761,7 @@ class __THCopyrightMessage extends StatelessWidget {
 
             // Signature of Customer & Authorized
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
@@ -784,7 +785,7 @@ class __THCopyrightMessage extends StatelessWidget {
                         thickness: 2,
                         color: AcnooAppColors.kParagraphColor,
                       ),
-                      Flexible(child: Text('Signature of Customer')),
+                      Flexible(child: Text('Signature of Authorized')),
                     ],
                   ),
                 )
