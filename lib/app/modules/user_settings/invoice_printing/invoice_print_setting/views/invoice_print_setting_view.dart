@@ -64,7 +64,10 @@ class InvoicePrintSettingView extends StatelessWidget {
                   child: InkWell(
                     onTap: () => Get.toNamed(
                       '/print-invoice',
-                      arguments: {'print-type': 'A4'},
+                      arguments: {
+                        'print-type': 'A4',
+                        'controller': controller,
+                      },
                     ),
                     child: Container(
                       height: 87,
@@ -100,7 +103,10 @@ class InvoicePrintSettingView extends StatelessWidget {
                   child: InkWell(
                     onTap: () => Get.toNamed(
                       '/print-invoice',
-                      arguments: {'print-type': 'Thermal'},
+                      arguments: {
+                        'print-type': 'Thermal',
+                        'controller': controller,
+                      },
                     ),
                     child: Container(
                       height: 87,

@@ -4,16 +4,10 @@ import '../../invoice_print_setting/controllers/invoice_print_setting_controller
 
 class PrintInvoiceController extends GetxController {
   late InvoicePrintSettingController printSettingController;
-
-  void _dependencyInjection() {
-    try {
-      printSettingController = Get.find<InvoicePrintSettingController>();
-    } catch (e) {
-      print(e);
-      printSettingController = Get.put<InvoicePrintSettingController>(
-        InvoicePrintSettingController(),
-      );
-    }
+  InvoicePrintSettingController? _getController() {
+    var _data = Get.arguments['controller'];
+    if (_data == null && _data is! InvoicePrintSettingController) return null;
+    return _data;
   }
 
   late PrintType printType;
@@ -29,7 +23,10 @@ class PrintInvoiceController extends GetxController {
 
   @override
   void onInit() {
-    _dependencyInjection();
+    printSettingController = _getController() ??
+        Get.put<InvoicePrintSettingController>(
+          InvoicePrintSettingController(),
+        );
     printType = _getPrintType();
     super.onInit();
   }
