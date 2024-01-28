@@ -69,8 +69,8 @@ class BusinessSettingsRepository extends GetxService {
         final _model = bsm.BusinessSettingsModel.fromJson(response.data);
 
         cloudSettings = reloadSettings
-            ? _model.data.baseSettings
-            : cloudSettings ?? _model.data.baseSettings;
+            ? _model.data?.baseSettings
+            : cloudSettings ?? _model.data?.baseSettings;
       }
     } on dio.DioException catch (e) {
       print(e);
