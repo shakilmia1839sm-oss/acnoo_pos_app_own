@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
+import '../../product_list/controllers/product_list_controller.dart';
 
 class ProductDetailsController extends GetxController {
   final TextEditingController dateController = TextEditingController();
@@ -42,6 +43,7 @@ class ProductDetailsController extends GetxController {
           await productsRepo.deleteProduct(productID);
           productsRepo.productList
               .removeWhere((product) => product.id == productID);
+          await productsRepo.updateProductList();
         } catch (e) {
           print("Error deleting brand: $e");
         }
@@ -49,11 +51,28 @@ class ProductDetailsController extends GetxController {
       loadingWidget: Center(
         child: CircularProgressIndicator(),
       ),
-    ).then(
-      (value) => update(),
-    );
+    ).then((value) => _updateDependency());
   }
 
+  //-------Update Dependency--------//
+  ProductListController? _productListController;
+  void _findDepency() {
+    if (Get.isRegistered<ProductListController>()) {
+      _productListController = Get.find<ProductListController>();
+    } else {
+      _productListController =
+          Get.put<ProductListController>(ProductListController());
+    }
+  }
+
+  void _updateDependency() {
+    _findDepency();
+    if (_productListController != null) {
+      _productListController!.handleSearch();
+    }
+  }
+
+  //-------Update Dependency--------//
   @override
   void onInit() {
     var _data = Get.arguments?['product'];
