@@ -492,7 +492,7 @@ class AddNewProductController extends GetxController
     isEditMode = Get.arguments['isEditMode'] ?? false;
     checkIfEditMode(isEditMode).then((value) => update());
 
-    businessSettings.cloudSettings?.product.toJson().forEach((key, value) {
+    businessSettings.cloudSettings?.product?.toJson().forEach((key, value) {
       Map<String, Map<String, bool>> _temp = {};
       _temp[key] = {};
       value.forEach((innerKey, innerValue) {
