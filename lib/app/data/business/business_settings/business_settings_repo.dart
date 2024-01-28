@@ -4,23 +4,35 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
-import '../../../../services/storage_service/local_storage_service.dart';
 import 'business_settings_model.dart' as bsm;
 
 part 'business_settings_title_dict.dart';
 
 class BusinessSettingsRepository extends GetxService {
   final _apiConf = AcnooAppApi();
-  final _storageKeys = AcnooLocalStorageKeys();
-  late AcnooLocalStorageService _box;
-  late String _token;
 
   Future<BusinessSettingsRepository> init() async {
-    _box = Get.find<AcnooLocalStorageService>();
+    _dioClient = dio.Dio(dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ))
+      ..interceptors.add(
+        PrettyDioLogger(
+          requestHeader: false,
+          requestBody: false,
+          responseBody: false,
+          compact: false,
+        ),
+      );
+
     return this;
   }
 
   //-----------Request Header-------------//
+  late String _token;
+  set token(String value) => _token = value;
   Map<String, String?> _getHeaders({String? token}) {
     Map<String, String?> headers = {
       'Accept': 'application/json',
@@ -32,24 +44,10 @@ class BusinessSettingsRepository extends GetxService {
 
     return headers;
   }
-
   //-----------Request Header-------------//
 
   //----------Http Client----------//
-  dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-    baseUrl: AcnooAppApi().baseUrl,
-  ))
-    ..interceptors.add(
-      PrettyDioLogger(
-        requestHeader: false,
-        requestBody: false,
-        responseBody: false,
-        compact: false,
-      ),
-    );
+  late dio.Dio _dioClient;
   //----------Http Client---------//
 
   bsm.BaseSettings? cloudSettings;
@@ -147,16 +145,4 @@ class BusinessSettingsRepository extends GetxService {
     }
   }
   //-----------Update Settings-------------//
-
-  @override
-  void onInit() {
-    _token = _box.readData(_storageKeys.bearerToken);
-    super.onInit();
-  }
-
-  @override
-  void onReady() async {
-    await getBusinessSettings();
-    super.onReady();
-  }
 }
