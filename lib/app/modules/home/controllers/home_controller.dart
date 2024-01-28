@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../../../services/storage_service/local_storage_service.dart';
+import '../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../data/business/parties/parties_repo.dart';
 import '../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../data/products/brands/brands_repo.dart';
@@ -14,9 +16,13 @@ import '../../../widgets/common_widgets.dart';
 
 class HomeController extends GetxController {
   RxInt currentIndex = 0.obs;
+  final _businessSettings = Get.find<BusinessSettingsRepository>();
+  final _box = Get.find<AcnooLocalStorageService>();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   Future<void> fetchApiData() async {
     UserInfoRepoSingleton.instance.getUserInfo();
+    await _businessSettings.getBusinessSettings(reloadSettings: true);
 
     //----------Products Related Repos----------//
     BrandRepositorySingleton.instance.getBrandList();
@@ -53,6 +59,7 @@ class HomeController extends GetxController {
 
   @override
   void onInit() async {
+    _businessSettings.token = _box.readData(_storageKeys.bearerToken);
     await fetchApiData().then((value) => update());
     super.onInit();
   }
