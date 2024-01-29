@@ -548,16 +548,19 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
 
   Future<void> initOverviewData() async {
     await overviewRepo.getItemOverview(token).then((itemData) {
-      if (itemData == null) return;
-      print('called');
+      setState(() {
+        if (itemData == null) return;
+        print('called');
 
-      totalItem = itemData.data?.product ?? 0;
-      totalItemCategory = itemData.data?.productCategory ?? 0;
-      totalStockValue = itemData.data?.productInfo?.first.totalSalePrice ?? 0;
+        totalItem = itemData.data?.product ?? 0;
+        totalItemCategory = itemData.data?.productCategory ?? 0;
+        totalStockValue = itemData.data?.productInfo?.first.totalSalePrice ?? 0;
 
-      print(itemData.data?.product);
+        print(itemData.data?.product);
+      });
+
     });
 
-    setState(() {});
+
   }
 }
