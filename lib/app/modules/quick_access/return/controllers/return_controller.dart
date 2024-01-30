@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../data/business/parties/parties_model.dart' as partiesModel;
 import '../../../../data/business/parties/parties_repo.dart';
+import '../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/products/products/products_repo.dart';
@@ -13,6 +14,7 @@ import '../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/user_info/user_info_repo.dart';
 import '../../../../shared_controller/image_picker_controller.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class ReturnController extends GetxController {
   //--------API Repos---------//
@@ -20,10 +22,12 @@ class ReturnController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
+  final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   //--------API Repos---------//
 
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
+  int? selectedPaymentType;
 
   Future<void> getInvData() async {
     var _data = Get.arguments?['returnData'];
@@ -193,21 +197,42 @@ class ReturnController extends GetxController {
   //-------API Requests--------//
   void handleReturning() => Get.showOverlay(
         asyncFunction: () async {
-          // Map<String, dynamic>? result = await salesRepo.returnSale(
-          //   saleID: saleInvoice!.id!,
-          //   partyID: saleInvoice!.partyId!,
-          //   userID: userInfoRepo.userInfo!.id!,
-          //   returnDate: dateController.text,
-          //   items: addedItems,
-          //   warehouseID: saleInvoice?.warehouseId,
-          //   totalAmount: calculcateSubtotal(),
-          //   grandTotal: 0,
-          //   paidAmount: paidAmount,
-          //   paymentBy: selectedPayment.value,
-          //   note: descriptionController.text,
-          //   image: image.value,
-          // );
+          Map<String, dynamic>? result = await salesRepo.returnSale(
+            saleID: saleInvoice!.id!,
+            partyID: saleInvoice!.partyId!,
+            userID: userInfoRepo.userInfo!.id!,
+            returnDate: dateController.text,
+            items: addedItems,
+            warehouseID: saleInvoice?.warehouseId,
+            totalAmount: calculcateSubtotal(),
+            grandTotal: calculcateSubtotal(),
+            paidAmount: calculcateSubtotal(),
+            paymentBy: selectedPayment.value,
+            note: descriptionController.text,
+            image: image.value, paymentTypeId: selectedPaymentType ?? 0,
+          );
+          if(result?["statusCode"] == 200){
+            ScaffoldMessenger.of(Get.context!).showSnackBar(
+              SnackBar(
+                content: Text("Sale Returned Successfully"),
+                backgroundColor: Colors.green,
+                duration: const Duration(seconds: 3),
+              )
+            );
+            Get.back();
+          }else{
+            ScaffoldMessenger.of(Get.context!).showSnackBar(
+              SnackBar(
+                content: Text(result?["message"] ?? "Error Occured"),
+                backgroundColor: Colors.red,
+                duration: const Duration(seconds: 3),
+              )
+            );
+          }
         },
+    loadingWidget: Center(
+      child: AcnooLoadingWidget(),
+    ),
       );
   //-------API Requests--------//
 

@@ -480,54 +480,69 @@ class ReturnView extends StatelessWidget {
                           ),
 
                           //Payment Dropdown
-                          ObxValue(
-                            (selectedOption) => DropdownButton2(
-                              underline: SizedBox(),
-                              dropdownStyleData: DropdownStyleData(width: 130),
-                              customButton: Container(
-                                margin: REdgeInsets.symmetric(vertical: 10),
-                                padding: REdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 6),
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: AcnooAppColors.kLine,
-                                  ),
-                                  borderRadius: BorderRadius.circular(4),
+                          DropdownButton2(
+                            underline: SizedBox(),
+                            customButton: Container(
+                              margin: REdgeInsets.symmetric(vertical: 14),
+                              padding: REdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: AcnooAppColors.kLine,
                                 ),
-                                child: Row(
-                                  children: [
-                                    Text(selectedOption.value),
-                                    RSizedBox(width: 6),
-                                    Icon(
-                                      UniconsLine.angle_down,
-                                      size: 16.sp,
-                                      color: AcnooAppColors.k03,
-                                    ),
-                                  ],
-                                ),
+                                borderRadius: BorderRadius.circular(4),
                               ),
-                              items: [
-                                DropdownMenuItem(
-                                  child: Text('Cash'),
-                                  value: 'Cash',
-                                ),
-                                DropdownMenuItem(
-                                  child: Text('Wallet'),
-                                  value: 'Wallet',
-                                ),
-                                DropdownMenuItem(
-                                  child: Text('Due-Cash'),
-                                  value: 'Due-Cash',
-                                ),
-                                DropdownMenuItem(
-                                  child: Text('Due-Wallet'),
-                                  value: 'Due-Wallet',
-                                ),
-                              ],
-                              onChanged: (value) => selectedOption(value),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    controller
+                                        .paymentTypeRepo.paymentTypes
+                                        .firstWhereOrNull((element) =>
+                                    element.id ==
+                                        controller
+                                            .selectedPaymentType)
+                                        ?.name ??
+                                        '',
+                                  ),
+                                  RSizedBox(width: 6),
+                                  Icon(
+                                    UniconsLine.angle_down,
+                                    size: 16.sp,
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ],
+                              ),
                             ),
-                            controller.selectedPayment,
-                          )
+                            dropdownStyleData: DropdownStyleData(
+                              width: 135,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 13.spMax,
+                                color: AcnooAppColors.kParagraphColor),
+                            value: controller.selectedPaymentType,
+                            items: List.generate(
+                              controller
+                                  .paymentTypeRepo.paymentTypes.length,
+                                  (index) => DropdownMenuItem(
+                                child: Text(controller.paymentTypeRepo
+                                    .paymentTypes[index].name),
+                                value: controller.paymentTypeRepo
+                                    .paymentTypes[index].id,
+                              ),
+                            ),
+                            onChanged: (value) {
+                              controller.selectedPaymentType = value;
+                              controller.paymentTypeRepo.paymentTypes.forEach((element) {
+                                if (element.id == value) {
+                                  controller.selectedPayment.value = element.name;
+                                }
+                              });
+                              controller.update();
+                            },
+                          ),
                         ],
                       ),
                     ),

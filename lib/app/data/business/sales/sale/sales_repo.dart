@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'dart:io';
 import 'package:path/path.dart' as path;
@@ -401,13 +402,14 @@ class _SalesRepository {
 
   //------Return Sale-------//
 
-  /* Future<Map<String, dynamic>?> returnSale({
+  Future<Map<String, dynamic>?> returnSale({
     required int saleID,
     required int partyID,
+    required int paymentTypeId,
     required int userID,
     int? warehouseID,
     required String returnDate,
-    required List<PurchaseItem> items,
+    required List<TransactionableProduct> items,
     required num totalAmount,
     required num grandTotal,
     required num paidAmount,
@@ -418,12 +420,12 @@ class _SalesRepository {
   }) async {
     String _token = await _getJWT();
     String? _imageBase64 = image != null ? await imageToBase64(image) : null;
-
+    print(_token);
     //Item Conversion
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
 
-      num? _totalPrice = item.salePrice * item.quantity;
+      num? _totalPrice = item.salePrice! * item.quantity!;
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -445,39 +447,38 @@ class _SalesRepository {
       "return_date": returnDate,
       "items": _newItems,
       "total_amount": "$totalAmount",
-      //"discount":"100",
+      "discount":"0",
       "grand_total": "$grandTotal",
       "paid_amount": "$paidAmount",
       "payment_by": paymentBy, //cash,walet,due-cash,due-wallet
-      // "payment_type_id": "5", //loan=5
+      "payment_type_id": paymentTypeId, //loan=5
       "note": note,
       "image": _imageBase64,
     };
 
     log(jsonEncode(newReturn));
-    // try {
-    //   dio.Response response = await dioClient.post(
-    //     _apiConf.baseUrl + _apiConf.saleReturn,
-    //     options: dio.Options(
-    //       headers: {
-    //         "Authorization": "Bearer $_token",
-    //         "Accept": "application/json",
-    //       },
-    //     ),
-    //     data: newReturn,
-    //   );
+    try {
+      dio.Response response = await dioClient.post(
+        _apiConf.baseUrl + _apiConf.saleReturn,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $_token",
+            "Accept": "application/json",
+          },
+        ),
+        data: jsonEncode(newReturn),
+      );
 
-    //   return {
-    //     "statusCode": response.statusCode,
-    //     "message": response.data,
-    //   };
-    // } on dio.DioException catch (e) {
-    //   return {
-    //     "statusCode": e.response?.statusCode,
-    //     "message": e.response?.data,
-    //   };
-    // }
-  } */
+      print(response.data);
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e);
+      throw e;
+    }
+  }
   //------Return Sale-------//
 
   //------Delete Sale-------//

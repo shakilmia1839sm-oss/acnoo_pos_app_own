@@ -161,12 +161,31 @@ class SalesListView extends StatelessWidget {
                       }
                     },
                     onReceived: () => print("Paid Amount: ${item.paidAmount}"),
-                    onReturn: () async =>
+                    onReturn: () async {
+                      if((item.discount ?? 0) == 0){
                         await Get.toNamed('/return', arguments: {
-                      'returnData': item,
-                    })?.then(
-                      (value) => controller.update(),
-                    ),
+                          'returnData': item,
+                        })?.then(
+                              (value) => controller.update(),
+                        );
+                      }else{
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text("Discounted sale can't be returned."),
+                            backgroundColor: Colors.red,
+                            duration: const Duration(seconds: 3),
+                            action: SnackBarAction(
+                              label: 'Ok',
+                              backgroundColor: Colors.white,
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                              },
+                            )
+                          )
+                        );
+                      }
+
+                    },
                     onEdit: () async => await Get.toNamed(
                       '/add-sales',
                       arguments: {
