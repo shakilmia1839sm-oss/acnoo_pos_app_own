@@ -1,0 +1,101 @@
+import 'dart:io';
+
+import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
+
+import '../model/invoice_sale_purchase.dart';
+import '../model/invoice_settings_model.dart';
+import 'sale_purchase_inv_page.dart';
+
+class InvoicePDFGenerator {
+  Future<String?> generateInvoicePDF({
+    SalePurcahsePDFModel? invoiceModel,
+    required InvoicePrintSettingsModel settingsModel,
+  }) async {
+    if (invoiceModel == null) return null;
+    final pw.Document _document = pw.Document();
+    const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+    final _page = await SalePurchaseInvoicePage(
+      pageTheme: await _pageTheme(
+        _pageFormat,
+        settingsModel.pdfTextSize,
+      ),
+      invoiceModel: invoiceModel,
+      settingsModel: settingsModel,
+    ).getPage();
+
+    //------------------Save PDF------------------//
+    _document.addPage(_page);
+
+    final String _appDir = (await getApplicationDocumentsDirectory()).path;
+    final String _fileName =
+        '$_appDir/${(invoiceModel.invoiceHeaderPDFModel?.invoiceNo) ?? 'Invoice_${DateFormat('dd MMM yyyy').format(DateTime.now())}'}.pdf';
+
+    final File _file = File(_fileName);
+    File _invoicePDFFile = await _file.writeAsBytes(await _document.save());
+    return _invoicePDFFile.path;
+    //------------------Save PDF------------------//
+  }
+
+  Future<pw.PageTheme> _pageTheme(
+    PdfPageFormat format,
+    PDFTextSizes fontSizes,
+  ) async {
+    final _newFormat = format.copyWith(
+      marginLeft: 24,
+      marginTop: 20,
+      marginRight: 14,
+      marginBottom: 6,
+    );
+
+    return pw.PageTheme(
+      pageFormat: _newFormat,
+      theme: pw.ThemeData(
+        header1: pw.TextStyle(
+          font: await PdfGoogleFonts.interBold(),
+          fontSize: switch (fontSizes) {
+            PDFTextSizes.SMALL => 20,
+            PDFTextSizes.MEDIUM => 22,
+            PDFTextSizes.LARGE => 24,
+          }, // Default 18
+        ),
+        header2: pw.TextStyle(
+          font: await PdfGoogleFonts.interBold(),
+          fontSize: switch (fontSizes) {
+            PDFTextSizes.SMALL => 8,
+            PDFTextSizes.MEDIUM => 10,
+            PDFTextSizes.LARGE => 12,
+          }, // Default 18
+        ),
+        header3: pw.TextStyle(
+          font: await PdfGoogleFonts.interSemiBold(),
+          fontSize: switch (fontSizes) {
+            PDFTextSizes.SMALL => 10,
+            PDFTextSizes.MEDIUM => 12,
+            PDFTextSizes.LARGE => 13,
+          }, // Default 15.60,
+        ),
+        header5: pw.TextStyle(
+          font: await PdfGoogleFonts.interSemiBold(),
+          fontSize: switch (fontSizes) {
+            PDFTextSizes.SMALL => 8,
+            PDFTextSizes.MEDIUM => 10,
+            PDFTextSizes.LARGE => 14,
+          }, // Default 13,
+        ),
+        paragraphStyle: pw.TextStyle(
+          font: await PdfGoogleFonts.interRegular(),
+          fontSize: switch (fontSizes) {
+            PDFTextSizes.SMALL => 8,
+            PDFTextSizes.MEDIUM => 10,
+            PDFTextSizes.LARGE => 11,
+          }, // Default 12,
+        ),
+      ),
+    );
+  }
+}
