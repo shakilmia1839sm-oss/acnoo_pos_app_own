@@ -1,0 +1,189 @@
+{
+    "success": true,
+    "message": {
+        "message": "Response Successfully!",
+        "alert-type": "success"
+    },
+    "data": {
+        "id": 3,
+        "business_id": 5,
+        "key": "business settings",
+        "value": {
+            "product": {
+                "item_info": {
+                    "warehouse": false,
+                    "sku_code": false,
+                    "brand": false,
+                    "model": false,
+                    "shipping_service_charge": false,
+                    "image": false,
+                    "warranty": false,
+                    "description": false,
+                    "barcode_scanning": false
+                },
+                "price": {
+                    "wholesale_price": false,
+                    "dealer_price": false,
+                    "product_discount": false
+                },
+                "taxes_discount": {
+                    "vat_invoice": false,
+                    "purchase_price_tax": false,
+                    "sale_price_tax": false
+                },
+                "variation": {
+                    "variation_menu": false,
+                    "size": false,
+                    "color": false,
+                    "weight": false,
+                    "type": false,
+                    "capacity": false
+                },
+                "item_stock": {
+                    "unit": false,
+                    "serial_no": false,
+                    "free_quantity": false,
+                    "low_quantity": false,
+                    "expire_date": false,
+                    "manufacturer": false,
+                    "manufacturer_date": false
+                },
+                "bulk_product": {
+                    "download_form": false,
+                    "upload_form": true
+                },
+                "application": {
+                    "online_sale": false,
+                    "backup": true,
+                    "tin_number": false
+                },
+                "invoice_prefix": {
+                    "sale_invoice_prefix": false,
+                    "purchase_invoice_prefix": false
+                }
+            },
+            "sale_settings": {
+                "transaction_header": {
+                    "time": false,
+                    "sales_by": true,
+                    "description": true,
+                    "image": true,
+                    "due_date": false
+                },
+                "taxes_discount_total": {
+                    "discount": true,
+                    "tax": true
+                },
+                "loan": {
+                    "interest": true,
+                    "Number_of_installment": true,
+                    "amount_of_installment": true,
+                    "collect": true,
+                    "installment_start_date": true
+                },
+                "sms": {
+                    "sale_sms": false,
+                    "sale_due_sms": false,
+                    "sale_loan_sms": false
+                }
+            },
+            "purchase_settings": {
+                "transaction_header": {
+                    "time": false,
+                    "sales_by": true,
+                    "description": true,
+                    "image": true,
+                    "due_date": false
+                },
+                "taxes_discount_total": {
+                    "discount": true,
+                    "tax": true
+                },
+                "sms": {
+                    "purchase_sms": false,
+                    "purchase_due_sms": false
+                }
+            },
+            "party_settings": {
+                "party_section": {
+                    "phone_number": true,
+                    "Email": false
+                },
+                "balance": {
+                    "credit_limit": true,
+                    "date": false
+                },
+                "address": {
+                    "address": true,
+                    "email": true,
+                    "nid_passport": true
+                },
+                "reference": {
+                    "email": true,
+                    "address": true,
+                    "nid_passport": true
+                }
+            },
+            "invoice_print_settings": {
+                "printer_settings": {
+                    "print_text_size": "Medium",
+                    "page_size": "A4 (595 x 842)"
+                },
+                "company_info": {
+                    "logo": false,
+                    "name_text_size": "Large",
+                    "mobile": true,
+                    "email": true,
+                    "address": true
+                },
+                "print_taxes": {
+                    "sl_no": true,
+                    "product_details": true,
+                    "total_item_quantity": true,
+                    "unit_amount": true,
+                    "total_amount": true,
+                    "discount": true,
+                    "vat": true,
+                    "received_amount": true,
+                    "due_amount": true
+                },
+                "action": {
+                    "print": true,
+                    "pos_print": true,
+                    "share": true
+                }
+            },
+            "sms_settings": {
+                "use_sms_systems": {
+                    "pos_system": true,
+                    "personal_use": false,
+                    "other_business": false
+                },
+                "menu": {
+                    "send_sms": true,
+                    "group": true,
+                    "schedule": true,
+                    "sms_camping": true,
+                    "template": true,
+                    "report": true
+                },
+                "input_content": {
+                    "select_sender_id": true,
+                    "select_sms_type": true,
+                    "enter_sms_content": true,
+                    "insert_sms_template": true,
+                    "schedule_sms": true
+                }
+            },
+            "online_store_settings": {
+                "accept_online_orders": true,
+                "delivery_charges": true,
+                "tax": true,
+                "item_discount": false,
+                "in_stock": false
+            }
+        },
+        "created_at": "2024-01-17T10:17:01.000000Z",
+        "updated_at": "2024-01-31T05:36:00.000000Z"
+    }
+}

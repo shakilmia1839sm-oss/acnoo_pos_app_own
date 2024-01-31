@@ -101,6 +101,9 @@ flutter:
     - assets/images/subscription_images/icon/
     - assets/images/payment_images/
     - assets/images/oauth_logo/
+    
+    # JSON Files
+    - assets/json/
 
   fonts:
     - family: Poppins

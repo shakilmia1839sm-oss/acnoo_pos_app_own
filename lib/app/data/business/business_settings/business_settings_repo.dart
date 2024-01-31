@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart' as dio;
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -65,16 +68,23 @@ class BusinessSettingsRepository extends GetxService {
         ),
       );
 
-      if (response.statusCode == 200) {
-        final _model = bsm.BusinessSettingsModel.fromJson(response.data);
+      final _model = response.statusCode == 200
+          ? bsm.BusinessSettingsModel.fromJson(response.data)
+          : await _getModelFromLocal();
 
-        cloudSettings = reloadSettings
-            ? _model.data?.baseSettings
-            : cloudSettings ?? _model.data?.baseSettings;
-      }
+      cloudSettings = reloadSettings
+          ? _model.data?.baseSettings
+          : cloudSettings ?? _model.data?.baseSettings;
     } on dio.DioException catch (e) {
       print(e);
     }
+  }
+
+  Future<bsm.BusinessSettingsModel> _getModelFromLocal() async {
+    var _localJSON = await rootBundle.loadString(
+      'assets/json/business_settings.json',
+    );
+    return bsm.BusinessSettingsModel.fromJson(jsonDecode(_localJSON));
   }
   //-----------Get Settings-------------//
 
