@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -221,8 +222,8 @@ class __InvoiceHeader extends pw.StatelessWidget {
 
   // Invoice Info
   final String? invoiceNo;
-  final String? date;
-  final String? billType;
+  final DateTime? date;
+  final int? billType;
   final String? soldBy;
   final String? saleBy;
 
@@ -246,7 +247,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
 
     final Map<String, String?> _invoiceInfo = {
       "Invoice No": invoiceNo,
-      "Date": date,
+      "Date": date == null ? null : DateFormat('dd/MM/yyyy').format(date!),
       // "Bill Type": billType,
       "Sold By": soldBy,
       "Sale By ": saleBy,
@@ -281,7 +282,16 @@ class __InvoiceHeader extends pw.StatelessWidget {
             pw.SizedBox(height: pageSize.height * 0.005),
             pw.Align(
               child: pw.Text(
-                (billType ?? 'N/A').toUpperCase(),
+                (switch (billType) {
+                  1 => 'Cash',
+                  2 => 'Bank',
+                  3 => 'Cheque',
+                  4 => 'Mobile Banking',
+                  5 => 'Loan',
+                  6 => 'Due',
+                  _ => 'Cash'
+                })
+                    .toUpperCase(),
                 style: pw.Theme.of(context).header5,
               ),
             ),

@@ -45,8 +45,8 @@ class InvoiceHeaderPDFModel {
   final String? customerRemarks;
 
   final String? invoiceNo;
-  final String? date;
-  final String? billType;
+  final DateTime? date;
+  final int? billType;
   final String? soldBy;
   final String? saleBy;
   InvoiceHeaderPDFModel({
