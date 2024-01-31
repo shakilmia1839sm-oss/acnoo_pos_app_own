@@ -5,10 +5,12 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
-import '../../../../../data/invoice_print_model.dart' as settings;
+import 'package:invoice_generator/invoice_generator.dart';
+
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/user_info/user_info_repo.dart';
 
 class SalesListController extends GetxController {
@@ -132,6 +134,53 @@ class SalesListController extends GetxController {
     super.onInit();
   }
 
+  Future<String?> handleGeneratingInvoice(SaleData saleData) async {
+    return await InvoicePDFGenerator().generateInvoicePDF(
+      invoiceModel: SalePurcahsePDFModel(
+        companyInfoPDFModel: CompanyInfoPDFModel(
+          companyName: userInfo?.business?.name,
+          companyMobile: userInfo?.phone,
+          companyAddress: userInfo?.business?.businessAddress,
+          companyEmail: userInfo?.email,
+        ),
+        customMessagePDFModel: CustomMessagePDFModel(
+          messageTitle: 'Warranty Void',
+          customMessage:
+              'Any warranty voided should be returned within 14 days of purchase date.',
+        ),
+        invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
+          customerName: saleData.party?.name,
+          customerMobile: saleData.party?.phone,
+          customerAddress: saleData.party?.address,
+          invoiceNo: saleData.invoice,
+          date: DateTime.parse(saleData.saleDate ?? ''),
+          billType: saleData.paymentTypeId,
+          soldBy: userInfo?.name,
+          saleBy: userInfo?.name,
+        ),
+        invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
+          items: saleData.saleDetails
+              ?.map((item) => InvoiceItemPDFModel(
+                    itemName: item.product?.name,
+                    quantity: item.quantity,
+                    unitPrice: item.salePrice,
+                    subtotalAmount: item.totalPrice,
+                  ))
+              .toList(),
+          invoiceSubtotal: saleData.totalAmount,
+          invoiceDiscount: saleData.discount,
+          invoiceDiscountPercentage: saleData.discountPercent,
+          invoiceVat: saleData.vatAmount,
+          invoiceVatPercentage: saleData.vatPercent,
+          invoiceServiceCharge: saleData.serviceCharge,
+          invoiceGrandTotal: saleData.grandTotal,
+          paidAmount: saleData.paidAmount,
+          currentDueAmount: saleData.payableDueAmount,
+        ),
+      ),
+      settingsModel: InvoicePrintSettingsModel(),
+    );
+  }
 
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
@@ -153,10 +202,10 @@ class SalesListController extends GetxController {
   };
 
   void getInvoiceSettings() {
-    if(_box.read(_storageKeys.invoiceSettings) != null){
+    if (_box.read(_storageKeys.invoiceSettings) != null) {
       invoiceSettings = settings.InvoicePrintModel.fromJson(
           jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    }else{
+    } else {
       var data = settings.InvoicePrintModel(
           action: settings.Action(
             print: drawerSettings['Action']!['Print']!.value,
@@ -165,23 +214,21 @@ class SalesListController extends GetxController {
           ),
           printCompanyInfo: settings.PrintCompanyInfo(
             companyName:
-            drawerSettings['Print Company Info']!['Company Name']!.value,
+                drawerSettings['Print Company Info']!['Company Name']!.value,
             mobilenumber:
-            drawerSettings['Print Company Info']!['Mobile number']!.value,
+                drawerSettings['Print Company Info']!['Mobile number']!.value,
             address: drawerSettings['Print Company Info']!['Email']!.value,
             email: drawerSettings['Print Company Info']!['Address']!.value,
           ),
           printTaxes: settings.PrintTaxes(
             totalItemQuantity:
-            drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
             vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
           ));
       print(jsonEncode(data.toJson()));
       var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(settingsData));
+      invoiceSettings =
+          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
     }
-
   }
-
 }

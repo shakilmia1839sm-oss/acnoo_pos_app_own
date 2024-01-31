@@ -148,12 +148,9 @@ class SalesListView extends StatelessWidget {
                     onPrintTap: () => Get.toNamed('invoice-print-setting',
                         arguments: {'invoiceData': item}),
                     onShareTap: () async {
-                      var paths = await generateSaleDocument(
-                        saleInvoice: item,
-                        userInfo: controller.userInfo!,
-                        settings: controller.invoiceSettings,
-                      );
-                      final result = await Share.shareXFiles([XFile(paths)],
+                      var paths =
+                          await controller.handleGeneratingInvoice(item);
+                      final result = await Share.shareXFiles([XFile(paths!)],
                           text: 'Invoice');
 
                       if (result.status == ShareResultStatus.success) {
@@ -162,15 +159,14 @@ class SalesListView extends StatelessWidget {
                     },
                     onReceived: () => print("Paid Amount: ${item.paidAmount}"),
                     onReturn: () async {
-                      if((item.discount ?? 0) == 0){
+                      if ((item.discount ?? 0) == 0) {
                         await Get.toNamed('/return', arguments: {
                           'returnData': item,
                         })?.then(
-                              (value) => controller.update(),
+                          (value) => controller.update(),
                         );
-                      }else{
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                             content: Text("Discounted sale can't be returned."),
                             backgroundColor: Colors.red,
                             duration: const Duration(seconds: 3),
@@ -178,13 +174,11 @@ class SalesListView extends StatelessWidget {
                               label: 'Ok',
                               backgroundColor: Colors.white,
                               onPressed: () {
-                                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                ScaffoldMessenger.of(context)
+                                    .hideCurrentSnackBar();
                               },
-                            )
-                          )
-                        );
+                            )));
                       }
-
                     },
                     onEdit: () async => await Get.toNamed(
                       '/add-sales',
@@ -192,11 +186,7 @@ class SalesListView extends StatelessWidget {
                         "isEditMode": true,
                         "editSalesValue": item,
                       },
-                    )?.then(
-                      (value) {
-                        controller.update();
-                      },
-                    ),
+                    )?.then((value) => controller.update()),
                   ),
                 ),
               ),
