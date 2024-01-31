@@ -81,7 +81,7 @@ class ProfileSetupController extends GetxController {
             if (_statusCode != 200) {
               showScaffoldToast(
                 context: Get.context!,
-                message: _result['message'],
+                message: _result['message'].toString(),
               );
             } else {
               await _box.writeData(storageKeys.profileUpdated, true);
