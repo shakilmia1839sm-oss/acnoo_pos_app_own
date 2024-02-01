@@ -132,7 +132,28 @@ class PurchaseListView extends StatelessWidget {
                     status: item.paidStatus ?? 'Paid',
                     customOptions: ["Return", "Edit"],
                     onReceived: () => print("On Received"),
-                    onReturn: () => print("On Return"),
+                    onReturn: () async {
+                      if ((item.discount ?? 0) == 0) {
+                        await Get.toNamed('/return', arguments: {
+                          'returnData': item,
+                        })?.then(
+                              (value) => controller.update(),
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text("Discounted purchase can't be returned."),
+                            backgroundColor: Colors.red,
+                            duration: const Duration(seconds: 3),
+                            action: SnackBarAction(
+                              label: 'Ok',
+                              backgroundColor: Colors.white,
+                              onPressed: () {
+                                ScaffoldMessenger.of(context)
+                                    .hideCurrentSnackBar();
+                              },
+                            )));
+                      }
+                    },
                     onShareTap: () async {
                       var paths = await generatePurchaseDocument(
                         saleInvoice: item,

@@ -31,12 +31,14 @@ class ReturnController extends GetxController {
 
   Future<void> getInvData() async {
     var _data = Get.arguments?['returnData'];
+    print(_data.toJson());
     if (_data != null) {
       if (_data is SaleData) {
         saleInvoice = _data;
         retriveAddedItems(saleData: _data);
       } else {
         purchaseInvoice = _data;
+        retriveAddedItems(purchaseData: _data);
       }
     }
   }
@@ -121,6 +123,46 @@ class ReturnController extends GetxController {
     var _selectedData = saleData ?? purchaseData;
     if (_selectedData is SaleData) {
       for (var _item in _selectedData.saleDetails!) {
+        var _d = productRepo.productList
+            .firstWhere((element) => element.id == _item.productId);
+        //Adding Product to list
+        addedItems.add(
+          TransactionableProduct(
+            productId: "${_item.product?.id ?? 0}",
+            productName: _item.product?.name ?? '',
+            quantity: 0, //"${_item.quantity}",
+            freeQuantity: _item.freeQuantity?.toInt() ?? 0,
+            purchasePrice: _item.purchasePrice ?? 0,
+            salePrice: _item.salePrice ?? 0,
+
+            //TODO:Need to fix this after api update
+            wholesalePrice: 0, //"${sale}",
+            dealerPrice: 0, //"${sale.dealerPrice}",
+            serialNo: <String>[],
+            discountInPercent: null,
+            unit: _d.unit,
+          ),
+        );
+        refItems.add(
+          TransactionableProduct(
+            productId: "${_item.product?.id ?? 0}",
+            productName: _item.product?.name ?? '',
+            quantity: _item.quantity ?? 0,
+            freeQuantity: _item.freeQuantity ?? 0,
+            purchasePrice: _item.purchasePrice ?? 0,
+            salePrice: _item.salePrice ?? 0,
+
+            //TODO:Need to fix this after api update
+            wholesalePrice: 0, //"${sale}",
+            dealerPrice: 0, //"${sale.dealerPrice}",
+            serialNo: _item.serialNo,
+            discountInPercent: null,
+            unit: _d.unit,
+          ),
+        );
+      }
+    }else if(_selectedData is PurchaseData) {
+      for (var _item in _selectedData.purchaseDetails!) {
         var _d = productRepo.productList
             .firstWhere((element) => element.id == _item.productId);
         //Adding Product to list
