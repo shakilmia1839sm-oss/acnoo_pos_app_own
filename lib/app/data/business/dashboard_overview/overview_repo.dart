@@ -1,6 +1,13 @@
+import 'package:electronics_pos/app/data/business/dashboard_overview/income_expense_overview_model.dart';
+import 'package:electronics_pos/app/data/business/dashboard_overview/loss_profit_overview_model.dart';
+import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_overview_model.dart';
+import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
 import 'package:flutter/foundation.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../services/storage_service/local_storage_service.dart';
 import 'item_overview_model.dart';
 import 'package:dio/dio.dart' as dio;
 
@@ -19,6 +26,9 @@ class OverviewRepository {
   //----------------Singleton Instance----------------//
 
   final apiConf = AcnooAppApi();
+  final GetStorage _box = GetStorage();
+  final _storageKeys = AcnooLocalStorageKeys();
+  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   //-----------Request Header-------------//
   Map<String, String?> _getHeaders({String? token}) {
@@ -49,8 +59,9 @@ class OverviewRepository {
     ));
   //----------Http Client---------//
 
-  Future<ItemOverviewModel?> getItemOverview(String token) async {
+  Future<ItemOverviewModel?> getItemOverview() async {
     try {
+      String token = await _getJWT();
       dio.Response _response = await _dioClient.get(
         apiConf.itemOverview,
         options: dio.Options(
@@ -60,6 +71,90 @@ class OverviewRepository {
       ItemOverviewModel? _itemOverview =
           ItemOverviewModel.fromJson(_response.data);
       return _itemOverview;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<SalesOverviewModel?> getSalesOverview(DateTime from) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.saleOverview + "?from_date=$fromDate&to_date=$toDate",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      print(_response.data);
+      SalesOverviewModel? _salesOverview =
+      SalesOverviewModel.fromJson(_response.data);
+      return _salesOverview;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<PurchaseOverviewModel?> getPurchaseOverview(DateTime from) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.purchaseOverview + "?from_date=$fromDate&to_date=$toDate",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      print(_response.data);
+      PurchaseOverviewModel? _purchaseOverview =
+      PurchaseOverviewModel.fromJson(_response.data);
+      return _purchaseOverview;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<LossProfitOverviewModel?> getLossProfitOverview(DateTime from) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.lossProfitOverview + "?from_date=$fromDate&to_date=$toDate",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      print(_response.data);
+      LossProfitOverviewModel? _lossProfitOverview =
+      LossProfitOverviewModel.fromJson(_response.data);
+      return _lossProfitOverview;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<IncomeExpenseOverviewModel?> getIncomeExpenseOverview(DateTime from) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.incomeExpenseOverview + "?from_date=$fromDate&to_date=$toDate",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      print(_response.data);
+      IncomeExpenseOverviewModel? _incomeExpenseOverviewModel =
+      IncomeExpenseOverviewModel.fromJson(_response.data);
+      return _incomeExpenseOverviewModel;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
     }

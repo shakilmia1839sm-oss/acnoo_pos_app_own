@@ -547,7 +547,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
   }
 
   Future<void> initOverviewData() async {
-    await overviewRepo.getItemOverview(token).then((itemData) {
+    await overviewRepo.getItemOverview().then((itemData) {
       setState(() {
         if (itemData == null) return;
         print('called');
