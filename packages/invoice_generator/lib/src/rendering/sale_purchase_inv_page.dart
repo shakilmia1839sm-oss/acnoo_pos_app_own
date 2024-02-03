@@ -463,6 +463,8 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
         3: pw.Alignment.center,
         4: pw.Alignment.centerRight,
         5: pw.Alignment.centerRight,
+        6: pw.Alignment.centerRight,
+        7: pw.Alignment.centerRight,
       },
       cellAlignments: <int, pw.Alignment>{
         0: pw.Alignment.center,
@@ -471,6 +473,8 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
         3: pw.Alignment.center,
         4: pw.Alignment.centerRight,
         5: pw.Alignment.centerRight,
+        6: pw.Alignment.centerRight,
+        7: pw.Alignment.centerRight,
       },
       headerPadding: const pw.EdgeInsets.symmetric(
         horizontal: 4,
@@ -501,7 +505,7 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
           final _item = overViewPDFModel?.items?[index];
           return [
             (index + 1).toString(),
-            ("${(_item?.itemName ?? 'N/A')}${(_item?.serialNo == null ? '' : '\nS/N: ${_item?.serialNo?.join(', ')}')}"),
+            ("${(_item?.itemName ?? 'N/A')}${((_item?.serialNo == null || (_item?.serialNo?.isEmpty ?? true)) ? '' : '\nS/N: ${_item?.serialNo?.join(', ')}')}"),
             if (showItemWarranty) (_item?.warranty ?? 'N/A'),
             (nfu.addCommaSeparator(_item?.quantity ?? 0)),
             (nfu.addCommaSeparator(_item?.unitPrice ?? 0)),
