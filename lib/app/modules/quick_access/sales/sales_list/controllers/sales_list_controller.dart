@@ -9,9 +9,14 @@ import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/user_info/user_info_repo.dart';
+
+import '../../../../../../services/permisson_handler/acnoo_permisson_handler.dart'
+    as aph;
 
 class SalesListController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
@@ -135,51 +140,80 @@ class SalesListController extends GetxController {
   }
 
   Future<String?> handleGeneratingInvoice(SaleData saleData) async {
-    return await InvoicePDFGenerator().generateInvoicePDF(
-      invoiceModel: SalePurcahsePDFModel(
-        companyInfoPDFModel: CompanyInfoPDFModel(
-          companyName: userInfo?.business?.name,
-          companyMobile: userInfo?.phone,
-          companyAddress: userInfo?.business?.businessAddress,
-          companyEmail: userInfo?.email,
-        ),
-        customMessagePDFModel: CustomMessagePDFModel(
-          messageTitle: 'Warranty Void',
-          customMessage:
-              'Any warranty voided should be returned within 14 days of purchase date.',
-        ),
-        invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
-          customerName: saleData.party?.name,
-          customerMobile: saleData.party?.phone,
-          customerAddress: saleData.party?.address,
-          invoiceNo: saleData.invoice,
-          date: DateTime.parse(saleData.saleDate ?? ''),
-          billType: saleData.paymentTypeId,
-          soldBy: userInfo?.name,
-          saleBy: userInfo?.name,
-        ),
-        invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
-          items: saleData.saleDetails
-              ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.product?.name,
-                    quantity: item.quantity,
-                    unitPrice: item.salePrice,
-                    subtotalAmount: item.totalPrice,
-                  ))
-              .toList(),
-          invoiceSubtotal: saleData.totalAmount,
-          invoiceDiscount: saleData.discount,
-          invoiceDiscountPercentage: saleData.discountPercent,
-          invoiceVat: saleData.vatAmount,
-          invoiceVatPercentage: saleData.vatPercent,
-          invoiceServiceCharge: saleData.serviceCharge,
-          invoiceGrandTotal: saleData.grandTotal,
-          paidAmount: saleData.paidAmount,
-          currentDueAmount: saleData.payableDueAmount,
-        ),
-      ),
-      settingsModel: InvoicePrintSettingsModel(),
+    bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
+    if (!_hasStoragePermission) return null;
+
+    String? _path;
+    await Get.showOverlay(
+      asyncFunction: () async {
+        _path = await InvoicePDFGenerator().generateInvoicePDF(
+          invoiceModel: SalePurcahsePDFModel(
+            companyInfoPDFModel: CompanyInfoPDFModel(
+              companyName: userInfo?.business?.name,
+              companyMobile: userInfo?.phone,
+              companyAddress: userInfo?.business?.businessAddress,
+              companyEmail: userInfo?.email,
+              companyLogoUrl:
+                  (userInfo?.image != null || userInfo!.image!.isNotEmpty)
+                      ? AcnooAppApi().imageBaseUrl + userInfo!.image!
+                      : null,
+            ),
+            customMessagePDFModel: CustomMessagePDFModel(
+              messageTitle: 'Warranty Void',
+              customMessage:
+                  'Any warranty voided should be returned within 14 days of purchase date.',
+            ),
+            invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
+              customerName: saleData.party?.name,
+              customerMobile: saleData.party?.phone,
+              customerAddress: saleData.party?.address,
+              invoiceNo: saleData.invoice,
+              date: DateTime.parse(saleData.saleDate ?? ''),
+              billType: saleData.paymentTypeId,
+              soldBy: userInfo?.name,
+              saleBy: userInfo?.name,
+            ),
+            invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
+              items: saleData.saleDetails
+                  ?.map((item) => InvoiceItemPDFModel(
+                        itemName: item.product?.name,
+                        quantity: item.quantity,
+                        unitPrice: item.salePrice,
+                        subtotalAmount: item.totalPrice,
+                        discount: item.discount,
+                        serialNo: item.serialNo,
+                        warranty: item.warranty,
+                      ))
+                  .toList(),
+              invoiceSubtotal: saleData.totalAmount,
+              invoiceDiscount: saleData.discount,
+              invoiceDiscountPercentage: saleData.discountPercent,
+              invoiceVat: saleData.vatAmount,
+              invoiceVatPercentage: saleData.vatPercent,
+              invoiceServiceCharge: saleData.serviceCharge,
+              invoiceGrandTotal: saleData.grandTotal,
+              paidAmount: saleData.paidAmount,
+              currentDueAmount: saleData.payableDueAmount,
+            ),
+          ),
+          settingsModel: InvoicePrintSettingsModel(
+            companyInfo: PrintCompanyInfo(),
+            printerSettings: PrinterSettings(
+              normalPrinter: NormalPrinter(
+                paperSize: "A4",
+                printFooterSettings: PrintFooterSettings(),
+              ),
+              thermalPrinter: ThermalPrinter(paperSize: "2 INCH"),
+            ),
+            invoiceItem: PrintInvoiceItem(),
+            action: PrintAction(),
+          ),
+        );
+      },
+      loadingWidget: AcnooLoadingWidget(),
     );
+
+    return _path;
   }
 
   //Drawer Settings

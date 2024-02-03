@@ -524,6 +524,7 @@ class SaleDetails {
   num? totalPrice;
   num? lossProfit;
   List<dynamic>? variation;
+  String? warranty;
   String? createdAt;
   String? updatedAt;
   String? deletedAt;
@@ -543,6 +544,7 @@ class SaleDetails {
     this.totalPrice,
     this.lossProfit,
     this.variation,
+    this.warranty,
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
@@ -588,6 +590,9 @@ class SaleDetails {
     }
     if (json["variation"] is List) {
       variation = json["variation"] ?? [];
+    }
+    if (json["warranty"] is String) {
+      warranty = json["warranty"];
     }
     if (json["created_at"] is String) {
       createdAt = json["created_at"];

@@ -425,7 +425,7 @@ class _SalesRepository {
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
 
-      num? _totalPrice = item.salePrice! * item.quantity!;
+      num? _totalPrice = item.salePrice * item.quantity;
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -447,7 +447,7 @@ class _SalesRepository {
       "return_date": returnDate,
       "items": _newItems,
       "total_amount": "$totalAmount",
-      "discount":"0",
+      "discount": "0",
       "grand_total": "$grandTotal",
       "paid_amount": "$paidAmount",
       "payment_by": paymentBy, //cash,walet,due-cash,due-wallet

@@ -7,7 +7,6 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -139,8 +138,7 @@ class SalesListView extends StatelessWidget {
                     customerName: item.party?.name,
                     totalAmount:
                         ((item.grandTotal ?? 0) + (item.interestAmount ?? 0)),
-                    paidAmount:
-                        (item.grandTotal ?? 0) - (item.payableDueAmount ?? 0),
+                    paidAmount: item.paidAmount,
                     dueAmount: item.payableDueAmount,
                     transactionID: item.invoice,
                     dateTime: DateTime.tryParse(item.saleDate ?? ''),
@@ -148,13 +146,21 @@ class SalesListView extends StatelessWidget {
                     onPrintTap: () => Get.toNamed('invoice-print-setting',
                         arguments: {'invoiceData': item}),
                     onShareTap: () async {
-                      var paths =
+                      final String? _path =
                           await controller.handleGeneratingInvoice(item);
-                      final result = await Share.shareXFiles([XFile(paths!)],
-                          text: 'Invoice');
 
-                      if (result.status == ShareResultStatus.success) {
-                        print('Thank you for sharing the invoice!');
+                      if (_path != null) {
+                        final result = await Share.shareXFiles([XFile(_path)],
+                            text: 'Invoice');
+
+                        if (result.status == ShareResultStatus.success) {
+                          print('Thank you for sharing the invoice!');
+                        }
+                      } else {
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Something went wrong, please try again',
+                        );
                       }
                     },
                     onReceived: () => print("Paid Amount: ${item.paidAmount}"),
