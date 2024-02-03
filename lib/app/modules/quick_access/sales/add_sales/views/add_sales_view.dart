@@ -740,8 +740,7 @@ class AddSalesView extends StatelessWidget {
                                                             .toInt(),
                                                         productUnit:
                                                             product.unit?.name,
-                                                        salePrice:
-                                                            product.salePrice,
+                                                        salePrice: controller.getPriceBasedOnPartyType(product),
                                                         selectedQty: product
                                                             .quantity
                                                             .toInt(),

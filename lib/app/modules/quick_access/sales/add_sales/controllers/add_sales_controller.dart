@@ -436,7 +436,7 @@ class AddSalesController extends GetxController {
   //-----Calculate Subtotal-----//
   num calculateSubtotalAmount() {
     num _subtotalAmount = selectedProducts.fold(0, (previousValue, element) {
-      num _salePrice = element.salePrice;
+      num _salePrice = getPriceBasedOnPartyType(element);
       int _quantity = element.quantity.toInt();
       return previousValue + (_salePrice * _quantity);
     });
@@ -453,6 +453,25 @@ class AddSalesController extends GetxController {
     );
   }
   //-----Calculate Item Qty-----//
+
+ double getPriceBasedOnPartyType(TransactionableProduct product) {
+    if (selectedParty.value != null) {
+      switch (selectedParty.value!.partyType) {
+        case '3':
+          return product.salePrice.toDouble();
+        case '1':
+          return product.purchasePrice.toDouble();
+        case '2':
+          return product.dealerPrice.toDouble();
+        case '4':
+          return product.wholesalePrice.toDouble();
+        default:
+          return product.salePrice.toDouble();
+      }
+    }else{
+      return product.salePrice.toDouble();
+    }
+  }
 
   //-----Calculate Discount Amount-----//
   num handleDiscountAmount({
