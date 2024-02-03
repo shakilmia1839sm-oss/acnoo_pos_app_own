@@ -157,16 +157,18 @@ class PurchaseData {
   int? warehouseId;
   String? invoice;
   String? purchaseInvoice;
-  int? reward;
+  num? reward;
   num? totalAmount;
   num? discount;
   num? discountPercent;
   num? vatAmount;
   num? vatPercent;
+  num? serviceCharge;
   num? grandTotal;
   String? paidStatus;
   num? paidAmount;
   num? dueAmount;
+  num? payableDueAmount;
   int? status;
   int? paymentTypeId;
   String? paymentAccountCard;
@@ -180,6 +182,9 @@ class PurchaseData {
   int? laravelThroughKey;
   Party? party;
   List<PurchaseDetail>? purchaseDetails;
+  PaymentType? paymentType;
+  PaymentType? user;
+  PaymentType? warehouse;
 
   PurchaseData({
     this.id,
@@ -195,10 +200,12 @@ class PurchaseData {
     this.discountPercent,
     this.vatAmount,
     this.vatPercent,
+    this.serviceCharge,
     this.grandTotal,
     this.paidStatus,
     this.paidAmount,
     this.dueAmount,
+    this.payableDueAmount,
     this.status,
     this.paymentTypeId,
     this.paymentAccountCard,
@@ -212,6 +219,9 @@ class PurchaseData {
     this.laravelThroughKey,
     this.party,
     this.purchaseDetails,
+    this.paymentType,
+    this.user,
+    this.warehouse,
   });
 
   factory PurchaseData.fromRawJson(String str) =>
@@ -233,10 +243,12 @@ class PurchaseData {
         discountPercent: json["discount_percent"],
         vatAmount: json["vat"],
         vatPercent: json["vat_percent"],
+        serviceCharge: json["service_charge"],
         grandTotal: json["grand_total"],
         paidStatus: json["paid_status"],
         paidAmount: json["paid_amount"],
         dueAmount: json["due_amount"],
+        payableDueAmount: json["payable_due_amount"],
         status: json["status"],
         paymentTypeId: json["payment_type_id"],
         paymentAccountCard: json["payment_account_card"],
@@ -253,15 +265,20 @@ class PurchaseData {
         updatedAt: json["updated_at"] == null
             ? null
             : DateTime.parse(json["updated_at"]),
-        deletedAt: json["deleted_at"] == null
-            ? null
-            : DateTime.parse(json["deleted_at"]),
+        deletedAt: json["deleted_at"],
         laravelThroughKey: json["laravel_through_key"],
         party: json["party"] == null ? null : Party.fromJson(json["party"]),
         purchaseDetails: json["purchase_details"] == null
             ? []
             : List<PurchaseDetail>.from(json["purchase_details"]!
                 .map((x) => PurchaseDetail.fromJson(x))),
+        paymentType: json["payment_type"] == null
+            ? null
+            : PaymentType.fromJson(json["payment_type"]),
+        user: json["user"] == null ? null : PaymentType.fromJson(json["user"]),
+        warehouse: json["warehouse"] == null
+            ? null
+            : PaymentType.fromJson(json["warehouse"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -278,27 +295,55 @@ class PurchaseData {
         "discount_percent": discountPercent,
         "vat": vatAmount,
         "vat_percent": vatPercent,
+        "service_charge": serviceCharge,
         "grand_total": grandTotal,
         "paid_status": paidStatus,
         "paid_amount": paidAmount,
         "due_amount": dueAmount,
+        "payable_due_amount": payableDueAmount,
         "status": status,
         "payment_type_id": paymentTypeId,
         "payment_account_card": paymentAccountCard,
-        "purchase_date":
-            "${purchaseDate?.year.toString().padLeft(4, '0')}-${purchaseDate?.month.toString().padLeft(2, '0')}-${purchaseDate?.day.toString().padLeft(2, '0')}",
-        "due_date":
-            "${dueDate?.year.toString().padLeft(4, '0')}-${dueDate?.month.toString().padLeft(2, '0')}-${dueDate?.day.toString().padLeft(2, '0')}",
+        "purchase_date": purchaseDate?.toIso8601String(),
+        "due_date": dueDate?.toIso8601String(),
         "note": note,
         "image": image,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "deleted_at": deletedAt?.toIso8601String(),
+        "deleted_at": deletedAt,
         "laravel_through_key": laravelThroughKey,
         "party": party?.toJson(),
         "purchase_details": purchaseDetails == null
             ? []
             : List<dynamic>.from(purchaseDetails!.map((x) => x.toJson())),
+        "payment_type": paymentType?.toJson(),
+        "user": user?.toJson(),
+        "warehouse": warehouse?.toJson(),
+      };
+}
+
+class PaymentType {
+  int? id;
+  String? name;
+
+  PaymentType({
+    this.id,
+    this.name,
+  });
+
+  factory PaymentType.fromRawJson(String str) =>
+      PaymentType.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory PaymentType.fromJson(Map<String, dynamic> json) => PaymentType(
+        id: json["id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
       };
 }
 
@@ -478,12 +523,14 @@ class PurchaseDetail {
   List<String>? serialNo;
   int? quantity;
   int? freeQuantity;
+  num? discount;
   num? purchasePrice;
   num? totalPrice;
   num? salePrice;
   num? wholesalePrice;
   num? dealerPrice;
   List<dynamic>? variation;
+  String? warranty;
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
@@ -496,12 +543,14 @@ class PurchaseDetail {
     this.serialNo,
     this.quantity,
     this.freeQuantity,
+    this.discount,
     this.purchasePrice,
     this.totalPrice,
     this.salePrice,
     this.wholesalePrice,
     this.dealerPrice,
     this.variation,
+    this.warranty,
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
@@ -521,6 +570,7 @@ class PurchaseDetail {
             ? []
             : List<String>.from(json["serial_no"]!.map((x) => x)),
         quantity: json["quantity"],
+        discount: json["discount"],
         freeQuantity: json["free_quantity"],
         purchasePrice: json["purchase_price"],
         totalPrice: json["total_price"],
@@ -530,6 +580,7 @@ class PurchaseDetail {
         variation: json["variation"] == null
             ? []
             : List<dynamic>.from(json["variation"]!.map((x) => x)),
+        warranty: json["warranty"],
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),

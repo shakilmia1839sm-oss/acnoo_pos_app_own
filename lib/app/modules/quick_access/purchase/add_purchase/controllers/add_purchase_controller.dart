@@ -7,7 +7,8 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
-import '../../../../../data/business/sales/payment_type/payment_type_model.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_model.dart'
+    as paymentType;
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
@@ -274,7 +275,8 @@ class AddPurchaseController extends GetxController {
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
   RxList<TransactionableProduct> selectedProducts =
       <TransactionableProduct>[].obs;
-  Rx<PaymentType?> selectedPaymentType = Rx<PaymentType?>(null);
+  Rx<paymentType.PaymentType?> selectedPaymentType =
+      Rx<paymentType.PaymentType?>(null);
   Rx<Warehouse?> selectedWarehouse = Rx<Warehouse?>(null);
   int? selectedBank;
   int? selectedMobileBank;
