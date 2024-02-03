@@ -10,7 +10,7 @@ import '../model/invoice_settings_model.dart';
 import 'sale_purchase_inv_page.dart';
 
 class InvoicePDFGenerator {
-  Future<String?> generateInvoicePDF({
+  static Future<String?> generateInvoicePDF({
     SalePurcahsePDFModel? invoiceModel,
     required InvoicePrintSettingsModel settingsModel,
   }) async {
@@ -40,7 +40,7 @@ class InvoicePDFGenerator {
     //------------------Save PDF------------------//
   }
 
-  Future<pw.PageTheme> _pageTheme(
+  static Future<pw.PageTheme> _pageTheme(
     PdfPageFormat format,
     PDFTextSizes fontSizes,
   ) async {
