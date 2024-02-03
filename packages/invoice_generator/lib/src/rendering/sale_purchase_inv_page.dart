@@ -1,13 +1,14 @@
+import 'dart:typed_data' show Uint8List;
 import 'dart:ui';
 
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
-import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../model/invoice_sale_purchase.dart';
 import '../model/invoice_settings_model.dart';
-import '../utils/number_formatter_util.dart' as nfu;
 import '../utils/colors.dart';
+import '../utils/number_formatter_util.dart' as nfu;
 
 class SalePurchaseInvoicePage {
   final pw.PageTheme pageTheme;
@@ -22,66 +23,91 @@ class SalePurchaseInvoicePage {
   Size _pageSize() => Size(pageTheme.pageFormat.availableWidth,
       pageTheme.pageFormat.availableHeight);
 
-  Future<pw.MultiPage> getPage() async => pw.MultiPage(
-        pageTheme: pageTheme,
-        header: (context) => __CompanyHeader(
-          _pageSize(),
-          companyName: invoiceModel.companyInfoPDFModel?.companyName,
-          companyMobile: invoiceModel.companyInfoPDFModel?.companyMobile,
-          companyEmail: invoiceModel.companyInfoPDFModel?.companyEmail,
-          companyAddress: invoiceModel.companyInfoPDFModel?.companyAddress,
-          // showCompanyLogo: false,
+  Future<Uint8List?> _getNetworkImage(String? imageURL) async {
+    if (imageURL == null) return null;
+
+    try {
+      final List<int> responseBytes = await http.readBytes(Uri.parse(imageURL));
+      return Uint8List.fromList(responseBytes);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<pw.MultiPage> getPage() async {
+    final _companyLogo = await _getNetworkImage(
+      invoiceModel.companyInfoPDFModel?.companyLogoUrl,
+    );
+    return pw.MultiPage(
+      pageTheme: pageTheme,
+      build: (context) => <pw.Widget>[
+        // Company Header
+        pw.Padding(
+          padding: pw.EdgeInsets.only(bottom: _pageSize().height * 0.016),
+          child: __CompanyHeader(
+            _pageSize(),
+            settingsModel.printerSettings.normalPrinter.textSize,
+            companyLogo:
+                _companyLogo == null ? null : pw.MemoryImage(_companyLogo),
+            companyName: invoiceModel.companyInfoPDFModel?.companyName,
+            companyMobile: invoiceModel.companyInfoPDFModel?.companyMobile,
+            companyEmail: invoiceModel.companyInfoPDFModel?.companyEmail,
+            companyAddress: invoiceModel.companyInfoPDFModel?.companyAddress,
+            showCompanyLogo: settingsModel.companyInfo.showLogo,
+            showCompanyEmail: settingsModel.companyInfo.showEmail,
+            showCompanyMobile: settingsModel.companyInfo.showMobile,
+            showCompanyAddress: settingsModel.companyInfo.showAddress,
+          ),
         ),
-        build: (context) => <pw.Widget>[
-          // Customer & Invoice Info
-          pw.Padding(
-            padding: pw.EdgeInsets.fromLTRB(
-              0,
-              _pageSize().height * 0.016,
-              0,
-              _pageSize().height * 0.016,
-            ),
-            child: __InvoiceHeader(
-              _pageSize(),
-              settingsModel.pdfTextSize,
-              customerName: invoiceModel.invoiceHeaderPDFModel?.customerName,
-              customerMobile:
-                  invoiceModel.invoiceHeaderPDFModel?.customerMobile,
-              customerAddress:
-                  invoiceModel.invoiceHeaderPDFModel?.customerAddress,
-              customerRemarks:
-                  invoiceModel.invoiceHeaderPDFModel?.customerRemarks,
-              invoiceNo: invoiceModel.invoiceHeaderPDFModel?.invoiceNo,
-              date: invoiceModel.invoiceHeaderPDFModel?.date,
-              billType: invoiceModel.invoiceHeaderPDFModel?.billType,
-              saleBy: invoiceModel.invoiceHeaderPDFModel?.saleBy,
-              soldBy: invoiceModel.invoiceHeaderPDFModel?.soldBy,
-            ),
-          ),
-          // Items With Calculation
-          __InvoiceItems(
-            _pageSize(),
-            overViewPDFModel: invoiceModel.invoiceOverViewPDFModel,
-          ),
 
-          pw.Spacer(),
+        // Customer & Invoice Info
+        __InvoiceHeader(
+          _pageSize(),
+          settingsModel.printerSettings.normalPrinter.textSize,
+          customerName: invoiceModel.invoiceHeaderPDFModel?.customerName,
+          customerMobile: invoiceModel.invoiceHeaderPDFModel?.customerMobile,
+          customerAddress: invoiceModel.invoiceHeaderPDFModel?.customerAddress,
+          customerRemarks: invoiceModel.invoiceHeaderPDFModel?.customerRemarks,
+          invoiceNo: invoiceModel.invoiceHeaderPDFModel?.invoiceNo,
+          date: invoiceModel.invoiceHeaderPDFModel?.date,
+          billType: invoiceModel.invoiceHeaderPDFModel?.billType,
+          saleBy: invoiceModel.invoiceHeaderPDFModel?.saleBy,
+          soldBy: invoiceModel.invoiceHeaderPDFModel?.soldBy,
+        ),
 
-          // Invoice Signature
-          __InvoiceSignature(
-            _pageSize(),
-            messageTitle: invoiceModel.customMessagePDFModel?.messageTitle,
-            customMessage: invoiceModel.customMessagePDFModel?.customMessage,
-            showMessageTitle: true,
-            showCustomMessage: true,
-          )
-        ],
-        footer: (context) => __InvoiceFooter(),
-      );
+        pw.SizedBox(height: _pageSize().height * 0.016),
+
+        // Items Table
+        __InvoiceItemsTable(
+          _pageSize(),
+          overViewPDFModel: invoiceModel.invoiceOverViewPDFModel,
+          showItemDiscount: settingsModel.invoiceItem.showItemDiscount,
+          showItemWarranty: settingsModel.invoiceItem.showItemWarranty,
+        ),
+
+        // Items Calculation
+        __InvoiceItemsCalculations(
+          _pageSize(),
+          overViewPDFModel: invoiceModel.invoiceOverViewPDFModel,
+        ),
+      ],
+      footer: (context) => __InvoiceFooter(
+        _pageSize(),
+        messageTitle: invoiceModel.customMessagePDFModel?.messageTitle,
+        customMessage: invoiceModel.customMessagePDFModel?.customMessage,
+        showMessageTitle: settingsModel
+            .printerSettings.normalPrinter.printFooterSettings.showMessageTitle,
+        showCustomMessage: settingsModel.printerSettings.normalPrinter
+            .printFooterSettings.showCustomMessage,
+      ),
+    );
+  }
 }
 
 class __CompanyHeader extends pw.StatelessWidget {
   __CompanyHeader(
-    this.pageSize, {
+    this.pageSize,
+    this.pdfTextSize, {
     // Header Props
     this.companyLogo,
     this.companyName,
@@ -98,6 +124,7 @@ class __CompanyHeader extends pw.StatelessWidget {
   });
 
   final Size pageSize;
+  final PDFTextSizes pdfTextSize;
 
   // Header Props
   final pw.ImageProvider? companyLogo;
@@ -121,16 +148,26 @@ class __CompanyHeader extends pw.StatelessWidget {
       children: [
         // Company Logo
         showCompanyLogo
-            ? pw.Flexible(
-                flex: 4,
-                child: pw.Container(
-                  height: pageSize.width * 0.080,
-                  width: pageSize.width * 0.080,
-                  decoration: pw.BoxDecoration(
-                    color: PdfColors.red,
-                    image: companyLogo != null
-                        ? pw.DecorationImage(image: companyLogo!)
-                        : null,
+            ? pw.Expanded(
+                flex: switch (pdfTextSize) {
+                  PDFTextSizes.SMALL => 5,
+                  PDFTextSizes.MEDIUM => 6,
+                  PDFTextSizes.LARGE => 7,
+                },
+                child: pw.Align(
+                  alignment: pw.Alignment.center,
+                  child: pw.Container(
+                    height: pageSize.height * 0.085,
+                    alignment: pw.Alignment.center,
+                    decoration: pw.BoxDecoration(
+                      image: companyLogo != null
+                          ? pw.DecorationImage(
+                              image: companyLogo!,
+                              fit: pw.BoxFit.fitWidth,
+                              alignment: pw.Alignment.center,
+                            )
+                          : null,
+                    ),
                   ),
                 ),
               )
@@ -290,8 +327,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
                   5 => 'Loan',
                   6 => 'Due',
                   _ => 'Cash'
-                })
-                    .toUpperCase(),
+                }),
                 style: pw.Theme.of(context).header5,
               ),
             ),
@@ -400,290 +436,294 @@ class __InvoiceHeader extends pw.StatelessWidget {
   }
 }
 
-class __InvoiceItems extends pw.StatelessWidget {
-  __InvoiceItems(this.pageSize, {this.overViewPDFModel});
+class __InvoiceItemsTable extends pw.StatelessWidget {
   final Size pageSize;
   final InvoiceOverViewPDFModel? overViewPDFModel;
 
+  final bool showItemDiscount;
+  final bool showItemWarranty;
+  __InvoiceItemsTable(
+    this.pageSize, {
+    this.overViewPDFModel,
+    this.showItemDiscount = true,
+    this.showItemWarranty = true,
+  });
   @override
   pw.Widget build(pw.Context context) {
-    return pw.Column(
-      children: [
+    return pw.TableHelper.fromTextArray(
+      headerStyle: pw.Theme.of(context).paragraphStyle.copyWith(
+            fontWeight: pw.FontWeight.bold,
+          ),
+      cellStyle: pw.Theme.of(context).paragraphStyle,
+      border: pw.TableBorder.all(color: AcnooPDFColors.kTextColor),
+      headerAlignments: <int, pw.Alignment>{
+        0: pw.Alignment.center,
+        1: pw.Alignment.centerLeft,
+        2: pw.Alignment.center,
+        3: pw.Alignment.center,
+        4: pw.Alignment.centerRight,
+        5: pw.Alignment.centerRight,
+      },
+      cellAlignments: <int, pw.Alignment>{
+        0: pw.Alignment.center,
+        1: pw.Alignment.centerLeft,
+        2: pw.Alignment.center,
+        3: pw.Alignment.center,
+        4: pw.Alignment.centerRight,
+        5: pw.Alignment.centerRight,
+      },
+      headerPadding: const pw.EdgeInsets.symmetric(
+        horizontal: 4,
+        vertical: 4,
+      ),
+      columnWidths: const <int, pw.TableColumnWidth>{
+        // 0: pw.FlexColumnWidth(0.25),
+        1: pw.FlexColumnWidth(2),
+        // 2: pw.FlexColumnWidth(0.45),
+        // 3: pw.FlexColumnWidth(0.35),
+        // 4: pw.FlexColumnWidth(0.435),
+        // 5: pw.FlexColumnWidth(0.5),
+      },
+      data: <List<String>>[
+        // Table Header
+        <String>[
+          "S.L",
+          "Product Description",
+          if (showItemWarranty) "Warranty",
+          "QTY",
+          "Unit Price",
+          if (showItemDiscount) "Discount",
+          "Amount",
+        ],
+
         // Table Data
-        pw.Container(
-          decoration: pw.BoxDecoration(
-            border: pw.Border.all(
-              color: AcnooPDFColors.kLineColor,
-              width: 1.0,
-              style: pw.BorderStyle.solid,
-            ),
-            borderRadius: pw.BorderRadius.circular(2),
-          ),
-          child: pw.TableHelper.fromTextArray(
-            headerStyle: pw.Theme.of(context).paragraphStyle.copyWith(
-                  fontWeight: pw.FontWeight.bold,
-                ),
-            cellStyle: pw.Theme.of(context).paragraphStyle,
-            border: pw.TableBorder.all(color: AcnooPDFColors.kTextColor),
-            headerAlignments: <int, pw.Alignment>{
-              0: pw.Alignment.center,
-              1: pw.Alignment.centerLeft,
-              2: pw.Alignment.center,
-              3: pw.Alignment.center,
-              4: pw.Alignment.centerRight,
-              5: pw.Alignment.centerRight,
-            },
-            cellAlignments: <int, pw.Alignment>{
-              0: pw.Alignment.center,
-              1: pw.Alignment.centerLeft,
-              2: pw.Alignment.center,
-              3: pw.Alignment.center,
-              4: pw.Alignment.centerRight,
-              5: pw.Alignment.centerRight,
-            },
-            headerPadding: const pw.EdgeInsets.symmetric(
-              horizontal: 4,
-              vertical: 4,
-            ),
-            columnWidths: const <int, pw.TableColumnWidth>{
-              0: pw.FlexColumnWidth(0.25),
-              1: pw.FlexColumnWidth(2),
-              // 2: pw.FlexColumnWidth(0.45),
-              3: pw.FlexColumnWidth(0.35),
-              // 4: pw.FlexColumnWidth(0.435),
-              5: pw.FlexColumnWidth(0.5),
-            },
-            data: <List<String>>[
-              // Table Header
-              <String>[
-                "S.L",
-                "Product Description",
-                "Warranty",
-                "QTY",
-                "Unit Price",
-                "Amount",
-              ],
-
-              // Table Data
-              ...List.generate(overViewPDFModel?.items?.length ?? 0, (index) {
-                final _item = overViewPDFModel?.items?[index];
-                return [
-                  ('${index + 100}').toString(),
-                  (_item?.itemName ?? 'N/A'),
-                  (_item?.warranty ?? 'N/A'),
-                  (nfu.addCommaSeparator((_item?.quantity ?? 0) * 10)),
-                  (nfu.addCommaSeparator((_item?.unitPrice ?? 0) * 100)),
-                  (nfu.addCommaSeparator((_item?.subtotalAmount ?? 0) * 100)),
-                ];
-              })
-            ],
-          ),
-        ),
-
-        pw.Padding(
-          padding: const pw.EdgeInsets.fromLTRB(12, 2, 0, 12),
-          child: pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Expanded(
-                flex: 4,
-                child: pw.Center(
-                  child: pw.RichText(
-                    text: pw.TextSpan(
-                      text: 'Amounts in words : ',
-                      children: [
-                        pw.TextSpan(
-                          text: nfu.numberToWords(
-                            overViewPDFModel?.invoiceGrandTotal ?? 0,
-                          ),
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                      style: pw.Theme.of(context).paragraphStyle.copyWith(
-                            fontWeight: pw.FontWeight.bold,
-                          ),
-                    ),
-                  ),
-                ),
-              ),
-              pw.Spacer(flex: 1),
-              pw.Expanded(
-                flex: 3,
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.end,
-                  children: [
-                    // Sub-Total
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Sub-Total',
-                          style: pw.Theme.of(context).paragraphStyle,
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(
-                              overViewPDFModel?.invoiceSubtotal),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                    ),
-                    pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
-
-                    // Discount Amount
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Discount ${overViewPDFModel?.invoiceDiscountPercentage ?? 0}%',
-                          style: pw.Theme.of(context).paragraphStyle,
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(
-                              overViewPDFModel?.invoiceDiscount),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                    ),
-                    pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
-
-                    // Add VAT
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Added VAT ${overViewPDFModel?.invoiceVatPercentage ?? 0}%',
-                          style: pw.Theme.of(context).paragraphStyle,
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(overViewPDFModel?.invoiceVat),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                    ),
-                    pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
-
-                    // Add Service Charges
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Add Service Charges',
-                          style: pw.Theme.of(context).paragraphStyle,
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(
-                              overViewPDFModel?.invoiceServiceCharge),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                    ),
-
-                    pw.Divider(
-                      color: AcnooPDFColors.kTextColor,
-                      thickness: 0.75,
-                      height: pageSize.height * 0.008,
-                    ),
-
-                    // Total Amount
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Total Amount',
-                          style: pw.Theme.of(context).header5.copyWith(
-                                fontWeight: pw.FontWeight.bold,
-                              ),
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(
-                              overViewPDFModel?.invoiceGrandTotal),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).header5.copyWith(
-                                fontWeight: pw.FontWeight.bold,
-                              ),
-                        )
-                      ],
-                    ),
-                    pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
-
-                    // Receive Amount
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Receive Amount',
-                          style: pw.Theme.of(context).paragraphStyle,
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(overViewPDFModel?.paidAmount),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                    ),
-                    pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
-
-                    // Previous Due
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Previous Due',
-                          style: pw.Theme.of(context).paragraphStyle,
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(
-                              overViewPDFModel?.previousDueAmount),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).paragraphStyle,
-                        )
-                      ],
-                    ),
-
-                    pw.Divider(
-                      color: AcnooPDFColors.kTextColor,
-                      thickness: 0.75,
-                      height: pageSize.height * 0.008,
-                    ),
-
-                    // Current Due Amount
-                    pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Text(
-                          'Current Due Amount',
-                          style: pw.Theme.of(context).header5.copyWith(
-                                fontWeight: pw.FontWeight.bold,
-                              ),
-                        ),
-                        pw.Text(
-                          nfu.addCommaSeparator(
-                              overViewPDFModel?.previousDueAmount),
-                          textAlign: pw.TextAlign.end,
-                          style: pw.Theme.of(context).header5.copyWith(
-                                fontWeight: pw.FontWeight.bold,
-                              ),
-                        )
-                      ],
-                    ),
-                    pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
-                  ],
-                ),
-              )
-            ],
-          ),
-        ),
+        ...List.generate(overViewPDFModel?.items?.length ?? 0, (index) {
+          final _item = overViewPDFModel?.items?[index];
+          return [
+            (index + 1).toString(),
+            ("${(_item?.itemName ?? 'N/A')}${(_item?.serialNo == null ? '' : '\nS/N: ${_item?.serialNo?.join(', ')}')}"),
+            if (showItemWarranty) (_item?.warranty ?? 'N/A'),
+            (nfu.addCommaSeparator(_item?.quantity ?? 0)),
+            (nfu.addCommaSeparator(_item?.unitPrice ?? 0)),
+            if (showItemDiscount) (nfu.addCommaSeparator(_item?.discount ?? 0)),
+            (nfu.addCommaSeparator(_item?.subtotalAmount ?? 0)),
+          ];
+        })
       ],
     );
   }
 }
 
-class __InvoiceSignature extends pw.StatelessWidget {
-  __InvoiceSignature(
+class __InvoiceItemsCalculations extends pw.StatelessWidget {
+  __InvoiceItemsCalculations(
+    this.pageSize, {
+    this.overViewPDFModel,
+  });
+  final Size pageSize;
+  final InvoiceOverViewPDFModel? overViewPDFModel;
+
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.Padding(
+      padding: const pw.EdgeInsets.fromLTRB(12, 2, 0, 12),
+      child: pw.Row(
+        mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+        children: [
+          pw.Expanded(
+            flex: 4,
+            child: pw.Center(
+              child: pw.RichText(
+                text: pw.TextSpan(
+                  text: 'Amounts in words : ',
+                  children: [
+                    pw.TextSpan(
+                      text: nfu.numberToWords(
+                        overViewPDFModel?.invoiceGrandTotal ?? 0,
+                      ),
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        fontWeight: pw.FontWeight.bold,
+                      ),
+                ),
+              ),
+            ),
+          ),
+          pw.Spacer(flex: 1),
+          pw.Expanded(
+            flex: 3,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.end,
+              children: [
+                // Sub-Total
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Sub-Total',
+                      style: pw.Theme.of(context).paragraphStyle,
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(overViewPDFModel?.invoiceSubtotal),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                ),
+                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+
+                // Discount Amount
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Discount ${overViewPDFModel?.invoiceDiscountPercentage ?? 0}%',
+                      style: pw.Theme.of(context).paragraphStyle,
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(overViewPDFModel?.invoiceDiscount),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                ),
+                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+
+                // Add VAT
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Added VAT ${overViewPDFModel?.invoiceVatPercentage ?? 0}%',
+                      style: pw.Theme.of(context).paragraphStyle,
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(overViewPDFModel?.invoiceVat),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                ),
+                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+
+                // Add Service Charges
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Add Service Charges',
+                      style: pw.Theme.of(context).paragraphStyle,
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(
+                          overViewPDFModel?.invoiceServiceCharge),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                ),
+
+                pw.Divider(
+                  color: AcnooPDFColors.kTextColor,
+                  thickness: 0.75,
+                  height: pageSize.height * 0.008,
+                ),
+
+                // Total Amount
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Total Amount',
+                      style: pw.Theme.of(context).header5.copyWith(
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(
+                          overViewPDFModel?.invoiceGrandTotal),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).header5.copyWith(
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                    )
+                  ],
+                ),
+                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+
+                // Receive Amount
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Receive Amount',
+                      style: pw.Theme.of(context).paragraphStyle,
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(overViewPDFModel?.paidAmount),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                ),
+                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+
+                // Previous Due
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Previous Due',
+                      style: pw.Theme.of(context).paragraphStyle,
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(
+                          overViewPDFModel?.previousDueAmount),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle,
+                    )
+                  ],
+                ),
+
+                pw.Divider(
+                  color: AcnooPDFColors.kTextColor,
+                  thickness: 0.75,
+                  height: pageSize.height * 0.008,
+                ),
+
+                // Current Due Amount
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'Current Due Amount',
+                      style: pw.Theme.of(context).header5.copyWith(
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                    ),
+                    pw.Text(
+                      nfu.addCommaSeparator(
+                          overViewPDFModel?.previousDueAmount),
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).header5.copyWith(
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                    )
+                  ],
+                ),
+                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+class __InvoiceFooter extends pw.StatelessWidget {
+  __InvoiceFooter(
     this.pageSize, {
     this.showCustomMessage = true,
     this.showMessageTitle = true,
@@ -695,97 +735,110 @@ class __InvoiceSignature extends pw.StatelessWidget {
   final bool showCustomMessage;
   final String? messageTitle;
   final String? customMessage;
-  @override
-  pw.Widget build(pw.Context context) {
-    return pw.Column(
-      children: [
-        pw.Row(
-          children: [
-            pw.Container(
-              decoration: pw.BoxDecoration(
-                border: pw.Border(
-                  top: pw.BorderSide(color: AcnooPDFColors.kTextColor),
-                ),
-              ),
-              child: pw.Text(
-                'Customer Signaure',
-                style: pw.Theme.of(context).paragraphStyle.copyWith(
-                      fontSize: 8,
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-              ),
-            ),
-            pw.Spacer(flex: 6),
-            pw.Container(
-              decoration: pw.BoxDecoration(
-                border: pw.Border(
-                  top: pw.BorderSide(color: AcnooPDFColors.kTextColor),
-                ),
-              ),
-              child: pw.Text(
-                'Authorized Signature',
-                style: pw.Theme.of(context).paragraphStyle.copyWith(
-                      fontSize: 8,
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-              ),
-            )
-          ],
-        ),
 
-        // Custom Message
-        (showMessageTitle || showCustomMessage)
-            ? pw.SizedBox(height: pageSize.height * 0.02)
-            : pw.SizedBox.shrink(),
-        (showMessageTitle || showCustomMessage)
-            ? pw.Align(
-                alignment: pw.Alignment.centerLeft,
-                child: pw.Container(
-                  width: double.maxFinite,
-                  padding: const pw.EdgeInsets.all(5),
-                  decoration: pw.BoxDecoration(
-                    border: pw.Border.all(color: AcnooPDFColors.kTextColor),
-                  ),
-                  child: pw.RichText(
-                    text: pw.TextSpan(
-                      text: !showMessageTitle
-                          ? ""
-                          : "${messageTitle ?? 'Message Title'} : ",
-                      children: !showCustomMessage
-                          ? null
-                          : [
-                              pw.TextSpan(
-                                text: customMessage ??
-                                    'Non voluptas sit. Numquam consequatur qui praesentium doloribus sit excepturi. Tenetur ut aut officiis ea repudiandae sed enim. Consequatur itaque autem officiis beatae.',
-                                style: pw.Theme.of(context).paragraphStyle,
-                              )
-                            ],
-                      style: pw.Theme.of(context).paragraphStyle.copyWith(
-                            fontWeight: pw.FontWeight.bold,
-                          ),
-                    ),
-                  ),
-                ),
-              )
-            : pw.SizedBox.shrink(),
-      ],
-    );
-  }
-}
-
-class __InvoiceFooter extends pw.StatelessWidget {
   @override
   pw.Widget build(pw.Context context) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(top: 8),
-      child: pw.Align(
-        alignment: pw.Alignment.bottomCenter,
-        child: pw.Text(
-          'Developed by : acnoo.com',
-          style: pw.Theme.of(context).paragraphStyle.copyWith(
-                color: AcnooPDFColors.kParagraphColor,
+      child: pw.Column(
+        children: [
+          (context.pagesCount == context.pageNumber)
+              ? pw.Row(
+                  children: [
+                    pw.Container(
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border(
+                          top: pw.BorderSide(color: AcnooPDFColors.kTextColor),
+                        ),
+                      ),
+                      child: pw.Text(
+                        'Customer Signaure',
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontSize: 8,
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      ),
+                    ),
+                    pw.Spacer(flex: 6),
+                    pw.Container(
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border(
+                          top: pw.BorderSide(color: AcnooPDFColors.kTextColor),
+                        ),
+                      ),
+                      child: pw.Text(
+                        'Authorized Signature',
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontSize: 8,
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      ),
+                    )
+                  ],
+                )
+              : pw.SizedBox.shrink(),
+
+          // Custom Message
+          (showMessageTitle || showCustomMessage)
+              ? pw.SizedBox(height: pageSize.height * 0.02)
+              : pw.SizedBox.shrink(),
+          (showMessageTitle || showCustomMessage)
+              ? pw.Align(
+                  alignment: pw.Alignment.centerLeft,
+                  child: pw.Container(
+                    width: double.maxFinite,
+                    padding: const pw.EdgeInsets.all(5),
+                    decoration: pw.BoxDecoration(
+                      border: pw.Border.all(color: AcnooPDFColors.kTextColor),
+                    ),
+                    child: pw.RichText(
+                      text: pw.TextSpan(
+                        text: !showMessageTitle
+                            ? ""
+                            : "${messageTitle ?? 'Message Title'} : ",
+                        children: !showCustomMessage
+                            ? null
+                            : [
+                                pw.TextSpan(
+                                  text: customMessage ??
+                                      'Non voluptas sit. Numquam consequatur qui praesentium doloribus sit excepturi. Tenetur ut aut officiis ea repudiandae sed enim. Consequatur itaque autem officiis beatae.',
+                                  style: pw.Theme.of(context).paragraphStyle,
+                                )
+                              ],
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      ),
+                    ),
+                  ),
+                )
+              : pw.SizedBox.shrink(),
+
+          pw.SizedBox(height: pageSize.height * 0.005),
+
+          pw.Row(
+            children: [
+              pw.Text(
+                "Pages: ${context.pageNumber}/${context.pagesCount}",
+                style: pw.Theme.of(context).paragraphStyle.copyWith(
+                      color: AcnooPDFColors.kParagraphColor,
+                    ),
               ),
-        ),
+              pw.Expanded(
+                child: pw.Align(
+                  alignment: pw.Alignment.center,
+                  child: pw.Text(
+                    'Developed by : acnoo.com',
+                    textAlign: pw.TextAlign.center,
+                    style: pw.Theme.of(context).paragraphStyle.copyWith(
+                          color: AcnooPDFColors.kParagraphColor,
+                        ),
+                  ),
+                ),
+              )
+            ],
+          ),
+        ],
       ),
     );
   }

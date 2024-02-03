@@ -1,7 +1,89 @@
 class InvoicePrintSettingsModel {
-  final PDFTextSizes pdfTextSize;
+  final PrintCompanyInfo companyInfo;
+  final PrinterSettings printerSettings;
+  final PrintInvoiceItem invoiceItem;
+  final PrintAction action;
+
   const InvoicePrintSettingsModel({
-    this.pdfTextSize = PDFTextSizes.MEDIUM,
+    required this.companyInfo,
+    required this.printerSettings,
+    required this.invoiceItem,
+    required this.action,
+  });
+}
+
+class PrintAction {
+  bool normalPrint;
+  bool thermalPrinter;
+  bool invoiceShare;
+
+  PrintAction({
+    this.normalPrint = true,
+    this.thermalPrinter = true,
+    this.invoiceShare = true,
+  });
+}
+
+class PrintCompanyInfo {
+  bool showLogo;
+  bool showMobile;
+  bool showAddress;
+  bool showEmail;
+
+  PrintCompanyInfo({
+    this.showLogo = true,
+    this.showMobile = true,
+    this.showAddress = true,
+    this.showEmail = true,
+  });
+}
+
+class PrintInvoiceItem {
+  bool showItemWarranty;
+  bool showItemDiscount;
+
+  PrintInvoiceItem({
+    this.showItemWarranty = true,
+    this.showItemDiscount = true,
+  });
+}
+
+class PrinterSettings {
+  NormalPrinter normalPrinter;
+  ThermalPrinter thermalPrinter;
+
+  PrinterSettings({
+    required this.normalPrinter,
+    required this.thermalPrinter,
+  });
+}
+
+class NormalPrinter {
+  String paperSize;
+  PDFTextSizes textSize;
+  PrintFooterSettings printFooterSettings;
+
+  NormalPrinter({
+    required this.paperSize,
+    this.textSize = PDFTextSizes.MEDIUM,
+    required this.printFooterSettings,
+  });
+}
+
+class ThermalPrinter {
+  String paperSize;
+
+  ThermalPrinter({
+    required this.paperSize,
+  });
+}
+
+class PrintFooterSettings {
+  final bool showMessageTitle;
+  final bool showCustomMessage;
+  PrintFooterSettings({
+    this.showMessageTitle = false,
+    this.showCustomMessage = false,
   });
 }
 

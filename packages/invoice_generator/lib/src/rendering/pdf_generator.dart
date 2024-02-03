@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -22,7 +21,7 @@ class InvoicePDFGenerator {
     final _page = await SalePurchaseInvoicePage(
       pageTheme: await _pageTheme(
         _pageFormat,
-        settingsModel.pdfTextSize,
+        settingsModel.printerSettings.normalPrinter.textSize,
       ),
       invoiceModel: invoiceModel,
       settingsModel: settingsModel,
@@ -30,10 +29,10 @@ class InvoicePDFGenerator {
 
     //------------------Save PDF------------------//
     _document.addPage(_page);
+    const String _savePATH = 'storage/emulated/0/Download/';
 
-    final String _appDir = (await getApplicationDocumentsDirectory()).path;
     final String _fileName =
-        '$_appDir/${(invoiceModel.invoiceHeaderPDFModel?.invoiceNo) ?? 'Invoice_${DateFormat('dd MMM yyyy').format(DateTime.now())}'}.pdf';
+        '$_savePATH${(invoiceModel.invoiceHeaderPDFModel?.invoiceNo) ?? 'Invoice_${DateFormat('dd MMM yyyy').format(DateTime.now())}'}_${settingsModel.printerSettings.normalPrinter.textSize.name}.pdf';
 
     final File _file = File(_fileName);
     File _invoicePDFFile = await _file.writeAsBytes(await _document.save());
@@ -47,7 +46,7 @@ class InvoicePDFGenerator {
   ) async {
     final _newFormat = format.copyWith(
       marginLeft: 24,
-      marginTop: 20,
+      marginTop: 16,
       marginRight: 14,
       marginBottom: 6,
     );

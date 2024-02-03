@@ -92,13 +92,17 @@ class InvoiceOverViewPDFModel {
 
 class InvoiceItemPDFModel {
   final String? itemName;
+  final List<String>? serialNo;
   final String? warranty;
+  final num? discount;
   final int? quantity;
   final num? unitPrice;
   final num? subtotalAmount;
   InvoiceItemPDFModel({
     this.itemName,
+    this.serialNo,
     this.warranty,
+    this.discount,
     this.quantity,
     this.unitPrice,
     this.subtotalAmount,
