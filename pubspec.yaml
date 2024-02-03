@@ -59,6 +59,7 @@ dependencies:
   # Local Package
   invoice_generator:
     path: packages/invoice_generator
+  permission_handler: ^11.0.1
   
   
 
