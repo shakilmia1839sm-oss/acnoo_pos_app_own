@@ -26,6 +26,10 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_new_view.dart';
+import '../modules/reports/due_report/due_collection_report/bindings/due_collection_report_binding.dart';
+import '../modules/reports/due_report/due_collection_report/views/due_collection_report_view.dart';
+import '../modules/reports/due_report/due_list_report/bindings/due_list_report_binding.dart';
+import '../modules/reports/due_report/due_list_report/views/due_list_report_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -44,10 +48,6 @@ import '../modules/online_store/manage_store_order/bindings/manage_store_order_b
 import '../modules/online_store/manage_store_order/views/manage_store_order_view.dart';
 import '../modules/order_details/bindings/order_details_binding.dart';
 import '../modules/order_details/views/order_details_view.dart';
-import '../modules/user_settings/invoice_printing/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
-import '../modules/user_settings/invoice_printing/invoice_print_setting/views/invoice_print_setting_view.dart';
-import '../modules/user_settings/invoice_printing/print_invoice/bindings/print_invoice_binding.dart';
-import '../modules/user_settings/invoice_printing/print_invoice/views/print_invoice_view.dart';
 import '../modules/quick_access/due/due_collection/bindings/due_collection_binding.dart';
 import '../modules/quick_access/due/due_collection/views/due_collection_view.dart';
 import '../modules/quick_access/due/due_list/bindings/due_list_binding.dart';
@@ -220,6 +220,10 @@ import '../modules/user_settings/employee_management/modules/view_employee_detai
 import '../modules/user_settings/employee_management/views/employee_management_view.dart';
 import '../modules/user_settings/feedback_list/bindings/feedback_list_binding.dart';
 import '../modules/user_settings/feedback_list/views/feedback_list_view.dart';
+import '../modules/user_settings/invoice_printing/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
+import '../modules/user_settings/invoice_printing/invoice_print_setting/views/invoice_print_setting_view.dart';
+import '../modules/user_settings/invoice_printing/print_invoice/bindings/print_invoice_binding.dart';
+import '../modules/user_settings/invoice_printing/print_invoice/views/print_invoice_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';
@@ -891,6 +895,16 @@ class AppPages {
       name: _Paths.PRINT_INVOICE,
       page: () => const PrintInvoiceView(),
       binding: PrintInvoiceBinding(),
+    ),
+    GetPage(
+      name: _Paths.DUE_LIST_REPORT,
+      page: () => const DueListReportView(),
+      binding: DueListReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.DUE_COLLECTION_REPORT,
+      page: () => const DueCollectionReportView(),
+      binding: DueCollectionReportBinding(),
     ),
   ];
 }
