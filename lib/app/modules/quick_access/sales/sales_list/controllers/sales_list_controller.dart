@@ -14,9 +14,6 @@ import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/user_info/user_info_repo.dart';
 
-import '../../../../../../core/permisson_handler/acnoo_permisson_handler.dart'
-    as aph;
-
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 
@@ -142,8 +139,8 @@ class SalesListController extends GetxController {
   }
 
   Future<String?> handleGeneratingInvoice(SaleData saleData) async {
-    bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
-    if (!_hasStoragePermission) return null;
+    // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
+    // if (!_hasStoragePermission) return null;
 
     String? _path;
     await Get.showOverlay(
