@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
+import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
 
@@ -14,6 +15,7 @@ import '../controllers/income_list_controller.dart';
 
 class IncomeListView extends GetView<IncomeListController> {
   const IncomeListView({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<IncomeListController>(
@@ -113,7 +115,7 @@ class IncomeListView extends GetView<IncomeListController> {
                       color: AcnooAppColors.kLine,
                     ),
                     Text(
-                      '\$20,000',
+                      '\$${controller.incomeListModel?.data?.totalincome?.toStringAsFixed(2) ?? '0.00'}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 16.spMax,
                         fontWeight: FontWeight.w500,
@@ -140,7 +142,150 @@ class IncomeListView extends GetView<IncomeListController> {
           child: TabBarView(
             controller: controller.tabController,
             children: [
-              AllIncomeTab(),
+              Column(
+                children: [
+                  (controller.incomeListModel?.data?.income?.length ?? 0) == 0 ? Center(
+                    child: Text('No data found'),
+                  ): Expanded(
+                    child: ListView.builder(
+                      itemCount: controller.incomeListModel?.data?.income?.length ?? 0,
+                      itemBuilder: (context, index) => Padding(
+                        padding: REdgeInsets.only(
+                            top: index == 0 ? 16 : 0, bottom: 16),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(color: AcnooAppColors.kLine),
+                            ),
+                            // borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: ListTile(
+                            contentPadding:
+                                REdgeInsets.symmetric(horizontal: 20),
+                            title: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  controller.incomeListModel?.data?.income?[index].sector ?? '',
+                                  style: AcnooTextStyle.kSubtitleText
+                                      .copyWith(fontSize: 16.spMax),
+                                ),
+                                Text(
+                                  '\$${controller.incomeListModel?.data?.income?[index].amount?.toStringAsFixed(2) ?? 0.00}',
+                                  style: AcnooTextStyle.kSubtitleText
+                                      .copyWith(fontSize: 16.spMax),
+                                ),
+                              ],
+                            ),
+                            subtitle: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  controller.incomeListModel?.data?.income?[index].incomeExpenseCategory?.name ?? '',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 12.spMax,
+                                    color: AcnooAppColors.kParagraphColor,
+                                  ),
+                                ),
+                                Text(
+                                  DateFormat('dd MMM yyyy').format(DateTime.parse(controller.incomeListModel?.data?.income?[index].createdAt ?? '')),
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 12.spMax,
+                                    color: AcnooAppColors.kParagraphColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            trailing: PopupMenuButton(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8)),
+                              child: Icon(MdiIcons.dotsVertical),
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        UniconsLine.eye,
+                                        size: 16.spMax,
+                                      ),
+                                      RSizedBox.horizontal(4),
+                                      Text(
+                                        'View',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(fontSize: 14.spMax),
+                                      ),
+                                    ],
+                                  ),
+                                  onTap: () => Future.delayed(
+                                    Duration.zero,
+                                    () => Get.dialog(
+                                      IncomeInfoDialog(),
+                                    ),
+                                  ),
+                                ),
+                                PopupMenuItem(
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        UniconsLine.edit,
+                                        size: 16.spMax,
+                                      ),
+                                      RSizedBox.horizontal(4),
+                                      Text(
+                                        'Edit',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(fontSize: 14.spMax),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                PopupMenuItem(
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        UniconsLine.trash_alt,
+                                        size: 16.spMax,
+                                      ),
+                                      RSizedBox.horizontal(4),
+                                      Text(
+                                        'Delete',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(fontSize: 14.spMax),
+                                      ),
+                                    ],
+                                  ),
+                                  onTap: () => Future.delayed(
+                                    Duration.zero,
+                                    () => Get.dialog(
+                                      ShowRemoveAlert(
+                                        msg:
+                                            'Are you sure you want to delete this income?',
+                                        onCancel: () => Get.close(1),
+
+                                        //TODO: Fix yes based on api action
+                                        onYes: () => Get.close(1),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding:
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    child: TextButton(
+                      onPressed: () => Get.toNamed('/create-income'),
+                      style: AcnooButtonStyle.kPrimaryTextButton,
+                      child: Text('+ Create Income'),
+                    ),
+                  ),
+                ],
+              ),
               IncomeCategoryTab(),
             ],
           ),
