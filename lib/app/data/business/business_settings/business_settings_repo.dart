@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
@@ -155,4 +156,65 @@ class BusinessSettingsRepository extends GetxService {
     }
   }
   //-----------Update Settings-------------//
+
+  InvoicePrintSettingsModel invoicePrintSettingsModel() {
+    return InvoicePrintSettingsModel(
+      companyInfo: PrintCompanyInfo(
+        showLogo:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.logo ?? false,
+        showAddress:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.address ?? false,
+        showEmail:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.email ?? false,
+        showMobile:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.mobile ?? false,
+      ),
+      printerSettings: PrinterSettings(
+        normalPrinter: NormalPrinter(
+            paperSize: cloudSettings?.invoicePrintSettings?.printerSettings
+                    ?.normalPrinter?.paperSize ??
+                'A4',
+            printFooterSettings: PrintFooterSettings(
+              showCustomMessage: cloudSettings?.invoicePrintSettings
+                      ?.printFooterSettings?.showCustomMessage ??
+                  false,
+              showMessageTitle: cloudSettings?.invoicePrintSettings
+                      ?.printFooterSettings?.showMessageTitle ??
+                  false,
+              customMessagePDFModel: CustomMessagePDFModel(
+                messageTitle: cloudSettings
+                    ?.invoicePrintSettings?.printFooterSettings?.messageTitle,
+                customMessage: cloudSettings
+                    ?.invoicePrintSettings?.printFooterSettings?.messageBody,
+              ),
+            ),
+            textSize: switch (cloudSettings?.invoicePrintSettings
+                ?.printerSettings?.normalPrinter?.textSize) {
+              "SMALL" => PDFTextSizes.SMALL,
+              "MEDIUM" => PDFTextSizes.MEDIUM,
+              "LARGE" => PDFTextSizes.LARGE,
+              _ => PDFTextSizes.MEDIUM,
+            }),
+        thermalPrinter: ThermalPrinter(
+          paperSize: cloudSettings?.invoicePrintSettings?.printerSettings
+                  ?.thermalPrinter?.paperSize ??
+              '2 INCH',
+        ),
+      ),
+      invoiceItem: PrintInvoiceItem(
+        showItemDiscount:
+            cloudSettings?.invoicePrintSettings?.invoiceItem?.discount ?? false,
+        showItemWarranty:
+            cloudSettings?.invoicePrintSettings?.invoiceItem?.warranty ?? false,
+      ),
+      action: PrintAction(
+        invoiceShare:
+            cloudSettings?.invoicePrintSettings?.action?.share ?? false,
+        normalPrint:
+            cloudSettings?.invoicePrintSettings?.action?.print ?? false,
+        thermalPrinter:
+            cloudSettings?.invoicePrintSettings?.action?.posPrint ?? false,
+      ),
+    );
+  }
 }
