@@ -1,8 +1,11 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 
 class InvoicePrintDrawerSettings extends StatelessWidget {
   const InvoicePrintDrawerSettings({
@@ -43,7 +46,7 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                         fontSize: 16.spMax, fontWeight: FontWeight.w500),
                   ),
                   InkWell(
-                    onTap: () => controller.closeDrawer(),
+                    // onTap: () => controller.closeDrawer(),
                     child: Icon(Icons.close),
                   ),
                 ],
@@ -60,6 +63,105 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          //Printer Settings
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Printer Settings',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              RSizedBox(height: 12),
+                              ...controller
+                                  .drawerSettings["printer_settings"]!.entries
+                                  .map(
+                                (printer) => Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      color: Color(0xffDFE7FF),
+                                      padding:
+                                          REdgeInsets.symmetric(horizontal: 4),
+                                      child: Text(
+                                        controller.businessSettings.titleDict
+                                                .getSettingsTitle(
+                                              ABSettingsType
+                                                      .INVOICE.titlePrefix +
+                                                  printer.key,
+                                            ) ??
+                                            'N/A',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                    ),
+                                    Column(
+                                      children: (printer.value
+                                              as Map<String, dynamic>)
+                                          .entries
+                                          .map(
+                                            (printerProps) => Container(
+                                              decoration: BoxDecoration(
+                                                border: Border(
+                                                  bottom: BorderSide(
+                                                    color: AcnooAppColors.kLine,
+                                                  ),
+                                                ),
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    controller.businessSettings
+                                                            .titleDict
+                                                            .getSettingsTitle(
+                                                          ABSettingsType.INVOICE
+                                                                  .titlePrefix +
+                                                              printerProps.key,
+                                                        ) ??
+                                                        'N/A',
+                                                  ),
+                                                  switch (printer.key +
+                                                      "_" +
+                                                      printerProps.key) {
+                                                    "normal_printer_paper_size" =>
+                                                      _normalPrinterPaperSizeDropdown(
+                                                        printerProps.value,
+                                                      ),
+                                                    "normal_printer_text_size" =>
+                                                      _normalPrinterTextSizeDropdown(
+                                                        printerProps.value,
+                                                      ),
+                                                    "thermal_printer_paper_size" =>
+                                                      _thermalPrinterTextSizeDropdown(
+                                                        printerProps.value,
+                                                      ),
+                                                    _ => SizedBox.shrink(),
+                                                  }
+                                                ],
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
+                                    ),
+                                    RSizedBox(height: 24),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          RSizedBox(height: 24),
+
                           //Print Company Info
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,34 +177,34 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                 ),
                               ),
                               RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings['Print Company Info']!
-                                    .entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings['Print Company Info']!
-                                      .keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings['Print Company Info']!
-                                      .values
-                                      .toList()[index]
-                                      .value,
-                                  onChanged: (value) {
-                                    controller
-                                        .drawerSettings['Print Company Info']!
-                                        .values
-                                        .toList()[index]
-                                        .value = value;
-                                    controller.update();
-                                  },
-                                ),
+                              ...controller
+                                  .drawerSettings["company_info"]!.entries
+                                  .map(
+                                (entry) => (entry.value is bool)
+                                    ? BuildToggleRow(
+                                        title: controller
+                                                .businessSettings.titleDict
+                                                .getSettingsTitle(
+                                              ABSettingsType
+                                                      .INVOICE.titlePrefix +
+                                                  entry.key,
+                                            ) ??
+                                            '',
+                                        value: entry.value,
+                                        onChanged: (value) {
+                                          controller.drawerSettings[
+                                                  "company_info"]![entry.key] =
+                                              value;
+                                          controller.update();
+                                        },
+                                      )
+                                    : SizedBox.shrink(),
                               ),
                             ],
                           ),
                           RSizedBox(height: 24),
 
-                          //Print Taxes
+                          //Invoice Items
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -110,32 +212,35 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                 color: Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Print Taxes',
+                                  'Items',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
                               RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings['Print Taxes']!
-                                    .entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings['Print Taxes']!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings['Print Taxes']!.values
-                                      .toList()[index]
-                                      .value,
-                                  onChanged: (value) {
-                                    controller
-                                        .drawerSettings['Print Taxes']!.values
-                                        .toList()[index]
-                                        .value = value;
-                                    controller.update();
-                                  },
-                                ),
+                              ...controller
+                                  .drawerSettings["invoice_item"]!.entries
+                                  .map(
+                                (entry) => (entry.value is bool)
+                                    ? BuildToggleRow(
+                                        title: controller
+                                                .businessSettings.titleDict
+                                                .getSettingsTitle(
+                                              ABSettingsType
+                                                      .INVOICE.titlePrefix +
+                                                  entry.key,
+                                            ) ??
+                                            '',
+                                        value: entry.value,
+                                        onChanged: (value) {
+                                          controller.drawerSettings[
+                                                  "invoice_item"]![entry.key] =
+                                              value;
+                                          controller.update();
+                                        },
+                                      )
+                                    : SizedBox.shrink(),
                               ),
                             ],
                           ),
@@ -156,24 +261,133 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                 ),
                               ),
                               RSizedBox(height: 4),
-                              ...List.generate(
-                                controller
-                                    .drawerSettings['Action']!.entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings['Action']!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings['Action']!.values
-                                      .toList()[index]
-                                      .value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings['Action']!.values
-                                        .toList()[index]
-                                        .value = value;
-                                    controller.update();
-                                  },
+                              ...controller.drawerSettings["action"]!.entries
+                                  .map(
+                                (entry) => (entry.value is bool)
+                                    ? BuildToggleRow(
+                                        title: controller
+                                                .businessSettings.titleDict
+                                                .getSettingsTitle(
+                                              ABSettingsType
+                                                      .INVOICE.titlePrefix +
+                                                  entry.key,
+                                            ) ??
+                                            '',
+                                        value: entry.value,
+                                        onChanged: (value) {
+                                          controller.drawerSettings["action"]![
+                                              entry.key] = value;
+                                          controller.update();
+                                        },
+                                      )
+                                    : SizedBox.shrink(),
+                              ),
+                            ],
+                          ),
+                          RSizedBox(height: 24),
+
+                          //Invoice Footer
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Invoice Footer',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
+                              ),
+                              RSizedBox(height: 4),
+                              ...controller
+                                  .drawerSettings["print_footer_settings"]!
+                                  .entries
+                                  .map(
+                                (entry) => (entry.value is bool)
+                                    ? Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Checkbox.adaptive(
+                                                visualDensity: VisualDensity(
+                                                    horizontal: -4,
+                                                    vertical: -4),
+                                                value: entry.value,
+                                                onChanged: (value) {
+                                                  controller.drawerSettings[
+                                                          "print_footer_settings"]![
+                                                      entry.key] = value;
+                                                  controller.update();
+                                                },
+                                              ),
+                                              Text(
+                                                controller.businessSettings
+                                                        .titleDict
+                                                        .getSettingsTitle(
+                                                      ABSettingsType.INVOICE
+                                                              .titlePrefix +
+                                                          entry.key,
+                                                    ) ??
+                                                    '',
+                                              )
+                                            ],
+                                          ),
+                                          Visibility(
+                                            visible: (entry.key ==
+                                                    'show_message_title')
+                                                ? entry.value
+                                                : false,
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(8),
+                                              child: TextFormField(
+                                                controller:
+                                                    TextEditingController(
+                                                  text: controller
+                                                              .drawerSettings[
+                                                          "print_footer_settings"]
+                                                      ?["message_title"],
+                                                ),
+                                                decoration: InputDecoration(
+                                                  labelText: 'Enter title',
+                                                ),
+                                                onChanged: (value) => controller
+                                                            .drawerSettings[
+                                                        "print_footer_settings"]
+                                                    ?["message_title"] = value,
+                                              ),
+                                            ),
+                                          ),
+                                          Visibility(
+                                            visible: (entry.key ==
+                                                    'show_custom_message')
+                                                ? entry.value
+                                                : false,
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(8),
+                                              child: TextFormField(
+                                                controller:
+                                                    TextEditingController(
+                                                  text: controller
+                                                              .drawerSettings[
+                                                          "print_footer_settings"]
+                                                      ?["message_body"],
+                                                ),
+                                                decoration: InputDecoration(
+                                                  labelText: 'Enter message',
+                                                ),
+                                                onChanged: (value) => controller
+                                                            .drawerSettings[
+                                                        "print_footer_settings"]
+                                                    ?["message_body"] = value,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    : SizedBox.shrink(),
                               ),
                             ],
                           ),
@@ -185,9 +399,84 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                 ),
               ),
             ),
+
+            SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _normalPrinterPaperSizeDropdown(String? selectedValue) {
+    return DropdownButton2(
+      style: AcnooDropdownStyle.textStyle,
+      iconStyleData: AcnooDropdownStyle.iconStyle,
+      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+      underline: SizedBox.shrink(),
+      items: controller.normalPrinterPaperSize
+          .map(
+            (paperSize) => DropdownMenuItem(
+              child: Text(paperSize),
+              value: paperSize.toUpperCase(),
+            ),
+          )
+          .toList(),
+      value: selectedValue,
+      onChanged: (newValue) {
+        controller.drawerSettings["printer_settings"]?["normal_printer"]
+            ?["paper_size"] = newValue;
+
+        controller.update();
+      },
+    );
+  }
+
+  Widget _normalPrinterTextSizeDropdown(String? selectedValue) {
+    return DropdownButton2(
+      style: AcnooDropdownStyle.textStyle,
+      iconStyleData: AcnooDropdownStyle.iconStyle,
+      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+      underline: SizedBox.shrink(),
+      items: controller.normalPrinterTextSize
+          .map(
+            (paperSize) => DropdownMenuItem(
+              child: Text(paperSize),
+              value: paperSize.toUpperCase(),
+            ),
+          )
+          .toList(),
+      value: selectedValue,
+      onChanged: (newValue) {
+        controller.drawerSettings["printer_settings"]?["normal_printer"]
+            ?["text_size"] = newValue;
+        controller.update();
+      },
+    );
+  }
+
+  Widget _thermalPrinterTextSizeDropdown(String? selectedValue) {
+    return DropdownButton2(
+      style: AcnooDropdownStyle.textStyle,
+      iconStyleData: AcnooDropdownStyle.iconStyle,
+      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+      underline: SizedBox.shrink(),
+      items: controller.thermalPrinterPaperSize
+          .map(
+            (paperSize) => DropdownMenuItem(
+              child: Text(paperSize),
+              value: paperSize.toUpperCase(),
+            ),
+          )
+          .toList(),
+      value: selectedValue,
+      onChanged: (newValue) {
+        controller.drawerSettings["printer_settings"]?["thermal_printer"]
+            ?["paper_size"] = newValue;
+        controller.update();
+      },
     );
   }
 }

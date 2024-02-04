@@ -58,8 +58,8 @@ class _SalePurchaseInvoice extends StatelessWidget {
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
                 Visibility(
-                  visible: controller
-                      .drawerSettings['Print Taxes']!['VAT/GST']!.value,
+                  visible:
+                      controller.drawerSettings['Print Taxes']!['VAT/GST']!,
                   child: Text(
                     'Total Vat ${controller.saleInvoice?.vatPercent ?? controller.purchaseInvoice?.vatPercent ?? 0}%',
                     style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),

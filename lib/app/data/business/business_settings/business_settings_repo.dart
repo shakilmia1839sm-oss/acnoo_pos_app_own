@@ -91,9 +91,9 @@ class BusinessSettingsRepository extends GetxService {
   //-----------Update Settings-------------//
   Future<String?> updateBusinessSettings({
     required ABSettingsType settingsType,
-    required Map<String, Map<String, bool>> settings,
+    required Map<String, Map<String, dynamic>> settings,
   }) async {
-    Map<String, Map<String, Map<String, bool>>> _newSettings = {};
+    Map<String, Map<String, Map<String, dynamic>>> _newSettings = {};
     switch (settingsType) {
       case ABSettingsType.PRODUCT:
         _newSettings[ABSettingsType.PRODUCT.postPrefix] = settings;

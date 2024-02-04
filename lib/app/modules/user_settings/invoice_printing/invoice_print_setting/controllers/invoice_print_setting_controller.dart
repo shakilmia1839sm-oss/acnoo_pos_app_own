@@ -1,13 +1,10 @@
-import 'dart:convert';
-
-import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
-import '../../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_invoice_model.dart';
+import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/products/purchase/purchase_list_model.dart';
@@ -15,26 +12,6 @@ import '../../../../../data/user_info/user_info_repo.dart';
 
 class InvoicePrintSettingController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
-  //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Print Company Info': {
-      "Company Logo": false.obs,
-      "Company Name": true.obs,
-      "Mobile number": true.obs,
-      "Email": true.obs,
-      "Address": true.obs,
-    },
-    'Print Taxes': {
-      "Total Item Quantity": true.obs,
-      "VAT/GST": true.obs,
-    },
-    'Action': {
-      "Print": true.obs,
-      "Pos Print": true.obs,
-      "Share": true.obs,
-    },
-  };
 
   String qrString = '';
   String _generateQRString(UserInfo? user) {
@@ -50,16 +27,42 @@ class InvoicePrintSettingController extends GetxController {
   var invoiceSettings = settings.InvoicePrintModel();
   //--------------API Repos--------------//
 
+  //-----------Providers----------//
+
+  //Drawer Settings
+  Map<String, Map<String, dynamic>> drawerSettings = {};
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+
+  Future<void> handleSavingSettings({
+    required bool isOpened,
+    Function(String error)? onError,
+  }) async {
+    if (!isOpened) {
+      try {
+        String? _savedSettings = await businessSettings.updateBusinessSettings(
+          settingsType: ABSettingsType.INVOICE,
+          settings: drawerSettings,
+        );
+
+        if (_savedSettings != null) {
+          await onError?.call(_savedSettings);
+        }
+      } catch (error) {
+        await onError?.call(
+          'An unexpected error occurred while saving settings.',
+        );
+      }
+    }
+  }
+  //-----------Providers----------//
+
   bool fromTransaction = true;
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
   DueInvoice? dueInvoice;
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
-  final GetStorage _box = GetStorage();
 
-  final _storageKeys = AcnooLocalStorageKeys();
-
-  closeDrawer() {
+  /* closeDrawer() {
     var data = settings.InvoicePrintModel(
         action: settings.Action(
           print: drawerSettings['Action']!['Print']!.value,
@@ -83,7 +86,7 @@ class InvoicePrintSettingController extends GetxController {
     var settingsData = jsonEncode(data.toJson()).toString();
     _box.write(_storageKeys.invoiceSettings, settingsData);
     Get.close(1);
-  }
+  } */
 
   void getData(bool fromTransaction) {
     if (!fromTransaction) return;
@@ -119,18 +122,30 @@ class InvoicePrintSettingController extends GetxController {
     }
   }
 
+  final List<String> normalPrinterPaperSize = ["A4", "A5"];
+  final List<String> normalPrinterTextSize = ["Small", "Medium", "Large"];
+  final List<String> thermalPrinterPaperSize = ["2 Inch", "2.5 Inch"];
   @override
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;
-    getData(fromTransaction);
-    updateSettings();
 
+    businessSettings.cloudSettings?.invoicePrintSettings
+        ?.toJson()
+        .forEach((key, value) {
+      if (value is Map<String, dynamic>) {
+        drawerSettings[key] = Map<String, dynamic>.from(value);
+      }
+    });
+
+    getData(fromTransaction);
     qrString = _generateQRString(userInfo);
+
+    print(drawerSettings);
 
     super.onInit();
   }
 
-  saveSettings() {
+/*  saveSettings() {
     var data = settings.InvoicePrintModel(
         action: settings.Action(
           print: drawerSettings['Action']!['Print']!.value,
@@ -179,7 +194,7 @@ class InvoicePrintSettingController extends GetxController {
       drawerSettings['Print Taxes']!['VAT/GST']!.value =
           invoiceSettings.printTaxes?.vatgst ?? true;
     }
-  }
+  } */
 }
 
 enum AcnooInvoiceType { SALE, PURCHASE, DUE }

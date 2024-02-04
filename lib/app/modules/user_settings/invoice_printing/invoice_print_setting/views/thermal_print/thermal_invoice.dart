@@ -36,20 +36,14 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                   companyEmail: controller.userInfo?.email,
                   companyAddress:
                       controller.userInfo?.business?.businessAddress,
-                  showCompanyLogo: controller
-                      .drawerSettings['Print Company Info']!['Company Logo']!
-                      .value,
-                  showCompanyName: controller
-                      .drawerSettings['Print Company Info']!['Company Name']!
-                      .value,
-                  showCompanyMobile: controller
-                      .drawerSettings['Print Company Info']!['Mobile number']!
-                      .value,
-                  showCompanyEmail: controller
-                      .drawerSettings['Print Company Info']!['Email']!.value,
+                  showCompanyLogo:
+                      controller.drawerSettings["company_info"]!["logo"]!,
+                  showCompanyMobile:
+                      controller.drawerSettings["company_info"]!["mobile"]!,
+                  showCompanyEmail:
+                      controller.drawerSettings["company_info"]!["email"]!,
                   showCompanyAddress: controller
-                          .drawerSettings['Print Company Info']!['Address']!
-                          .value &&
+                          .drawerSettings["company_info"]!["address"]! &&
                       controller.userInfo?.business?.businessAddress != null,
                 ),
               ),
@@ -83,8 +77,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                   5 => "Loan",
                   _ => "Cash"
                 },
-                //TODO:Fix Sales By Later
-                salesBy: 'Acnoo',
+                salesBy: controller.userInfo?.name,
               ),
 
               // Invoice Items & Amount Calculations

@@ -6,7 +6,6 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -28,7 +27,9 @@ class InvoicePrintSettingView extends StatelessWidget {
     return GetBuilder<InvoicePrintSettingController>(
       init: InvoicePrintSettingController(),
       builder: (controller) => Scaffold(
-        onEndDrawerChanged: (open) => !open ? controller.saveSettings() : null,
+        onEndDrawerChanged: (isOpened) => controller.handleSavingSettings(
+          isOpened: isOpened,
+        ),
         key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
@@ -59,7 +60,7 @@ class InvoicePrintSettingView extends StatelessWidget {
           child: Row(
             children: [
               Visibility(
-                visible: controller.drawerSettings['Action']!['Print']!.value,
+                visible: controller.drawerSettings['action']!['print']!,
                 child: Expanded(
                   child: InkWell(
                     onTap: () => Get.toNamed(
@@ -97,8 +98,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                 ),
               ),
               Visibility(
-                visible:
-                    controller.drawerSettings['Action']!['Pos Print']!.value,
+                visible: controller.drawerSettings['action']!['pos_print']!,
                 child: Expanded(
                   child: InkWell(
                     onTap: () => Get.toNamed(
@@ -134,38 +134,38 @@ class InvoicePrintSettingView extends StatelessWidget {
                 ),
               ),
               Visibility(
-                visible: controller.drawerSettings['Action']!['Share']!.value,
+                visible: controller.drawerSettings['action']!['share']!,
                 child: Expanded(
                   child: InkWell(
                     onTap: () async {
-                      var purchase = controller.isPurchase();
-                      if (purchase) {
-                        var paths = await generatePurchaseDocument(
-                          saleInvoice: controller.purchaseInvoice!,
-                          userInfo: controller.userInfo!,
-                          settings: controller.invoiceSettings,
-                        );
-                        final result = await Share.shareXFiles([XFile(paths)],
-                            text: 'Invoice');
+                      // var purchase = controller.isPurchase();
+                      // if (purchase) {
+                      //   var paths = await generatePurchaseDocument(
+                      //     saleInvoice: controller.purchaseInvoice!,
+                      //     userInfo: controller.userInfo!,
+                      //     settings: controller.invoiceSettings,
+                      //   );
+                      //   final result = await Share.shareXFiles([XFile(paths)],
+                      //       text: 'Invoice');
 
-                        if (result.status == ShareResultStatus.success) {
-                          print('Thank you for sharing the picture!');
-                        }
-                        print(paths);
-                      } else {
-                        var paths = await generateSaleDocument(
-                          saleInvoice: controller.saleInvoice!,
-                          userInfo: controller.userInfo!,
-                          settings: controller.invoiceSettings,
-                        );
-                        final result = await Share.shareXFiles([XFile(paths)],
-                            text: 'Invoice');
+                      //   if (result.status == ShareResultStatus.success) {
+                      //     print('Thank you for sharing the picture!');
+                      //   }
+                      //   print(paths);
+                      // } else {
+                      //   var paths = await generateSaleDocument(
+                      //     saleInvoice: controller.saleInvoice!,
+                      //     userInfo: controller.userInfo!,
+                      //     settings: controller.invoiceSettings,
+                      //   );
+                      //   final result = await Share.shareXFiles([XFile(paths)],
+                      //       text: 'Invoice');
 
-                        if (result.status == ShareResultStatus.success) {
-                          print('Thank you for sharing the picture!');
-                        }
-                        print(paths);
-                      }
+                      //   if (result.status == ShareResultStatus.success) {
+                      //     print('Thank you for sharing the picture!');
+                      //   }
+                      //   print(paths);
+                      // }
                     },
                     child: Container(
                       height: 87,
