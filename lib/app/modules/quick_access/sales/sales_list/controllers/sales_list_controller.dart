@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
@@ -19,6 +20,8 @@ import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
 
 class SalesListController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+
   var invoiceSettings = settings.InvoicePrintModel();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   final GetStorage _box = GetStorage();
@@ -150,18 +153,7 @@ class SalesListController extends GetxController {
             userInfo!,
             saleData: saleData,
           ),
-          settingsModel: InvoicePrintSettingsModel(
-            companyInfo: PrintCompanyInfo(),
-            printerSettings: PrinterSettings(
-              normalPrinter: NormalPrinter(
-                paperSize: "A4",
-                printFooterSettings: PrintFooterSettings(),
-              ),
-              thermalPrinter: ThermalPrinter(paperSize: "2 INCH"),
-            ),
-            invoiceItem: PrintInvoiceItem(),
-            action: PrintAction(),
-          ),
+          settingsModel: businessSettings.invoicePrintSettingsModel(),
         );
       },
       loadingWidget: AcnooLoadingWidget(),

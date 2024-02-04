@@ -25,11 +25,6 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           ? AcnooAppApi().imageBaseUrl + userInfo.image!
           : null,
     ),
-    customMessagePDFModel: CustomMessagePDFModel(
-      messageTitle: 'Warranty Void',
-      customMessage:
-          'Any warranty voided should be returned within 14 days of purchase date.',
-    ),
     invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
       customerName: saleData?.party?.name ?? purchaseData?.party?.name,
       customerMobile: saleData?.party?.phone ?? purchaseData?.party?.name,
