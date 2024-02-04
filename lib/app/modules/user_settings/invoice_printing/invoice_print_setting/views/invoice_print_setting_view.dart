@@ -27,9 +27,6 @@ class InvoicePrintSettingView extends StatelessWidget {
     return GetBuilder<InvoicePrintSettingController>(
       init: InvoicePrintSettingController(),
       builder: (controller) => Scaffold(
-        onEndDrawerChanged: (isOpened) => controller.handleSavingSettings(
-          isOpened: isOpened,
-        ),
         key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
@@ -53,6 +50,13 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         endDrawer: InvoicePrintDrawerSettings(controller: controller),
+        onEndDrawerChanged: (isOpened) => controller.handleSavingSettings(
+          isOpened: isOpened,
+          onError: (error) => showScaffoldToast(
+            context: context,
+            message: error,
+          ),
+        ),
 
         //Action Button
         bottomNavigationBar: DecoratedBox(
