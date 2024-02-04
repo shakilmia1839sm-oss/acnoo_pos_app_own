@@ -78,10 +78,22 @@ class ThermalPrinter {
   });
 }
 
+class CustomMessagePDFModel {
+  final String? messageTitle;
+  final String? customMessage;
+
+  CustomMessagePDFModel({
+    this.messageTitle,
+    this.customMessage,
+  });
+}
+
 class PrintFooterSettings {
+  final CustomMessagePDFModel? customMessagePDFModel;
   final bool showMessageTitle;
   final bool showCustomMessage;
   PrintFooterSettings({
+    this.customMessagePDFModel,
     this.showMessageTitle = false,
     this.showCustomMessage = false,
   });

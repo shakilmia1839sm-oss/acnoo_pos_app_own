@@ -93,12 +93,14 @@ class SalePurchaseInvoicePage {
       ],
       footer: (context) => __InvoiceFooter(
         _pageSize(),
-        messageTitle: invoiceModel.customMessagePDFModel?.messageTitle,
-        customMessage: invoiceModel.customMessagePDFModel?.customMessage,
         showMessageTitle: settingsModel
             .printerSettings.normalPrinter.printFooterSettings.showMessageTitle,
         showCustomMessage: settingsModel.printerSettings.normalPrinter
             .printFooterSettings.showCustomMessage,
+        messageTitle: settingsModel.printerSettings.normalPrinter
+            .printFooterSettings.customMessagePDFModel?.messageTitle,
+        customMessage: settingsModel.printerSettings.normalPrinter
+            .printFooterSettings.customMessagePDFModel?.customMessage,
       ),
     );
   }

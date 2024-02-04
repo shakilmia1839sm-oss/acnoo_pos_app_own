@@ -1,12 +1,10 @@
 class SalePurcahsePDFModel {
   final CompanyInfoPDFModel? companyInfoPDFModel;
-  final CustomMessagePDFModel? customMessagePDFModel;
   final InvoiceHeaderPDFModel? invoiceHeaderPDFModel;
   final InvoiceOverViewPDFModel? invoiceOverViewPDFModel;
 
   SalePurcahsePDFModel({
     this.companyInfoPDFModel,
-    this.customMessagePDFModel,
     this.invoiceHeaderPDFModel,
     this.invoiceOverViewPDFModel,
   });
@@ -25,16 +23,6 @@ class CompanyInfoPDFModel {
     this.companyAddress,
     this.companyMobile,
     this.companyEmail,
-  });
-}
-
-class CustomMessagePDFModel {
-  final String? messageTitle;
-  final String? customMessage;
-
-  CustomMessagePDFModel({
-    this.messageTitle,
-    this.customMessage,
   });
 }
 
