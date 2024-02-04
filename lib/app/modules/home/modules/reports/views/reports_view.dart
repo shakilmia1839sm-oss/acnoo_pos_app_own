@@ -134,8 +134,11 @@ class ReportsView extends GetView<ReportsController> {
 
   Widget dueReportTile() {
     List<Map<String, dynamic>> _navList = [
-      {'title': 'Due List Report', 'navigation': ''},
-      {'title': 'Due Collection Report', 'navigation': ''},
+      {'title': 'Due List Report', 'navigation': '/due-list-report'},
+      {
+        'title': 'Due Collection Report',
+        'navigation': '/due-collection-report'
+      },
     ];
 
     return ExpansionWidget(
