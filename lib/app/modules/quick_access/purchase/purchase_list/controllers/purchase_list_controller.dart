@@ -7,6 +7,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
@@ -18,7 +19,10 @@ import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PurchaseListController extends GetxController
     with GetTickerProviderStateMixin {
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+
   final purchaseRepo = PurchaseRepoSingleton.instance;
+
   var invoiceSettings = settings.InvoicePrintModel();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   final GetStorage _box = GetStorage();
@@ -121,18 +125,7 @@ class PurchaseListController extends GetxController
             userInfo!,
             purchaseData: purchaseData,
           ),
-          settingsModel: InvoicePrintSettingsModel(
-            companyInfo: PrintCompanyInfo(),
-            printerSettings: PrinterSettings(
-              normalPrinter: NormalPrinter(
-                paperSize: "A4",
-                printFooterSettings: PrintFooterSettings(),
-              ),
-              thermalPrinter: ThermalPrinter(paperSize: "2 INCH"),
-            ),
-            invoiceItem: PrintInvoiceItem(),
-            action: PrintAction(),
-          ),
+          settingsModel: businessSettings.invoicePrintSettingsModel(),
         );
       },
       loadingWidget: AcnooLoadingWidget(),
