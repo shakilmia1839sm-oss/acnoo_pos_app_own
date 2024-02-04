@@ -11,6 +11,7 @@ class ReportsController extends GetxController {
         {'title': 'Sale Report', 'navigation': '/sales-report'},
         {'title': 'Purchase Report', 'navigation': '/purchase-report'},
         {'title': 'Return Sales Report', 'navigation': '/return-sales-report'},
+        {'title': 'Due Report', 'navigation': null},
         {'title': 'All Transactions', 'navigation': '/all-transactions-report'},
         {'title': 'Loss & Profit', 'navigation': '/loss-profit-report'},
         {'title': 'Cashflow', 'navigation': '/cashflow-report'},
