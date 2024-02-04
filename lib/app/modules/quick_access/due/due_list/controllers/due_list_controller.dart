@@ -32,7 +32,7 @@ class DueListController extends GetxController {
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
 
-  Future<List<DueData>> getSalesList(int pageKey) async {
+  Future<List<DueData>> getDueList(int pageKey) async {
     DueListModel? _data;
     purchaseDue = 0;
     salesDue = 0;
@@ -40,8 +40,8 @@ class DueListController extends GetxController {
       final result = await dueListRepo.searchDueList(
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
-        fromDate: fromDate,
-        toDate: toDate,
+        // fromDate: fromDate,
+        // toDate: toDate,
         filter: selectedFilter,
       );
 
@@ -67,7 +67,7 @@ class DueListController extends GetxController {
 
   Future<void> pagination({required int pageKey}) async {
     // try {
-    final newItems = await getSalesList(pageKey);
+    final newItems = await getDueList(pageKey);
 
     if (_isLastPage) {
       pagingController.appendLastPage(newItems);

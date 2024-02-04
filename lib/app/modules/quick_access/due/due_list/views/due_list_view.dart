@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -8,7 +7,6 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
-import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
@@ -25,18 +23,18 @@ class DueListView extends StatelessWidget {
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: Text('Due List'),
-          actions: [
-            Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-              child: AcnooDateFilterDropdown(
-                onChanged: ({fromDate, toDate}) {
-                  controller.fromDate = fromDate;
-                  controller.toDate = toDate;
-                  controller.pagingController.refresh();
-                },
-              ),
-            )
-          ],
+          // actions: [
+          //   Padding(
+          //     padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
+          //     child: AcnooDateFilterDropdown(
+          //       onChanged: ({fromDate, toDate}) {
+          //         controller.fromDate = fromDate;
+          //         controller.toDate = toDate;
+          //         controller.pagingController.refresh();
+          //       },
+          //     ),
+          //   )
+          // ],
         ),
 
         //Action Button
