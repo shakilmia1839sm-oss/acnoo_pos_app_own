@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -29,11 +30,12 @@ class InvoicePDFGenerator {
 
     //------------------Save PDF------------------//
     _document.addPage(_page);
-    const String _savePATH = 'storage/emulated/0/Download/';
+    final _savePATH = await getTemporaryDirectory();
 
     final String _fileName =
-        '$_savePATH${(invoiceModel.invoiceHeaderPDFModel?.invoiceNo) ?? 'Invoice_${DateFormat('dd MMM yyyy').format(DateTime.now())}'}_${settingsModel.printerSettings.normalPrinter.textSize.name}.pdf';
+        '${_savePATH.path}${(invoiceModel.invoiceHeaderPDFModel?.invoiceNo) ?? 'Invoice_${DateFormat('dd MMM yyyy').format(DateTime.now())}'}_${settingsModel.printerSettings.normalPrinter.textSize.name}.pdf';
 
+    print(_fileName);
     final File _file = File(_fileName);
     File _invoicePDFFile = await _file.writeAsBytes(await _document.save());
     return _invoicePDFFile.path;
