@@ -12,14 +12,13 @@
             "product": {
                 "item_info": {
                     "warehouse": false,
-                    "sku_code": false,
-                    "brand": false,
+                    "sku_code": true,
+                    "brand": true,
                     "model": false,
                     "shipping_service_charge": false,
-                    "image": false,
+                    "image": true,
                     "warranty": false,
-                    "description": false,
-                    "barcode_scanning": false
+                    "description": false
                 },
                 "price": {
                     "wholesale_price": false,
@@ -27,12 +26,12 @@
                     "product_discount": false
                 },
                 "taxes_discount": {
-                    "vat_invoice": false,
+                    "vat_invoice": true,
                     "purchase_price_tax": false,
                     "sale_price_tax": false
                 },
                 "variation": {
-                    "variation_menu": false,
+                    "variation_menu": true,
                     "size": false,
                     "color": false,
                     "weight": false,
@@ -41,7 +40,7 @@
                 },
                 "item_stock": {
                     "unit": false,
-                    "serial_no": false,
+                    "serial_no": true,
                     "free_quantity": false,
                     "low_quantity": false,
                     "expire_date": false,
@@ -52,14 +51,21 @@
                     "download_form": false,
                     "upload_form": true
                 },
-                "application": {
-                    "online_sale": false,
-                    "backup": true,
-                    "tin_number": false
-                },
                 "invoice_prefix": {
+                    "sale_prefix": "8989",
+                    "purchase_prefix": "8989",
                     "sale_invoice_prefix": false,
                     "purchase_invoice_prefix": false
+                },
+                "application": {
+                    "online_sale": false,
+                    "currency": "USD",
+                    "backup": true,
+                    "backup_duration": "7 Days",
+                    "tin_number": false
+                },
+                "scanner_settings": {
+                    "barcode_scanner": false
                 }
             },
             "sale_settings": {
@@ -69,6 +75,14 @@
                     "description": true,
                     "image": true,
                     "due_date": false
+                },
+                "item_info": {
+                    "item_name": true,
+                    "item_price": false,
+                    "quantity": true,
+                    "free_quantity": false,
+                    "discount": true,
+                    "tax": true
                 },
                 "taxes_discount_total": {
                     "discount": true,
@@ -94,6 +108,14 @@
                     "description": true,
                     "image": true,
                     "due_date": false
+                },
+                "item_info": {
+                    "item_name": true,
+                    "item_price": false,
+                    "quantity": true,
+                    "free_quantity": false,
+                    "discount": true,
+                    "tax": true
                 },
                 "taxes_discount_total": {
                     "discount": true,
@@ -126,26 +148,30 @@
             },
             "invoice_print_settings": {
                 "printer_settings": {
-                    "print_text_size": "Medium",
-                    "page_size": "A4 (595 x 842)"
+                    "normal_printer": {
+                        "paper_size": "A4",
+                        "text_size": "MEDIUM"
+                    },
+                    "thermal_printer": {
+                        "paper_size": "2 INCH"
+                    }
+                },
+                "print_footer_settings": {
+                    "message_title": "Warranty Void",
+                    "message_body": "Any warranty voided should be returned with in 14 days of purchase date.",
+                    "show_message_title": false,
+                    "show_custom_message": false
                 },
                 "company_info": {
-                    "logo": false,
-                    "name_text_size": "Large",
+                    "logo": true,
                     "mobile": true,
-                    "email": true,
-                    "address": true
+                    "address": true,
+                    "email": true
                 },
-                "print_taxes": {
-                    "sl_no": true,
-                    "product_details": true,
-                    "total_item_quantity": true,
-                    "unit_amount": true,
-                    "total_amount": true,
+                "invoice_item": {
+                    "warranty": true,
                     "discount": true,
-                    "vat": true,
-                    "received_amount": true,
-                    "due_amount": true
+                    "vat": false
                 },
                 "action": {
                     "print": true,
@@ -184,6 +210,6 @@
             }
         },
         "created_at": "2024-01-17T10:17:01.000000Z",
-        "updated_at": "2024-01-31T05:36:00.000000Z"
+        "updated_at": "2024-02-04T06:28:48.000000Z"
     }
 }

@@ -369,15 +369,16 @@ class AddNewProductNewView extends StatelessWidget {
                                         visible: controller.drawerSettings[
                                                 "item_info"]!["sku_code"]! &&
                                             controller.drawerSettings[
-                                                    "item_info"]![
-                                                "barcode_scanning"]!,
+                                                    "scanner_settings"]![
+                                                "barcode_scanner"]!,
                                         child: const Gap(14),
                                       ),
 
                                       // Scan Button
                                       Visibility(
                                         visible: controller.drawerSettings[
-                                            "item_info"]!["barcode_scanning"]!,
+                                                "scanner_settings"]![
+                                            "barcode_scanner"]!,
                                         child: Expanded(
                                           flex: 1,
                                           child: InkResponse(
