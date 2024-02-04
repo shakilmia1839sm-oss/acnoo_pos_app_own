@@ -57,7 +57,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
               ?.map((item) => InvoiceItemPDFModel(
                     itemName: item.product?.name,
                     quantity: item.quantity,
-                    unitPrice: item.salePrice,
+                    unitPrice: item.purchasePrice,
                     subtotalAmount: item.totalPrice,
                     discount: item.discount,
                     serialNo: item.serialNo,

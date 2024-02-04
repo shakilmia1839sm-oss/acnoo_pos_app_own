@@ -5,11 +5,16 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PurchaseListController extends GetxController
     with GetTickerProviderStateMixin {
@@ -98,12 +103,43 @@ class PurchaseListController extends GetxController
   @override
   void onInit() async {
     pagingController.addPageRequestListener(
-          (pageKey) => pagination(pageKey: pageKey),
+      (pageKey) => pagination(pageKey: pageKey),
     );
     getInvoiceSettings();
     super.onInit();
   }
 
+  Future<String?> handleGeneratingInvoice(PurchaseData purchaseData) async {
+    // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
+    // if (!_hasStoragePermission) return null;
+
+    String? _path;
+    await Get.showOverlay(
+      asyncFunction: () async {
+        _path = await InvoicePDFGenerator.generateInvoicePDF(
+          invoiceModel: imh.convertToInvoiceModel(
+            userInfo!,
+            purchaseData: purchaseData,
+          ),
+          settingsModel: InvoicePrintSettingsModel(
+            companyInfo: PrintCompanyInfo(),
+            printerSettings: PrinterSettings(
+              normalPrinter: NormalPrinter(
+                paperSize: "A4",
+                printFooterSettings: PrintFooterSettings(),
+              ),
+              thermalPrinter: ThermalPrinter(paperSize: "2 INCH"),
+            ),
+            invoiceItem: PrintInvoiceItem(),
+            action: PrintAction(),
+          ),
+        );
+      },
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
+  }
 
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
@@ -125,10 +161,10 @@ class PurchaseListController extends GetxController
   };
 
   void getInvoiceSettings() {
-    if(_box.read(_storageKeys.invoiceSettings) != null){
+    if (_box.read(_storageKeys.invoiceSettings) != null) {
       invoiceSettings = settings.InvoicePrintModel.fromJson(
           jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    }else{
+    } else {
       var data = settings.InvoicePrintModel(
           action: settings.Action(
             print: drawerSettings['Action']!['Print']!.value,
@@ -137,22 +173,21 @@ class PurchaseListController extends GetxController
           ),
           printCompanyInfo: settings.PrintCompanyInfo(
             companyName:
-            drawerSettings['Print Company Info']!['Company Name']!.value,
+                drawerSettings['Print Company Info']!['Company Name']!.value,
             mobilenumber:
-            drawerSettings['Print Company Info']!['Mobile number']!.value,
+                drawerSettings['Print Company Info']!['Mobile number']!.value,
             address: drawerSettings['Print Company Info']!['Email']!.value,
             email: drawerSettings['Print Company Info']!['Address']!.value,
           ),
           printTaxes: settings.PrintTaxes(
             totalItemQuantity:
-            drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
             vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
           ));
       print(jsonEncode(data.toJson()));
       var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(settingsData));
+      invoiceSettings =
+          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
     }
-
   }
 }

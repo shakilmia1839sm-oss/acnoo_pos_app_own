@@ -7,7 +7,6 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -137,11 +136,12 @@ class PurchaseListView extends StatelessWidget {
                         await Get.toNamed('/return', arguments: {
                           'returnData': item,
                         })?.then(
-                              (value) => controller.update(),
+                          (value) => controller.update(),
                         );
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text("Discounted purchase can't be returned."),
+                            content:
+                                Text("Discounted purchase can't be returned."),
                             backgroundColor: Colors.red,
                             duration: const Duration(seconds: 3),
                             action: SnackBarAction(
@@ -155,16 +155,21 @@ class PurchaseListView extends StatelessWidget {
                       }
                     },
                     onShareTap: () async {
-                      var paths = await generatePurchaseDocument(
-                        saleInvoice: item,
-                        userInfo: controller.userInfo!,
-                        settings: controller.invoiceSettings,
-                      );
-                      final result = await Share.shareXFiles([XFile(paths)],
-                          text: 'Invoice');
+                      final String? _path =
+                          await controller.handleGeneratingInvoice(item);
 
-                      if (result.status == ShareResultStatus.success) {
-                        print('Thank you for sharing the invoice!');
+                      if (_path != null) {
+                        final result = await Share.shareXFiles([XFile(_path)],
+                            text: 'Invoice');
+
+                        if (result.status == ShareResultStatus.success) {
+                          print('Thank you for sharing the invoice!');
+                        }
+                      } else {
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Something went wrong, please try again',
+                        );
                       }
                     },
                     onEdit: () async => await Get.toNamed(
