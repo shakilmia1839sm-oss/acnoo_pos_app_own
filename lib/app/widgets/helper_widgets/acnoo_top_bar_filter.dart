@@ -38,7 +38,7 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
     var _selectedRange = await showDateRangePicker(
       context: context,
       firstDate: DateTime(2021),
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
       builder: (BuildContext context, Widget? child) => Theme(
         data: ThemeData.light().copyWith(
           appBarTheme: AppBarTheme(color: AcnooAppColors.kPrimary),
@@ -188,24 +188,26 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
           ).marginSymmetric(vertical: 10, horizontal: 6),
 
           // Frequency filter
-          DropdownButton2(
-            underline: SizedBox(),
-            style: AcnooDropdownStyle.textStyle.copyWith(
-              fontSize: 14,
-              color: AcnooAppColors.kParagraphColor,
+          Flexible(
+            child: DropdownButton2(
+              underline: SizedBox(),
+              style: AcnooDropdownStyle.textStyle.copyWith(
+                fontSize: 14,
+                color: AcnooAppColors.kParagraphColor,
+              ),
+              iconStyleData: IconStyleData(
+                icon: Icon(UniconsLine.angle_down),
+                iconEnabledColor: AcnooAppColors.kPrimary,
+              ),
+              value: _selectedFilter,
+              items: _filters
+                  .map((filter) => DropdownMenuItem(
+                        child: Text(filter),
+                        value: filter,
+                      ))
+                  .toList(),
+              onChanged: selectFilter,
             ),
-            iconStyleData: IconStyleData(
-              icon: Icon(UniconsLine.angle_down),
-              iconEnabledColor: AcnooAppColors.kPrimary,
-            ),
-            value: _selectedFilter,
-            items: _filters
-                .map((filter) => DropdownMenuItem(
-                      child: Text(filter),
-                      value: filter,
-                    ))
-                .toList(),
-            onChanged: selectFilter,
           ),
         ],
       ),
