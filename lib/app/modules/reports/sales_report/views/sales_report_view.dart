@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
+import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/generate_excel_report.dart';
 import '../../../../widgets/generate_pdf.dart';
@@ -16,7 +18,7 @@ import '../../../quick_access/parties/party_details/widgets/transaction_info.dar
 import '../controllers/sales_report_controller.dart';
 
 class SalesReportView extends StatelessWidget {
-  const SalesReportView({Key? key}) : super(key: key);
+  const SalesReportView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -281,6 +283,27 @@ class SalesReportView extends StatelessWidget {
                   ],
                 ),
               ), */
+              Obx(
+                () => Row(
+                  children: [
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.totalSaleAmount.value,
+                        title: 'Sale Amount',
+                        bgColor: Color(0xffD7FFEE),
+                      ),
+                    ),
+                    const Gap(10),
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.totalSaleDue.value,
+                        title: 'Due Amount',
+                        bgColor: Color(0xffFFD9D9),
+                      ),
+                    ),
+                  ],
+                ).marginOnly(left: 20, right: 20, top: 14),
+              ),
 
               //Search Field
               Padding(

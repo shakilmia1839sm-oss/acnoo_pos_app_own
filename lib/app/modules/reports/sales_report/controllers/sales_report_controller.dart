@@ -38,7 +38,12 @@ class SalesReportController extends GetxController {
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
 
+  RxNum totalSaleAmount = RxNum(0);
+  RxNum totalSaleDue = RxNum(0);
   Future<List<SaleData>> getSalesList(int pageKey) async {
+    totalSaleAmount(0);
+    totalSaleDue(0);
+
     try {
       final result = await salesRepo.searchSalesList(
         nextPage: pageKey.toString(),
@@ -52,6 +57,9 @@ class SalesReportController extends GetxController {
         var _data = result['data'] as SalesListModel;
         _isLastPage =
             _data.data?.sale?.currentPage == _data.data?.sale?.lastPage;
+
+        totalSaleAmount(_data.data?.saleFilterTotal?.first.saleTotal);
+        totalSaleDue(_data.data?.saleFilterTotal?.first.saleDue);
         salesList.addAll(_data.data?.sale?.data ?? []);
         salesList.refresh();
         return _data.data?.sale?.data ?? [];
@@ -82,7 +90,10 @@ class SalesReportController extends GetxController {
         salesList[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
       ]);
     }
-    var data = await generateSalesReportPdf(salesReport: salesReport,fromDate: fromDate ?? DateTime.now().toString().substring(0,10),toDate: toDate ?? DateTime.now().toString().substring(0,10));
+    var data = await generateSalesReportPdf(
+        salesReport: salesReport,
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
     await Share.shareXFiles([XFile(data)], text: 'Sales Report');
   }
 
@@ -114,7 +125,6 @@ class SalesReportController extends GetxController {
     super.onInit();
   }
 
-
   //Drawer Settings
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Print Company Info': {
@@ -135,10 +145,10 @@ class SalesReportController extends GetxController {
   };
 
   void getInvoiceSettings() {
-    if(_box.read(_storageKeys.invoiceSettings) != null){
+    if (_box.read(_storageKeys.invoiceSettings) != null) {
       invoiceSettings = settings.InvoicePrintModel.fromJson(
           jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    }else{
+    } else {
       var data = settings.InvoicePrintModel(
           action: settings.Action(
             print: drawerSettings['Action']!['Print']!.value,
@@ -147,22 +157,21 @@ class SalesReportController extends GetxController {
           ),
           printCompanyInfo: settings.PrintCompanyInfo(
             companyName:
-            drawerSettings['Print Company Info']!['Company Name']!.value,
+                drawerSettings['Print Company Info']!['Company Name']!.value,
             mobilenumber:
-            drawerSettings['Print Company Info']!['Mobile number']!.value,
+                drawerSettings['Print Company Info']!['Mobile number']!.value,
             address: drawerSettings['Print Company Info']!['Email']!.value,
             email: drawerSettings['Print Company Info']!['Address']!.value,
           ),
           printTaxes: settings.PrintTaxes(
             totalItemQuantity:
-            drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
             vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
           ));
       print(jsonEncode(data.toJson()));
       var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(settingsData));
+      invoiceSettings =
+          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
     }
-
   }
 }
