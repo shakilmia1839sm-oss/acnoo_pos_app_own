@@ -14,7 +14,7 @@ import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_parties_controller.dart';
 
 class AddPartiesView extends StatelessWidget {
-  const AddPartiesView({Key? key}) : super(key: key);
+  const AddPartiesView({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -498,24 +498,34 @@ class AddPartiesController extends GetxController
         opacityColor: AcnooAppColors.k02,
       );
 
-  void _updateDependency() {
-    PartyDetailsController? _partyDetailsController;
-    PartiesListController? _partiesListController;
-    if (Get.isRegistered<PartyDetailsController>() &&
-        Get.isRegistered<PartiesListController>()) {
+  //-------Update Dependency--------//
+  PartyDetailsController? _partyDetailsController;
+  PartiesListController? _partiesListController;
+  void _findDepency() {
+    if (Get.isRegistered<PartyDetailsController>()) {
       _partyDetailsController = Get.find<PartyDetailsController>();
+    } else {
+      _partyDetailsController =
+          Get.put<PartyDetailsController>(PartyDetailsController());
+    }
+    if (Get.isRegistered<PartiesListController>()) {
       _partiesListController = Get.find<PartiesListController>();
     } else {
-      _partyDetailsController = Get.put(PartyDetailsController());
-      _partiesListController = Get.put(PartiesListController());
+      _partiesListController =
+          Get.put<PartiesListController>(PartiesListController());
     }
-
-    if (_partiesListController == null || _partyDetailsController == null) {
-      return;
-    }
-
-    _partiesListController.getParties();
   }
+
+  void _updateDependency() {
+    _findDepency();
+    if (_partyDetailsController != null) {
+      // TODO: Add Party Update
+    }
+    if (_partiesListController != null) {
+      _partiesListController!.getParties();
+    }
+  }
+  //-------Update Dependency--------//
 
   @override
   void onInit() {
