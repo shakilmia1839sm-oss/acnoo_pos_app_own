@@ -36,7 +36,13 @@ class PurchaseReportController extends GetxController {
   final PagingController<int, PurchaseData> pagingController =
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
+
+  num totalPurchaseAmount = 0;
+  num totalPurchaseDue = 0;
   Future<List<PurchaseData>> getPurchasesList(int pageKey) async {
+    totalPurchaseAmount = 0;
+    totalPurchaseDue = 0;
+
     try {
       final result = await purchaseRepo.searchPurchaseList(
         nextPage: pageKey.toString(),
@@ -51,6 +57,10 @@ class PurchaseReportController extends GetxController {
 
         _isLastPage =
             _data.data?.purchase?.lastPage == _data.data?.purchase?.currentPage;
+        totalPurchaseAmount =
+            _data.data?.purchaseFilterTotal?.first.purchaseTotal ?? 0;
+        totalPurchaseDue =
+            _data.data?.purchaseFilterTotal?.first.purchaseDue ?? 0;
         purchaseLists.addAll(_data.data?.purchase?.data ?? []);
         purchaseLists.refresh();
         return _data.data?.purchase?.data ?? [];
@@ -61,7 +71,6 @@ class PurchaseReportController extends GetxController {
 
     return [];
   }
-
 
   getPdfPurchaseReport() async {
     List<List<String>> purchaseReport = [
@@ -82,10 +91,12 @@ class PurchaseReportController extends GetxController {
         purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
       ]);
     }
-    var data = await generatePurchaseReportPdf(purchaseReport: purchaseReport,fromDate: fromDate ?? DateTime.now().toString().substring(0,10),toDate: toDate ?? DateTime.now().toString().substring(0,10));
+    var data = await generatePurchaseReportPdf(
+        purchaseReport: purchaseReport,
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
     await Share.shareXFiles([XFile(data)], text: 'Purchase Report');
   }
-
 
   Future<void> pagination({required int pageKey}) async {
     try {
@@ -100,6 +111,7 @@ class PurchaseReportController extends GetxController {
     } catch (error) {
       pagingController.error = error;
     }
+    update();
   }
   //------------Purchases List Pagination Properties------------//
 
@@ -134,10 +146,10 @@ class PurchaseReportController extends GetxController {
   };
 
   void getInvoiceSettings() {
-    if(_box.read(_storageKeys.invoiceSettings) != null){
+    if (_box.read(_storageKeys.invoiceSettings) != null) {
       invoiceSettings = settings.InvoicePrintModel.fromJson(
           jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    }else{
+    } else {
       var data = settings.InvoicePrintModel(
           action: settings.Action(
             print: drawerSettings['Action']!['Print']!.value,
@@ -146,22 +158,21 @@ class PurchaseReportController extends GetxController {
           ),
           printCompanyInfo: settings.PrintCompanyInfo(
             companyName:
-            drawerSettings['Print Company Info']!['Company Name']!.value,
+                drawerSettings['Print Company Info']!['Company Name']!.value,
             mobilenumber:
-            drawerSettings['Print Company Info']!['Mobile number']!.value,
+                drawerSettings['Print Company Info']!['Mobile number']!.value,
             address: drawerSettings['Print Company Info']!['Email']!.value,
             email: drawerSettings['Print Company Info']!['Address']!.value,
           ),
           printTaxes: settings.PrintTaxes(
             totalItemQuantity:
-            drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
+                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
             vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
           ));
       print(jsonEncode(data.toJson()));
       var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(settingsData));
+      invoiceSettings =
+          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
     }
-
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
@@ -12,11 +13,12 @@ import '../../../../widgets/generate_pdf.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
+import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/purchase_report_controller.dart';
 
 class PurchaseReportView extends StatelessWidget {
-  const PurchaseReportView({Key? key}) : super(key: key);
+  const PurchaseReportView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,6 @@ class PurchaseReportView extends StatelessWidget {
                     InkWell(
                       onTap: () async {
                         print(controller.purchaseRepo.purchaseLists.length);
-                        // TODO: [@devprinxe] fix this for purchase report
                         var data = await GenerateExcelReport()
                             .generatePurchaseReport(controller.purchaseLists);
                         await Share.shareXFiles([XFile(data)],
@@ -111,6 +112,26 @@ class PurchaseReportView extends StatelessWidget {
                     controller.pagingController.refresh();
                   },
                 ),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.totalPurchaseAmount,
+                        title: 'Sale Amount',
+                        bgColor: Color(0xffD7FFEE),
+                      ),
+                    ),
+                    const Gap(10),
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.totalPurchaseDue,
+                        title: 'Due Amount',
+                        bgColor: Color(0xffFFD9D9),
+                      ),
+                    ),
+                  ],
+                ).marginOnly(left: 20, right: 20, top: 14),
 
                 //Search Field
                 Padding(
