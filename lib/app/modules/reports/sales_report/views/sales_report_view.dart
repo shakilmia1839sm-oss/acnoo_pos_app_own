@@ -283,27 +283,25 @@ class SalesReportView extends StatelessWidget {
                   ],
                 ),
               ), */
-              Obx(
-                () => Row(
-                  children: [
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: controller.totalSaleAmount.value,
-                        title: 'Sale Amount',
-                        bgColor: Color(0xffD7FFEE),
-                      ),
+              Row(
+                children: [
+                  Expanded(
+                    child: OverviewContainer(
+                      amount: controller.totalSaleAmount,
+                      title: 'Sale Amount',
+                      bgColor: Color(0xffD7FFEE),
                     ),
-                    const Gap(10),
-                    Expanded(
-                      child: OverviewContainer(
-                        amount: controller.totalSaleDue.value,
-                        title: 'Due Amount',
-                        bgColor: Color(0xffFFD9D9),
-                      ),
+                  ),
+                  const Gap(10),
+                  Expanded(
+                    child: OverviewContainer(
+                      amount: controller.totalSaleDue,
+                      title: 'Due Amount',
+                      bgColor: Color(0xffFFD9D9),
                     ),
-                  ],
-                ).marginOnly(left: 20, right: 20, top: 14),
-              ),
+                  ),
+                ],
+              ).marginOnly(left: 20, right: 20, top: 14),
 
               //Search Field
               Padding(

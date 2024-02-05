@@ -38,11 +38,11 @@ class SalesReportController extends GetxController {
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
 
-  RxNum totalSaleAmount = RxNum(0);
-  RxNum totalSaleDue = RxNum(0);
+  num totalSaleAmount = 0;
+  num totalSaleDue = 0;
   Future<List<SaleData>> getSalesList(int pageKey) async {
-    totalSaleAmount(0);
-    totalSaleDue(0);
+    totalSaleAmount = 0;
+    totalSaleDue = 0;
 
     try {
       final result = await salesRepo.searchSalesList(
@@ -58,8 +58,8 @@ class SalesReportController extends GetxController {
         _isLastPage =
             _data.data?.sale?.currentPage == _data.data?.sale?.lastPage;
 
-        totalSaleAmount(_data.data?.saleFilterTotal?.first.saleTotal);
-        totalSaleDue(_data.data?.saleFilterTotal?.first.saleDue);
+        totalSaleAmount = _data.data?.saleFilterTotal?.first.saleTotal ?? 0;
+        totalSaleDue = _data.data?.saleFilterTotal?.first.saleDue ?? 0;
         salesList.addAll(_data.data?.sale?.data ?? []);
         salesList.refresh();
         return _data.data?.sale?.data ?? [];
@@ -110,6 +110,7 @@ class SalesReportController extends GetxController {
     } catch (error) {
       pagingController.error = error;
     }
+    update();
   }
 
   //------------Sales List Pagination Properties------------//
