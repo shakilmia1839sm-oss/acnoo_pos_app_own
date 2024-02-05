@@ -1,6 +1,7 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -108,107 +109,138 @@ class PartyDetailsView extends StatelessWidget {
                         ),
                       ),
                       RSizedBox(height: 12 * 2),
+
                       //CTA Button
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          //Phone
-                          InkWell(
-                            onTap: () =>
-                                controller.handleCall(controller.party.phone),
-                            child: Container(
-                              height: 78.h,
-                              width: 110.w,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.rectangle,
-                                borderRadius: BorderRadius.circular(5),
-                                color: AcnooAppColors.kbg,
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    FeatherIcons.phone,
-                                    size: 36.sp,
+                      SizedBox(
+                        height:
+                            MediaQuery.of(context).size.height * (0.078 * 1.35),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            //Phone
+                            Expanded(
+                              child: InkWell(
+                                onTap: () => controller
+                                    .handleCall(controller.party.phone),
+                                child: AspectRatio(
+                                  aspectRatio: 110 / 78,
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.rectangle,
+                                      borderRadius: BorderRadius.circular(5),
+                                      color: AcnooAppColors.kbg,
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Flexible(
+                                          child: Icon(
+                                            FeatherIcons.phone,
+                                            size: 36.sp,
+                                          ),
+                                        ),
+                                        Gap(6),
+                                        Flexible(
+                                          child: Text(
+                                            'Call',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                                    fontSize: 14.sp,
+                                                    color: AcnooAppColors.k02),
+                                          ),
+                                        )
+                                      ],
+                                    ),
                                   ),
-                                  RSizedBox(height: 6),
-                                  Text(
-                                    'Call',
-                                    style: AcnooTextStyle.kSubtitleText
-                                        .copyWith(
-                                            fontSize: 14.sp,
-                                            color: AcnooAppColors.k02),
-                                  )
-                                ],
+                                ),
                               ),
                             ),
-                          ),
+                            const Gap(10),
 
-                          //Message
-                          InkWell(
-                            onTap: () =>
-                                controller.handleSMS(controller.party.phone),
-                            child: Container(
-                              height: 78.h,
-                              width: 110.w,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.rectangle,
-                                  borderRadius: BorderRadius.circular(5),
-                                  color: AcnooAppColors.kbg),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    MdiIcons.messageTextOutline,
-                                    size: 36.sp,
+                            //Message
+                            Expanded(
+                              child: InkWell(
+                                onTap: () => controller
+                                    .handleSMS(controller.party.phone),
+                                child: AspectRatio(
+                                  aspectRatio: 110 / 78,
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.rectangle,
+                                        borderRadius: BorderRadius.circular(5),
+                                        color: AcnooAppColors.kbg),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Flexible(
+                                          child: Icon(
+                                            MdiIcons.messageTextOutline,
+                                            size: 36.sp,
+                                          ),
+                                        ),
+                                        const Gap(6),
+                                        Flexible(
+                                          child: Text(
+                                            'Message',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                                    fontSize: 14.sp,
+                                                    color: AcnooAppColors.k02),
+                                          ),
+                                        )
+                                      ],
+                                    ),
                                   ),
-                                  RSizedBox(height: 6),
-                                  Text(
-                                    'Message',
-                                    style: AcnooTextStyle.kSubtitleText
-                                        .copyWith(
-                                            fontSize: 14.sp,
-                                            color: AcnooAppColors.k02),
-                                  )
-                                ],
+                                ),
                               ),
                             ),
-                          ),
+                            const Gap(10),
 
-                          //Email
-                          InkWell(
-                            onTap: () =>
-                                controller.handleEmail(controller.party.email),
-                            child: Container(
-                              height: 78.h,
-                              width: 110.w,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.rectangle,
-                                  borderRadius: BorderRadius.circular(5),
-                                  color: AcnooAppColors.kbg),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.email_outlined,
-                                    size: 36.sp,
+                            Expanded(
+                              child: //Email
+                                  InkWell(
+                                onTap: () => controller
+                                    .handleEmail(controller.party.email),
+                                child: AspectRatio(
+                                  aspectRatio: 110 / 78,
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.rectangle,
+                                        borderRadius: BorderRadius.circular(5),
+                                        color: AcnooAppColors.kbg),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Flexible(
+                                          child: Icon(
+                                            Icons.email_outlined,
+                                            size: 36.sp,
+                                          ),
+                                        ),
+                                        const Gap(6),
+                                        Flexible(
+                                          child: Text(
+                                            'Email',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                                    fontSize: 14.sp,
+                                                    color: AcnooAppColors.k02),
+                                          ),
+                                        )
+                                      ],
+                                    ),
                                   ),
-                                  RSizedBox(height: 6),
-                                  Text(
-                                    'Email',
-                                    style: AcnooTextStyle.kSubtitleText
-                                        .copyWith(
-                                            fontSize: 14.sp,
-                                            color: AcnooAppColors.k02),
-                                  )
-                                ],
+                                ),
                               ),
-                            ),
-                          ),
-                        ],
+                            )
+                          ],
+                        ),
                       ),
                       RSizedBox(height: 12 * 2),
 
