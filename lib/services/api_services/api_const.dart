@@ -59,4 +59,5 @@ class AcnooAppApi {
 
   //Income-Expense
   final String incomeList = "/income";
+  final String expenseList = "/expense";
 }

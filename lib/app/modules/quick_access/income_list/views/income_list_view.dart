@@ -11,6 +11,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/income_list_controller.dart';
 
 class IncomeListView extends GetView<IncomeListController> {
@@ -70,8 +71,10 @@ class IncomeListView extends GetView<IncomeListController> {
                       ),
                     )
                     .toList(),
-                onChanged: (value) =>
-                    controller.selectedFilterFrequency.value = value!,
+                onChanged: (value) {
+                  controller.selectedFilterFrequency.value = value!;
+                  controller.initOverviewData(value,"");
+                },
               ),
             )
           ],
@@ -131,6 +134,9 @@ class IncomeListView extends GetView<IncomeListController> {
               Padding(
                 padding: REdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
+                  onChanged: (val){
+                    controller.initOverviewData(controller.selectedFilterFrequency.value, val);
+                  },
                   decoration: AcnooInputDecoration.kSearchTextField.copyWith(
                     prefixIcon: Icon(UniconsLine.search),
                     hintText: 'Search here...',
@@ -144,11 +150,11 @@ class IncomeListView extends GetView<IncomeListController> {
             children: [
               Column(
                 children: [
-                  (controller.incomeListModel?.data?.income?.length ?? 0) == 0 ? Center(
+                  (controller.incomeListModel?.data?.income?.data?.length ?? 0) == 0 ? Center(
                     child: Text('No data found'),
                   ): Expanded(
                     child: ListView.builder(
-                      itemCount: controller.incomeListModel?.data?.income?.length ?? 0,
+                      itemCount: controller.incomeListModel?.data?.income?.data?.length ?? 0,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(
                             top: index == 0 ? 16 : 0, bottom: 16),
@@ -166,12 +172,12 @@ class IncomeListView extends GetView<IncomeListController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  controller.incomeListModel?.data?.income?[index].sector ?? '',
+                                  controller.incomeListModel?.data?.income?.data?[index].sector ?? '',
                                   style: AcnooTextStyle.kSubtitleText
                                       .copyWith(fontSize: 16.spMax),
                                 ),
                                 Text(
-                                  '\$${controller.incomeListModel?.data?.income?[index].amount?.toStringAsFixed(2) ?? 0.00}',
+                                  '\$${controller.incomeListModel?.data?.income?.data?[index].amount?.toStringAsFixed(2) ?? 0.00}',
                                   style: AcnooTextStyle.kSubtitleText
                                       .copyWith(fontSize: 16.spMax),
                                 ),
@@ -181,14 +187,14 @@ class IncomeListView extends GetView<IncomeListController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  controller.incomeListModel?.data?.income?[index].incomeExpenseCategory?.name ?? '',
+                                  controller.incomeListModel?.data?.income?.data?[index].incomeExpenseCategory?.name ?? '',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 12.spMax,
                                     color: AcnooAppColors.kParagraphColor,
                                   ),
                                 ),
                                 Text(
-                                  DateFormat('dd MMM yyyy').format(DateTime.parse(controller.incomeListModel?.data?.income?[index].createdAt ?? '')),
+                                  DateFormat('dd MMM yyyy').format(DateTime.parse(controller.incomeListModel?.data?.income?.data?[index].createdAt ?? '')),
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 12.spMax,
                                     color: AcnooAppColors.kParagraphColor,
@@ -219,7 +225,13 @@ class IncomeListView extends GetView<IncomeListController> {
                                   onTap: () => Future.delayed(
                                     Duration.zero,
                                     () => Get.dialog(
-                                      IncomeInfoDialog(),
+                                      IncomeInfoDialog(
+                                        title: controller.incomeListModel?.data?.income?.data?[index].sector ?? 'N/A',
+                                        amount: (controller.incomeListModel?.data?.income?.data?[index].amount?.toStringAsFixed(2) ?? 0.00).toString(),
+                                        category: controller.incomeListModel?.data?.income?.data?[index].incomeExpenseCategory?.name ?? 'N/A',
+                                        createdAt:  DateFormat('dd MMM yyyy').format(DateTime.parse(controller.incomeListModel?.data?.income?.data?[index].createdAt ?? '')),
+                                        note: controller.incomeListModel?.data?.income?.data?[index].note ?? 'N/A',
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -263,7 +275,23 @@ class IncomeListView extends GetView<IncomeListController> {
                                         onCancel: () => Get.close(1),
 
                                         //TODO: Fix yes based on api action
-                                        onYes: () => Get.close(1),
+                                        onYes: () async {
+
+                                          Get.showOverlay(
+                                            asyncFunction: () async {
+                                              try{
+                                                Get.close(1);
+                                                await controller.incomeRepo.deleteIncome(controller.incomeListModel?.data?.income?.data?[index].id?.toString() ?? "0");
+                                                await controller.initOverviewData(controller.selectedFilterFrequency.value, "");
+                                                controller.update();
+                                              } catch(e){
+                                                controller.update();
+                                              }
+                                            },
+                                            loadingWidget: AcnooLoadingWidget(),
+                                          );
+
+                                        },
                                       ),
                                     ),
                                   ),
@@ -373,7 +401,8 @@ class AllIncomeTab extends StatelessWidget {
                         onTap: () => Future.delayed(
                           Duration.zero,
                           () => Get.dialog(
-                            IncomeInfoDialog(),
+                            Container()
+                            // IncomeInfoDialog(),
                           ),
                         ),
                       ),
@@ -443,7 +472,12 @@ class AllIncomeTab extends StatelessWidget {
 }
 
 class IncomeInfoDialog extends StatelessWidget {
-  const IncomeInfoDialog({super.key});
+  IncomeInfoDialog({super.key, required this.title, required this.category, required this.amount, required this.createdAt, required this.note});
+  String title = "";
+  String category = "";
+  String amount = "";
+  String createdAt = "";
+  String note = "";
 
   @override
   Widget build(BuildContext context) {
@@ -465,7 +499,7 @@ class IncomeInfoDialog extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Shoe Sales',
+                    title,
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 16.spMax,
                       fontWeight: FontWeight.w500,
@@ -489,7 +523,7 @@ class IncomeInfoDialog extends StatelessWidget {
             RSizedBox.vertical(10),
             AcnooInfoRow(
               title: 'Category',
-              value: 'Man Shoes',
+              value: category,
               titleTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 16.spMax,
                 fontWeight: FontWeight.w500,
@@ -503,7 +537,7 @@ class IncomeInfoDialog extends StatelessWidget {
             ),
             AcnooInfoRow(
               title: 'Amount',
-              value: '\$20,000',
+              value: '\$$amount',
               titleTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 16.spMax,
                 fontWeight: FontWeight.w500,
@@ -517,7 +551,7 @@ class IncomeInfoDialog extends StatelessWidget {
             ),
             AcnooInfoRow(
               title: 'Date',
-              value: '25 July 2023',
+              value: createdAt,
               titleTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 16.spMax,
                 fontWeight: FontWeight.w500,
@@ -531,7 +565,7 @@ class IncomeInfoDialog extends StatelessWidget {
             ),
             AcnooInfoRow(
               title: 'Note',
-              value: 'N/A',
+              value: note,
               titleTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 16.spMax,
                 fontWeight: FontWeight.w500,

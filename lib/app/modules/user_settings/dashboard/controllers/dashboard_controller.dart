@@ -5,6 +5,7 @@ import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_ov
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
 import 'package:get/get.dart';
 
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/business/dashboard_overview/item_overview_model.dart';
 
 class DashboardController extends GetxController {
@@ -37,20 +38,7 @@ class DashboardController extends GetxController {
   LossProfitOverviewModel lossProfitOverviewModel = LossProfitOverviewModel();
   IncomeExpenseOverviewModel incomeExpenseOverviewModel = IncomeExpenseOverviewModel();
 
-  DateTime getFromAndToDate(String filter){
-    switch(filter){
-      case "Daily":
-        return DateTime.now();
-      case "Weekly":
-        return DateTime.now().subtract(Duration(days: 7));
-      case "Monthly":
-        return DateTime.now().subtract(Duration(days: 30));
-      case "Yearly":
-        return DateTime.now().subtract(Duration(days: 365));
-      default:
-        return DateTime.now();
-    }
-  }
+
 
   Future<void> initOverviewData() async {
     await overviewRepo.getItemOverview().then((itemData) {

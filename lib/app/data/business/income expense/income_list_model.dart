@@ -2,7 +2,7 @@ class IncomeListModel {
   IncomeListModel({
       bool? success, 
       Message? message, 
-      Data? data,}){
+      Datas? data,}){
     _success = success;
     _message = message;
     _data = data;
@@ -11,15 +11,15 @@ class IncomeListModel {
   IncomeListModel.fromJson(dynamic json) {
     _success = json['success'];
     _message = json['message'] != null ? Message.fromJson(json['message']) : null;
-    _data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    _data = json['data'] != null ? Datas.fromJson(json['data']) : null;
   }
   bool? _success;
   Message? _message;
-  Data? _data;
+  Datas? _data;
 
   bool? get success => _success;
   Message? get message => _message;
-  Data? get data => _data;
+  Datas? get data => _data;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -35,35 +35,30 @@ class IncomeListModel {
 
 }
 
-class Data {
-  Data({
-      List<Income>? income, 
-      num? totalincome,}){
-    _income = income;
+class Datas {
+  Datas({
+      num? totalincome, 
+      Income? income,}){
     _totalincome = totalincome;
+    _income = income;
 }
 
-  Data.fromJson(dynamic json) {
-    if (json['income'] != null) {
-      _income = [];
-      json['income'].forEach((v) {
-        _income?.add(Income.fromJson(v));
-      });
-    }
+  Datas.fromJson(dynamic json) {
     _totalincome = json['total-income'];
+    _income = json['income'] != null ? Income.fromJson(json['income']) : null;
   }
-  List<Income>? _income;
   num? _totalincome;
+  Income? _income;
 
-  List<Income>? get income => _income;
   num? get totalincome => _totalincome;
+  Income? get income => _income;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    if (_income != null) {
-      map['income'] = _income?.map((v) => v.toJson()).toList();
-    }
     map['total-income'] = _totalincome;
+    if (_income != null) {
+      map['income'] = _income?.toJson();
+    }
     return map;
   }
 
@@ -71,6 +66,146 @@ class Data {
 
 class Income {
   Income({
+      num? currentPage, 
+      List<Data>? data, 
+      String? firstPageUrl, 
+      num? from, 
+      num? lastPage, 
+      String? lastPageUrl, 
+      List<Links>? links, 
+      dynamic nextPageUrl, 
+      String? path, 
+      num? perPage, 
+      dynamic prevPageUrl, 
+      num? to, 
+      num? total,}){
+    _currentPage = currentPage;
+    _data = data;
+    _firstPageUrl = firstPageUrl;
+    _from = from;
+    _lastPage = lastPage;
+    _lastPageUrl = lastPageUrl;
+    _links = links;
+    _nextPageUrl = nextPageUrl;
+    _path = path;
+    _perPage = perPage;
+    _prevPageUrl = prevPageUrl;
+    _to = to;
+    _total = total;
+}
+
+  Income.fromJson(dynamic json) {
+    _currentPage = json['current_page'];
+    if (json['data'] != null) {
+      _data = [];
+      json['data'].forEach((v) {
+        _data?.add(Data.fromJson(v));
+      });
+    }
+    _firstPageUrl = json['first_page_url'];
+    _from = json['from'];
+    _lastPage = json['last_page'];
+    _lastPageUrl = json['last_page_url'];
+    if (json['links'] != null) {
+      _links = [];
+      json['links'].forEach((v) {
+        _links?.add(Links.fromJson(v));
+      });
+    }
+    _nextPageUrl = json['next_page_url'];
+    _path = json['path'];
+    _perPage = json['per_page'];
+    _prevPageUrl = json['prev_page_url'];
+    _to = json['to'];
+    _total = json['total'];
+  }
+  num? _currentPage;
+  List<Data>? _data;
+  String? _firstPageUrl;
+  num? _from;
+  num? _lastPage;
+  String? _lastPageUrl;
+  List<Links>? _links;
+  dynamic _nextPageUrl;
+  String? _path;
+  num? _perPage;
+  dynamic _prevPageUrl;
+  num? _to;
+  num? _total;
+
+  num? get currentPage => _currentPage;
+  List<Data>? get data => _data;
+  String? get firstPageUrl => _firstPageUrl;
+  num? get from => _from;
+  num? get lastPage => _lastPage;
+  String? get lastPageUrl => _lastPageUrl;
+  List<Links>? get links => _links;
+  dynamic get nextPageUrl => _nextPageUrl;
+  String? get path => _path;
+  num? get perPage => _perPage;
+  dynamic get prevPageUrl => _prevPageUrl;
+  num? get to => _to;
+  num? get total => _total;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['current_page'] = _currentPage;
+    if (_data != null) {
+      map['data'] = _data?.map((v) => v.toJson()).toList();
+    }
+    map['first_page_url'] = _firstPageUrl;
+    map['from'] = _from;
+    map['last_page'] = _lastPage;
+    map['last_page_url'] = _lastPageUrl;
+    if (_links != null) {
+      map['links'] = _links?.map((v) => v.toJson()).toList();
+    }
+    map['next_page_url'] = _nextPageUrl;
+    map['path'] = _path;
+    map['per_page'] = _perPage;
+    map['prev_page_url'] = _prevPageUrl;
+    map['to'] = _to;
+    map['total'] = _total;
+    return map;
+  }
+
+}
+
+class Links {
+  Links({
+      dynamic url, 
+      String? label, 
+      bool? active,}){
+    _url = url;
+    _label = label;
+    _active = active;
+}
+
+  Links.fromJson(dynamic json) {
+    _url = json['url'];
+    _label = json['label'];
+    _active = json['active'];
+  }
+  dynamic _url;
+  String? _label;
+  bool? _active;
+
+  dynamic get url => _url;
+  String? get label => _label;
+  bool? get active => _active;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['url'] = _url;
+    map['label'] = _label;
+    map['active'] = _active;
+    return map;
+  }
+
+}
+
+class Data {
+  Data({
       num? id, 
       num? businessId, 
       num? incomeExpenseCategoryId, 
@@ -99,7 +234,7 @@ class Income {
     _incomeExpenseCategory = incomeExpenseCategory;
 }
 
-  Income.fromJson(dynamic json) {
+  Data.fromJson(dynamic json) {
     _id = json['id'];
     _businessId = json['business_id'];
     _incomeExpenseCategoryId = json['income_expense_category_id'];

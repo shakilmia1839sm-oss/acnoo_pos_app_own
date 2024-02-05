@@ -2,6 +2,7 @@ import 'package:electronics_pos/app/data/business/dashboard_overview/income_expe
 import 'package:electronics_pos/app/data/business/dashboard_overview/loss_profit_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
+import 'package:electronics_pos/app/data/business/income%20expense/expense_list_model.dart';
 import 'package:electronics_pos/app/data/business/income%20expense/income_list_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_storage/get_storage.dart';
@@ -60,11 +61,13 @@ class IncomeRepository {
     ));
   //----------Http Client---------//
 
-  Future<IncomeListModel?> getIncomeList() async {
+  Future<IncomeListModel?> getIncomeList(DateTime from, String? query) async {
     try {
       String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
       dio.Response _response = await _dioClient.get(
-        apiConf.incomeList,
+        apiConf.incomeList+ "?from_date=$fromDate&to_date=$toDate&search=${query ?? ""}&per_page=1000",
         options: dio.Options(
           headers: _getHeaders(token: token),
         ),
@@ -72,6 +75,58 @@ class IncomeRepository {
       IncomeListModel? _incomeList =
       IncomeListModel.fromJson(_response.data);
       return _incomeList;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<bool?> deleteIncome(String id) async {
+    try {
+      String token = await _getJWT();
+      dio.Response _response = await _dioClient.delete(
+        apiConf.incomeList+ "/$id",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      return true;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<ExpenseListModel?> getExpenseList(DateTime from, String? query) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.expenseList+ "?from_date=$fromDate&to_date=$toDate&search=${query ?? ""}&per_page=1000",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      ExpenseListModel? _expenseList =
+      ExpenseListModel.fromJson(_response.data);
+      return _expenseList;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<bool?> deleteExpense(String id) async {
+    try {
+      String token = await _getJWT();
+      dio.Response _response = await _dioClient.delete(
+        apiConf.expenseList+ "/$id",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      return true;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
     }

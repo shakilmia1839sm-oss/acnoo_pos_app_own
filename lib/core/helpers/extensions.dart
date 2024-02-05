@@ -17,6 +17,21 @@ extension AcnooStringExtension on String {
   String get toTitleCase => _toTitleCase();
 }
 
+DateTime getFromAndToDate(String filter){
+  switch(filter){
+    case "Daily":
+      return DateTime.now();
+    case "Weekly":
+      return DateTime.now().subtract(Duration(days: 7));
+    case "Monthly":
+      return DateTime.now().subtract(Duration(days: 30));
+    case "Yearly":
+      return DateTime.now().subtract(Duration(days: 365));
+    default:
+      return DateTime.now();
+  }
+}
+
 extension AddCommaSeparator on num {
   String get addCommaSeparator => this.toStringAsFixed(2).replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
