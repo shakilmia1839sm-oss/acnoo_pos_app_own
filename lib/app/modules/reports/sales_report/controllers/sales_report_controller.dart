@@ -72,26 +72,26 @@ class SalesReportController extends GetxController {
   }
 
   getPdfSalesReport() async {
-    List<List<String>> salesReport = [
-      ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
-    ];
-    // List<String> tableHeader = [
-    //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
+    // List<List<String>> salesReport = [
+    //   ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
     // ];
-    for (int i = 0; i < salesList.length; i++) {
-      salesReport.add([
-        i.toString(),
-        salesList[i].saleDate!,
-        salesList[i].invoice!,
-        salesList[i].party?.name ?? "N/A",
-        salesList[i].grandTotal.toString(),
-        salesList[i].paidAmount.toString(),
-        salesList[i].dueAmount.toString(),
-        salesList[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
-      ]);
-    }
+    // // List<String> tableHeader = [
+    // //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
+    // // ];
+    // for (int i = 0; i < salesList.length; i++) {
+    //   salesReport.add([
+    //     i.toString(),
+    //     salesList[i].saleDate!,
+    //     salesList[i].invoice!,
+    //     salesList[i].party?.name ?? "N/A",
+    //     salesList[i].grandTotal.toString(),
+    //     salesList[i].paidAmount.toString(),
+    //     salesList[i].dueAmount.toString(),
+    //     salesList[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
+    //   ]);
+    // }
     var data = await generateSalesReportPdf(
-        salesReport: salesReport,
+        salesReport: salesList,
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
     await Share.shareXFiles([XFile(data)], text: 'Sales Report');

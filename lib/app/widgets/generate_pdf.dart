@@ -4,10 +4,12 @@ import 'dart:io';
 // import 'dart:typed_data';
 import 'package:electronics_pos/app/data/invoice_print_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:pdf/pdf.dart';
+import 'package:printing/printing.dart';
 
 import '../data/business/sales/sale/sales_list_model.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -1703,66 +1705,54 @@ FutureOr<String> generatePurchaseDocument(
   return data.path;
 }
 
-FutureOr<String> generateSalesReportPdf(
-    {required List<List<String>> salesReport,
-    required String fromDate,
-    required String toDate}) async {
+//----------------------Page Theme----------------------//
+Future<pw.PageTheme> _pageTheme(PdfPageFormat format) async {
+  final _newFormat = format.copyWith(
+    marginLeft: 20,
+    marginTop: 10,
+    marginRight: 20,
+    marginBottom: 10,
+  );
+
+  return pw.PageTheme(
+    pageFormat: _newFormat,
+    theme: pw.ThemeData.withFont(
+      base: await PdfGoogleFonts.poppinsRegular(),
+      bold: await PdfGoogleFonts.poppinsBold(),
+      boldItalic: await PdfGoogleFonts.poppinsBoldItalic(),
+      italic: await PdfGoogleFonts.poppinsItalic(),
+      icons: await PdfGoogleFonts.materialIcons(),
+    ),
+  );
+}
+//----------------------Page Theme----------------------//
+
+FutureOr<String> generateSalesReportPdf({
+  required List<SaleData> salesReport,
+  required String fromDate,
+  required String toDate,
+}) async {
   final pw.Document doc = pw.Document();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
-  doc.addPage(
-    pw.MultiPage(
-        // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
 
-        margin: pw.EdgeInsets.all(20),
-        crossAxisAlignment: pw.CrossAxisAlignment.center,
-        mainAxisAlignment: pw.MainAxisAlignment.start,
-        header: (pw.Context context) {
-          return pw.Row(
-              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-              children: [
-                pw.Column(children: [
-                  pw.Text('aPOS',
-                      style: pw.TextStyle(
-                          fontSize: 20, fontWeight: pw.FontWeight.bold)),
-                  pw.Text('Total In Solution',
-                      style: pw.TextStyle(fontSize: 14)),
-                ]),
-                pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text(userInfo?.business?.name ?? "N/A",
-                          style: pw.TextStyle(
-                              fontSize: 20, fontWeight: pw.FontWeight.bold)),
-                      pw.Text(userInfo?.business?.businessAddress ?? "N/A",
-                          style: pw.TextStyle(fontSize: 14)),
-                      pw.Text('Phone: ${userInfo?.phone ?? "N/A"}',
-                          style: pw.TextStyle(fontSize: 14)),
-                    ])
-              ]);
-        },
-        build: (pw.Context context) => <pw.Widget>[
-              pw.SizedBox(height: 10),
-              pw.Divider(),
-              pw.SizedBox(height: 10),
-              pw.Text('Sales Report',
-                  style: pw.TextStyle(
-                      fontSize: 20, fontWeight: pw.FontWeight.bold)),
-              pw.Text('Date Range: $fromDate - $toDate',
-                  style: pw.TextStyle(fontSize: 14)),
-              pw.SizedBox(height: 10),
-              pw.TableHelper.fromTextArray(data: salesReport),
-            ],
-        footer: (pw.Context context) {
-          return pw.Row(
-              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-              children: [
-                pw.Text('Developed by: Acnoo.com',
-                    style: pw.TextStyle(fontSize: 10)),
-                pw.Text('Page ${context.pageNumber}',
-                    style: pw.TextStyle(fontSize: 10)),
-              ]);
-        }),
+  const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(_pageFormat),
+    header: (context) => __ReportHeader(
+      companyName: userInfo?.business?.name,
+      reportName: 'Sales Report',
+      fromDate: fromDate,
+      toDate: toDate,
+    ),
+    build: (context) => <pw.Widget>[
+      __ReportItems(saleData: salesReport),
+    ],
+    footer: (context) => __ReportFooter(),
   );
+
+  doc.addPage(_page);
+
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/salesreport.pdf';
   final File file = File(path);
@@ -1873,14 +1863,13 @@ FutureOr<String> generateStockReportPdf(
               ]);
         },
         build: (pw.Context context) => <pw.Widget>[
-          pw.SizedBox(height: 10),
-          pw.Divider(),
-          pw.SizedBox(height: 10),
-          pw.Text('Stock Report',
-
-              style: pw.TextStyle(
-                  fontSize: 20, fontWeight: pw.FontWeight.bold)),
-          pw.SizedBox(height: 10),
+              pw.SizedBox(height: 10),
+              pw.Divider(),
+              pw.SizedBox(height: 10),
+              pw.Text('Stock Report',
+                  style: pw.TextStyle(
+                      fontSize: 20, fontWeight: pw.FontWeight.bold)),
+              pw.SizedBox(height: 10),
               pw.TableHelper.fromTextArray(data: stockReport),
             ],
         footer: (pw.Context context) {
@@ -2423,3 +2412,541 @@ String amountToWords(int amount) {
 //
 //   return doc.save();
 // }
+
+class __ReportHeader extends pw.StatelessWidget {
+  __ReportHeader({
+    // Header Props
+
+    this.companyName,
+    this.reportName,
+    this.fromDate,
+    this.toDate,
+  });
+
+  // Header Props
+  final String? companyName;
+  final String? reportName;
+  final String? fromDate;
+  final String? toDate;
+
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Align(
+          child: pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: 20.fWidth(_size)),
+            child: pw.Column(
+              mainAxisSize: pw.MainAxisSize.min,
+              children: [
+                pw.Text(
+                  companyName ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.fWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 7.fHeight(_size)),
+                pw.Text(
+                  reportName ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.fWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.fHeight(_size)),
+                pw.Text(
+                  "Duration : $fromDate to $toDate",
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        color: PdfColors.grey600,
+                        fontSize: 10.fWidth(_size),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class __ReportItems extends pw.StatelessWidget {
+  __ReportItems({required this.saleData});
+  final List<SaleData> saleData;
+  @override
+  pw.Widget build(pw.Context context) {
+    final List<double> __columnWidths = [85, 70, 125, 105, 85, 85, 150, 85];
+
+    final List<String> __headerColumns = [
+      "Date",
+      "Invoice",
+      "Party Name",
+      "Mobile",
+      "Amount",
+      "Pay. Type",
+      "Rec./Paid Amount",
+      "Balance",
+    ];
+
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+        return pw.Container(
+          child: pw.Column(
+            children: <pw.Widget>[
+              // Header Row
+              pw.DecoratedBox(
+                decoration: pw.BoxDecoration(
+                  color: PdfColor.fromHex('212121'),
+                ),
+                child: pw.Row(
+                  children: List.generate(
+                    __headerColumns.length,
+                    (index) {
+                      final __columnTitle = __headerColumns[index];
+                      return pw.Container(
+                        padding: pw.EdgeInsets.symmetric(
+                          horizontal: 12.fWidth(_size),
+                          vertical: 5.fHeight(_size),
+                        ),
+                        width: __columnWidths[index].fWidth(_size),
+                        child: pw.Text(
+                          __columnTitle,
+                          textAlign: index + 1 == __headerColumns.length
+                              ? pw.TextAlign.end
+                              : null,
+                          style: pw.Theme.of(context).paragraphStyle.copyWith(
+                                fontSize: 12.fWidth(_size),
+                                fontWeight: pw.FontWeight.bold,
+                                color: PdfColors.white,
+                              ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+
+              // Invoice Item Reports
+              ...List.generate(
+                saleData.length,
+                (index) => __buildTableRow(
+                  context,
+                  index,
+                  saleData: saleData,
+                ),
+              ),
+
+              // Total Amount Calculation
+              pw.Container(
+                width: _size.x,
+                padding: pw.EdgeInsets.symmetric(
+                  horizontal: 10.fWidth(_size),
+                  vertical: 5.fHeight(_size),
+                ),
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(
+                    color: PdfColor.fromHex('97979F'),
+                  ),
+                ),
+                child: pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.end,
+                  children: [
+                    pw.SizedBox(
+                      width: __columnWidths[__columnWidths.length - 2]
+                          .fWidth(_size),
+                      child: pw.Text(
+                        'Total Sales : ',
+                        textAlign: pw.TextAlign.start,
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontSize: 12.fWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      ),
+                    ),
+                    pw.SizedBox(
+                      width: __columnWidths[__columnWidths.length - 1]
+                          .fWidth(_size),
+                      child: pw.Text(
+                        "\$${saleData.fold<num>(
+                              0,
+                              (p, n) => p + (n.payableDueAmount ?? 0),
+                            ).addCommaSeparator}",
+                        textAlign: pw.TextAlign.end,
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontSize: 12.fWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  pw.Widget __buildTableRow(
+    pw.Context context,
+    int index, {
+    required List<SaleData> saleData,
+  }) {
+    final List<double> __innerColumnWidths = [70, 125, 105, 85, 85, 150];
+
+    final List<String> __rowData = [
+      saleData[index].invoice ?? 'N/A',
+      saleData[index].party?.name ?? 'N/A',
+      saleData[index].party?.phone ?? 'N/A',
+      "\$${saleData[index].grandTotal?.addCommaSeparator ?? '0'}",
+      switch (saleData[index].paymentTypeId) {
+        1 => "Cash",
+        2 => "Bank",
+        3 => "Cheque",
+        4 => "Mobile Banking",
+        5 => "Loan",
+        6 => "Due",
+        _ => "N/A",
+      },
+      "\$${saleData[index].paidAmount?.toString() ?? '0'}",
+    ];
+
+    final PdfColor _borderColor = PdfColor.fromHex('97979F');
+
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        final __cellPadding = pw.EdgeInsets.symmetric(
+          horizontal: 10.fWidth(_size),
+          vertical: 5.fHeight(_size),
+        );
+
+        return pw.Container(
+          decoration: pw.BoxDecoration(
+            border: pw.Border.all(
+              color: _borderColor,
+            ),
+          ),
+          child: pw.Row(
+            children: <pw.Widget>[
+              // Invoice Date
+              pw.Container(
+                width: 85.fWidth(_size),
+                alignment: pw.Alignment.center,
+                child: pw.Text(
+                  DateFormat('dd MMMM yyyy').format(
+                    DateTime.parse(saleData[index].saleDate!),
+                  ),
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        fontSize: 12.fWidth(_size),
+                      ),
+                ),
+              ),
+
+              // Invoice Details
+              pw.Container(
+                width: (__innerColumnWidths.fold<double>(0, (p, n) => p + n))
+                    .fWidth(_size),
+                child: pw.Table(
+                  children: [
+                    // Top Row
+                    pw.TableRow(
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(
+                          color: _borderColor,
+                        ),
+                      ),
+                      children: List.generate(
+                        __rowData.length,
+                        (index) {
+                          final __cellInfo = __rowData[index];
+                          final __columnWidth = __innerColumnWidths[index];
+                          return pw.Container(
+                            padding: __cellPadding,
+                            width: __columnWidth,
+                            alignment: pw.Alignment.centerLeft,
+                            child: pw.Text(
+                              __cellInfo,
+                              textAlign: pw.TextAlign.start,
+                              style:
+                                  pw.Theme.of(context).paragraphStyle.copyWith(
+                                        fontSize: 12.fWidth(_size),
+                                      ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
+                    // Header Row
+                    pw.TableRow(
+                      decoration: pw.BoxDecoration(
+                        color: PdfColor.fromHex('E9E9E9'),
+                        border: pw.Border.all(
+                          color: _borderColor,
+                        ),
+                      ),
+                      children: [
+                        "S.L",
+                        "Product  Name",
+                        "Quantity",
+                        "Price",
+                        "Unit",
+                        "Amount"
+                      ]
+                          .asMap()
+                          .entries
+                          .map(
+                            (entry) => pw.Container(
+                              width: __innerColumnWidths[entry.key],
+                              padding: __cellPadding,
+                              alignment: pw.Alignment.centerLeft,
+                              child: pw.Text(
+                                entry.value,
+                                textAlign: pw.TextAlign.start,
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                      fontWeight: pw.FontWeight.bold,
+                                    ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+
+                    // Invoice Items
+                    ...List.generate(
+                      saleData[index].saleDetails?.length ?? 0,
+                      (columnIndex) {
+                        final __itemInfo =
+                            saleData[index].saleDetails?[columnIndex];
+                        return pw.TableRow(
+                          decoration: pw.BoxDecoration(
+                            border: pw.Border.all(
+                              color: _borderColor,
+                            ),
+                          ),
+                          children: [
+                            // SL No.
+                            pw.Container(
+                              padding: __cellPadding,
+                              width: (__innerColumnWidths[columnIndex] - 20)
+                                  .fWidth(_size),
+                              child: pw.Text(
+                                (columnIndex + 1).toString(),
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                    ),
+                              ),
+                            ),
+
+                            // Product Name
+                            pw.Container(
+                              padding: __cellPadding,
+                              width: (__innerColumnWidths[columnIndex] - 20)
+                                  .fWidth(_size),
+                              child: pw.Text(
+                                __itemInfo?.product?.name ?? 'N/A',
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                    ),
+                              ),
+                            ),
+
+                            // Product Quantity
+                            pw.Container(
+                              padding: __cellPadding,
+                              width: (__innerColumnWidths[columnIndex] - 20)
+                                  .fWidth(_size),
+                              child: pw.Text(
+                                __itemInfo?.quantity.toString() ?? '0',
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                    ),
+                              ),
+                            ),
+
+                            // Product Price
+                            pw.Container(
+                              padding: __cellPadding,
+                              width: (__innerColumnWidths[columnIndex] - 20)
+                                  .fWidth(_size),
+                              child: pw.Text(
+                                __itemInfo?.salePrice?.addCommaSeparator ?? '0',
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                    ),
+                              ),
+                            ),
+
+                            // Unit
+                            pw.Container(
+                              padding: __cellPadding,
+                              width: (__innerColumnWidths[columnIndex] - 20)
+                                  .fWidth(_size),
+                              child: pw.Text(
+                                //TODO:[Unit Not available on sale data from api]
+                                'N/A',
+                                // __itemInfo.,
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                    ),
+                              ),
+                            ),
+
+                            // Amount
+                            pw.Container(
+                              padding: __cellPadding,
+                              width: (__innerColumnWidths[columnIndex] - 20)
+                                  .fWidth(_size),
+                              child: pw.Text(
+                                __itemInfo?.totalPrice?.addCommaSeparator ??
+                                    '0',
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                    ),
+                              ),
+                            )
+                          ],
+                        );
+                      },
+                    ),
+
+                    // Bottom Row
+                    pw.TableRow(
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(
+                          color: _borderColor,
+                        ),
+                      ),
+                      children: <String>[
+                        "Total",
+                        "",
+                        saleData[index]
+                                .saleDetails
+                                ?.fold<int>(
+                                  0,
+                                  (previousValue, element) =>
+                                      previousValue + (element.quantity ?? 0),
+                                )
+                                .toString() ??
+                            '0',
+                        "",
+                        "",
+                        saleData[index]
+                                .saleDetails
+                                ?.fold<num>(
+                                    0, (p, n) => p + (n.totalPrice ?? 0))
+                                .addCommaSeparator ??
+                            '0'
+                      ]
+                          .map(
+                            (titles) => pw.Padding(
+                              padding: __cellPadding,
+                              child: pw.Text(
+                                titles,
+                                textAlign: pw.TextAlign.start,
+                                style: pw.Theme.of(context)
+                                    .paragraphStyle
+                                    .copyWith(
+                                      fontSize: 12.fWidth(_size),
+                                      fontWeight: pw.FontWeight.bold,
+                                    ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Invoice Total Amount
+              pw.Container(
+                alignment: pw.Alignment.centerRight,
+                width: 85.fWidth(_size),
+                padding: pw.EdgeInsets.only(right: 10.fWidth(_size)),
+                child: pw.Text(
+                  "\$${saleData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        fontSize: 12.fWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                      ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class __ReportFooter extends pw.StatelessWidget {
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Row(
+          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+          children: [
+            pw.Text(
+              'Development By:acnoo.com',
+              style: pw.Theme.of(context).paragraphStyle.copyWith(
+                    fontSize: 12.fWidth(_size),
+                    color: PdfColor.fromHex('716B6B'),
+                  ),
+            ),
+            pw.Text(
+              'Page-${context.pageNumber}',
+              style: pw.Theme.of(context).paragraphStyle.copyWith(
+                    fontSize: 12.fWidth(_size),
+                    color: PdfColor.fromHex('716B6B'),
+                  ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+extension __ResponsiveValues on num {
+  double fWidth(PdfPoint pageSize) {
+    final _widthFactor = pageSize.x / 793.57;
+
+    return this * _widthFactor;
+  }
+
+  double fHeight(PdfPoint pageSize) {
+    var _sizeDiff = 1123 / 793.57;
+
+    return (this * _sizeDiff).fWidth(pageSize);
+  }
+}
