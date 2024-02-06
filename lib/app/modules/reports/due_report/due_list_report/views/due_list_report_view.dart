@@ -20,7 +20,7 @@ class DueListReportView extends StatelessWidget {
       init: DueListReportController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Due List Report'),
+          title: const Text('Due Report'),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
