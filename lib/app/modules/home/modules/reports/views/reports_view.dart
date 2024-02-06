@@ -97,29 +97,24 @@ class ReportsView extends GetView<ReportsController> {
                         //           ),
                         //         ),
                         // ),
-                        child: controller.reportItems[index]['navigations']
-                                    [navIndex]['title'] ==
-                                "Due Report"
-                            ? dueReportTile()
-                            : InkWell(
-                                onTap: () => Get.toNamed(
-                                  controller.reportItems[index]['navigations']
-                                      [navIndex]['navigation'],
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      controller.reportItems[index]
-                                          ['navigations'][navIndex]['title'],
-                                      style: AcnooTextStyle.kSubtitleText
-                                          .copyWith(fontSize: 15.spMax),
-                                    ),
-                                    Icon(UniconsLine.angle_right)
-                                  ],
-                                ),
+                        child: InkWell(
+                          onTap: () => Get.toNamed(
+                            controller.reportItems[index]['navigations']
+                                [navIndex]['navigation'],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                controller.reportItems[index]['navigations']
+                                    [navIndex]['title'],
+                                style: AcnooTextStyle.kSubtitleText
+                                    .copyWith(fontSize: 15.spMax),
                               ),
+                              Icon(UniconsLine.angle_right)
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -132,6 +127,7 @@ class ReportsView extends GetView<ReportsController> {
     );
   }
 
+/*
   Widget dueReportTile() {
     List<Map<String, dynamic>> _navList = [
       {'title': 'Due List Report', 'navigation': '/due-list-report'},
@@ -186,4 +182,5 @@ class ReportsView extends GetView<ReportsController> {
       ),
     );
   }
+*/
 }
