@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -25,41 +24,51 @@ class DueListReportController extends GetxController {
   //------------Sales List Filter Properties------------//
 
   //------------Sales List Pagination Properties------------//
-  final PagingController<int, DueData> pagingController =
+  num salesDue = 0;
+  num purchaseDue = 0;
+/*  final PagingController<int, DueData> pagingController =
       PagingController(firstPageKey: 1);
-  bool _isLastPage = false;
+  bool _isLastPage = false; */
+  RxBool isLoading = false.obs;
+  List<DueData> dueList = [];
 
-  Future<List<DueData>> getDueList(int pageKey) async {
+  Future<void> getDueList() async {
     DueListModel? _data;
-
+    purchaseDue = 0;
+    salesDue = 0;
     try {
+      isLoading(true);
+      dueList.clear();
       final result = await dueListRepo.searchDueList(
-        nextPage: pageKey.toString(),
+        // nextPage: pageKey.toString(),
         searchQuery: searchController.text,
-        fromDate: fromDate,
-        toDate: toDate,
+        // fromDate: fromDate,
+        // toDate: toDate,
         filter: selectedFilter,
       );
 
       if (result != null) {
         _data = result['data'] as DueListModel;
 
-        _isLastPage =
-            _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
-        var _dueList = _makeDueList(_data.data?.dueList?.data ?? []);
+        // _isLastPage =
+        //     _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
+        var _dueList = _makeDueList(_data.data?.dueList ?? []);
 
+        purchaseDue = _data.data?.purchaseDue ?? 0;
+        salesDue = _data.data?.saleDue ?? 0;
+        isLoading(false);
+        dueList = _dueList;
         update();
-        return _dueList;
       }
     } catch (error) {
       print('Error fetching sales list: $error');
     }
+    isLoading(false);
 
     update();
-    return [];
   }
 
-  Future<void> pagination({required int pageKey}) async {
+  /* Future<void> pagination({required int pageKey}) async {
     // try {
     final newItems = await getDueList(pageKey);
 
@@ -72,7 +81,7 @@ class DueListReportController extends GetxController {
     // } catch (error) {
     //   pagingController.error = error;
     // }
-  }
+  } */
   //------------Sales List Pagination Properties------------//
 
   List<DueData> _makeDueList(List<DueParty> dp) {
@@ -97,7 +106,7 @@ class DueListReportController extends GetxController {
                     (purchaseDue.payableDueAmount ?? 0)),
                 dueAmount: purchaseDue.payableDueAmount ?? 0,
                 dueType: DueType.PURCHASE,
-                history: (purchaseDue.dueCollects ?? []).reversed.toList(),
+                history: (purchaseDue.duePayments ?? []).reversed.toList(),
               ),
             );
           });
@@ -130,10 +139,11 @@ class DueListReportController extends GetxController {
   }
 
   @override
-  void onInit() {
-    pagingController.addPageRequestListener(
+  void onInit() async {
+    /* pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
-    );
+    ); */
+    await getDueList();
     super.onInit();
   }
 }
