@@ -236,6 +236,14 @@ class IncomeListView extends GetView<IncomeListController> {
                                   ),
                                 ),
                                 PopupMenuItem(
+                                  onTap: () => Get.toNamed(
+                                    '/create-income',
+                                    arguments: {
+                                      'isEditMode': true,
+                                      'editValue':
+                                      controller.incomeListModel?.data?.income?.data?[index],
+                                    },
+                                  ),
                                   child: Row(
                                     children: [
                                       Icon(
@@ -592,14 +600,14 @@ class IncomeCategoryTab extends StatelessWidget {
     return GetBuilder<IncomeListController>(
       init: IncomeListController(),
       builder: (controller) {
-        return controller.incomeCategory.isEmpty
+        return controller.categoryList.value.isEmpty
             ? AcnooEmptyScreen()
             : Column(
                 children: [
                   Expanded(
                     child: ListView.builder(
                       padding: REdgeInsets.symmetric(horizontal: 20),
-                      itemCount: controller.incomeCategory.length,
+                      itemCount: controller.categoryList.value.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(
                             top: index == 0 ? 16 : 0, bottom: 16),
@@ -613,7 +621,7 @@ class IncomeCategoryTab extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                controller.incomeCategory[index],
+                                controller.categoryList.value[index].name ?? "N/A",
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.spMax,
                                   color: AcnooAppColors.k02,
@@ -643,11 +651,20 @@ class IncomeCategoryTab extends StatelessWidget {
                                         msg:
                                             'Are you sure you want to remove this brand?',
                                         onCancel: () => Get.close(1),
-                                        onYes: () {
-                                          controller.incomeCategory
-                                              .removeAt(index);
-                                          controller.update();
-                                          Get.close(1);
+                                        onYes: () async {
+                                          Get.showOverlay(
+                                            asyncFunction: () async {
+                                              try{
+                                                Get.close(1);
+                                                await controller.incomeRepo.deleteCategory(controller.categoryList.value?[index].id?.toString() ?? "0");
+                                                await controller.getIncomeExpenseCategory();
+                                              } catch(e){
+                                                controller.update();
+                                              }
+                                            },
+                                            loadingWidget: AcnooLoadingWidget(),
+                                          );
+
                                         },
                                       ),
                                     ),

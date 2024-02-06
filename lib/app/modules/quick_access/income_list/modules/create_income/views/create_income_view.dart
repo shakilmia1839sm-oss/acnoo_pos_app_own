@@ -19,7 +19,9 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
         padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
-          onPressed: () {},
+          onPressed: () {
+            controller.saveIncome();
+          },
           style: AcnooButtonStyle.kPrimaryTextButton,
           child: Text('Save'),
         ),
@@ -31,33 +33,33 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
             children: [
               Row(
                 children: [
-                  Expanded(
-                    child: DropdownButtonFormField2(
-                      hint: Text('0'),
-                      decoration: InputDecoration(labelText: 'Invoice No'),
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 16.sp,
-                        color: AcnooAppColors.k02,
-                      ),
-                      iconStyleData:
-                          IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                      dropdownStyleData: DropdownStyleData(
-                        width: 121.w,
-                        maxHeight: 300.h,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(6)),
-                      ),
-                      items: List.generate(
-                        15,
-                        (index) => DropdownMenuItem(
-                          child: Text('${index + 1}'),
-                          value: index + 1,
-                        ),
-                      ),
-                      onChanged: (value) {},
-                    ),
-                  ),
-                  RSizedBox.horizontal(8),
+                  // Expanded(
+                  //   child: DropdownButtonFormField2(
+                  //     hint: Text('0'),
+                  //     decoration: InputDecoration(labelText: 'Invoice No'),
+                  //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                  //       fontSize: 16.sp,
+                  //       color: AcnooAppColors.k02,
+                  //     ),
+                  //     iconStyleData:
+                  //         IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                  //     dropdownStyleData: DropdownStyleData(
+                  //       width: 121.w,
+                  //       maxHeight: 300.h,
+                  //       decoration: BoxDecoration(
+                  //           borderRadius: BorderRadius.circular(6)),
+                  //     ),
+                  //     items: List.generate(
+                  //       15,
+                  //       (index) => DropdownMenuItem(
+                  //         child: Text('${index + 1}'),
+                  //         value: index + 1,
+                  //       ),
+                  //     ),
+                  //     onChanged: (value) {},
+                  //   ),
+                  // ),
+                  // RSizedBox.horizontal(8),
 
                   //Date
                   Expanded(
@@ -77,44 +79,45 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
                       onTap: () => showDatePicker(
                         context: context,
                         initialDate: DateTime.now(),
-                        firstDate: DateTime(2023),
-                        lastDate: DateTime(2024),
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime(2025),
                       ).then(
                         (value) => controller.dateController.text =
-                            DateFormat('dd MMM YYYY').format(value!),
+                            DateFormat('dd/MM/yyyy').format(value!),
                       ),
                     ),
                   ),
-                  RSizedBox.horizontal(16),
-                  Expanded(
-                    child: TextFormField(
-                      controller: controller.timeController,
-                      readOnly: true,
-                      decoration: InputDecoration(
-                        labelText: 'Time',
-                        hintText: 'Enter Time',
-                        // suffixIcon: Icon(
-                        //   MdiIcons.clockOutline,
-                        //   size: 18.sp,
-                        // ),
-                        // suffixIconConstraints:
-                        //     BoxConstraints(minWidth: 16 * 1.5),
-                      ),
-                      onTap: () => showTimePicker(
-                        context: context,
-                        initialTime: TimeOfDay.now(),
-                      ).then(
-                        (value) => controller.timeController.text =
-                            value!.format(context),
-                      ),
-                    ),
-                  ),
+                  // RSizedBox.horizontal(16),
+                  // Expanded(
+                  //   child: TextFormField(
+                  //     controller: controller.timeController,
+                  //     readOnly: true,
+                  //     decoration: InputDecoration(
+                  //       labelText: 'Time',
+                  //       hintText: 'Enter Time',
+                  //       // suffixIcon: Icon(
+                  //       //   MdiIcons.clockOutline,
+                  //       //   size: 18.sp,
+                  //       // ),
+                  //       // suffixIconConstraints:
+                  //       //     BoxConstraints(minWidth: 16 * 1.5),
+                  //     ),
+                  //     onTap: () => showTimePicker(
+                  //       context: context,
+                  //       initialTime: TimeOfDay.now(),
+                  //     ).then(
+                  //       (value) => controller.timeController.text =
+                  //           value!.format(context),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
               RSizedBox.vertical(20),
 
               //Income Title
               TextFormField(
+                controller: controller.incomeTitleController,
                 decoration: InputDecoration(
                   labelText: 'Income Title',
                   hintText: 'Enter income',
@@ -123,7 +126,7 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
               RSizedBox.vertical(20),
 
               //Income Category
-              DropdownButtonFormField2(
+              Obx(() => DropdownButtonFormField2(
                 decoration: InputDecoration(
                   labelText: 'Income Category',
                   hintText: 'Select category',
@@ -131,25 +134,29 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
                 style: AcnooTextStyle.kSubtitleText
                     .copyWith(color: AcnooAppColors.k02),
                 iconStyleData:
-                    IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                IconStyleData(icon: Icon(UniconsLine.angle_down)),
                 dropdownStyleData: DropdownStyleData(
                   width: 366.w,
                   maxHeight: 300.h,
                 ),
-                items: controller.incomeCategory
+                value: controller.selectedCategory.value,
+                items: controller.categoryList
                     .map(
                       (e) => DropdownMenuItem(
-                        child: Text(e),
-                        value: e,
-                      ),
-                    )
+                    child: Text(e.name ?? "N/A"),
+                    value: e,
+                  ),
+                )
                     .toList(),
-                onChanged: (value) {},
-              ),
+                onChanged: (value) {
+                  controller.selectedCategory.value = value!;
+                },
+              )),
               RSizedBox(height: 20),
 
               //Payment Amount
               TextFormField(
+                controller: controller.paymentController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: 'Payment',
@@ -172,6 +179,7 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
                   width: 366.w,
                   maxHeight: 300.h,
                 ),
+                value: controller.selectedPaymentMethod.value,
                 items: [
                   DropdownMenuItem(
                     child: Text('Cash'),
@@ -182,12 +190,16 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
                     value: 'Credit',
                   ),
                 ],
-                onChanged: (value) {},
+                onChanged: (value) {
+                  controller.selectedPaymentMethod.value = value!;
+                  controller.update();
+                },
               ),
               RSizedBox(height: 20),
 
               //Note
               TextFormField(
+                controller: controller.noteController,
                 maxLines: 3,
                 decoration: InputDecoration(
                     labelText: 'Note (Optional)', hintText: 'Enter Text'),

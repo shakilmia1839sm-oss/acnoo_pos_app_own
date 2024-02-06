@@ -589,14 +589,14 @@ class ExpenseCategoryTab extends StatelessWidget {
     return GetBuilder<ExpenseListController>(
       init: ExpenseListController(),
       builder: (controller) {
-        return controller.expenseCategory.isEmpty
+        return controller.categoryList.value.isEmpty
             ? AcnooEmptyScreen()
             : Column(
                 children: [
                   Expanded(
                     child: ListView.builder(
                       padding: REdgeInsets.symmetric(horizontal: 20),
-                      itemCount: controller.expenseCategory.length,
+                      itemCount: controller.categoryList.value.length,
                       itemBuilder: (context, index) => Padding(
                         padding: REdgeInsets.only(
                             top: index == 0 ? 16 : 0, bottom: 16),
@@ -610,7 +610,7 @@ class ExpenseCategoryTab extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                controller.expenseCategory[index],
+                                controller.categoryList.value[index].name ?? "N/A",
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.spMax,
                                   color: AcnooAppColors.k02,
@@ -640,11 +640,20 @@ class ExpenseCategoryTab extends StatelessWidget {
                                         msg:
                                             'Are you sure you want to remove this brand?',
                                         onCancel: () => Get.close(1),
-                                        onYes: () {
-                                          controller.expenseCategory
-                                              .removeAt(index);
-                                          controller.update();
-                                          Get.close(1);
+                                        onYes: () async {
+                                          Get.showOverlay(
+                                            asyncFunction: () async {
+                                              try{
+                                                Get.close(1);
+                                                await controller.incomeRepo.deleteCategory(controller.categoryList.value?[index].id?.toString() ?? "0");
+                                                await controller.getIncomeExpenseCategory();
+                                              } catch(e){
+                                                controller.update();
+                                              }
+                                            },
+                                            loadingWidget: AcnooLoadingWidget(),
+                                          );
+
                                         },
                                       ),
                                     ),
