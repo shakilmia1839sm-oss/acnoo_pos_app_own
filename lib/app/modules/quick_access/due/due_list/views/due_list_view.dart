@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
@@ -11,14 +10,13 @@ import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
-import '../../model/due_model.dart';
 import '../controllers/due_list_controller.dart';
 
 class DueListView extends StatelessWidget {
-  const DueListView({Key? key}) : super(key: key);
+  const DueListView({super.key});
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DueListController>(
+    return GetX<DueListController>(
       init: DueListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
@@ -96,80 +94,81 @@ class DueListView extends StatelessWidget {
                       ),
                     ],
                     selectedValues: {'Party Type': controller.selectedFilter},
-                    onChanged: (value) {
+                    onChanged: (value) async {
                       controller.selectedFilter = value?['Party Type'];
-                      controller.pagingController.refresh();
+                      await controller.getDueList();
                     },
                   ),
                 ),
-                onChanged: (value) {
+                onChanged: (value) async {
                   controller.searchController.text = value;
-                  controller.pagingController.refresh();
+                  await controller.getDueList();
                 },
               ),
             ],
           ).paddingOnly(top: 20, left: 20, right: 20),
-          child: RefreshIndicator.adaptive(
-            onRefresh: () =>
-                Future.sync(() => controller.pagingController.refresh()),
-            child: PagedListView(
-              pagingController: controller.pagingController,
-              padding: EdgeInsets.only(bottom: 80),
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              builderDelegate: PagedChildBuilderDelegate<DueData?>(
-                itemBuilder: (context, transactionInfo, index) {
-                  return TransactionInfoWidget(
-                    customerName: transactionInfo?.party?.name,
-                    transactionID: transactionInfo?.invoiceNumber ?? '',
-                    totalAmount: transactionInfo?.totalAmount ?? 0,
-                    paidAmount: transactionInfo?.totalPaidAmount ?? 0,
-                    dueAmount: transactionInfo?.dueAmount ?? 0,
-                    dateTime: transactionInfo?.invoiceDate,
-                    status: "Due",
-                    customOptions: ["Collect", "History"],
-                    customAction: (value) async {
-                      switch (value) {
-                        case "Collect":
-                          {
-                            await Get.toNamed('/due-collection', arguments: {
-                              'singleCollect': true,
-                              'dueData': transactionInfo,
-                            })?.then((value) => controller.update());
-                          }
-                          break;
+          child: controller.isLoading.value
+              ? Center(child: CircularProgressIndicator())
+              : ListView.builder(
+                  itemCount: controller.dueList.length,
+                  itemBuilder: (context, index) {
+                    final transactionInfo = controller.dueList[index];
 
-                        case "History":
-                          {
-                            showDialog(
-                              context: context,
-                              builder: (popupContext) => _PaymentHistoryDialog(
-                                totalDue: transactionInfo?.dueAmount ?? 0,
-                                totalPaid: transactionInfo?.paidAmount ?? 0,
-                                dueData: transactionInfo?.history,
-                                onDateTap: (index) {
-                                  Navigator.pop(popupContext);
-                                  Get.toNamed(
-                                    '/invoice-print-setting',
-                                    arguments: {
-                                      'invoiceData': controller.getInvData(
-                                        index,
-                                        transactionInfo,
-                                      ),
-                                    },
-                                  );
-                                },
-                              ),
-                            );
-                          }
-                          break;
-                        default:
-                      }
-                    },
-                  );
-                },
-              ),
-            ),
-          ),
+                    return TransactionInfoWidget(
+                      customerName: transactionInfo.party?.name,
+                      transactionID: transactionInfo.invoiceNumber ?? '',
+                      totalAmount: transactionInfo.totalAmount ?? 0,
+                      paidAmount: transactionInfo.totalPaidAmount ?? 0,
+                      dueAmount: transactionInfo.dueAmount ?? 0,
+                      dateTime: transactionInfo.invoiceDate,
+                      status: "Due",
+                      customOptions: ["Collect", "History"],
+                      customAction: (value) async {
+                        switch (value) {
+                          case "Collect":
+                            {
+                              await Get.toNamed('/due-collection', arguments: {
+                                'singleCollect': true,
+                                'dueData': transactionInfo,
+                              })?.then((value) => controller.update());
+                            }
+                            break;
+
+                          case "History":
+                            {
+                              showDialog(
+                                context: context,
+                                builder: (popupContext) =>
+                                    _PaymentHistoryDialog(
+                                  totalDue: transactionInfo.dueAmount ?? 0,
+                                  totalPaid: transactionInfo.paidAmount ?? 0,
+                                  dueData: transactionInfo.history,
+                                  onDateTap: (index) {
+                                    Navigator.pop(popupContext);
+                                    Get.toNamed(
+                                      '/invoice-print-setting',
+                                      arguments: {
+                                        'invoiceData': controller.getInvData(
+                                          index,
+                                          transactionInfo,
+                                        ),
+                                      },
+                                    );
+                                  },
+                                ),
+                              );
+                            }
+                            break;
+                          default:
+                        }
+                      },
+                    ).marginOnly(
+                      bottom: index + 1 == controller.dueList.length
+                          ? MediaQuery.of(context).size.height * 0.095
+                          : 0,
+                    );
+                  },
+                ),
         ),
       ),
     );
