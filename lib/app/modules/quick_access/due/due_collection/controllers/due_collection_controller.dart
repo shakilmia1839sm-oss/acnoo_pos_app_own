@@ -137,7 +137,7 @@ class DueCollectionController extends GetxController {
 
       var _dataList = _data["data"] as dlm.DueListModel?;
 
-      customerList(_dataList?.data?.dueList?.data ?? <dlm.DueParty>[]);
+      customerList(_dataList?.data?.dueList ?? <dlm.DueParty>[]);
     } catch (error) {
       print('Error fetching customer list: $error');
       customerList([]);
@@ -157,7 +157,7 @@ class DueCollectionController extends GetxController {
           party: party,
           invoiceID: dueInv.id,
           invoiceNumber: dueInv.purchaseInvoice,
-          dueAmount: dueInv.dueAmount ?? 0,
+          dueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.PURCHASE,
         ));
       }
@@ -268,7 +268,7 @@ class DueCollectionController extends GetxController {
   void _updateDependency() {
     _findDepency();
     if (_dueListController != null) {
-      _dueListController!.pagingController.refresh();
+      _dueListController!.getDueList();
     }
     if (_salesListController != null) {
       _salesListController!.pagingController.refresh();
