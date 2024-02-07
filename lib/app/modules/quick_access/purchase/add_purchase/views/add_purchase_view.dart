@@ -1,6 +1,4 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
-import 'package:electronics_pos/core/helpers/number_formatter.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -20,11 +18,13 @@ import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../core/helpers/number_formatter.dart';
 import '../controllers/add_purchase_controller.dart';
 import '../widgets/add_purchase_drawer_settings.dart';
 
 class AddPurchaseView extends StatelessWidget {
-  const AddPurchaseView({Key? key}) : super(key: key);
+  const AddPurchaseView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AddPurchaseController>(
@@ -119,6 +119,15 @@ class AddPurchaseView extends StatelessWidget {
           ),
 
           endDrawer: AddPurchaseDrawerSettings(controller: controller),
+          onEndDrawerChanged: (isOpened) {
+            controller.handleSavingSettings(
+              isOpened: isOpened,
+              onError: (error) => showScaffoldToast(
+                context: context,
+                message: error,
+              ),
+            );
+          },
 
           body: AcnooScaffoldContainer(
             child: controller.isLoading.value
@@ -134,513 +143,429 @@ class AddPurchaseView extends StatelessWidget {
                             child: Column(
                               children: [
                                 //Invoice - Date - Time
-                                Visibility(
-                                  visible: controller
-                                          .drawerSettings[
-                                              'Transaction Header']![
-                                              'Invoice No']!
-                                          .value ||
-                                      controller
-                                          .drawerSettings[
-                                              'Transaction Header']!['Date']!
-                                          .value ||
-                                      controller
-                                          .drawerSettings[
-                                              'Transaction Header']![
-                                              'Time on Transaction']!
-                                          .value,
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          //Invoice Field
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings[
-                                                    'Transaction Header']![
-                                                    'Invoice No']!
-                                                .value,
-                                            child: Expanded(
-                                              child: TextFormField(
-                                                controller: controller
-                                                    .invoiceNoController,
-                                                enabled: !controller.isEditMode,
-                                                decoration: InputDecoration(
-                                                  // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
-                                                  labelText: 'Invoice No',
-                                                  hintText: 'Enter Invoice',
-                                                ),
-                                                validator: (value) {
-                                                  if (value == null ||
-                                                      value.isEmpty) {
-                                                    return "Please Enter Invoice";
-                                                  }
-                                                  return null;
-                                                },
-                                              ),
+                                Column(
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        //Invoice Field
+                                        Expanded(
+                                          child: TextFormField(
+                                            controller:
+                                                controller.invoiceNoController,
+                                            enabled: !controller.isEditMode,
+                                            decoration: InputDecoration(
+                                              // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
+                                              labelText: 'Invoice No',
+                                              hintText: 'Enter Invoice',
                                             ),
-                                          ),
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings[
-                                                    'Transaction Header']![
-                                                    'Invoice No']!
-                                                .value,
-                                            child: RSizedBox(width: 20),
-                                          ),
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return "Please Enter Invoice";
+                                              }
+                                              return null;
+                                            },
+                                          ).marginOnly(right: 10),
+                                        ),
 
-                                          //Date Field
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings[
-                                                    'Transaction Header']![
-                                                    'Date']!
-                                                .value,
-                                            child: Expanded(
-                                              child: TextFormField(
-                                                controller:
-                                                    controller.dateController,
-                                                readOnly: true,
-                                                decoration: InputDecoration(
-                                                  labelText: 'Date',
-                                                  hintText: 'Enter Date',
-                                                  // suffixIcon: Icon(
-                                                  //   IconlyLight.calendar,
-                                                  //   size: 18.sp,
-                                                  // ),
-                                                  // suffixIconConstraints:
-                                                  //     BoxConstraints(minWidth: 16 * 1.5),
-                                                ),
-                                                onTap: () => showDatePicker(
-                                                  context: context,
-                                                  initialDate: DateTime.now(),
-                                                  firstDate: DateTime(2000),
-                                                  lastDate: DateTime(2030),
-                                                ).then(
-                                                  (selectedDate) => controller
-                                                          .dateController.text =
-                                                      DateFormat('dd/MM/yyyy')
-                                                          .format(
-                                                              selectedDate!),
-                                                ),
-                                              ),
+                                        //Date Field
+                                        Expanded(
+                                          child: TextFormField(
+                                            controller:
+                                                controller.dateController,
+                                            readOnly: true,
+                                            decoration: InputDecoration(
+                                              labelText: 'Date',
+                                              hintText: 'Enter Date',
+                                              // suffixIcon: Icon(
+                                              //   IconlyLight.calendar,
+                                              //   size: 18.sp,
+                                              // ),
+                                              // suffixIconConstraints:
+                                              //     BoxConstraints(minWidth: 16 * 1.5),
+                                            ),
+                                            onTap: () => showDatePicker(
+                                              context: context,
+                                              initialDate: DateTime.now(),
+                                              firstDate: DateTime(2000),
+                                              lastDate: DateTime(2030),
+                                            ).then(
+                                              (selectedDate) => controller
+                                                      .dateController.text =
+                                                  DateFormat('dd/MM/yyyy')
+                                                      .format(selectedDate!),
                                             ),
                                           ),
-                                          Visibility(
-                                            visible: controller
-                                                    .drawerSettings[
-                                                        'Transaction Header']![
-                                                        'Date']!
-                                                    .value &&
-                                                controller
-                                                    .drawerSettings[
-                                                        'Transaction Header']![
-                                                        'Time on Transaction']!
-                                                    .value,
-                                            child: RSizedBox(width: 20),
-                                          ),
+                                        ),
 
-                                          //Time Field
-                                          Visibility(
-                                            visible: controller
-                                                .drawerSettings[
-                                                    'Transaction Header']![
-                                                    'Time on Transaction']!
-                                                .value,
-                                            child: Expanded(
-                                              child: TextFormField(
-                                                controller:
-                                                    controller.timeController,
-                                                readOnly: true,
-                                                decoration: InputDecoration(
-                                                  labelText: 'Time',
-                                                  hintText: 'Enter Time',
-                                                  // suffixIcon: Icon(
-                                                  //   MdiIcons.clockOutline,
-                                                  //   size: 18.sp,
-                                                  // ),
-                                                  // suffixIconConstraints:
-                                                  //     BoxConstraints(minWidth: 16 * 1.5),
-                                                ),
-                                                onTap: () => showTimePicker(
-                                                  context: context,
-                                                  initialTime: TimeOfDay.now(),
-                                                ).then(
-                                                  (selectedTime) => controller
-                                                          .timeController.text =
-                                                      selectedTime!
-                                                          .format(context),
-                                                ),
+                                        //Time Field
+                                        Visibility(
+                                          visible: controller.drawerSettings[
+                                              'transaction_header']!['time']!,
+                                          child: Expanded(
+                                            child: TextFormField(
+                                              controller:
+                                                  controller.timeController,
+                                              readOnly: true,
+                                              decoration: InputDecoration(
+                                                labelText: 'Time',
+                                                hintText: 'Enter Time',
+                                                // suffixIcon: Icon(
+                                                //   MdiIcons.clockOutline,
+                                                //   size: 18.sp,
+                                                // ),
+                                                // suffixIconConstraints:
+                                                //     BoxConstraints(minWidth: 16 * 1.5),
                                               ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      RSizedBox(height: 16),
-                                    ],
-                                  ),
+                                              onTap: () => showTimePicker(
+                                                context: context,
+                                                initialTime: TimeOfDay.now(),
+                                              ).then(
+                                                (selectedTime) => controller
+                                                        .timeController.text =
+                                                    selectedTime!
+                                                        .format(context),
+                                              ),
+                                            ).marginOnly(left: 10),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                    RSizedBox(height: 16),
+                                  ],
                                 ),
 
                                 //Party Selection
-                                Visibility(
-                                  visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Parties name of billing']!
-                                      .value,
-                                  child: Column(
-                                    children: [
-                                      //Party Balance
-                                      Align(
-                                        alignment: Alignment.topRight,
-                                        child: ObxValue(
-                                          (party) => Text.rich(
-                                            TextSpan(
-                                              text: 'Party Balance:  ',
-                                              children: [
-                                                TextSpan(
-                                                  text:
-                                                      '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    color: switch (controller
-                                                        .selectedParty
-                                                        .value
-                                                        ?.balanceInfo
-                                                        ?.openingBalanceType) {
-                                                      "Advance" =>
-                                                        AcnooAppColors.k10,
-                                                      "Due" =>
-                                                        AcnooAppColors.k05,
-                                                      _ => AcnooAppColors.k05
-                                                    },
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              color: AcnooAppColors.k03,
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                          controller.selectedParty,
-                                        ),
-                                      ),
-
-                                      RSizedBox(height: 6),
-
-                                      //Party List
-                                      ObxValue(
-                                        (supplierList) => SearchField<Party>(
-                                          controller:
-                                              controller.partyListController,
-                                          inputType: TextInputType.name,
-                                          searchInputDecoration:
-                                              InputDecoration(
-                                            labelText: 'Parties*',
-                                            hintText: 'Select Parties',
-                                          ),
-                                          // enabled: !controller.isEditMode,
-
-                                          validator: (value) {
-                                            if (value == null ||
-                                                value.isEmpty) {
-                                              return "Please select a party";
-                                            }
-                                            return null;
-                                          },
-
-                                          maxSuggestionsInViewPort: 4,
-                                          scrollbarAlwaysVisible: false,
-                                          offset: Offset(0, kToolbarHeight),
-                                          itemHeight: (57),
-                                          emptyWidget: Padding(
-                                            padding: REdgeInsets.symmetric(
-                                                horizontal: 16, vertical: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  'Party not found',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 15.sp,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: AcnooAppColors.k02,
-                                                  ),
+                                Column(
+                                  children: [
+                                    //Party Balance
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: ObxValue(
+                                        (party) => Text.rich(
+                                          TextSpan(
+                                            text: 'Party Balance:  ',
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  color: switch (controller
+                                                      .selectedParty
+                                                      .value
+                                                      ?.balanceInfo
+                                                      ?.openingBalanceType) {
+                                                    "Advance" =>
+                                                      AcnooAppColors.k10,
+                                                    "Due" => AcnooAppColors.k05,
+                                                    _ => AcnooAppColors.k05
+                                                  },
+                                                  fontSize: 13,
+                                                  fontWeight: FontWeight.w500,
                                                 ),
-                                                Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.add_circle,
+                                              )
+                                            ],
+                                          ),
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            color: AcnooAppColors.k03,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        controller.selectedParty,
+                                      ),
+                                    ),
+
+                                    RSizedBox(height: 6),
+
+                                    //Party List
+                                    ObxValue(
+                                      (supplierList) => SearchField<Party>(
+                                        controller:
+                                            controller.partyListController,
+                                        inputType: TextInputType.name,
+                                        searchInputDecoration: InputDecoration(
+                                          labelText: 'Parties*',
+                                          hintText: 'Select Parties',
+                                        ),
+                                        // enabled: !controller.isEditMode,
+
+                                        validator: (value) {
+                                          if (value == null || value.isEmpty) {
+                                            return "Please select a party";
+                                          }
+                                          return null;
+                                        },
+
+                                        maxSuggestionsInViewPort: 4,
+                                        scrollbarAlwaysVisible: false,
+                                        offset: Offset(0, kToolbarHeight),
+                                        itemHeight: (57),
+                                        emptyWidget: Padding(
+                                          padding: REdgeInsets.symmetric(
+                                              horizontal: 16, vertical: 10),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Party not found',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 15.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AcnooAppColors.k02,
+                                                ),
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.add_circle,
+                                                    color:
+                                                        AcnooAppColors.kPrimary,
+                                                    size: 20.sp,
+                                                  ),
+                                                  RSizedBox(width: 4),
+                                                  Text(
+                                                    'Add New',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 15.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
                                                       color: AcnooAppColors
                                                           .kPrimary,
-                                                      size: 20.sp,
                                                     ),
-                                                    RSizedBox(width: 4),
-                                                    Text(
-                                                      'Add New',
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 15.sp,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color: AcnooAppColors
-                                                            .kPrimary,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                )
-                                              ],
-                                            ),
+                                                  ),
+                                                ],
+                                              )
+                                            ],
+                                          ),
+                                        ),
+
+                                        suggestions: [
+                                          // First Item
+                                          AcnooDropdownSearchItem.firstItem<
+                                              Party>(
+                                            title: 'Showing Saved Parties',
+                                            subTitle: 'Add New',
+                                            onTap: () async {
+                                              FocusScope.of(context).unfocus();
+                                              await Get.toNamed(
+                                                '/parties-list',
+                                              )?.then(
+                                                (value) => controller
+                                                    .getSupplierList(),
+                                              );
+                                            },
                                           ),
 
-                                          suggestions: [
-                                            // First Item
-                                            AcnooDropdownSearchItem.firstItem<
-                                                Party>(
-                                              title: 'Showing Saved Parties',
-                                              subTitle: 'Add New',
-                                              onTap: () async {
-                                                FocusScope.of(context)
-                                                    .unfocus();
-                                                await Get.toNamed(
-                                                  '/parties-list',
-                                                )?.then(
-                                                  (value) => controller
-                                                      .getSupplierList(),
-                                                );
-                                              },
-                                            ),
-
-                                            //Parties List
-                                            ...controller.supplierList
-                                                .map(
-                                                  (party) =>
-                                                      AcnooDropdownSearchItem
-                                                          .otherItems<Party>(
-                                                    searchKey: party.name!,
-                                                    leadingTitle: Text(
-                                                      party.name ?? '',
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            Color(0xff1A1A1A),
-                                                      ),
-                                                    ),
-                                                    leadingSubtitle: Text(
-                                                      party.phone ?? '',
-                                                    ),
-                                                    tralingTitle: Text(
-                                                      'Balance',
-                                                    ),
-                                                    tralingSubtitle: Text(
-                                                      "\$${(party.balance ?? 0).abs().addCommaSeparator}",
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 14,
-                                                        color: switch (party
-                                                            .balanceInfo
-                                                            ?.openingBalanceType) {
-                                                          "Advance" =>
-                                                            AcnooAppColors.k10,
-                                                          "Due" =>
-                                                            AcnooAppColors.k05,
-                                                          _ =>
-                                                            AcnooAppColors.k05
-                                                        },
-                                                      ),
-                                                    ),
-                                                    item: party,
-                                                  ),
-                                                )
-                                                .toList(),
-                                          ],
-
-                                          onSearchTextChanged: (query) {
-                                            controller.selectedParty.value =
-                                                null;
-                                            controller.searchKey(query);
-
-                                            return controller.supplierList
-                                                .map(
-                                                  (party) =>
-                                                      AcnooDropdownSearchItem
-                                                          .otherItems<Party>(
-                                                    searchKey: party.name!,
-                                                    leadingTitle: Text(
-                                                      party.name ?? '',
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            Color(0xff1A1A1A),
-                                                      ),
-                                                    ),
-                                                    leadingSubtitle: Text(
-                                                      party.phone ?? '',
-                                                    ),
-                                                    tralingTitle: Text(
-                                                      'Balance',
-                                                    ),
-                                                    tralingSubtitle: Text(
-                                                      "\$${(party.balance ?? 0).abs().addCommaSeparator}",
-                                                      style: AcnooTextStyle
-                                                          .kSubtitleText
-                                                          .copyWith(
-                                                        fontSize: 14,
-                                                        color: switch (party
-                                                            .balanceInfo
-                                                            ?.openingBalanceType) {
-                                                          "Advance" =>
-                                                            AcnooAppColors.k10,
-                                                          "Due" =>
-                                                            AcnooAppColors.k05,
-                                                          _ =>
-                                                            AcnooAppColors.k05
-                                                        },
-                                                      ),
+                                          //Parties List
+                                          ...controller.supplierList
+                                              .map(
+                                                (party) =>
+                                                    AcnooDropdownSearchItem
+                                                        .otherItems<Party>(
+                                                  searchKey: party.name!,
+                                                  leadingTitle: Text(
+                                                    party.name ?? '',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: Color(0xff1A1A1A),
                                                     ),
                                                   ),
-                                                )
-                                                .toList();
-                                          },
-                                          onSuggestionTap: (selected) {
-                                            FocusScope.of(context).unfocus();
-                                            controller.selectedParty(
-                                              selected.item,
-                                            );
-                                            controller.getSupplierList();
-                                          },
-                                        ),
-                                        controller.supplierList,
+                                                  leadingSubtitle: Text(
+                                                    party.phone ?? '',
+                                                  ),
+                                                  tralingTitle: Text(
+                                                    'Balance',
+                                                  ),
+                                                  tralingSubtitle: Text(
+                                                    "\$${(party.balance ?? 0).abs().addCommaSeparator}",
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      color: switch (party
+                                                          .balanceInfo
+                                                          ?.openingBalanceType) {
+                                                        "Advance" =>
+                                                          AcnooAppColors.k10,
+                                                        "Due" =>
+                                                          AcnooAppColors.k05,
+                                                        _ => AcnooAppColors.k05
+                                                      },
+                                                    ),
+                                                  ),
+                                                  item: party,
+                                                ),
+                                              )
+                                              .toList(),
+                                        ],
+
+                                        onSearchTextChanged: (query) {
+                                          controller.selectedParty.value = null;
+                                          controller.searchKey(query);
+
+                                          return controller.supplierList
+                                              .map(
+                                                (party) =>
+                                                    AcnooDropdownSearchItem
+                                                        .otherItems<Party>(
+                                                  searchKey: party.name!,
+                                                  leadingTitle: Text(
+                                                    party.name ?? '',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: Color(0xff1A1A1A),
+                                                    ),
+                                                  ),
+                                                  leadingSubtitle: Text(
+                                                    party.phone ?? '',
+                                                  ),
+                                                  tralingTitle: Text(
+                                                    'Balance',
+                                                  ),
+                                                  tralingSubtitle: Text(
+                                                    "\$${(party.balance ?? 0).abs().addCommaSeparator}",
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 14,
+                                                      color: switch (party
+                                                          .balanceInfo
+                                                          ?.openingBalanceType) {
+                                                        "Advance" =>
+                                                          AcnooAppColors.k10,
+                                                        "Due" =>
+                                                          AcnooAppColors.k05,
+                                                        _ => AcnooAppColors.k05
+                                                      },
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                              .toList();
+                                        },
+                                        onSuggestionTap: (selected) {
+                                          FocusScope.of(context).unfocus();
+                                          controller.selectedParty(
+                                            selected.item,
+                                          );
+                                          controller.getSupplierList();
+                                        },
                                       ),
-                                      RSizedBox(height: 20),
-                                    ],
-                                  ),
+                                      controller.supplierList,
+                                    ),
+                                    RSizedBox(height: 20),
+                                  ],
                                 ),
 
-                                Visibility(
-                                  visible: controller
-                                      .drawerSettings['Items Section']![
-                                          'Warehouse']!
-                                      .value,
-                                  child: DropdownButtonFormField2(
-                                    hint: Text('Select Warehouse'),
-                                    decoration:
-                                        InputDecoration(labelText: 'Warehouse'),
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 16.sp,
-                                      color: AcnooAppColors.k02,
+                                DropdownButtonFormField2(
+                                  hint: Text('Select Warehouse'),
+                                  decoration:
+                                      InputDecoration(labelText: 'Warehouse'),
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontSize: 16.sp,
+                                    color: AcnooAppColors.k02,
+                                  ),
+                                  iconStyleData: IconStyleData(
+                                      icon: Icon(UniconsLine.angle_down)),
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: 366.w,
+                                    maxHeight: 300.h,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(6),
                                     ),
-                                    iconStyleData: IconStyleData(
-                                        icon: Icon(UniconsLine.angle_down)),
-                                    dropdownStyleData: DropdownStyleData(
-                                      width: 366.w,
-                                      maxHeight: 300.h,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(6),
-                                      ),
-                                    ),
-                                    items: [
-                                      //First Item
-                                      DropdownMenuItem(
-                                        enabled: false,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Select Warehouse',
+                                  ),
+                                  items: [
+                                    //First Item
+                                    DropdownMenuItem(
+                                      enabled: false,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            'Select Warehouse',
+                                            style: AcnooTextStyle.kSubtitleText
+                                                .copyWith(
+                                              fontSize: 14.spMax,
+                                              color: AcnooAppColors.k03,
+                                            ),
+                                          ),
+                                          Text.rich(
+                                            TextSpan(
+                                              text: '+ Add New',
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
                                                 fontSize: 14.spMax,
-                                                color: AcnooAppColors.k03,
+                                                color: AcnooAppColors.kPrimary,
                                               ),
+                                              recognizer: TapGestureRecognizer()
+                                                ..onTap = () async {
+                                                  controller.selectedWarehouse
+                                                      .value = null;
+                                                  controller.update();
+                                                  await Get.offNamed(
+                                                    '/warehouse-list',
+                                                    //Sending blank object to trigger !=null condition on CategoryListView
+                                                    arguments: {},
+                                                  )?.then(
+                                                    (value) {
+                                                      controller
+                                                          .selectedWarehouse(
+                                                        controller.warehouseRepo
+                                                            .warehouseList
+                                                            .firstWhere(
+                                                          (element) =>
+                                                              element.id ==
+                                                              value,
+                                                        ),
+                                                      );
+                                                      controller.update();
+                                                    },
+                                                  );
+                                                },
                                             ),
-                                            Text.rich(
-                                              TextSpan(
-                                                text: '+ Add New',
-                                                style: AcnooTextStyle
-                                                    .kSubtitleText
-                                                    .copyWith(
-                                                  fontSize: 14.spMax,
-                                                  color:
-                                                      AcnooAppColors.kPrimary,
-                                                ),
-                                                recognizer:
-                                                    TapGestureRecognizer()
-                                                      ..onTap = () async {
-                                                        controller
-                                                            .selectedWarehouse
-                                                            .value = null;
-                                                        controller.update();
-                                                        await Get.offNamed(
-                                                          '/warehouse-list',
-                                                          //Sending blank object to trigger !=null condition on CategoryListView
-                                                          arguments: {},
-                                                        )?.then(
-                                                          (value) {
-                                                            controller
-                                                                .selectedWarehouse(
-                                                              controller
-                                                                  .warehouseRepo
-                                                                  .warehouseList
-                                                                  .firstWhere(
-                                                                (element) =>
-                                                                    element
-                                                                        .id ==
-                                                                    value,
-                                                              ),
-                                                            );
-                                                            controller.update();
-                                                          },
-                                                        );
-                                                      },
-                                              ),
-                                            )
-                                          ],
-                                        ),
+                                          )
+                                        ],
                                       ),
+                                    ),
 
-                                      //warehouse list
-                                      ...List.generate(
-                                        controller
-                                            .warehouseRepo.warehouseList.length,
-                                        (index) => DropdownMenuItem(
-                                          child: Text(controller.warehouseRepo
-                                              .warehouseList[index].name),
-                                          value: controller.warehouseRepo
-                                              .warehouseList[index],
-                                        ),
-                                      )
-                                    ],
-                                    value: controller.selectedWarehouse.value,
-                                    onChanged: (value) {
-                                      controller.selectedWarehouse(value);
-                                      controller.update();
-                                    },
-                                  ),
+                                    //warehouse list
+                                    ...List.generate(
+                                      controller
+                                          .warehouseRepo.warehouseList.length,
+                                      (index) => DropdownMenuItem(
+                                        child: Text(controller.warehouseRepo
+                                            .warehouseList[index].name),
+                                        value: controller
+                                            .warehouseRepo.warehouseList[index],
+                                      ),
+                                    )
+                                  ],
+                                  value: controller.selectedWarehouse.value,
+                                  onChanged: (value) {
+                                    controller.selectedWarehouse(value);
+                                    controller.update();
+                                  },
                                 ),
 
                                 RSizedBox(height: 16),
@@ -767,36 +692,23 @@ class AddPurchaseView extends StatelessWidget {
                                                         discountInPercent: product
                                                                 .discountInPercent ??
                                                             0,
-                                                        showItemName: controller
-                                                            .drawerSettings[
-                                                                'Items Section']![
-                                                                'Item Name']!
-                                                            .value,
+                                                        showItemName: true,
+                                                        showItemQty: true,
                                                         showItemPrice: controller
-                                                            .drawerSettings[
-                                                                'Items Section']![
-                                                                'Item Price']!
-                                                            .value,
-                                                        showItemQty: controller
-                                                            .drawerSettings[
-                                                                'Items Section']![
-                                                                'Quantity']!
-                                                            .value,
+                                                                    .drawerSettings[
+                                                                'item_info']![
+                                                            'sale_price']!,
                                                         showFreeQty: controller
-                                                            .drawerSettings[
-                                                                'Items Section']![
-                                                                'Free Items']!
-                                                            .value,
-                                                        showItemDiscount: controller
-                                                            .drawerSettings[
-                                                                'Items Section']![
-                                                                'Discount']!
-                                                            .value,
+                                                                    .drawerSettings[
+                                                                'item_info']![
+                                                            'free_quantity']!,
+                                                        showItemDiscount:
+                                                            controller.drawerSettings[
+                                                                    'item_info']![
+                                                                'discount']!,
                                                         showItemTax: controller
-                                                            .drawerSettings[
-                                                                'Items Section']![
-                                                                'Tax']!
-                                                            .value,
+                                                                .drawerSettings[
+                                                            'item_info']!['tax']!,
                                                       ),
                                                       direction:
                                                           Axis.horizontal,
@@ -1010,16 +922,12 @@ class AddPurchaseView extends StatelessWidget {
                                     children: [
                                       //Tax & Discount
                                       Visibility(
-                                        visible: controller
-                                                .drawerSettings[
-                                                    'Taxes, Discount & Total']![
-                                                    'Discount']!
-                                                .value ||
-                                            controller
-                                                .drawerSettings[
-                                                    'Taxes, Discount & Total']![
-                                                    'Tax']!
-                                                .value,
+                                        visible: controller.drawerSettings[
+                                                    'taxes_discount_total']![
+                                                'discount']! ||
+                                            controller.drawerSettings[
+                                                    'taxes_discount_total']![
+                                                'vat']!,
                                         child: Column(
                                           children: [
                                             //Title Section
@@ -1057,10 +965,9 @@ class AddPurchaseView extends StatelessWidget {
                                                   // VAT Amount
                                                   Visibility(
                                                     visible: controller
-                                                        .drawerSettings[
-                                                            'Taxes, Discount & Total']![
-                                                            'Tax']!
-                                                        .value,
+                                                                .drawerSettings[
+                                                            'taxes_discount_total']![
+                                                        'vat']!,
                                                     child: Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
@@ -1158,10 +1065,9 @@ class AddPurchaseView extends StatelessWidget {
                                                   //Discount
                                                   Visibility(
                                                     visible: controller
-                                                        .drawerSettings[
-                                                            'Taxes, Discount & Total']![
-                                                            'Discount']!
-                                                        .value,
+                                                                .drawerSettings[
+                                                            'taxes_discount_total']![
+                                                        'discount']!,
                                                     child: Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
@@ -1607,6 +1513,7 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 ),
 
+                                /*
                                 //Interest Rate
                                 Visibility(
                                   visible: controller
@@ -1983,6 +1890,8 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 )
                               */
+
+                                */
                               ],
                             ),
                           ),
@@ -2152,10 +2061,8 @@ class AddPurchaseView extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Visibility(
-                                  visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Description']!
-                                      .value,
+                                  visible: controller.drawerSettings[
+                                      'transaction_header']!['description']!,
                                   child: Expanded(
                                     flex: 7,
                                     child: RSizedBox(
@@ -2170,10 +2077,8 @@ class AddPurchaseView extends StatelessWidget {
                                   ),
                                 ),
                                 Visibility(
-                                  visible: controller
-                                      .drawerSettings['Transaction Header']![
-                                          'Image']!
-                                      .value,
+                                  visible: controller.drawerSettings[
+                                      'transaction_header']!['image']!,
                                   child: Row(
                                     children: [
                                       RSizedBox(width: 10),

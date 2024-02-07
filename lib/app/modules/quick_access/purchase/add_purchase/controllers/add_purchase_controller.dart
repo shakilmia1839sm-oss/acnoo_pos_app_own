@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
@@ -27,6 +28,7 @@ import '../../../../../widgets/constants.dart';
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  /*
   Map<String, Map<String, RxBool>> drawerSettings = {
     'Transaction Header': {
       'Invoice No': true.obs,
@@ -58,8 +60,35 @@ class AddPurchaseController extends GetxController {
       "Installment Start Date": true.obs,
     }
   };
-
+  */
   //-----------Add Purchase Drawer Key----------//
+
+  //-------------Purchase Drawer Settings--------------//
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  Map<String, Map<String, bool>> drawerSettings = {};
+
+  Future<void> handleSavingSettings({
+    required bool isOpened,
+    Function(String error)? onError,
+  }) async {
+    if (!isOpened) {
+      try {
+        String? _savedSettings = await businessSettings.updateBusinessSettings(
+          settingsType: ABSettingsType.PURCHASE,
+          settings: drawerSettings,
+        );
+
+        if (_savedSettings != null) {
+          await onError?.call(_savedSettings);
+        }
+      } catch (error) {
+        await onError?.call(
+          'An unexpected error occurred while saving settings.',
+        );
+      }
+    }
+  }
+  //-------------Purchase Drawer Settings--------------//
 
   //-----------Api Repos------------//
   final partiesRepo = PartiesRepoSingleton.instance;
@@ -575,8 +604,21 @@ class AddPurchaseController extends GetxController {
   void onInit() async {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
-
     isEditMode = Get.arguments['isEditMode'] ?? false;
+    //--------Purchase Drawer Settings--------//
+    businessSettings.cloudSettings?.purchaseSettings
+        ?.toJson()
+        .forEach((key, value) {
+      Map<String, Map<String, bool>> _temp = {};
+      _temp[key] = {};
+      value.forEach((innerKey, innerValue) {
+        if (innerValue is bool) {
+          _temp[key]![innerKey] = innerValue;
+        }
+      });
+      drawerSettings.addAll(_temp);
+    });
+    //--------Purchase Drawer Settings--------//
 
     //------------------Search Debouncer-------------------//
     getSupplierList();

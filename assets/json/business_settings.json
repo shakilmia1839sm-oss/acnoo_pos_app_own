@@ -51,18 +51,18 @@
                     "download_form": false,
                     "upload_form": true
                 },
-                "invoice_prefix": {
-                    "sale_prefix": "8989",
-                    "purchase_prefix": "8989",
-                    "sale_invoice_prefix": false,
-                    "purchase_invoice_prefix": false
-                },
                 "application": {
                     "online_sale": false,
                     "currency": "USD",
                     "backup": true,
                     "backup_duration": "7 Days",
                     "tin_number": false
+                },
+                "invoice_prefix": {
+                    "sale_prefix": "8989",
+                    "purchase_prefix": "8989",
+                    "sale_invoice_prefix": false,
+                    "purchase_invoice_prefix": false
                 },
                 "scanner_settings": {
                     "barcode_scanner": false
@@ -76,18 +76,19 @@
                     "image": true,
                     "due_date": false
                 },
+                "taxes_discount_total": {
+                    "discount": true,
+                    "vat": true
+                },
                 "item_info": {
                     "sale_price": false,
                     "wholesale_price": false,
                     "dealer_price": false,
                     "unit": false,
+                    "serial_no": true,
                     "free_quantity": false,
                     "discount": true,
                     "tax": true
-                },
-                "taxes_discount_total": {
-                    "discount": true,
-                    "vat": true
                 },
                 "loan": {
                     "interest": true,
@@ -111,7 +112,11 @@
                     "due_date": false
                 },
                 "item_info": {
-                    "item_price": false,
+                    "sale_price": false,
+                    "wholesale_price": false,
+                    "dealer_price": false,
+                    "unit": false,
+                    "serial_no": true,
                     "free_quantity": false,
                     "discount": true,
                     "tax": true
@@ -140,8 +145,8 @@
                     "nid_passport": true
                 },
                 "reference": {
-                    "address": true,
                     "email": true,
+                    "address": true,
                     "nid_passport": true
                 }
             },
@@ -209,6 +214,6 @@
             }
         },
         "created_at": "2024-01-17T10:17:01.000000Z",
-        "updated_at": "2024-02-07T05:17:59.000000Z"
+        "updated_at": "2024-02-07T07:59:48.000000Z"
     }
 }

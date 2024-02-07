@@ -75,6 +75,7 @@ class AcnooSettingsDict {
     "sale_sale_due_sms": "Sale Due SMS",
     "sale_sale_loan_sms": "Sale Loan SMS",
     "sale_due_date": "Due Date",
+    "sale_serial_no": "Serial No.",
 
     // Purchase Settings
     "purchase_transaction_header": "Transaction Header",
@@ -88,6 +89,25 @@ class AcnooSettingsDict {
     "purchase_taxes_discount_total": "Total Taxes & Discount",
     "purchase_discount": "Discount",
     "purchase_tax": "Tax",
+    "purchase_loan": "Loan",
+    "purchase_interest": "Interest",
+    "purchase_Number_of_installment": "Number of Installment",
+    "purchase_amount_of_installment": "Installment Amount",
+    "purchase_collect": "Collect",
+    "purchase_installment_start_date": "Installment Start Date",
+    "purchase_item_info": "Item Info",
+    "purchase_sale_price": "Sale Price",
+    "purchase_wholesale_price": "Wholesale Price",
+    "purchase_dealer_price": "Dealer Price",
+    "purchase_unit": "Unit",
+    "purchase_free_quantity": "Free Quantity",
+    "purchase_vat": "VAT",
+    "purchase_sms": "SMS",
+    "purchase_sale_sms": "Sale SMS",
+    "purchase_sale_due_sms": "Sale Due SMS",
+    "purchase_sale_loan_sms": "Sale Loan SMS",
+    "purchase_due_date": "Due Date",
+    "purchase_serial_no": "Serial No.",
 
     // Party Settings
     "party_party_section": "Party Section",

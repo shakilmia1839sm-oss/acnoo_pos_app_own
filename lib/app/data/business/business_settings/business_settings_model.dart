@@ -541,8 +541,8 @@ class Product {
   Variation? variation;
   ItemStock? itemStock;
   BulkProduct? bulkProduct;
-  InvoicePrefix? invoicePrefix;
   Application? application;
+  InvoicePrefix? invoicePrefix;
   ScannerSettings? scannerSettings;
 
   Product({
@@ -552,8 +552,8 @@ class Product {
     this.variation,
     this.itemStock,
     this.bulkProduct,
-    this.invoicePrefix,
     this.application,
+    this.invoicePrefix,
     this.scannerSettings,
   });
 
@@ -578,12 +578,12 @@ class Product {
         bulkProduct: json["bulk_product"] == null
             ? null
             : BulkProduct.fromJson(json["bulk_product"]),
-        invoicePrefix: json["invoice_prefix"] == null
-            ? null
-            : InvoicePrefix.fromJson(json["invoice_prefix"]),
         application: json["application"] == null
             ? null
             : Application.fromJson(json["application"]),
+        invoicePrefix: json["invoice_prefix"] == null
+            ? null
+            : InvoicePrefix.fromJson(json["invoice_prefix"]),
         scannerSettings: json["scanner_settings"] == null
             ? null
             : ScannerSettings.fromJson(json["scanner_settings"]),
@@ -596,8 +596,8 @@ class Product {
         "variation": variation?.toJson(),
         "item_stock": itemStock?.toJson(),
         "bulk_product": bulkProduct?.toJson(),
-        "invoice_prefix": invoicePrefix?.toJson(),
         "application": application?.toJson(),
+        "invoice_prefix": invoicePrefix?.toJson(),
         "scanner_settings": scannerSettings?.toJson(),
       };
 }
@@ -955,13 +955,21 @@ class PurchaseSettings {
 }
 
 class PurchaseSettingsItemInfo {
-  bool? itemPrice;
+  bool? salePrice;
+  bool? wholesalePrice;
+  bool? dealerPrice;
+  bool? unit;
+  bool? serialNo;
   bool? freeQuantity;
   bool? discount;
   bool? tax;
 
   PurchaseSettingsItemInfo({
-    this.itemPrice,
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
+    this.unit,
+    this.serialNo,
     this.freeQuantity,
     this.discount,
     this.tax,
@@ -974,14 +982,22 @@ class PurchaseSettingsItemInfo {
 
   factory PurchaseSettingsItemInfo.fromJson(Map<String, dynamic> json) =>
       PurchaseSettingsItemInfo(
-        itemPrice: json["item_price"],
+        salePrice: json["sale_price"],
+        wholesalePrice: json["wholesale_price"],
+        dealerPrice: json["dealer_price"],
+        unit: json["unit"],
+        serialNo: json["serial_no"],
         freeQuantity: json["free_quantity"],
         discount: json["discount"],
         tax: json["tax"],
       );
 
   Map<String, dynamic> toJson() => {
-        "item_price": itemPrice,
+        "sale_price": salePrice,
+        "wholesale_price": wholesalePrice,
+        "dealer_price": dealerPrice,
+        "unit": unit,
+        "serial_no": serialNo,
         "free_quantity": freeQuantity,
         "discount": discount,
         "tax": tax,
@@ -1080,15 +1096,15 @@ class TransactionHeader {
 
 class SaleSettings {
   TransactionHeader? transactionHeader;
-  SaleSettingsItemInfo? itemInfo;
   TaxesDiscountTotal? taxesDiscountTotal;
+  PurchaseSettingsItemInfo? itemInfo;
   Loan? loan;
   SaleSettingsSms? sms;
 
   SaleSettings({
     this.transactionHeader,
-    this.itemInfo,
     this.taxesDiscountTotal,
+    this.itemInfo,
     this.loan,
     this.sms,
   });
@@ -1102,68 +1118,22 @@ class SaleSettings {
         transactionHeader: json["transaction_header"] == null
             ? null
             : TransactionHeader.fromJson(json["transaction_header"]),
-        itemInfo: json["item_info"] == null
-            ? null
-            : SaleSettingsItemInfo.fromJson(json["item_info"]),
         taxesDiscountTotal: json["taxes_discount_total"] == null
             ? null
             : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
+        itemInfo: json["item_info"] == null
+            ? null
+            : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
         loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         sms: json["sms"] == null ? null : SaleSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader?.toJson(),
-        "item_info": itemInfo?.toJson(),
         "taxes_discount_total": taxesDiscountTotal?.toJson(),
+        "item_info": itemInfo?.toJson(),
         "loan": loan?.toJson(),
         "sms": sms?.toJson(),
-      };
-}
-
-class SaleSettingsItemInfo {
-  bool? salePrice;
-  bool? wholesalePrice;
-  bool? dealerPrice;
-  bool? unit;
-  bool? freeQuantity;
-  bool? discount;
-  bool? tax;
-
-  SaleSettingsItemInfo({
-    this.salePrice,
-    this.wholesalePrice,
-    this.dealerPrice,
-    this.unit,
-    this.freeQuantity,
-    this.discount,
-    this.tax,
-  });
-
-  factory SaleSettingsItemInfo.fromRawJson(String str) =>
-      SaleSettingsItemInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory SaleSettingsItemInfo.fromJson(Map<String, dynamic> json) =>
-      SaleSettingsItemInfo(
-        salePrice: json["sale_price"],
-        wholesalePrice: json["wholesale_price"],
-        dealerPrice: json["dealer_price"],
-        unit: json["unit"],
-        freeQuantity: json["free_quantity"],
-        discount: json["discount"],
-        tax: json["tax"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "sale_price": salePrice,
-        "wholesale_price": wholesalePrice,
-        "dealer_price": dealerPrice,
-        "unit": unit,
-        "free_quantity": freeQuantity,
-        "discount": discount,
-        "tax": tax,
       };
 }
 
