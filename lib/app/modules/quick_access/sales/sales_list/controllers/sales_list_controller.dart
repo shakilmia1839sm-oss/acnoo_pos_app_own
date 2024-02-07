@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
-// import 'package:invoice_generator/invoice_generator.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
@@ -142,24 +142,24 @@ class SalesListController extends GetxController {
   }
 
   Future<String?> handleGeneratingInvoice(SaleData saleData) async {
-    // // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
-    // // if (!_hasStoragePermission) return null;
-    //
-    // String? _path;
-    // await Get.showOverlay(
-    //   asyncFunction: () async {
-    //     _path = await InvoicePDFGenerator.generateInvoicePDF(
-    //       invoiceModel: imh.convertToInvoiceModel(
-    //         userInfo!,
-    //         saleData: saleData,
-    //       ),
-    //       settingsModel: businessSettings.invoicePrintSettingsModel(),
-    //     );
-    //   },
-    //   loadingWidget: AcnooLoadingWidget(),
-    // );
-    //
-    // return _path;
+    bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
+    if (!_hasStoragePermission) return null;
+
+    String? _path;
+    await Get.showOverlay(
+      asyncFunction: () async {
+        _path = await InvoicePDFGenerator.generateInvoicePDF(
+          invoiceModel: imh.convertToInvoiceModel(
+            userInfo!,
+            saleData: saleData,
+          ),
+          settingsModel: businessSettings.invoicePrintSettingsModel(),
+        );
+      },
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
   }
 
   //Drawer Settings
