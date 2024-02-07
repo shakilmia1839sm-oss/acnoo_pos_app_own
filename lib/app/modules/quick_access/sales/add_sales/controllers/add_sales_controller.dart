@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
@@ -295,37 +296,32 @@ class AddSalesController extends GetxController {
 
   //-------------Add Sales Form Field Controlelrs--------------//
 
-  //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Transaction Header': {
-      'Invoice No': true.obs,
-      'Date': true.obs,
-      'Time on Transaction': false.obs,
-      'Parties name of billing': true.obs,
-      'Sales By': true.obs,
-      'Description': true.obs,
-      'Image': true.obs,
-    },
-    'Items Section': {
-      'Item Name': true.obs,
-      'Item Price': false.obs,
-      'Quantity': true.obs,
-      'Free Items': false.obs,
-      'Discount': true.obs,
-      'Tax': true.obs,
-    },
-    'Taxes, Discount & Total': {
-      'Discount': true.obs,
-      'Tax': true.obs,
-    },
-    'Loan': {
-      "Interest": true.obs,
-      "Number of installment": true.obs,
-      "Amount of Installment": true.obs,
-      "Collect": true.obs,
-      "Installment Start Date": true.obs,
+  //-------------Sales Drawer Settings--------------//
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  Map<String, Map<String, bool>> drawerSettings = {};
+
+  Future<void> handleSavingSettings({
+    required bool isOpened,
+    Function(String error)? onError,
+  }) async {
+    if (!isOpened) {
+      try {
+        String? _savedSettings = await businessSettings.updateBusinessSettings(
+          settingsType: ABSettingsType.SALE,
+          settings: drawerSettings,
+        );
+
+        if (_savedSettings != null) {
+          await onError?.call(_savedSettings);
+        }
+      } catch (error) {
+        await onError?.call(
+          'An unexpected error occurred while saving settings.',
+        );
+      }
     }
-  };
+  }
+  //-------------Sales Drawer Settings--------------//
 
   //--------Get Salable Customer's List---------//
   RxList<partiesModel.Party> customerList = RxList<partiesModel.Party>([]);
@@ -454,7 +450,7 @@ class AddSalesController extends GetxController {
   }
   //-----Calculate Item Qty-----//
 
- double getPriceBasedOnPartyType(TransactionableProduct product) {
+  double getPriceBasedOnPartyType(TransactionableProduct product) {
     if (selectedParty.value != null) {
       switch (selectedParty.value!.partyType) {
         case '3':
@@ -468,7 +464,7 @@ class AddSalesController extends GetxController {
         default:
           return product.salePrice.toDouble();
       }
-    }else{
+    } else {
       return product.salePrice.toDouble();
     }
   }
@@ -1078,6 +1074,21 @@ class AddSalesController extends GetxController {
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     selectedSalesMode.value = salesMode.first;
     selectedProducts(salesRepo.items);
+
+    //--------Sale Drawer Settings--------//
+    businessSettings.cloudSettings?.saleSettings
+        ?.toJson()
+        .forEach((key, value) {
+      Map<String, Map<String, bool>> _temp = {};
+      _temp[key] = {};
+      value.forEach((innerKey, innerValue) {
+        if (innerValue is bool) {
+          _temp[key]![innerKey] = innerValue;
+        }
+      });
+      drawerSettings.addAll(_temp);
+    });
+    //--------Sale Drawer Settings--------//
 
     isEditMode = Get.arguments['isEditMode'] ?? false;
 

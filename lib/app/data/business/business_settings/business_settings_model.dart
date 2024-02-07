@@ -525,12 +525,12 @@ class PartySection {
 
   factory PartySection.fromJson(Map<String, dynamic> json) => PartySection(
         phoneNumber: json["phone_number"],
-        email: json["Email"],
+        email: json["email"],
       );
 
   Map<String, dynamic> toJson() => {
         "phone_number": phoneNumber,
-        "Email": email,
+        "email": email,
       };
 }
 
@@ -955,17 +955,13 @@ class PurchaseSettings {
 }
 
 class PurchaseSettingsItemInfo {
-  bool? itemName;
   bool? itemPrice;
-  bool? quantity;
   bool? freeQuantity;
   bool? discount;
   bool? tax;
 
   PurchaseSettingsItemInfo({
-    this.itemName,
     this.itemPrice,
-    this.quantity,
     this.freeQuantity,
     this.discount,
     this.tax,
@@ -978,18 +974,14 @@ class PurchaseSettingsItemInfo {
 
   factory PurchaseSettingsItemInfo.fromJson(Map<String, dynamic> json) =>
       PurchaseSettingsItemInfo(
-        itemName: json["item_name"],
         itemPrice: json["item_price"],
-        quantity: json["quantity"],
         freeQuantity: json["free_quantity"],
         discount: json["discount"],
         tax: json["tax"],
       );
 
   Map<String, dynamic> toJson() => {
-        "item_name": itemName,
         "item_price": itemPrice,
-        "quantity": quantity,
         "free_quantity": freeQuantity,
         "discount": discount,
         "tax": tax,
@@ -1024,11 +1016,11 @@ class PurchaseSettingsSms {
 
 class TaxesDiscountTotal {
   bool? discount;
-  bool? tax;
+  bool? vat;
 
   TaxesDiscountTotal({
     this.discount,
-    this.tax,
+    this.vat,
   });
 
   factory TaxesDiscountTotal.fromRawJson(String str) =>
@@ -1039,12 +1031,12 @@ class TaxesDiscountTotal {
   factory TaxesDiscountTotal.fromJson(Map<String, dynamic> json) =>
       TaxesDiscountTotal(
         discount: json["discount"],
-        tax: json["tax"],
+        vat: json["vat"],
       );
 
   Map<String, dynamic> toJson() => {
         "discount": discount,
-        "tax": tax,
+        "vat": vat,
       };
 }
 
@@ -1088,7 +1080,7 @@ class TransactionHeader {
 
 class SaleSettings {
   TransactionHeader? transactionHeader;
-  PurchaseSettingsItemInfo? itemInfo;
+  SaleSettingsItemInfo? itemInfo;
   TaxesDiscountTotal? taxesDiscountTotal;
   Loan? loan;
   SaleSettingsSms? sms;
@@ -1112,7 +1104,7 @@ class SaleSettings {
             : TransactionHeader.fromJson(json["transaction_header"]),
         itemInfo: json["item_info"] == null
             ? null
-            : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
+            : SaleSettingsItemInfo.fromJson(json["item_info"]),
         taxesDiscountTotal: json["taxes_discount_total"] == null
             ? null
             : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
@@ -1126,6 +1118,52 @@ class SaleSettings {
         "taxes_discount_total": taxesDiscountTotal?.toJson(),
         "loan": loan?.toJson(),
         "sms": sms?.toJson(),
+      };
+}
+
+class SaleSettingsItemInfo {
+  bool? salePrice;
+  bool? wholesalePrice;
+  bool? dealerPrice;
+  bool? unit;
+  bool? freeQuantity;
+  bool? discount;
+  bool? tax;
+
+  SaleSettingsItemInfo({
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
+    this.unit,
+    this.freeQuantity,
+    this.discount,
+    this.tax,
+  });
+
+  factory SaleSettingsItemInfo.fromRawJson(String str) =>
+      SaleSettingsItemInfo.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory SaleSettingsItemInfo.fromJson(Map<String, dynamic> json) =>
+      SaleSettingsItemInfo(
+        salePrice: json["sale_price"],
+        wholesalePrice: json["wholesale_price"],
+        dealerPrice: json["dealer_price"],
+        unit: json["unit"],
+        freeQuantity: json["free_quantity"],
+        discount: json["discount"],
+        tax: json["tax"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "sale_price": salePrice,
+        "wholesale_price": wholesalePrice,
+        "dealer_price": dealerPrice,
+        "unit": unit,
+        "free_quantity": freeQuantity,
+        "discount": discount,
+        "tax": tax,
       };
 }
 

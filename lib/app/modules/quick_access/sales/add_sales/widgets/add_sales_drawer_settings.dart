@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/add_sales_controller.dart';
 
 class AddSalesSettingsDrawer extends StatelessWidget {
-  const AddSalesSettingsDrawer({Key? key, required this.controller})
-      : super(key: key);
+  const AddSalesSettingsDrawer({super.key, required this.controller});
   final AddSalesController controller;
 
   @override
@@ -74,29 +74,25 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 ),
                               ),
                               RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings['Transaction Header']!
-                                    .entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings['Transaction Header']!
-                                      .keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings['Transaction Header']!
-                                      .values
-                                      .toList()[index]
-                                      .value,
+                              ...controller
+                                  .drawerSettings["transaction_header"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.SALE.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings['Transaction Header']!
-                                        .values
-                                        .toList()[index]
-                                        .value = value;
+                                    controller.drawerSettings[
+                                            "transaction_header"]![entry.key] =
+                                        value;
                                     controller.update();
                                   },
                                 ),
-                              )
+                              ),
                             ],
                           ),
                           RSizedBox(height: 24),
@@ -116,22 +112,19 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 ),
                               ),
                               RSizedBox(height: 4),
-                              ...List.generate(
-                                controller.drawerSettings['Items Section']!
-                                    .entries.length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings['Items Section']!.keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings['Items Section']!.values
-                                      .toList()[index]
-                                      .value,
+                              ...controller.drawerSettings["item_info"]!.entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.SALE.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings['Items Section']!.values
-                                        .toList()[index]
-                                        .value = value;
+                                    controller.drawerSettings["item_info"]![
+                                        entry.key] = value;
                                     controller.update();
                                   },
                                 ),
@@ -155,30 +148,22 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 ),
                               ),
                               RSizedBox(height: 4),
-                              ...List.generate(
-                                controller
-                                    .drawerSettings['Taxes, Discount & Total']!
-                                    .entries
-                                    .length,
-                                (index) => BuildToggleRow(
-                                  title: controller
-                                      .drawerSettings[
-                                          'Taxes, Discount & Total']!
-                                      .keys
-                                      .toList()[index],
-                                  value: controller
-                                      .drawerSettings[
-                                          'Taxes, Discount & Total']!
-                                      .values
-                                      .toList()[index]
-                                      .value,
+                              ...controller
+                                  .drawerSettings["taxes_discount_total"]!
+                                  .entries
+                                  .map(
+                                (entry) => BuildToggleRow(
+                                  title: controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.SALE.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
                                   onChanged: (value) {
-                                    controller
-                                        .drawerSettings[
-                                            'Taxes, Discount & Total']!
-                                        .values
-                                        .toList()[index]
-                                        .value = value;
+                                    controller.drawerSettings[
+                                            "taxes_discount_total"]![
+                                        entry.key] = value;
                                     controller.update();
                                   },
                                 ),
@@ -205,21 +190,19 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                                 RSizedBox(height: 4),
-                                ...List.generate(
-                                  controller
-                                      .drawerSettings['Loan']!.entries.length,
-                                  (index) => BuildToggleRow(
-                                    title: controller
-                                        .drawerSettings['Loan']!.keys
-                                        .toList()[index],
-                                    value: controller
-                                        .drawerSettings['Loan']!.values
-                                        .toList()[index]
-                                        .value,
+                                ...controller.drawerSettings["loan"]!.entries
+                                    .map(
+                                  (entry) => BuildToggleRow(
+                                    title: controller.businessSettings.titleDict
+                                            .getSettingsTitle(
+                                          ABSettingsType.SALE.titlePrefix +
+                                              entry.key,
+                                        ) ??
+                                        '',
+                                    value: entry.value,
                                     onChanged: (value) {
-                                      controller.drawerSettings['Loan']!.values
-                                          .toList()[index]
-                                          .value = value;
+                                      controller.drawerSettings["loan"]![
+                                          entry.key] = value;
                                       controller.update();
                                     },
                                   ),
