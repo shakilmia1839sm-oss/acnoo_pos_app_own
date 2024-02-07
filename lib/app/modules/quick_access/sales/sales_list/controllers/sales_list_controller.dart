@@ -142,8 +142,8 @@ class SalesListController extends GetxController {
   }
 
   Future<String?> handleGeneratingInvoice(SaleData saleData) async {
-    bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
-    if (!_hasStoragePermission) return null;
+    // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
+    // if (!_hasStoragePermission) return null;
 
     String? _path;
     await Get.showOverlay(
