@@ -635,7 +635,7 @@ class IncomeCategoryTab extends StatelessWidget {
                                       arguments: {
                                         'isEditMode': true,
                                         'editValue':
-                                            controller.incomeCategory[index],
+                                            controller.categoryList.value[index],
                                       },
                                     ),
                                     child: Icon(

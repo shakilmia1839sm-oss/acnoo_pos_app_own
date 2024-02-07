@@ -101,6 +101,28 @@ class IncomeRepository {
     return null;
   }
 
+  Future<bool?> createCategory(String value, String title) async {
+    try {
+      String token = await _getJWT();
+      var data = FormData.fromMap({
+        'value': value,
+        'name': title
+      });
+      dio.Response _response = await _dioClient.post(
+        apiConf.categoryList,
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+        data: data,
+      );
+      return true;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+
   Future<bool?> createIncome(String date, String title, String categoryId, String amount, String method ,String note) async {
     try {
       String token = await _getJWT();
@@ -126,6 +148,54 @@ class IncomeRepository {
     return null;
   }
 
+  Future<bool?> createExpense(String date, String title, String categoryId, String amount, String method ,String note) async {
+    try {
+      String token = await _getJWT();
+      var data = FormData.fromMap({
+        'expense_date': date,
+        'income_expense_category_id': categoryId,
+        'sector': title,
+        'payment_type': method,
+        'amount': amount,
+        'note': note
+      });
+      dio.Response _response = await _dioClient.post(
+        apiConf.expenseList,
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+        data: data,
+      );
+      return true;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<bool?> updateCategory(String value, String title, String id) async {
+    try {
+      String token = await _getJWT();
+      var data = {
+        'value': value,
+        'name': title
+      };
+      dio.Response _response = await _dioClient.request(
+        apiConf.categoryList + "/$id",
+        options: dio.Options(
+          method: 'PATCH',
+          headers: _getHeaders(token: token),
+        ),
+        data: data,
+      );
+      return true;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+
   Future<bool?> updateIncome(String date, String title, String categoryId, String amount, String method ,String note, String id) async {
     try {
       String token = await _getJWT();
@@ -139,6 +209,31 @@ class IncomeRepository {
       };
       dio.Response _response = await _dioClient.put(
         apiConf.incomeList + "/$id",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+        data: data,
+      );
+      return true;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<bool?> updateExpense(String date, String title, String categoryId, String amount, String method ,String note, String id) async {
+    try {
+      String token = await _getJWT();
+      var data = {
+        'expense_date': date,
+        'income_expense_category_id': categoryId,
+        'sector': title,
+        'payment_type': method,
+        'amount': amount,
+        'note': note
+      };
+      dio.Response _response = await _dioClient.put(
+        apiConf.expenseList + "/$id",
         options: dio.Options(
           headers: _getHeaders(token: token),
         ),

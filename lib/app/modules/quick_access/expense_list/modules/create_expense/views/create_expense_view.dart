@@ -20,7 +20,9 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
         padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
         color: AcnooAppColors.kWhite,
         child: TextButton(
-          onPressed: () {},
+          onPressed: () {
+            controller.saveExpense();
+          },
           style: AcnooButtonStyle.kPrimaryTextButton,
           child: Text('Save'),
         ),
@@ -33,33 +35,33 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
               Row(
                 children: [
                   //Invoice
-                  Expanded(
-                    child: DropdownButtonFormField2(
-                      hint: Text('0'),
-                      decoration: InputDecoration(labelText: 'Invoice No'),
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 16.sp,
-                        color: AcnooAppColors.k02,
-                      ),
-                      iconStyleData:
-                          IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                      dropdownStyleData: DropdownStyleData(
-                        width: 121.w,
-                        maxHeight: 300.h,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(6)),
-                      ),
-                      items: List.generate(
-                        15,
-                        (index) => DropdownMenuItem(
-                          child: Text('${index + 1}'),
-                          value: index + 1,
-                        ),
-                      ),
-                      onChanged: (value) {},
-                    ),
-                  ),
-                  RSizedBox.horizontal(8),
+                  // Expanded(
+                  //   child: DropdownButtonFormField2(
+                  //     hint: Text('0'),
+                  //     decoration: InputDecoration(labelText: 'Invoice No'),
+                  //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                  //       fontSize: 16.sp,
+                  //       color: AcnooAppColors.k02,
+                  //     ),
+                  //     iconStyleData:
+                  //         IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                  //     dropdownStyleData: DropdownStyleData(
+                  //       width: 121.w,
+                  //       maxHeight: 300.h,
+                  //       decoration: BoxDecoration(
+                  //           borderRadius: BorderRadius.circular(6)),
+                  //     ),
+                  //     items: List.generate(
+                  //       15,
+                  //       (index) => DropdownMenuItem(
+                  //         child: Text('${index + 1}'),
+                  //         value: index + 1,
+                  //       ),
+                  //     ),
+                  //     onChanged: (value) {},
+                  //   ),
+                  // ),
+                  // RSizedBox.horizontal(8),
 
                   //Date
                   Expanded(
@@ -83,40 +85,41 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                         lastDate: DateTime(2024),
                       ).then(
                         (value) => controller.dateController.text =
-                            DateFormat('dd MMM YYYY').format(value!),
+                            DateFormat('dd/MM/yyyy').format(value!),
                       ),
                     ),
                   ),
-                  RSizedBox.horizontal(16),
-                  Expanded(
-                    child: TextFormField(
-                      controller: controller.timeController,
-                      readOnly: true,
-                      decoration: InputDecoration(
-                        labelText: 'Time',
-                        hintText: 'Enter Time',
-                        // suffixIcon: Icon(
-                        //   MdiIcons.clockOutline,
-                        //   size: 18.sp,
-                        // ),
-                        // suffixIconConstraints:
-                        //     BoxConstraints(minWidth: 16 * 1.5),
-                      ),
-                      onTap: () => showTimePicker(
-                        context: context,
-                        initialTime: TimeOfDay.now(),
-                      ).then(
-                        (value) => controller.timeController.text =
-                            value!.format(context),
-                      ),
-                    ),
-                  ),
+                  // RSizedBox.horizontal(16),
+                  // Expanded(
+                  //   child: TextFormField(
+                  //     controller: controller.timeController,
+                  //     readOnly: true,
+                  //     decoration: InputDecoration(
+                  //       labelText: 'Time',
+                  //       hintText: 'Enter Time',
+                  //       // suffixIcon: Icon(
+                  //       //   MdiIcons.clockOutline,
+                  //       //   size: 18.sp,
+                  //       // ),
+                  //       // suffixIconConstraints:
+                  //       //     BoxConstraints(minWidth: 16 * 1.5),
+                  //     ),
+                  //     onTap: () => showTimePicker(
+                  //       context: context,
+                  //       initialTime: TimeOfDay.now(),
+                  //     ).then(
+                  //       (value) => controller.timeController.text =
+                  //           value!.format(context),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
               RSizedBox.vertical(20),
 
               //Expense Title
               TextFormField(
+                controller: controller.expenseTitleController,
                 decoration: InputDecoration(
                   labelText: 'Expense Title',
                   hintText: 'Enter Expense',
@@ -138,21 +141,25 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                   width: 366.w,
                   maxHeight: 300.h,
                 ),
-                items: controller.expenseCategory
+                value: controller.selectedCategory.value,
+                items: controller.categoryList
                     .map(
                       (e) => DropdownMenuItem(
-                        child: Text(e),
+                        child: Text(e.name ?? "N/A"),
                         value: e,
                       ),
                     )
                     .toList(),
-                onChanged: (value) {},
+                onChanged: (value) {
+                  controller.selectedCategory.value = value!;
+                },
               ),
               RSizedBox(height: 20),
 
               //Payment Amount
               TextFormField(
                 keyboardType: TextInputType.number,
+                controller: controller.paymentController,
                 decoration: InputDecoration(
                   labelText: 'Payment',
                   hintText: 'Enter amount',
@@ -174,6 +181,7 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                   width: 366.w,
                   maxHeight: 300.h,
                 ),
+                value: controller.selectedPaymentMethod.value,
                 items: [
                   DropdownMenuItem(
                     child: Text('Cash'),
@@ -184,12 +192,16 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                     value: 'Credit',
                   ),
                 ],
-                onChanged: (value) {},
+                onChanged: (value) {
+                  controller.selectedPaymentMethod.value = value!;
+                  controller.update();
+                },
               ),
               RSizedBox(height: 20),
 
               //Note
               TextFormField(
+                controller: controller.noteController,
                 maxLines: 3,
                 decoration: InputDecoration(
                     labelText: 'Note (Optional)', hintText: 'Enter Text'),

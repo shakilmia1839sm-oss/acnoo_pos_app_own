@@ -236,6 +236,14 @@ class ExpenseListView extends GetView<ExpenseListController> {
                                   ),
                                 ),
                                 PopupMenuItem(
+                                  onTap: () => Get.toNamed(
+                                    '/create-expense',
+                                    arguments: {
+                                      'isEditMode': true,
+                                      'editValue':
+                                      controller.expenseListModel?.data?.expense?.data?[index],
+                                    },
+                                  ),
                                   child: Row(
                                     children: [
                                       Icon(
@@ -306,9 +314,9 @@ class ExpenseListView extends GetView<ExpenseListController> {
                     padding:
                     REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextButton(
-                      onPressed: () => Get.toNamed('/create-income'),
+                      onPressed: () => Get.toNamed('/create-expense'),
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('+ Create Income'),
+                      child: Text('+ Create Expense'),
                     ),
                   ),
                 ],
@@ -624,7 +632,7 @@ class ExpenseCategoryTab extends StatelessWidget {
                                       arguments: {
                                         'isEditMode': true,
                                         'editValue':
-                                            controller.expenseCategory[index],
+                                            controller.categoryList.value[index],
                                       },
                                     ),
                                     child: Icon(

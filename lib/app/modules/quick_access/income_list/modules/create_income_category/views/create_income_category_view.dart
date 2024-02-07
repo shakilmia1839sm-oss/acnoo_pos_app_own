@@ -14,7 +14,7 @@ class CreateIncomeCategoryView extends GetView<CreateIncomeCategoryController> {
     return Scaffold(
       appBar: AppBar(
         title:
-            Text(controller.isEditMode ? 'Edit Category' : 'Add New Category'),
+            Text(controller.isEditMode.value ? 'Edit Category' : 'Add New Category'),
       ),
       body: AcnooScaffoldContainer(
         child: SingleChildScrollView(
@@ -29,18 +29,12 @@ class CreateIncomeCategoryView extends GetView<CreateIncomeCategoryController> {
                     labelText: 'Category Name',
                     hintText: 'Enter Category Name',
                   ),
-                  validator: (value) => controller.handleValidation(value),
                 ),
                 RSizedBox(height: 30),
                 TextButton(
-                  onPressed: () => controller.isEditMode
-                      ? controller.handleUpdateCategory(
-                          oldValue: controller.editValue,
-                          newValue: controller.categoryNameController.text,
-                        )
-                      : controller.handleCategoryAdding(),
+                  onPressed: () => controller.saveCategory(),
                   style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                  child: Text(controller.isEditMode.value ? 'Update' : 'Save'),
                 ),
               ],
             ),
