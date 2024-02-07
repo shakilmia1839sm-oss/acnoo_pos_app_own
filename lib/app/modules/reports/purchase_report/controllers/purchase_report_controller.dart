@@ -18,7 +18,6 @@ class PurchaseReportController extends GetxController {
   final _storageKeys = AcnooLocalStorageKeys();
   //-------------Api Repo-------------//
   final purchaseRepo = PurchaseRepoSingleton.instance;
-  RxList<PurchaseData> purchaseLists = <PurchaseData>[].obs;
   //-------------Api Repo-------------//
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   String? fromDate;
@@ -61,8 +60,7 @@ class PurchaseReportController extends GetxController {
             _data.data?.purchaseFilterTotal?.first.purchaseTotal ?? 0;
         totalPurchaseDue =
             _data.data?.purchaseFilterTotal?.first.purchaseDue ?? 0;
-        purchaseLists.addAll(_data.data?.purchase?.data ?? []);
-        purchaseLists.refresh();
+
         return _data.data?.purchase?.data ?? [];
       }
     } catch (error) {
@@ -73,7 +71,7 @@ class PurchaseReportController extends GetxController {
   }
 
   getPdfPurchaseReport() async {
-    List<List<String>> purchaseReport = [
+    /* List<List<String>> purchaseReport = [
       ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
     ];
     // List<String> tableHeader = [
@@ -90,9 +88,9 @@ class PurchaseReportController extends GetxController {
         purchaseLists[i].dueAmount.toString(),
         purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
       ]);
-    }
+    } */
     var data = await generatePurchaseReportPdf(
-        purchaseReport: purchaseReport,
+        purchaseReport: pagingController.itemList ?? [],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
     await Share.shareXFiles([XFile(data)], text: 'Purchase Report');

@@ -36,8 +36,10 @@ class PurchaseReportView extends StatelessWidget {
                     InkWell(
                       onTap: () async {
                         print(controller.purchaseRepo.purchaseLists.length);
-                        var data = await GenerateExcelReport()
-                            .generatePurchaseReport(controller.purchaseLists);
+                        var data =
+                            await GenerateExcelReport().generatePurchaseReport(
+                          controller.pagingController.itemList ?? [],
+                        );
                         await Share.shareXFiles([XFile(data)],
                             text: 'Purchase Report');
                       },
