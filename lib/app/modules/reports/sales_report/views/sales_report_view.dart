@@ -34,8 +34,8 @@ class SalesReportView extends StatelessWidget {
                 children: [
                   InkWell(
                     onTap: () async {
-                      var data = await GenerateExcelReport()
-                          .generateSellReport(controller.salesList);
+                      var data = await GenerateExcelReport().generateSellReport(
+                          controller.pagingController.itemList ?? []);
                       await Share.shareXFiles([XFile(data)],
                           text: 'Sale Report');
                     },

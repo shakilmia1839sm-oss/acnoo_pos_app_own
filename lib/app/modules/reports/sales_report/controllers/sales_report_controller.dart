@@ -17,7 +17,6 @@ class SalesReportController extends GetxController {
   final GetStorage _box = GetStorage();
 
   final _storageKeys = AcnooLocalStorageKeys();
-  RxList<SaleData> salesList = <SaleData>[].obs;
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   String? fromDate;
   String? toDate;
@@ -60,8 +59,6 @@ class SalesReportController extends GetxController {
 
         totalSaleAmount = _data.data?.saleFilterTotal?.first.saleTotal ?? 0;
         totalSaleDue = _data.data?.saleFilterTotal?.first.saleDue ?? 0;
-        salesList.addAll(_data.data?.sale?.data ?? []);
-        salesList.refresh();
         return _data.data?.sale?.data ?? [];
       }
     } catch (error) {
@@ -91,7 +88,7 @@ class SalesReportController extends GetxController {
     //   ]);
     // }
     var data = await generateSalesReportPdf(
-        salesReport: salesList,
+        salesReport: pagingController.itemList ?? [],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
     await Share.shareXFiles([XFile(data)], text: 'Sales Report');
