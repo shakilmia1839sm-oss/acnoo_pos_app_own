@@ -175,7 +175,7 @@ class AddSalesView extends StatelessWidget {
                                                   DateFormat('dd/MM/yyyy')
                                                       .format(selectedDate!),
                                             ),
-                                          ).marginOnly(right: 10),
+                                          ),
                                         ),
 
                                         //Time Field
@@ -206,7 +206,7 @@ class AddSalesView extends StatelessWidget {
                                                     selectedTime!
                                                         .format(context),
                                               ),
-                                            ),
+                                            ).marginOnly(left: 10),
                                           ),
                                         )
                                       ],
