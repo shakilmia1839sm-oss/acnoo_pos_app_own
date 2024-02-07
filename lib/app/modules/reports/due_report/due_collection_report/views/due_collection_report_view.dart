@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 
 import 'package:get/get.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../../../../quick_access/parties/party_details/widgets/transaction_info.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -14,7 +18,7 @@ class DueCollectionReportView extends StatelessWidget {
   const DueCollectionReportView({super.key});
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DueCollectionReportController>(
+    return GetX<DueCollectionReportController>(
       init: DueCollectionReportController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
@@ -94,13 +98,35 @@ class DueCollectionReportView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           topBar: Column(
             children: [
+              // Date Filter
               AcnooTopbarFilter(
-                onSelectDate: (fromDate, toDate) {
+                onSelectDate: (fromDate, toDate) async {
                   controller.fromDate = fromDate;
                   controller.toDate = toDate;
-                  // controller.pagingController.refresh();
+                  await controller.getDueCollectionList();
                 },
               ),
+
+              // Overview
+              Row(
+                children: [
+                  Expanded(
+                    child: OverviewContainer(
+                      amount: controller.salesDue,
+                      title: 'Customer',
+                      bgColor: Color(0xffFFD9D9),
+                    ),
+                  ),
+                  const Gap(10),
+                  Expanded(
+                    child: OverviewContainer(
+                      amount: controller.purchaseDue,
+                      title: 'Supplier',
+                      bgColor: Color(0xffD7FFEE),
+                    ),
+                  ),
+                ],
+              ).marginOnly(left: 20, right: 20, top: 12),
 
               //SearchField
               Padding(
@@ -127,22 +153,42 @@ class DueCollectionReportView extends StatelessWidget {
                               .toList(),
                         ),
                       ],
-                      // selectedValues: {'Party Type': controller.selectedFilter},
-                      onChanged: (value) {
-                        // controller.selectedFilter = value?['Party Type'];
-                        // controller.pagingController.refresh();
+                      selectedValues: {'Party Type': controller.selectedFilter},
+                      onChanged: (value) async {
+                        controller.selectedFilter = value?['Party Type'];
+                        await controller.getDueCollectionList();
                       },
                     ),
                   ),
-                  onChanged: (value) {
-                    // controller.searchController.text = value;
-                    // controller.pagingController.refresh();
+                  onChanged: (value) async {
+                    controller.searchController.text = value;
+                    await controller.getDueCollectionList();
                   },
                 ),
               ),
             ],
           ),
-          child: Column(),
+          child: controller.isLoading.value
+              ? Center(child: CircularProgressIndicator())
+              : controller.dueCollectionList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: 'No Data Found')
+                  : ListView.builder(
+                      itemCount: controller.dueCollectionList.length,
+                      itemBuilder: (context, index) {
+                        final _dueCollection =
+                            controller.dueCollectionList[index];
+                        return TransactionInfoWidget(
+                          customerName: _dueCollection.sale?.party?.name,
+                          transactionID: _dueCollection.invoice,
+                          dateTime: _dueCollection.collectDate,
+                          totalAmount: _dueCollection.sale?.dueAmount,
+                          paidAmount: _dueCollection.amount,
+                          dueAmount: _dueCollection.sale?.payableDueAmount,
+                          status: 'Collection',
+                          showOptions: false,
+                        );
+                      },
+                    ),
         ),
       ),
     );

@@ -7,6 +7,7 @@ import 'package:dio/dio.dart' as dio;
 
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
+import 'due_collection_list_model.dart';
 import 'due_list_model.dart';
 
 class _DueListRepository {
@@ -157,6 +158,82 @@ class _DueListRepository {
         "statusCode": -1,
         "message": e.message,
       };
+    }
+  }
+
+  Future<bool> getDueCollectionList() async {
+    bool loadingComplete = true;
+    if (dueListModel == null) {
+      loadingComplete = false;
+      dueListModel = await _fetchDueData();
+      loadingComplete = true;
+    }
+    return loadingComplete;
+  }
+
+  Future<Map<String, dynamic>?> searchDueCollectionList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    bool _loading = true;
+
+    var _data = await _fetchDueCollectionData(
+      fromDate: fromDate,
+      toDate: toDate,
+      filter: filter,
+      searchQuery: searchQuery,
+      nextPage: nextPage,
+    );
+    _loading = false;
+
+    return {"loading": _loading, "data": _data};
+  }
+
+  Future<DueCollectionListModel?> _fetchDueCollectionData({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    String _token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "search": searchQuery,
+      "page": nextPage,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.dueCollect).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
+    try {
+      http.Response response = await http.get(
+        _uri,
+        headers: {
+          "Authorization": "Bearer $_token",
+          "Accept": "application/json",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        DueCollectionListModel _dueCollectionListModel =
+            DueCollectionListModel.fromJson(jsonDecode(response.body));
+        return _dueCollectionListModel;
+      }
+      return null;
+    } on http.ClientException catch (e) {
+      print(e.message);
+      return null;
     }
   }
 }
