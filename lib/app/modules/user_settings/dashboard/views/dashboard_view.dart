@@ -31,16 +31,15 @@ class DashboardView extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
             child: Column(
               children: [
-
                 SfCartesianChart(
                   legend: const Legend(isVisible: true, opacity: 0.7),
-                  title: const ChartTitle(text: 'Sales Overview'),
+                  title: ChartTitle(text: 'Sales Overview'),
                   plotAreaBorderWidth: 0,
-                  primaryXAxis: const NumericAxis(
+                  primaryXAxis: NumericAxis(
                       interval: 1,
                       majorGridLines: MajorGridLines(width: 0),
                       edgeLabelPlacement: EdgeLabelPlacement.shift),
-                  primaryYAxis: const NumericAxis(
+                  primaryYAxis: NumericAxis(
                       labelFormat: '{value}',
                       axisLine: AxisLine(width: 0),
                       majorTickLines: MajorTickLines(size: 0)),
@@ -64,7 +63,10 @@ class DashboardView extends StatelessWidget {
                       yValueMapper: (_SplineAreaData sales, _) => sales.y1,
                     )
                   ],
-                  tooltipBehavior: TooltipBehavior(enable: true,activationMode: ActivationMode.singleTap,shouldAlwaysShow: true),
+                  tooltipBehavior: TooltipBehavior(
+                      enable: true,
+                      activationMode: ActivationMode.singleTap,
+                      shouldAlwaysShow: true),
                 ),
 
                 //Total Item & Category
@@ -82,7 +84,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.itemOverviewModel.data?.product ?? 0,
+                            amount:
+                                controller.itemOverviewModel.data?.product ?? 0,
                             title: 'Total Items',
                             showDollaSign: false,
                           ),
@@ -91,7 +94,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.itemOverviewModel.data?.productCategory ?? 0,
+                            amount: controller
+                                    .itemOverviewModel.data?.productCategory ??
+                                0,
                             title: 'Item Category',
                             showDollaSign: false,
                           ),
@@ -110,8 +115,8 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Text(
                           'Stock Value',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 18, fontWeight: FontWeight.w500),
                         ),
                       ],
                     ),
@@ -121,7 +126,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffB9FDEC),
-                            amount: controller.itemOverviewModel.data?.productInfo?.first.totalSalePrice ?? 0,
+                            amount: controller.itemOverviewModel.data
+                                    ?.productInfo?.first.totalSalePrice ??
+                                0,
                             title: 'Stock value',
                           ),
                         ),
@@ -129,7 +136,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFD6E2),
-                            amount: int.parse(controller.itemOverviewModel.data?.productInfo?.first.totalQuantity ?? "0"),
+                            amount: int.parse(controller.itemOverviewModel.data
+                                    ?.productInfo?.first.totalQuantity ??
+                                "0"),
                             showDollaSign: false,
                             title: 'Low stock',
                           ),
@@ -148,15 +157,15 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Text(
                           'Sales Overview',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 18, fontWeight: FontWeight.w500),
                         ),
 
                         //Filter Dropdown
                         DropdownButtonHideUnderline(
                           child: DropdownButton2(
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(fontSize: 14, color: AcnooAppColors.k03),
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14, color: AcnooAppColors.k03),
                             dropdownStyleData: DropdownStyleData(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5),
@@ -171,7 +180,8 @@ class DashboardView extends StatelessWidget {
                                   Text(
                                     controller.selectedSalesFilter,
                                     textAlign: TextAlign.end,
-                                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -188,10 +198,10 @@ class DashboardView extends StatelessWidget {
                             items: controller.filters
                                 .map(
                                   (e) => DropdownMenuItem(
-                                child: Text(e),
-                                value: e,
-                              ),
-                            )
+                                    child: Text(e),
+                                    value: e,
+                                  ),
+                                )
                                 .toList(),
                             onChanged: (value) async {
                               controller.selectedSalesFilter = value!;
@@ -204,7 +214,9 @@ class DashboardView extends StatelessWidget {
                     ),
                     // SizedBox(height: 16),
                     OverviewContainer(
-                      amount: controller.salesOverviewModel.data?.saleInfo?.first.grandTotal ?? 0,
+                      amount: controller.salesOverviewModel.data?.saleInfo
+                              ?.first.grandTotal ??
+                          0,
                       title: 'Total Sales',
                     ),
                     SizedBox(height: 10),
@@ -212,14 +224,18 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.salesOverviewModel.data?.saleInfo?.first.paidTotal ?? 0,
+                            amount: controller.salesOverviewModel.data?.saleInfo
+                                    ?.first.paidTotal ??
+                                0,
                             title: 'Paid Sale',
                           ),
                         ),
                         SizedBox(width: 10),
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.salesOverviewModel.data?.saleInfo?.first.dueTotal ?? 0,
+                            amount: controller.salesOverviewModel.data?.saleInfo
+                                    ?.first.dueTotal ??
+                                0,
                             title: 'Due Sale',
                           ),
                         ),
@@ -237,15 +253,15 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Text(
                           'Purchase Overview',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 18, fontWeight: FontWeight.w500),
                         ),
 
                         //Filter Dropdown
                         DropdownButtonHideUnderline(
                           child: DropdownButton2(
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(fontSize: 14, color: AcnooAppColors.k03),
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14, color: AcnooAppColors.k03),
                             dropdownStyleData: DropdownStyleData(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5),
@@ -260,7 +276,8 @@ class DashboardView extends StatelessWidget {
                                   Text(
                                     controller.selectedPurchaseFilter,
                                     textAlign: TextAlign.end,
-                                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -277,10 +294,10 @@ class DashboardView extends StatelessWidget {
                             items: controller.filters
                                 .map(
                                   (e) => DropdownMenuItem(
-                                child: Text(e),
-                                value: e,
-                              ),
-                            )
+                                    child: Text(e),
+                                    value: e,
+                                  ),
+                                )
                                 .toList(),
                             onChanged: (value) {
                               controller.selectedPurchaseFilter = value!;
@@ -294,7 +311,9 @@ class DashboardView extends StatelessWidget {
                     // SizedBox(height: 16),
                     OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: controller.purchaseOverviewModel.data?.purchaseInfo?.first.totalAmount ?? 0,
+                      amount: controller.purchaseOverviewModel.data
+                              ?.purchaseInfo?.first.totalAmount ??
+                          0,
                       title: 'Total Purchase',
                     ),
                     SizedBox(height: 10),
@@ -303,7 +322,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.purchaseOverviewModel.data?.purchaseInfo?.first.paidTotal ?? 0,
+                            amount: controller.purchaseOverviewModel.data
+                                    ?.purchaseInfo?.first.paidTotal ??
+                                0,
                             title: 'Paid Purchase',
                           ),
                         ),
@@ -311,7 +332,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.purchaseOverviewModel.data?.purchaseInfo?.first.dueTotal ?? 0,
+                            amount: controller.purchaseOverviewModel.data
+                                    ?.purchaseInfo?.first.dueTotal ??
+                                0,
                             title: 'Due Purchase',
                           ),
                         ),
@@ -329,17 +352,17 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Text(
                           'Loss / Profit Overview',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 18, fontWeight: FontWeight.w500),
                         ),
 
                         //Filter Dropdown
                         DropdownButtonHideUnderline(
                           child: DropdownButton2(
                             buttonStyleData:
-                            ButtonStyleData(padding: EdgeInsets.zero),
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(fontSize: 14, color: AcnooAppColors.k03),
+                                ButtonStyleData(padding: EdgeInsets.zero),
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14, color: AcnooAppColors.k03),
                             dropdownStyleData: DropdownStyleData(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5),
@@ -354,7 +377,8 @@ class DashboardView extends StatelessWidget {
                                   Text(
                                     controller.selectedlossProfitFilter,
                                     textAlign: TextAlign.end,
-                                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -371,10 +395,10 @@ class DashboardView extends StatelessWidget {
                             items: controller.filters
                                 .map(
                                   (e) => DropdownMenuItem(
-                                child: Text(e),
-                                value: e,
-                              ),
-                            )
+                                    child: Text(e),
+                                    value: e,
+                                  ),
+                                )
                                 .toList(),
                             onChanged: (value) {
                               controller.selectedlossProfitFilter = value!;
@@ -391,7 +415,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.lossProfitOverviewModel.data?.lossProfitInfo?.first.totalProfit ?? 0,
+                            amount: controller.lossProfitOverviewModel.data
+                                    ?.lossProfitInfo?.first.totalProfit ??
+                                0,
                             title: 'Total Profit',
                           ),
                         ),
@@ -399,7 +425,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFDEDE),
-                            amount: controller.lossProfitOverviewModel.data?.lossProfitInfo?.first.totalLoss ?? 0,
+                            amount: controller.lossProfitOverviewModel.data
+                                    ?.lossProfitInfo?.first.totalLoss ??
+                                0,
                             title: 'Total Loss',
                           ),
                         ),
@@ -417,17 +445,17 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Text(
                           'Expense & Income',
-                          style: AcnooTextStyle.kSubtitleText
-                              .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 18, fontWeight: FontWeight.w500),
                         ),
 
                         //Filter Dropdown
                         DropdownButtonHideUnderline(
                           child: DropdownButton2(
                             buttonStyleData:
-                            ButtonStyleData(padding: EdgeInsets.zero),
-                            style: AcnooTextStyle.kSubtitleText
-                                .copyWith(fontSize: 14, color: AcnooAppColors.k03),
+                                ButtonStyleData(padding: EdgeInsets.zero),
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                                fontSize: 14, color: AcnooAppColors.k03),
                             dropdownStyleData: DropdownStyleData(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5),
@@ -442,7 +470,8 @@ class DashboardView extends StatelessWidget {
                                   Text(
                                     controller.selectedIncomeExpenseFilter,
                                     textAlign: TextAlign.end,
-                                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -459,10 +488,10 @@ class DashboardView extends StatelessWidget {
                             items: controller.filters
                                 .map(
                                   (e) => DropdownMenuItem(
-                                child: Text(e),
-                                value: e,
-                              ),
-                            )
+                                    child: Text(e),
+                                    value: e,
+                                  ),
+                                )
                                 .toList(),
                             onChanged: (value) {
                               controller.selectedIncomeExpenseFilter = value!;
@@ -479,7 +508,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.incomeExpenseOverviewModel.data?.expenseInfo ?? 0,
+                            amount: controller.incomeExpenseOverviewModel.data
+                                    ?.expenseInfo ??
+                                0,
                             title: 'Total Expense',
                           ),
                         ),
@@ -487,7 +518,9 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.incomeExpenseOverviewModel.data?.incomeInfo ?? 0,
+                            amount: controller.incomeExpenseOverviewModel.data
+                                    ?.incomeInfo ??
+                                0,
                             title: 'Total Income',
                           ),
                         ),
