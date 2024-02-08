@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/constants.dart';
@@ -30,6 +31,42 @@ class DashboardView extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
             child: Column(
               children: [
+
+                SfCartesianChart(
+                  legend: const Legend(isVisible: true, opacity: 0.7),
+                  title: const ChartTitle(text: 'Sales Overview'),
+                  plotAreaBorderWidth: 0,
+                  primaryXAxis: const NumericAxis(
+                      interval: 1,
+                      majorGridLines: MajorGridLines(width: 0),
+                      edgeLabelPlacement: EdgeLabelPlacement.shift),
+                  primaryYAxis: const NumericAxis(
+                      labelFormat: '{value}',
+                      axisLine: AxisLine(width: 0),
+                      majorTickLines: MajorTickLines(size: 0)),
+                  series: <CartesianSeries<_SplineAreaData, double>>[
+                    SplineAreaSeries<_SplineAreaData, double>(
+                      dataSource: <_SplineAreaData>[
+                        _SplineAreaData(2010, 10.53),
+                        _SplineAreaData(2011, 9.5),
+                        _SplineAreaData(2012, 10),
+                        _SplineAreaData(2013, 9.4),
+                        _SplineAreaData(2014, 5.8),
+                        _SplineAreaData(2015, 4.9),
+                        _SplineAreaData(2016, 4.5),
+                        _SplineAreaData(2017, 3.6),
+                        _SplineAreaData(2018, 3.43),
+                      ],
+                      color: const Color.fromRGBO(75, 135, 185, 0.6),
+                      borderColor: const Color.fromRGBO(75, 135, 185, 1),
+                      name: 'Month',
+                      xValueMapper: (_SplineAreaData sales, _) => sales.year,
+                      yValueMapper: (_SplineAreaData sales, _) => sales.y1,
+                    )
+                  ],
+                  tooltipBehavior: TooltipBehavior(enable: true,activationMode: ActivationMode.singleTap,shouldAlwaysShow: true),
+                ),
+
                 //Total Item & Category
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -466,4 +503,11 @@ class DashboardView extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Private class for storing the spline area chart datapoints.
+class _SplineAreaData {
+  _SplineAreaData(this.year, this.y1);
+  final double year;
+  final double y1;
 }
