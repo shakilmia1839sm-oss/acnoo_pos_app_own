@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
+import '../modules/user_settings/add_new_feedback/views/add_new_feedback_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -26,10 +28,6 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_new_view.dart';
-import '../modules/reports/due_report/due_collection_report/bindings/due_collection_report_binding.dart';
-import '../modules/reports/due_report/due_collection_report/views/due_collection_report_view.dart';
-import '../modules/reports/due_report/due_list_report/bindings/due_list_report_binding.dart';
-import '../modules/reports/due_report/due_list_report/views/due_list_report_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -182,6 +180,10 @@ import '../modules/reports/all_transactions_report/bindings/all_transactions_rep
 import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
 import '../modules/reports/cashflow_report/bindings/cashflow_report_binding.dart';
 import '../modules/reports/cashflow_report/views/cashflow_report_view.dart';
+import '../modules/reports/due_report/due_collection_report/bindings/due_collection_report_binding.dart';
+import '../modules/reports/due_report/due_collection_report/views/due_collection_report_view.dart';
+import '../modules/reports/due_report/due_list_report/bindings/due_list_report_binding.dart';
+import '../modules/reports/due_report/due_list_report/views/due_list_report_view.dart';
 import '../modules/reports/expense_category_report/bindings/expense_category_report_binding.dart';
 import '../modules/reports/expense_category_report/views/expense_category_report_view.dart';
 import '../modules/reports/expense_report/bindings/expense_report_binding.dart';
@@ -905,6 +907,11 @@ class AppPages {
       name: _Paths.DUE_COLLECTION_REPORT,
       page: () => const DueCollectionReportView(),
       binding: DueCollectionReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_FEEDBACK,
+      page: () => const AddNewFeedbackView(),
+      binding: AddNewFeedbackBinding(),
     ),
   ];
 }

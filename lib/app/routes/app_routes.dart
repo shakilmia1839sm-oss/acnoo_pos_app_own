@@ -126,6 +126,7 @@ abstract class Routes {
   static const PRINT_INVOICE = _Paths.PRINT_INVOICE;
   static const DUE_LIST_REPORT = _Paths.DUE_LIST_REPORT;
   static const DUE_COLLECTION_REPORT = _Paths.DUE_COLLECTION_REPORT;
+  static const ADD_NEW_FEEDBACK = _Paths.ADD_NEW_FEEDBACK;
 }
 
 abstract class _Paths {
@@ -253,4 +254,5 @@ abstract class _Paths {
   static const PRINT_INVOICE = '/print-invoice';
   static const DUE_LIST_REPORT = '/due-list-report';
   static const DUE_COLLECTION_REPORT = '/due-collection-report';
+  static const ADD_NEW_FEEDBACK = '/add-new-feedback';
 }
