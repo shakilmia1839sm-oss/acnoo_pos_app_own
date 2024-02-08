@@ -1,70 +1,91 @@
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:iconly/iconly.dart';
 
 class ReportsController extends GetxController {
   List<Map<String, dynamic>> reportItems = [
     {
-      'title': 'Transaction',
-      'icon': IconlyBold.document,
-      'navigations': [
-        {'title': 'Sale Report', 'navigation': '/sales-report'},
-        {'title': 'Purchase Report', 'navigation': '/purchase-report'},
-        {'title': 'Return Sales Report', 'navigation': '/return-sales-report'},
-        {'title': 'Due Report', 'navigation': '/due-list-report'},
-        {
-          'title': 'Due Collection Report',
-          'navigation': '/due-collection-report'
-        },
-        {'title': 'All Transactions', 'navigation': '/all-transactions-report'},
-        {'title': 'Loss & Profit', 'navigation': '/loss-profit-report'},
-        {'title': 'Cashflow', 'navigation': '/cashflow-report'},
-      ]
+      "title": 'Sale Report',
+      "icon": "assets/images/report_icons/sale_report.svg",
+      "navigation": "/sales-report",
     },
     {
-      'title': 'Party Reports',
-      'icon': IconlyBold.user_3,
-      'navigations': [
-        {'title': 'Party Statement', 'navigation': '/party-statement-report'},
-        {'title': 'All Parties Ledger', 'navigation': '/all-parties-report'},
-        {'title': 'Item Detail Report', 'navigation': '/item-detail-report'},
-        {
-          'title': 'Item Wise Discount',
-          'navigation': '/item-wise-discount-report'
-        },
-      ]
+      "title": 'Purchase Report',
+      "icon": "assets/images/report_icons/purchase_report.svg",
+      "navigation": "/purchase-report",
     },
     {
-      'title': 'Expense Reports',
-      'icon': IconlyBold.activity,
-      'navigations': [
-        {'title': 'Expense Report', 'navigation': '/expense-report'},
-        // {
-        //   'title': 'Expense Category Report',
-        //   'navigation': '/expense-category-report'
-        // },
-      ]
+      "title": 'Return Sales Report',
+      "icon": "assets/images/report_icons/return_sales.svg",
+      "navigation": "/return-sales-report",
     },
     {
-      'title': 'Income Reports',
-      'icon': IconlyBold.wallet,
-      'navigations': [
-        {
-          'title': 'Income Report',
-          'navigation': '/income-report',
-        },
-        // {
-        //   'title': 'Income Category Report',
-        //   'navigation': '/income-category-report'
-        // },
-      ]
+      "title": 'All Transactions',
+      "icon": "assets/images/report_icons/all_transactions.svg",
+      "navigation": "/all-transactions-report",
     },
     {
-      'title': 'Loan Reports',
-      'icon': FontAwesomeIcons.handHoldingDollar,
-      'navigations': [
-        {'title': 'Loan Statement', 'navigation': '/loan-statement-report'},
-      ]
-    }
+      "title": 'Profit & Loss',
+      "icon": "assets/images/report_icons/profit_loss.svg",
+      "navigation": "/loss-profit-report",
+    },
+    {
+      "title": 'Ledger',
+      "icon": "assets/images/report_icons/ledger.svg",
+      "navigation": null,
+    },
+    {
+      "title": 'Due Report',
+      "icon": "assets/images/report_icons/due_report.svg",
+      "navigation": "/due-list-report",
+    },
+    {
+      "title": 'Due Collection',
+      "icon": "assets/images/report_icons/due_collection.svg",
+      "navigation": "/due-collection-report",
+    },
+    {
+      "title": 'Cashflow',
+      "icon": "assets/images/report_icons/cashflow.svg",
+      "navigation": "/cashflow-report",
+    },
+    {
+      "title": 'Party Statement',
+      "icon": "assets/images/report_icons/party_statement.svg",
+      "navigation": "/party-statement-report",
+    },
+    {
+      "title": 'All Parties Report',
+      "icon": "assets/images/report_icons/all_parties.svg",
+      "navigation": "/all-parties-report",
+    },
+    {
+      "title": 'Item Wise Discount',
+      "icon": "assets/images/report_icons/item_wise_discount.svg",
+      "navigation": "/item-wise-discount-report",
+    },
+    {
+      "title": 'Expense Report',
+      "icon": "assets/images/report_icons/expense.svg",
+      "navigation": "/expense-report",
+    },
+    {
+      "title": 'Expense Category Report',
+      "icon": "assets/images/report_icons/expense_category.svg",
+      "navigation": "/expense-category-report",
+    },
+    {
+      "title": 'Income Report',
+      "icon": "assets/images/report_icons/income.svg",
+      "navigation": "/income-report",
+    },
+    {
+      "title": 'Income Category Report',
+      "icon": "assets/images/report_icons/income_category.svg",
+      "navigation": "/income-category-report",
+    },
+    {
+      "title": 'Loan Report',
+      "icon": "assets/images/report_icons/loan.svg",
+      "navigation": "/loan-statement-report",
+    },
   ];
 }

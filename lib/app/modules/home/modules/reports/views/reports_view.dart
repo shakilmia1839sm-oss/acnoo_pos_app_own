@@ -1,124 +1,51 @@
-import 'package:expansion_widget/expansion_widget.dart';
+import 'package:electronics_pos/app/widgets/constants.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gap/gap.dart';
 
 import 'package:get/get.dart';
-import 'package:unicons/unicons.dart';
 
 import '../controllers/reports_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
 
-class ReportsView extends GetView<ReportsController> {
-  const ReportsView({Key? key}) : super(key: key);
+class ReportsView extends StatelessWidget {
+  const ReportsView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: SizedBox(),
-        leadingWidth: 20.w,
-        title: Text('Reports'),
-      ),
-      body: AcnooScaffoldContainer(
-        child: SingleChildScrollView(
-          padding: REdgeInsets.all(20),
-          child: Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: AcnooAppColors.kLine,
-                strokeAlign: BorderSide.strokeAlignOutside,
+    return GetBuilder<ReportsController>(
+      init: ReportsController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          leading: SizedBox(),
+          leadingWidth: 20,
+          title: Text('Reports'),
+        ),
+        body: AcnooScaffoldContainer(
+          childBgColor: AcnooAppColors.kbg,
+          child: SingleChildScrollView(
+            child: Container(
+              margin: const EdgeInsets.all(20),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: BoxDecoration(
+                color: AcnooAppColors.kWhite,
+                borderRadius: BorderRadius.circular(16),
               ),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Column(
-              children: List.generate(
-                controller.reportItems.length,
-                (index) => ExpansionWidget(
-                  initiallyExpanded: true,
-
-                  //Report Header
-                  titleBuilder: (animationValue, easeInValue, isExpanded,
-                          toggleFunction) =>
-                      InkWell(
-                    onTap: () => toggleFunction(animated: true),
-                    child: Container(
-                      padding: REdgeInsets.fromLTRB(10, 10, 13, 10),
-                      decoration: BoxDecoration(
-                        color: AcnooAppColors.kPrimary.withOpacity(0.10),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                controller.reportItems[index]['icon'],
-                                color: AcnooAppColors.kPrimary,
-                              ),
-                              RSizedBox.horizontal(12),
-                              Text(
-                                controller.reportItems[index]['title'],
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 16.spMax,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
-                          ),
-                          Icon(
-                            isExpanded
-                                ? UniconsLine.angle_down
-                                : UniconsLine.angle_right,
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  //Report Sub-Category
-                  content: Column(
-                    children: List.generate(
-                      controller.reportItems[index]['navigations'].length,
-                      (navIndex) => Container(
-                        padding: REdgeInsets.symmetric(
-                          horizontal: 13,
-                          vertical: 12,
-                        ),
-                        // decoration: BoxDecoration(
-                        //   border: navIndex + 1 ==
-                        //           controller
-                        //               .reportItems[index]['navigations'].length
-                        //       ? null
-                        //       : Border(
-                        //           bottom: BorderSide(
-                        //             color: AcnooAppColors.kLine,
-                        //           ),
-                        //         ),
-                        // ),
-                        child: InkWell(
-                          onTap: () => Get.toNamed(
-                            controller.reportItems[index]['navigations']
-                                [navIndex]['navigation'],
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                controller.reportItems[index]['navigations']
-                                    [navIndex]['title'],
-                                style: AcnooTextStyle.kSubtitleText
-                                    .copyWith(fontSize: 15.spMax),
-                              ),
-                              Icon(UniconsLine.angle_right)
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              child: Column(
+                children: controller.reportItems
+                    .map((reportItem) => __buildItemRow(
+                          context,
+                          logoPath: reportItem['icon'],
+                          title: reportItem['title'],
+                          onTap: () {
+                            if (reportItem['navigation'] == null) {
+                            } else {
+                              Get.toNamed(reportItem['navigation']);
+                            }
+                          },
+                        ))
+                    .toList(),
               ),
             ),
           ),
@@ -127,60 +54,50 @@ class ReportsView extends GetView<ReportsController> {
     );
   }
 
-/*
-  Widget dueReportTile() {
-    List<Map<String, dynamic>> _navList = [
-      {'title': 'Due List Report', 'navigation': '/due-list-report'},
-      {
-        'title': 'Due Collection Report',
-        'navigation': '/due-collection-report'
-      },
-    ];
-
-    return ExpansionWidget(
-      titleBuilder: (animationValue, easeInValue, isExpanded, toggleFunction) =>
-          InkWell(
-        onTap: () => toggleFunction(animated: true),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Due Report',
-              style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 15.spMax),
-            ),
-            Icon(
-              isExpanded ? UniconsLine.angle_down : UniconsLine.angle_right,
-            )
-          ],
-        ),
-      ),
-      content: Column(
-        children: List.generate(
-          _navList.length,
-          (index) {
-            final _navItem = _navList[index];
-
-            return Padding(
-              padding: EdgeInsets.fromLTRB(8, index == 0 ? 8 : 6, 8, 3),
-              child: InkWell(
-                onTap: () => Get.toNamed(_navItem['navigation']),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _navItem['title'],
-                      style:
-                          AcnooTextStyle.kSubtitleText.copyWith(fontSize: 15),
-                    ),
-                    Icon(UniconsLine.angle_right)
-                  ],
-                ),
+  Widget __buildItemRow(
+    BuildContext context, {
+    required String logoPath,
+    required String title,
+    void Function()? onTap,
+  }) {
+    return Material(
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: AcnooAppColors.kLine,
               ),
-            );
-          },
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(logoPath),
+                  const Gap(12),
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: AcnooAppColors.k02,
+                        ),
+                  ),
+                ],
+              ),
+              Icon(
+                FeatherIcons.chevronRight,
+                size: 20,
+                color: AcnooAppColors.kParagraphColor,
+              )
+            ],
+          ),
         ),
       ),
     );
   }
-*/
 }
