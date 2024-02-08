@@ -16,6 +16,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../data/user_info/user_info_model.dart';
 import '../data/user_info/user_info_repo.dart';
+import '../modules/quick_access/due/model/due_model.dart';
 
 ///___________Sales_PDF_Formats____________________________________________________________________________________________________________________________
 FutureOr<String> generateSaleDocument(
@@ -1794,6 +1795,39 @@ FutureOr<String> generatePurchaseReportPdf({
   return data.path;
 }
 
+FutureOr<String> generateDueReportPdf({
+  required List<DueData> dueList,
+  required String fromDate,
+  required String toDate,
+}) async {
+  final pw.Document doc = pw.Document();
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+
+  const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(_pageFormat),
+    header: (context) => __ReportHeader(
+      companyName: userInfo?.business?.name,
+      reportName: 'Due Report',
+      fromDate: fromDate,
+      toDate: toDate,
+    ),
+    build: (context) => <pw.Widget>[
+      __ReportItems(dueList: dueList),
+    ],
+    footer: (context) => __ReportFooter(),
+  );
+
+  doc.addPage(_page);
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path = '$dir/duereport.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
 FutureOr<String> generateStockReportPdf(
     {required List<List<String>> stockReport}) async {
   final pw.Document doc = pw.Document();
@@ -3298,6 +3332,192 @@ class __PurchaseReportItems extends pw.StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class __ReportItems extends pw.StatelessWidget {
+  __ReportItems({required this.dueList});
+  final List<DueData> dueList;
+  @override
+  pw.Widget build(pw.Context context) {
+    final List<double> __columnWidths = [85, 70, 125, 105, 85, 105, 125, 85];
+
+    final List<String> __headerColumns = [
+      "Date",
+      "Invoice",
+      "Party Name",
+      "Mobile",
+      "Total",
+      "Pay Amount",
+      "Due Amount",
+      "Total Due",
+    ];
+
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Column(
+          children: [
+            // Header Row
+            pw.DecoratedBox(
+              decoration: pw.BoxDecoration(
+                color: PdfColor.fromHex('212121'),
+              ),
+              child: pw.Row(
+                children: List.generate(
+                  __headerColumns.length,
+                  (index) {
+                    final __columnTitle = __headerColumns[index];
+                    return pw.Container(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 12.fWidth(_size),
+                        vertical: 5.fHeight(_size),
+                      ),
+                      width: __columnWidths[index].fWidth(_size),
+                      child: pw.Text(
+                        __columnTitle,
+                        textAlign: index + 1 == __headerColumns.length
+                            ? pw.TextAlign.end
+                            : null,
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontSize: 12.fWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.white,
+                            ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+
+            // Due Info
+            ...List.generate(
+              dueList.length,
+              (index) {
+                final _dueData = dueList[index];
+                return __buildDueInfo(
+                  context,
+                  _size,
+                  columnWidth: __columnWidths.asMap().map(
+                        (index, width) => MapEntry(
+                          index,
+                          pw.FixedColumnWidth(width.fWidth(_size)),
+                        ),
+                      ),
+                  headers: [
+                    _dueData.invoiceDate != null
+                        ? DateFormat('dd MMM yyyy')
+                            .format(_dueData.invoiceDate!)
+                        : 'N/A',
+                    (_dueData.invoiceNumber ?? 'N/A'),
+                    (_dueData.party?.name ?? 'N/A'),
+                    (_dueData.party?.phone ?? 'N/A'),
+                    ("\$${_dueData.totalAmount ?? 'N/A'}"),
+                    ("\$${_dueData.totalPaidAmount ?? 'N/A'}"),
+                    ("\$${_dueData.dueAmount ?? 'N/A'}"),
+                    ("\$${(_dueData.totalAmount ?? 0) - (_dueData.totalPaidAmount ?? 0)}"),
+                  ],
+                  data: List.generate(
+                    dueList[index].history?.length ?? 0,
+                    (dataIndex) {
+                      final _history = _dueData.history?[dataIndex];
+
+                      return [
+                        "${_history?.collectDate != null ? DateFormat('dd MMM yyyy').format(_history!.collectDate!) : 'N/A'}",
+                        (_history?.invoice ?? "N/A"),
+                        (_history?.userId ?? "N/A"),
+                        (_dueData.party?.phone ?? "N/A"),
+                        (_dueData.dueAmount ?? 0),
+                        (_history?.amount ?? 0),
+
+                        // TODO:Add Remaining Due Amount Here
+                        (_history?.saleId),
+                        (''),
+                      ];
+                    },
+                  ),
+                );
+              },
+            ),
+
+            // Total Amount Calculation
+            pw.Container(
+              width: _size.x,
+              padding: pw.EdgeInsets.symmetric(
+                horizontal: 10.fWidth(_size),
+                vertical: 5.fHeight(_size),
+              ),
+              decoration: pw.BoxDecoration(
+                border: pw.Border.all(
+                  color: PdfColor.fromHex('97979F'),
+                ),
+              ),
+              child: pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.end,
+                children: [
+                  pw.SizedBox(
+                    width:
+                        __columnWidths[__columnWidths.length - 2].fWidth(_size),
+                    child: pw.Text(
+                      'Total Due : ',
+                      textAlign: pw.TextAlign.start,
+                      style: pw.Theme.of(context).paragraphStyle.copyWith(
+                            fontSize: 12.fWidth(_size),
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                    ),
+                  ),
+                  pw.SizedBox(
+                    width:
+                        __columnWidths[__columnWidths.length - 1].fWidth(_size),
+                    child: pw.Text(
+                      '\$5,00,000.00',
+                      textAlign: pw.TextAlign.end,
+                      style: pw.Theme.of(context).paragraphStyle.copyWith(
+                            fontSize: 12.fWidth(_size),
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
+  pw.Widget __buildDueInfo(
+    pw.Context context,
+    PdfPoint pageSize, {
+    Map<int, pw.TableColumnWidth>? columnWidth,
+    required List<dynamic> headers,
+    required List<List<dynamic>> data,
+  }) {
+    return pw.TableHelper.fromTextArray(
+      columnWidths: columnWidth,
+      headers: headers,
+      headerAlignments: {
+        0: pw.Alignment.centerLeft,
+        1: pw.Alignment.centerLeft,
+        2: pw.Alignment.centerLeft,
+        3: pw.Alignment.centerLeft,
+        4: pw.Alignment.centerLeft,
+        5: pw.Alignment.centerLeft,
+        6: pw.Alignment.centerLeft,
+        7: pw.Alignment.centerRight,
+      },
+      headerStyle: pw.Theme.of(context).defaultTextStyle.copyWith(
+            fontSize: 10.fWidth(pageSize),
+          ),
+      cellStyle: pw.Theme.of(context).defaultTextStyle.copyWith(
+            fontSize: 10.fWidth(pageSize),
+          ),
+      data: data,
     );
   }
 }

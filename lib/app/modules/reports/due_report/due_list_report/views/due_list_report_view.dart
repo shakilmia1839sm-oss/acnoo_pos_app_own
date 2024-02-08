@@ -53,7 +53,7 @@ class DueListReportView extends StatelessWidget {
                   ),
                   RSizedBox.horizontal(16),
                   InkWell(
-                    // onTap: controller.getPdfSalesReport,
+                    onTap: controller.getPdfDueListReport,
                     child: Container(
                       height: 30.h,
                       width: 30.h,

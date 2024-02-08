@@ -1,5 +1,7 @@
+import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -136,6 +138,32 @@ class DueListReportController extends GetxController {
     // Sorting _tempDueData based on invoiceDate in descending order
     _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
     return _tempDueData;
+  }
+
+  getPdfDueListReport() async {
+    /* List<List<String>> purchaseReport = [
+      ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
+    ];
+    // List<String> tableHeader = [
+    //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
+    // ];
+    for (int i = 0; i < purchaseLists.length; i++) {
+      purchaseReport.add([
+        i.toString(),
+        purchaseLists[i].purchaseDate!.toString(),
+        purchaseLists[i].invoice!,
+        purchaseLists[i].party?.name ?? "N/A",
+        purchaseLists[i].grandTotal.toString(),
+        purchaseLists[i].paidAmount.toString(),
+        purchaseLists[i].dueAmount.toString(),
+        purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
+      ]);
+    } */
+    var data = await generateDueReportPdf(
+        dueList: dueList,
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+    await Share.shareXFiles([XFile(data)], text: 'Due Report');
   }
 
   @override
