@@ -24,28 +24,37 @@ class ReportsView extends StatelessWidget {
         ),
         body: AcnooScaffoldContainer(
           childBgColor: AcnooAppColors.kbg,
-          child: SingleChildScrollView(
-            child: Container(
-              margin: const EdgeInsets.all(20),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: AcnooAppColors.kWhite,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                children: controller.reportItems
-                    .map((reportItem) => __buildItemRow(
-                          context,
-                          logoPath: reportItem['icon'],
-                          title: reportItem['title'],
-                          onTap: () {
-                            if (reportItem['navigation'] == null) {
-                            } else {
-                              Get.toNamed(reportItem['navigation']);
-                            }
-                          },
-                        ))
-                    .toList(),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: SingleChildScrollView(
+              child: Container(
+                margin: const EdgeInsets.all(20),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  color: AcnooAppColors.kWhite,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  children: controller.reportItems
+                      .map((reportItem) => __buildItemRow(
+                            context,
+                            logoPath: reportItem['icon'],
+                            title: reportItem['title'],
+                            hasFeature: reportItem["hasFeature"],
+                            onTap: () {
+                              if (reportItem['navigation'] == null ||
+                                  !reportItem["hasFeature"]) {
+                                showScaffoldToast(
+                                  context: context,
+                                  message: 'Comming Soon!',
+                                );
+                              } else {
+                                Get.toNamed(reportItem['navigation']);
+                              }
+                            },
+                          ))
+                      .toList(),
+                ),
               ),
             ),
           ),
@@ -59,8 +68,10 @@ class ReportsView extends StatelessWidget {
     required String logoPath,
     required String title,
     void Function()? onTap,
+    bool hasFeature = true,
   }) {
     return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         child: Container(
