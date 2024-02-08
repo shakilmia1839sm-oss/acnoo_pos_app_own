@@ -73,7 +73,7 @@ class UserSettingsView extends StatelessWidget {
       },
       {
         'title': 'Feedback',
-        'icon': IconlyLight.chat,
+        'icon': IconlyLight.info_circle,
         'color': 0xff5D1BEA,
         'navigation': '/feedback-list',
         'arguments': null,
