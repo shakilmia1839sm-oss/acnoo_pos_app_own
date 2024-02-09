@@ -14,7 +14,7 @@ class CreateIncomeController extends GetxController {
   final TextEditingController incomeTitleController = TextEditingController();
   final TextEditingController paymentController = TextEditingController();
   final TextEditingController noteController = TextEditingController();
-  var selectedPaymentMethod = "".obs;
+  var selectedPaymentMethod = "Cash".obs;
   var isEditMode = false.obs;
   final incomeRepo = IncomeRepository.getInstance();
   late RxList<String> incomeCategory;
@@ -44,6 +44,8 @@ class CreateIncomeController extends GetxController {
       }catch(e){
 
       }
+    }else{
+      selectedCategory.value = categoryList.value.first;
     }
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());

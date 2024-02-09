@@ -14,7 +14,7 @@ class CreateExpenseController extends GetxController {
   final TextEditingController expenseTitleController = TextEditingController();
   final TextEditingController paymentController = TextEditingController();
   final TextEditingController noteController = TextEditingController();
-  var selectedPaymentMethod = "".obs;
+  var selectedPaymentMethod = "Cash".obs;
   final incomeRepo = IncomeRepository.getInstance();
   var selectedCategory = IncomeExpenseCategory().obs;
   var isEditMode = false.obs;
@@ -25,7 +25,7 @@ class CreateExpenseController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    categoryList = Get.find<ExpenseListController>().categoryList;
+    categoryList.addAll(Get.find<ExpenseListController>().categoryList);
     try{
       isEditMode.value = Get.arguments['isEditMode'];
     }catch (e){
@@ -45,6 +45,8 @@ class CreateExpenseController extends GetxController {
       }catch(e){
 
       }
+    }else{
+      selectedCategory.value = categoryList.value.first;
     }
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());

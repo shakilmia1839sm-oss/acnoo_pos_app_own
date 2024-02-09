@@ -128,7 +128,7 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
               RSizedBox.vertical(20),
 
               //Expense Category
-              DropdownButtonFormField2(
+              Obx(() => DropdownButtonFormField2(
                 decoration: InputDecoration(
                   labelText: 'Expense Category',
                   hintText: 'Select category',
@@ -136,7 +136,7 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                 style: AcnooTextStyle.kSubtitleText
                     .copyWith(color: AcnooAppColors.k02),
                 iconStyleData:
-                    IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                IconStyleData(icon: Icon(UniconsLine.angle_down)),
                 dropdownStyleData: DropdownStyleData(
                   width: 366.w,
                   maxHeight: 300.h,
@@ -145,15 +145,15 @@ class CreateExpenseView extends GetView<CreateExpenseController> {
                 items: controller.categoryList
                     .map(
                       (e) => DropdownMenuItem(
-                        child: Text(e.name ?? "N/A"),
-                        value: e,
-                      ),
-                    )
+                    child: Text(e.name ?? "N/A"),
+                    value: e,
+                  ),
+                )
                     .toList(),
                 onChanged: (value) {
                   controller.selectedCategory.value = value!;
                 },
-              ),
+              )),
               RSizedBox(height: 20),
 
               //Payment Amount
