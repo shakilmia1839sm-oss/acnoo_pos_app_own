@@ -236,14 +236,20 @@ class IncomeListView extends GetView<IncomeListController> {
                                   ),
                                 ),
                                 PopupMenuItem(
-                                  onTap: () => Get.toNamed(
-                                    '/create-income',
-                                    arguments: {
-                                      'isEditMode': true,
-                                      'editValue':
-                                      controller.incomeListModel?.data?.income?.data?[index],
+                                  onTap: () {
+                                    if(controller.categoryList.value.isNotEmpty){
+                                      Get.toNamed(
+                                        '/create-income',
+                                        arguments: {
+                                          'isEditMode': true,
+                                          'editValue':
+                                          controller.incomeListModel?.data?.income?.data?[index],
+                                        },
+                                      );
+                                    }else{
+                                      Get.snackbar("Category Required", "Please add a category first",backgroundColor: Colors.redAccent,colorText: Colors.white);
+                                    }
                                     },
-                                  ),
                                   child: Row(
                                     children: [
                                       Icon(
@@ -315,7 +321,13 @@ class IncomeListView extends GetView<IncomeListController> {
                     padding:
                         REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextButton(
-                      onPressed: () => Get.toNamed('/create-income'),
+                      onPressed: () {
+                        if(controller.categoryList.value.isNotEmpty){
+                          Get.toNamed('/create-income');
+                        }else{
+                          Get.snackbar("Category Required", "Please add a category first",backgroundColor: Colors.redAccent,colorText: Colors.white);
+                        }
+                      },
                       style: AcnooButtonStyle.kPrimaryTextButton,
                       child: Text('+ Create Income'),
                     ),
@@ -469,7 +481,9 @@ class AllIncomeTab extends StatelessWidget {
         Padding(
           padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
-            onPressed: () => Get.toNamed('/create-income'),
+            onPressed: () {
+              Get.toNamed('/create-income');
+            },
             style: AcnooButtonStyle.kPrimaryTextButton,
             child: Text('+ Create Income'),
           ),
@@ -601,7 +615,26 @@ class IncomeCategoryTab extends StatelessWidget {
       init: IncomeListController(),
       builder: (controller) {
         return controller.categoryList.value.isEmpty
-            ? AcnooEmptyScreen()
+            ? Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            AcnooEmptyScreen(yourMsg: "No category Found",),
+            Padding(
+              padding:
+              REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: TextButton(
+                onPressed: () => Get.toNamed(
+                  '/create-income-category',
+                  arguments: {
+                    'isEditMode': false,
+                  },
+                ),
+                style: AcnooButtonStyle.kPrimaryTextButton,
+                child: Text('+ Create Category'),
+              ),
+            ),
+          ],
+        )
             : Column(
                 children: [
                   Expanded(

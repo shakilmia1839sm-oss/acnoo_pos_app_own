@@ -236,14 +236,20 @@ class ExpenseListView extends GetView<ExpenseListController> {
                                   ),
                                 ),
                                 PopupMenuItem(
-                                  onTap: () => Get.toNamed(
-                                    '/create-expense',
-                                    arguments: {
-                                      'isEditMode': true,
-                                      'editValue':
-                                      controller.expenseListModel?.data?.expense?.data?[index],
-                                    },
-                                  ),
+                                  onTap: () {
+                                    if(controller.categoryList.value.isNotEmpty){
+                                      Get.toNamed(
+                                        '/create-expense',
+                                        arguments: {
+                                          'isEditMode': true,
+                                          'editValue':
+                                          controller.expenseListModel?.data?.expense?.data?[index],
+                                        },
+                                      );
+                                    }else{
+                                      Get.snackbar("Category Required", "Please add a category first",backgroundColor: Colors.redAccent,colorText: Colors.white);
+                                    }
+                                  },
                                   child: Row(
                                     children: [
                                       Icon(
@@ -314,7 +320,13 @@ class ExpenseListView extends GetView<ExpenseListController> {
                     padding:
                     REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: TextButton(
-                      onPressed: () => Get.toNamed('/create-expense'),
+                      onPressed: () {
+                        if(controller.categoryList.value.isNotEmpty){
+                          Get.toNamed('/create-expense');
+                        }else{
+                          Get.snackbar("Category Required", "Please add a category first",backgroundColor: Colors.redAccent,colorText: Colors.white);
+                        }
+                      },
                       style: AcnooButtonStyle.kPrimaryTextButton,
                       child: Text('+ Create Expense'),
                     ),
@@ -598,7 +610,26 @@ class ExpenseCategoryTab extends StatelessWidget {
       init: ExpenseListController(),
       builder: (controller) {
         return controller.categoryList.value.isEmpty
-            ? AcnooEmptyScreen()
+            ? Stack(
+          alignment: Alignment.bottomCenter,
+              children: [
+                AcnooEmptyScreen(yourMsg: "No category Found",),
+                Padding(
+                  padding:
+                  REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  child: TextButton(
+                    onPressed: () => Get.toNamed(
+                      '/create-expense-category',
+                      arguments: {
+                        'isEditMode': false,
+                      },
+                    ),
+                    style: AcnooButtonStyle.kPrimaryTextButton,
+                    child: Text('+ Create Category'),
+                  ),
+                ),
+              ],
+            )
             : Column(
                 children: [
                   Expanded(
