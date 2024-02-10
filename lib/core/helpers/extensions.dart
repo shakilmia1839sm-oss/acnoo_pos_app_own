@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 extension AcnooStringExtension on String {
   String get removeComma => this.replaceAll(',', '');
 
@@ -17,8 +19,8 @@ extension AcnooStringExtension on String {
   String get toTitleCase => _toTitleCase();
 }
 
-DateTime getFromAndToDate(String filter){
-  switch(filter){
+DateTime getFromAndToDate(String filter) {
+  switch (filter) {
     case "Daily":
       return DateTime.now();
     case "Weekly":
@@ -40,5 +42,20 @@ extension AddCommaSeparator on num {
 extension DateTimeExtension on String {
   String addTimeWithDate(String time) {
     return "$this ${time.replaceAll('AM', ':00').replaceAll('PM', ':00').replaceAll(' ', '')}";
+  }
+}
+
+extension ResponsiveValues on num {
+  double fWidth(Size screenSize) {
+    final _widthFactor = screenSize.width / 414;
+
+    return this * _widthFactor;
+  }
+
+  double fHeight(Size screenSize) {
+    var _sizeDiff = 896 / 414;
+    print(_sizeDiff);
+
+    return (this * _sizeDiff);
   }
 }

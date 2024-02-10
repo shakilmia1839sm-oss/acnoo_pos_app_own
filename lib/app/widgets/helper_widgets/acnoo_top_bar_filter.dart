@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -228,20 +229,5 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
         );
       },
     );
-  }
-}
-
-extension __ResponsiveValues on num {
-  double fWidth(Size screenSize) {
-    final _widthFactor = screenSize.width / 414;
-
-    return this * _widthFactor;
-  }
-
-  double fHeight(Size screenSize) {
-    var _sizeDiff = 896 / 414;
-    print(_sizeDiff);
-
-    return (this * _sizeDiff);
   }
 }
