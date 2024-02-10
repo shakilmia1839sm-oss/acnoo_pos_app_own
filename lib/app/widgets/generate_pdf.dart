@@ -2437,33 +2437,33 @@ class __ReportHeader extends pw.StatelessWidget {
 
         return pw.Align(
           child: pw.Padding(
-            padding: pw.EdgeInsets.only(bottom: 20.fWidth(_size)),
+            padding: pw.EdgeInsets.only(bottom: 20.pdfWidth(_size)),
             child: pw.Column(
               mainAxisSize: pw.MainAxisSize.min,
               children: [
                 pw.Text(
                   companyName ?? 'N/A',
                   style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 16.fWidth(_size),
+                        fontSize: 16.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
                         color: PdfColors.blueGrey900,
                       ),
                 ),
-                pw.SizedBox(height: 7.fHeight(_size)),
+                pw.SizedBox(height: 7.pdfHeight(_size)),
                 pw.Text(
                   reportName ?? 'N/A',
                   style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 16.fWidth(_size),
+                        fontSize: 16.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
                         color: PdfColors.blueGrey900,
                       ),
                 ),
-                pw.SizedBox(height: 4.fHeight(_size)),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
                 pw.Text(
                   "Duration : $fromDate to $toDate",
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
                         color: PdfColors.grey600,
-                        fontSize: 10.fWidth(_size),
+                        fontSize: 10.pdfWidth(_size),
                       ),
                 ),
               ],
@@ -2511,17 +2511,17 @@ class __SaleReportItems extends pw.StatelessWidget {
                       final __columnTitle = __headerColumns[index];
                       return pw.Container(
                         padding: pw.EdgeInsets.symmetric(
-                          horizontal: 12.fWidth(_size),
-                          vertical: 5.fHeight(_size),
+                          horizontal: 12.pdfWidth(_size),
+                          vertical: 5.pdfHeight(_size),
                         ),
-                        width: __columnWidths[index].fWidth(_size),
+                        width: __columnWidths[index].pdfWidth(_size),
                         child: pw.Text(
                           __columnTitle,
                           textAlign: index + 1 == __headerColumns.length
                               ? pw.TextAlign.end
                               : null,
                           style: pw.Theme.of(context).paragraphStyle.copyWith(
-                                fontSize: 12.fWidth(_size),
+                                fontSize: 12.pdfWidth(_size),
                                 fontWeight: pw.FontWeight.bold,
                                 color: PdfColors.white,
                               ),
@@ -2546,8 +2546,8 @@ class __SaleReportItems extends pw.StatelessWidget {
               pw.Container(
                 width: _size.x,
                 padding: pw.EdgeInsets.symmetric(
-                  horizontal: 10.fWidth(_size),
-                  vertical: 5.fHeight(_size),
+                  horizontal: 10.pdfWidth(_size),
+                  vertical: 5.pdfHeight(_size),
                 ),
                 decoration: pw.BoxDecoration(
                   border: pw.Border.all(
@@ -2559,19 +2559,19 @@ class __SaleReportItems extends pw.StatelessWidget {
                   children: [
                     pw.SizedBox(
                       width: __columnWidths[__columnWidths.length - 2]
-                          .fWidth(_size),
+                          .pdfWidth(_size),
                       child: pw.Text(
                         'Total Sales : ',
                         textAlign: pw.TextAlign.start,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 12.fWidth(_size),
+                              fontSize: 12.pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
                             ),
                       ),
                     ),
                     pw.SizedBox(
                       width: __columnWidths[__columnWidths.length - 1]
-                          .fWidth(_size),
+                          .pdfWidth(_size),
                       child: pw.Text(
                         "\$${saleData.fold<num>(
                               0,
@@ -2579,7 +2579,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                             ).addCommaSeparator}",
                         textAlign: pw.TextAlign.end,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 12.fWidth(_size),
+                              fontSize: 12.pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
                             ),
                       ),
@@ -2625,8 +2625,8 @@ class __SaleReportItems extends pw.StatelessWidget {
         final _size = constraints!.biggest;
 
         final __cellPadding = pw.EdgeInsets.symmetric(
-          horizontal: 10.fWidth(_size),
-          vertical: 5.fHeight(_size),
+          horizontal: 10.pdfWidth(_size),
+          vertical: 5.pdfHeight(_size),
         );
 
         return pw.Container(
@@ -2639,7 +2639,7 @@ class __SaleReportItems extends pw.StatelessWidget {
             children: <pw.Widget>[
               // Invoice Date
               pw.Container(
-                width: 85.fWidth(_size),
+                width: 85.pdfWidth(_size),
                 alignment: pw.Alignment.center,
                 child: pw.Text(
                   DateFormat('dd MMMM yyyy').format(
@@ -2647,7 +2647,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                   ),
                   textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
-                        fontSize: 12.fWidth(_size),
+                        fontSize: 12.pdfWidth(_size),
                       ),
                 ),
               ),
@@ -2655,7 +2655,7 @@ class __SaleReportItems extends pw.StatelessWidget {
               // Invoice Details
               pw.Container(
                 width: (__innerColumnWidths.fold<double>(0, (p, n) => p + n))
-                    .fWidth(_size),
+                    .pdfWidth(_size),
                 child: pw.Table(
                   children: [
                     // Top Row
@@ -2679,7 +2679,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                               textAlign: pw.TextAlign.start,
                               style:
                                   pw.Theme.of(context).paragraphStyle.copyWith(
-                                        fontSize: 12.fWidth(_size),
+                                        fontSize: 12.pdfWidth(_size),
                                       ),
                             ),
                           );
@@ -2716,7 +2716,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                       fontWeight: pw.FontWeight.bold,
                                     ),
                               ),
@@ -2742,13 +2742,13 @@ class __SaleReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 (columnIndex + 1).toString(),
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -2757,13 +2757,13 @@ class __SaleReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.product?.name ?? 'N/A',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -2772,13 +2772,13 @@ class __SaleReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.quantity.toString() ?? '0',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -2787,13 +2787,13 @@ class __SaleReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.salePrice?.addCommaSeparator ?? '0',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -2802,7 +2802,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 //TODO:[Unit Not available on sale data from api]
                                 'N/A',
@@ -2810,7 +2810,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -2819,14 +2819,14 @@ class __SaleReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.totalPrice?.addCommaSeparator ??
                                     '0',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             )
@@ -2872,7 +2872,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                       fontWeight: pw.FontWeight.bold,
                                     ),
                               ),
@@ -2887,13 +2887,13 @@ class __SaleReportItems extends pw.StatelessWidget {
               // Invoice Total Amount
               pw.Container(
                 alignment: pw.Alignment.centerRight,
-                width: 85.fWidth(_size),
-                padding: pw.EdgeInsets.only(right: 10.fWidth(_size)),
+                width: 85.pdfWidth(_size),
+                padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
                   "\$${saleData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
-                        fontSize: 12.fWidth(_size),
+                        fontSize: 12.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
                       ),
                 ),
@@ -2942,17 +2942,17 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                       final __columnTitle = __headerColumns[index];
                       return pw.Container(
                         padding: pw.EdgeInsets.symmetric(
-                          horizontal: 12.fWidth(_size),
-                          vertical: 5.fHeight(_size),
+                          horizontal: 12.pdfWidth(_size),
+                          vertical: 5.pdfHeight(_size),
                         ),
-                        width: __columnWidths[index].fWidth(_size),
+                        width: __columnWidths[index].pdfWidth(_size),
                         child: pw.Text(
                           __columnTitle,
                           textAlign: index + 1 == __headerColumns.length
                               ? pw.TextAlign.end
                               : null,
                           style: pw.Theme.of(context).paragraphStyle.copyWith(
-                                fontSize: 12.fWidth(_size),
+                                fontSize: 12.pdfWidth(_size),
                                 fontWeight: pw.FontWeight.bold,
                                 color: PdfColors.white,
                               ),
@@ -2977,8 +2977,8 @@ class __PurchaseReportItems extends pw.StatelessWidget {
               pw.Container(
                 width: _size.x,
                 padding: pw.EdgeInsets.symmetric(
-                  horizontal: 10.fWidth(_size),
-                  vertical: 5.fHeight(_size),
+                  horizontal: 10.pdfWidth(_size),
+                  vertical: 5.pdfHeight(_size),
                 ),
                 decoration: pw.BoxDecoration(
                   border: pw.Border.all(
@@ -2990,19 +2990,19 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                   children: [
                     pw.SizedBox(
                       width: __columnWidths[__columnWidths.length - 2]
-                          .fWidth(_size),
+                          .pdfWidth(_size),
                       child: pw.Text(
                         'Total Sales : ',
                         textAlign: pw.TextAlign.start,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 12.fWidth(_size),
+                              fontSize: 12.pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
                             ),
                       ),
                     ),
                     pw.SizedBox(
                       width: __columnWidths[__columnWidths.length - 1]
-                          .fWidth(_size),
+                          .pdfWidth(_size),
                       child: pw.Text(
                         "\$${purchaseData.fold<num>(
                               0,
@@ -3010,7 +3010,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             ).addCommaSeparator}",
                         textAlign: pw.TextAlign.end,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 12.fWidth(_size),
+                              fontSize: 12.pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
                             ),
                       ),
@@ -3056,8 +3056,8 @@ class __PurchaseReportItems extends pw.StatelessWidget {
         final _size = constraints!.biggest;
 
         final __cellPadding = pw.EdgeInsets.symmetric(
-          horizontal: 10.fWidth(_size),
-          vertical: 5.fHeight(_size),
+          horizontal: 10.pdfWidth(_size),
+          vertical: 5.pdfHeight(_size),
         );
 
         return pw.Container(
@@ -3070,14 +3070,14 @@ class __PurchaseReportItems extends pw.StatelessWidget {
             children: <pw.Widget>[
               // Invoice Date
               pw.Container(
-                width: 85.fWidth(_size),
+                width: 85.pdfWidth(_size),
                 alignment: pw.Alignment.center,
                 child: pw.Text(
                   DateFormat('dd MMMM yyyy')
                       .format(purchaseData[index].purchaseDate!),
                   textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
-                        fontSize: 12.fWidth(_size),
+                        fontSize: 12.pdfWidth(_size),
                       ),
                 ),
               ),
@@ -3085,7 +3085,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
               // Invoice Details
               pw.Container(
                 width: (__innerColumnWidths.fold<double>(0, (p, n) => p + n))
-                    .fWidth(_size),
+                    .pdfWidth(_size),
                 child: pw.Table(
                   children: [
                     // Top Row
@@ -3109,7 +3109,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                               textAlign: pw.TextAlign.start,
                               style:
                                   pw.Theme.of(context).paragraphStyle.copyWith(
-                                        fontSize: 12.fWidth(_size),
+                                        fontSize: 12.pdfWidth(_size),
                                       ),
                             ),
                           );
@@ -3146,7 +3146,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                       fontWeight: pw.FontWeight.bold,
                                     ),
                               ),
@@ -3172,13 +3172,13 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 (columnIndex + 1).toString(),
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -3187,13 +3187,13 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.product?.name ?? 'N/A',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -3202,13 +3202,13 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.quantity.toString() ?? '0',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -3217,13 +3217,13 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.salePrice?.addCommaSeparator ?? '0',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -3232,7 +3232,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 //TODO:[Unit Not available on sale data from api]
                                 'N/A',
@@ -3240,7 +3240,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             ),
@@ -3249,14 +3249,14 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                             pw.Container(
                               padding: __cellPadding,
                               width: (__innerColumnWidths[columnIndex] - 20)
-                                  .fWidth(_size),
+                                  .pdfWidth(_size),
                               child: pw.Text(
                                 __itemInfo?.totalPrice?.addCommaSeparator ??
                                     '0',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                     ),
                               ),
                             )
@@ -3302,7 +3302,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
-                                      fontSize: 12.fWidth(_size),
+                                      fontSize: 12.pdfWidth(_size),
                                       fontWeight: pw.FontWeight.bold,
                                     ),
                               ),
@@ -3317,13 +3317,13 @@ class __PurchaseReportItems extends pw.StatelessWidget {
               // Invoice Total Amount
               pw.Container(
                 alignment: pw.Alignment.centerRight,
-                width: 85.fWidth(_size),
-                padding: pw.EdgeInsets.only(right: 10.fWidth(_size)),
+                width: 85.pdfWidth(_size),
+                padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
                   "\$${purchaseData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
-                        fontSize: 12.fWidth(_size),
+                        fontSize: 12.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
                       ),
                 ),
@@ -3372,17 +3372,17 @@ class __ReportItems extends pw.StatelessWidget {
                     final __columnTitle = __headerColumns[index];
                     return pw.Container(
                       padding: pw.EdgeInsets.symmetric(
-                        horizontal: 12.fWidth(_size),
-                        vertical: 5.fHeight(_size),
+                        horizontal: 12.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
                       ),
-                      width: __columnWidths[index].fWidth(_size),
+                      width: __columnWidths[index].pdfWidth(_size),
                       child: pw.Text(
                         __columnTitle,
                         textAlign: index + 1 == __headerColumns.length
                             ? pw.TextAlign.end
                             : null,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 12.fWidth(_size),
+                              fontSize: 12.pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
                               color: PdfColors.white,
                             ),
@@ -3404,7 +3404,7 @@ class __ReportItems extends pw.StatelessWidget {
                   columnWidth: __columnWidths.asMap().map(
                         (index, width) => MapEntry(
                           index,
-                          pw.FixedColumnWidth(width.fWidth(_size)),
+                          pw.FixedColumnWidth(width.pdfWidth(_size)),
                         ),
                       ),
                   headers: [
@@ -3447,8 +3447,8 @@ class __ReportItems extends pw.StatelessWidget {
             pw.Container(
               width: _size.x,
               padding: pw.EdgeInsets.symmetric(
-                horizontal: 10.fWidth(_size),
-                vertical: 5.fHeight(_size),
+                horizontal: 10.pdfWidth(_size),
+                vertical: 5.pdfHeight(_size),
               ),
               decoration: pw.BoxDecoration(
                 border: pw.Border.all(
@@ -3459,25 +3459,25 @@ class __ReportItems extends pw.StatelessWidget {
                 mainAxisAlignment: pw.MainAxisAlignment.end,
                 children: [
                   pw.SizedBox(
-                    width:
-                        __columnWidths[__columnWidths.length - 2].fWidth(_size),
+                    width: __columnWidths[__columnWidths.length - 2]
+                        .pdfWidth(_size),
                     child: pw.Text(
                       'Total Due : ',
                       textAlign: pw.TextAlign.start,
                       style: pw.Theme.of(context).paragraphStyle.copyWith(
-                            fontSize: 12.fWidth(_size),
+                            fontSize: 12.pdfWidth(_size),
                             fontWeight: pw.FontWeight.bold,
                           ),
                     ),
                   ),
                   pw.SizedBox(
-                    width:
-                        __columnWidths[__columnWidths.length - 1].fWidth(_size),
+                    width: __columnWidths[__columnWidths.length - 1]
+                        .pdfWidth(_size),
                     child: pw.Text(
                       '\$5,00,000.00',
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle.copyWith(
-                            fontSize: 12.fWidth(_size),
+                            fontSize: 12.pdfWidth(_size),
                             fontWeight: pw.FontWeight.bold,
                           ),
                     ),
@@ -3512,10 +3512,10 @@ class __ReportItems extends pw.StatelessWidget {
         7: pw.Alignment.centerRight,
       },
       headerStyle: pw.Theme.of(context).defaultTextStyle.copyWith(
-            fontSize: 10.fWidth(pageSize),
+            fontSize: 10.pdfWidth(pageSize),
           ),
       cellStyle: pw.Theme.of(context).defaultTextStyle.copyWith(
-            fontSize: 10.fWidth(pageSize),
+            fontSize: 10.pdfWidth(pageSize),
           ),
       data: data,
     );
@@ -3535,14 +3535,14 @@ class __ReportFooter extends pw.StatelessWidget {
             pw.Text(
               'Development By:acnoo.com',
               style: pw.Theme.of(context).paragraphStyle.copyWith(
-                    fontSize: 12.fWidth(_size),
+                    fontSize: 12.pdfWidth(_size),
                     color: PdfColor.fromHex('716B6B'),
                   ),
             ),
             pw.Text(
               'Page-${context.pageNumber}',
               style: pw.Theme.of(context).paragraphStyle.copyWith(
-                    fontSize: 12.fWidth(_size),
+                    fontSize: 12.pdfWidth(_size),
                     color: PdfColor.fromHex('716B6B'),
                   ),
             ),
@@ -3553,16 +3553,16 @@ class __ReportFooter extends pw.StatelessWidget {
   }
 }
 
-extension __ResponsiveValues on num {
-  double fWidth(PdfPoint pageSize) {
+extension __ResponsivePDFValues on num {
+  double pdfWidth(PdfPoint pageSize) {
     final _widthFactor = pageSize.x / 793.57;
 
     return this * _widthFactor;
   }
 
-  double fHeight(PdfPoint pageSize) {
+  double pdfHeight(PdfPoint pageSize) {
     var _sizeDiff = 1123 / 793.57;
 
-    return (this * _sizeDiff).fWidth(pageSize);
+    return (this * _sizeDiff).pdfWidth(pageSize);
   }
 }
