@@ -54,8 +54,7 @@ extension ResponsiveValues on num {
 
   double fHeight(Size screenSize) {
     var _sizeDiff = 896 / 414;
-    print(_sizeDiff);
-
-    return (this * _sizeDiff);
+    final _heightFactor = screenSize.height / 896;
+    return this * _heightFactor;
   }
 }
