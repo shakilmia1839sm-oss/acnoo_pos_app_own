@@ -509,6 +509,7 @@ class AddSalesView extends StatelessWidget {
                                                 controller.selectedParty(
                                                   selected.item,
                                                 );
+                                                controller.update();
                                                 controller.getCustomerList();
                                               },
                                             ),
@@ -637,76 +638,76 @@ class AddSalesView extends StatelessWidget {
                                                   final product = controller
                                                       .selectedProducts[index];
 
-                                                  return Padding(
+                                                  return Obx(() => Padding(
                                                     padding: REdgeInsets.only(
                                                       top: index == 0 ? 12 : 0,
                                                       bottom: index + 1 ==
-                                                              controller
-                                                                  .selectedProducts
-                                                                  .length
+                                                          controller
+                                                              .selectedProducts
+                                                              .length
                                                           ? 0
                                                           : 4,
                                                     ),
                                                     child: Slidable(
                                                       child: AddedItemWidget(
                                                         onTap: () async =>
-                                                            await Get.toNamed(
+                                                        await Get.toNamed(
                                                           '/add-items',
                                                           arguments: {
                                                             "fromPurchase":
-                                                                false,
+                                                            false,
                                                             "isEditMode": true,
                                                             "item": product,
                                                           },
                                                         )?.then(
-                                                          (value) {
+                                                              (value) {
                                                             controller
                                                                 .handleUpdatingValues(
                                                               receivedAmount:
-                                                                  controller
-                                                                      .receivedAmountController
-                                                                      .text,
+                                                              controller
+                                                                  .receivedAmountController
+                                                                  .text,
                                                             );
                                                             controller.update();
                                                           },
                                                         ),
                                                         serialNo: index + 1,
                                                         productName:
-                                                            product.productName,
+                                                        product.productName,
                                                         freeQty: product
                                                             .freeQuantity
                                                             .toInt(),
                                                         productUnit:
-                                                            product.unit?.name,
+                                                        product.unit?.name,
                                                         salePrice: controller
                                                             .getPriceBasedOnPartyType(
-                                                                product),
+                                                            product),
                                                         selectedQty: product
                                                             .quantity
                                                             .toInt(),
                                                         discount: product
-                                                                .discountInPercent ??
+                                                            .discountInPercent ??
                                                             0,
                                                         showItemName: true,
                                                         showItemQty: true,
                                                         showItemPrice: controller
-                                                                    .drawerSettings[
-                                                                'item_info']![
-                                                            'sale_price']!,
+                                                            .drawerSettings[
+                                                        'item_info']![
+                                                        'sale_price']!,
                                                         showFreeQty: controller
-                                                                    .drawerSettings[
-                                                                'item_info']![
-                                                            'free_quantity']!,
+                                                            .drawerSettings[
+                                                        'item_info']![
+                                                        'free_quantity']!,
                                                         showItemDiscount:
-                                                            controller.drawerSettings[
-                                                                    'item_info']![
-                                                                'discount']!,
+                                                        controller.drawerSettings[
+                                                        'item_info']![
+                                                        'discount']!,
                                                         showItemTax: controller
-                                                                .drawerSettings[
-                                                            'item_info']!['tax']!,
+                                                            .drawerSettings[
+                                                        'item_info']!['tax']!,
                                                       ),
                                                       direction:
-                                                          Axis.horizontal,
+                                                      Axis.horizontal,
                                                       endActionPane: ActionPane(
                                                         motion: ScrollMotion(),
                                                         extentRatio: 0.18.w,
@@ -722,9 +723,9 @@ class AddSalesView extends StatelessWidget {
                                                               controller
                                                                   .handleUpdatingValues(
                                                                 receivedAmount:
-                                                                    controller
-                                                                        .receivedAmountController
-                                                                        .text,
+                                                                controller
+                                                                    .receivedAmountController
+                                                                    .text,
                                                               );
                                                               controller
                                                                   .update();
@@ -732,14 +733,14 @@ class AddSalesView extends StatelessWidget {
                                                             icon: Icon(
                                                               IconlyBold.delete,
                                                               color:
-                                                                  AcnooAppColors
-                                                                      .k06,
+                                                              AcnooAppColors
+                                                                  .k06,
                                                             ),
                                                           )
                                                         ],
                                                       ),
                                                     ),
-                                                  );
+                                                  ));
                                                 },
                                               ),
                                       ),
@@ -748,18 +749,18 @@ class AddSalesView extends StatelessWidget {
                                     //Subtotal Amount
                                     Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
                                         Visibility(
                                           visible:
-                                              controller.discountAmount > 0,
+                                          controller.discountAmount > 0,
                                           child: Text.rich(
                                             TextSpan(
                                               text: 'Total Disc: ',
                                               children: [
                                                 TextSpan(
                                                   text:
-                                                      '\$${controller.discountAmount.addCommaSeparator}',
+                                                  '\$${controller.discountAmount.addCommaSeparator}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -830,13 +831,13 @@ class AddSalesView extends StatelessWidget {
                                                 children: [
                                                   TextSpan(
                                                     text:
-                                                        '\$${controller.subtotalAmount.addCommaSeparator}',
+                                                    '\$${controller.calculateSubtotalAmount().addCommaSeparator}',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
                                                       color: AcnooAppColors.k02,
                                                       fontWeight:
-                                                          FontWeight.w600,
+                                                      FontWeight.w600,
                                                     ),
                                                   )
                                                 ],
@@ -1200,7 +1201,7 @@ class AddSalesView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField,
                                                     child: Text(
-                                                      "\$${num.tryParse(controller.grandTotal.toStringAsFixed(2))?.addCommaSeparator ?? 0}",
+                                                      "\$${num.tryParse(controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount).toStringAsFixed(2))?.addCommaSeparator ?? 0}",
                                                       textAlign: TextAlign.end,
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
@@ -1358,7 +1359,7 @@ class AddSalesView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.grandTotal) : controller.dueAmount).toStringAsFixed(2)}',
+                                                    '\$${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount)) : controller.dueAmount).toStringAsFixed(2)}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
