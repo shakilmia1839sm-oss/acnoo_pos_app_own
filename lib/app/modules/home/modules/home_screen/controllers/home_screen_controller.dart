@@ -59,7 +59,8 @@ class HomeScreenController extends GetxController {
       "title": "Sales",
       "color": 0xffEDFAFF,
       "navigation": "/add-sales",
-      "image": "assets/images/grid_menu/light_theme/grid_item01.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item01.png",
+      "arguments": {"isEditMode": false},
     },
     {
       "title": "Parties",
@@ -71,7 +72,8 @@ class HomeScreenController extends GetxController {
       "title": "Purchase",
       "color": 0xffEAFFEA,
       "navigation": "/add-purchase",
-      "image": "assets/images/grid_menu/light_theme/grid_item03.png"
+      "image": "assets/images/grid_menu/light_theme/grid_item03.png",
+      "arguments": {"isEditMode": false},
     },
     {
       "title": "Products",
@@ -92,12 +94,6 @@ class HomeScreenController extends GetxController {
       "image": "assets/images/grid_menu/light_theme/grid_item06.png"
     },
     {
-      "title": "Reports",
-      "color": 0xffFFF3FB,
-      "navigation": "/reports",
-      "image": "assets/images/grid_menu/light_theme/grid_item07.png"
-    },
-    {
       "title": "Sales List",
       "color": 0xffFFF4F4,
       "navigation": "/sales-list",
@@ -108,6 +104,12 @@ class HomeScreenController extends GetxController {
       "color": 0xffEDEFFF,
       "navigation": "/purchase-list",
       "image": "assets/images/grid_menu/light_theme/grid_item09.png"
+    },
+    {
+      "title": "Loan List",
+      "color": 0xffEDFAFF,
+      "navigation": null,
+      "image": "assets/images/grid_menu/light_theme/grid_item18.png"
     },
     {
       "title": "Loss/Profit",
@@ -122,16 +124,10 @@ class HomeScreenController extends GetxController {
       "image": "assets/images/grid_menu/light_theme/grid_item11.png"
     },
     {
-      "title": "TopUp",
-      "color": 0xffFFF6ED,
-      "navigation": "/topup",
-      "image": "assets/images/grid_menu/light_theme/grid_item16.png"
-    },
-    {
-      "title": "SMS",
-      "color": 0xffFFF6ED,
-      "navigation": "/send-sms",
-      "image": "assets/images/grid_menu/light_theme/grid_item13.png"
+      "title": "Reports",
+      "color": 0xffFFF3FB,
+      "navigation": "/reports",
+      "image": "assets/images/grid_menu/light_theme/grid_item07.png"
     },
     {
       "title": "Income",
@@ -150,6 +146,24 @@ class HomeScreenController extends GetxController {
       "color": 0xffEDFAFF,
       "navigation": "/product-warranty",
       "image": "assets/images/grid_menu/light_theme/grid_item12.png"
+    },
+    {
+      "title": "SMS",
+      "color": 0xffFFF6ED,
+      "navigation": "/send-sms",
+      "image": "assets/images/grid_menu/light_theme/grid_item13.png"
+    },
+    {
+      "title": "HRM",
+      "color": 0xffEAFFEA,
+      "navigation": null,
+      "image": "assets/images/grid_menu/light_theme/grid_item17.png"
+    },
+    {
+      "title": "TopUp",
+      "color": 0xffFFF6ED,
+      "navigation": "/topup",
+      "image": "assets/images/grid_menu/light_theme/grid_item16.png"
     },
   ];
 

@@ -10,7 +10,7 @@ import '../../../controllers/home_controller.dart';
 import '../controllers/home_screen_controller.dart';
 
 class HomeScreenView extends StatelessWidget {
-  const HomeScreenView({Key? key}) : super(key: key);
+  const HomeScreenView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeScreenController>(
@@ -128,17 +128,15 @@ class HomeScreenView extends StatelessWidget {
                             Get.find<HomeController>().currentIndex.value = 1,*/
                           'Reports' =>
                             Get.find<HomeController>().currentIndex.value = 2,
-                          _ => Get.toNamed(
-                              _menuItem["navigation"],
-
-                              //Add Other Arguments if necessary
-                              arguments: switch (controller.menuItems[index]
-                                  ["title"]) {
-                                "Sales" => {"isEditMode": false},
-                                "Purchase" => {"isEditMode": false},
-                                _ => null,
-                              },
-                            )
+                          _ => _menuItem["navigation"] != null
+                              ? Get.toNamed(
+                                  _menuItem["navigation"],
+                                  arguments: _menuItem["arguments"],
+                                )
+                              : showScaffoldToast(
+                                  context: context,
+                                  message: 'Coming Soon!',
+                                ),
                         },
                         child: Container(
                           alignment: Alignment.center,
