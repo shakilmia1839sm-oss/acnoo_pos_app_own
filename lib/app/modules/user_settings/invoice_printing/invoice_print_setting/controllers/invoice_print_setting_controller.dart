@@ -125,6 +125,9 @@ class InvoicePrintSettingController extends GetxController {
   final List<String> normalPrinterPaperSize = ["A4", "A5"];
   final List<String> normalPrinterTextSize = ["Small", "Medium", "Large"];
   final List<String> thermalPrinterPaperSize = ["2 Inch", "2.5 Inch"];
+  final List<String> defaultPreviews = ["A4", "Thermal"];
+  RxString selectedDefaultPreview = RxString('A4');
+
   @override
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;

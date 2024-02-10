@@ -46,7 +46,8 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                         fontSize: 16.spMax, fontWeight: FontWeight.w500),
                   ),
                   InkWell(
-                    // onTap: () => controller.closeDrawer(),
+                    onTap: () =>
+                        controller.scaffoldKey.currentState?.closeEndDrawer(),
                     child: Icon(Icons.close),
                   ),
                 ],
@@ -75,6 +76,26 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
+                                ),
+                              ),
+                              RSizedBox(height: 12),
+                              Container(
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: AcnooAppColors.kLine,
+                                    ),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text('Default Preview'),
+                                    _defaultPreviewDropdown(
+                                      controller.selectedDefaultPreview.value,
+                                    ),
+                                  ],
                                 ),
                               ),
                               RSizedBox(height: 12),
@@ -404,6 +425,32 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _defaultPreviewDropdown(String? selectedValue) {
+    return DropdownButton2(
+      style: AcnooDropdownStyle.textStyle,
+      iconStyleData: AcnooDropdownStyle.iconStyle,
+      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+      underline: SizedBox.shrink(),
+      items: [
+        "A4",
+        "Thermal",
+      ]
+          .map(
+            (preview) => DropdownMenuItem(
+              child: Text(preview),
+              value: preview.toUpperCase(),
+            ),
+          )
+          .toList(),
+      value: selectedValue,
+      onChanged: (newValue) {
+        controller.selectedDefaultPreview(newValue);
+        controller.update();
+      },
     );
   }
 
