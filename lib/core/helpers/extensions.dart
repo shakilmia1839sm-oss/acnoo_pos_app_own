@@ -35,8 +35,15 @@ DateTime getFromAndToDate(String filter) {
 }
 
 extension AddCommaSeparator on num {
-  String get addCommaSeparator => this.toStringAsFixed(2).replaceAllMapped(
-      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+  String get addCommaSeparator {
+    if (this % 1 == 0 || this.toString().split('.').last.length <= 0) {
+      return this.toString().replaceAllMapped(
+          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+    } else {
+      return this.toStringAsFixed(2).replaceAllMapped(
+          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+    }
+  }
 }
 
 extension DateTimeExtension on String {
