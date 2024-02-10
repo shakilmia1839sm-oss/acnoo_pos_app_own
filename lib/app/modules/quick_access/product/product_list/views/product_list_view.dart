@@ -71,7 +71,9 @@ class ProductListView extends StatelessWidget {
                         DropdownMenuItem(child: Text('All'), value: -1),
                         ...controller.categoryRepo.categories.map(
                           (category) => DropdownMenuItem(
-                              child: Text(category.name), value: category.id),
+                            child: Text(category.name),
+                            value: category.id,
+                          ),
                         )
                       ],
                     )
@@ -81,6 +83,9 @@ class ProductListView extends StatelessWidget {
                   },
                   onChanged: (value) {
                     controller.selectedCategoryFilter(value?["Category"]);
+                    controller.filterProducts(
+                      categoryID: controller.selectedCategoryFilter.value,
+                    );
                   },
                 ),
               ),
