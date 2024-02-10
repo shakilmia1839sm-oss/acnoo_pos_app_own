@@ -441,9 +441,8 @@ class __A4ItemsWrapperWithCredit extends StatelessWidget {
                         .toList() ??
                     [],
 
-                // TODO: Fix Warrenty Later from API Data
                 warrenties: controller.saleInvoice?.saleDetails
-                        ?.map((sale) => sale.product?.name)
+                        ?.map((sale) => sale.warranty)
                         .toList() ??
                     controller.purchaseInvoice?.purchaseDetails
                         ?.map((purchase) => purchase.product?.name)

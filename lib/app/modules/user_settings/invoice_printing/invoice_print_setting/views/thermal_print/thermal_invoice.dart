@@ -778,7 +778,7 @@ class __THCopyrightMessage extends StatelessWidget {
                           thickness: 2,
                           color: AcnooAppColors.kParagraphColor,
                         ),
-                        Flexible(child: Text('Signature of Customer')),
+                        Flexible(child: Text('Customer Signature')),
                       ],
                     ),
                   ),
@@ -791,7 +791,7 @@ class __THCopyrightMessage extends StatelessWidget {
                           thickness: 2,
                           color: AcnooAppColors.kParagraphColor,
                         ),
-                        Flexible(child: Text('Signature of Authorized')),
+                        Flexible(child: Text('Authorized Signature')),
                       ],
                     ),
                   )
