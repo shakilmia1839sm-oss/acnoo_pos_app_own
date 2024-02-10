@@ -2,7 +2,6 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get_utils/src/extensions/widget_extensions.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
@@ -136,81 +135,113 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints: BoxConstraints.tight(
-        Size(MediaQuery.of(context).size.width, 50),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Row(
-            children: [
-              Icon(
-                IconlyLight.calendar,
-                color: AcnooAppColors.kPrimary,
-              ),
-              const Gap(8),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
 
-              // FromDate ToDate
-              Text.rich(
-                TextSpan(
-                  text: _fromDate,
-                  children: [
-                    TextSpan(
-                      text: '  To  ',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    TextSpan(
-                      text: _toDate,
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () => selectDateRange(context),
-                    )
-                  ],
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () => selectDateRange(context),
-                ),
-              )
-            ],
-          ),
-
-          VerticalDivider(
-            color: AcnooAppColors.kParagraphColor,
-            width: 2.5,
-          ).marginSymmetric(vertical: 10, horizontal: 6),
-
-          // Frequency filter
-          Flexible(
-            child: DropdownButton2(
-              underline: SizedBox(),
-              style: AcnooDropdownStyle.textStyle.copyWith(
-                fontSize: 14,
-                color: AcnooAppColors.kParagraphColor,
-              ),
-              iconStyleData: IconStyleData(
-                icon: Icon(UniconsLine.angle_down),
-                iconEnabledColor: AcnooAppColors.kPrimary,
-              ),
-              value: _selectedFilter,
-              items: _filters
-                  .map((filter) => DropdownMenuItem(
-                        child: Text(filter),
-                        value: filter,
-                      ))
-                  .toList(),
-              onChanged: selectFilter,
+        return Container(
+          height: 50.fWidth(_size),
+          padding: EdgeInsets.symmetric(horizontal: 20.fWidth(_size)),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
             ),
           ),
-        ],
-      ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                flex: 8,
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Icon(
+                        IconlyLight.calendar,
+                        size: 20.fWidth(_size),
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                    ),
+                    Flexible(child: Gap(8.fWidth(_size))),
+                    Text.rich(
+                      TextSpan(
+                        text: _fromDate,
+                        children: [
+                          TextSpan(
+                            text: '  To  ',
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14.fWidth(_size),
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          TextSpan(
+                            text: _toDate,
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => selectDateRange(context),
+                          )
+                        ],
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => selectDateRange(context),
+                      ),
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontSize: 14.fWidth(_size),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              VerticalDivider(
+                color: AcnooAppColors.kParagraphColor,
+                width: 2.5,
+                indent: 50 / 5,
+                endIndent: 50 / 5,
+              ),
+              Flexible(
+                flex: 4,
+                child: DropdownButton2(
+                  underline: SizedBox.shrink(),
+                  style: AcnooDropdownStyle.textStyle.copyWith(
+                    fontSize: 14.fWidth(_size),
+                    color: AcnooAppColors.kParagraphColor,
+                  ),
+                  buttonStyleData: ButtonStyleData(
+                    height: 50.fWidth(_size),
+                    padding: EdgeInsets.zero,
+                  ),
+                  isDense: true,
+                  iconStyleData: IconStyleData(
+                    icon: Icon(UniconsLine.angle_down),
+                    iconEnabledColor: AcnooAppColors.kPrimary,
+                    iconSize: 20.fWidth(_size),
+                  ),
+                  value: _selectedFilter,
+                  items: _filters
+                      .map((filter) => DropdownMenuItem(
+                            child: Text(filter),
+                            value: filter,
+                          ))
+                      .toList(),
+                  onChanged: selectFilter,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
+  }
+}
+
+extension __ResponsiveValues on num {
+  double fWidth(Size screenSize) {
+    final _widthFactor = screenSize.width / 414;
+
+    return this * _widthFactor;
+  }
+
+  double fHeight(Size screenSize) {
+    var _sizeDiff = 896 / 414;
+    print(_sizeDiff);
+
+    return (this * _sizeDiff);
   }
 }
