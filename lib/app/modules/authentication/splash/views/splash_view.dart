@@ -1,5 +1,5 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 
@@ -12,69 +12,78 @@ class SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SplashController>(
-      builder: (controller) => Scaffold(
-        extendBody: true,
-        backgroundColor: AcnooAppColors.kPrimary,
-        body: AnimatedBuilder(
-          animation: controller.animation,
-          builder: (context, child) => Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Transform.scale(
-                scale: controller.animation.value,
-                child: Stack(
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
+
+          return Scaffold(
+            body: SizedBox.fromSize(
+              size: _size,
+              child: AnimatedBuilder(
+                animation: controller.animation,
+                builder: (context, child) => Stack(
                   alignment: Alignment.center,
                   children: [
-                    Container(
-                      height: 500.h,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(
-                            'assets/images/acnoo_assets/splash_bg.png',
+                    Image.asset(
+                      'assets/images/acnoo_assets/splash_bg.png',
+                      height: 515.fHeight(_size),
+                    ).marginSymmetric(horizontal: 20.fWidth(_size)),
+                    Transform.scale(
+                      scale: controller.animation.value,
+                      child: CircleAvatar(
+                        backgroundColor: AcnooAppColors.kWhite,
+                        radius: (232 / 2.5).fWidth(_size),
+                        child: Container(
+                          margin: EdgeInsets.symmetric(
+                            horizontal: 40.fWidth(_size),
+                          ),
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(
+                                'assets/images/acnoo_assets/splash_logo.png',
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    Container(
-                      height: 232.h,
-                      width: 232.h,
-                      padding:
-                          REdgeInsets.symmetric(horizontal: 34, vertical: 45),
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle, color: AcnooAppColors.kWhite),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(
-                                'assets/images/acnoo_assets/splash_logo.png'),
+                    Positioned(
+                      bottom: 45.fHeight(_size),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Copyright: Acnoo',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  fontSize: 18.fWidth(_size),
+                                  color: AcnooAppColors.kWhite,
+                                ),
                           ),
-                        ),
+                          SizedBox(height: 8.fHeight(_size)),
+                          Text(
+                            'Version 1.0.0',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  fontSize: 16.fWidth(_size),
+                                  color: AcnooAppColors.kWhite,
+                                ),
+                          ),
+                        ],
                       ),
                     )
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
-        bottomNavigationBar: Container(
-          padding: REdgeInsets.only(bottom: 60, top: 0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Copyright: Acnoo',
-                  textAlign: TextAlign.center,
-                  style:
-                      TextStyle(fontSize: 20.sp, color: AcnooAppColors.kWhite)),
-              RSizedBox(height: 8),
-              Text('Version 1.0.0',
-                  textAlign: TextAlign.center,
-                  style:
-                      TextStyle(fontSize: 16.sp, color: AcnooAppColors.kWhite)),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
