@@ -42,19 +42,19 @@ class AddSalesView extends StatelessWidget {
                   padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                   child: Row(
                     children: [
-                      AcnooCustomToggle(
-                        values: ['Credit', 'Cash'],
-                        selectedValue: controller.selectedSalesMode.value,
-                        onValueChanged: controller.handleSalesMode,
+                      AspectRatio(
+                        aspectRatio: 127 / 32,
+                        child: AcnooCustomToggle(
+                          values: ['Credit', 'Cash'],
+                          selectedValue: controller.selectedSalesMode.value,
+                          onValueChanged: controller.handleSalesMode,
+                        ),
                       ),
                       const Gap(16),
                       InkResponse(
                         onTap: () => controller.scaffoldKey.currentState
                             ?.openEndDrawer(),
-                        child: Icon(
-                          IconlyLight.setting,
-                          size: 24.spMax,
-                        ),
+                        child: Icon(IconlyLight.setting, size: 24),
                       )
                     ],
                   ),
