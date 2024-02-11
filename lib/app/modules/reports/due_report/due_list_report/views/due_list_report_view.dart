@@ -167,9 +167,7 @@ class DueListReportView extends StatelessWidget {
                       context,
                       partyName: _dueParty.name,
                       partyType: int.tryParse(_dueParty.partyType ?? '0'),
-                      totalDue: num.tryParse(
-                        _dueParty.balanceInfo!.openingBalance!,
-                      ),
+                      totalDue: _dueParty.partyTotalDue,
                     );
                   },
                 ),
@@ -203,7 +201,7 @@ class DueListReportView extends StatelessWidget {
                     ),
               ),
               Text(
-                "\$5000",
+                "\$${totalDue?.addCommaSeparator ?? '0'}",
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AcnooAppColors.k02,
                     ),

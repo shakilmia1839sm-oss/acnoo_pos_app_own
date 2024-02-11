@@ -71,6 +71,7 @@ class DueParty {
   String? partyType;
   num? balance;
   BalanceInfo? balanceInfo;
+  num? partyTotalDue;
   List<Purchase>? purchase;
   List<Sale>? sales;
 
@@ -82,6 +83,7 @@ class DueParty {
     this.partyType,
     this.balance,
     this.balanceInfo,
+    this.partyTotalDue,
     this.purchase,
     this.sales,
   });
@@ -101,6 +103,7 @@ class DueParty {
         balanceInfo: json["balance_info"] == null
             ? null
             : BalanceInfo.fromJson(json["balance_info"]),
+        partyTotalDue: json["party_total_due"],
         purchase: json["purchase"] == null
             ? []
             : List<Purchase>.from(
@@ -118,6 +121,7 @@ class DueParty {
         "party_type": partyType,
         "balance": balance,
         "balance_info": balanceInfo?.toJson(),
+        "party_total_due": partyTotalDue,
         "purchase": purchase == null
             ? []
             : List<dynamic>.from(purchase!.map((x) => x.toJson())),
