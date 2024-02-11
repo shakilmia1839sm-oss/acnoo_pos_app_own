@@ -116,7 +116,7 @@ class EditProfileController extends GetxController {
             if (statusCode != 200) {
               showScaffoldToast(
                 context: Get.context!,
-                message: result['message']?['message']?.toString() ??
+                message: result['data']?['message']?.toString() ??
                     'Unknown error occured',
               );
             } else {
