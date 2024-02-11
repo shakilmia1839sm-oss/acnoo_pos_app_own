@@ -55,7 +55,7 @@ class DueListView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.salesDue,
-                      title: 'Sales Due',
+                      title: 'Customer Due',
                       bgColor: Color(0xffFFD9D9),
                     ),
                   ),
@@ -63,7 +63,7 @@ class DueListView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
-                      title: 'Purchase Due',
+                      title: 'Supplier Due',
                       bgColor: Color(0xffD7FFEE),
                     ),
                   ),
