@@ -95,48 +95,48 @@ class DueListReportController extends GetxController {
       (dueParty) {
         // Means Supplier's due
         if (dueParty.partyType == '1') {
-          dueParty.purchase?.forEach((purchaseDue) {
-            _tempDueData.add(
+          dueParty.purchase?.forEach(
+            (_purchaseDue) => _tempDueData.add(
               DueData(
                 party: dueParty,
-                invoiceID: purchaseDue.id,
-                invoiceNumber: purchaseDue.purchaseInvoice,
-                invoiceDate: purchaseDue.purchaseDate,
-                totalAmount: purchaseDue.dueAmount ?? 0,
-                paidAmount: purchaseDue.paidAmount,
-                totalPaidAmount: ((purchaseDue.dueAmount ?? 0) -
-                    (purchaseDue.payableDueAmount ?? 0)),
-                dueAmount: purchaseDue.payableDueAmount ?? 0,
+                invoiceID: _purchaseDue.id,
+                invoiceNumber: _purchaseDue.purchaseInvoice,
+                invoiceDate: _purchaseDue.purchaseDate,
+                totalAmount: _purchaseDue.dueAmount ?? 0,
+                paidAmount: _purchaseDue.paidAmount,
+                totalPaidAmount: (_purchaseDue.dueAmount ?? 0) -
+                    (_purchaseDue.payableDueAmount ?? 0),
+                dueAmount: _purchaseDue.payableDueAmount ?? 0,
                 dueType: DueType.PURCHASE,
-                history: (purchaseDue.duePayments ?? []).reversed.toList(),
+                history: (_purchaseDue.duePayments ?? []),
               ),
-            );
-          });
+            ),
+          );
         } else {
-          dueParty.sales?.forEach((salesDue) {
-            _tempDueData.add(
+          dueParty.sales?.forEach(
+            (_salesDue) => _tempDueData.add(
               DueData(
                 party: dueParty,
-                invoiceID: salesDue.id,
-                invoiceNumber: salesDue.invoice,
-                invoiceDate: salesDue.saleDate,
-                totalAmount: salesDue.grandTotal ?? 0,
-                paidAmount: salesDue.paidAmount,
-                totalPaidAmount: ((salesDue.grandTotal ?? 0) -
-                    (salesDue.payableDueAmount ?? 0)),
-                dueAmount: salesDue.payableDueAmount ?? 0,
-                dueType: salesDue.paymentTypeId == 5
+                invoiceID: _salesDue.id,
+                invoiceNumber: _salesDue.invoice,
+                invoiceDate: _salesDue.saleDate,
+                totalAmount: _salesDue.dueAmount ?? 0,
+                paidAmount: _salesDue.paidAmount,
+                totalPaidAmount: (_salesDue.dueAmount ?? 0) -
+                    (_salesDue.payableDueAmount ?? 0),
+                dueAmount: _salesDue.payableDueAmount ?? 0,
+                dueType: _salesDue.paymentTypeId == 5
                     ? DueType.INSTALLMENT
                     : DueType.SALES,
-                history: (salesDue.dueCollects ?? []).reversed.toList(),
+                history: (_salesDue.dueCollects ?? []),
               ),
-            );
-          });
+            ),
+          );
         }
       },
     );
     // Sorting _tempDueData based on invoiceDate in descending order
-    _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
+    // _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
     return _tempDueData;
   }
 
