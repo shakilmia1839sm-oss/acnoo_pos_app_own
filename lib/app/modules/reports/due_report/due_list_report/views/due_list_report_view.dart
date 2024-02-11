@@ -166,9 +166,9 @@ class DueListReportView extends StatelessWidget {
                     return TransactionInfoWidget(
                       customerName: transactionInfo.party?.name,
                       transactionID: transactionInfo.invoiceNumber ?? '',
-                      totalAmount: transactionInfo.totalAmount ?? 0,
-                      paidAmount: transactionInfo.totalPaidAmount,
-                      dueAmount: transactionInfo.dueAmount,
+                      totalAmount: transactionInfo.invoiceTotalDue ?? 0,
+                      paidAmount: transactionInfo.totalDuePaidAmount,
+                      dueAmount: transactionInfo.currentDueAmount,
                       dateTime: transactionInfo.invoiceDate,
                       status: "Due",
                       customOptions: ["Collect", "History"],

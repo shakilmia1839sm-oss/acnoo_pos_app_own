@@ -144,7 +144,8 @@ class DueCollectionView extends StatelessWidget {
                                                   FocusScope.of(context)
                                                       .unfocus();
                                                   controller.invoiceDueAmount(
-                                                      value?.dueAmount ?? 0);
+                                                      value?.currentDueAmount ??
+                                                          0);
                                                   controller.dueAmount(0);
                                                   selectedInvoice.value = value;
                                                 },

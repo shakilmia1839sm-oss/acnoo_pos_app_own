@@ -88,8 +88,8 @@ class DueCollectionController extends GetxController {
       getPartyDue(dueInvoice.value?.party);
       selectedParty.value = _data.party;
       partyListController.text = selectedParty.value?.name ?? '';
-      invoiceDueAmount(_data.dueAmount);
-      dueAmount(_data.dueAmount);
+      invoiceDueAmount(_data.currentDueAmount);
+      dueAmount(_data.currentDueAmount);
     }
   }
 
@@ -108,7 +108,7 @@ class DueCollectionController extends GetxController {
   RxNum dueAmount = RxNum(0);
   void handleDueCalculation(String value) {
     num _paidPaidAmount = num.tryParse(value) ?? 0;
-    num _dueAmount = dueInvoice.value?.dueAmount ?? 0;
+    num _dueAmount = dueInvoice.value?.currentDueAmount ?? 0;
     if (_paidPaidAmount > _dueAmount) {
       paidAmountController.clear();
       dueAmount(_dueAmount);
@@ -157,7 +157,7 @@ class DueCollectionController extends GetxController {
           party: party,
           invoiceID: dueInv.id,
           invoiceNumber: dueInv.purchaseInvoice,
-          dueAmount: dueInv.payableDueAmount ?? 0,
+          currentDueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.PURCHASE,
         ));
       }
@@ -167,7 +167,7 @@ class DueCollectionController extends GetxController {
           party: party,
           invoiceID: dueInv.id,
           invoiceNumber: dueInv.invoice,
-          dueAmount: dueInv.payableDueAmount ?? 0,
+          currentDueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.SALES,
         ));
       }

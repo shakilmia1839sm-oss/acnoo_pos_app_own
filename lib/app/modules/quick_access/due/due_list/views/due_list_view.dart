@@ -120,9 +120,9 @@ class DueListView extends StatelessWidget {
                         return TransactionInfoWidget(
                           customerName: transactionInfo.party?.name,
                           transactionID: transactionInfo.invoiceNumber ?? '',
-                          totalAmount: transactionInfo.totalAmount ?? 0,
-                          paidAmount: transactionInfo.totalPaidAmount,
-                          dueAmount: transactionInfo.dueAmount,
+                          totalAmount: transactionInfo.invoiceTotalDue ?? 0,
+                          paidAmount: transactionInfo.totalDuePaidAmount,
+                          dueAmount: transactionInfo.currentDueAmount,
                           dateTime: transactionInfo.invoiceDate,
                           status: "Due",
                           customOptions: ["Collect", "History"],
@@ -144,9 +144,11 @@ class DueListView extends StatelessWidget {
                                     context: context,
                                     builder: (popupContext) =>
                                         _PaymentHistoryDialog(
-                                      totalDue: transactionInfo.dueAmount ?? 0,
+                                      totalDue:
+                                          transactionInfo.currentDueAmount ?? 0,
                                       totalPaid:
-                                          transactionInfo.paidAmount ?? 0,
+                                          transactionInfo.invoicePaidAmount ??
+                                              0,
                                       dueData: transactionInfo.history,
                                       onDateTap: (index) {
                                         Navigator.pop(popupContext);

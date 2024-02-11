@@ -6,10 +6,11 @@ class DueData {
   final int? invoiceID;
   final String? invoiceNumber;
   final DateTime? invoiceDate;
-  final num? totalAmount;
-  final num? paidAmount;
-  final num? totalPaidAmount;
-  final num? dueAmount;
+  final num? invoiceGrandTotal;
+  final num? invoiceTotalDue;
+  final num? invoicePaidAmount;
+  final num? totalDuePaidAmount;
+  final num? currentDueAmount;
   final List<DueCollect>? history;
   final DueType dueType;
   DueData({
@@ -17,10 +18,11 @@ class DueData {
     this.invoiceID,
     this.invoiceNumber,
     this.invoiceDate,
-    this.totalAmount,
-    this.paidAmount,
-    this.totalPaidAmount,
-    this.dueAmount,
+    this.invoiceGrandTotal,
+    this.invoiceTotalDue,
+    this.invoicePaidAmount,
+    this.totalDuePaidAmount,
+    this.currentDueAmount,
     this.history,
     required this.dueType,
   });
@@ -32,10 +34,11 @@ class DueData {
         invoiceDate: json["invoice_date"] == null
             ? null
             : DateTime.parse(json["invoice_date"]),
-        totalAmount: json["total_amount"],
-        paidAmount: json["paid_amount"],
-        totalPaidAmount: json["total_paid_amount"],
-        dueAmount: json["due_amount"],
+        invoiceGrandTotal: json["grand_total"],
+        invoiceTotalDue: json["total_amount"],
+        invoicePaidAmount: json["paid_amount"],
+        totalDuePaidAmount: json["total_paid_amount"],
+        currentDueAmount: json["due_amount"],
         history: json["history"] == null
             ? []
             : List<DueCollect>.from(
@@ -49,10 +52,11 @@ class DueData {
         "invoice_id": invoiceID,
         "invoice_number": invoiceNumber,
         "invoice_date": invoiceDate?.toIso8601String(),
-        "total_amount": totalAmount,
-        "paid_amount": paidAmount,
-        "total_paid_amount": totalPaidAmount,
-        "due_amount": dueAmount,
+        "grand_total": invoiceGrandTotal,
+        "total_amount": invoiceTotalDue,
+        "paid_amount": invoicePaidAmount,
+        "total_paid_amount": totalDuePaidAmount,
+        "due_amount": currentDueAmount,
         "history": history == null
             ? []
             : List<dynamic>.from(history!.map((x) => x.toJson())),

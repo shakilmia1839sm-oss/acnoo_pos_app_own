@@ -100,11 +100,12 @@ class DueListController extends GetxController {
                 invoiceID: _purchaseDue.id,
                 invoiceNumber: _purchaseDue.purchaseInvoice,
                 invoiceDate: _purchaseDue.purchaseDate,
-                totalAmount: _purchaseDue.dueAmount ?? 0,
-                paidAmount: _purchaseDue.paidAmount,
-                totalPaidAmount: (_purchaseDue.dueAmount ?? 0) -
+                invoiceGrandTotal: _purchaseDue.grandTotal ?? 0,
+                invoiceTotalDue: _purchaseDue.dueAmount ?? 0,
+                invoicePaidAmount: _purchaseDue.paidAmount,
+                totalDuePaidAmount: (_purchaseDue.dueAmount ?? 0) -
                     (_purchaseDue.payableDueAmount ?? 0),
-                dueAmount: _purchaseDue.payableDueAmount ?? 0,
+                currentDueAmount: _purchaseDue.payableDueAmount ?? 0,
                 dueType: DueType.PURCHASE,
                 history: (_purchaseDue.duePayments ?? []),
               ),
@@ -118,11 +119,12 @@ class DueListController extends GetxController {
                 invoiceID: _salesDue.id,
                 invoiceNumber: _salesDue.invoice,
                 invoiceDate: _salesDue.saleDate,
-                totalAmount: _salesDue.dueAmount ?? 0,
-                paidAmount: _salesDue.paidAmount,
-                totalPaidAmount: (_salesDue.dueAmount ?? 0) -
+                invoiceGrandTotal: _salesDue.grandTotal ?? 0,
+                invoiceTotalDue: _salesDue.dueAmount ?? 0,
+                invoicePaidAmount: _salesDue.paidAmount,
+                totalDuePaidAmount: (_salesDue.dueAmount ?? 0) -
                     (_salesDue.payableDueAmount ?? 0),
-                dueAmount: _salesDue.payableDueAmount ?? 0,
+                currentDueAmount: _salesDue.payableDueAmount ?? 0,
                 dueType: _salesDue.paymentTypeId == 5
                     ? DueType.INSTALLMENT
                     : DueType.SALES,
