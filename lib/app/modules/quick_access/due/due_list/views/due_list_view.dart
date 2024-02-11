@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -109,66 +110,71 @@ class DueListView extends StatelessWidget {
           ).paddingOnly(top: 20, left: 20, right: 20),
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  itemCount: controller.dueList.length,
-                  itemBuilder: (context, index) {
-                    final transactionInfo = controller.dueList[index];
+              : controller.dueList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: 'No Data Found')
+                  : ListView.builder(
+                      itemCount: controller.dueList.length,
+                      itemBuilder: (context, index) {
+                        final transactionInfo = controller.dueList[index];
 
-                    return TransactionInfoWidget(
-                      customerName: transactionInfo.party?.name,
-                      transactionID: transactionInfo.invoiceNumber ?? '',
-                      totalAmount: transactionInfo.totalAmount ?? 0,
-                      paidAmount: transactionInfo.totalPaidAmount ?? 0,
-                      dueAmount: transactionInfo.dueAmount ?? 0,
-                      dateTime: transactionInfo.invoiceDate,
-                      status: "Due",
-                      customOptions: ["Collect", "History"],
-                      customAction: (value) async {
-                        switch (value) {
-                          case "Collect":
-                            {
-                              await Get.toNamed('/due-collection', arguments: {
-                                'singleCollect': true,
-                                'dueData': transactionInfo,
-                              })?.then((value) => controller.update());
-                            }
-                            break;
-
-                          case "History":
-                            {
-                              showDialog(
-                                context: context,
-                                builder: (popupContext) =>
-                                    _PaymentHistoryDialog(
-                                  totalDue: transactionInfo.dueAmount ?? 0,
-                                  totalPaid: transactionInfo.paidAmount ?? 0,
-                                  dueData: transactionInfo.history,
-                                  onDateTap: (index) {
-                                    Navigator.pop(popupContext);
-                                    Get.toNamed(
-                                      '/invoice-print-setting',
+                        return TransactionInfoWidget(
+                          customerName: transactionInfo.party?.name,
+                          transactionID: transactionInfo.invoiceNumber ?? '',
+                          totalAmount: transactionInfo.totalAmount ?? 0,
+                          paidAmount: transactionInfo.totalPaidAmount ?? 0,
+                          dueAmount: transactionInfo.dueAmount ?? 0,
+                          dateTime: transactionInfo.invoiceDate,
+                          status: "Due",
+                          customOptions: ["Collect", "History"],
+                          customAction: (value) async {
+                            switch (value) {
+                              case "Collect":
+                                {
+                                  await Get.toNamed('/due-collection',
                                       arguments: {
-                                        'invoiceData': controller.getInvData(
-                                          index,
-                                          transactionInfo,
-                                        ),
+                                        'singleCollect': true,
+                                        'dueData': transactionInfo,
+                                      })?.then((value) => controller.update());
+                                }
+                                break;
+
+                              case "History":
+                                {
+                                  showDialog(
+                                    context: context,
+                                    builder: (popupContext) =>
+                                        _PaymentHistoryDialog(
+                                      totalDue: transactionInfo.dueAmount ?? 0,
+                                      totalPaid:
+                                          transactionInfo.paidAmount ?? 0,
+                                      dueData: transactionInfo.history,
+                                      onDateTap: (index) {
+                                        Navigator.pop(popupContext);
+                                        Get.toNamed(
+                                          '/invoice-print-setting',
+                                          arguments: {
+                                            'invoiceData':
+                                                controller.getInvData(
+                                              index,
+                                              transactionInfo,
+                                            ),
+                                          },
+                                        );
                                       },
-                                    );
-                                  },
-                                ),
-                              );
+                                    ),
+                                  );
+                                }
+                                break;
+                              default:
                             }
-                            break;
-                          default:
-                        }
+                          },
+                        ).marginOnly(
+                          bottom: index + 1 == controller.dueList.length
+                              ? MediaQuery.of(context).size.height * 0.095
+                              : 0,
+                        );
                       },
-                    ).marginOnly(
-                      bottom: index + 1 == controller.dueList.length
-                          ? MediaQuery.of(context).size.height * 0.095
-                          : 0,
-                    );
-                  },
-                ),
+                    ),
         ),
       ),
     );
