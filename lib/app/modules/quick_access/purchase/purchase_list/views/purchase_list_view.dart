@@ -123,9 +123,9 @@ class PurchaseListView extends StatelessWidget {
                 builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
                   itemBuilder: (context, item, index) => TransactionInfoWidget(
                     customerName: item.party?.name,
-                    totalAmount: item.totalAmount?.toInt() ?? 0,
-                    paidAmount: item.paidAmount?.toInt() ?? 0,
-                    dueAmount: item.dueAmount?.toInt() ?? 0,
+                    totalAmount: item.grandTotal ?? 0,
+                    paidAmount: item.paidAmount ?? 0,
+                    dueAmount: item.dueAmount ?? 0,
                     dateTime: item.purchaseDate,
                     transactionID: item.purchaseInvoice ?? '',
                     status: item.paidStatus ?? 'Paid',
