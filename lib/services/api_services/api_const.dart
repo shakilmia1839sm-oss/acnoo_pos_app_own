@@ -50,6 +50,7 @@ class AcnooAppApi {
   final String dueList = '/due-list';
   final String dueCollect = '/due-collect';
   final String duePayment = '/due-purchase';
+  final String dueCollectionList = '/due-payment-collect';
 
   //Purchase
   final String purchase = "/purchase";

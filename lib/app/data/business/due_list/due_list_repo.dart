@@ -179,7 +179,6 @@ class _DueListRepository {
     String? nextPage,
   }) async {
     bool _loading = true;
-
     var _data = await _fetchDueCollectionData(
       fromDate: fromDate,
       toDate: toDate,
@@ -192,7 +191,7 @@ class _DueListRepository {
     return {"loading": _loading, "data": _data};
   }
 
-  Future<DueCollectionListModel?> _fetchDueCollectionData({
+  Future<DueCollectionReportModel?> _fetchDueCollectionData({
     String? fromDate,
     String? toDate,
     String? filter,
@@ -208,7 +207,7 @@ class _DueListRepository {
       "page": nextPage,
     };
 
-    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.dueCollect).replace(
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.dueCollectionList).replace(
       queryParameters: queryParam.map((key, value) {
         if (value != null) {
           return MapEntry(key, value);
@@ -226,8 +225,8 @@ class _DueListRepository {
       );
 
       if (response.statusCode == 200) {
-        DueCollectionListModel _dueCollectionListModel =
-            DueCollectionListModel.fromJson(jsonDecode(response.body));
+        DueCollectionReportModel _dueCollectionListModel =
+            DueCollectionReportModel.fromJson(jsonDecode(response.body));
         return _dueCollectionListModel;
       }
       return null;

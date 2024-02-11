@@ -30,7 +30,7 @@ class DueCollectionReportController extends GetxController {
   num salesDue = 0;
   num purchaseDue = 0;
   Future<void> getDueCollectionList() async {
-    DueCollectionListModel? _data;
+    DueCollectionReportModel? _data;
     purchaseDue = 0;
     salesDue = 0;
     try {
@@ -45,7 +45,7 @@ class DueCollectionReportController extends GetxController {
       );
 
       if (result != null) {
-        _data = result['data'] as DueCollectionListModel;
+        _data = result['data'] as DueCollectionReportModel;
 
         // _isLastPage =
         // _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
@@ -54,7 +54,7 @@ class DueCollectionReportController extends GetxController {
         // purchaseDue = _data.data?.purchaseDue ?? 0;
         // salesDue = _data.data?.saleDue ?? 0;
         isLoading(false);
-        dueCollectionList = _data.data?.dueCollection ?? [];
+        dueCollectionList = _data.dueCollections ?? [];
 
         update();
       }
