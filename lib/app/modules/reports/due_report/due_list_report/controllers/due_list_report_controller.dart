@@ -1,7 +1,5 @@
-import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -32,7 +30,7 @@ class DueListReportController extends GetxController {
       PagingController(firstPageKey: 1);
   bool _isLastPage = false; */
   RxBool isLoading = false.obs;
-  List<DueData> dueList = [];
+  List<DueParty> duePartyList = [];
 
   Future<void> getDueList() async {
     DueListModel? _data;
@@ -40,7 +38,7 @@ class DueListReportController extends GetxController {
     salesDue = 0;
     try {
       isLoading(true);
-      dueList.clear();
+      duePartyList.clear();
       final result = await dueListRepo.searchDueList(
         // nextPage: pageKey.toString(),
         searchQuery: searchController.text,
@@ -54,12 +52,13 @@ class DueListReportController extends GetxController {
 
         // _isLastPage =
         //     _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
-        var _dueList = _makeDueList(_data.data?.dueList ?? []);
+
+        var _dueParties = _data.data?.dueList;
 
         purchaseDue = _data.data?.purchaseDue ?? 0;
         salesDue = _data.data?.saleDue ?? 0;
         isLoading(false);
-        dueList = _dueList;
+        duePartyList = _dueParties ?? [];
         update();
       }
     } catch (error) {
@@ -161,11 +160,11 @@ class DueListReportController extends GetxController {
         purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
       ]);
     } */
-    var data = await generateDueReportPdf(
-        dueList: dueList,
-        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
-        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
-    await Share.shareXFiles([XFile(data)], text: 'Due Report');
+    // var data = await generateDueReportPdf(
+    //     dueList: dueList,
+    //     fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+    //     toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+    // await Share.shareXFiles([XFile(data)], text: 'Due Report');
   }
 
   @override

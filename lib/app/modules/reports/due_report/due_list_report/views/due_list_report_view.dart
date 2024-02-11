@@ -6,10 +6,10 @@ import 'package:get/get.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
-import '../../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/due_list_report_controller.dart';
 
 class DueListReportView extends StatelessWidget {
@@ -103,7 +103,7 @@ class DueListReportView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.salesDue,
-                      title: 'Sales Due',
+                      title: 'Customer Due',
                       bgColor: Color(0xffFFD9D9),
                     ),
                   ),
@@ -111,7 +111,7 @@ class DueListReportView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
-                      title: 'Purchase Due',
+                      title: 'Supplier Due',
                       bgColor: Color(0xffD7FFEE),
                     ),
                   ),
@@ -159,25 +159,88 @@ class DueListReportView extends StatelessWidget {
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : ListView.builder(
-                  itemCount: controller.dueList.length,
+                  itemCount: controller.duePartyList.length,
                   itemBuilder: (context, index) {
-                    final transactionInfo = controller.dueList[index];
+                    final _dueParty = controller.duePartyList[index];
 
-                    return TransactionInfoWidget(
-                      customerName: transactionInfo.party?.name,
-                      transactionID: transactionInfo.invoiceNumber ?? '',
-                      totalAmount: transactionInfo.invoiceTotalDue ?? 0,
-                      paidAmount: transactionInfo.totalDuePaidAmount,
-                      dueAmount: transactionInfo.currentDueAmount,
-                      dateTime: transactionInfo.invoiceDate,
-                      status: "Due",
-                      customOptions: ["Collect", "History"],
-                      showOptions: false,
+                    return __buildDuePartyTile(
+                      context,
+                      partyName: _dueParty.name,
+                      partyType: int.tryParse(_dueParty.partyType ?? '0'),
+                      totalDue: num.tryParse(
+                        _dueParty.balanceInfo!.openingBalance!,
+                      ),
                     );
                   },
                 ),
         ),
       ),
+    );
+  }
+
+  Widget __buildDuePartyTile(
+    BuildContext context, {
+    String? partyName,
+    num? totalDue,
+    int? partyType,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+        return ListTile(
+          horizontalTitleGap: 12.fWidth(_size),
+          visualDensity: VisualDensity(horizontal: -2, vertical: -2),
+          leading: AcnooInitialsAvatar(
+            fullName: partyName ?? 'N/A',
+          ),
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                partyName ?? '',
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AcnooAppColors.k02,
+                    ),
+              ),
+              Text(
+                "\$5000",
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AcnooAppColors.k02,
+                    ),
+              ),
+            ],
+          ),
+          subtitle: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                switch (partyType) {
+                  1 => 'Supplier',
+                  2 => 'Dealer',
+                  3 => 'Retailer',
+                  4 => 'Wholesaler',
+                  _ => 'Retailer',
+                },
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: switch (partyType) {
+                        1 => AcnooAppColors.kPrimary,
+                        2 => AcnooAppColors.k07,
+                        3 => AcnooAppColors.k09,
+                        4 => AcnooAppColors.k06,
+                        _ => AcnooAppColors.k09,
+                      },
+                    ),
+              ),
+              Text(
+                'Total Due',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AcnooAppColors.k05,
+                    ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
