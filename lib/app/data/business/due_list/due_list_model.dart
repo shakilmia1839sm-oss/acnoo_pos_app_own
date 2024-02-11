@@ -50,8 +50,8 @@ class Data {
             ? []
             : List<DueParty>.from(
                 json["due-list"]!.map((x) => DueParty.fromJson(x))),
-        purchaseDue: json["purchase-due"]?.toDouble(),
-        saleDue: json["sale-due"]?.toDouble(),
+        purchaseDue: json["purchase-due"],
+        saleDue: json["sale-due"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,9 +71,6 @@ class DueParty {
   String? partyType;
   num? balance;
   BalanceInfo? balanceInfo;
-  num? totalAmount;
-  num? totalPaid;
-  num? totalDue;
   List<Purchase>? purchase;
   List<Sale>? sales;
 
@@ -85,9 +82,6 @@ class DueParty {
     this.partyType,
     this.balance,
     this.balanceInfo,
-    this.totalAmount,
-    this.totalPaid,
-    this.totalDue,
     this.purchase,
     this.sales,
   });
@@ -107,9 +101,6 @@ class DueParty {
         balanceInfo: json["balance_info"] == null
             ? null
             : BalanceInfo.fromJson(json["balance_info"]),
-        totalAmount: json["total-amount"],
-        totalPaid: json["total-paid"],
-        totalDue: json["total-due"]?.toDouble(),
         purchase: json["purchase"] == null
             ? []
             : List<Purchase>.from(
@@ -127,9 +118,6 @@ class DueParty {
         "party_type": partyType,
         "balance": balance,
         "balance_info": balanceInfo?.toJson(),
-        "total-amount": totalAmount,
-        "total-paid": totalPaid,
-        "total-due": totalDue,
         "purchase": purchase == null
             ? []
             : List<dynamic>.from(purchase!.map((x) => x.toJson())),
@@ -210,10 +198,10 @@ class Purchase {
         businessId: json["business_id"],
         userId: json["user_id"],
         partyId: json["party_id"],
-        grandTotal: json["grand_total"]?.toDouble(),
+        grandTotal: json["grand_total"],
         paidAmount: json["paid_amount"],
-        dueAmount: json["due_amount"]?.toDouble(),
-        payableDueAmount: json["payable_due_amount"]?.toDouble(),
+        dueAmount: json["due_amount"],
+        payableDueAmount: json["payable_due_amount"],
         paymentTypeId: json["payment_type_id"],
         purchaseDate: json["purchase_date"] == null
             ? null
@@ -258,6 +246,7 @@ class DueCollect {
   String? invoice;
   int? paymentTypeId;
   num? amount;
+  num? remainingDueAmount;
   DateTime? collectDate;
   String? note;
   int? bankId;
@@ -277,6 +266,7 @@ class DueCollect {
     this.invoice,
     this.paymentTypeId,
     this.amount,
+    this.remainingDueAmount,
     this.collectDate,
     this.note,
     this.bankId,
@@ -302,6 +292,7 @@ class DueCollect {
         invoice: json["invoice"],
         paymentTypeId: json["payment_type_id"],
         amount: json["amount"],
+        remainingDueAmount: json["remaining_due_amount"],
         collectDate: json["collect_date"] == null
             ? null
             : DateTime.parse(json["collect_date"]),
@@ -332,6 +323,7 @@ class DueCollect {
         "invoice": invoice,
         "payment_type_id": paymentTypeId,
         "amount": amount,
+        "remaining_due_amount": remainingDueAmount,
         "collect_date": collectDate?.toIso8601String(),
         "note": note,
         "bank_id": bankId,
@@ -379,6 +371,7 @@ class Sale {
   int? partyId;
   num? grandTotal;
   num? paidAmount;
+  num? dueAmount;
   num? payableDueAmount;
   String? paidStatus;
   int? paymentTypeId;
@@ -397,6 +390,7 @@ class Sale {
     this.partyId,
     this.grandTotal,
     this.paidAmount,
+    this.dueAmount,
     this.payableDueAmount,
     this.paidStatus,
     this.paymentTypeId,
@@ -418,9 +412,10 @@ class Sale {
         businessId: json["business_id"],
         userId: json["user_id"],
         partyId: json["party_id"],
-        grandTotal: json["grand_total"],
-        paidAmount: json["paid_amount"],
-        payableDueAmount: json["payable_due_amount"],
+        grandTotal: json["grand_total"]?.toDouble(),
+        paidAmount: json["paid_amount"]?.toDouble(),
+        dueAmount: json["due_amount"]?.toDouble(),
+        payableDueAmount: json["payable_due_amount"]?.toDouble(),
         paidStatus: json["paid_status"],
         paymentTypeId: json["payment_type_id"],
         saleDate: json["sale_date"] == null
@@ -449,6 +444,7 @@ class Sale {
         "party_id": partyId,
         "grand_total": grandTotal,
         "paid_amount": paidAmount,
+        "due_amount": dueAmount,
         "payable_due_amount": payableDueAmount,
         "paid_status": paidStatus,
         "payment_type_id": paymentTypeId,
