@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 
 // import 'dart:typed_data';
 import 'package:electronics_pos/app/data/invoice_print_model.dart';
@@ -1776,7 +1777,7 @@ FutureOr<String> generatePurchaseReportPdf({
     pageTheme: await _pageTheme(_pageFormat),
     header: (context) => __ReportHeader(
       companyName: userInfo?.business?.name,
-      reportName: 'Sales Report',
+      reportName: 'Purchase Report',
       fromDate: fromDate,
       toDate: toDate,
     ),
@@ -1829,7 +1830,7 @@ FutureOr<String> generateDueReportPdf({
 }
 
 FutureOr<String> generateStockReportPdf(
-    {required List<List<String>> stockReport}) async {
+    {required List<List<String>> stockReport, required String shopname}) async {
   final pw.Document doc = pw.Document();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   doc.addPage(
@@ -1839,38 +1840,37 @@ FutureOr<String> generateStockReportPdf(
         crossAxisAlignment: pw.CrossAxisAlignment.center,
         mainAxisAlignment: pw.MainAxisAlignment.start,
         header: (pw.Context context) {
-          return pw.Row(
-              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-              children: [
-                pw.Column(children: [
-                  pw.Text('aPOS',
+          return pw.Center(
+            child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  pw.Text(shopname,
                       style: pw.TextStyle(
-                          fontSize: 20, fontWeight: pw.FontWeight.bold)),
-                  pw.Text('Total In Solution',
-                      style: pw.TextStyle(fontSize: 14)),
-                ]),
-                pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text(userInfo?.business?.name ?? "N/A",
-                          style: pw.TextStyle(
-                              fontSize: 20, fontWeight: pw.FontWeight.bold)),
-                      pw.Text(userInfo?.business?.businessAddress ?? "N/A",
-                          style: pw.TextStyle(fontSize: 14)),
-                      pw.Text('Phone: ${userInfo?.phone ?? "N/A"}',
-                          style: pw.TextStyle(fontSize: 14)),
-                    ])
-              ]);
+                          fontSize: 16, fontWeight: pw.FontWeight.normal,color: PdfColor.fromHex('2E2E3E'))),
+                  pw.Text("Stock Summary Report",
+                      style: pw.TextStyle(fontSize: 14,color: PdfColor.fromHex('2E2E3E'))),
+                  pw.Text(DateFormat('dd/MM/yyyy').format(DateTime.now()),
+                      style: pw.TextStyle(fontSize: 14,color: PdfColor.fromHex('585865'))),
+                ])
+          );
         },
         build: (pw.Context context) => <pw.Widget>[
-              pw.SizedBox(height: 10),
-              pw.Divider(),
-              pw.SizedBox(height: 10),
-              pw.Text('Stock Report',
-                  style: pw.TextStyle(
-                      fontSize: 20, fontWeight: pw.FontWeight.bold)),
-              pw.SizedBox(height: 10),
-              pw.TableHelper.fromTextArray(data: stockReport),
+              pw.SizedBox(height: 30),
+              pw.TableHelper.fromTextArray(data: stockReport,headerDecoration: pw.BoxDecoration(
+                color: PdfColor.fromHex('DEDEDE'),
+              ),
+                cellDecoration: (
+                    int index, dynamic data, int rowNum){
+                return pw.BoxDecoration(
+                  border: pw.TableBorder(
+                    bottom: pw.BorderSide(color: PdfColor.fromHex('000000')),
+                  )
+                );
+                },
+                border: pw.TableBorder.symmetric(
+                    inside: pw.BorderSide(color: PdfColor.fromHex('FFFFFF')),
+                    outside: pw.BorderSide(color: PdfColor.fromHex('DEDEDE'))),
+              ),
             ],
         footer: (pw.Context context) {
           return pw.Row(

@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
 import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,7 @@ import '../../../../../data/products/products/products_repo.dart';
 class StockListController extends GetxController {
   final productsRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
+  final userRepo = UserInfoRepoSingleton.instance;
 
   final TextEditingController fromDateController = TextEditingController();
   final TextEditingController toDateController = TextEditingController();
@@ -62,7 +64,7 @@ class StockListController extends GetxController {
     for (int i = 0; i < showableList.length; i++) {
       {
         stockReport.add([
-          i.toString(),
+          (i+1).toString(),
           showableList[i].name!,
           showableList[i].productCategory!.name!,
           showableList[i].salePrice.toString(),
@@ -73,9 +75,9 @@ class StockListController extends GetxController {
           showableList[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
         ]);
       }
-      var data = await generateStockReportPdf(stockReport: stockReport);
-      await Share.shareXFiles([XFile(data)], text: 'Stock Report');
     }
+    var data = await generateStockReportPdf(stockReport: stockReport,shopname: userRepo.userInfo?.business?.name ?? "N/A");
+    await Share.shareXFiles([XFile(data)], text: 'Stock Report');
   }
 
   late final TextEditingController searchController = TextEditingController();
