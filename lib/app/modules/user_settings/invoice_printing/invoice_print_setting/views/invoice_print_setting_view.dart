@@ -201,7 +201,8 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         body: AcnooScaffoldContainer(
-          child: switch (controller.selectedDefaultPreview.value) {
+          child: switch (controller
+              .drawerSettings['printer_settings']!['default_preview']) {
             "A4" => AcnooA4PrintPreview(controller: controller),
             "THERMAL" => AcnooThermalPrintPreview(controller: controller),
             _ => AcnooThermalPrintPreview(controller: controller),

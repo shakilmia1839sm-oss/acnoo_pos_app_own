@@ -305,10 +305,12 @@ class PrintFooterSettings {
 }
 
 class PrinterSettings {
+  String? defaultPreview;
   NormalPrinter? normalPrinter;
   ThermalPrinter? thermalPrinter;
 
   PrinterSettings({
+    this.defaultPreview,
     this.normalPrinter,
     this.thermalPrinter,
   });
@@ -320,6 +322,7 @@ class PrinterSettings {
 
   factory PrinterSettings.fromJson(Map<String, dynamic> json) =>
       PrinterSettings(
+        defaultPreview: json["default_preview"],
         normalPrinter: json["normal_printer"] == null
             ? null
             : NormalPrinter.fromJson(json["normal_printer"]),
@@ -329,6 +332,7 @@ class PrinterSettings {
       );
 
   Map<String, dynamic> toJson() => {
+        "default_preview": defaultPreview,
         "normal_printer": normalPrinter?.toJson(),
         "thermal_printer": thermalPrinter?.toJson(),
       };
@@ -822,9 +826,11 @@ class Price {
 
 class ScannerSettings {
   bool? barcodeScanner;
+  bool? usbScanner;
 
   ScannerSettings({
     this.barcodeScanner,
+    this.usbScanner,
   });
 
   factory ScannerSettings.fromRawJson(String str) =>
@@ -835,10 +841,12 @@ class ScannerSettings {
   factory ScannerSettings.fromJson(Map<String, dynamic> json) =>
       ScannerSettings(
         barcodeScanner: json["barcode_scanner"],
+        usbScanner: json["usb_scanner"],
       );
 
   Map<String, dynamic> toJson() => {
         "barcode_scanner": barcodeScanner,
+        "usb_scanner": usbScanner,
       };
 }
 

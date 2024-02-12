@@ -5,8 +5,8 @@
         "alert-type": "success"
     },
     "data": {
-        "id": 3,
-        "business_id": 5,
+        "id": 22,
+        "business_id": 35,
         "key": "business settings",
         "value": {
             "product": {
@@ -65,7 +65,8 @@
                     "purchase_invoice_prefix": false
                 },
                 "scanner_settings": {
-                    "barcode_scanner": false
+                    "barcode_scanner": false,
+                    "usb_scanner": false
                 }
             },
             "sale_settings": {
@@ -152,6 +153,7 @@
             },
             "invoice_print_settings": {
                 "printer_settings": {
+                    "default_preview": "A4",
                     "normal_printer": {
                         "paper_size": "A4",
                         "text_size": "MEDIUM"
@@ -213,7 +215,7 @@
                 "in_stock": false
             }
         },
-        "created_at": "2024-01-17T10:17:01.000000Z",
-        "updated_at": "2024-02-07T07:59:48.000000Z"
+        "created_at": "2024-02-09T06:01:32.000000Z",
+        "updated_at": "2024-02-11T04:52:57.000000Z"
     }
 }

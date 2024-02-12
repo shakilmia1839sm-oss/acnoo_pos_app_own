@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -79,106 +80,121 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
                                 ),
                               ),
                               RSizedBox(height: 12),
-                              Container(
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: AcnooAppColors.kLine,
-                                    ),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text('Default Preview'),
-                                    _defaultPreviewDropdown(
-                                      controller.selectedDefaultPreview.value,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              RSizedBox(height: 12),
                               ...controller
                                   .drawerSettings["printer_settings"]!.entries
-                                  .map(
-                                (printer) => Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      color: Color(0xffDFE7FF),
-                                      padding:
-                                          REdgeInsets.symmetric(horizontal: 4),
-                                      child: Text(
-                                        controller.businessSettings.titleDict
-                                                .getSettingsTitle(
-                                              ABSettingsType
-                                                      .INVOICE.titlePrefix +
-                                                  printer.key,
-                                            ) ??
-                                            'N/A',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 14,
+                                  .map((printer) {
+                                if (printer.value is! Map) {
+                                  return Container(
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        bottom: BorderSide(
+                                          color: AcnooAppColors.kLine,
                                         ),
                                       ),
                                     ),
-                                    Column(
-                                      children: (printer.value
-                                              as Map<String, dynamic>)
-                                          .entries
-                                          .map(
-                                            (printerProps) => Container(
-                                              decoration: BoxDecoration(
-                                                border: Border(
-                                                  bottom: BorderSide(
-                                                    color: AcnooAppColors.kLine,
-                                                  ),
-                                                ),
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    controller.businessSettings
-                                                            .titleDict
-                                                            .getSettingsTitle(
-                                                          ABSettingsType.INVOICE
-                                                                  .titlePrefix +
-                                                              printerProps.key,
-                                                        ) ??
-                                                        'N/A',
-                                                  ),
-                                                  switch (printer.key +
-                                                      "_" +
-                                                      printerProps.key) {
-                                                    "normal_printer_paper_size" =>
-                                                      _normalPrinterPaperSizeDropdown(
-                                                        printerProps.value,
-                                                      ),
-                                                    "normal_printer_text_size" =>
-                                                      _normalPrinterTextSizeDropdown(
-                                                        printerProps.value,
-                                                      ),
-                                                    "thermal_printer_paper_size" =>
-                                                      _thermalPrinterTextSizeDropdown(
-                                                        printerProps.value,
-                                                      ),
-                                                    _ => SizedBox.shrink(),
-                                                  }
-                                                ],
-                                              ),
-                                            ),
-                                          )
-                                          .toList(),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('Default Preview'),
+                                        _defaultPreviewDropdown(
+                                          controller.drawerSettings[
+                                                  "printer_settings"]![
+                                              "default_preview"],
+                                        ),
+                                      ],
                                     ),
-                                    RSizedBox(height: 24),
-                                  ],
-                                ),
-                              ),
+                                  ).marginOnly(bottom: 12);
+                                } else {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        color: Color(0xffDFE7FF),
+                                        padding: REdgeInsets.symmetric(
+                                            horizontal: 4),
+                                        child: Text(
+                                          controller.businessSettings.titleDict
+                                                  .getSettingsTitle(
+                                                ABSettingsType
+                                                        .INVOICE.titlePrefix +
+                                                    printer.key,
+                                              ) ??
+                                              'N/A',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      ),
+                                      Column(
+                                        children: (printer.value is! Map)
+                                            ? List.empty()
+                                            : (printer.value
+                                                    as Map<String, dynamic>)
+                                                .entries
+                                                .map(
+                                                  (printerProps) => Container(
+                                                    decoration: BoxDecoration(
+                                                      border: Border(
+                                                        bottom: BorderSide(
+                                                          color: AcnooAppColors
+                                                              .kLine,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          controller
+                                                                  .businessSettings
+                                                                  .titleDict
+                                                                  .getSettingsTitle(
+                                                                ABSettingsType
+                                                                        .INVOICE
+                                                                        .titlePrefix +
+                                                                    printerProps
+                                                                        .key,
+                                                              ) ??
+                                                              'N/A',
+                                                        ),
+                                                        switch (printer.key +
+                                                            "_" +
+                                                            printerProps.key) {
+                                                          "normal_printer_paper_size" =>
+                                                            _normalPrinterPaperSizeDropdown(
+                                                              printerProps
+                                                                  .value,
+                                                            ),
+                                                          "normal_printer_text_size" =>
+                                                            _normalPrinterTextSizeDropdown(
+                                                              printerProps
+                                                                  .value,
+                                                            ),
+                                                          "thermal_printer_paper_size" =>
+                                                            _thermalPrinterTextSizeDropdown(
+                                                              printerProps
+                                                                  .value,
+                                                            ),
+                                                          _ =>
+                                                            SizedBox.shrink(),
+                                                        }
+                                                      ],
+                                                    ),
+                                                  ),
+                                                )
+                                                .toList(),
+                                      ),
+                                      RSizedBox(height: 24),
+                                    ],
+                                  );
+                                }
+                              }),
                             ],
                           ),
                           RSizedBox(height: 24),
@@ -448,7 +464,8 @@ class InvoicePrintDrawerSettings extends StatelessWidget {
           .toList(),
       value: selectedValue,
       onChanged: (newValue) {
-        controller.selectedDefaultPreview(newValue);
+        controller.drawerSettings['printer_settings']?['default_preview'] =
+            newValue;
         controller.update();
       },
     );
