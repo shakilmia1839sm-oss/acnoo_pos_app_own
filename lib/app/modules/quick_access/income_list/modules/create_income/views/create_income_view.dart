@@ -80,10 +80,12 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
                         context: context,
                         initialDate: DateTime.now(),
                         firstDate: DateTime(2000),
-                        lastDate: DateTime(2025),
+                        lastDate: DateTime.now(),
                       ).then(
-                        (value) => controller.dateController.text =
-                            DateFormat('dd/MM/yyyy').format(value!),
+                        (value) => value == null
+                            ? null
+                            : controller.dateController.text =
+                                DateFormat('dd/MM/yyyy').format(value),
                       ),
                     ),
                   ),
@@ -127,31 +129,31 @@ class CreateIncomeView extends GetView<CreateIncomeController> {
 
               //Income Category
               Obx(() => DropdownButtonFormField2(
-                decoration: InputDecoration(
-                  labelText: 'Income Category',
-                  hintText: 'Select category',
-                ),
-                style: AcnooTextStyle.kSubtitleText
-                    .copyWith(color: AcnooAppColors.k02),
-                iconStyleData:
-                IconStyleData(icon: Icon(UniconsLine.angle_down)),
-                dropdownStyleData: DropdownStyleData(
-                  width: 366.w,
-                  maxHeight: 300.h,
-                ),
-                value: controller.selectedCategory.value,
-                items: controller.categoryList
-                    .map(
-                      (e) => DropdownMenuItem(
-                    child: Text(e.name ?? "N/A"),
-                    value: e,
-                  ),
-                )
-                    .toList(),
-                onChanged: (value) {
-                  controller.selectedCategory.value = value!;
-                },
-              )),
+                    decoration: InputDecoration(
+                      labelText: 'Income Category',
+                      hintText: 'Select category',
+                    ),
+                    style: AcnooTextStyle.kSubtitleText
+                        .copyWith(color: AcnooAppColors.k02),
+                    iconStyleData:
+                        IconStyleData(icon: Icon(UniconsLine.angle_down)),
+                    dropdownStyleData: DropdownStyleData(
+                      width: 366.w,
+                      maxHeight: 300.h,
+                    ),
+                    value: controller.selectedCategory.value,
+                    items: controller.categoryList
+                        .map(
+                          (e) => DropdownMenuItem(
+                            child: Text(e.name ?? "N/A"),
+                            value: e,
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (value) {
+                      controller.selectedCategory.value = value!;
+                    },
+                  )),
               RSizedBox(height: 20),
 
               //Payment Amount
