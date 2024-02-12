@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/business/dashboard_overview/item_overview_model.dart';
+import '../../../../data/business/dashboard_overview/sales_graph_data_model.dart';
+import '../views/dashboard_view.dart';
 
 class DashboardController extends GetxController {
 
@@ -18,6 +20,7 @@ class DashboardController extends GetxController {
     purchaseOverviewData("Daily");
     lossProfitOverviewData("Daily");
     incomeExpenseOverviewData("Daily");
+    saleGraphData("weekly");
     super.onInit();
   }
 
@@ -28,16 +31,25 @@ class DashboardController extends GetxController {
     'Monthly',
     'Yearly',
   ];
+
+  final List<String> graphFilters = [
+    'Weekly',
+    'Monthly',
+    'Yearly',
+  ];
+
   var selectedlossProfitFilter = 'Daily';
   var selectedSalesFilter = 'Daily';
   var selectedPurchaseFilter = 'Daily';
   var selectedIncomeExpenseFilter = 'Daily';
+  var selectedSalesGraphFilter = 'Weekly';
   ItemOverviewModel itemOverviewModel = ItemOverviewModel();
   SalesOverviewModel salesOverviewModel = SalesOverviewModel();
+  SalesGraphDataModel salesGraphModel = SalesGraphDataModel();
   PurchaseOverviewModel purchaseOverviewModel = PurchaseOverviewModel();
   LossProfitOverviewModel lossProfitOverviewModel = LossProfitOverviewModel();
   IncomeExpenseOverviewModel incomeExpenseOverviewModel = IncomeExpenseOverviewModel();
-
+  var splineAreaData = <SplineAreaData>[].obs;
 
 
   Future<void> initOverviewData() async {
@@ -52,6 +64,18 @@ class DashboardController extends GetxController {
     await overviewRepo.getSalesOverview(getFromAndToDate(filter)).then((itemData) {
       if(itemData!.data!.saleInfo!.isNotEmpty){
         salesOverviewModel = itemData;
+        update();
+      }
+    });
+  }
+
+  Future<void> saleGraphData(String filter) async {
+    await overviewRepo.getSalesGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
+      if(itemData!.data!.data!.isNotEmpty){
+        for(var element in itemData.data!.data!){
+          splineAreaData.add(SplineAreaData(element.dayName!, element.totalSales!.toDouble()));
+          splineAreaData.refresh();
+        }
         update();
       }
     });

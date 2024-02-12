@@ -31,42 +31,84 @@ class DashboardView extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
             child: Column(
               children: [
-                SfCartesianChart(
-                  legend: const Legend(isVisible: true, opacity: 0.7),
-                  title: ChartTitle(text: 'Sales Overview'),
-                  plotAreaBorderWidth: 0,
-                  primaryXAxis: NumericAxis(
-                      interval: 1,
-                      majorGridLines: MajorGridLines(width: 0),
-                      edgeLabelPlacement: EdgeLabelPlacement.shift),
-                  primaryYAxis: NumericAxis(
-                      labelFormat: '{value}',
-                      axisLine: AxisLine(width: 0),
-                      majorTickLines: MajorTickLines(size: 0)),
-                  series: <CartesianSeries<_SplineAreaData, double>>[
-                    SplineAreaSeries<_SplineAreaData, double>(
-                      dataSource: <_SplineAreaData>[
-                        _SplineAreaData(2010, 10.53),
-                        _SplineAreaData(2011, 9.5),
-                        _SplineAreaData(2012, 10),
-                        _SplineAreaData(2013, 9.4),
-                        _SplineAreaData(2014, 5.8),
-                        _SplineAreaData(2015, 4.9),
-                        _SplineAreaData(2016, 4.5),
-                        _SplineAreaData(2017, 3.6),
-                        _SplineAreaData(2018, 3.43),
+                Stack(
+                  alignment: Alignment.topRight,
+                  children: [
+                    SfCartesianChart(
+                      legend: const Legend(isVisible: false, opacity: 0.7),
+                      title: ChartTitle(text: 'Sales Overview',alignment: ChartAlignment.near),
+                      plotAreaBorderWidth: 0,
+                      primaryXAxis: CategoryAxis(
+                          majorGridLines: MajorGridLines(width: 0),
+                          labelPlacement: LabelPlacement.onTicks),
+                      primaryYAxis: NumericAxis(
+                          labelFormat: '{value}',
+                          axisLine: AxisLine(width: 0),
+                          majorTickLines: MajorTickLines(size: 0)),
+                      series: <CartesianSeries<SplineAreaData, String>>[
+                        SplineAreaSeries<SplineAreaData, String>(
+                          dataSource: controller.splineAreaData.value,
+                          color: const Color.fromRGBO(75, 135, 185, 0.6),
+                          borderColor: const Color.fromRGBO(75, 135, 185, 1),
+                          name: 'Month',
+                          xValueMapper: (SplineAreaData sales, _) => sales.year,
+                          yValueMapper: (SplineAreaData sales, _) => sales.y1.toDouble(),
+                        )
                       ],
-                      color: const Color.fromRGBO(75, 135, 185, 0.6),
-                      borderColor: const Color.fromRGBO(75, 135, 185, 1),
-                      name: 'Month',
-                      xValueMapper: (_SplineAreaData sales, _) => sales.year,
-                      yValueMapper: (_SplineAreaData sales, _) => sales.y1,
+                      tooltipBehavior: TooltipBehavior(
+                          enable: true,
+                          activationMode: ActivationMode.singleTap,
+                          shouldAlwaysShow: true),
+                    ),
+                    DropdownButtonHideUnderline(
+                      child: DropdownButton2(
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 14, color: AcnooAppColors.k03),
+                        dropdownStyleData: DropdownStyleData(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        ),
+                        customButton: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          width: 122,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                controller.selectedSalesGraphFilter,
+                                textAlign: TextAlign.end,
+                                style:
+                                AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              SizedBox(width: 6),
+                              Icon(
+                                UniconsLine.angle_down,
+                                color: AcnooAppColors.k03,
+                              )
+                            ],
+                          ),
+                        ),
+                        value: controller.selectedSalesGraphFilter,
+                        items: controller.graphFilters
+                            .map(
+                              (e) => DropdownMenuItem(
+                            child: Text(e),
+                            value: e,
+                          ),
+                        )
+                            .toList(),
+                        onChanged: (value) async {
+                          controller.selectedSalesGraphFilter = value!;
+                          await controller.saleGraphData(value);
+                          controller.update();
+                        },
+                      ),
                     )
                   ],
-                  tooltipBehavior: TooltipBehavior(
-                      enable: true,
-                      activationMode: ActivationMode.singleTap,
-                      shouldAlwaysShow: true),
                 ),
 
                 //Total Item & Category
@@ -539,8 +581,8 @@ class DashboardView extends StatelessWidget {
 }
 
 /// Private class for storing the spline area chart datapoints.
-class _SplineAreaData {
-  _SplineAreaData(this.year, this.y1);
-  final double year;
+class SplineAreaData {
+  SplineAreaData(this.year, this.y1);
+  final String year;
   final double y1;
 }

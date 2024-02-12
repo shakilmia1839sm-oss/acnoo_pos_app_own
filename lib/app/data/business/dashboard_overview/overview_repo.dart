@@ -1,6 +1,7 @@
 import 'package:electronics_pos/app/data/business/dashboard_overview/income_expense_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/loss_profit_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_overview_model.dart';
+import 'package:electronics_pos/app/data/business/dashboard_overview/sales_graph_data_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_storage/get_storage.dart';
@@ -155,6 +156,26 @@ class OverviewRepository {
       IncomeExpenseOverviewModel? _incomeExpenseOverviewModel =
       IncomeExpenseOverviewModel.fromJson(_response.data);
       return _incomeExpenseOverviewModel;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<SalesGraphDataModel?> getSalesGraphOverview(DateTime from, String filter) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.salesGraphOverview +"?from_date=$fromDate&to_date=$toDate&filter=$filter",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      SalesGraphDataModel? _itemOverview =
+      SalesGraphDataModel.fromJson(_response.data);
+      return _itemOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
     }
