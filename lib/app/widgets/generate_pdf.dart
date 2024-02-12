@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:ui';
 
 // import 'dart:typed_data';
 import 'package:electronics_pos/app/data/invoice_print_model.dart';
@@ -12,12 +11,12 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
+import '../data/business/due_list/due_list_model.dart' as dlm;
 import '../data/business/sales/sale/sales_list_model.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../data/user_info/user_info_model.dart';
 import '../data/user_info/user_info_repo.dart';
-import '../modules/quick_access/due/model/due_model.dart';
 
 ///___________Sales_PDF_Formats____________________________________________________________________________________________________________________________
 FutureOr<String> generateSaleDocument(
@@ -1797,7 +1796,7 @@ FutureOr<String> generatePurchaseReportPdf({
 }
 
 FutureOr<String> generateDueReportPdf({
-  required List<DueData> dueList,
+  required List<dlm.DueParty> dueList,
   required String fromDate,
   required String toDate,
 }) async {
@@ -1808,14 +1807,49 @@ FutureOr<String> generateDueReportPdf({
 
   final pw.MultiPage _page = pw.MultiPage(
     pageTheme: await _pageTheme(_pageFormat),
-    header: (context) => __ReportHeader(
-      companyName: userInfo?.business?.name,
-      reportName: 'Due Report',
-      fromDate: fromDate,
-      toDate: toDate,
+    header: (context) => pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Align(
+          child: pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: 20.pdfWidth(_size)),
+            child: pw.Column(
+              mainAxisSize: pw.MainAxisSize.min,
+              children: [
+                pw.Text(
+                  userInfo?.business?.name ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 7.pdfHeight(_size)),
+                pw.Text(
+                  'Due Report',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
+                pw.Text(
+                  "Date : ${DateFormat('dd/MM/yyyy').format(DateTime.now())}",
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        color: PdfColors.grey600,
+                        fontSize: 10.pdfWidth(_size),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     ),
     build: (context) => <pw.Widget>[
-      __ReportItems(dueList: dueList),
+      __ReportItems(duePartyList: dueList),
     ],
     footer: (context) => __ReportFooter(),
   );
@@ -1841,31 +1875,34 @@ FutureOr<String> generateStockReportPdf(
         mainAxisAlignment: pw.MainAxisAlignment.start,
         header: (pw.Context context) {
           return pw.Center(
-            child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.center,
-                children: [
-                  pw.Text(shopname,
-                      style: pw.TextStyle(
-                          fontSize: 16, fontWeight: pw.FontWeight.normal,color: PdfColor.fromHex('2E2E3E'))),
-                  pw.Text("Stock Summary Report",
-                      style: pw.TextStyle(fontSize: 14,color: PdfColor.fromHex('2E2E3E'))),
-                  pw.Text(DateFormat('dd/MM/yyyy').format(DateTime.now()),
-                      style: pw.TextStyle(fontSize: 14,color: PdfColor.fromHex('585865'))),
-                ])
-          );
+              child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.center,
+                  children: [
+                pw.Text(shopname,
+                    style: pw.TextStyle(
+                        fontSize: 16,
+                        fontWeight: pw.FontWeight.normal,
+                        color: PdfColor.fromHex('2E2E3E'))),
+                pw.Text("Stock Summary Report",
+                    style: pw.TextStyle(
+                        fontSize: 14, color: PdfColor.fromHex('2E2E3E'))),
+                pw.Text(DateFormat('dd/MM/yyyy').format(DateTime.now()),
+                    style: pw.TextStyle(
+                        fontSize: 14, color: PdfColor.fromHex('585865'))),
+              ]));
         },
         build: (pw.Context context) => <pw.Widget>[
               pw.SizedBox(height: 30),
-              pw.TableHelper.fromTextArray(data: stockReport,headerDecoration: pw.BoxDecoration(
-                color: PdfColor.fromHex('DEDEDE'),
-              ),
-                cellDecoration: (
-                    int index, dynamic data, int rowNum){
-                return pw.BoxDecoration(
-                  border: pw.TableBorder(
+              pw.TableHelper.fromTextArray(
+                data: stockReport,
+                headerDecoration: pw.BoxDecoration(
+                  color: PdfColor.fromHex('DEDEDE'),
+                ),
+                cellDecoration: (int index, dynamic data, int rowNum) {
+                  return pw.BoxDecoration(
+                      border: pw.TableBorder(
                     bottom: pw.BorderSide(color: PdfColor.fromHex('000000')),
-                  )
-                );
+                  ));
                 },
                 border: pw.TableBorder.symmetric(
                     inside: pw.BorderSide(color: PdfColor.fromHex('FFFFFF')),
@@ -3337,187 +3374,141 @@ class __PurchaseReportItems extends pw.StatelessWidget {
 }
 
 class __ReportItems extends pw.StatelessWidget {
-  __ReportItems({required this.dueList});
-  final List<DueData> dueList;
+  __ReportItems({required this.duePartyList});
+  final List<dlm.DueParty> duePartyList;
   @override
   pw.Widget build(pw.Context context) {
-    final List<double> __columnWidths = [85, 70, 125, 105, 85, 105, 125, 85];
-
-    final List<String> __headerColumns = [
-      "Date",
-      "Invoice",
-      "Party Name",
-      "Mobile",
-      "Total",
-      "Pay Amount",
-      "Due Amount",
-      "Total Due",
-    ];
-
     return pw.LayoutBuilder(
       builder: (context, constraints) {
         final _size = constraints!.biggest;
+        final _tableBorder = pw.BorderSide(
+          width: 0.5.pdfWidth(_size),
+          color: PdfColor.fromHex('DEDEDE'),
+        );
 
-        return pw.Column(
+        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+              fontSize: 10.pdfWidth(_size),
+            );
+        return pw.Table(
+          border: pw.TableBorder(
+            horizontalInside: _tableBorder,
+            left: _tableBorder,
+            right: _tableBorder,
+            bottom: _tableBorder,
+            top: _tableBorder,
+          ),
           children: [
-            // Header Row
-            pw.DecoratedBox(
+            // Header
+            pw.TableRow(
               decoration: pw.BoxDecoration(
-                color: PdfColor.fromHex('212121'),
+                color: PdfColor.fromHex('DEDEDE'),
               ),
-              child: pw.Row(
-                children: List.generate(
-                  __headerColumns.length,
-                  (index) {
-                    final __columnTitle = __headerColumns[index];
-                    return pw.Container(
-                      padding: pw.EdgeInsets.symmetric(
-                        horizontal: 12.pdfWidth(_size),
-                        vertical: 5.pdfHeight(_size),
-                      ),
-                      width: __columnWidths[index].pdfWidth(_size),
-                      child: pw.Text(
-                        __columnTitle,
-                        textAlign: index + 1 == __headerColumns.length
-                            ? pw.TextAlign.end
-                            : null,
-                        style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 12.pdfWidth(_size),
-                              fontWeight: pw.FontWeight.bold,
-                              color: PdfColors.white,
-                            ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ),
-
-            // Due Info
-            ...List.generate(
-              dueList.length,
-              (index) {
-                final _dueData = dueList[index];
-                return __buildDueInfo(
-                  context,
-                  _size,
-                  columnWidth: __columnWidths.asMap().map(
-                        (index, width) => MapEntry(
-                          index,
-                          pw.FixedColumnWidth(width.pdfWidth(_size)),
+              children: [
+                "S.L",
+                "Party Name",
+                "Mobile",
+                "Total",
+                "Pay Amount",
+                "Due Amount",
+                "Total Due",
+              ].map((header) {
+                return pw.Padding(
+                  padding: pw.EdgeInsets.symmetric(
+                    horizontal: 10.pdfWidth(_size),
+                    vertical: 5.pdfHeight(_size),
+                  ),
+                  child: pw.Text(
+                    header,
+                    textAlign: header == "Total Due"
+                        ? pw.TextAlign.end
+                        : pw.TextAlign.start,
+                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                          fontSize: 12.pdfWidth(_size),
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColor.fromHex('2E2E3E'),
                         ),
-                      ),
-                  headers: [
-                    _dueData.invoiceDate != null
-                        ? DateFormat('dd MMM yyyy')
-                            .format(_dueData.invoiceDate!)
-                        : 'N/A',
-                    (_dueData.invoiceNumber ?? 'N/A'),
-                    (_dueData.party?.name ?? 'N/A'),
-                    (_dueData.party?.phone ?? 'N/A'),
-                    ("\$${_dueData.totalAmount ?? 'N/A'}"),
-                    ("\$${_dueData.totalPaidAmount ?? 'N/A'}"),
-                    ("\$${_dueData.dueAmount ?? 'N/A'}"),
-                    ("\$${(_dueData.totalAmount ?? 0) - (_dueData.totalPaidAmount ?? 0)}"),
-                  ],
-                  data: List.generate(
-                    dueList[index].history?.length ?? 0,
-                    (dataIndex) {
-                      final _history = _dueData.history?[dataIndex];
-
-                      return [
-                        "${_history?.collectDate != null ? DateFormat('dd MMM yyyy').format(_history!.collectDate!) : 'N/A'}",
-                        (_history?.invoice ?? "N/A"),
-                        (_history?.userId ?? "N/A"),
-                        (_dueData.party?.phone ?? "N/A"),
-                        (_dueData.dueAmount ?? 0),
-                        (_history?.amount ?? 0),
-
-                        // TODO:Add Remaining Due Amount Here
-                        (_history?.saleId),
-                        (''),
-                      ];
-                    },
                   ),
                 );
-              },
+              }).toList(),
             ),
 
-            // Total Amount Calculation
-            pw.Container(
-              width: _size.x,
-              padding: pw.EdgeInsets.symmetric(
-                horizontal: 10.pdfWidth(_size),
-                vertical: 5.pdfHeight(_size),
-              ),
-              decoration: pw.BoxDecoration(
-                border: pw.Border.all(
-                  color: PdfColor.fromHex('97979F'),
-                ),
-              ),
-              child: pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.end,
+            // Info Row
+            ...List.generate(duePartyList.length, (index) {
+              final _dueParty = duePartyList[index];
+
+              return pw.TableRow(
                 children: [
-                  pw.SizedBox(
-                    width: __columnWidths[__columnWidths.length - 2]
-                        .pdfWidth(_size),
-                    child: pw.Text(
-                      'Total Due : ',
-                      textAlign: pw.TextAlign.start,
-                      style: pw.Theme.of(context).paragraphStyle.copyWith(
-                            fontSize: 12.pdfWidth(_size),
-                            fontWeight: pw.FontWeight.bold,
-                          ),
+                  pw.Text("${index + 1}", style: _cellStyle),
+                  pw.Text("${_dueParty.name ?? 'N/A'}", style: _cellStyle),
+                  pw.Text("${_dueParty.phone ?? 'N/A'}", style: _cellStyle),
+                  pw.Text(
+                    "\$${_dueParty.partyTotalTransaction?.addCommaSeparator ?? 0}",
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                      "\$${_dueParty.partyTotalPaid?.addCommaSeparator ?? 0}",
+                      style: _cellStyle),
+                  pw.Text(
+                      "\$${_dueParty.partyTotalDue?.addCommaSeparator ?? 0}",
+                      style: _cellStyle),
+                  pw.Text(
+                    "\$${_dueParty.partyTotalDue?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.end,
+                    style: _cellStyle.copyWith(
+                      fontWeight: pw.FontWeight.bold,
                     ),
                   ),
-                  pw.SizedBox(
-                    width: __columnWidths[__columnWidths.length - 1]
-                        .pdfWidth(_size),
-                    child: pw.Text(
-                      '\$5,00,000.00',
-                      textAlign: pw.TextAlign.end,
-                      style: pw.Theme.of(context).paragraphStyle.copyWith(
-                            fontSize: 12.pdfWidth(_size),
-                            fontWeight: pw.FontWeight.bold,
-                          ),
+                ]
+                    .map(
+                      (cellWidget) => pw.Padding(
+                        padding: pw.EdgeInsets.symmetric(
+                          horizontal: 10.pdfWidth(_size),
+                          vertical: 5.pdfHeight(_size),
+                        ),
+                        child: cellWidget,
+                      ),
+                    )
+                    .toList(),
+              );
+            }),
+
+            // Total Calculation
+            pw.TableRow(
+              children: [
+                ...List.generate(5, (index) => pw.SizedBox()),
+                pw.Text(
+                  'Total Due : ',
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "\$${duePartyList.fold<num>(0, (p, e) => p + (e.partyTotalDue ?? 0)).addCommaSeparator}",
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+              ]
+                  .map(
+                    (widget) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 10.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
+                      ),
+                      child: widget,
                     ),
-                  ),
-                ],
-              ),
-            )
+                  )
+                  .toList(),
+            ),
           ],
         );
       },
-    );
-  }
-
-  pw.Widget __buildDueInfo(
-    pw.Context context,
-    PdfPoint pageSize, {
-    Map<int, pw.TableColumnWidth>? columnWidth,
-    required List<dynamic> headers,
-    required List<List<dynamic>> data,
-  }) {
-    return pw.TableHelper.fromTextArray(
-      columnWidths: columnWidth,
-      headers: headers,
-      headerAlignments: {
-        0: pw.Alignment.centerLeft,
-        1: pw.Alignment.centerLeft,
-        2: pw.Alignment.centerLeft,
-        3: pw.Alignment.centerLeft,
-        4: pw.Alignment.centerLeft,
-        5: pw.Alignment.centerLeft,
-        6: pw.Alignment.centerLeft,
-        7: pw.Alignment.centerRight,
-      },
-      headerStyle: pw.Theme.of(context).defaultTextStyle.copyWith(
-            fontSize: 10.pdfWidth(pageSize),
-          ),
-      cellStyle: pw.Theme.of(context).defaultTextStyle.copyWith(
-            fontSize: 10.pdfWidth(pageSize),
-          ),
-      data: data,
     );
   }
 }

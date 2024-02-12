@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../../../quick_access/due/model/due_model.dart';
 
 class DueListReportController extends GetxController {
@@ -160,11 +162,11 @@ class DueListReportController extends GetxController {
         purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
       ]);
     } */
-    // var data = await generateDueReportPdf(
-    //     dueList: dueList,
-    //     fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
-    //     toDate: toDate ?? DateTime.now().toString().substring(0, 10));
-    // await Share.shareXFiles([XFile(data)], text: 'Due Report');
+    var data = await generateDueReportPdf(
+        dueList: duePartyList,
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+    await Share.shareXFiles([XFile(data)], text: 'Due Report');
   }
 
   @override

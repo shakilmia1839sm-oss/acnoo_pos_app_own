@@ -71,7 +71,9 @@ class DueParty {
   String? partyType;
   num? balance;
   BalanceInfo? balanceInfo;
+  num? partyTotalTransaction;
   num? partyTotalDue;
+  num? partyTotalPaid;
   List<Purchase>? purchase;
   List<Sale>? sales;
 
@@ -83,7 +85,9 @@ class DueParty {
     this.partyType,
     this.balance,
     this.balanceInfo,
+    this.partyTotalTransaction,
     this.partyTotalDue,
+    this.partyTotalPaid,
     this.purchase,
     this.sales,
   });
@@ -103,7 +107,9 @@ class DueParty {
         balanceInfo: json["balance_info"] == null
             ? null
             : BalanceInfo.fromJson(json["balance_info"]),
+        partyTotalTransaction: json["party_total_transaction"],
         partyTotalDue: json["party_total_due"],
+        partyTotalPaid: json["party_total_paid"],
         purchase: json["purchase"] == null
             ? []
             : List<Purchase>.from(
