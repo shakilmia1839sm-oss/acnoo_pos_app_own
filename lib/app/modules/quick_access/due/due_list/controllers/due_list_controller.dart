@@ -136,7 +136,7 @@ class DueListController extends GetxController {
       },
     );
     // Sorting _tempDueData based on invoiceDate in descending order
-    // _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
+    _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
     return _tempDueData;
   }
 
