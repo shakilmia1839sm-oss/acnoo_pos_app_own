@@ -260,6 +260,7 @@ class SaleData {
   String? deletedAt;
   int? laravelThroughKey;
   num? previousDue;
+  num? paidAllAmount;
   Party? party;
   List<DueInstallments>? dueInstallments;
   List<SaleDetails>? saleDetails;
@@ -305,6 +306,7 @@ class SaleData {
     this.deletedAt,
     this.laravelThroughKey,
     this.previousDue,
+    this.paidAllAmount,
     this.party,
     this.dueInstallments,
     this.saleDetails,
@@ -432,6 +434,9 @@ class SaleData {
     }
     if (json["previous_due"] is num) {
       previousDue = json["previous_due"];
+    }
+    if (json["paid_all_amount"] is num) {
+      paidAllAmount = json["paid_all_amount"];
     }
     if (json["party"] is Map) {
       party = json["party"] == null ? null : Party.fromJson(json["party"]);
