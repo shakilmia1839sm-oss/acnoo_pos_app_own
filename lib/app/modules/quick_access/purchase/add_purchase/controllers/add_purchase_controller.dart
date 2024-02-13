@@ -142,7 +142,7 @@ class AddPurchaseController extends GetxController {
 
         //Change Party Data based
         selectedParty(
-          partiesRepo.partiesList.firstWhere(
+          partiesRepo.partiesList.firstWhereOrNull(
               (element) => element.id == editPurchaseValue?.partyId),
         );
         partyListController.text = editPurchaseValue?.party?.name ?? '';
