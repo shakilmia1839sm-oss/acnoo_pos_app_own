@@ -48,7 +48,25 @@ extension AddCommaSeparator on num {
 
 extension DateTimeExtension on String {
   String addTimeWithDate(String time) {
-    return "$this ${time.replaceAll('AM', ':00').replaceAll('PM', ':00').replaceAll(' ', '')}";
+    if (time.toUpperCase().contains('AM') ||
+        time.toUpperCase().contains('PM')) {
+      List<String> timeParts =
+          time.replaceAll(RegExp('[^0-9:]'), '').split(':');
+      int hour = int.parse(timeParts[0]);
+      int minute = int.parse(timeParts[1]);
+
+      if (time.toUpperCase().contains('PM') && hour != 12) {
+        hour += 12;
+      } else if (time.contains('AM') && hour == 12) {
+        hour = 0;
+      }
+
+      String formattedTime = '$hour:${minute.toString().padLeft(2, '0')}:00';
+
+      return "$this $formattedTime";
+    } else {
+      return "$this $time";
+    }
   }
 }
 
@@ -60,7 +78,7 @@ extension ResponsiveValues on num {
   }
 
   double fHeight(Size screenSize) {
-    var _sizeDiff = 896 / 414;
+    // var _sizeDiff = 896 / 414;
     final _heightFactor = screenSize.height / 896;
     return this * _heightFactor;
   }
