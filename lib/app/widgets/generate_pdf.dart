@@ -314,8 +314,8 @@ FutureOr<String> generateSaleDocument(
                         pw.Container(
                           width: 125.0,
                           child: pw.Text(
-                            DateFormat('dd MMM yyyy').format(DateTime.tryParse(
-                                saleInvoice.saleDate ?? '20230110 242000')!),
+                            DateFormat('dd MMM yyyy')
+                                .format(saleInvoice.saleDate!),
                             // DateTimeFormat.format(DateTime.parse(transactions.purchaseDate), format: AmericanDateTimeFormats.),
                             style: pw.Theme.of(context)
                                 .defaultTextStyle
@@ -2680,7 +2680,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                 alignment: pw.Alignment.center,
                 child: pw.Text(
                   DateFormat('dd MMMM yyyy').format(
-                    DateTime.parse(saleData[index].saleDate!),
+                    saleData[index].saleDate!,
                   ),
                   textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(

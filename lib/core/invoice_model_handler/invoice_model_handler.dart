@@ -30,8 +30,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       customerMobile: saleData?.party?.phone ?? purchaseData?.party?.name,
       customerAddress: saleData?.party?.address ?? purchaseData?.party?.address,
       invoiceNo: saleData?.invoice ?? purchaseData?.purchaseInvoice,
-      date: DateTime.tryParse(saleData?.saleDate ?? '') ??
-          purchaseData?.purchaseDate,
+      date: saleData?.saleDate ?? purchaseData?.purchaseDate,
       billType: saleData?.paymentTypeId ?? purchaseData?.paymentTypeId,
       soldBy: userInfo.name,
       saleBy: userInfo.name,

@@ -358,7 +358,7 @@ class SalesReportView extends StatelessWidget {
                   paidAmount: salesData.paidAllAmount,
                   dueAmount: salesData.payableDueAmount,
                   transactionID: salesData.invoice,
-                  dateTime: DateTime.tryParse(salesData.saleDate ?? ''),
+                  dateTime: salesData.saleDate,
                   status:
                       (salesData.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
                   onPrintTap: () => Get.toNamed(
