@@ -783,11 +783,13 @@ class SaleDetail {
 class Product {
   int? id;
   String? name;
+  int? quantity;
   List<String>? serialNo;
 
   Product({
     this.id,
     this.name,
+    this.quantity,
     this.serialNo,
   });
 
@@ -798,6 +800,7 @@ class Product {
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         id: json["id"],
         name: json["name"],
+        quantity: json["quantity"],
         serialNo: json["serial_no"] == null
             ? []
             : List<String>.from(json["serial_no"]!.map((x) => x)),
@@ -806,6 +809,7 @@ class Product {
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
+        "quantity": quantity,
         "serial_no":
             serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
       };

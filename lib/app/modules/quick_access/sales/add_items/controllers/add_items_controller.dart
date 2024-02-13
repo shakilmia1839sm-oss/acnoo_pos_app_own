@@ -29,8 +29,11 @@ class AddItemsController extends GetxController {
       // If in edit mode, try to get the value associated with the key
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
-        selectedProduct(editItem);
         bool? _isPercent = editItem?.isPercentDiscount;
+        var _baseProduct = productsRepo.productList.singleWhere(
+          (element) => element.id == int.tryParse(editItem?.productId ?? ''),
+        );
+        selectedProduct(_handleConvertingItem(_baseProduct));
 
         availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
         selectedSerial.addAll(selectedProduct.value?.selectedSerialNo ?? []);
@@ -120,6 +123,10 @@ class AddItemsController extends GetxController {
     availableSerial.addAll(product.serialNo ?? []);
 
     selectedProduct(_handleConvertingItem(product));
+
+    print("Product Cash Discount:${product.discount}");
+    print("Product Percent Discount:${product.discountPercent}");
+    print("TProduct Discount:${selectedProduct.value?.productName}");
   }
 
   void clearIfProductisNull(TransactionableProduct? item) {
@@ -172,7 +179,7 @@ class AddItemsController extends GetxController {
     num _discountAmount = _calculateDiscount(
       basePrice:
           fromPurchase ? selectedItem.purchasePrice : selectedItem.salePrice,
-      value: 5,
+      value: 2,
       isPercent: _isPercentage,
     );
 
