@@ -20,6 +20,7 @@ class AcnooAppApi {
   final String purchaseOverview = "/purchase-overview";
   final String incomeExpenseOverview = "/income-expense-overview";
   final String lossProfitOverview = "/loss-profit-overview";
+  final String salesGraphOverview = "/loss-profit-overview";
 
   //Products
   final String productList = '/products';
