@@ -68,7 +68,8 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           saleData?.serviceCharge ?? purchaseData?.serviceCharge,
       invoiceGrandTotal: saleData?.grandTotal ?? purchaseData?.grandTotal,
       paidAmount: saleData?.paidAmount ?? purchaseData?.paidAmount,
-      currentDueAmount: saleData?.payableDueAmount ?? purchaseData?.dueAmount,
+      currentDueAmount:
+          saleData?.payableDueAmount ?? purchaseData?.payableDueAmount,
     ),
   );
 }

@@ -709,8 +709,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                           ),
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(
-                          overViewPDFModel?.previousDueAmount),
+                      nfu.addCommaSeparator(overViewPDFModel?.currentDueAmount),
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).header5.copyWith(
                             fontWeight: pw.FontWeight.bold,
