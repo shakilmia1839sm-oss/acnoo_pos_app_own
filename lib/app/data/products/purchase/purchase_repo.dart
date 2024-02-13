@@ -97,6 +97,7 @@ class _PurchaseRepository {
         "variation": item.variation ?? [],
       };
     });
+    print(vatAmount);
 
     final newPurchase = {
       "purchase_invoice": invoiceNumber,
@@ -110,7 +111,8 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
-      "vat_amount": vatAmount,
+      // "vat_amount": vatAmount,
+      "vat": vatAmount,
       "vat_percent": vatInPercent,
       "grand_total": grandTotalAmount,
       "paid_amount": paidAmount,
