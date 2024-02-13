@@ -10,7 +10,6 @@ import '../../../../widgets/common_widgets.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/generate_excel_report.dart';
-import '../../../../widgets/generate_pdf.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -355,22 +354,30 @@ class SalesReportView extends StatelessWidget {
                     TransactionInfoWidget(
                   customerName: salesData.party?.name,
                   totalAmount: ((salesData.grandTotal ?? 0) +
-                          (salesData.interestAmount ?? 0))
-                      .toInt(),
-                  paidAmount: salesData.paidAmount?.round(),
-                  dueAmount: salesData.dueAmount?.round(),
+                      (salesData.interestAmount ?? 0)),
+                  paidAmount: salesData.paidAllAmount,
+                  dueAmount: salesData.payableDueAmount,
                   transactionID: salesData.invoice,
                   dateTime: DateTime.tryParse(salesData.saleDate ?? ''),
-                  status: (salesData.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
+                  status:
+                      (salesData.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
+                  onPrintTap: () => Get.toNamed(
+                    'invoice-print-setting',
+                    arguments: {'invoiceData': salesData},
+                  ),
                   onShareTap: () async {
-                    var paths = await generateSaleDocument(
-                      saleInvoice: salesData,
-                      userInfo: controller.userInfo!,
-                      settings: controller.invoiceSettings,
-                    );
-                    final result = await Share.shareXFiles([XFile(paths)],
-                        text: 'Invoice');
+                    var _path =
+                        await controller.handleGeneratingInvoice(salesData);
+                    if (_path == null) {
+                      showScaffoldToast(
+                        context: context,
+                        message: "Couldn't generate invoice pdf. Try again",
+                      );
+                      return;
+                    }
 
+                    final result = await Share.shareXFiles([XFile(_path)],
+                        text: 'Invoice');
                     if (result.status == ShareResultStatus.success) {
                       print('Thank you for sharing the invoice!');
                     }
