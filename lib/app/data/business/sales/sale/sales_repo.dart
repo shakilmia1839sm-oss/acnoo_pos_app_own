@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'dart:io';
-import 'package:electronics_pos/app/data/business/sales/loss_profit_model.dart';
 import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -11,6 +10,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../../services/api_services/api_const.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
+import '../sale_loss_profit_model.dart';
 import '../../../products/products/transactionable_product_model.dart';
 import '../installment_days/days_model.dart' as daysModel;
 import 'sales_list_model.dart';
@@ -140,10 +140,11 @@ class _SalesRepository {
     }
   }
 
-  Future<LossProfitModel?> lossProfitList({
+  Future<SalesLossProfitModel?> lossProfitList({
     String? fromDate,
     String? toDate,
     String? filter,
+    String? searchQuery,
     String? nextPage,
   }) async {
     String token = await _getJWT();
@@ -151,6 +152,7 @@ class _SalesRepository {
       "from_date": fromDate,
       "to_date": toDate,
       "filter": filter,
+      "search": searchQuery,
       "page": nextPage,
     };
 
@@ -163,8 +165,6 @@ class _SalesRepository {
       }),
     );
 
-    print(_uri);
-
     try {
       http.Response response = await http.get(
         _uri,
@@ -175,8 +175,8 @@ class _SalesRepository {
       );
 
       if (response.statusCode == 200 || response.statusCode == 404) {
-        LossProfitModel salesListModel =
-        LossProfitModel.fromJson(jsonDecode(response.body));
+        SalesLossProfitModel salesListModel =
+            SalesLossProfitModel.fromJson(jsonDecode(response.body));
 
         return salesListModel;
       } else {

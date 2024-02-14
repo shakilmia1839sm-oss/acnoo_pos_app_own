@@ -1,79 +1,75 @@
-import 'package:electronics_pos/app/data/business/sales/loss_profit_model.dart';
-import 'package:electronics_pos/app/data/customer_demo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 
 class LossProfitController extends GetxController {
-  final RxList<AcnooDemoCustomer> customerList =
-      AcnooDemoCustomerList.demoCustomers.obs;
-
-  final TextEditingController fromDateController = TextEditingController();
-  final TextEditingController toDateController = TextEditingController();
-  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now().subtract( const Duration(days: 2) ));
-  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-
-  List<String> filterByFrequency = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
-  ];
-  RxString selectedFilterByFrequency = ''.obs;
   final salesRepo = SalesRepoSingleton.instance;
+  final businessSettings = Get.find<BusinessSettingsRepository>();
 
-  var lossProfitModel = LossProfitModel().obs;
+  RxNum totalProfit = RxNum(0);
+  RxNum totalLoss = RxNum(0);
+  void calculateOverview(slp.SalesLossProfitModel? lossProfitModel) {
+    totalProfit(0);
+    totalLoss(0);
+    if (lossProfitModel == null) return;
+    totalProfit(lossProfitModel.data?.data?.overallTotalProfit ?? 0);
 
-  @override
-  void onInit() {
-    super.onInit();
-    fromDateController.text = fromDate!;
-    toDateController.text = toDate!;
-
-    selectedFilterByFrequency.value = filterByFrequency.first; pagingController.addPageRequestListener(
-          (pageKey) => pagination(pageKey: pageKey),
-    );
-
-
+    totalLoss(lossProfitModel.data?.data?.overallTotalLoss ?? 0);
   }
 
+  //------------Sales List Filter Properties------------//
+  late final TextEditingController searchController = TextEditingController();
+  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? selectedFilter;
+  //Filter By Frequency
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Sales': null,
+    'Due Sales': 'Due',
+    'Paid Sales': 'Paid',
+    'Return Sales': 'Return',
+    'Loan Sales': 'Loan',
+  };
+  //------------Sales List Filter Properties------------//
 
-  final PagingController<int, LossProfit> pagingController =
-  PagingController(firstPageKey: 1);
+  //------------Sales List Pagination Properties------------//
+  final PagingController<int, slp.LossProfit> pagingController =
+      PagingController(firstPageKey: 1);
 
   bool _isLastPage = false;
 
-  Future<List<LossProfit>> getSalesList(int pageKey) async {
-    LossProfitModel? _data;
+  Future<List<slp.LossProfit>> getSalesLossProfit(int pageKey) async {
+    slp.SalesLossProfitModel? _result;
     try {
-      final result = await salesRepo.lossProfitList(
+      _result = await salesRepo.lossProfitList(
         nextPage: pageKey.toString(),
-        fromDate: fromDateController.text,
-        toDate: toDateController.text,
-        filter: selectedFilterByFrequency.value,
+        searchQuery: searchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
+        filter: selectedFilter,
       );
 
-      if (result != null) {
-        lossProfitModel.value = result;
-        update();
-        _data = result;
-
-        _isLastPage =
-            _data.data?.pagination?.lastPage == _data.data?.pagination?.currentPage;
-        return _data.data?.data?.lossProfit ?? [];
+      if (_result != null) {
+        _isLastPage = _result.data?.pagination?.lastPage ==
+            _result.data?.pagination?.currentPage;
+        return _result.data?.data?.lossProfit ?? [];
       }
     } catch (error) {
       print('Error fetching sales list: $error');
+    } finally {
+      calculateOverview(_result);
     }
     return [];
   }
 
   Future<void> pagination({required int pageKey}) async {
     try {
-      final newItems = await getSalesList(pageKey);
+      final newItems = await getSalesLossProfit(pageKey);
 
       if (_isLastPage) {
         pagingController.appendLastPage(newItems);
@@ -85,5 +81,13 @@ class LossProfitController extends GetxController {
       pagingController.error = error;
     }
   }
+  //------------Sales List Pagination Properties------------//
 
+  @override
+  void onInit() async {
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
+    super.onInit();
+  }
 }
