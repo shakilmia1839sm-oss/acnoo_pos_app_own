@@ -6,6 +6,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -142,7 +143,20 @@ class InvoicePrintSettingView extends StatelessWidget {
                 child: Expanded(
                   child: InkWell(
                     onTap: () async {
-                      // var purchase = controller.isPurchase();
+                      var _path = await controller.handleGeneratingInvoice();
+
+                      if (_path == null) {
+                        showScaffoldToast(
+                          context: context,
+                          message: "Invalid Invoice Data",
+                        );
+                        return;
+                      }
+
+                      final result = await Share.shareXFiles(
+                        [XFile(_path)],
+                        text: 'Invoice',
+                      );
                       // if (purchase) {
                       //   var paths = await generatePurchaseDocument(
                       //     saleInvoice: controller.purchaseInvoice!,

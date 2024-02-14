@@ -55,14 +55,19 @@ class AcnooA4PrintPreview extends StatelessWidget {
                     controller.purchaseInvoice?.party?.phone ??
                     (controller.dueInvoice?.purchase?.party?.phone ??
                         controller.dueInvoice?.sale?.party?.phone),
+                customerAddress: controller.saleInvoice?.party?.address ??
+                    controller.purchaseInvoice?.party?.address,
+                invoiceDueDate: DateFormat('dd/MM/yyyy').format(
+                  controller.purchaseInvoice?.dueDate ??
+                      controller.saleInvoice?.dueInstallmentDate ??
+                      DateTime.now(),
+                ),
                 invoiceNumber: controller.saleInvoice?.invoice ??
                     controller.purchaseInvoice?.purchaseInvoice ??
                     controller.dueInvoice?.invoice,
                 invoiceDate: DateFormat('dd/MM/yyyy').format(
                   controller.purchaseInvoice?.purchaseDate ??
-                      DateTime.tryParse(
-                        controller.saleInvoice?.saleDate ?? '20240110 242000',
-                      ) ??
+                      controller.saleInvoice?.saleDate ??
                       DateTime.now(),
                 ),
                 paymentType: switch (controller.saleInvoice?.paymentTypeId ??
@@ -277,6 +282,7 @@ class __A4InvoiceHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(customerAddress);
     final Map<String, dynamic> _invoiceCustomer = {
       "Customer": customerName,
       "Mobile ": customerMobile,
@@ -498,11 +504,10 @@ class __A4ItemsWrapperWithCredit extends StatelessWidget {
 
               // Copyright & Message
               __THCopyrightMessage(
-                transactionTime:
-                    DateTime.tryParse(controller.saleInvoice?.saleDate ?? '') ??
-                        controller.purchaseInvoice?.purchaseDate ??
-                        controller.dueInvoice?.collectDate ??
-                        DateTime.now(),
+                transactionTime: controller.saleInvoice?.saleDate ??
+                    controller.purchaseInvoice?.purchaseDate ??
+                    controller.dueInvoice?.collectDate ??
+                    DateTime.now(),
                 qrString: controller.qrString,
               ).marginOnly(
                 left: _size.width * 0.024,

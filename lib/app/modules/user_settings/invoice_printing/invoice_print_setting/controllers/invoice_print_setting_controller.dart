@@ -1,5 +1,7 @@
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
@@ -9,6 +11,10 @@ import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class InvoicePrintSettingController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
@@ -122,6 +128,34 @@ class InvoicePrintSettingController extends GetxController {
     }
   }
 
+  Future<String?> handleGeneratingInvoice() async {
+    // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
+    // if (!_hasStoragePermission) return null;
+
+    if (saleInvoice == null && purchaseInvoice == null) return null;
+
+    String? _path;
+    await Get.showOverlay(
+      asyncFunction: () async {
+        _path = await InvoicePDFGenerator.generateInvoicePDF(
+          invoiceModel: invoiceType == AcnooInvoiceType.SALE
+              ? imh.convertToInvoiceModel(
+                  userInfo!,
+                  saleData: saleInvoice,
+                )
+              : imh.convertToInvoiceModel(
+                  userInfo!,
+                  purchaseData: purchaseInvoice,
+                ),
+          settingsModel: businessSettings.invoicePrintSettingsModel(),
+        );
+      },
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
+  }
+
   final List<String> normalPrinterPaperSize = ["A4", "A5"];
   final List<String> normalPrinterTextSize = ["Small", "Medium", "Large"];
   final List<String> thermalPrinterPaperSize = ["2 Inch", "2.5 Inch"];
@@ -140,9 +174,6 @@ class InvoicePrintSettingController extends GetxController {
 
     getData(fromTransaction);
     qrString = _generateQRString(userInfo);
-
-    print(drawerSettings);
-
     super.onInit();
   }
 

@@ -116,8 +116,8 @@ class AddSalesController extends GetxController {
 
         // Set Basic Info
         invoiceNoController.text = editSaleValue?.invoice ?? '';
-        var purchaseDate = DateTime.parse(editSaleValue?.saleDate ?? '');
-        dateController.text = DateFormat("dd/MM/yyyy").format(purchaseDate);
+        var saleDate = editSaleValue?.saleDate;
+        dateController.text = DateFormat("dd/MM/yyyy").format(saleDate!);
         selectedWarehouse = editSaleValue?.warehouseId?.toInt();
 
         //Sale Amounts
@@ -219,8 +219,7 @@ class AddSalesController extends GetxController {
 
               print(selectedinstallmentType);
 
-              var _installmentStartDate =
-                  DateTime.tryParse(editSaleValue?.dueInstallmentDate ?? '');
+              var _installmentStartDate = editSaleValue?.dueInstallmentDate;
               if (_installmentStartDate is DateTime) {
                 installmentStartDate.text =
                     DateFormat("dd MMM yyyy").format(_installmentStartDate);

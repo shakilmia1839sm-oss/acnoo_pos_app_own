@@ -390,8 +390,11 @@ class AddSalesView extends StatelessWidget {
                                                         .unfocus();
                                                     await Get.toNamed(
                                                       '/parties-list',
-                                                    )?.then((value) =>
-                                                        controller.update());
+                                                    )?.then((value) async {
+                                                      await controller
+                                                          .getCustomerList();
+                                                      controller.update();
+                                                    });
                                                   },
                                                 ),
 
@@ -639,108 +642,118 @@ class AddSalesView extends StatelessWidget {
                                                       .selectedProducts[index];
 
                                                   return Obx(() => Padding(
-                                                    padding: REdgeInsets.only(
-                                                      top: index == 0 ? 12 : 0,
-                                                      bottom: index + 1 ==
-                                                          controller
-                                                              .selectedProducts
-                                                              .length
-                                                          ? 0
-                                                          : 4,
-                                                    ),
-                                                    child: Slidable(
-                                                      child: AddedItemWidget(
-                                                        onTap: () async =>
-                                                        await Get.toNamed(
-                                                          '/add-items',
-                                                          arguments: {
-                                                            "fromPurchase":
-                                                            false,
-                                                            "isEditMode": true,
-                                                            "item": product,
-                                                          },
-                                                        )?.then(
-                                                              (value) {
-                                                            controller
-                                                                .handleUpdatingValues(
-                                                              receivedAmount:
-                                                              controller
-                                                                  .receivedAmountController
-                                                                  .text,
-                                                            );
-                                                            controller.update();
-                                                          },
+                                                        padding:
+                                                            REdgeInsets.only(
+                                                          top: index == 0
+                                                              ? 12
+                                                              : 0,
+                                                          bottom: index + 1 ==
+                                                                  controller
+                                                                      .selectedProducts
+                                                                      .length
+                                                              ? 0
+                                                              : 4,
                                                         ),
-                                                        serialNo: index + 1,
-                                                        productName:
-                                                        product.productName,
-                                                        freeQty: product
-                                                            .freeQuantity
-                                                            .toInt(),
-                                                        productUnit:
-                                                        product.unit?.name,
-                                                        salePrice: controller
-                                                            .getPriceBasedOnPartyType(
-                                                            product),
-                                                        selectedQty: product
-                                                            .quantity
-                                                            .toInt(),
-                                                        discount: product
-                                                            .discountInPercent ??
-                                                            0,
-                                                        showItemName: true,
-                                                        showItemQty: true,
-                                                        showItemPrice: controller
-                                                            .drawerSettings[
-                                                        'item_info']![
-                                                        'sale_price']!,
-                                                        showFreeQty: controller
-                                                            .drawerSettings[
-                                                        'item_info']![
-                                                        'free_quantity']!,
-                                                        showItemDiscount:
-                                                        controller.drawerSettings[
-                                                        'item_info']![
-                                                        'discount']!,
-                                                        showItemTax: controller
-                                                            .drawerSettings[
-                                                        'item_info']!['tax']!,
-                                                      ),
-                                                      direction:
-                                                      Axis.horizontal,
-                                                      endActionPane: ActionPane(
-                                                        motion: ScrollMotion(),
-                                                        extentRatio: 0.18.w,
-                                                        children: [
-                                                          IconButton(
-                                                            onPressed: () {
-                                                              controller
-                                                                  .salesRepo
-                                                                  .items
-                                                                  .remove(
-                                                                product,
-                                                              );
-                                                              controller
-                                                                  .handleUpdatingValues(
-                                                                receivedAmount:
+                                                        child: Slidable(
+                                                          child:
+                                                              AddedItemWidget(
+                                                            onTap: () async =>
+                                                                await Get
+                                                                    .toNamed(
+                                                              '/add-items',
+                                                              arguments: {
+                                                                "fromPurchase":
+                                                                    false,
+                                                                "isEditMode":
+                                                                    true,
+                                                                "item": product,
+                                                              },
+                                                            )?.then(
+                                                              (value) {
                                                                 controller
-                                                                    .receivedAmountController
-                                                                    .text,
-                                                              );
-                                                              controller
-                                                                  .update();
-                                                            },
-                                                            icon: Icon(
-                                                              IconlyBold.delete,
-                                                              color:
-                                                              AcnooAppColors
-                                                                  .k06,
+                                                                    .handleUpdatingValues(
+                                                                  receivedAmount:
+                                                                      controller
+                                                                          .receivedAmountController
+                                                                          .text,
+                                                                );
+                                                                controller
+                                                                    .update();
+                                                              },
                                                             ),
-                                                          )
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ));
+                                                            serialNo: index + 1,
+                                                            productName: product
+                                                                .productName,
+                                                            freeQty: product
+                                                                .freeQuantity
+                                                                .toInt(),
+                                                            productUnit: product
+                                                                .unit?.name,
+                                                            salePrice: controller
+                                                                .getPriceBasedOnPartyType(
+                                                                    product),
+                                                            selectedQty: product
+                                                                .quantity
+                                                                .toInt(),
+                                                            discount: product
+                                                                    .discountInPercent ??
+                                                                0,
+                                                            showItemName: true,
+                                                            showItemQty: true,
+                                                            showItemPrice: controller
+                                                                        .drawerSettings[
+                                                                    'item_info']![
+                                                                'sale_price']!,
+                                                            showFreeQty: controller
+                                                                        .drawerSettings[
+                                                                    'item_info']![
+                                                                'free_quantity']!,
+                                                            showItemDiscount:
+                                                                controller.drawerSettings[
+                                                                        'item_info']![
+                                                                    'discount']!,
+                                                            showItemTax: controller
+                                                                    .drawerSettings[
+                                                                'item_info']!['tax']!,
+                                                          ),
+                                                          direction:
+                                                              Axis.horizontal,
+                                                          endActionPane:
+                                                              ActionPane(
+                                                            motion:
+                                                                ScrollMotion(),
+                                                            extentRatio: 0.18.w,
+                                                            children: [
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  controller
+                                                                      .salesRepo
+                                                                      .items
+                                                                      .remove(
+                                                                    product,
+                                                                  );
+                                                                  controller
+                                                                      .handleUpdatingValues(
+                                                                    receivedAmount:
+                                                                        controller
+                                                                            .receivedAmountController
+                                                                            .text,
+                                                                  );
+                                                                  controller
+                                                                      .update();
+                                                                },
+                                                                icon: Icon(
+                                                                  IconlyBold
+                                                                      .delete,
+                                                                  color:
+                                                                      AcnooAppColors
+                                                                          .k06,
+                                                                ),
+                                                              )
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ));
                                                 },
                                               ),
                                       ),
@@ -749,18 +762,18 @@ class AddSalesView extends StatelessWidget {
                                     //Subtotal Amount
                                     Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Visibility(
                                           visible:
-                                          controller.discountAmount > 0,
+                                              controller.discountAmount > 0,
                                           child: Text.rich(
                                             TextSpan(
                                               text: 'Total Disc: ',
                                               children: [
                                                 TextSpan(
                                                   text:
-                                                  '\$${controller.discountAmount.addCommaSeparator}',
+                                                      '\$${controller.discountAmount.addCommaSeparator}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -831,13 +844,13 @@ class AddSalesView extends StatelessWidget {
                                                 children: [
                                                   TextSpan(
                                                     text:
-                                                    '\$${controller.calculateSubtotalAmount().addCommaSeparator}',
+                                                        '\$${controller.calculateSubtotalAmount().addCommaSeparator}',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
                                                       color: AcnooAppColors.k02,
                                                       fontWeight:
-                                                      FontWeight.w600,
+                                                          FontWeight.w600,
                                                     ),
                                                   )
                                                 ],
