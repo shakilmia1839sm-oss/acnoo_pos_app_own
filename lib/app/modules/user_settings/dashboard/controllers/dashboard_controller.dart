@@ -20,8 +20,8 @@ class DashboardController extends GetxController {
     purchaseOverviewData("Daily");
     lossProfitOverviewData("Daily");
     incomeExpenseOverviewData("Daily");
-    saleGraphData("weekly");
-    purchaseGraphData("weekly");
+    saleGraphData("Weekly");
+    purchaseGraphData("Weekly");
     super.onInit();
   }
 
@@ -73,6 +73,7 @@ class DashboardController extends GetxController {
   }
 
   Future<void> saleGraphData(String filter) async {
+    splineAreaData.clear();
     await overviewRepo.getSalesGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
       if(itemData!.data!.data!.isNotEmpty){
         for(var element in itemData.data!.data!){
@@ -84,6 +85,7 @@ class DashboardController extends GetxController {
     });
   }
   Future<void> purchaseGraphData(String filter) async {
+    splineAreaPurchaseData.clear();
     await overviewRepo.getPurchaseGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
       if(itemData!.data!.data!.isNotEmpty){
         for(var element in itemData.data!.data!){

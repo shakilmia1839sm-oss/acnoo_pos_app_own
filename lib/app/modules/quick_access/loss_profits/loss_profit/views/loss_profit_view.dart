@@ -2,9 +2,11 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../data/business/sales/loss_profit_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
@@ -49,12 +51,14 @@ class LossProfitView extends GetView<LossProfitController> {
                         ),
                         onTap: () => showDatePicker(
                           context: context,
-                          initialDate: DateTime.now(),
                           firstDate: DateTime(2023),
                           lastDate: DateTime(2024),
                         ).then(
-                          (value) => controller.fromDateController.text =
-                              DateFormat('dd MMM yyyy').format(value!),
+                          (value) {
+                            controller.fromDateController.text =
+                                DateFormat('dd/MM/yyyy').format(value!);
+                            controller.pagingController.refresh();
+                          },
                         ),
                       ),
                     ),
@@ -75,12 +79,12 @@ class LossProfitView extends GetView<LossProfitController> {
                         ),
                         onTap: () => showDatePicker(
                           context: context,
-                          initialDate: DateTime.now(),
                           firstDate: DateTime(2023),
                           lastDate: DateTime(2024),
                         ).then(
-                          (value) => controller.toDateController.text =
-                              DateFormat('dd MMM yyyy').format(value!),
+                          (value) { controller.toDateController.text =
+                              DateFormat('dd/MM/yyyy').format(value!);
+                          controller.pagingController.refresh();}
                         ),
                       ),
                     ),
@@ -133,28 +137,32 @@ class LossProfitView extends GetView<LossProfitController> {
 
                 //Transaction Overview
                 LargeOverviewCard(
-                  value1: '\$500',
-                  title1: 'Total Sale',
-                  value2: '\$200',
-                  title2: 'Total Due',
+                  value1: '\$${controller.lossProfitModel.value.data?.data?.overallTotalProfit ?? "0"}',
+                  title1: 'Total Profit',
+                  value2: '\$${controller.lossProfitModel.value.data?.data?.overallTotalLoss ?? "0"}',
+                  title2: 'Total Loss',
                 )
               ],
             ),
           ),
-          child: ListView.builder(
-            padding: REdgeInsets.only(bottom: 80),
-            itemCount: 15,
-            itemBuilder: (context, index) => TransactionInfoWidget(
-              status: index % 2 == 0 ? 'Paid' : 'Unpaid',
-              customerName: controller.customerList[index].fullName,
-              totalAmount: 2000,
-              paidAmount: 1500,
-              dueAmount: 500,
-              transactionID: 'TR600${index + 1}',
-              dateTime: DateTime.now(),
-              onTap: () => Get.toNamed(
-                '/loss-profit-info',
-                arguments: {'customer': controller.customerList[index]},
+          child: PagedListView(
+            pagingController: controller.pagingController,
+            padding: EdgeInsets.only(bottom: 80),
+            keyboardDismissBehavior:
+            ScrollViewKeyboardDismissBehavior.onDrag,
+            builderDelegate: PagedChildBuilderDelegate<LossProfit>(
+              itemBuilder: (context, item, index) => TransactionInfoWidget(
+                status: index % 2 == 0 ? 'Paid' : 'Unpaid',
+                customerName: item.party?.name,
+                totalAmount: item.grandTotal,
+                paidAmount: item.paidAmount,
+                dueAmount: item.dueAmount,
+                transactionID: item.invoice,
+                dateTime: DateTime.now(),
+                onTap: () => Get.toNamed(
+                  '/loss-profit-info',
+                  arguments: {'customer': controller.customerList[index]},
+                ),
               ),
             ),
           ),

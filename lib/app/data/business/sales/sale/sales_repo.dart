@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'dart:io';
+import 'package:electronics_pos/app/data/business/sales/loss_profit_model.dart';
 import 'package:path/path.dart' as path;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:dio/dio.dart' as dio;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../../services/api_services/api_const.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
@@ -25,7 +27,13 @@ class _SalesRepository {
   SalesListModel? salesList;
 
   List<SaleData> saleList = <SaleData>[];
-  dio.Dio dioClient = dio.Dio();
+  dio.Dio dioClient = dio.Dio()
+    ..interceptors.add(PrettyDioLogger(
+      requestHeader: true,
+      requestBody: true,
+      responseBody: true,
+      compact: false,
+    ));
 
   Future<bool> getSalesData() async {
     bool loadingComplete = true;
@@ -121,6 +129,54 @@ class _SalesRepository {
       if (response.statusCode == 200 || response.statusCode == 404) {
         SalesListModel salesListModel =
             SalesListModel.fromJson(jsonDecode(response.body));
+
+        return salesListModel;
+      } else {
+        return null;
+      }
+    } on http.ClientException catch (e) {
+      print(e);
+      return null;
+    }
+  }
+
+  Future<LossProfitModel?> lossProfitList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? nextPage,
+  }) async {
+    String token = await _getJWT();
+    Map<String, dynamic> queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "page": nextPage,
+    };
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.saleLossProfit).replace(
+      queryParameters: queryParam.map((key, value) {
+        if (value != null) {
+          return MapEntry(key, value);
+        }
+        return MapEntry("", "");
+      }),
+    );
+
+    print(_uri);
+
+    try {
+      http.Response response = await http.get(
+        _uri,
+        headers: {
+          "Authorization": "Bearer $token",
+          "Accept": "application/json",
+        },
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 404) {
+        LossProfitModel salesListModel =
+        LossProfitModel.fromJson(jsonDecode(response.body));
 
         return salesListModel;
       } else {
