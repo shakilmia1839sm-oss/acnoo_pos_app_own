@@ -21,6 +21,7 @@ class DashboardController extends GetxController {
     lossProfitOverviewData("Daily");
     incomeExpenseOverviewData("Daily");
     saleGraphData("weekly");
+    purchaseGraphData("weekly");
     super.onInit();
   }
 
@@ -43,6 +44,7 @@ class DashboardController extends GetxController {
   var selectedPurchaseFilter = 'Daily';
   var selectedIncomeExpenseFilter = 'Daily';
   var selectedSalesGraphFilter = 'Weekly';
+  var selectedPurchaseGraphFilter = 'Weekly';
   ItemOverviewModel itemOverviewModel = ItemOverviewModel();
   SalesOverviewModel salesOverviewModel = SalesOverviewModel();
   SalesGraphDataModel salesGraphModel = SalesGraphDataModel();
@@ -50,6 +52,7 @@ class DashboardController extends GetxController {
   LossProfitOverviewModel lossProfitOverviewModel = LossProfitOverviewModel();
   IncomeExpenseOverviewModel incomeExpenseOverviewModel = IncomeExpenseOverviewModel();
   var splineAreaData = <SplineAreaData>[].obs;
+  var splineAreaPurchaseData = <SplineAreaData>[].obs;
 
 
   Future<void> initOverviewData() async {
@@ -73,8 +76,19 @@ class DashboardController extends GetxController {
     await overviewRepo.getSalesGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
       if(itemData!.data!.data!.isNotEmpty){
         for(var element in itemData.data!.data!){
-          splineAreaData.add(SplineAreaData(element.dayName!, element.totalSales!.toDouble()));
+          splineAreaData.add(SplineAreaData(element.name!, element.totalAmount!.toDouble()));
           splineAreaData.refresh();
+        }
+        update();
+      }
+    });
+  }
+  Future<void> purchaseGraphData(String filter) async {
+    await overviewRepo.getPurchaseGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
+      if(itemData!.data!.data!.isNotEmpty){
+        for(var element in itemData.data!.data!){
+          splineAreaPurchaseData.add(SplineAreaData(element.name!, element.totalAmount!.toDouble()));
+          splineAreaPurchaseData.refresh();
         }
         update();
       }

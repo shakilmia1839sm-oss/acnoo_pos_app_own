@@ -37,14 +37,14 @@ class SalesGraphDataModel {
 
 class Datas {
   Datas({
-      List<String>? day, 
+      List<String>? name, 
       List<Data>? data,}){
-    _day = day;
+    _name = name;
     _data = data;
 }
 
   Datas.fromJson(dynamic json) {
-    _day = json['day'] != null ? json['day'].cast<String>() : [];
+    _name = json['name'] != null ? json['name'].cast<String>() : [];
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
@@ -52,15 +52,15 @@ class Datas {
       });
     }
   }
-  List<String>? _day;
+  List<String>? _name;
   List<Data>? _data;
 
-  List<String>? get day => _day;
+  List<String>? get name => _name;
   List<Data>? get data => _data;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['day'] = _day;
+    map['name'] = _name;
     if (_data != null) {
       map['data'] = _data?.map((v) => v.toJson()).toList();
     }
@@ -72,31 +72,31 @@ class Datas {
 class Data {
   Data({
       String? date, 
-      String? dayName, 
-      num? totalSales,}){
+      String? name, 
+      num? totalAmount,}){
     _date = date;
-    _dayName = dayName;
-    _totalSales = totalSales;
+    _name = name;
+    _totalAmount = totalAmount;
 }
 
   Data.fromJson(dynamic json) {
     _date = json['date'];
-    _dayName = json['day_name'];
-    _totalSales = json['total_sales'];
+    _name = json['name'];
+    _totalAmount = json['total_amount'];
   }
   String? _date;
-  String? _dayName;
-  num? _totalSales;
+  String? _name;
+  num? _totalAmount;
 
   String? get date => _date;
-  String? get dayName => _dayName;
-  num? get totalSales => _totalSales;
+  String? get name => _name;
+  num? get totalAmount => _totalAmount;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['date'] = _date;
-    map['day_name'] = _dayName;
-    map['total_sales'] = _totalSales;
+    map['name'] = _name;
+    map['total_amount'] = _totalAmount;
     return map;
   }
 

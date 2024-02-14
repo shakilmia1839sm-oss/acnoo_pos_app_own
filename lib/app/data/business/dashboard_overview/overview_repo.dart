@@ -181,6 +181,25 @@ class OverviewRepository {
     }
     return null;
   }
+  Future<SalesGraphDataModel?> getPurchaseGraphOverview(DateTime from, String filter) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.purchaseGraphOverview +"?from_date=$fromDate&to_date=$toDate&filter=$filter",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      SalesGraphDataModel? _itemOverview =
+      SalesGraphDataModel.fromJson(_response.data);
+      return _itemOverview;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
 
 // Future<>
 }

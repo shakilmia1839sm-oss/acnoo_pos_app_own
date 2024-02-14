@@ -21,7 +21,7 @@ class AcnooAppApi {
   final String incomeExpenseOverview = "/income-expense-overview";
   final String lossProfitOverview = "/loss-profit-overview";
   final String salesGraphOverview = "/sale-chart-overview";
-  final String salesGraphOverview = "/loss-profit-overview";
+  final String purchaseGraphOverview = "/purchase-chart-overview";
 
   //Products
   final String productList = '/products';
