@@ -116,6 +116,10 @@ class LossProfitView extends StatelessWidget {
                   dueAmount: item.payableDueAmount,
                   transactionID: item.invoice,
                   dateTime: item.saleDate,
+                  onTap: () => Get.toNamed(
+                    '/loss-profit-info',
+                    arguments: {'data': item},
+                  ),
                   status: (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
                   showOptions: false,
                 ),
