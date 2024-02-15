@@ -52,7 +52,7 @@ class LossProfitView extends StatelessWidget {
                   const Gap(10),
                   Expanded(
                     child: OverviewContainer(
-                      amount: controller.totalLoss.value,
+                      amount: controller.totalLoss.value.abs(),
                       title: 'Total Loss',
                       bgColor: Color(0xffFFD9D9),
                     ),

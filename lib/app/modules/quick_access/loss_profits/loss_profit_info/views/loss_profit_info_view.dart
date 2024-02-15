@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -87,7 +88,9 @@ class LossProfitInfoView extends StatelessWidget {
             children: [
               Expanded(
                 child: OverviewContainer(
-                  amount: 50,
+                  amount: controller.lossProfit?.saleDetails
+                          ?.fold<num>(0, (p, e) => p + (e.quantity ?? 0)) ??
+                      0,
                   title: 'Total Qty',
                   bgColor: Color(0xffFFECD7),
                 ),
@@ -95,7 +98,16 @@ class LossProfitInfoView extends StatelessWidget {
               const Gap(8),
               Expanded(
                 child: OverviewContainer(
-                  amount: 50,
+                  amount: (controller.lossProfit?.saleDetails?.fold<num>(
+                            0,
+                            (p, e) =>
+                                p +
+                                ((e.lossProfit ?? 0) <= 0
+                                    ? 0
+                                    : (e.lossProfit ?? 0)),
+                          ) ??
+                          0)
+                      .abs(),
                   title: 'Total Profit',
                   bgColor: Color(0xffD7FFEE),
                 ),
@@ -103,7 +115,16 @@ class LossProfitInfoView extends StatelessWidget {
               const Gap(8),
               Expanded(
                 child: OverviewContainer(
-                  amount: 50,
+                  amount: (controller.lossProfit?.saleDetails?.fold<num>(
+                            0,
+                            (p, e) =>
+                                p +
+                                ((e.lossProfit ?? 0) >= 0
+                                    ? 0
+                                    : (e.lossProfit ?? 0)),
+                          ) ??
+                          0)
+                      .abs(),
                   title: 'Total Loss',
                   bgColor: Color(0xffFFD9D9),
                 ),
@@ -184,47 +205,83 @@ class LossProfitInfoView extends StatelessWidget {
               ).marginSymmetric(vertical: 10, horizontal: 20),
 
               // Items
-              ClipRRect(
-                clipBehavior: Clip.antiAlias,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-                child: DataTable(
-                  headingRowColor:
-                      MaterialStateProperty.all<Color?>(AcnooAppColors.kbg3),
-                  headingRowHeight: 42,
-                  headingTextStyle:
-                      Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: AcnooAppColors.k02,
-                          ),
-                  dataTextStyle:
-                      Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AcnooAppColors.k02,
-                          ),
-                  columns: [
-                    "Product",
-                    "Quantity",
-                    "Profit",
-                    "Loss",
-                  ].map((e) => DataColumn(label: Text(e))).toList(),
-                  rows: controller.lossProfit?.saleDetails
-                          ?.map(
-                            (e) => DataRow(cells: [
-                              DataCell(Text(e.product?.name ?? 'N/A')),
-                              DataCell(Text("${e.quantity ?? 'N/A'}")),
-                              DataCell(
-                                Text(
-                                  "\$${((e.lossProfit ?? 0) <= 0) ? 0 : e.lossProfit}",
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // Headers
+                      Container(
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: AcnooAppColors.kbg3,
+                          borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(30)),
+                        ),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: {
+                            "Product": TextAlign.start,
+                            "Quantity": TextAlign.center,
+                            "Profit": TextAlign.center,
+                            "Loss": TextAlign.center,
+                          }
+                              .entries
+                              .map(
+                                (e) => Expanded(
+                                  child: Text(
+                                    e.key,
+                                    textAlign: e.value,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          color: AcnooAppColors.k02,
+                                        ),
+                                  ),
                                 ),
-                              ),
-                              DataCell(
-                                Text(
-                                  "\$${((e.lossProfit ?? 0) >= 0) ? 0 : e.lossProfit}",
+                              )
+                              .toList(),
+                        ),
+                      ),
+
+                      // Invoice Items
+                      ...?controller.lossProfit?.saleDetails?.map(
+                        (e) => Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: {
+                            e.product?.name ?? 'N/A': TextAlign.start,
+                            "${e.quantity ?? 'N/A'}": TextAlign.center,
+                            "\$${(((e.lossProfit ?? 0) <= 0) ? 0 : e.lossProfit)?.abs().addCommaSeparator}":
+                                TextAlign.center,
+                            "\$${(((e.lossProfit ?? 0) >= 0) ? 0 : e.lossProfit)?.abs().addCommaSeparator}":
+                                TextAlign.center,
+                          }
+                              .entries
+                              .map(
+                                (row) => Expanded(
+                                  child: Text(
+                                    row.key,
+                                    textAlign: row.value,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                          fontSize: 13,
+                                          color: AcnooAppColors.k02,
+                                        ),
+                                  ),
                                 ),
-                              ),
-                            ]),
-                          )
-                          .toList() ??
-                      [],
+                              )
+                              .toList(),
+                        ).marginSymmetric(horizontal: 20, vertical: 5),
+                      )
+                    ],
+                  ),
                 ),
               )
             ],
