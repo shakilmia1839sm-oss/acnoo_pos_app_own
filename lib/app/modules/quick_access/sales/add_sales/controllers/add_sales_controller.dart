@@ -51,7 +51,7 @@ class AddSalesController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
-    getCustomerList();
+    await getCustomerList();
     bool complete = await paymentTypeRepo.getPaymentTypes();
 
     complete ? isLoading(false) : isLoading(true);
@@ -92,6 +92,7 @@ class AddSalesController extends GetxController {
       // Check if the argumentValue is not null and is of type Product
       if (argumentValue != null && argumentValue is SaleData) {
         editSaleValue = argumentValue;
+        print(editSaleValue?.toJson());
 
         //Change Party Data based on Sale Mode
         switch (editSaleValue?.creditCash) {
@@ -103,10 +104,17 @@ class AddSalesController extends GetxController {
             break;
           case "Credit":
             {
-              selectedParty(
-                partiesRepo.partiesList.firstWhere(
-                    (element) => element.id == editSaleValue?.partyId),
-              );
+              try{
+                selectedParty(
+                  partiesRepo.partiesList.firstWhere(
+                          (element) => element.id == editSaleValue?.partyId),
+                );
+              }catch(e){
+                selectedParty(partiesModel.Party(
+                  id: editSaleValue?.partyId,
+                  name: editSaleValue?.party?.name,
+                ));
+              }
               partyListController.text = editSaleValue?.party?.name ?? '';
             }
             break;
@@ -1107,10 +1115,10 @@ class AddSalesController extends GetxController {
           : "";
 
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
+      checkIfEditMode(isEditMode);
       update();
     });
 
-    checkIfEditMode(isEditMode).then((value) => update());
 
     print(customerList.length);
     super.onInit();

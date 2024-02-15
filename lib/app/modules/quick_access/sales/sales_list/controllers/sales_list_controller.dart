@@ -61,7 +61,6 @@ class SalesListController extends GetxController {
 
       if (result != null) {
         _data = result['data'] as SalesListModel;
-
         _isLastPage =
             _data.data?.sale?.lastPage == _data.data?.sale?.currentPage;
         return _data.data?.sale?.data ?? [];
