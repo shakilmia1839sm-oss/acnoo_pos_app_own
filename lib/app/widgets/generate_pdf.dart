@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:electronics_pos/app/data/invoice_print_model.dart';
 import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
 import 'package:electronics_pos/core/helpers/extensions.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -3552,7 +3553,24 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
   final List<dclm.TransactionInvoice> dueCollectionList;
   @override
   pw.Widget build(pw.Context context) {
-    final List<double> __columnWidths = [95, 85, 125, 105, 85, 90, 105, 95];
+    final List<double> __columnWidths = [
+      // Date
+      95,
+      // Invoice
+      85,
+      // "PartyName
+      120,
+      // Mobile
+      110,
+      // Total
+      90,
+      // Paid
+      90,
+      // Due
+      110,
+      // Balance
+      90,
+    ];
 
     final List<String> __headerColumns = [
       "Date",
@@ -3568,13 +3586,14 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
     return pw.LayoutBuilder(
       builder: (context, constraints) {
         final _size = constraints!.biggest;
+
         return pw.Container(
           child: pw.Column(
             children: <pw.Widget>[
               // Header Row
               pw.DecoratedBox(
                 decoration: pw.BoxDecoration(
-                  color: PdfColor.fromHex('212121'),
+                  color: PdfColor.fromHex('DEDEDE'),
                 ),
                 child: pw.Row(
                   children: List.generate(
@@ -3586,6 +3605,9 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                           horizontal: 12.pdfWidth(_size),
                           vertical: 5.pdfHeight(_size),
                         ),
+                        alignment: index + 1 == __headerColumns.length
+                            ? pw.Alignment.centerRight
+                            : pw.Alignment.centerLeft,
                         width: __columnWidths[index].pdfWidth(_size),
                         child: pw.Text(
                           __columnTitle,
@@ -3595,7 +3617,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                           style: pw.Theme.of(context).paragraphStyle.copyWith(
                                 fontSize: 12.pdfWidth(_size),
                                 fontWeight: pw.FontWeight.bold,
-                                color: PdfColors.white,
+                                color: PdfColors.black,
                               ),
                         ),
                       );
@@ -3623,7 +3645,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                 ),
                 decoration: pw.BoxDecoration(
                   border: pw.Border.all(
-                    color: PdfColor.fromHex('97979F'),
+                    color: PdfColor.fromHex('DEDEDE'),
                   ),
                 ),
                 child: pw.Row(
@@ -3633,7 +3655,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                       width: __columnWidths[__columnWidths.length - 2]
                           .pdfWidth(_size),
                       child: pw.Text(
-                        'Total Sales : ',
+                        'Total Due : ',
                         textAlign: pw.TextAlign.start,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
                               fontSize: 12.pdfWidth(_size),
@@ -3671,10 +3693,13 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
     int index, {
     required List<dclm.TransactionInvoice> dueCollectionList,
   }) {
-    final List<double> __innerColumnWidths = [85, 125, 105, 85, 90, 105];
-    final List<double> __innerBottomColumnWidths = [95, 145, 190, 195];
-    print(__innerBottomColumnWidths.fold<num>(
-        0, (previousValue, element) => previousValue + element));
+    final List<double> __innerColumnWidths = [85, 120, 110, 90, 90, 110];
+    final List<double> __innerBottomColumnWidths = [
+      85,
+      125,
+      200,
+      200,
+    ];
     final List<String> __rowData = [
       dueCollectionList[index].invoice ?? 'N/A',
       dueCollectionList[index].party?.name ?? 'N/A',
@@ -3684,7 +3709,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
       "\$${dueCollectionList[index].dueAmount?.addCommaSeparator ?? '0'}",
     ];
 
-    final PdfColor _borderColor = PdfColor.fromHex('97979F');
+    final PdfColor _borderColor = PdfColor.fromHex('DEDEDE');
 
     return pw.LayoutBuilder(
       builder: (context, constraints) {
@@ -3706,6 +3731,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
               // Invoice Date
               pw.Container(
                 width: 95.pdfWidth(_size),
+                padding: __cellPadding,
                 alignment: pw.Alignment.center,
                 child: pw.Text(
                   (dueCollectionList[index].saleDate == null &&
@@ -3727,236 +3753,191 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
               pw.Container(
                 width: (__innerColumnWidths.fold<double>(0, (p, n) => p + n))
                     .pdfWidth(_size),
-                child: pw.Table(
+                child: pw.Column(
                   children: [
                     // Top Row
-                    pw.TableRow(
+                    pw.DecoratedBox(
                       decoration: pw.BoxDecoration(
-                        border: pw.Border.all(
-                          color: _borderColor,
+                        border: pw.Border.symmetric(
+                          vertical: pw.BorderSide(color: _borderColor),
                         ),
                       ),
-                      children: List.generate(
-                        __rowData.length,
-                        (index) {
-                          final __cellInfo = __rowData[index];
-                          final __columnWidth = __innerColumnWidths[index];
-                          return pw.Container(
-                            padding: __cellPadding,
-                            width: __columnWidth,
-                            alignment: pw.Alignment.centerLeft,
-                            child: pw.Text(
-                              __cellInfo,
-                              textAlign: pw.TextAlign.start,
-                              style:
-                                  pw.Theme.of(context).paragraphStyle.copyWith(
-                                        fontSize: 12.pdfWidth(_size),
-                                      ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-
-                    // Header Row
-                    pw.TableRow(
-                      decoration: pw.BoxDecoration(
-                        color: PdfColor.fromHex('E9E9E9'),
-                        border: pw.Border.all(
-                          color: _borderColor,
-                        ),
-                      ),
-                      children: [
-                        "S.L",
-                        "Date",
-                        "Payment Slip",
-                        "Amount",
-                      ]
-                          .asMap()
-                          .entries
-                          .map(
-                            (entry) => pw.Container(
-                              width: __innerBottomColumnWidths[entry.key],
+                      child: pw.Row(
+                        children: List.generate(
+                          __rowData.length,
+                          (index) {
+                            final __cellInfo = __rowData[index];
+                            final __columnWidth = __innerColumnWidths[index];
+                            return pw.Container(
                               padding: __cellPadding,
+                              width: __columnWidth.pdfWidth(_size),
                               alignment: pw.Alignment.centerLeft,
                               child: pw.Text(
-                                entry.value,
+                                __cellInfo,
                                 textAlign: pw.TextAlign.start,
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
                                       fontSize: 12.pdfWidth(_size),
-                                      fontWeight: pw.FontWeight.bold,
                                     ),
                               ),
-                            ),
-                          )
-                          .toList(),
+                            );
+                          },
+                        ),
+                      ),
                     ),
 
-                    // Invoice Items
-                    // ...List.generate(
-                    //   dueCollectionList[index].dueCollects?.length ?? 0,
-                    //   (columnIndex) {
-                    //     final __collectInfo = [
-                    //       dueCollectionList[index].dueCollects,
-                    //       dueCollectionList[index].duePayments,
-                    //     ][columnIndex];
-                    //     return pw.TableRow(
-                    //       decoration: pw.BoxDecoration(
-                    //         border: pw.Border.all(
-                    //           color: _borderColor,
-                    //         ),
-                    //       ),
-                    //       children: [
-                    //         // SL No.
-                    //         pw.Container(
-                    //           padding: __cellPadding,
-                    //           width: (__innerColumnWidths[columnIndex] - 20)
-                    //               .pdfWidth(_size),
-                    //           child: pw.Text(
-                    //             (columnIndex + 1).toString(),
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                 ),
-                    //           ),
-                    //         ),
+                    // Collection Data
+                    pw.Table(
+                      children: [
+                        // Header Row
+                        pw.TableRow(
+                          decoration: pw.BoxDecoration(
+                            color: PdfColor.fromHex('E9E9E9'),
+                            border: pw.Border.all(
+                              color: _borderColor,
+                            ),
+                          ),
+                          children: [
+                            "S.L",
+                            "Date",
+                            "Payment Slip",
+                            "Amount",
+                          ]
+                              .asMap()
+                              .entries
+                              .map(
+                                (entry) => pw.Container(
+                                  width: __innerBottomColumnWidths[entry.key],
+                                  padding: __cellPadding,
+                                  alignment: pw.Alignment.centerLeft,
+                                  child: pw.Text(
+                                    entry.value,
+                                    textAlign: pw.TextAlign.start,
+                                    style: pw.Theme.of(context)
+                                        .paragraphStyle
+                                        .copyWith(
+                                          fontSize: 12.pdfWidth(_size),
+                                          fontWeight: pw.FontWeight.bold,
+                                        ),
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                        ),
 
-                    //         // Collect Date
-                    //         pw.Container(
-                    //           padding: __cellPadding,
-                    //           width: (__innerColumnWidths[columnIndex] - 20)
-                    //               .pdfWidth(_size),
-                    //           child: pw.Text(
-                    //             // DateFormat().format(__collectInfo),
-                    //             "12 Jan 2023",
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                 ),
-                    //           ),
-                    //         ),
+                        // Collections
+                        ...[
+                          ...?dueCollectionList[index].dueCollects,
+                          ...?dueCollectionList[index].duePayments
+                        ].asMap().entries.map(
+                              (collection) => pw.TableRow(
+                                decoration: pw.BoxDecoration(
+                                  border: pw.Border.all(color: _borderColor),
+                                ),
+                                children: [
+                                  // SL No.
+                                  pw.Text(
+                                    (collection.key + 1).toString(),
+                                    style: pw.Theme.of(context)
+                                        .paragraphStyle
+                                        .copyWith(
+                                          fontSize: 12.pdfWidth(_size),
+                                        ),
+                                  ),
 
-                    //         // Product Quantity
-                    //         pw.Container(
-                    //           padding: __cellPadding,
-                    //           width: (__innerColumnWidths[columnIndex] - 20)
-                    //               .pdfWidth(_size),
-                    //           child: pw.Text(
-                    //             // __collectInfo?.quantity.toString() ?? '0',
-                    //             "20",
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                 ),
-                    //           ),
-                    //         ),
+                                  // Collection Date
+                                  pw.Text(
+                                    collection.value.collectDate == null
+                                        ? "N/A"
+                                        : DateFormat("dd MMM yyyy").format(
+                                            collection.value.collectDate!),
+                                    style: pw.Theme.of(context)
+                                        .paragraphStyle
+                                        .copyWith(
+                                          fontSize: 12.pdfWidth(_size),
+                                        ),
+                                  ),
 
-                    //         // Product Price
-                    //         pw.Container(
-                    //           padding: __cellPadding,
-                    //           width: (__innerColumnWidths[columnIndex] - 20)
-                    //               .pdfWidth(_size),
-                    //           child: pw.Text(
-                    //             // __collectInfo?.salePrice?.addCommaSeparator ??
-                    //             //     '0',
+                                  // Payment Slip
+                                  pw.Text(
+                                    collection.value.invoice ?? 'N/A',
+                                    style: pw.Theme.of(context)
+                                        .paragraphStyle
+                                        .copyWith(
+                                          fontSize: 12.pdfWidth(_size),
+                                        ),
+                                  ),
 
-                    //             "123",
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                 ),
-                    //           ),
-                    //         ),
+                                  // Payment Amounts
+                                  pw.Text(
+                                    "\$${collection.value.amount?.addCommaSeparator ?? '0'}",
+                                    style: pw.Theme.of(context)
+                                        .paragraphStyle
+                                        .copyWith(
+                                          fontSize: 12.pdfWidth(_size),
+                                        ),
+                                  ),
+                                ]
+                                    .map(
+                                      (rowWidget) => pw.Padding(
+                                        padding: __cellPadding,
+                                        child: rowWidget,
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ),
+                      ],
+                    ),
 
-                    //         // Unit
-                    //         pw.Container(
-                    //           padding: __cellPadding,
-                    //           width: (__innerColumnWidths[columnIndex] - 20)
-                    //               .pdfWidth(_size),
-                    //           child: pw.Text(
-                    //             //TODO:[Unit Not available on sale data from api]
-                    //             'N/A',
-                    //             // __itemInfo.,
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                 ),
-                    //           ),
-                    //         ),
-
-                    //         // Amount
-                    //         pw.Container(
-                    //           padding: __cellPadding,
-                    //           width: (__innerColumnWidths[columnIndex] - 20)
-                    //               .pdfWidth(_size),
-                    //           child: pw.Text(
-                    //             // __collectInfo?.totalPrice?.addCommaSeparator ??
-                    //             //     '0',
-                    //             "",
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                 ),
-                    //           ),
-                    //         )
-                    //       ],
-                    //     );
-                    //   },
-                    // ),
-
-                    // Bottom Row
-                    // pw.TableRow(
-                    //   decoration: pw.BoxDecoration(
-                    //     border: pw.Border.all(
-                    //       color: _borderColor,
-                    //     ),
-                    //   ),
-                    //   children: <String>[
-                    //     "Total",
-                    //     "",
-                    //     dueCollectionList[index]
-                    //             .dueCollects
-                    //             ?.fold<int>(
-                    //               0,
-                    //               (previousValue, element) =>
-                    //                   previousValue + (element.quantity ?? 0),
-                    //             )
-                    //             .toString() ??
-                    //         '0',
-                    //     "",
-                    //     "",
-                    //     dueCollectionList[index]
-                    //             .saleDetails
-                    //             ?.fold<num>(
-                    //                 0, (p, n) => p + (n.totalPrice ?? 0))
-                    //             .addCommaSeparator ??
-                    //         '0'
-                    //   ]
-                    //       .map(
-                    //         (titles) => pw.Padding(
-                    //           padding: __cellPadding,
-                    //           child: pw.Text(
-                    //             titles,
-                    //             textAlign: pw.TextAlign.start,
-                    //             style: pw.Theme.of(context)
-                    //                 .paragraphStyle
-                    //                 .copyWith(
-                    //                   fontSize: 12.pdfWidth(_size),
-                    //                   fontWeight: pw.FontWeight.bold,
-                    //                 ),
-                    //           ),
-                    //         ),
-                    //       )
-                    //       .toList(),
-                    // ),
+                    // Top Row
+                    pw.DecoratedBox(
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.symmetric(
+                          vertical: pw.BorderSide(color: _borderColor),
+                        ),
+                      ),
+                      child: pw.Row(
+                        mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                        children: [
+                          "Total Amount",
+                          "",
+                          "",
+                          "\$${<dclm.DueCollection>[
+                            ...?dueCollectionList[index].dueCollects,
+                            ...?dueCollectionList[index].duePayments
+                          ].fold<num>(0, (pV, eV) => pV + (eV.amount ?? 0))}"
+                        ]
+                            .asMap()
+                            .entries
+                            .map(
+                              (rowWidgets) => pw.Container(
+                                padding: __cellPadding,
+                                width: switch (rowWidgets.key) {
+                                  0 => __innerBottomColumnWidths[0] +
+                                      __innerBottomColumnWidths[1] +
+                                      __innerBottomColumnWidths[2],
+                                  3 =>
+                                    __innerBottomColumnWidths[rowWidgets.key],
+                                  _ => 0,
+                                }
+                                    .pdfWidth(_size),
+                                child: pw.Text(
+                                  rowWidgets.value,
+                                  textAlign: pw.TextAlign.start,
+                                  style: pw.Theme.of(context)
+                                      .paragraphStyle
+                                      .copyWith(
+                                        fontSize: 12.pdfWidth(_size),
+                                        fontWeight: pw.FontWeight.bold,
+                                      ),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -3964,7 +3945,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
               // Invoice Total Amount
               pw.Container(
                 alignment: pw.Alignment.centerRight,
-                width: 95.pdfWidth(_size),
+                width: 90.pdfWidth(_size),
                 padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
                   "\$${dueCollectionList[index].payableDueAmount?.addCommaSeparator ?? '0'}",
