@@ -70,10 +70,13 @@ class TransactionInvoice {
   int? partyId;
   String? invoice;
   num? grandTotal;
+  num? paidAmount;
   num? dueAmount;
   num? payableDueAmount;
+  DateTime? saleDate;
   Party? party;
   List<DueCollection>? dueCollects;
+  DateTime? purchaseDate;
   List<DueCollection>? duePayments;
 
   TransactionInvoice({
@@ -82,10 +85,13 @@ class TransactionInvoice {
     this.partyId,
     this.invoice,
     this.grandTotal,
+    this.paidAmount,
     this.dueAmount,
     this.payableDueAmount,
+    this.saleDate,
     this.party,
     this.dueCollects,
+    this.purchaseDate,
     this.duePayments,
   });
 
@@ -101,13 +107,20 @@ class TransactionInvoice {
         partyId: json["party_id"],
         invoice: json["invoice"],
         grandTotal: json["grand_total"]?.toDouble(),
+        paidAmount: json["paid_amount"]?.toDouble(),
         dueAmount: json["due_amount"]?.toDouble(),
         payableDueAmount: json["payable_due_amount"]?.toDouble(),
+        saleDate: json["sale_date"] == null
+            ? null
+            : DateTime.parse(json["sale_date"]),
         party: json["party"] == null ? null : Party.fromJson(json["party"]),
         dueCollects: json["due_collects"] == null
             ? []
             : List<DueCollection>.from(
                 json["due_collects"]!.map((x) => DueCollection.fromJson(x))),
+        purchaseDate: json["purchase_date"] == null
+            ? null
+            : DateTime.parse(json["purchase_date"]),
         duePayments: json["due_payments"] == null
             ? []
             : List<DueCollection>.from(
@@ -120,12 +133,15 @@ class TransactionInvoice {
         "party_id": partyId,
         "invoice": invoice,
         "grand_total": grandTotal,
+        "paid_amount": paidAmount,
         "due_amount": dueAmount,
         "payable_due_amount": payableDueAmount,
+        "sale_date": saleDate?.toIso8601String(),
         "party": party?.toJson(),
         "due_collects": dueCollects == null
             ? []
             : List<dynamic>.from(dueCollects!.map((x) => x.toJson())),
+        "purchase_date": purchaseDate?.toIso8601String(),
         "due_payments": duePayments == null
             ? []
             : List<dynamic>.from(duePayments!.map((x) => x.toJson())),
@@ -220,7 +236,7 @@ class DueCollection {
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "deleted_at": deletedAt?.toIso8601String(),
+        "deleted_at": deletedAt,
         "purchase_id": purchaseId,
       };
 }
@@ -229,6 +245,7 @@ class Party {
   int? id;
   String? name;
   String? email;
+  String? phone;
   String? address;
   num? balance;
   BalanceInfo? balanceInfo;
@@ -237,6 +254,7 @@ class Party {
     this.id,
     this.name,
     this.email,
+    this.phone,
     this.address,
     this.balance,
     this.balanceInfo,
@@ -250,6 +268,7 @@ class Party {
         id: json["id"],
         name: json["name"],
         email: json["email"],
+        phone: json["phone"],
         address: json["address"],
         balance: json["balance"],
         balanceInfo: json["balance_info"] == null
@@ -261,6 +280,7 @@ class Party {
         "id": id,
         "name": name,
         "email": email,
+        "phone": phone,
         "address": address,
         "balance": balance,
         "balance_info": balanceInfo?.toJson(),

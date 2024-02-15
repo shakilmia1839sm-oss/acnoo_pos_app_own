@@ -54,7 +54,7 @@ class DueCollectionReportView extends StatelessWidget {
                   ),
                   RSizedBox.horizontal(16),
                   InkWell(
-                    // onTap: controller.getPdfSalesReport,
+                    onTap: controller.getPdfDueCollectionReport,
                     child: Container(
                       height: 30.h,
                       width: 30.h,
@@ -182,7 +182,8 @@ class DueCollectionReportView extends StatelessWidget {
                           customerName: _collectionData.party?.name,
                           transactionID: _collectionData.invoice,
                           totalAmount: _collectionData.dueAmount,
-                          dateTime: DateTime.now(),
+                          dateTime: _collectionData.saleDate ??
+                              _collectionData.purchaseDate,
                           paidAmount: (_collectionData.dueAmount ?? 0) -
                               (_collectionData.payableDueAmount ?? 0),
                           dueAmount: _collectionData.payableDueAmount,
