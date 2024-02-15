@@ -51,6 +51,12 @@ class ReportsController extends GetxController {
       "hasFeature": true,
     },
     {
+      "title": 'Daily Collection',
+      "icon": "assets/images/report_icons/daily_collection.svg",
+      "navigation": "/daily-collection-report",
+      "hasFeature": true,
+    },
+    {
       "title": 'Cashflow',
       "icon": "assets/images/report_icons/cashflow.svg",
       "navigation": "/cashflow-report",
