@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../data/business/due_list/due_collection_list_model.dart';
+import '../../../../../data/business/due_list/due_collection_list_model.dart'
+    as dclm;
 import '../../../../../data/business/due_list/due_list_repo.dart';
 
 class DueCollectionReportController extends GetxController {
@@ -26,11 +27,11 @@ class DueCollectionReportController extends GetxController {
   //------------Sales List Filter Properties------------//
 
   RxBool isLoading = false.obs;
-  List<DueCollection> dueCollectionList = [];
+  List<dclm.TransactionInvoice> dueCollectionList = [];
   num salesDue = 0;
   num purchaseDue = 0;
   Future<void> getDueCollectionList() async {
-    DueCollectionReportModel? _data;
+    dclm.DueCollectionReportModel? _data;
     purchaseDue = 0;
     salesDue = 0;
     try {
@@ -45,16 +46,16 @@ class DueCollectionReportController extends GetxController {
       );
 
       if (result != null) {
-        _data = result['data'] as DueCollectionReportModel;
+        _data = result['data'] as dclm.DueCollectionReportModel;
 
         // _isLastPage =
         // _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
         // var _dueList = _makeDueList(_data.data?.dueList ?? []);
 
-        // purchaseDue = _data.data?.purchaseDue ?? 0;
-        // salesDue = _data.data?.saleDue ?? 0;
+        purchaseDue = _data.data?.totalDuePayment ?? 0;
+        salesDue = _data.data?.totalDueCollect ?? 0;
         isLoading(false);
-        dueCollectionList = _data.dueCollections ?? [];
+        dueCollectionList = _data.data?.data ?? [];
 
         update();
       }

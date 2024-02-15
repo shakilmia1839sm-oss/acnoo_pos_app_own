@@ -3,12 +3,12 @@ import 'dart:convert';
 class DueCollectionReportModel {
   bool? success;
   Message? message;
-  List<DueCollection>? dueCollections;
+  Data? data;
 
   DueCollectionReportModel({
     this.success,
     this.message,
-    this.dueCollections,
+    this.data,
   });
 
   factory DueCollectionReportModel.fromRawJson(String str) =>
@@ -21,18 +21,114 @@ class DueCollectionReportModel {
         success: json["success"],
         message:
             json["message"] == null ? null : Message.fromJson(json["message"]),
-        dueCollections: json["data"] == null
-            ? []
-            : List<DueCollection>.from(
-                json["data"]!.map((x) => DueCollection.fromJson(x))),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "message": message?.toJson(),
-        "data": dueCollections == null
+        "data": data?.toJson(),
+      };
+}
+
+class Data {
+  List<TransactionInvoice>? data;
+  num? totalDuePayment;
+  num? totalDueCollect;
+
+  Data({
+    this.data,
+    this.totalDuePayment,
+    this.totalDueCollect,
+  });
+
+  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+        data: json["data"] == null
             ? []
-            : List<dynamic>.from(dueCollections!.map((x) => x.toJson())),
+            : List<TransactionInvoice>.from(
+                json["data"]!.map((x) => TransactionInvoice.fromJson(x))),
+        totalDuePayment: json["total_due_payment"],
+        totalDueCollect: json["total_due_collect"]?.toDouble(),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "total_due_payment": totalDuePayment,
+        "total_due_collect": totalDueCollect,
+      };
+}
+
+class TransactionInvoice {
+  int? id;
+  int? businessId;
+  int? partyId;
+  String? invoice;
+  num? grandTotal;
+  num? dueAmount;
+  num? payableDueAmount;
+  Party? party;
+  List<DueCollection>? dueCollects;
+  List<DueCollection>? duePayments;
+
+  TransactionInvoice({
+    this.id,
+    this.businessId,
+    this.partyId,
+    this.invoice,
+    this.grandTotal,
+    this.dueAmount,
+    this.payableDueAmount,
+    this.party,
+    this.dueCollects,
+    this.duePayments,
+  });
+
+  factory TransactionInvoice.fromRawJson(String str) =>
+      TransactionInvoice.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory TransactionInvoice.fromJson(Map<String, dynamic> json) =>
+      TransactionInvoice(
+        id: json["id"],
+        businessId: json["business_id"],
+        partyId: json["party_id"],
+        invoice: json["invoice"],
+        grandTotal: json["grand_total"]?.toDouble(),
+        dueAmount: json["due_amount"]?.toDouble(),
+        payableDueAmount: json["payable_due_amount"]?.toDouble(),
+        party: json["party"] == null ? null : Party.fromJson(json["party"]),
+        dueCollects: json["due_collects"] == null
+            ? []
+            : List<DueCollection>.from(
+                json["due_collects"]!.map((x) => DueCollection.fromJson(x))),
+        duePayments: json["due_payments"] == null
+            ? []
+            : List<DueCollection>.from(
+                json["due_payments"]!.map((x) => DueCollection.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "party_id": partyId,
+        "invoice": invoice,
+        "grand_total": grandTotal,
+        "due_amount": dueAmount,
+        "payable_due_amount": payableDueAmount,
+        "party": party?.toJson(),
+        "due_collects": dueCollects == null
+            ? []
+            : List<dynamic>.from(dueCollects!.map((x) => x.toJson())),
+        "due_payments": duePayments == null
+            ? []
+            : List<dynamic>.from(duePayments!.map((x) => x.toJson())),
       };
 }
 
@@ -53,9 +149,7 @@ class DueCollection {
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
-  Purchase? sale;
   int? purchaseId;
-  Purchase? purchase;
 
   DueCollection({
     this.id,
@@ -74,9 +168,7 @@ class DueCollection {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
-    this.sale,
     this.purchaseId,
-    this.purchase,
   });
 
   factory DueCollection.fromRawJson(String str) =>
@@ -90,8 +182,8 @@ class DueCollection {
         userId: json["user_id"],
         invoice: json["invoice"],
         paymentTypeId: json["payment_type_id"],
-        amount: json["amount"],
-        remainingDueAmount: json["remaining_due_amount"],
+        amount: json["amount"]?.toDouble(),
+        remainingDueAmount: json["remaining_due_amount"]?.toDouble(),
         collectDate: json["collect_date"] == null
             ? null
             : DateTime.parse(json["collect_date"]),
@@ -109,11 +201,7 @@ class DueCollection {
         deletedAt: json["deleted_at"] == null
             ? null
             : DateTime.parse(json["deleted_at"]),
-        sale: json["sale"] == null ? null : Purchase.fromJson(json["sale"]),
         purchaseId: json["purchase_id"],
-        purchase: json["purchase"] == null
-            ? null
-            : Purchase.fromJson(json["purchase"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -133,72 +221,25 @@ class DueCollection {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt?.toIso8601String(),
-        "sale": sale?.toJson(),
         "purchase_id": purchaseId,
-        "purchase": purchase?.toJson(),
-      };
-}
-
-class Purchase {
-  int? id;
-  int? businessId;
-  int? partyId;
-  int? userId;
-  String? invoice;
-  num? grandTotal;
-  num? dueAmount;
-  num? payableDueAmount;
-  Party? party;
-
-  Purchase({
-    this.id,
-    this.businessId,
-    this.partyId,
-    this.userId,
-    this.invoice,
-    this.grandTotal,
-    this.dueAmount,
-    this.payableDueAmount,
-    this.party,
-  });
-
-  factory Purchase.fromRawJson(String str) =>
-      Purchase.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory Purchase.fromJson(Map<String, dynamic> json) => Purchase(
-        id: json["id"],
-        businessId: json["business_id"],
-        partyId: json["party_id"],
-        userId: json["user_id"],
-        invoice: json["invoice"],
-        grandTotal: json["grand_total"],
-        dueAmount: json["due_amount"],
-        payableDueAmount: json["payable_due_amount"],
-        party: json["party"] == null ? null : Party.fromJson(json["party"]),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "business_id": businessId,
-        "party_id": partyId,
-        "user_id": userId,
-        "invoice": invoice,
-        "grand_total": grandTotal,
-        "due_amount": dueAmount,
-        "payable_due_amount": payableDueAmount,
-        "party": party?.toJson(),
       };
 }
 
 class Party {
   int? id;
   String? name;
+  String? email;
+  String? address;
+  num? balance;
+  BalanceInfo? balanceInfo;
 
   Party({
     this.id,
     this.name,
+    this.email,
+    this.address,
+    this.balance,
+    this.balanceInfo,
   });
 
   factory Party.fromRawJson(String str) => Party.fromJson(json.decode(str));
@@ -208,11 +249,46 @@ class Party {
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
         name: json["name"],
+        email: json["email"],
+        address: json["address"],
+        balance: json["balance"],
+        balanceInfo: json["balance_info"] == null
+            ? null
+            : BalanceInfo.fromJson(json["balance_info"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
+        "email": email,
+        "address": address,
+        "balance": balance,
+        "balance_info": balanceInfo?.toJson(),
+      };
+}
+
+class BalanceInfo {
+  String? openingBalance;
+  String? openingBalanceType;
+
+  BalanceInfo({
+    this.openingBalance,
+    this.openingBalanceType,
+  });
+
+  factory BalanceInfo.fromRawJson(String str) =>
+      BalanceInfo.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
+        openingBalance: json["opening_balance"],
+        openingBalanceType: json["opening_balance_type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "opening_balance": openingBalance,
+        "opening_balance_type": openingBalanceType,
       };
 }
 

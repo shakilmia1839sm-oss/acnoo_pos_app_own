@@ -175,20 +175,18 @@ class DueCollectionReportView extends StatelessWidget {
                   : ListView.builder(
                       itemCount: controller.dueCollectionList.length,
                       itemBuilder: (context, index) {
-                        final _dueCollection =
+                        final _collectionData =
                             controller.dueCollectionList[index];
+
                         return TransactionInfoWidget(
-                          customerName: _dueCollection.sale?.party?.name ??
-                              _dueCollection.purchase?.party?.name,
-                          transactionID: _dueCollection.invoice,
-                          dateTime: _dueCollection.collectDate,
-                          totalAmount: _dueCollection.sale?.dueAmount ??
-                              _dueCollection.purchase?.dueAmount,
-                          paidAmount: _dueCollection.amount,
-                          dueAmount: _dueCollection.sale?.payableDueAmount ??
-                              _dueCollection.purchase?.payableDueAmount,
+                          customerName: _collectionData.party?.name,
+                          transactionID: _collectionData.invoice,
+                          totalAmount: _collectionData.dueAmount,
+                          dateTime: DateTime.now(),
+                          paidAmount: (_collectionData.dueAmount ?? 0) -
+                              (_collectionData.payableDueAmount ?? 0),
+                          dueAmount: _collectionData.payableDueAmount,
                           status: 'Collection',
-                          showOptions: false,
                         );
                       },
                     ),
