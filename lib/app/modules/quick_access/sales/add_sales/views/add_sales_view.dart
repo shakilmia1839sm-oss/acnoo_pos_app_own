@@ -36,72 +36,66 @@ class AddSalesView extends StatelessWidget {
           appBar: AppBar(
             title: Text(controller.isEditMode ? 'Edit Sales' : 'Add Sales'),
             actions: [
-              Visibility(
-                visible: !controller.isLoading.value,
-                child: Padding(
-                  padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                  child: Row(
-                    children: [
-                      AspectRatio(
-                        aspectRatio: 127 / 32,
-                        child: AcnooCustomToggle(
-                          values: ['Credit', 'Cash'],
-                          selectedValue: controller.selectedSalesMode.value,
-                          onValueChanged: controller.handleSalesMode,
-                        ),
+              Padding(
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                child: Row(
+                  children: [
+                    AspectRatio(
+                      aspectRatio: 127 / 32,
+                      child: AcnooCustomToggle(
+                        values: ['Credit', 'Cash'],
+                        selectedValue: controller.selectedSalesMode.value,
+                        onValueChanged: controller.handleSalesMode,
                       ),
-                      const Gap(16),
-                      InkResponse(
-                        onTap: () => controller.scaffoldKey.currentState
-                            ?.openEndDrawer(),
-                        child: Icon(IconlyLight.setting, size: 24),
-                      )
-                    ],
-                  ),
+                    ),
+                    const Gap(16),
+                    InkResponse(
+                      onTap: () => controller.scaffoldKey.currentState
+                          ?.openEndDrawer(),
+                      child: Icon(IconlyLight.setting, size: 24),
+                    )
+                  ],
                 ),
               )
             ],
           ),
 
           //Action Buttons
-          bottomNavigationBar: Visibility(
-            visible: !controller.isLoading.value,
-            child: Container(
-              color: AcnooAppColors.kWhite,
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () => Get.back(),
-                      style: AcnooButtonStyle.kTertiaryButton,
-                      child: Text('Cancel'),
-                    ),
+          bottomNavigationBar: Container(
+            color: AcnooAppColors.kWhite,
+            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Get.back(),
+                    style: AcnooButtonStyle.kTertiaryButton,
+                    child: Text('Cancel'),
                   ),
-                  RSizedBox(width: 20),
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () {
-                        if (controller.formKey.currentState!.validate()) {
-                          controller.isEditMode
-                              ? controller.handleEditingSales(
-                                  loadingWidget: Center(
-                                    child: AcnooLoadingWidget(),
-                                  ),
-                                )
-                              : controller.handleAddingSales(
-                                  loadingWidget: Center(
-                                    child: AcnooLoadingWidget(),
-                                  ),
-                                );
-                        }
-                      },
-                      style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Save'),
-                    ),
+                ),
+                RSizedBox(width: 20),
+                Expanded(
+                  child: TextButton(
+                    onPressed: () {
+                      if (controller.formKey.currentState!.validate()) {
+                        controller.isEditMode
+                            ? controller.handleEditingSales(
+                                loadingWidget: Center(
+                                  child: AcnooLoadingWidget(),
+                                ),
+                              )
+                            : controller.handleAddingSales(
+                                loadingWidget: Center(
+                                  child: AcnooLoadingWidget(),
+                                ),
+                              );
+                      }
+                    },
+                    style: AcnooButtonStyle.kPrimaryTextButton,
+                    child: Text('Save'),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
 
@@ -117,9 +111,7 @@ class AddSalesView extends StatelessWidget {
           },
 
           body: AcnooScaffoldContainer(
-            child: controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
-                : SingleChildScrollView(
+            child:SingleChildScrollView(
                     padding: REdgeInsets.only(bottom: 24),
                     child: Form(
                       key: controller.formKey,
