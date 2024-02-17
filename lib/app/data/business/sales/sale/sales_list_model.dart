@@ -16,12 +16,14 @@ class SalesListModel {
 
   String toRawJson() => json.encode(toJson());
 
-  factory SalesListModel.fromJson(Map<String, dynamic> json) => SalesListModel(
-        success: json["success"],
-        message:
-            json["message"] == null ? null : Message.fromJson(json["message"]),
-        data: json["data"] == null ? null : Data.fromJson(json["data"]),
-      );
+  factory SalesListModel.fromJson(Map<String, dynamic> json) {
+    return SalesListModel(
+      success: json["success"],
+      message:
+          json["message"] == null ? null : Message.fromJson(json["message"]),
+      data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "success": success,
@@ -184,7 +186,7 @@ class SaleData {
   num? paidAllAmount;
   Party? party;
   PaymentType? paymentType;
-  String? installmentType;
+  InstallmentType? installmentType;
   List<DueCollect>? dueCollects;
   List<DueInstallment>? dueInstallments;
   List<SaleDetail>? saleDetails;
@@ -302,7 +304,9 @@ class SaleData {
         paymentType: json["payment_type"] == null
             ? null
             : PaymentType.fromJson(json["payment_type"]),
-        installmentType: json["installment_type"],
+        installmentType: json["installment_type"] == null
+            ? null
+            : InstallmentType.fromJson(json["installment_type"]),
         dueCollects: json["due_collects"] == null
             ? []
             : List<DueCollect>.from(
@@ -372,6 +376,32 @@ class SaleData {
         "sale_details": saleDetails == null
             ? []
             : List<dynamic>.from(saleDetails!.map((x) => x.toJson())),
+      };
+}
+
+class InstallmentType {
+  int? id;
+  String? name;
+
+  InstallmentType({
+    this.id,
+    this.name,
+  });
+
+  factory InstallmentType.fromRawJson(String str) =>
+      InstallmentType.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory InstallmentType.fromJson(Map<String, dynamic> json) =>
+      InstallmentType(
+        id: json["id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
       };
 }
 
@@ -507,8 +537,8 @@ class DueInstallment {
   DateTime? collectDate;
   DateTime? receivedDate;
   int? dayId;
-  int? collectStatus;
-  int? passStatus;
+  String? collectStatus;
+  String? passStatus;
   String? causeOfPass;
   String? note;
   String? image;
