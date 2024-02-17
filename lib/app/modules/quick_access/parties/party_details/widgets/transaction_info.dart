@@ -7,7 +7,7 @@ import '../../../../../widgets/constants.dart';
 
 class TransactionInfoWidget extends StatelessWidget {
   const TransactionInfoWidget({
-    Key? key,
+    super.key,
     this.onTap,
     required this.status,
     this.customerName,
@@ -29,7 +29,7 @@ class TransactionInfoWidget extends StatelessWidget {
     this.customAction,
     this.onPrintTap,
     this.onShareTap,
-  }) : super(key: key);
+  });
   final Function()? onTap;
   final String status;
   final String? customerName;
@@ -99,7 +99,10 @@ class TransactionInfoWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(2),
                     color: switch (status) {
                       'Paid' => AcnooAppColors.k09.withOpacity(0.1),
-                      'Unpaid' || 'Due' => AcnooAppColors.k06.withOpacity(0.1),
+                      'Unpaid' ||
+                      'Due' ||
+                      'Payment' =>
+                        AcnooAppColors.k06.withOpacity(0.1),
                       'Return' => AcnooAppColors.k07.withOpacity(0.1),
                       _ => AcnooAppColors.k09.withOpacity(0.1)
                     },
@@ -111,7 +114,7 @@ class TransactionInfoWidget extends StatelessWidget {
                       letterSpacing: 0.2,
                       color: switch (status) {
                         'Paid' => AcnooAppColors.k09,
-                        'Unpaid' || 'Due' => AcnooAppColors.k06,
+                        'Unpaid' || 'Due' || 'Payment' => AcnooAppColors.k06,
                         'Return' => AcnooAppColors.k07,
                         _ => AcnooAppColors.k09
                       },
