@@ -257,7 +257,7 @@ class SaleData {
         discountPercent: json["discount_percent"]?.toDouble(),
         discount: json["discount"],
         vatPercent: json["vat_percent"]?.toDouble(),
-        vatAmount: json["vat_amount"]?.toDouble(),
+        vatAmount: json["vat"]?.toDouble(),
         serviceCharge: json["service_charge"],
         grandTotal: json["grand_total"]?.toDouble(),
         paidAmount: json["paid_amount"]?.toDouble(),
