@@ -69,7 +69,10 @@ class DueCollectionReportController extends GetxController {
     update();
   }
 
-  void getPdfDueCollectionReport({bool generateDetails = true}) async {
+  void getPdfDueCollectionReport({
+    bool generateDetails = true,
+    required List<dclm.TransactionInvoice> reportList,
+  }) async {
     // List<List<String>> salesReport = [
     //   ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
     // ];
@@ -89,7 +92,7 @@ class DueCollectionReportController extends GetxController {
     //   ]);
     // }
     var data = await generateDueCollectionReportPdf(
-        dueCollectionList: dueCollectionList,
+        dueCollectionList: reportList,
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
     await Share.shareXFiles([XFile(data)], text: 'Due Collection Report');

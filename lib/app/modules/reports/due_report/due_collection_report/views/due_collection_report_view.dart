@@ -54,7 +54,9 @@ class DueCollectionReportView extends StatelessWidget {
                   ),
                   RSizedBox.horizontal(16),
                   InkWell(
-                    onTap: controller.getPdfDueCollectionReport,
+                    onTap: () => controller.getPdfDueCollectionReport(
+                      reportList: controller.dueCollectionList,
+                    ),
                     child: Container(
                       height: 30.h,
                       width: 30.h,
@@ -187,7 +189,14 @@ class DueCollectionReportView extends StatelessWidget {
                           paidAmount: (_collectionData.dueAmount ?? 0) -
                               (_collectionData.payableDueAmount ?? 0),
                           dueAmount: _collectionData.payableDueAmount,
-                          status: 'Collection',
+                          status: _collectionData.purchaseDate == null
+                              ? 'Collection'
+                              : 'Payment',
+                          showOptions: false,
+                          onShareTap: () =>
+                              controller.getPdfDueCollectionReport(
+                            reportList: [_collectionData],
+                          ),
                         );
                       },
                     ),
