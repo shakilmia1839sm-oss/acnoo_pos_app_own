@@ -52,7 +52,7 @@ class ProductCategory {
   int status;
   DateTime createdAt;
   DateTime updatedAt;
-  int laravelThroughKey;
+  // int laravelThroughKey;
   // List<dynamic> products;
 
   ProductCategory({
@@ -62,7 +62,7 @@ class ProductCategory {
     required this.status,
     required this.createdAt,
     required this.updatedAt,
-    required this.laravelThroughKey,
+    // required this.laravelThroughKey,
     // required this.products,
   });
 
@@ -74,7 +74,7 @@ class ProductCategory {
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
-        laravelThroughKey: json["laravel_through_key"],
+        // laravelThroughKey: json["laravel_through_key"],
         // products: List<dynamic>.from(json["products"].map((x) => x)),
       );
 
@@ -85,7 +85,7 @@ class ProductCategory {
         "status": status,
         "created_at": createdAt.toIso8601String(),
         "updated_at": updatedAt.toIso8601String(),
-        "laravel_through_key": laravelThroughKey,
+        // "laravel_through_key": laravelThroughKey,
         // "products": List<dynamic>.from(products.map((x) => x)),
       };
 }
