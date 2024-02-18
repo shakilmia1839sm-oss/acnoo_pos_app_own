@@ -8,7 +8,7 @@ import '../../../../../../../widgets/common_widgets.dart';
 
 class AddNewProductSizeController extends GetxController {
   final productSizeRepo = ProductSizesRepoSingleton.instance;
-  late RxList<ProductSize> colorList = RxList<ProductSize>();
+  late RxList<ProductSize?> sizeList = RxList<ProductSize?>();
   bool isEditMode = false;
   ProductSize? editValue = null;
 
@@ -49,7 +49,7 @@ class AddNewProductSizeController extends GetxController {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     //Get the brand id
-    int sizeID = editValue!.id;
+    int sizeID = editValue!.id!;
 
     if (hasConnection) {
       Get.showOverlay(
@@ -84,19 +84,23 @@ class AddNewProductSizeController extends GetxController {
       return 'Color name cannot be empty';
     }
 
-    String trimmedValue = value.trim();
-    for (var color in colorList) {
-      if (color.name.toLowerCase() == trimmedValue.toLowerCase()) {
-        return 'Color name already exists';
-      }
-    }
+    String _trimmedValue = value.trim();
+    try {
+      bool _alreadyExists = sizeList.any(
+        (element) =>
+            element?.name
+                ?.toLowerCase()
+                .contains(_trimmedValue.toLowerCase()) ??
+            false,
+      );
+    } catch (e) {}
     return null;
   }
 
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    colorList(await productSizeRepo.productSizes);
+    sizeList(await productSizeRepo.productSizes);
 
     super.onInit();
   }
@@ -104,7 +108,7 @@ class AddNewProductSizeController extends GetxController {
   @override
   void onReady() {
     editValue = isEditMode ? Get.arguments['editValue'] : null;
-    sizeNameController.text = isEditMode ? editValue!.name : '';
+    sizeNameController.text = isEditMode ? editValue?.name ?? '' : '';
 
     super.onReady();
   }

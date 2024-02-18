@@ -119,8 +119,9 @@ class _CustomVariationFieldsState extends State<CustomVariationFields> {
             selectedItemBuilder: (context) => List.generate(
               controller.productSizeRepo.productSizes.length,
               (index) => DropdownMenuItem(
-                child:
-                    Text(controller.productSizeRepo.productSizes[index].name),
+                child: Text(
+                    controller.productSizeRepo.productSizes[index].name ??
+                        'N/A'),
                 value: controller.productSizeRepo.productSizes[index].id,
               ),
             )..insert(
@@ -159,8 +160,10 @@ class _CustomVariationFieldsState extends State<CustomVariationFields> {
               ...List.generate(
                 controller.productSizeRepo.productSizes.length,
                 (index) => DropdownMenuItem(
-                  child:
-                      Text(controller.productSizeRepo.productSizes[index].name),
+                  child: Text(
+                    controller.productSizeRepo.productSizes[index].name ??
+                        'N/A',
+                  ),
                   value: controller.productSizeRepo.productSizes[index].id,
                 ),
               )

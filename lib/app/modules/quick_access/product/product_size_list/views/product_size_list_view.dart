@@ -80,8 +80,9 @@ class ProductSizeListView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                controller
-                                    .productSizeRepo.productSizes[index].name,
+                                controller.productSizeRepo.productSizes[index]
+                                        .name ??
+                                    'N/A',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.spMax,
                                   color: AcnooAppColors.k02,
@@ -117,7 +118,7 @@ class ProductSizeListView extends StatelessWidget {
                                         onYes: () {
                                           controller.deleteBrand(
                                             controller.productSizeRepo
-                                                .productSizes[index].id,
+                                                .productSizes[index].id!,
                                           );
                                           Get.close(1);
                                         },

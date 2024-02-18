@@ -47,7 +47,7 @@ class _ProductSizesRepository {
         var responseData = jsonDecode(response.body);
 
         SizesModel sizesModel = SizesModel.fromJson(responseData);
-        return sizesModel.data.sizes;
+        return sizesModel.data?.sizes ?? [];
       } else {
         return [];
       }
