@@ -472,6 +472,10 @@ class AddSalesView extends StatelessWidget {
                                           controller.selectedParty(
                                             selected.item,
                                           );
+                                          controller.handleUpdatingValues(
+                                            receivedAmount: controller
+                                                .receivedAmountController.text,
+                                          );
                                           controller.update();
                                           controller.getCustomerList();
                                         },
