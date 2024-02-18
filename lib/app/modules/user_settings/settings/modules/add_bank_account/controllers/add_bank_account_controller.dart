@@ -40,6 +40,7 @@ class AddBankAccountController extends GetxController {
         accountHolderNameController.text = editBankValue?.holder ?? '';
         bankNameController.text = editBankValue?.name ?? '';
         accountNumberController.text = editBankValue?.account ?? '';
+        accountType(editBankValue?.type);
       }
     }
   }
@@ -98,7 +99,7 @@ class AddBankAccountController extends GetxController {
           accountHolderName: accountHolderNameController.text,
           bankName: bankNameController.text,
           accountNumber: accountNumberController.text,
-          type: "Bank",
+          type: accountType.value,
         );
 
         if (result != null) {
@@ -111,7 +112,7 @@ class AddBankAccountController extends GetxController {
             );
           } else {
             await bankRepo.updateBankList();
-            Get.back();
+            Get.back(result: true);
           }
         }
       },

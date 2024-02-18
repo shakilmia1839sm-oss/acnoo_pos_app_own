@@ -9,7 +9,7 @@ import '../../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_bank_account_controller.dart';
 
 class AddBankAccountView extends StatelessWidget {
-  const AddBankAccountView({Key? key}) : super(key: key);
+  const AddBankAccountView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetX<AddBankAccountController>(
@@ -73,7 +73,11 @@ class AddBankAccountView extends StatelessWidget {
                             child: Text("Mobile Banking"),
                             value: "Mobile Banking"),
                       ],
-                      onChanged: (value) => selectedAccType(value),
+                      onChanged: (value) {
+                        selectedAccType(value);
+
+                        print(controller.accountType.value);
+                      },
                     ).marginOnly(bottom: 20),
                     controller.accountType,
                   ),
