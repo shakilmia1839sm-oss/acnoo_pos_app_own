@@ -409,7 +409,8 @@ class AddPartiesController extends GetxController
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']?['message'],
+              message: result['message']?['message']?.toString() ??
+                  'Something went wrong, please try again',
             );
           } else {
             _updateDependency();
@@ -448,7 +449,8 @@ class AddPartiesController extends GetxController
             if (result['statusCode'] != 200) {
               showScaffoldToast(
                 context: Get.context!,
-                message: result['message'],
+                message: result['message']?['message']?.toString() ??
+                    'Something went wrong, please try again',
               );
             } else {
               List<Reference> allRefs = [];
