@@ -49,7 +49,7 @@ class AddUnitController extends GetxController {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     //Get the Unit id
-    int unitID = editValue!.id;
+    int unitID = editValue!.id!;
 
     if (hasConnection) {
       Get.showOverlay(
@@ -85,7 +85,7 @@ class AddUnitController extends GetxController {
 
     String trimmedValue = value.trim();
     for (var unit in unitList) {
-      if (unit.name.toLowerCase() == trimmedValue.toLowerCase()) {
+      if (unit.name?.toLowerCase() == trimmedValue.toLowerCase()) {
         return 'Unit name already exists';
       }
     }
@@ -103,7 +103,7 @@ class AddUnitController extends GetxController {
   @override
   void onReady() {
     editValue = isEditMode ? Get.arguments['editValue'] : null;
-    unitNameController.text = isEditMode ? editValue!.name : '';
+    unitNameController.text = isEditMode ? editValue?.name ?? '' : '';
 
     super.onReady();
   }

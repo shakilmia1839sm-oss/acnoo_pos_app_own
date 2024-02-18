@@ -1,63 +1,63 @@
-// To parse this JSON data, do
-//
-//     final unitsModel = unitsModelFromJson(jsonString);
-
-import 'dart:convert';
-
-UnitsModel unitsModelFromJson(String str) =>
-    UnitsModel.fromJson(json.decode(str));
-
-String unitsModelToJson(UnitsModel data) => json.encode(data.toJson());
-
 class UnitsModel {
-  Data data;
+  bool? success;
+  Message? message;
+  Data? data;
 
   UnitsModel({
-    required this.data,
+    this.success,
+    this.message,
+    this.data,
   });
 
   factory UnitsModel.fromJson(Map<String, dynamic> json) => UnitsModel(
-        data: Data.fromJson(json["data"]),
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "data": data.toJson(),
+        "success": success,
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 
 class Data {
-  List<Unit> unit;
+  List<Unit>? unit;
 
   Data({
-    required this.unit,
+    this.unit,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        unit: List<Unit>.from(json["unit"].map((x) => Unit.fromJson(x))),
+        unit: json["unit"] == null
+            ? []
+            : List<Unit>.from(json["unit"]!.map((x) => Unit.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "unit": List<dynamic>.from(unit.map((x) => x.toJson())),
+        "unit": unit == null
+            ? []
+            : List<dynamic>.from(unit!.map((x) => x.toJson())),
       };
 }
 
 class Unit {
-  int id;
-  int businessId;
-  String name;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
-  int laravelThroughKey;
+  int? id;
+  int? businessId;
+  String? name;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   Unit({
-    required this.id,
-    required this.businessId,
-    required this.name,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.laravelThroughKey,
+    this.id,
+    this.businessId,
+    this.name,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Unit.fromJson(Map<String, dynamic> json) => Unit(
@@ -65,9 +65,12 @@ class Unit {
         businessId: json["business_id"],
         name: json["name"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        laravelThroughKey: json["laravel_through_key"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -75,8 +78,27 @@ class Unit {
         "business_id": businessId,
         "name": name,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
-        "laravel_through_key": laravelThroughKey,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
+}
+
+class Message {
+  String? message;
+  String? alertType;
+
+  Message({
+    this.message,
+    this.alertType,
+  });
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
       };
 }

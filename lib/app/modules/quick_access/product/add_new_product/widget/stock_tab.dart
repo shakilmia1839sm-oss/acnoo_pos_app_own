@@ -113,7 +113,7 @@ class StockTab extends StatelessWidget {
                   ...List.generate(controller.unitRepo.units.length, (index) {
                     final unit = controller.unitRepo.units[index];
                     return DropdownMenuItem(
-                      child: Text(unit.name),
+                      child: Text(unit.name ?? 'N/A'),
                       value: unit.id,
                     );
                   })

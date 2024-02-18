@@ -76,7 +76,7 @@ class UnitListView extends StatelessWidget {
                         itemBuilder: (context, index) {
                           controller.foundUnit(
                             controller.unitsRepo.units[index].name
-                                .toLowerCase()
+                                ?.toLowerCase()
                                 .contains(
                                   controller.searchController.text
                                       .toLowerCase(),
@@ -103,7 +103,7 @@ class UnitListView extends StatelessWidget {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      unit.name,
+                                      unit.name ?? 'N/A',
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
                                         fontSize: 16.spMax,
@@ -137,7 +137,7 @@ class UnitListView extends StatelessWidget {
                                                   'Are you sure you want to remove this brand?',
                                               onCancel: () => Get.close(1),
                                               onYes: () {
-                                                controller.deleteUnit(unit.id);
+                                                controller.deleteUnit(unit.id!);
                                                 Get.close(1);
                                               },
                                             ),

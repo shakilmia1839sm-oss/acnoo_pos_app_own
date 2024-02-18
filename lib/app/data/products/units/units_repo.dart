@@ -43,7 +43,7 @@ class _UnitRepository {
         var responseData = jsonDecode(response.body);
 
         UnitsModel unitsModel = UnitsModel.fromJson(responseData);
-        return unitsModel.data.unit;
+        return unitsModel.data?.unit ?? [];
       } else {
         return [];
       }
