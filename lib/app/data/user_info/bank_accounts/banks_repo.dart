@@ -46,7 +46,7 @@ class _BanksRepository {
         print(responseData);
 
         BankListModel bankListModel = BankListModel.fromJson(responseData);
-        return bankListModel.data.banks;
+        return bankListModel.data?.banks ?? [];
       } else {
         return [];
       }

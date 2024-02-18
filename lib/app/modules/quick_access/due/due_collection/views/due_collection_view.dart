@@ -713,7 +713,8 @@ class DueCollectionView extends StatelessWidget {
                                         .toList(growable: true)
                                         .map(
                                           (mobileBank) => DropdownMenuItem(
-                                            child: Text(mobileBank.name),
+                                            child:
+                                                Text(mobileBank.name ?? 'N/A'),
                                             value: mobileBank.id,
                                           ),
                                         )
@@ -791,7 +792,8 @@ class DueCollectionView extends StatelessWidget {
                                         .toList(growable: true)
                                         .map(
                                           (mobileBank) => DropdownMenuItem(
-                                            child: Text(mobileBank.name),
+                                            child:
+                                                Text(mobileBank.name ?? 'N/A'),
                                             value: mobileBank.id,
                                           ),
                                         )

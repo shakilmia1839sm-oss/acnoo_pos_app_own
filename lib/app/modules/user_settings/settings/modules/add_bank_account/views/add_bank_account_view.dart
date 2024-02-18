@@ -25,7 +25,7 @@ class AddBankAccountView extends StatelessWidget {
               if (controller.formKey.currentState!.validate()) {
                 if (controller.isEditMode) {
                   controller.handleEditBank(
-                    bankID: controller.editBankValue!.id,
+                    bankID: controller.editBankValue!.id!,
                     statusWidget: SizedBox(),
                     loadingWidget: AcnooLoadingWidget(),
                   );

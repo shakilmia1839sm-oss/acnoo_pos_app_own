@@ -1935,7 +1935,7 @@ class AddPurchaseView extends StatelessWidget {
                                       .toList(growable: true)
                                       .map(
                                         (mobileBank) => DropdownMenuItem(
-                                          child: Text(mobileBank.name),
+                                          child: Text(mobileBank.name ?? 'N/A'),
                                           value: mobileBank.id,
                                         ),
                                       )
@@ -2012,7 +2012,7 @@ class AddPurchaseView extends StatelessWidget {
                                       .toList(growable: true)
                                       .map(
                                         (mobileBank) => DropdownMenuItem(
-                                          child: Text(mobileBank.name),
+                                          child: Text(mobileBank.name ?? 'N/A'),
                                           value: mobileBank.id,
                                         ),
                                       )

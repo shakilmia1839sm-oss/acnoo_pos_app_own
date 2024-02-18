@@ -114,7 +114,7 @@ class BankAccountsView extends StatelessWidget {
                                           width:
                                               ScreenUtil().screenWidth * 0.55,
                                           child: Text(
-                                            bank.name,
+                                            bank.name ?? 'N/A',
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: AcnooTextStyle.kSubtitleText
@@ -127,19 +127,25 @@ class BankAccountsView extends StatelessWidget {
                                         Text(
                                           bank.account == null
                                               ? "No account number"
-                                              : bank.account!
+                                              : (bank.account ?? '')
                                                   .replaceRange(
-                                                    0,
-                                                    bank.account!.length - 4,
-                                                    '*' *
-                                                        (bank.account!.length -
-                                                            4),
-                                                  )
-                                                  .replaceAllMapped(
-                                                    RegExp(r'.{4}'),
-                                                    (match) =>
-                                                        '${match.group(0)} ',
-                                                  ),
+                                                  0,
+                                                  (bank.account?.length ?? 0) >
+                                                          4
+                                                      ? (bank.account?.length ??
+                                                              0) -
+                                                          4
+                                                      : 0,
+                                                  '*' *
+                                                      ((bank.account?.length ??
+                                                                  0) >
+                                                              4
+                                                          ? (bank.account
+                                                                      ?.length ??
+                                                                  0) -
+                                                              4
+                                                          : 0),
+                                                ),
                                         ),
                                       ],
                                     ),
@@ -175,7 +181,7 @@ class BankAccountsView extends StatelessWidget {
                                             msg:
                                                 "Are you sure want to delete this bank",
                                             onYes: () => controller
-                                                .deleteBank(bank.id)
+                                                .deleteBank(bank.id!)
                                                 .then(
                                                   (value) => Navigator.pop(
                                                       popupContext),
