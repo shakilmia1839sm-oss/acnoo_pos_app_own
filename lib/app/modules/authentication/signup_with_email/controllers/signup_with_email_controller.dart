@@ -83,11 +83,8 @@ class SignupWithEmailController extends GetxController {
           if (statusCode == 401) {
             return 'Invalid OTP';
           } else if (statusCode != 200) {
-            return result['data']['message']['message'].toString();
-            // showScaffoldToast(
-            //   context: Get.context!,
-            //   message: result['data']['message']['message'].toString(),
-            // );
+            return result['data']?['message']?['message']?.toString() ??
+                'Unknown error occured, please try again';
           } else {
             final _token = result['data']['data']['token'];
             _box.writeData(storageKeys.bearerToken, _token);
