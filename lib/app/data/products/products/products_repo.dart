@@ -69,6 +69,7 @@ class _ProductRepository {
     return {"loading": _loading, "data": _data};
   }
 
+  ProductsModel? productsModel;
   Future<ProductsModel?> _fetchProducts({
     String? searchQuery,
     String? nextPage,
@@ -100,8 +101,7 @@ class _ProductRepository {
       );
 
       if (response.statusCode == 200 || response.statusCode == 404) {
-        ProductsModel productsModel =
-            ProductsModel.fromJson(jsonDecode(response.body));
+        productsModel = ProductsModel.fromJson(jsonDecode(response.body));
 
         return productsModel;
       } else {

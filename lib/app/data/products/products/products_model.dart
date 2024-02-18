@@ -28,8 +28,10 @@ class ProductsModel {
 
 class Data {
   Products? products;
+  List<ProductInfo>? productInfo;
+  num? lowStockItem;
 
-  Data({this.products});
+  Data({this.products, this.productInfo, this.lowStockItem});
 
   factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
 
@@ -39,10 +41,38 @@ class Data {
         products: json["products"] == null
             ? null
             : Products.fromJson(json["products"]),
+        productInfo: json["product-info"] == null
+            ? []
+            : List<ProductInfo>.from(
+                json["product-info"]!.map((x) => ProductInfo.fromJson(x))),
+        lowStockItem: json["low-stock-item"],
+      );
+  Map<String, dynamic> toJson() => {
+        "products": products?.toJson(),
+        "product-info": productInfo == null
+            ? []
+            : List<dynamic>.from(productInfo!.map((x) => x.toJson())),
+        "low-stock-item": lowStockItem,
+      };
+}
+
+class ProductInfo {
+  int? totalSalePrice;
+  int? totalQuantity;
+
+  ProductInfo({
+    this.totalSalePrice,
+    this.totalQuantity,
+  });
+
+  factory ProductInfo.fromJson(Map<String, dynamic> json) => ProductInfo(
+        totalSalePrice: json["total_sale_price"],
+        totalQuantity: json["total_quantity"],
       );
 
   Map<String, dynamic> toJson() => {
-        "products": products?.toJson(),
+        "total_sale_price": totalSalePrice,
+        "total_quantity": totalQuantity,
       };
 }
 
