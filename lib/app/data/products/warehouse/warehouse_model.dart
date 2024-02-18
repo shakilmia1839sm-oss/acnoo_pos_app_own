@@ -1,82 +1,74 @@
-// To parse this JSON data, do
-//
-//     final warehouseModel = warehouseModelFromJson(jsonString);
-
-import 'dart:convert';
-
-WarehouseModel warehouseModelFromJson(String str) =>
-    WarehouseModel.fromJson(json.decode(str));
-
-String warehouseModelToJson(WarehouseModel data) => json.encode(data.toJson());
-
 class WarehouseModel {
-  bool success;
-  Message message;
-  Data data;
+  bool? success;
+  Message? message;
+  Data? data;
 
   WarehouseModel({
-    required this.success,
-    required this.message,
-    required this.data,
+    this.success,
+    this.message,
+    this.data,
   });
 
   factory WarehouseModel.fromJson(Map<String, dynamic> json) => WarehouseModel(
         success: json["success"],
-        message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json["data"]),
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
-        "message": message.toJson(),
-        "data": data.toJson(),
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 
 class Data {
-  List<Warehouse> warehouse;
+  List<Warehouse>? warehouse;
 
   Data({
-    required this.warehouse,
+    this.warehouse,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        warehouse: List<Warehouse>.from(
-            json["warehouse"].map((x) => Warehouse.fromJson(x))),
+        warehouse: json["warehouse"] == null
+            ? []
+            : List<Warehouse>.from(
+                json["warehouse"]!.map((x) => Warehouse.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "warehouse": List<dynamic>.from(warehouse.map((x) => x.toJson())),
+        "warehouse": warehouse == null
+            ? []
+            : List<dynamic>.from(warehouse!.map((x) => x.toJson())),
       };
 }
 
 class Warehouse {
-  int id;
-  int businessId;
-  String name;
+  int? id;
+  int? businessId;
+  String? name;
   String? phone;
   String? email;
   String? address;
   String? city;
   String? zipCode;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
-  int laravelThroughKey;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   Warehouse({
-    required this.id,
-    required this.businessId,
-    required this.name,
-    required this.phone,
-    required this.email,
-    required this.address,
-    required this.city,
-    required this.zipCode,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.laravelThroughKey,
+    this.id,
+    this.businessId,
+    this.name,
+    this.phone,
+    this.email,
+    this.address,
+    this.city,
+    this.zipCode,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Warehouse.fromJson(Map<String, dynamic> json) => Warehouse(
@@ -89,9 +81,12 @@ class Warehouse {
         city: json["city"],
         zipCode: json["zip_code"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        laravelThroughKey: json["laravel_through_key"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -104,19 +99,18 @@ class Warehouse {
         "city": city,
         "zip_code": zipCode,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
-        "laravel_through_key": laravelThroughKey,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
       };
 }
 
 class Message {
-  String message;
-  String alertType;
+  String? message;
+  String? alertType;
 
   Message({
-    required this.message,
-    required this.alertType,
+    this.message,
+    this.alertType,
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(

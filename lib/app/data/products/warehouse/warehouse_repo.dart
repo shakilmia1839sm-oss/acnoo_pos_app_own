@@ -45,7 +45,7 @@ class _WarehouseRepository {
         var responseData = jsonDecode(response.body);
 
         WarehouseModel warehouseModel = WarehouseModel.fromJson(responseData);
-        return warehouseModel.data.warehouse;
+        return warehouseModel.data?.warehouse ?? [];
       } else {
         return [];
       }

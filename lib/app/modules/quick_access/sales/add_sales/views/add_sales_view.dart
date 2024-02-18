@@ -510,12 +510,13 @@ class AddSalesView extends StatelessWidget {
                                 },
                               ),
 
-                              //Brand List
+                              //Warehouse List
                               ...List.generate(
                                 controller.warehouseRepo.warehouseList.length,
                                 (index) => DropdownMenuItem(
-                                  child: Text(controller
-                                      .warehouseRepo.warehouseList[index].name),
+                                  child: Text(controller.warehouseRepo
+                                          .warehouseList[index].name ??
+                                      'N/A'),
                                   value: controller
                                       .warehouseRepo.warehouseList[index].id,
                                 ),

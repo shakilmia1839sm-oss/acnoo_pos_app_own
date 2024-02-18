@@ -555,7 +555,8 @@ class AddPurchaseView extends StatelessWidget {
                                           .warehouseRepo.warehouseList.length,
                                       (index) => DropdownMenuItem(
                                         child: Text(controller.warehouseRepo
-                                            .warehouseList[index].name),
+                                                .warehouseList[index].name ??
+                                            'N/A'),
                                         value: controller
                                             .warehouseRepo.warehouseList[index],
                                       ),

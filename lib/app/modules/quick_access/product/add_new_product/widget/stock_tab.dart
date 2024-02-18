@@ -167,7 +167,7 @@ class StockTab extends StatelessWidget {
                         controller.warehouseRepo.warehouseList[index];
 
                     return DropdownMenuItem(
-                      child: Text(warehouse.name),
+                      child: Text(warehouse.name ?? 'N/A'),
                       value: warehouse.id,
                     );
                   })

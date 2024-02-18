@@ -79,7 +79,7 @@ class WarehouseListView extends StatelessWidget {
                         itemBuilder: (context, index) {
                           controller.foundWarehouse(
                             controller.warehouseRepo.warehouseList[index].name
-                                .toLowerCase()
+                                ?.toLowerCase()
                                 .contains(
                                   controller.searchController.text
                                       .toLowerCase(),
@@ -113,7 +113,7 @@ class WarehouseListView extends StatelessWidget {
                                           children: [
                                             //Warehouse Title
                                             Text(
-                                              warehouse.name,
+                                              warehouse.name ?? 'N/A',
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
@@ -153,7 +153,7 @@ class WarehouseListView extends StatelessWidget {
                                                 onCancel: () => Get.close(1),
                                                 onYes: () {
                                                   controller.deleteWarehouse(
-                                                    warehouse.id,
+                                                    warehouse.id!,
                                                   );
                                                   Get.close(1);
                                                 },

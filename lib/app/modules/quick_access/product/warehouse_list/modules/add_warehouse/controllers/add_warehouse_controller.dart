@@ -59,7 +59,7 @@ class AddWarehouseController extends GetxController {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     //Get the warehouse id
-    int warehouseID = editWarehouseValue!.id;
+    int warehouseID = editWarehouseValue!.id!;
 
     if (hasConnection) {
       Get.showOverlay(
