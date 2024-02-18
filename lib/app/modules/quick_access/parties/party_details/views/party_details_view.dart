@@ -259,12 +259,12 @@ class PartyDetailsView extends StatelessWidget {
                       AcnooInfoRow(
                           title: 'Address',
                           value: controller.party.address ?? 'N/A'),
-                      AcnooInfoRow(
+                      /*AcnooInfoRow(
                         title: 'Reward Point',
-                        value: '500',
+                        value: 0.toString(),
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.spMax, color: AcnooAppColors.k05),
-                      ),
+                      ),*/
                       AcnooInfoRow(
                         title: 'Opening Balance',
                         value:
