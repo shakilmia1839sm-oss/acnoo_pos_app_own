@@ -3,12 +3,14 @@ import 'dart:ui';
 
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../model/invoice_sale_purchase.dart';
 import '../model/invoice_settings_model.dart';
 import '../utils/colors.dart';
 import '../utils/number_formatter_util.dart' as nfu;
+part 'due_receipt_page.dart';
 
 class SalePurchaseInvoicePage {
   final pw.PageTheme pageTheme;
@@ -238,6 +240,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
   __InvoiceHeader(
     this.pageSize,
     this.pdfTextSize, {
+    this.flagTitle = "Invoice/Bill",
     // Customer Props
     this.customerName,
     this.customerMobile,
@@ -253,6 +256,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
   });
   final Size pageSize;
   final PDFTextSizes pdfTextSize;
+  final String flagTitle;
   // Customer Info
   final String? customerName;
   final String? customerMobile;
@@ -297,7 +301,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
           mainAxisSize: pw.MainAxisSize.min,
           children: [
             pw.Text(
-              "Invoice/Bill",
+              flagTitle,
               style: pw.Theme.of(context).header5.copyWith(
                     fontWeight: pw.FontWeight.bold,
                     fontSize: 14,

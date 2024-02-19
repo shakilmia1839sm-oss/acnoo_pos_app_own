@@ -96,3 +96,19 @@ class InvoiceItemPDFModel {
     this.subtotalAmount,
   });
 }
+
+class DueCollectionReceiptPDFModel {
+  final CompanyInfoPDFModel? companyInfoPDFModel;
+  final InvoiceHeaderPDFModel? invoiceHeaderPDFModel;
+  final num? collectionAmount;
+  final String? description;
+  final String? note;
+
+  DueCollectionReceiptPDFModel({
+    this.companyInfoPDFModel,
+    this.invoiceHeaderPDFModel,
+    this.collectionAmount,
+    this.description,
+    this.note,
+  });
+}

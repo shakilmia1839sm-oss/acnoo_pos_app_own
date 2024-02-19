@@ -99,4 +99,36 @@ class InvoicePDFGenerator {
       ),
     );
   }
+
+  static Future<String?> generateReceiptPDF({
+    DueCollectionReceiptPDFModel? receiptPDFModel,
+    required InvoicePrintSettingsModel settingsModel,
+  }) async {
+    if (receiptPDFModel == null) return null;
+
+    final pw.Document _document = pw.Document();
+    const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+    final _page = await DueReceiptPage(
+      pageTheme: await _pageTheme(
+        _pageFormat,
+        settingsModel.printerSettings.normalPrinter.textSize,
+      ),
+      receiptPDFModel: receiptPDFModel,
+      settingsModel: settingsModel,
+    ).getPage();
+
+    //------------------Save PDF------------------//
+    _document.addPage(_page);
+    final _savePATH = await getTemporaryDirectory();
+
+    final String _fileName =
+        '${_savePATH.path}${(receiptPDFModel.invoiceHeaderPDFModel?.invoiceNo) ?? 'Receipt_${DateFormat('dd MMM yyyy').format(DateTime.now())}'}_${settingsModel.printerSettings.normalPrinter.textSize.name}.pdf';
+
+    print(_fileName);
+    final File _file = File(_fileName);
+    File _invoicePDFFile = await _file.writeAsBytes(await _document.save());
+    return _invoicePDFFile.path;
+    //------------------Save PDF------------------//
+  }
 }
