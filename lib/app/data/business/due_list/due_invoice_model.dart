@@ -198,16 +198,22 @@ class Purchase {
 
 class Party {
   int? id;
+  String? partyType;
   String? name;
   String? phone;
+  String? email;
+  String? address;
   num? totalAmount;
   num? totalPaid;
   num? totalDue;
 
   Party({
     this.id,
+    this.partyType,
     this.name,
     this.phone,
+    this.email,
+    this.address,
     this.totalAmount,
     this.totalPaid,
     this.totalDue,
@@ -219,8 +225,11 @@ class Party {
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
+        partyType: json["party_type"],
         name: json["name"],
         phone: json["phone"],
+        email: json["email"],
+        address: json["address"],
         totalAmount: json["total-amount"],
         totalPaid: json["total-paid"],
         totalDue: json["total-due"],

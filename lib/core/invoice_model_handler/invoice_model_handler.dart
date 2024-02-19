@@ -84,6 +84,7 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
     'Due receipt data cannot be null or empty',
   );
 
+  print(dueInvoice?.sale?.party?.address);
   return DueCollectionReceiptPDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
@@ -99,7 +100,8 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
           dueInvoice?.sale?.party?.name ?? dueInvoice?.purchase?.party?.name,
       customerMobile:
           dueInvoice?.sale?.party?.phone ?? dueInvoice?.purchase?.party?.phone,
-      // customerAddress: dueInvoice?.sale?.party?. ?? dueInvoice?.purchase?.party?.,
+      customerAddress: dueInvoice?.sale?.party?.address ??
+          dueInvoice?.purchase?.party?.address,
       invoiceNo: dueInvoice?.invoice,
       date: dueInvoice?.collectDate,
       billType: dueInvoice?.paymentTypeId == null

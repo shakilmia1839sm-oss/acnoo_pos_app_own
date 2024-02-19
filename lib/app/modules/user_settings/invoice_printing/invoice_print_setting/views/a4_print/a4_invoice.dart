@@ -56,7 +56,9 @@ class AcnooA4PrintPreview extends StatelessWidget {
                     (controller.dueInvoice?.purchase?.party?.phone ??
                         controller.dueInvoice?.sale?.party?.phone),
                 customerAddress: controller.saleInvoice?.party?.address ??
-                    controller.purchaseInvoice?.party?.address,
+                    controller.purchaseInvoice?.party?.address ??
+                    (controller.dueInvoice?.purchase?.party?.address ??
+                        controller.dueInvoice?.sale?.party?.address),
                 invoiceDueDate: DateFormat('dd/MM/yyyy').format(
                   controller.purchaseInvoice?.dueDate ??
                       controller.saleInvoice?.dueInstallmentDate ??
