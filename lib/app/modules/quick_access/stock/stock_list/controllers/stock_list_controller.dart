@@ -132,8 +132,7 @@ class StockListController extends GetxController {
       }
     }
     var _data = await generateStockReportPdf(
-      stockReport: stockReport,
-      shopname: userRepo.userInfo?.business?.name ?? "N/A",
+      products: productList,
     );
 
     return _data;

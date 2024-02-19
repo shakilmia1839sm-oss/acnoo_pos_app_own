@@ -2,10 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 // import 'dart:typed_data';
-import 'package:electronics_pos/app/data/invoice_print_model.dart';
-import 'package:electronics_pos/app/data/products/purchase/purchase_list_model.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -13,8 +9,13 @@ import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
 import '../data/business/due_list/due_list_model.dart' as dlm;
+import '../data/invoice_print_model.dart';
+import '../data/products/purchase/purchase_list_model.dart';
+import '../../core/helpers/extensions.dart';
 import '../data/business/sales/sale/sales_list_model.dart';
 import '../data/business/due_list/due_collection_list_model.dart' as dclm;
+import '../data/products/products/products_model.dart' as productsModel;
+
 import 'package:pdf/widgets.dart' as pw;
 
 import '../data/user_info/user_info_model.dart';
@@ -1898,6 +1899,7 @@ FutureOr<String> generateDueCollectionReportPdf({
   return data.path;
 }
 
+/*
 FutureOr<String> generateStockReportPdf(
     {required List<List<String>> stockReport, required String shopname}) async {
   final pw.Document doc = pw.Document();
@@ -1957,6 +1959,70 @@ FutureOr<String> generateStockReportPdf(
   );
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/stockreport.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+*/
+FutureOr<String> generateStockReportPdf({
+  required List<productsModel.Product> products,
+}) async {
+  final pw.Document doc = pw.Document();
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+
+  const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(_pageFormat),
+    header: (context) => pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Align(
+          child: pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: 20.pdfWidth(_size)),
+            child: pw.Column(
+              mainAxisSize: pw.MainAxisSize.min,
+              children: [
+                pw.Text(
+                  userInfo?.business?.name ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 7.pdfHeight(_size)),
+                pw.Text(
+                  'Stock Summary Report',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
+                pw.Text(
+                  "Date : ${DateFormat('dd/MM/yyyy').format(DateTime.now())}",
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        color: PdfColors.grey600,
+                        fontSize: 10.pdfWidth(_size),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+    build: (context) => <pw.Widget>[__StockReportItems(stockList: products)],
+    footer: (context) => __ReportFooter(),
+  );
+
+  doc.addPage(_page);
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path = '$dir/Stock Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
@@ -3958,6 +4024,144 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+}
+
+class __StockReportItems extends pw.StatelessWidget {
+  __StockReportItems({required this.stockList});
+  final List<productsModel.Product> stockList;
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+        final _tableBorder = pw.BorderSide(
+          width: 0.5.pdfWidth(_size),
+          color: PdfColor.fromHex('DEDEDE'),
+        );
+
+        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+              fontSize: 10.pdfWidth(_size),
+            );
+        return pw.Table(
+          border: pw.TableBorder(
+            horizontalInside: _tableBorder,
+            left: _tableBorder,
+            right: _tableBorder,
+            bottom: _tableBorder,
+            top: _tableBorder,
+          ),
+          children: [
+            // Header
+            pw.TableRow(
+              decoration: pw.BoxDecoration(
+                color: PdfColor.fromHex('DEDEDE'),
+              ),
+              children: [
+                "S.L",
+                "Item Name",
+                "Item Category",
+                "Purchase Price",
+                "Sale Price",
+                "Stock Quantity",
+                "Stock Value",
+              ].map((header) {
+                return pw.Padding(
+                  padding: pw.EdgeInsets.symmetric(
+                    horizontal: 10.pdfWidth(_size),
+                    vertical: 5.pdfHeight(_size),
+                  ),
+                  child: pw.Text(
+                    header,
+                    textAlign:
+                        header == "S.L" ? pw.TextAlign.end : pw.TextAlign.start,
+                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                          fontSize: 12.pdfWidth(_size),
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColor.fromHex('2E2E3E'),
+                        ),
+                  ),
+                );
+              }).toList(),
+            ),
+
+            // Info Row
+            ...List.generate(stockList.length, (index) {
+              final _stockItem = stockList[index];
+
+              return pw.TableRow(
+                children: [
+                  pw.Text("${index + 1}", style: _cellStyle),
+                  pw.Text("${_stockItem.name ?? 'N/A'}", style: _cellStyle),
+                  pw.Text("${_stockItem.productCategory?.name ?? 'N/A'}",
+                      style: _cellStyle),
+                  pw.Text(
+                    "\$${_stockItem.purchasePrice?.addCommaSeparator ?? 0}",
+                    style: _cellStyle,
+                  ),
+                  pw.Text("\$${_stockItem.salePrice?.addCommaSeparator ?? 0}",
+                      style: _cellStyle),
+                  pw.Text("${_stockItem.quantity?.addCommaSeparator ?? 0}",
+                      style: _cellStyle),
+                  pw.Text(
+                    "\$${((_stockItem.quantity ?? 0) * (_stockItem.purchasePrice ?? 0)).addCommaSeparator}",
+                    textAlign: pw.TextAlign.end,
+                    style: _cellStyle.copyWith(
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                ]
+                    .map(
+                      (cellWidget) => pw.Padding(
+                        padding: pw.EdgeInsets.symmetric(
+                          horizontal: 10.pdfWidth(_size),
+                          vertical: 5.pdfHeight(_size),
+                        ),
+                        child: cellWidget,
+                      ),
+                    )
+                    .toList(),
+              );
+            }),
+
+            // Total Calculation
+            pw.TableRow(
+              children: [
+                ...List.generate(5, (index) => pw.SizedBox()),
+                pw.Text(
+                  'Total : ',
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "\$${stockList.fold<num>(0, (p, e) => p + ((e.quantity ?? 0) * (e.purchasePrice ?? 0))).addCommaSeparator}",
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+              ]
+                  .map(
+                    (widget) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 10.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
+                      ),
+                      child: widget,
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
         );
       },
     );
