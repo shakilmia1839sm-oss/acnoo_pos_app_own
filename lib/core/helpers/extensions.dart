@@ -44,6 +44,8 @@ extension AddCommaSeparator on num {
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
     }
   }
+
+  num get decimal2 => num.parse(this.toStringAsFixed(2));
 }
 
 extension DateTimeExtension on String {
