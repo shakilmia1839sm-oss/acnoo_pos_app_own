@@ -3,11 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:excel/excel.dart';
-import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import '../data/products/products/products_model.dart' as p;
 import '../data/business/sales/sale/sales_list_model.dart';
-import '../data/products/products/transactionable_product_model.dart';
 import '../data/products/purchase/purchase_list_model.dart';
 
 class GenerateExcelReport {
@@ -122,12 +120,12 @@ class GenerateExcelReport {
       sheet.appendRow([
         i + 1,
         products[i].name,
-        products[i].productCategory,
+        products[i].productCategory?.name ?? 'N/A',
         products[i].salePrice,
         products[i].purchasePrice,
-        products[i].quantity! * products[i].purchasePrice!,
-        products[i].quantity,
-        products[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
+        (products[i].quantity ?? 0) * (products[i].purchasePrice ?? 0),
+        (products[i].quantity ?? 0),
+        (products[i].quantity ?? 0) <= 0 ? "Out Of Stock" : "In Stock"
       ]);
     }
 

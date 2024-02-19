@@ -5,10 +5,13 @@ import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/generate_pdf.dart';
 
 class StockListController extends GetxController {
   final productsRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
+  final userRepo = UserInfoRepoSingleton.instance;
 
   //-------Get Product List From Repo------//
   RxBool isLoading = false.obs;
@@ -98,5 +101,41 @@ class StockListController extends GetxController {
       handleSearch();
     }).then((_) => update());
     super.onInit();
+  }
+
+  Future<String?> getPdfStockReport() async {
+    List<List<String>> stockReport = [
+      [
+        'S.L',
+        'Name',
+        'Category',
+        'Sale Price',
+        'Purchase Price',
+        'Stock Value',
+        'Stock',
+        'Status'
+      ]
+    ];
+
+    for (int i = 0; i < productList.length; i++) {
+      {
+        stockReport.add([
+          (i + 1).toString(),
+          productList[i].name!,
+          productList[i].productCategory!.name!,
+          productList[i].salePrice.toString(),
+          productList[i].purchasePrice.toString(),
+          (productList[i].quantity! * productList[i].purchasePrice!).toString(),
+          productList[i].quantity!.toInt().toString(),
+          productList[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
+        ]);
+      }
+    }
+    var _data = await generateStockReportPdf(
+      stockReport: stockReport,
+      shopname: userRepo.userInfo?.business?.name ?? "N/A",
+    );
+
+    return _data;
   }
 }

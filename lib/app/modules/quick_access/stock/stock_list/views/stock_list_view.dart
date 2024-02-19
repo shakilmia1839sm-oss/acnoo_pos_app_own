@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
+import '../../../../../widgets/generate_excel_report.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../product/product_list/widgets/product_card.dart';
@@ -25,7 +27,12 @@ class StockListView extends StatelessWidget {
               child: Row(
                 children: [
                   InkWell(
-                    onTap: () async {},
+                    onTap: () async {
+                      var data = await GenerateExcelReport()
+                          .generateStockReport(controller.productList);
+                      await Share.shareXFiles([XFile(data)],
+                          text: 'Stock Report');
+                    },
                     child: Container(
                       height: 30,
                       width: 30,
@@ -45,7 +52,21 @@ class StockListView extends StatelessWidget {
                   ),
                   SizedBox(width: 16),
                   InkWell(
-                    onTap: () {},
+                    onTap: () async {
+                      var _pdfPath = await controller.getPdfStockReport();
+                      if (_pdfPath == null) {
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Something went wrong, please try again',
+                        );
+                        return;
+                      }
+
+                      await Share.shareXFiles(
+                        [XFile(_pdfPath)],
+                        text: 'Stock Report',
+                      );
+                    },
                     child: Container(
                       height: 30,
                       width: 30,
