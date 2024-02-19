@@ -1,5 +1,6 @@
 import 'package:invoice_generator/invoice_generator.dart';
 
+import '../../app/data/business/due_list/due_invoice_model.dart';
 import '../../app/data/user_info/user_info_model.dart';
 import '../../app/data/business/sales/sale/sales_list_model.dart';
 import '../../app/data/products/purchase/purchase_list_model.dart';
@@ -71,5 +72,46 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       currentDueAmount:
           saleData?.payableDueAmount ?? purchaseData?.payableDueAmount,
     ),
+  );
+}
+
+DueCollectionReceiptPDFModel? convertToReceiptModel(
+  UserInfo userInfo, {
+  DueInvoice? dueInvoice,
+}) {
+  assert(
+    dueInvoice != null,
+    'Due receipt data cannot be null or empty',
+  );
+
+  return DueCollectionReceiptPDFModel(
+    companyInfoPDFModel: CompanyInfoPDFModel(
+      companyName: userInfo.business?.name,
+      companyMobile: userInfo.phone,
+      companyAddress: userInfo.business?.businessAddress,
+      companyEmail: userInfo.email,
+      companyLogoUrl: (userInfo.image != null || userInfo.image!.isNotEmpty)
+          ? AcnooAppApi().imageBaseUrl + userInfo.image!
+          : null,
+    ),
+    invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
+      customerName:
+          dueInvoice?.sale?.party?.name ?? dueInvoice?.purchase?.party?.name,
+      customerMobile:
+          dueInvoice?.sale?.party?.phone ?? dueInvoice?.purchase?.party?.phone,
+      // customerAddress: dueInvoice?.sale?.party?. ?? dueInvoice?.purchase?.party?.,
+      invoiceNo: dueInvoice?.invoice,
+      date: dueInvoice?.collectDate,
+      billType: dueInvoice?.paymentTypeId == null
+          ? null
+          : int.parse(dueInvoice!.paymentTypeId!),
+      soldBy: userInfo.name,
+      saleBy: userInfo.name,
+    ),
+    collectionAmount: num.tryParse(dueInvoice?.amount ?? '0'),
+
+    // TODO: Fix Description later
+    // description: ,
+    note: dueInvoice?.note,
   );
 }

@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:invoice_generator/invoice_generator.dart';
@@ -132,23 +131,33 @@ class InvoicePrintSettingController extends GetxController {
     // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
     // if (!_hasStoragePermission) return null;
 
-    if (saleInvoice == null && purchaseInvoice == null) return null;
+    if (saleInvoice == null && purchaseInvoice == null && dueInvoice == null) {
+      return null;
+    }
 
     String? _path;
     await Get.showOverlay(
       asyncFunction: () async {
-        _path = await InvoicePDFGenerator.generateInvoicePDF(
-          invoiceModel: invoiceType == AcnooInvoiceType.SALE
-              ? imh.convertToInvoiceModel(
+        _path = invoiceType == AcnooInvoiceType.DUE
+            ? await InvoicePDFGenerator.generateReceiptPDF(
+                receiptPDFModel: imh.convertToReceiptModel(
                   userInfo!,
-                  saleData: saleInvoice,
-                )
-              : imh.convertToInvoiceModel(
-                  userInfo!,
-                  purchaseData: purchaseInvoice,
+                  dueInvoice: dueInvoice,
                 ),
-          settingsModel: businessSettings.invoicePrintSettingsModel(),
-        );
+                settingsModel: businessSettings.invoicePrintSettingsModel(),
+              )
+            : await InvoicePDFGenerator.generateInvoicePDF(
+                invoiceModel: invoiceType == AcnooInvoiceType.SALE
+                    ? imh.convertToInvoiceModel(
+                        userInfo!,
+                        saleData: saleInvoice,
+                      )
+                    : imh.convertToInvoiceModel(
+                        userInfo!,
+                        purchaseData: purchaseInvoice,
+                      ),
+                settingsModel: businessSettings.invoicePrintSettingsModel(),
+              );
       },
       loadingWidget: AcnooLoadingWidget(),
     );
