@@ -179,7 +179,7 @@ class AddItemsController extends GetxController {
     num _discountAmount = _calculateDiscount(
       basePrice:
           fromPurchase ? selectedItem.purchasePrice : selectedItem.salePrice,
-      value: 2,
+      value: 0,
       isPercent: _isPercentage,
     );
 
