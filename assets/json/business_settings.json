@@ -5,8 +5,8 @@
         "alert-type": "success"
     },
     "data": {
-        "id": 22,
-        "business_id": 35,
+        "id": 40,
+        "business_id": 52,
         "key": "business settings",
         "value": {
             "product": {
@@ -51,18 +51,18 @@
                     "download_form": false,
                     "upload_form": true
                 },
+                "invoice_prefix": {
+                    "sale_prefix": "8989",
+                    "purchase_prefix": "8989",
+                    "sale_invoice_prefix": false,
+                    "purchase_invoice_prefix": false
+                },
                 "application": {
                     "online_sale": false,
                     "currency": "USD",
                     "backup": true,
                     "backup_duration": "7 Days",
                     "tin_number": false
-                },
-                "invoice_prefix": {
-                    "sale_prefix": "8989",
-                    "purchase_prefix": "8989",
-                    "sale_invoice_prefix": false,
-                    "purchase_invoice_prefix": false
                 },
                 "scanner_settings": {
                     "barcode_scanner": false,
@@ -77,10 +77,6 @@
                     "image": true,
                     "due_date": false
                 },
-                "taxes_discount_total": {
-                    "discount": true,
-                    "vat": true
-                },
                 "item_info": {
                     "sale_price": false,
                     "wholesale_price": false,
@@ -90,6 +86,10 @@
                     "free_quantity": false,
                     "discount": true,
                     "tax": true
+                },
+                "taxes_discount_total": {
+                    "discount": true,
+                    "vat": true
                 },
                 "loan": {
                     "interest": true,
@@ -132,10 +132,6 @@
                 }
             },
             "party_settings": {
-                "party_section": {
-                    "phone_number": true,
-                    "email": false
-                },
                 "balance": {
                     "credit_limit": true,
                     "date": false
@@ -143,13 +139,10 @@
                 "address": {
                     "address": true,
                     "email": true,
+                    "phone_number": true,
                     "nid_passport": true
                 },
-                "reference": {
-                    "email": true,
-                    "address": true,
-                    "nid_passport": true
-                }
+                "reference": true
             },
             "invoice_print_settings": {
                 "printer_settings": {
@@ -215,7 +208,7 @@
                 "in_stock": false
             }
         },
-        "created_at": "2024-02-09T06:01:32.000000Z",
-        "updated_at": "2024-02-11T04:52:57.000000Z"
+        "created_at": "2024-02-21T05:18:13.000000Z",
+        "updated_at": "2024-02-21T05:18:13.000000Z"
     }
 }
