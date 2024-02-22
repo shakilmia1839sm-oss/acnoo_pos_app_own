@@ -20,14 +20,27 @@ class AddPartiesView extends StatelessWidget {
     return GetBuilder<AddPartiesController>(
       init: AddPartiesController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Add Parties')),
+        appBar: AppBar(
+          title: Text(controller.isEditMode ? 'Edit Party' : 'Add Party'),
+        ),
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: TextButton(
-            onPressed: () {
+            onPressed: () async {
               if (controller.formKey.currentState!.validate()) {
-                print('Valid');
+                var _status = await (controller.isEditMode
+                    ? controller.handleUpdatingParty()
+                    : controller.handleAddingParty());
+
+                if (_status != null) {
+                  return showScaffoldToast(
+                    context: context,
+                    message: _status,
+                  );
+                }
+
+                Get.back();
               }
             },
             style: AcnooButtonStyle.kPrimaryTextButton,
@@ -397,17 +410,17 @@ class __AddressTab extends StatelessWidget {
                           fit: BoxFit.fitWidth,
                           image: FileImage(controller.partyNidImage!),
                         )
-                      // : controller.editPartyValue?.nidPassportImage != null
-                      //     ? DecorationImage(
-                      //         image: NetworkImage(
-                      //           controller.apiConf.imageBaseUrl +
-                      //               'storage/' +
-                      //               controller
-                      //                   .editPartyValue!.nidPassportImage!,
-                      //         ),
-                      //         fit: BoxFit.fitWidth,
-                      //       )
-                      : null,
+                      : controller.editPartyValue?.nidPassportImage != null
+                          ? DecorationImage(
+                              image: NetworkImage(
+                                controller.apiConf.imageBaseUrl +
+                                    'storage/' +
+                                    controller
+                                        .editPartyValue!.nidPassportImage!,
+                              ),
+                              fit: BoxFit.fitWidth,
+                            )
+                          : null,
                 ),
                 child: Container(
                   height: 36,
@@ -466,29 +479,30 @@ class __ReferenceTab extends StatelessWidget {
               ),
             ),
           ),
-          ...controller.partyReferences.asMap().entries.map(
-                (ref) => Padding(
-                  padding: EdgeInsets.only(
-                    top: ref.key == 0 ? 10 : 0,
-                    bottom: 10,
-                  ),
-                  child: __buildReferenceTile(
-                    context,
-                    refName: ref.value?.name ?? '',
-                    refMobileNumber: ref.value?.phone ?? '',
-                    onEdit: () {
-                      ref.value?.isInEdit = true;
-                      controller.referenceEditModel = ref.value;
-                    },
-                    onDelete: () {
-                      controller.partyReferences.removeWhere(
-                        (element) => element?.id == ref.value?.id,
-                      );
-                      controller.update();
-                    },
-                  ),
-                ),
+          ...List.generate(controller.partyReferences.length, (index) {
+            final _reference = controller.partyReferences[index];
+            return Padding(
+              padding: EdgeInsets.only(
+                top: index == 0 ? 10 : 0,
+                bottom: 10,
               ),
+              child: __buildReferenceTile(
+                context,
+                isEditing: _reference?.editing,
+                refName: _reference?.name ?? '',
+                refMobileNumber: _reference?.phone ?? '',
+                onEdit: () {
+                  controller.setRefEditFields(_reference?.id);
+                },
+                onDelete: () {
+                  controller.partyReferences.removeWhere(
+                    (element) => element?.id == _reference?.id,
+                  );
+                  controller.update();
+                },
+              ),
+            );
+          }),
 
           // Reference Field
           Flexible(
@@ -634,12 +648,25 @@ class __ReferenceTab extends StatelessWidget {
           InkWell(
             onTap: () {
               if (controller.refFormKey.currentState!.validate()) {
-                var _status = controller.handlePartyReference(
-                  isUpdating: controller.referenceEditModel != null,
-                  referenceName: controller.referenceFullNameController.text,
-                  referencePhone:
-                      controller.referencePhoneNumberController.text,
-                );
+                var _status = (controller.referenceEditModel == null
+                    ? controller.handlePartyReference(
+                        refName: controller.referenceFullNameController.text,
+                        refPhone:
+                            controller.referencePhoneNumberController.text,
+                        refEmail:
+                            controller.referenceEmailAddressController.text,
+                        refAddress: controller.referenceAddressController.text,
+                        refNidImage: controller.referenceNidImage,
+                      )
+                    : controller.handleEditPartyReference(
+                        refName: controller.referenceFullNameController.text,
+                        refPhone:
+                            controller.referencePhoneNumberController.text,
+                        refEmail:
+                            controller.referenceEmailAddressController.text,
+                        refAddress: controller.referenceAddressController.text,
+                        refNidImage: controller.referenceNidImage,
+                      ));
 
                 if (_status != null) {
                   showScaffoldToast(context: context, message: _status);
@@ -655,7 +682,9 @@ class __ReferenceTab extends StatelessWidget {
                   color: AcnooAppColors.kPrimary,
                 ).marginOnly(right: 6),
                 Text(
-                  'Add Reference',
+                  controller.referenceEditModel == null
+                      ? 'Add Reference'
+                      : 'Update Reference',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -672,6 +701,7 @@ class __ReferenceTab extends StatelessWidget {
     required String refMobileNumber,
     required void Function() onEdit,
     required void Function() onDelete,
+    bool? isEditing,
   }) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -704,28 +734,32 @@ class __ReferenceTab extends StatelessWidget {
               ],
             ),
           ),
-          Row(
-            children: [
-              IconButton(
-                onPressed: onEdit,
-                icon: Icon(
-                  IconlyLight.edit,
-                  size: 20,
-                  color: AcnooAppColors.k09,
-                ),
-                visualDensity: VisualDensity(horizontal: -4, vertical: -4),
-              ),
-              IconButton(
-                onPressed: onDelete,
-                icon: Icon(
-                  IconlyLight.delete,
-                  size: 20,
-                  color: AcnooAppColors.k06,
-                ),
-                visualDensity: VisualDensity(horizontal: -4, vertical: -4),
-              )
-            ],
-          )
+          (isEditing ?? false)
+              ? SizedBox()
+              : Row(
+                  children: [
+                    IconButton(
+                      onPressed: onEdit,
+                      icon: Icon(
+                        IconlyLight.edit,
+                        size: 20,
+                        color: AcnooAppColors.k09,
+                      ),
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                    ),
+                    IconButton(
+                      onPressed: onDelete,
+                      icon: Icon(
+                        IconlyLight.delete,
+                        size: 20,
+                        color: AcnooAppColors.k06,
+                      ),
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                    )
+                  ],
+                )
         ],
       ),
     );

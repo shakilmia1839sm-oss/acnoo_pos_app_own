@@ -199,7 +199,9 @@ class AcnooUtils {
   }
 
   //Handle converting image to base64 string
-  Future<String> imageToBase64(File image) async {
+  static Future<String?> imageToBase64(File? image) async {
+    if (image == null) return null;
+
     List<int> imageBytes = await image.readAsBytes();
     String base64Image = base64Encode(imageBytes);
     String fileExtension = path.extension(image.path).split('.').join();

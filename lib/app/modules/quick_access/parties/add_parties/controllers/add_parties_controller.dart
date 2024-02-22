@@ -5,8 +5,14 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../data/business/parties/parties_model.dart' as pm;
+import '../../../../../widgets/constants.dart' show AcnooUtils;
+import '../../../../../data/business/parties/add_parties_model.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
+import '../../parties_list/controllers/parties_list_controller.dart';
+import '../../party_details/controllers/party_details_controller.dart';
 
 class AddPartiesController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -14,14 +20,76 @@ class AddPartiesController extends GetxController
   final imagePickerController = Get.put(AcnooImagePickerController());
   final partiesRepo = PartiesRepoSingleton.instance;
   final apiConf = AcnooAppApi();
+
+  PartyDetailsController? _partyDetailsController;
+  PartiesListController? _partiesListController;
+  //-------Update Dependency--------//
+  void _findDepency() {
+    if (Get.isRegistered<PartyDetailsController>()) {
+      _partyDetailsController = Get.find<PartyDetailsController>();
+    } else {
+      _partyDetailsController =
+          Get.put<PartyDetailsController>(PartyDetailsController());
+    }
+    if (Get.isRegistered<PartiesListController>()) {
+      _partiesListController = Get.find<PartiesListController>();
+    } else {
+      _partiesListController =
+          Get.put<PartiesListController>(PartiesListController());
+    }
+  }
+
+  void _updateDependency() {
+    _findDepency();
+
+    _partiesListController?.getParties();
+    _partyDetailsController?.onInit();
+  }
+  //-------Update Dependency--------//
   //--------------------Dependencies--------------------//
+
+  //--------------------Set Edit Mode--------------------//
+  bool isEditMode = false;
+  pm.Party? editPartyValue;
+  Future<void> handleEditMode(bool mode) async {
+    if (!mode) return;
+
+    var _data = Get.arguments?['editPartyValue'];
+    if (_data == null || _data is! pm.Party) return;
+
+    partyNameController.text = _data.name ?? '';
+    selectedPartyType = int.tryParse(_data.partyType ?? '');
+    partyPhoneController.text = _data.phone ?? '';
+    openingBalanceController.text = _data.balanceInfo?.openingBalance ?? '';
+    selectedBalanceType = _data.balanceInfo?.openingBalanceType;
+    creditLimitController.text = _data.creditLimit?.addCommaSeparator ?? '';
+    asOfDateController.text = DateFormat('dd/MM/yyyy').format(_data.date!);
+
+    partyAddressController.text = _data.address ?? '';
+    partyEmailController.text = _data.email ?? '';
+    partyReferences = _data.reference
+            ?.map((ref) => AddPartyReferenceModel(
+                  id: partyReferences.length,
+                  editing: false,
+                  name: ref.name ?? '',
+                  phone: ref.phone ?? '',
+                  address: ref.address,
+                  email: ref.email,
+                  nidPassImage: ref.nidPassImage,
+                ))
+            .toList() ??
+        [];
+
+    editPartyValue = _data;
+  }
+  //--------------------Set Edit Mode--------------------//
 
   //--------------------Form Field Props--------------------//
   late final tabController = TabController(length: 3, vsync: this);
   // Required Fields
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   late final partyNameController = TextEditingController();
-  int? selectedPartyType = null;
+  int? selectedPartyType;
   late final partyPhoneController = TextEditingController();
 
   //--Tab Index--//
@@ -46,54 +114,39 @@ class AddPartiesController extends GetxController
   late final referenceAddressController = TextEditingController();
   File? referenceNidImage;
 
-  List<ReferenceModel?> partyReferences = <ReferenceModel?>[];
+  List<AddPartyReferenceModel?> partyReferences = <AddPartyReferenceModel?>[];
 
-  ReferenceModel? referenceEditModel;
   String? handlePartyReference({
-    bool isUpdating = false,
-    required String referenceName,
-    required String referencePhone,
-    String? referenceEmail,
-    String? referenceAddress,
-    File? nidImage,
+    required String refName,
+    required String refPhone,
+    String? refEmail,
+    String? refAddress,
+    File? refNidImage,
   }) {
-    if (isUpdating) {
-      if (referenceEditModel == null) return 'Invalid party reference data';
+    AddPartyReferenceModel _currentRef = AddPartyReferenceModel(
+      id: partyReferences.length,
+      name: refName,
+      phone: refPhone,
+      email: refEmail,
+      address: refAddress,
+      imageFile: refNidImage,
+    );
 
-      int _index = partyReferences.indexWhere(
-        (element) => element?.id == referenceEditModel?.id,
-      );
-
-      partyReferences[_index] = referenceEditModel?.copyWith(
-        name: referenceName,
-        phone: referencePhone,
-        email: referenceEmail,
-        address: referenceAddress,
-        isInEdit: false,
-        nidPassImage: nidImage,
-      );
-      _clearRefFields();
-    } else {
-      var _currentRef = ReferenceModel(
-        id: partyReferences.length,
-        name: referenceName,
-        phone: referencePhone,
-        email: referenceEmail,
-        address: referenceAddress,
-        isInEdit: false,
-        nidPassImage: nidImage,
-      );
-      bool _alreadyAdded = partyReferences.any(
-        (element) => element?.name == _currentRef.name,
-      );
-
-      if (_alreadyAdded) {
-        return 'Reference already added';
-      } else {
-        partyReferences.add(_currentRef);
-      }
-      _clearRefFields();
+    if (partyReferences.length >= 3) {
+      return 'Max number of reference added';
     }
+
+    bool _alreadyAdded = partyReferences.any(
+      (element) => element?.phone == refPhone && element?.name == refName,
+    );
+
+    if (_alreadyAdded) {
+      return 'This reference already added';
+    }
+
+    partyReferences.add(_currentRef);
+    _clearRefFields();
+    update();
     return null;
   }
 
@@ -103,14 +156,129 @@ class AddPartiesController extends GetxController
     referenceEmailAddressController.clear();
     referenceAddressController.clear();
     referenceNidImage = null;
-    refFormKey.currentState?.reset();
+    update();
   }
 
+  AddPartyReferenceModel? referenceEditModel;
+
+  void setRefEditFields(int? refID) {
+    if (refID == null) return;
+    referenceEditModel = partyReferences.firstWhereOrNull(
+      (element) => element?.id == refID,
+    );
+    if (referenceEditModel == null) return;
+
+    referenceEditModel?.editing = false;
+
+    try {
+      referenceFullNameController.text = referenceEditModel?.name ?? '';
+      referencePhoneNumberController.text = referenceEditModel?.phone ?? '';
+      referenceEmailAddressController.text = referenceEditModel?.email ?? '';
+      referenceAddressController.text = referenceEditModel?.address ?? '';
+      referenceNidImage = referenceEditModel?.imageFile;
+      referenceEditModel?.editing = true;
+    } catch (e) {
+      print(e);
+    }
+
+    update();
+  }
+
+  String? handleEditPartyReference({
+    required String refName,
+    required String refPhone,
+    String? refEmail,
+    String? refAddress,
+    File? refNidImage,
+  }) {
+    var _editRef = referenceEditModel?.copyWith(
+      name: refName,
+      phone: refPhone,
+      email: refEmail,
+      address: refAddress,
+      imageFile: referenceEditModel?.imageFile,
+      nidPassImage: referenceEditModel?.nidPassImage,
+      editing: false,
+    );
+
+    int _index = partyReferences.indexWhere(
+      (element) => element?.id == _editRef?.id,
+    );
+
+    partyReferences[_index] = _editRef;
+    referenceEditModel = null;
+    _clearRefFields();
+    update();
+    return null;
+  }
   //--------------------Form Field Props--------------------//
 
+  //--------------------API Functions--------------------//
+  Future<String?> handleAddingParty({Widget? loadingWidget}) => Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? _result = await partiesRepo.addParty(
+            partyName: partyNameController.text,
+            partyType: selectedPartyType.toString(),
+            partyPhone: partyPhoneController.text,
+            openingBalance: openingBalanceController.text.removeComma,
+            openingBalanceType: selectedBalanceType!,
+            asOfDate: DateTime.tryParse(asOfDateController.text),
+            creditLimit: creditLimitController.text.removeComma,
+            nidPassportImage: await AcnooUtils.imageToBase64(partyNidImage),
+            partyAddress: partyAddressController.text,
+            partyEmail: partyEmailController.text,
+            reference: partyReferences,
+          );
+          if (_result == null) return 'Something went wrong, please try again';
+
+          int _statusCode = _result['statusCode'];
+          if (_statusCode != 201) {
+            return _result['message']?['message']?.toString();
+          }
+
+          _updateDependency();
+          return null;
+        },
+        loadingWidget: loadingWidget,
+      );
+
+  Future<String?> handleUpdatingParty({Widget? loadingWidget}) =>
+      Get.showOverlay(
+        asyncFunction: () async {
+          Map<String, dynamic>? _result = await partiesRepo.updateParty(
+            partyId: editPartyValue!.id!,
+            partyName: partyNameController.text,
+            partyType: selectedPartyType.toString(),
+            partyPhone: partyPhoneController.text,
+            openingBalance: openingBalanceController.text.removeComma,
+            openingBalanceType: selectedBalanceType!,
+            asOfDate: DateTime.tryParse(asOfDateController.text),
+            creditLimit: creditLimitController.text.removeComma,
+            nidPassportImage: await AcnooUtils.imageToBase64(partyNidImage),
+            partyAddress: partyAddressController.text,
+            partyEmail: partyEmailController.text,
+            reference: partyReferences,
+          );
+          if (_result == null) return 'Something went wrong, please try again';
+
+          int _statusCode = _result['statusCode'];
+          if (_statusCode != 200) {
+            return _result['message']?['message']?.toString();
+          }
+
+          _updateDependency();
+          return null;
+        },
+        loadingWidget: loadingWidget,
+      );
+  //--------------------API Functions--------------------//
+
   @override
-  void onInit() {
+  void onInit() async {
     asOfDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    isEditMode = Get.arguments?['isEditMode'];
+    await handleEditMode(isEditMode).then((_) => update());
     super.onInit();
   }
 
@@ -126,44 +294,4 @@ class AddPartiesController extends GetxController
     return _pickedImage;
   }
   //--------Helper Functions--------//
-}
-
-class ReferenceModel {
-  int id;
-  bool isInEdit;
-  String? name;
-  String? phone;
-  String? email;
-  String? address;
-  File? nidPassImage;
-
-  ReferenceModel({
-    required this.id,
-    this.isInEdit = false,
-    this.name,
-    this.phone,
-    this.email,
-    this.address,
-    this.nidPassImage,
-  });
-
-  ReferenceModel copyWith({
-    int? id,
-    bool? isInEdit,
-    String? name,
-    String? phone,
-    String? email,
-    String? address,
-    File? nidPassImage,
-  }) {
-    return ReferenceModel(
-      id: id ?? this.id,
-      isInEdit: isInEdit ?? this.isInEdit,
-      name: name ?? this.name,
-      phone: phone ?? this.phone,
-      email: email ?? this.email,
-      address: address ?? this.address,
-      nidPassImage: nidPassImage ?? this.nidPassImage,
-    );
-  }
 }

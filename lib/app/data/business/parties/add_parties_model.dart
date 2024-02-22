@@ -1,17 +1,6 @@
-// To parse this JSON data, do
-//
-//     final partiesPostModel = partiesPostModelFromJson(jsonString);
-
-import 'dart:convert';
 import 'dart:io';
 
 import 'parties_model.dart';
-
-PartiesPostModel partiesPostModelFromJson(String str) =>
-    PartiesPostModel.fromJson(json.decode(str));
-
-String partiesPostModelToJson(PartiesPostModel data) =>
-    json.encode(data.toJson());
 
 class PartiesPostModel {
   String? name;
@@ -96,20 +85,25 @@ class AddPartyReferenceModel {
     this.editing = false,
   });
 
-  factory AddPartyReferenceModel.fromJson(Map<String, dynamic> json) =>
-      AddPartyReferenceModel(
-        name: json["name"],
-        phone: json["phone"],
-        email: json["email"],
-        address: json["address"],
-        nidPassImage: json["nid_pass_image"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "name": name,
-        "phone": phone,
-        "email": email,
-        "address": address,
-        "nid_pass_image": nidPassImage,
-      };
+  AddPartyReferenceModel copyWith({
+    int? id,
+    String? name,
+    String? phone,
+    String? email,
+    String? address,
+    String? nidPassImage,
+    File? imageFile,
+    bool? editing,
+  }) {
+    return AddPartyReferenceModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      address: address ?? this.address,
+      nidPassImage: nidPassImage ?? this.nidPassImage,
+      imageFile: imageFile ?? this.imageFile,
+      editing: editing ?? this.editing,
+    );
+  }
 }

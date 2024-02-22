@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
-import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
 import 'package:electronics_pos/app/widgets/constants.dart';
@@ -138,22 +136,24 @@ class _PartiesRepository {
     String? partyAddress,
     String? creditLimit,
     DateTime? asOfDate,
-    File? nidPassportImage,
-    List<AddPartyReferenceModel>? reference,
+    String? nidPassportImage,
+    List<AddPartyReferenceModel?>? reference,
   }) async {
     String token = await _getJWT();
+    dio.Dio dioClient = dio.Dio();
+
     List<Reference> _convertedRef = [];
 
     if (reference != null) {
       for (var ref in reference) {
-        String? _refNID = ref.imageFile != null
-            ? await AcnooUtils().imageToBase64(ref.imageFile!)
+        String? _refNID = ref?.imageFile != null
+            ? await AcnooUtils.imageToBase64(ref?.imageFile)
             : null;
         Reference _newRef = Reference(
-          name: ref.name,
-          phone: ref.phone,
-          email: ref.email,
-          address: ref.address,
+          name: ref?.name,
+          phone: ref?.phone,
+          email: ref?.email,
+          address: ref?.address,
           nidPassImage: _refNID,
         );
         if (!_convertedRef.contains(_newRef)) _convertedRef.add(_newRef);
@@ -164,20 +164,17 @@ class _PartiesRepository {
       name: partyName,
       partyType: partyType,
       phone: partyPhone,
-      openingBalance: openingBalance,
+      openingBalance: openingBalance.isEmpty ? '0' : openingBalance,
       openingBalanceType: openingBalanceType,
       creditLimit: creditLimit ?? '',
       date: asOfDate ?? DateTime.now(),
       address: partyAddress ?? '',
       email: partyEmail ?? '',
-      nidPassportImage: nidPassportImage != null
-          ? (await AcnooUtils().imageToBase64(nidPassportImage))
-          : null,
+      nidPassportImage: nidPassportImage ?? '',
       reference: _convertedRef,
     );
-    log(jsonEncode(newParty.toJson()));
     try {
-      dio.Response response = await _dioClient.post(
+      dio.Response response = await dioClient.post(
         _apiConf.baseUrl + _apiConf.partiesList,
         options: dio.Options(
           headers: {
@@ -200,7 +197,7 @@ class _PartiesRepository {
   }
 
   Future<Map<String, dynamic>?> updateParty({
-    required int partyID,
+    required int partyId,
     required String partyName,
     required String partyType,
     required String partyPhone,
@@ -210,58 +207,55 @@ class _PartiesRepository {
     String? partyAddress,
     String? creditLimit,
     DateTime? asOfDate,
-    File? nidPassportImage,
-    List<AddPartyReferenceModel>? reference,
+    String? nidPassportImage,
+    List<AddPartyReferenceModel?>? reference,
   }) async {
-    print('called');
     String token = await _getJWT();
+    dio.Dio dioClient = dio.Dio();
+
     List<Reference> _convertedRef = [];
 
     if (reference != null) {
       for (var ref in reference) {
-        String? _refNID = ref.imageFile != null
-            ? await AcnooUtils().imageToBase64(ref.imageFile!)
+        String? _refNID = ref?.imageFile != null
+            ? await AcnooUtils.imageToBase64(ref?.imageFile)
             : null;
         Reference _newRef = Reference(
-          name: ref.name,
-          phone: ref.phone,
-          email: ref.email,
-          address: ref.address,
+          name: ref?.name,
+          phone: ref?.phone,
+          email: ref?.email,
+          address: ref?.address,
           nidPassImage: _refNID,
         );
         if (!_convertedRef.contains(_newRef)) _convertedRef.add(_newRef);
       }
     }
 
+    PartiesPostModel newParty = PartiesPostModel(
+      name: partyName,
+      partyType: partyType,
+      phone: partyPhone,
+      openingBalance: openingBalance.isEmpty ? '0' : openingBalance,
+      openingBalanceType: openingBalanceType,
+      creditLimit: creditLimit ?? '',
+      date: asOfDate ?? DateTime.now(),
+      address: partyAddress ?? '',
+      email: partyEmail ?? '',
+      nidPassportImage: nidPassportImage ?? '',
+      reference: _convertedRef,
+    );
     try {
-      PartiesPostModel newParty = PartiesPostModel(
-        name: partyName,
-        partyType: partyType,
-        phone: partyPhone,
-        openingBalance: openingBalance,
-        openingBalanceType: openingBalanceType,
-        creditLimit: creditLimit ?? '',
-        date: asOfDate ?? DateTime.now(),
-        address: partyAddress ?? '',
-        email: partyEmail ?? '',
-        nidPassportImage: nidPassportImage != null
-            ? (await AcnooUtils().imageToBase64(nidPassportImage))
-            : null,
-        reference: _convertedRef,
-      );
-      log(jsonEncode(newParty.toJson()));
-
-      dio.Response response = await _dioClient.put(
-        _apiConf.baseUrl + _apiConf.partiesList + "/$partyID",
+      print('called');
+      dio.Response response = await dioClient.put(
+        _apiConf.baseUrl + _apiConf.partiesList + "/$partyId",
         options: dio.Options(
           headers: {
             "Authorization": "Bearer $token",
             "Accept": "application/json",
           },
         ),
-        data: newParty.toJson(),
+        data: jsonEncode(newParty),
       );
-      print(response.data);
       return {
         "statusCode": response.statusCode,
         "message": response.data,
@@ -269,7 +263,7 @@ class _PartiesRepository {
     } on dio.DioException catch (e) {
       return {
         "statusCode": e.response?.statusCode,
-        "message": e.message,
+        "message": e.response?.data,
       };
     }
   }
