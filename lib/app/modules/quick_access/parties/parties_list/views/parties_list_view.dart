@@ -94,11 +94,12 @@ class PartiesListView extends StatelessWidget {
                       itemBuilder: (context, index) {
                         final _party = controller.partyList[index];
 
+                        if (_party == null) return SizedBox();
                         return CustomerTile(
                           party: _party,
                           onTap: () async => await Get.toNamed(
                             '/party-details',
-                            arguments: {'party': controller.partyList[index]},
+                            arguments: {'partyId': _party.id},
                           )?.then((value) => controller.update()),
                         );
                       },

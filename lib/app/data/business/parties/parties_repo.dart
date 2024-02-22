@@ -47,7 +47,7 @@ class _PartiesRepository {
   }
 
   //-----------Request Header-------------//
-  List<Party> partiesList = <Party>[];
+  List<Party?> partiesList = <Party?>[];
 
   Future<bool> getPartiesList() async {
     bool loadingComplete = true;
@@ -249,7 +249,6 @@ class _PartiesRepository {
       reference: _convertedRef,
     );
     try {
-      print('called');
       dio.Response response = await dioClient.put(
         _apiConf.baseUrl + _apiConf.partiesList + "/$partyId",
         options: dio.Options(

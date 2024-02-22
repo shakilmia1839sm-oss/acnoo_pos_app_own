@@ -11,7 +11,7 @@ class PartiesListController extends GetxController {
 
   //--------------------API Data--------------------//
   RxBool isLoading = RxBool(false);
-  Future<List<pm.Party>> getPartyList() async {
+  Future<List<pm.Party?>> getPartyList() async {
     isLoading(true);
     bool _complete = await partiesRepo.getPartiesList();
     isLoading(!_complete);
@@ -23,16 +23,16 @@ class PartiesListController extends GetxController {
   //-------Handle Search & Filter------//
   late final searchController = TextEditingController();
   Rx<int?> selectedPartyTypeFilter = Rx<int?>(-1);
-  RxList<pm.Party> partyList = RxList(<pm.Party>[]);
+  RxList<pm.Party?> partyList = RxList(<pm.Party?>[]);
 
   void filterParties({int? partyTypeID}) {
-    List<pm.Party> _filteredList = [];
+    List<pm.Party?> _filteredList = [];
 
     if (partyTypeID == null || partyTypeID < 0) {
       _filteredList = partiesRepo.partiesList;
     } else {
       _filteredList = partiesRepo.partiesList
-          .where((element) => element.partyType == partyTypeID.toString())
+          .where((element) => element?.partyType == partyTypeID.toString())
           .toList();
     }
 
@@ -56,17 +56,17 @@ class PartiesListController extends GetxController {
 
     var _foundList = partiesRepo.partiesList.where((element) {
       var _partyTypeFilter = _filtering
-          ? element.partyType == selectedPartyTypeFilter.value.toString()
+          ? element?.partyType == selectedPartyTypeFilter.value.toString()
           : true;
 
       var _nameFilter =
-          element.name?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
+          element?.name?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
 
       var _phoneFilter =
-          element.phone?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
+          element?.phone?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
 
       var _emailFilter =
-          element.email?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
+          element?.email?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
 
       return _partyTypeFilter && (_nameFilter || _phoneFilter || _emailFilter);
     }).toList();
