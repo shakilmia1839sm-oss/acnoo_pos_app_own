@@ -426,7 +426,7 @@ class PartySettings {
   PartySection? partySection;
   Balance? balance;
   Address? address;
-  bool? reference;
+  Reference? reference;
 
   PartySettings({
     this.partySection,
@@ -448,14 +448,16 @@ class PartySettings {
             json["balance"] == null ? null : Balance.fromJson(json["balance"]),
         address:
             json["address"] == null ? null : Address.fromJson(json["address"]),
-        reference: json["reference"],
+        reference: json["reference"] == null
+            ? null
+            : Reference.fromJson(json["reference"]),
       );
 
   Map<String, dynamic> toJson() => {
         "party_section": partySection?.toJson(),
         "balance": balance?.toJson(),
         "address": address?.toJson(),
-        "reference": reference,
+        "reference": reference?.toJson(),
       };
 }
 
@@ -533,6 +535,22 @@ class PartySection {
   Map<String, dynamic> toJson() => {
         "phone_number": phoneNumber,
         "email": email,
+      };
+}
+
+class Reference {
+  bool? reference;
+
+  Reference({
+    this.reference,
+  });
+
+  factory Reference.fromJson(Map<String, dynamic> json) => Reference(
+        reference: json["reference"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "reference": reference,
       };
 }
 

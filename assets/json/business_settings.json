@@ -5,25 +5,25 @@
         "alert-type": "success"
     },
     "data": {
-        "id": 40,
-        "business_id": 52,
+        "id": 3,
+        "business_id": 5,
         "key": "business settings",
         "value": {
             "product": {
                 "item_info": {
-                    "warehouse": false,
+                    "warehouse": true,
                     "sku_code": true,
                     "brand": true,
-                    "model": false,
+                    "model": true,
                     "shipping_service_charge": false,
                     "image": true,
-                    "warranty": false,
-                    "description": false
+                    "warranty": true,
+                    "description": true
                 },
                 "price": {
-                    "wholesale_price": false,
-                    "dealer_price": false,
-                    "product_discount": false
+                    "wholesale_price": true,
+                    "dealer_price": true,
+                    "product_discount": true
                 },
                 "taxes_discount": {
                     "vat_invoice": true,
@@ -32,23 +32,23 @@
                 },
                 "variation": {
                     "variation_menu": true,
-                    "size": false,
-                    "color": false,
-                    "weight": false,
-                    "type": false,
-                    "capacity": false
+                    "size": true,
+                    "color": true,
+                    "weight": true,
+                    "type": true,
+                    "capacity": true
                 },
                 "item_stock": {
-                    "unit": false,
+                    "unit": true,
                     "serial_no": true,
-                    "free_quantity": false,
-                    "low_quantity": false,
-                    "expire_date": false,
-                    "manufacturer": false,
-                    "manufacturer_date": false
+                    "free_quantity": true,
+                    "low_quantity": true,
+                    "expire_date": true,
+                    "manufacturer": true,
+                    "manufacturer_date": true
                 },
                 "bulk_product": {
-                    "download_form": false,
+                    "download_form": true,
                     "upload_form": true
                 },
                 "invoice_prefix": {
@@ -79,9 +79,9 @@
                 },
                 "item_info": {
                     "sale_price": false,
-                    "wholesale_price": false,
-                    "dealer_price": false,
-                    "unit": false,
+                    "wholesale_price": true,
+                    "dealer_price": true,
+                    "unit": true,
                     "serial_no": true,
                     "free_quantity": false,
                     "discount": true,
@@ -134,7 +134,7 @@
             "party_settings": {
                 "balance": {
                     "credit_limit": true,
-                    "date": false
+                    "date": true
                 },
                 "address": {
                     "address": true,
@@ -142,7 +142,9 @@
                     "phone_number": true,
                     "nid_passport": true
                 },
-                "reference": true
+                "reference": {
+                    "reference": false
+                }
             },
             "invoice_print_settings": {
                 "printer_settings": {
@@ -208,7 +210,7 @@
                 "in_stock": false
             }
         },
-        "created_at": "2024-02-21T05:18:13.000000Z",
-        "updated_at": "2024-02-21T05:18:13.000000Z"
+        "created_at": "2024-01-17T10:17:01.000000Z",
+        "updated_at": "2024-02-22T06:50:57.000000Z"
     }
 }
