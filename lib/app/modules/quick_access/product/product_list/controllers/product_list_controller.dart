@@ -60,21 +60,19 @@ class ProductListController extends GetxController
 
   Rx<int?> selectedCategoryFilter = Rx<int?>(-1);
   void filterProducts({int? categoryID}) {
-    productList.clear();
-    if (categoryID == null || categoryID < 0) {
-      handleSearch();
-    } else {
-      productList.clear();
-      var _filteredList = productsRepo.productList
-          .where(
-            (element) => element.productCategoryId == categoryID,
-          )
-          .toList()
-          .reversed
-          .toList();
+    List<productsModel.Product> _filteredList;
 
-      productList(_filteredList);
+    if (categoryID == null || categoryID < 0) {
+      _filteredList = productsRepo.productList;
+    } else {
+      _filteredList = productsRepo.productList
+          .where((element) => element.productCategoryId == categoryID)
+          .toList();
     }
+
+    productList.clear();
+    productList.addAll(_filteredList.reversed);
+    handleSearch(query: searchController.text);
   }
 
   void handleSearch({String? query}) {
