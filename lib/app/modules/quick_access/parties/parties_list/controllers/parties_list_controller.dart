@@ -1,179 +1,84 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/parties/parties_model.dart' as pm;
 
 class PartiesListController extends GetxController {
+  //--------------------Dependencies--------------------//
   final partiesRepo = PartiesRepoSingleton.instance;
-  var partyList = RxList<Party>([]);
-  var searchedPartyList = RxList<Party>([]);
+  //--------------------Dependencies--------------------//
 
-  //--------Handle Search---------//
-  RxList<Party> searchResults = <Party>[].obs;
-  void handleSearch({
-    required String query,
-    required List<Party> partyList,
-  }) {
-    searchResults.clear();
-    if (query.isNotEmpty) {
-      partyList.forEach((party) {
-        if (party.name!.toLowerCase().contains(query)) {
-          searchResults.add(party);
-        }
-      });
+  //--------------------API Data--------------------//
+  RxBool isLoading = RxBool(false);
+  Future<List<pm.Party>> getPartyList() async {
+    isLoading(true);
+    bool _complete = await partiesRepo.getPartiesList();
+    isLoading(!_complete);
+
+    return partiesRepo.partiesList;
+  }
+  //--------------------API Data--------------------//
+
+  //-------Handle Search & Filter------//
+  late final searchController = TextEditingController();
+  Rx<int?> selectedPartyTypeFilter = Rx<int?>(-1);
+  RxList<pm.Party> partyList = RxList(<pm.Party>[]);
+
+  void filterParties({int? partyTypeID}) {
+    List<pm.Party> _filteredList = [];
+
+    if (partyTypeID == null || partyTypeID < 0) {
+      _filteredList = partiesRepo.partiesList;
+    } else {
+      _filteredList = partiesRepo.partiesList
+          .where((element) => element.partyType == partyTypeID.toString())
+          .toList();
     }
+
+    partyList.clear();
+    partyList.addAll(_filteredList.reversed);
+    handleSearch(query: searchController.text);
+  }
+
+  void handleSearch({String? query}) {
+    partyList.clear();
+    bool _filtering = selectedPartyTypeFilter.value != null &&
+        selectedPartyTypeFilter.value! > 0;
+
+    if (!_filtering && (query == null || query.isEmpty)) {
+      // If no category is selected and no query is provided, add all products
+      partyList.addAll(partiesRepo.partiesList);
+      return update();
+    }
+
+    String _trimmedQuery = query?.trim().toLowerCase() ?? '';
+
+    var _foundList = partiesRepo.partiesList.where((element) {
+      var _partyTypeFilter = _filtering
+          ? element.partyType == selectedPartyTypeFilter.value.toString()
+          : true;
+
+      var _nameFilter =
+          element.name?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
+
+      var _phoneFilter =
+          element.phone?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
+
+      var _emailFilter =
+          element.email?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
+
+      return _partyTypeFilter && (_nameFilter || _phoneFilter || _emailFilter);
+    }).toList();
+
+    partyList.addAll(_foundList);
     update();
   }
-
-  //--------Get Parties Data---------//
-  RxBool isLoading = false.obs;
-  var pageNumber = 1.obs;
-  var isLastPage = false.obs;
-  var scrollController = ScrollController();
-
-  pagination() {
-    scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent ==
-              scrollController.position.pixels &&
-          !isLastPage.value) {
-        pageNumber++;
-        getPartiesPages();
-        update();
-      }
-    });
-  }
-
-  Future<void> getParties() async {
-    isLoading(true);
-    partyList.clear();
-    try {
-      final result = await partiesRepo.fetchParties(nextPage: "0");
-      if (result.data?.parties?.currentPage == result.data?.parties?.lastPage) {
-        isLastPage(true);
-      } else {
-        isLastPage(false);
-      }
-      pageNumber.value = 1;
-      partyList.addAll(result.data?.parties?.data ?? []);
-      partyList.refresh();
-      isLoading(false);
-      update();
-    } catch (error) {
-      print('Error fetching Parties list: $error');
-      isLoading(false);
-    }
-  }
-
-  Future<void> getSearchedParties(String query) async {
-    isLoading(true);
-    partyList.clear();
-    try {
-      final result =
-          await partiesRepo.fetchParties(nextPage: "0", searchQuery: query);
-      partyList.addAll(result.data?.parties?.data ?? []);
-      partyList.refresh();
-      isLoading(false);
-      update();
-    } catch (error) {
-      print('Error fetching Parties list: $error');
-      isLoading(false);
-    }
-  }
-
-  Future<void> getPartiesPages() async {
-    isLoading(true);
-    try {
-      final result =
-          await partiesRepo.fetchParties(nextPage: pageNumber.value.toString());
-      if (result.data?.parties?.currentPage == result.data?.parties?.lastPage) {
-        isLastPage(true);
-      }
-      partyList.addAll(result.data?.parties?.data ?? []);
-      partyList.refresh();
-      isLoading(false);
-      update();
-    } catch (error) {
-      print('Error fetching Parties list: $error');
-      isLoading(false);
-    }
-  }
-
-  //------------Parties List Filter Properties------------//
-  late final TextEditingController searchController = TextEditingController();
-  final int pageSize = 4;
-  String? selectedPartyType;
-  String? selectedStatus;
-
-  Map<String, Map<String, dynamic>> filters = {
-    'Party Type': {
-      'All Parties': null,
-      'Supplier': '1',
-      'Dealer': '2',
-      'Retailer': '3',
-      'Wholesaler': '4',
-    },
-    'Status': {
-      'Paid': 'Paid',
-      'Due': 'Due',
-    },
-  };
-
-  //------------Parties List Filter Properties------------//
-
-  //------------Parties List Pagination Properties------------//
-  final PagingController<int, Party> pagingController =
-      PagingController(firstPageKey: 1);
-
-  Future<List<Party>> getPartiesList(int pageKey) async {
-    try {
-      final result = await partiesRepo.searchPartiesList(
-        nextPage: pageKey.toString(),
-        searchQuery: searchController.text,
-        filter: selectedPartyType,
-      );
-
-      if (result != null) {
-        var _data = result['data'] as PartiesModel;
-
-        return _data.data?.parties?.data ?? [];
-      }
-    } catch (error) {
-      print('Error fetching Parties list: $error');
-    }
-
-    return [];
-  }
-
-  // Future<void> pagination({required int pageKey}) async {
-  //   try {
-  //     final newItems = await getPartiesList(pageKey);
-  //     final isLastPage = newItems.length < pageSize;
-  //
-  //     if (isLastPage) {
-  //       pagingController.appendLastPage(newItems);
-  //     } else {
-  //       final nextPageKey = pageKey + 1;
-  //       pagingController.appendPage(newItems, nextPageKey);
-  //     }
-  //   } catch (error) {
-  //     pagingController.error = error;
-  //   }
-  //
-  //   pagingController.itemList?.forEach((pagedParty) {
-  //     if (!partiesRepo.partiesList.any((party) => pagedParty.id == party.id)) {
-  //       partiesRepo.partiesList.add(pagedParty);
-  //     }
-  //   });
-  // }
-  //------------Parties List Pagination Properties------------//
+  //-------Handle Search & Filter------//
 
   @override
   void onInit() async {
-    getParties();
-    pagination();
-
+    await getPartyList().then((value) => handleSearch());
     super.onInit();
   }
 }

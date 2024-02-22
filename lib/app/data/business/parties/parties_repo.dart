@@ -53,7 +53,7 @@ class _PartiesRepository {
     bool loadingComplete = true;
     if (partiesList.isEmpty) {
       loadingComplete = false;
-      var _partiesModel = await fetchParties();
+      var _partiesModel = await _fetchParties(perPage: 2500);
       partiesList = _partiesModel.data?.parties?.data ?? <Party>[];
       loadingComplete = true;
     }
@@ -61,7 +61,9 @@ class _PartiesRepository {
   }
 
   Future<void> updatePartiesList() async {
-    // partiesList = await _fetchParties();
+    await _fetchParties().then(
+      (value) => partiesList = value.data?.parties?.data ?? [],
+    );
   }
 
   Future<Map<String, dynamic>?> searchPartiesList({
@@ -72,7 +74,7 @@ class _PartiesRepository {
   }) async {
     bool _loading = true;
 
-    var _data = await fetchParties(
+    var _data = await _fetchParties(
       filter: filter,
       searchQuery: searchQuery,
       nextPage: nextPage,
@@ -83,11 +85,12 @@ class _PartiesRepository {
     return {"loading": _loading, "data": _data};
   }
 
-  Future<PartiesModel> fetchParties({
+  Future<PartiesModel> _fetchParties({
     String? filter,
     String? searchQuery,
     String? nextPage,
     String? extend,
+    int? perPage,
   }) async {
     String _token = await _getJWT();
     Map<String, dynamic> queryParam = {
@@ -95,6 +98,7 @@ class _PartiesRepository {
       "search": searchQuery,
       "page": nextPage,
       "extend": extend,
+      "per_page": perPage?.toString(),
     };
     try {
       dio.Response _response = await _dioClient

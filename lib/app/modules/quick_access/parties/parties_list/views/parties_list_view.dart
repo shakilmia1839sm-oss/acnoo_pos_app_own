@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,167 +11,98 @@ import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../controllers/parties_list_controller.dart';
 
 class PartiesListView extends StatelessWidget {
-  const PartiesListView({Key? key}) : super(key: key);
+  const PartiesListView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PartiesListController>(
+    return GetX<PartiesListController>(
       init: PartiesListController(),
-      builder: (controller) => GestureDetector(
-        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text('Parties List'),
-            /* actions: [
-                Padding(
-                padding: REdgeInsets.symmetric(vertical: 16, horizontal: 24),
-                child: DropdownButton2(
-                  underline: SizedBox(),
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 12.spMax,
-                    color: AcnooAppColors.k02,
-                  ),
-                  customButton: Container(
-                    padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kLine,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Row(
-                      children: [
-                        Obx(
-                          () => Text(
-                            controller.selectedFilterFrequency.value,
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 12.spMax,
-                              fontWeight: FontWeight.w500,
-                              color: AcnooAppColors.kWhite,
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text('Party List'),
+        ),
+
+        //Action Button
+        bottomNavigationBar: Container(
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          color: AcnooAppColors.kWhite,
+          child: TextButton(
+            onPressed: () async => await Get.toNamed(
+              '/add-parties',
+              arguments: {'isEditMode': false},
+            )?.then((value) => controller.update()),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('+ Add Parties'),
+          ),
+        ),
+
+        body: AcnooScaffoldContainer(
+          topBar: AcnooSearchInputField(
+            onFilterTap: () => showModalBottomSheet(
+              context: context,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(30),
+                ),
+              ),
+              builder: (context) => AcnooFilterBottomSheet(
+                filters: [
+                  AcnooCustomFilters(
+                    title: 'Party Type',
+                    filterItems: [
+                      DropdownMenuItem(child: Text('All'), value: -1),
+                      ...[
+                        "Supplier",
+                        "Dealer",
+                        "Retailer",
+                        "Wholesaler",
+                      ]
+                          .asMap()
+                          .entries
+                          .map(
+                            (partyType) => DropdownMenuItem(
+                              child: Text(partyType.value),
+                              value: partyType.key + 1,
                             ),
-                          ),
-                        ),
-                        RSizedBox(width: 6),
-                        Icon(
-                          UniconsLine.angle_down,
-                          size: 16.sp,
-                          color: AcnooAppColors.kWhite,
-                        ),
-                      ],
-                    ),
-                  ),
-                  items: controller.filterFrequency
-                      .map(
-                        (e) => DropdownMenuItem(
-                          child: Text(e),
-                          value: e,
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) =>
-                      controller.selectedFilterFrequency.value = value!,
-                ),
-              )
-            ],*/
-          ),
-
-          //Action Button
-          bottomNavigationBar: Container(
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            color: AcnooAppColors.kWhite,
-            child: TextButton(
-              onPressed: () async => await Get.toNamed(
-                '/add-parties',
-                arguments: {'isEditMode': false},
-              )?.then((value) => controller.update()),
-              style: AcnooButtonStyle.kPrimaryTextButton,
-              child: Text('+ Add Parties'),
-            ),
-          ),
-
-          body: AcnooScaffoldContainer(
-            topBar: Visibility(
-              visible: !controller.isLoading.value,
-              //SearchField
-              child: Padding(
-                padding: REdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: AcnooSearchInputField(
-                  onFilterTap: () => showModalBottomSheet(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(30),
-                      ),
-                    ),
-                    context: context,
-                    builder: (context) => AcnooFilterBottomSheet<dynamic>(
-                      filters: controller.filters.entries
-                          .map((filter) => AcnooCustomFilters<dynamic>(
-                                title: filter.key,
-                                filterItems: filter.value.entries
-                                    .map((e) => DropdownMenuItem<dynamic>(
-                                          child: Text(e.key),
-                                          value: e.value,
-                                        ))
-                                    .toList(),
-                              ))
-                          .toList(),
-                      selectedValues: {
-                        "Party Type": controller.selectedPartyType,
-                        "Status": controller.selectedStatus,
-                      },
-                      onChanged: (value) {
-                        controller.selectedPartyType = value?["Party Type"];
-                        controller.selectedStatus = value?["Status"];
-                        print(controller.selectedPartyType);
-                        print(controller.selectedStatus);
-                      },
-                    ),
-                  ),
-                  onChanged: (value) {
-                    if (value == "") {
-                      controller.getParties();
-                    } else {
-                      controller.getSearchedParties(value);
-                    }
-                  },
-                ),
+                          )
+                          .toList()
+                    ],
+                  )
+                ],
+                selectedValues: {
+                  "Party Type": controller.selectedPartyTypeFilter.value
+                },
+                onChanged: (value) {
+                  controller.selectedPartyTypeFilter(value?["Party Type"]);
+                  controller.filterParties(
+                    partyTypeID: controller.selectedPartyTypeFilter.value,
+                  );
+                },
               ),
             ),
-            child: RefreshIndicator.adaptive(
-              triggerMode: RefreshIndicatorTriggerMode.anywhere,
-              onRefresh: () {
-                controller.partyList.clear();
+            onChanged: (value) {
+              controller.searchController.text = value;
+              controller.handleSearch(query: value);
+            },
+          ).marginSymmetric(horizontal: 20, vertical: 16),
+          child: controller.isLoading.value
+              ? Center(child: CircularProgressIndicator())
+              : controller.partyList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: 'No parties found!')
+                  : ListView.builder(
+                      itemCount: controller.partyList.length,
+                      itemBuilder: (context, index) {
+                        final _party = controller.partyList[index];
 
-                return controller.getParties();
-              },
-              child: SingleChildScrollView(
-                controller: controller.scrollController,
-                physics: AlwaysScrollableScrollPhysics(),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ListView.builder(
-                        physics: NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        itemCount: controller.partyList.length,
-                        itemBuilder: (context, index) {
-                          return CustomerTile(
-                            party: controller.partyList[index],
-                            onTap: () async => await Get.toNamed(
-                              '/party-details',
-                              arguments: {'party': controller.partyList[index]},
-                            )?.then((value) => controller.update()),
-                          );
-                        }),
-                    controller.isLoading.value
-                        ? Center(child: CircularProgressIndicator())
-                        : SizedBox()
-                  ],
-                ),
-              ),
-            ),
-          ),
+                        return CustomerTile(
+                          party: _party,
+                          onTap: () async => await Get.toNamed(
+                            '/party-details',
+                            arguments: {'party': controller.partyList[index]},
+                          )?.then((value) => controller.update()),
+                        );
+                      },
+                    ),
         ),
       ),
     );
