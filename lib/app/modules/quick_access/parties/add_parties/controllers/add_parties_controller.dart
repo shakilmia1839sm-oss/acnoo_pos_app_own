@@ -11,8 +11,6 @@ import '../../../../../data/business/parties/add_parties_model.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
-import '../../parties_list/controllers/parties_list_controller.dart';
-import '../../party_details/controllers/party_details_controller.dart';
 
 class AddPartiesController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -20,32 +18,6 @@ class AddPartiesController extends GetxController
   final imagePickerController = Get.put(AcnooImagePickerController());
   final partiesRepo = PartiesRepoSingleton.instance;
   final apiConf = AcnooAppApi();
-
-  PartyDetailsController? _partyDetailsController;
-  PartiesListController? _partiesListController;
-  //-------Update Dependency--------//
-  void _findDepency() {
-    if (Get.isRegistered<PartyDetailsController>()) {
-      _partyDetailsController = Get.find<PartyDetailsController>();
-    } else {
-      _partyDetailsController =
-          Get.put<PartyDetailsController>(PartyDetailsController());
-    }
-    if (Get.isRegistered<PartiesListController>()) {
-      _partiesListController = Get.find<PartiesListController>();
-    } else {
-      _partiesListController =
-          Get.put<PartiesListController>(PartiesListController());
-    }
-  }
-
-  void _updateDependency() {
-    _findDepency();
-
-    _partiesListController?.getParties();
-    _partyDetailsController?.onInit();
-  }
-  //-------Update Dependency--------//
   //--------------------Dependencies--------------------//
 
   //--------------------Set Edit Mode--------------------//
@@ -236,7 +208,8 @@ class AddPartiesController extends GetxController
             return _result['message']?['message']?.toString();
           }
 
-          _updateDependency();
+          await partiesRepo.updatePartiesList();
+
           return null;
         },
         loadingWidget: loadingWidget,
@@ -265,8 +238,7 @@ class AddPartiesController extends GetxController
           if (_statusCode != 200) {
             return _result['message']?['message']?.toString();
           }
-
-          _updateDependency();
+          await partiesRepo.updatePartiesList();
           return null;
         },
         loadingWidget: loadingWidget,

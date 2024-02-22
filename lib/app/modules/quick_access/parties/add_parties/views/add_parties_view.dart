@@ -7,6 +7,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 
 import '../controllers/add_parties_controller.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -30,8 +31,12 @@ class AddPartiesView extends StatelessWidget {
             onPressed: () async {
               if (controller.formKey.currentState!.validate()) {
                 var _status = await (controller.isEditMode
-                    ? controller.handleUpdatingParty()
-                    : controller.handleAddingParty());
+                    ? controller.handleUpdatingParty(
+                        loadingWidget: AcnooLoadingWidget(),
+                      )
+                    : controller.handleAddingParty(
+                        loadingWidget: AcnooLoadingWidget(),
+                      ));
 
                 if (_status != null) {
                   return showScaffoldToast(
@@ -40,7 +45,7 @@ class AddPartiesView extends StatelessWidget {
                   );
                 }
 
-                Get.back();
+                Get.back(result: {"updated": true});
               }
             },
             style: AcnooButtonStyle.kPrimaryTextButton,
