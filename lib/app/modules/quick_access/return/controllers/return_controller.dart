@@ -57,7 +57,7 @@ class ReturnController extends GetxController {
     selectedParty(
       partiesRepo.partiesList.firstWhere(
         (element) =>
-            element.id == (saleInvoice?.partyId ?? purchaseInvoice?.partyId),
+            element?.id == (saleInvoice?.partyId ?? purchaseInvoice?.partyId),
       ),
     );
     invoiceTotalAmount =
@@ -81,12 +81,12 @@ class ReturnController extends GetxController {
   //--------Form Controller---------//
 
   //-------Selected Options--------//
-  List<partiesModel.Party> customerList = <partiesModel.Party>[];
+  List<partiesModel.Party?> customerList = <partiesModel.Party?>[];
   Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
 
   void getCustomerList() {
     customerList = partiesRepo.partiesList
-        .where((element) => element.partyType != "1")
+        .where((element) => element?.partyType != "1")
         .toList();
   }
 
@@ -161,7 +161,7 @@ class ReturnController extends GetxController {
           ),
         );
       }
-    }else if(_selectedData is PurchaseData) {
+    } else if (_selectedData is PurchaseData) {
       for (var _item in _selectedData.purchaseDetails!) {
         var _d = productRepo.productList
             .firstWhere((element) => element.id == _item.productId);
@@ -251,30 +251,27 @@ class ReturnController extends GetxController {
             paidAmount: calculcateSubtotal(),
             paymentBy: selectedPayment.value,
             note: descriptionController.text,
-            image: image.value, paymentTypeId: selectedPaymentType ?? 0,
+            image: image.value,
+            paymentTypeId: selectedPaymentType ?? 0,
           );
-          if(result?["statusCode"] == 200){
-            ScaffoldMessenger.of(Get.context!).showSnackBar(
-              SnackBar(
-                content: Text("Sale Returned Successfully"),
-                backgroundColor: Colors.green,
-                duration: const Duration(seconds: 3),
-              )
-            );
+          if (result?["statusCode"] == 200) {
+            ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
+              content: Text("Sale Returned Successfully"),
+              backgroundColor: Colors.green,
+              duration: const Duration(seconds: 3),
+            ));
             Get.back();
-          }else{
-            ScaffoldMessenger.of(Get.context!).showSnackBar(
-              SnackBar(
-                content: Text(result?["message"] ?? "Error Occured"),
-                backgroundColor: Colors.red,
-                duration: const Duration(seconds: 3),
-              )
-            );
+          } else {
+            ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
+              content: Text(result?["message"] ?? "Error Occured"),
+              backgroundColor: Colors.red,
+              duration: const Duration(seconds: 3),
+            ));
           }
         },
-    loadingWidget: Center(
-      child: AcnooLoadingWidget(),
-    ),
+        loadingWidget: Center(
+          child: AcnooLoadingWidget(),
+        ),
       );
   //-------API Requests--------//
 

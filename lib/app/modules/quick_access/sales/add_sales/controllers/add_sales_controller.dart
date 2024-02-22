@@ -104,12 +104,13 @@ class AddSalesController extends GetxController {
             break;
           case "Credit":
             {
-              try{
+              try {
                 selectedParty(
                   partiesRepo.partiesList.firstWhere(
-                          (element) => element.id == editSaleValue?.partyId),
+                    (element) => element?.id == editSaleValue?.partyId,
+                  ),
                 );
-              }catch(e){
+              } catch (e) {
                 selectedParty(partiesModel.Party(
                   id: editSaleValue?.partyId,
                   name: editSaleValue?.party?.name,
@@ -1118,7 +1119,6 @@ class AddSalesController extends GetxController {
       checkIfEditMode(isEditMode);
       update();
     });
-
 
     print(customerList.length);
     super.onInit();
