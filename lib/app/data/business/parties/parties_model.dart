@@ -238,8 +238,8 @@ class BalanceInfo {
   BalanceInfo({this.openingBalance, this.openingBalanceType});
 
   factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
-        openingBalance: json["opening_balance"],
-        openingBalanceType: json["opening_balance_type"],
+        openingBalance: json["opening_balance"].toString(),
+        openingBalanceType: json["opening_balance_type"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
