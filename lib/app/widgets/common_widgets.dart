@@ -530,8 +530,9 @@ class AcnooInitialsAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<String> nameParts = fullName.split(" ");
-    String firstInitial = nameParts.isNotEmpty ? nameParts[0][0] : '';
-    String lastInitial = nameParts.length > 1 ? nameParts.last[0] : '';
+    String firstInitial = nameParts.isNotEmpty ? _getInitial(nameParts[0]) : '';
+    String lastInitial =
+        nameParts.length > 1 ? _getInitial(nameParts.last) : '';
 
     return Container(
       width: size,
@@ -550,6 +551,10 @@ class AcnooInitialsAvatar extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _getInitial(String name) {
+    return name.isNotEmpty ? name[0] : '';
   }
 }
 
