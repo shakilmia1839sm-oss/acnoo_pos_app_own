@@ -5,13 +5,12 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../../data/business/parties/parties_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/party_details_controller.dart';
 
 class PartyDetailsView extends StatelessWidget {
-  const PartyDetailsView({Key? key}) : super(key: key);
+  const PartyDetailsView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PartyDetailsController>(
@@ -26,10 +25,9 @@ class PartyDetailsView extends StatelessWidget {
                 "isEditMode": true,
                 "editPartyValue": controller.party,
               })?.then((value) async {
-                value != null && value is Party
-                    ? controller.party = value
-                    : null;
-
+                if (value != null && value is Map) {
+                  controller.getParty(controller.party?.id);
+                }
                 controller.update();
               }),
               icon: Icon(FeatherIcons.edit2),
@@ -40,7 +38,7 @@ class PartyDetailsView extends StatelessWidget {
                   msg: 'Are you sure you want to delete this party?',
                   onCancel: () => Get.close(1),
                   onYes: () async {
-                    await controller.deleteParty(controller.party.id!).then(
+                    await controller.deleteParty(controller.party!.id!).then(
                           (value) => Get.close(2),
                         );
                   },
@@ -82,7 +80,7 @@ class PartyDetailsView extends StatelessWidget {
                       Align(
                         alignment: Alignment.center,
                         child: AcnooInitialsAvatar(
-                          fullName: controller.party.name ?? '',
+                          fullName: controller.party?.name ?? '',
                           size: 100.spMax,
                         ),
                       ),
@@ -94,7 +92,7 @@ class PartyDetailsView extends StatelessWidget {
                         child: Column(
                           children: [
                             Text(
-                              "${controller.party.name}",
+                              "${controller.party?.name}",
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 17.sp,
                               ),
@@ -121,7 +119,7 @@ class PartyDetailsView extends StatelessWidget {
                             Expanded(
                               child: InkWell(
                                 onTap: () => controller
-                                    .handleCall(controller.party.phone),
+                                    .handleCall(controller.party?.phone),
                                 child: AspectRatio(
                                   aspectRatio: 110 / 78,
                                   child: Container(
@@ -163,7 +161,7 @@ class PartyDetailsView extends StatelessWidget {
                             Expanded(
                               child: InkWell(
                                 onTap: () => controller
-                                    .handleSMS(controller.party.phone),
+                                    .handleSMS(controller.party?.phone),
                                 child: AspectRatio(
                                   aspectRatio: 110 / 78,
                                   child: Container(
@@ -204,7 +202,7 @@ class PartyDetailsView extends StatelessWidget {
                               child: //Email
                                   InkWell(
                                 onTap: () => controller
-                                    .handleEmail(controller.party.email),
+                                    .handleEmail(controller.party?.email),
                                 child: AspectRatio(
                                   aspectRatio: 110 / 78,
                                   child: Container(
@@ -252,13 +250,13 @@ class PartyDetailsView extends StatelessWidget {
                       ),
                       RSizedBox(height: 8),
                       AcnooInfoRow(
-                          title: 'Name', value: controller.party.name ?? ''),
+                          title: 'Name', value: controller.party?.name ?? ''),
                       AcnooInfoRow(
                           title: 'Phone Number',
-                          value: controller.party.phone ?? ''),
+                          value: controller.party?.phone ?? ''),
                       AcnooInfoRow(
                           title: 'Address',
-                          value: controller.party.address ?? 'N/A'),
+                          value: controller.party?.address ?? 'N/A'),
                       /*AcnooInfoRow(
                         title: 'Reward Point',
                         value: 0.toString(),
@@ -268,17 +266,18 @@ class PartyDetailsView extends StatelessWidget {
                       AcnooInfoRow(
                         title: 'Opening Balance',
                         value:
-                            controller.party.balanceInfo?.openingBalance ?? '',
+                            controller.party?.balanceInfo?.openingBalance ?? '',
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: AcnooAppColors.k05,
                         ),
                       ),
                       Visibility(
-                        visible: controller.party.partyType != "1",
+                        visible: controller.party?.partyType != "1",
                         child: AcnooInfoRow(
                           title: 'Credit Limit',
-                          value: (controller.party.creditLimit ?? 0).toString(),
+                          value:
+                              (controller.party?.creditLimit ?? 0).toString(),
                           valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.spMax, color: AcnooAppColors.k05),
                         ),
