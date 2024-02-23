@@ -38,7 +38,7 @@ class PartyDetailsView extends StatelessWidget {
                   msg: 'Are you sure you want to delete this party?',
                   onCancel: () => Get.close(1),
                   onYes: () async {
-                    await controller.deleteParty(controller.party!.id!).then(
+                    await controller.deleteParty(controller.party?.id).then(
                           (value) => Get.close(2),
                         );
                   },

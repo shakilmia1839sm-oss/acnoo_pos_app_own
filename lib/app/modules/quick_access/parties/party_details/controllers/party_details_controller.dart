@@ -78,7 +78,8 @@ class PartyDetailsController extends GetxController {
     }
   }
 
-  Future<void> deleteParty(int partyID) async {
+  Future<void> deleteParty(int? partyID) async {
+    if (partyID == null) return;
     await Get.showOverlay(
       asyncFunction: () async {
         try {
