@@ -162,18 +162,30 @@ class AddPartiesView extends StatelessWidget {
               hintText: 'Select party type',
             ),
             items: [
-              "Supplier",
-              "Dealer",
-              "Retailer",
-              "Wholesaler",
-            ]
-                .asMap()
-                .entries
-                .map((partyType) => DropdownMenuItem(
-                      child: Text(partyType.value),
-                      value: (partyType.key + 1),
-                    ))
-                .toList(),
+              if (!controller.isEditMode ||
+                  controller.editPartyValue?.partyType == '1') ...[
+                DropdownMenuItem(
+                  child: Text("Supplier"),
+                  value: 1,
+                ),
+              ],
+              if (!controller.isEditMode ||
+                  (controller.isEditMode &&
+                      controller.editPartyValue?.partyType != '1')) ...[
+                DropdownMenuItem(
+                  child: Text("Dealer"),
+                  value: 2,
+                ),
+                DropdownMenuItem(
+                  child: Text("Retailer"),
+                  value: 3,
+                ),
+                DropdownMenuItem(
+                  child: Text("Wholesaler"),
+                  value: 4,
+                ),
+              ],
+            ],
             value: controller.selectedPartyType,
             onChanged: (value) {
               controller.selectedPartyType = value;
