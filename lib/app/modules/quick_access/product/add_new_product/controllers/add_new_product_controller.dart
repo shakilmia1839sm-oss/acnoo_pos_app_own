@@ -8,10 +8,8 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
-import '../../../../../data/products/capacity/capacities_model.dart' as cp;
 import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
-import '../../../../../data/products/colors/colors_model.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_model.dart'
     as brandModel;
@@ -20,15 +18,12 @@ import '../../../../../data/products/product_brand_model/product_brand_model_rep
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
-import '../../../../../data/products/sizes/sizes_model.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
-import '../../../../../data/products/types/types_model.dart';
 import '../../../../../data/products/types/types_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/warranty/warranty_repo.dart';
 import '../../../../../data/products/weight/weight_repo.dart';
-import '../../../../../data/products/weight/weights_mode.dart' as wm;
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
@@ -47,24 +42,6 @@ class AddNewProductController extends GetxController
   final productCapacityRepo = ProductCapacityRepoSingleton.instance;
   final productTypeRepo = ProductTypeRepoSingleton.instance;
   final productWarrantyRepo = ProductWarrantyRepoSingleton.instance;
-  var productColor = <ProductColor>[].obs;
-  Future<bool> updateColorList() async {
-    productColorRepo.fetchColors().then((value) {
-      productColor.clear();
-      productColor.value = value;
-      productColor.refresh();
-      update();
-    });
-    return true;
-  }
-
-  List<num> deletedIndex = [];
-  List<num> variationQuantity = [];
-  List<ProductColor> colorList = [];
-  List<ProductSize> sizeList = [];
-  List<wm.Weight> weightList = [];
-  List<cp.Capacity> capacityList = [];
-  List<Types> typeList = [];
 
   RxBool isLoading = false.obs;
   Future<void> fetchRepoData() async {
@@ -79,7 +56,6 @@ class AddNewProductController extends GetxController
     await brandRepo.getBrandList();
     await unitRepo.getUnitList();
     await warehouseRepo.getWarehouseList();
-    await updateColorList();
     await productWeightRepo.getWeightList();
     await productSizeRepo.getSizeList();
     await productTypeRepo.getTypeList();
@@ -114,7 +90,6 @@ class AddNewProductController extends GetxController
       }
     }
   }
-
   //-----------Providers----------//
 
   final apiConf = AcnooAppApi();
@@ -293,8 +268,8 @@ class AddNewProductController extends GetxController
   Rx<num?> selectedUnit = Rx<num?>(null);
   Rx<num?> selectedWarehouse = Rx<num?>(null);
   List<String> serialNumbers = <String>[];
-  RxList<productsModel.CustomVariation> variations =
-      <productsModel.CustomVariation>[].obs;
+  RxList<productsModel.CustomVariation?> variationList =
+      RxList(<productsModel.CustomVariation?>[]);
   // Stock Info
 
   // Pricing Info
@@ -305,37 +280,10 @@ class AddNewProductController extends GetxController
   // Pricing Info
 
   //------Selected Options-------//
-
-  //--------Variation Related Fields--------//
-  List<int> variationIndex = [];
-  var variationList = 1.obs;
-
-  bool validateVariation() {
-    variationIndex.clear();
-    for (int i = 0; i < dataList.length; i++) {
-      if (dataList[i].quantity <= 0) {
-        variationIndex.add(i);
-      }
-    }
-
-    update();
-    return variationIndex.isEmpty;
-  }
-
-  List<productsModel.CustomVariation> dataList = [
-    productsModel.CustomVariation(quantity: 0),
-  ];
-  //--------Variation Related Fields--------//
   //-------------Form Fields Props-------------//
 
   //Drawer Settings
   Map<String, Map<String, bool>> drawerSettings = {};
-
-  List<String> barcodeScannerType = [
-    "USB Scanner",
-    "Phone camera",
-  ];
-  RxString selectedBarcodeScannerType = ''.obs;
 
   //-------------Add Product Function--------------//
   void handleAddProduct({Widget? loadingWidget}) => Get.showOverlay(
@@ -487,7 +435,6 @@ class AddNewProductController extends GetxController
   void onInit() async {
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() => update());
-    selectedBarcodeScannerType.value = barcodeScannerType.first;
 
     isEditMode = Get.arguments['isEditMode'] ?? false;
     checkIfEditMode(isEditMode).then((value) => update());

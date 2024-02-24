@@ -5,7 +5,6 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
-import '../../../../add_new_product/controllers/add_new_product_controller.dart';
 
 class AddNewProductColorController extends GetxController {
   final productColorRepo = ProductColorRepoSingleton.instance;
@@ -28,8 +27,8 @@ class AddNewProductColorController extends GetxController {
 
           if (result) {
             await productColorRepo.updateColorList();
-            var addProductController = Get.find<AddNewProductController>();
-            addProductController.update();
+            // var addProductController = Get.find<AddNewProductController>();
+            // addProductController.update();
             Get.back();
           } else {
             showScaffoldToast(
@@ -55,7 +54,7 @@ class AddNewProductColorController extends GetxController {
     bool hasConnection = await InternetConnectionChecker().hasConnection;
 
     //Get the brand id
-    int colorID = editValue!.id;
+    int colorID = editValue!.id!;
 
     if (hasConnection) {
       Get.showOverlay(
@@ -90,7 +89,7 @@ class AddNewProductColorController extends GetxController {
 
     String trimmedValue = value.trim();
     for (var color in colorList) {
-      if (color.name.toLowerCase() == trimmedValue.toLowerCase()) {
+      if (color.name?.toLowerCase() == trimmedValue.toLowerCase()) {
         return 'Color name already exists';
       }
     }
@@ -108,7 +107,7 @@ class AddNewProductColorController extends GetxController {
   @override
   void onReady() {
     editValue = isEditMode ? Get.arguments['editValue'] : null;
-    colorNameController.text = isEditMode ? editValue!.name : '';
+    colorNameController.text = isEditMode ? (editValue?.name ?? '') : '';
     hexCodeController.text = isEditMode ? editValue?.hexCode ?? "" : '';
 
     super.onReady();

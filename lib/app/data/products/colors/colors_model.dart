@@ -1,66 +1,66 @@
-// To parse this JSON data, do
-//
-//     final colorsModel = colorsModelFromJson(jsonString);
-
-import 'dart:convert';
-
-ColorsModel colorsModelFromJson(String str) =>
-    ColorsModel.fromJson(json.decode(str));
-
-String colorsModelToJson(ColorsModel data) => json.encode(data.toJson());
-
 class ColorsModel {
-  Data data;
+  bool? success;
+  Message? message;
+  Data? data;
 
   ColorsModel({
-    required this.data,
+    this.success,
+    this.message,
+    this.data,
   });
 
   factory ColorsModel.fromJson(Map<String, dynamic> json) => ColorsModel(
-        data: Data.fromJson(json["data"]),
+        success: json["success"],
+        message:
+            json["message"] == null ? null : Message.fromJson(json["message"]),
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "data": data.toJson(),
+        "success": success,
+        "message": message?.toJson(),
+        "data": data?.toJson(),
       };
 }
 
 class Data {
-  List<ProductColor> colors;
+  List<ProductColor>? colors;
 
   Data({
-    required this.colors,
+    this.colors,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        colors: List<ProductColor>.from(
-            json["colors"].map((x) => ProductColor.fromJson(x))),
+        colors: json["colors"] == null
+            ? []
+            : List<ProductColor>.from(
+                json["colors"]!.map((x) => ProductColor.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "colors": List<dynamic>.from(colors.map((x) => x.toJson())),
+        "colors": colors == null
+            ? []
+            : List<dynamic>.from(colors!.map((x) => x.toJson())),
       };
 }
 
 class ProductColor {
-  int id;
-  int businessId;
-  String name;
-  dynamic hexCode;
-  int status;
-  DateTime createdAt;
-  DateTime updatedAt;
-  // int laravelThroughKey;
+  int? id;
+  int? businessId;
+  String? name;
+  String? hexCode;
+  int? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   ProductColor({
-    required this.id,
-    required this.businessId,
-    required this.name,
-    required this.hexCode,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    // required this.laravelThroughKey,
+    this.id,
+    this.businessId,
+    this.name,
+    this.hexCode,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory ProductColor.fromJson(Map<String, dynamic> json) => ProductColor(
@@ -69,9 +69,12 @@ class ProductColor {
         name: json["name"],
         hexCode: json["hex_code"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        // laravelThroughKey: json["laravel_through_key"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -80,8 +83,27 @@ class ProductColor {
         "name": name,
         "hex_code": hexCode,
         "status": status,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
-        // "laravel_through_key": laravelThroughKey,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
+}
+
+class Message {
+  String? message;
+  String? alertType;
+
+  Message({
+    this.message,
+    this.alertType,
+  });
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+        message: json["message"],
+        alertType: json["alert-type"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "alert-type": alertType,
       };
 }

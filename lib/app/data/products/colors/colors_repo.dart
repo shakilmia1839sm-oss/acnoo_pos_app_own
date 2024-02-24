@@ -49,7 +49,7 @@ class _ProductColorsRepository {
         var responseData = jsonDecode(response.body);
 
         ColorsModel colorModel = ColorsModel.fromJson(responseData);
-        return colorModel.data.colors;
+        return colorModel.data?.colors ?? [];
       } else {
         return [];
       }

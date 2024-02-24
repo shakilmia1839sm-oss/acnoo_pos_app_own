@@ -1,4 +1,9 @@
 import 'dart:convert';
+import '../colors/colors_model.dart' as colorModel;
+import '../sizes/sizes_model.dart' as sizeModel;
+import '../weight/weights_mode.dart' as weightModel;
+import '../capacity/capacities_model.dart' as capacityModel;
+import '../types/types_model.dart' as typeModel;
 
 class ProductsModel {
   bool? success;
@@ -458,6 +463,7 @@ class ProductStocks {
   num? capacityId;
   num? weightId;
   Color? color;
+  num? quantity;
   Size? size;
   Capacity? capacity;
   Weight? weight;
@@ -471,6 +477,7 @@ class ProductStocks {
     this.typeId,
     this.capacityId,
     this.weightId,
+    this.quantity,
     this.color,
     this.size,
     this.capacity,
@@ -499,6 +506,9 @@ class ProductStocks {
     }
     if (json["weight_id"] is num) {
       weightId = json["weight_id"];
+    }
+    if (json["quantity"] is num) {
+      quantity = json["quantity"];
     }
     if (json["color"] is Map) {
       color = json["color"] == null ? null : Color.fromJson(json["color"]);
@@ -715,18 +725,19 @@ class Message {
 }
 
 class CustomVariation {
-  num? colorID;
-  num? sizeID;
-  num? weightId;
-  num? capacityId;
-  num? typeId;
+  colorModel.ProductColor? color;
+  sizeModel.ProductSize? size;
+  weightModel.Weight? weight;
+  capacityModel.Capacity? capacity;
+  typeModel.Types? type;
   num quantity;
+
   CustomVariation({
-    this.colorID,
-    this.sizeID,
-    this.weightId,
-    this.capacityId,
-    this.typeId,
+    this.color,
+    this.size,
+    this.weight,
+    this.capacity,
+    this.type,
     required this.quantity,
   });
 }

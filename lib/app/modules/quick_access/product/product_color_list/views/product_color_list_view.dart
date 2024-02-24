@@ -67,8 +67,8 @@ class ProductColorListView extends StatelessWidget {
                         yourMsg: 'No Brand Added Yet',
                       )
                     : ListView.builder(
-                        itemCount:
-                            controller.productColorRepo.productColor.value.length,
+                        itemCount: controller
+                            .productColorRepo.productColor.value.length,
                         itemBuilder: (context, index) => Container(
                           padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
                           decoration: BoxDecoration(
@@ -80,8 +80,9 @@ class ProductColorListView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                controller
-                                    .productColorRepo.productColor.value[index].name,
+                                controller.productColorRepo.productColor[index]
+                                        .name ??
+                                    'N/A',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.spMax,
                                   color: AcnooAppColors.k02,
@@ -117,7 +118,7 @@ class ProductColorListView extends StatelessWidget {
                                         onYes: () {
                                           controller.deleteColor(
                                             controller.productColorRepo
-                                                .productColor.value[index].id,
+                                                .productColor[index].id!,
                                           );
                                           Get.close(1);
                                         },
