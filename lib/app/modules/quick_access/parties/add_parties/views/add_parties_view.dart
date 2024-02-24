@@ -49,7 +49,7 @@ class AddPartiesView extends StatelessWidget {
               }
             },
             style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('Update'),
+            child: Text(controller.isEditMode ? 'Update' : 'Save'),
           ),
         ),
         body: AcnooScaffoldContainer(
