@@ -1,13 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart' as dio;
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
+import '../../../widgets/constants.dart' show AcnooUtils;
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'add_parties_model.dart';
 import 'parties_model.dart';
@@ -271,22 +270,29 @@ class _PartiesRepository {
     }
   }
 
-  Future<void> deleteParty(int partyID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteParty(int partyID) async {
+    String _token = await _getJWT();
     try {
-      http.Response response = await http.delete(
-        Uri.parse(_apiConf.baseUrl + _apiConf.partiesList + '/$partyID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
+      dio.Response _response = await _dioClient.delete(
+        _apiConf.baseUrl + _apiConf.partiesList + '/$partyID',
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $_token",
+            "Accept": "application/json",
+          },
+        ),
       );
 
-      updatePartiesList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
+      await updatePartiesList();
+      return {
+        "statusCode": _response.statusCode,
+        "message": _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.response?.data,
+      };
     }
   }
 }

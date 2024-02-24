@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -78,23 +78,22 @@ class PartyDetailsController extends GetxController {
     }
   }
 
-  Future<void> deleteParty(int? partyID) async {
-    if (partyID == null) return;
-    await Get.showOverlay(
+  Future<String?> deleteParty(int? partyID, {Widget? loadingWidget}) async {
+    return await Get.showOverlay(
       asyncFunction: () async {
-        try {
-          await partiesRepo.deleteParty(partyID);
+        if (partyID == null) return 'Invalid party';
 
-          partiesRepo.partiesList.removeWhere((party) => party?.id == partyID);
-        } catch (e) {
-          print("Error deleting brand: $e");
+        Map<String, dynamic>? _result = await partiesRepo.deleteParty(partyID);
+
+        if (_result == null) return 'Something went wrong, please try again';
+
+        int _statusCode = _result['statusCode'];
+        if (_statusCode != 204) {
+          return _result['message']?['message']?.toString();
         }
+        return null;
       },
-      loadingWidget: Center(
-        child: CircularProgressIndicator(),
-      ),
-    ).then(
-      (value) => update(),
+      loadingWidget: loadingWidget,
     );
   }
 

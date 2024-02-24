@@ -7,6 +7,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/party_details_controller.dart';
 
 class PartyDetailsView extends StatelessWidget {
@@ -38,9 +39,20 @@ class PartyDetailsView extends StatelessWidget {
                   msg: 'Are you sure you want to delete this party?',
                   onCancel: () => Get.close(1),
                   onYes: () async {
-                    await controller.deleteParty(controller.party?.id).then(
-                          (value) => Get.close(2),
-                        );
+                    String? _status = await controller.deleteParty(
+                      controller.party?.id,
+                      loadingWidget: AcnooLoadingWidget(),
+                    );
+
+                    if (_status != null) {
+                      Get.close(1);
+                      return showScaffoldToast(
+                        context: context,
+                        message: _status,
+                      );
+                    }
+
+                    Get.back(closeOverlays: true);
                   },
                 ),
               ),
