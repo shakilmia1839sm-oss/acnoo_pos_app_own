@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -502,72 +503,15 @@ class AddNewProductNewView extends StatelessWidget {
                                               ],
                                             ),
                                             IconButton(
-                                              onPressed: () =>
-                                                  showModalBottomSheet(
-                                                context: context,
-                                                builder: (_) =>
-                                                    __BuildVariationSheet(
-                                                  previousList:
-                                                      controller.variationList,
-                                                  hasColor:
-                                                      controller.drawerSettings[
-                                                                  'variation']
-                                                              ?['color'] ??
-                                                          false,
-                                                  hasSize:
-                                                      controller.drawerSettings[
-                                                                  'variation']
-                                                              ?['size'] ??
-                                                          false,
-                                                  hasWeight:
-                                                      controller.drawerSettings[
-                                                                  'variation']
-                                                              ?['weight'] ??
-                                                          false,
-                                                  hasCapacity:
-                                                      controller.drawerSettings[
-                                                                  'variation']
-                                                              ?['capacity'] ??
-                                                          false,
-                                                  hasType:
-                                                      controller.drawerSettings[
-                                                                  'variation']
-                                                              ?['type'] ??
-                                                          false,
-                                                  colorList: controller
-                                                      .productColorRepo
-                                                      .productColor,
-                                                  sizeList: controller
-                                                      .productSizeRepo
-                                                      .productSizes,
-                                                  weightList: controller
-                                                      .productWeightRepo
-                                                      .productWeights,
-                                                  capacityList: controller
-                                                      .productCapacityRepo
-                                                      .productCapacitys,
-                                                  typesList: controller
-                                                      .productTypeRepo
-                                                      .productTypes,
-                                                  onSave: (newVariation) {
-                                                    controller.variationList
-                                                        .add(newVariation);
-
-                                                    controller.update();
-                                                  },
-                                                ),
-                                                isScrollControlled: true,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.vertical(
-                                                    top: Radius.circular(30),
-                                                  ),
-                                                ),
+                                              onPressed: () async =>
+                                                  await _handleVariationModal(
+                                                context,
+                                                controller,
                                               ),
-                                              icon: Icon(
-                                                Icons
-                                                    .add_circle_outline_outlined,
-                                              ),
+                                              icon: Icon(Icons
+                                                  .add_circle_outline_outlined),
+                                              color: AcnooAppColors
+                                                  .kParagraphColor,
                                               visualDensity: VisualDensity(
                                                   horizontal: -4, vertical: -4),
                                             ),
@@ -606,10 +550,91 @@ class AddNewProductNewView extends StatelessWidget {
                                             var _variation =
                                                 controller.variationList[index];
                                             return Padding(
-                                              padding: EdgeInsets.all(20),
-                                              child: __buildVariationTile(
-                                                context,
-                                                variation: _variation,
+                                              padding: EdgeInsets.fromLTRB(
+                                                20,
+                                                index == 0 ? 12 : 0,
+                                                20,
+                                                12,
+                                              ),
+                                              child: Slidable(
+                                                child: __buildVariationTile(
+                                                  context,
+                                                  variation: _variation,
+                                                  hasColor:
+                                                      controller.drawerSettings[
+                                                                  'variation']
+                                                              ?['color'] ??
+                                                          false,
+                                                  hasSize:
+                                                      controller.drawerSettings[
+                                                                  'variation']
+                                                              ?['size'] ??
+                                                          false,
+                                                  hasWeight:
+                                                      controller.drawerSettings[
+                                                                  'variation']
+                                                              ?['weight'] ??
+                                                          false,
+                                                  hasCapacity:
+                                                      controller.drawerSettings[
+                                                                  'variation']
+                                                              ?['capacity'] ??
+                                                          false,
+                                                  hasType:
+                                                      controller.drawerSettings[
+                                                                  'variation']
+                                                              ?['type'] ??
+                                                          false,
+                                                ),
+                                                direction: Axis.horizontal,
+                                                endActionPane: ActionPane(
+                                                  motion: DrawerMotion(),
+                                                  children: [
+                                                    SlidableAction(
+                                                      onPressed:
+                                                          (context) async {
+                                                        await _handleVariationModal(
+                                                          context,
+                                                          controller,
+                                                          variation: _variation,
+                                                        );
+                                                      },
+                                                      borderRadius: BorderRadius
+                                                          .horizontal(
+                                                        left:
+                                                            Radius.circular(8),
+                                                      ),
+                                                      icon: IconlyLight.edit,
+                                                      foregroundColor:
+                                                          AcnooAppColors.k09,
+                                                      backgroundColor:
+                                                          AcnooAppColors.k09
+                                                              .withOpacity(.05),
+                                                    ),
+                                                    SlidableAction(
+                                                      onPressed: (context) {
+                                                        controller.variationList
+                                                            .removeWhere(
+                                                          (element) =>
+                                                              element?.id ==
+                                                              _variation?.id,
+                                                        );
+                                                        controller.update();
+                                                      },
+                                                      borderRadius: BorderRadius
+                                                          .horizontal(
+                                                        right:
+                                                            Radius.circular(8),
+                                                      ),
+                                                      icon: IconlyLight.delete,
+                                                      foregroundColor:
+                                                          AcnooAppColors.k06,
+                                                      backgroundColor:
+                                                          AcnooAppColors.k06
+                                                              .withOpacity(.05),
+                                                    )
+                                                  ],
+                                                ),
                                               ),
                                             );
                                           },
@@ -945,42 +970,126 @@ class AddNewProductNewView extends StatelessWidget {
     );
   }
 
+  Future<void> _handleVariationModal(
+    BuildContext context,
+    AddNewProductController controller, {
+    productModel.CustomVariation? variation,
+  }) async {
+    await showModalBottomSheet(
+      context: context,
+      builder: (_) => __BuildVariationSheet(
+        previousList: controller.variationList,
+        hasColor: controller.drawerSettings['variation']?['color'] ?? false,
+        hasSize: controller.drawerSettings['variation']?['size'] ?? false,
+        hasWeight: controller.drawerSettings['variation']?['weight'] ?? false,
+        hasCapacity:
+            controller.drawerSettings['variation']?['capacity'] ?? false,
+        hasType: controller.drawerSettings['variation']?['type'] ?? false,
+        colorList: controller.productColorRepo.productColor,
+        sizeList: controller.productSizeRepo.productSizes,
+        weightList: controller.productWeightRepo.productWeights,
+        capacityList: controller.productCapacityRepo.productCapacitys,
+        typesList: controller.productTypeRepo.productTypes,
+        variation: variation,
+        onSave: (newVariation) {
+          if (variation == null) {
+            controller.variationList.add(newVariation);
+          } else {
+            int _index = controller.variationList.indexWhere(
+              (element) => element?.id == variation.id,
+            );
+            if (_index != -1) {
+              controller.variationList[_index] = newVariation;
+            }
+          }
+
+          num _totalQty = controller.variationList.fold<num>(
+            0,
+            (p, eV) => p + (eV?.quantity ?? 0),
+          );
+
+          controller.productQtyController.text = _totalQty.addCommaSeparator;
+
+          controller.update();
+        },
+      ),
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(30),
+        ),
+      ),
+    );
+  }
+
   Widget __buildVariationTile(
     BuildContext context, {
     productModel.CustomVariation? variation,
+
+    //------------------Visibility Props------------------//
+    bool hasColor = true,
+    bool hasSize = true,
+    bool hasWeight = true,
+    bool hasCapacity = true,
+    bool hasType = true,
+    //------------------Visibility Props------------------//
   }) {
     if (variation == null) return SizedBox.shrink();
-    var _data = {
-      "Color": variation.color?.name,
-      "Size": variation.size?.name,
-      "Weight": variation.weight?.name,
-      "Capacity": variation.capacity?.name,
-      "Type": variation.type?.name,
-      "QTY": variation.quantity,
+    Map<String, String?> _data = {
+      if (hasColor) "Color": variation.color?.name,
+      if (hasSize) "Size": variation.size?.name,
+      if (hasWeight) "Weight": variation.weight?.name,
+      if (hasCapacity) "Capacity": variation.capacity?.name,
+      if (hasType) "Type": variation.type?.name,
+      "QTY": variation.quantity.toString(),
     };
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: AcnooAppColors.kLine),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Wrap(
-        children: [
-          ..._data.entries
-              .map(
-                (e) => Text.rich(
-                  TextSpan(
-                    text: "${e.key} :  ",
-                    children: [
-                      TextSpan(text: e.value?.toString()),
-                    ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+
+        return Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: _size.width * 0.024,
+            vertical: 8,
+          ),
+          width: _size.width,
+          decoration: BoxDecoration(
+            border: Border.all(color: AcnooAppColors.kLine),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Wrap(
+            direction: Axis.horizontal,
+            runSpacing: 5,
+            children: _data.entries
+                .map(
+                  (v) => SizedBox(
+                    width: (_size.width / 3) - (_size.width * 0.024),
+                    child: Text.rich(
+                      TextSpan(
+                        text: '${v.key} : ',
+                        children: [
+                          TextSpan(
+                            text: v.value ?? 'N/A',
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: AcnooAppColors.k02,
+                                    ),
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      textAlign: TextAlign.start,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AcnooAppColors.kParagraphColor,
+                          ),
+                    ),
                   ),
-                ).marginSymmetric(horizontal: 12),
-              )
-              .toList()
-        ],
-      ),
+                )
+                .toList(),
+          ),
+        );
+      },
     );
   }
 }
@@ -1046,16 +1155,38 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
   ) {
     bool _alreadyAdded = widget.previousList.any((element) {
       return (element?.color?.id == currentVariation.color?.id &&
-          element?.size?.id == currentVariation.size?.id &&
-          element?.weight?.id == currentVariation.weight?.id &&
-          element?.capacity?.id == currentVariation.capacity?.id &&
-          element?.type?.id == currentVariation.type?.id);
+              element?.size?.id == currentVariation.size?.id &&
+              element?.weight?.id == currentVariation.weight?.id &&
+              element?.capacity?.id == currentVariation.capacity?.id &&
+              element?.type?.id == currentVariation.type?.id) &&
+          (element!.id != widget.variation!.id);
     });
 
-    if (_alreadyAdded)
+    if (_alreadyAdded) {
       return 'Duplicate Found!. This variaton is already added to the list';
+    }
 
     return null;
+  }
+
+  bool _isEditMode = false;
+
+  void _checkIfEditMode(bool mode) {
+    if (!mode) return;
+
+    selectedColor = widget.variation?.color;
+    selectedSize = widget.variation?.size;
+    selectedWeight = widget.variation?.weight;
+    selectedCapacity = widget.variation?.capacity;
+    selectedType = widget.variation?.type;
+    _qtyController.text = widget.variation?.quantity.toString() ?? '';
+  }
+
+  @override
+  void initState() {
+    _isEditMode = widget.variation != null;
+    _checkIfEditMode(_isEditMode);
+    super.initState();
   }
 
   @override
@@ -1089,7 +1220,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Add Variation',
+                        _isEditMode ? 'Edit Variation' : 'Add Variation',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
@@ -1175,6 +1306,258 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                           )
                         : SizedBox.shrink(),
 
+                    // Size Dropodown
+                    widget.hasSize
+                        ? SizedBox(
+                            width: (_size.width / 2) - (_size.width * 0.036),
+                            child: DropdownButtonFormField2<
+                                sizeModel.ProductSize?>(
+                              decoration: InputDecoration(labelText: 'Size'),
+                              hint: Text('Select Size'),
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              value: selectedSize,
+                              items: [
+                                // First Item
+                                AcnooDropdownStyle.firstItem(
+                                  title: '#',
+                                  actionTitle: '+ Add New',
+                                  value: null,
+                                  onTap: () async {
+                                    // selecteo.value = null;
+                                    await Get.offNamed(
+                                      '/product-size-list',
+                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                      arguments: {},
+                                    )?.then((value) {
+                                      if (value != null && value is int?) {
+                                        var _pSize = widget.sizeList.firstWhere(
+                                          (element) => element.id == value,
+                                        );
+                                        selectedSize = sizeModel.ProductSize(
+                                          id: _pSize.id,
+                                          name: _pSize.name,
+                                        );
+                                      }
+                                      setState(() {});
+                                    });
+                                  },
+                                ),
+
+                                // Size List
+                                ...widget.sizeList.map(
+                                  (pSize) => DropdownMenuItem(
+                                    key: Key(pSize.id.toString()),
+                                    child: Text(pSize.name ?? 'N/A'),
+                                    value: pSize,
+                                  ),
+                                )
+                              ],
+                              onChanged: (value) => setState(
+                                () => selectedSize = value,
+                              ),
+                            ),
+                          ).marginOnly(
+                            right: _size.width * 0.016,
+                            bottom: _size.height * 0.020,
+                          )
+                        : SizedBox.shrink(),
+
+                    // Weight Dropdown
+                    widget.hasWeight
+                        ? SizedBox(
+                            width: (_size.width / 2) - (_size.width * 0.036),
+                            child:
+                                DropdownButtonFormField2<weightModel.Weight?>(
+                              decoration: InputDecoration(labelText: 'Weight'),
+                              hint: Text('Select Weight'),
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              value: selectedWeight,
+                              items: [
+                                // First Item
+                                AcnooDropdownStyle.firstItem(
+                                  title: '#',
+                                  actionTitle: '+ Add New',
+                                  value: null,
+                                  onTap: () async {
+                                    // selecteo.value = null;
+                                    await Get.offNamed(
+                                      '/product-weight-list',
+                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                      arguments: {},
+                                    )?.then((value) {
+                                      if (value != null && value is int?) {
+                                        var _weight =
+                                            widget.weightList.firstWhere(
+                                          (element) => element.id == value,
+                                        );
+                                        selectedWeight = weightModel.Weight(
+                                          id: _weight.id,
+                                          name: _weight.name,
+                                        );
+                                      }
+                                      setState(() {});
+                                    });
+                                  },
+                                ),
+
+                                // Weight List
+                                ...widget.weightList.map(
+                                  (pWeight) => DropdownMenuItem(
+                                    key: Key(pWeight.id.toString()),
+                                    child: Text(pWeight.name ?? 'N/A'),
+                                    value: pWeight,
+                                  ),
+                                )
+                              ],
+                              onChanged: (value) => setState(
+                                () => selectedWeight = value,
+                              ),
+                            ),
+                          ).marginOnly(
+                            right: _size.width * 0.016,
+                            bottom: _size.height * 0.020,
+                          )
+                        : SizedBox.shrink(),
+
+                    // Capacity Dropdown
+                    widget.hasCapacity
+                        ? SizedBox(
+                            width: (_size.width / 2) - (_size.width * 0.036),
+                            child: DropdownButtonFormField2<
+                                capacityModel.Capacity?>(
+                              decoration:
+                                  InputDecoration(labelText: 'Capacity'),
+                              hint: Text('Select Capacity'),
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              value: selectedCapacity,
+                              items: [
+                                // First Item
+                                AcnooDropdownStyle.firstItem(
+                                  title: '#',
+                                  actionTitle: '+ Add New',
+                                  value: null,
+                                  onTap: () async {
+                                    // selecteo.value = null;
+                                    await Get.offNamed(
+                                      '/product-capacity-list',
+                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                      arguments: {},
+                                    )?.then((value) {
+                                      if (value != null && value is int?) {
+                                        var _pCapacity =
+                                            widget.capacityList.firstWhere(
+                                          (element) => element.id == value,
+                                        );
+                                        selectedCapacity =
+                                            capacityModel.Capacity(
+                                          id: _pCapacity.id,
+                                          name: _pCapacity.name,
+                                        );
+                                      }
+                                      setState(() {});
+                                    });
+                                  },
+                                ),
+
+                                // Capacity List
+                                ...widget.capacityList.map(
+                                  (pCapacity) => DropdownMenuItem(
+                                    key: Key(pCapacity.id.toString()),
+                                    child: Text(pCapacity.name ?? 'N/A'),
+                                    value: pCapacity,
+                                  ),
+                                )
+                              ],
+                              onChanged: (value) => setState(
+                                () => selectedCapacity = value,
+                              ),
+                            ),
+                          ).marginOnly(
+                            right: _size.width * 0.016,
+                            bottom: _size.height * 0.020,
+                          )
+                        : SizedBox.shrink(),
+
+                    // Types Dropdown
+                    widget.hasType
+                        ? SizedBox(
+                            width: (_size.width / 2) - (_size.width * 0.036),
+                            child: DropdownButtonFormField2<typeModel.Types?>(
+                              decoration: InputDecoration(labelText: 'Type'),
+                              hint: Text('Select Type'),
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              value: selectedType,
+                              items: [
+                                // First Item
+                                AcnooDropdownStyle.firstItem(
+                                  title: '#',
+                                  actionTitle: '+ Add New',
+                                  value: null,
+                                  onTap: () async {
+                                    // selecteo.value = null;
+                                    await Get.offNamed(
+                                      '/product-type-list',
+                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                      arguments: {},
+                                    )?.then((value) {
+                                      if (value != null && value is int?) {
+                                        var _pType =
+                                            widget.typesList.firstWhere(
+                                          (element) => element.id == value,
+                                        );
+                                        selectedType = typeModel.Types(
+                                          id: _pType.id,
+                                          name: _pType.name,
+                                        );
+                                      }
+                                      setState(() {});
+                                    });
+                                  },
+                                ),
+
+                                // Capacity List
+                                ...widget.typesList.map(
+                                  (pType) => DropdownMenuItem(
+                                    key: Key(pType.id.toString()),
+                                    child: Text(pType.name ?? 'N/A'),
+                                    value: pType,
+                                  ),
+                                )
+                              ],
+                              onChanged: (value) => setState(
+                                () => selectedType = value,
+                              ),
+                            ),
+                          ).marginOnly(
+                            right: _size.width * 0.016,
+                            bottom: _size.height * 0.020,
+                          )
+                        : SizedBox.shrink(),
+
                     SizedBox(
                       width: (_size.width / 2) - (_size.width * 0.036),
                       child: TextFormField(
@@ -1204,13 +1587,24 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                 TextButton(
                   onPressed: () {
                     if (!_formKey.currentState!.validate()) return;
+
                     int _qty =
                         (int.tryParse(_qtyController.text.removeComma) ?? 0);
+
                     var _newVariation = productModel.CustomVariation(
+                      id: _isEditMode
+                          ? widget.variation?.id
+                          : (widget.previousList.length + 1),
+                      color: selectedColor,
+                      size: selectedSize,
+                      weight: selectedWeight,
+                      capacity: selectedCapacity,
+                      type: selectedType,
                       quantity: _qty,
                     );
 
                     var _status = _handleVariationValidation(_newVariation);
+
                     if (_status != null) {
                       Get.rawSnackbar(
                         messageText: Text(

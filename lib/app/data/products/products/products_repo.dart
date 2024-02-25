@@ -137,21 +137,22 @@ class _ProductRepository {
     String? manufacturer,
     String? manufacturingDate,
     String? expireDate,
-    List<CustomVariation>? variations,
+    List<CustomVariation?>? variations,
     List<File?>? images,
     String? description,
   }) async {
     String _token = await _getJWT();
+
     dio.FormData _formData = dio.FormData.fromMap({
-      "name": productName,
       "product_category_id": productCategoryID,
       "brand_id": brandID,
       "p_model_id": pModelID,
       "unit_id": unitID,
       "warehouse_id": warehouseID,
+      "name": productName,
+      if (serialNo != null) "serial_no[]": serialNo,
       "sku_code": skuCode,
       "quantity": quantity,
-      if (serialNo != null) "serial_no[]": serialNo,
       "free_quantity": freeQuantity,
       "low_quantity": lowQuantity,
       "purchase_price": purchasePrice,
@@ -160,11 +161,11 @@ class _ProductRepository {
       "wholesale_price": wholesalePrice,
       "discount_type": discountType,
       "discount": discount,
-      "discount_percent": discountInPercent,
+      "product_type": productType,
       "warranty_id": warrantyID,
       "manufacturer": manufacturer,
-      "manufacturer_date": manufacturingDate,
       "expire_date": expireDate,
+      "manufacturer_date": manufacturingDate,
       "description": description,
     });
 
@@ -179,6 +180,28 @@ class _ProductRepository {
           ));
         }
       }
+    }
+
+    if (variations != null && variations.isNotEmpty) {
+      List<MapEntry<String, String>> _variationEntries = [];
+      for (int i = 0; i < variations.length; i++) {
+        var _vari = variations[i];
+        _variationEntries.addAll(
+          [
+            MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
+            MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
+            MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
+            MapEntry(
+                "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
+            MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
+            MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ""}"),
+          ],
+        );
+      }
+
+      _variationEntries.isEmpty
+          ? null
+          : _formData.fields.addAll(_variationEntries);
     }
 
     try {
@@ -230,12 +253,13 @@ class _ProductRepository {
     String? wholesalePrice,
     String? discountType,
     String? discount,
+    String? discountInPercent,
     String? productType = "Standard",
     String? warrantyID,
     String? manufacturer,
     String? manufacturingDate,
     String? expireDate,
-    List<CustomVariation>? variations,
+    List<CustomVariation?>? variations,
     List<String>? oldImages,
     List<File?>? images,
     String? description,
@@ -243,15 +267,15 @@ class _ProductRepository {
     String _token = await _getJWT();
     dio.FormData _formData = dio.FormData.fromMap({
       "_method": "PUT",
-      "name": productName,
       "product_category_id": productCategoryID,
       "brand_id": brandID,
       "p_model_id": pModelID,
       "unit_id": unitID,
       "warehouse_id": warehouseID,
+      "name": productName,
+      if (serialNo != null) "serial_no[]": serialNo,
       "sku_code": skuCode,
       "quantity": quantity,
-      if (serialNo != null) "serial_no[]": serialNo,
       "free_quantity": freeQuantity,
       "low_quantity": lowQuantity,
       "purchase_price": purchasePrice,
@@ -260,10 +284,11 @@ class _ProductRepository {
       "wholesale_price": wholesalePrice,
       "discount_type": discountType,
       "discount": discount,
+      "product_type": productType,
       "warranty_id": warrantyID,
       "manufacturer": manufacturer,
-      "manufacturer_date": manufacturingDate,
       "expire_date": expireDate,
+      "manufacturer_date": manufacturingDate,
       "description": description,
       if (oldImages != null) "image_old[]": oldImages,
     });
@@ -278,6 +303,28 @@ class _ProductRepository {
           );
         }
       }
+    }
+
+    if (variations != null && variations.isNotEmpty) {
+      List<MapEntry<String, String>> _variationEntries = [];
+      for (int i = 0; i < variations.length; i++) {
+        var _vari = variations[i];
+        _variationEntries.addAll(
+          [
+            MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
+            MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
+            MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
+            MapEntry(
+                "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
+            MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
+            MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ""}"),
+          ],
+        );
+      }
+
+      _variationEntries.isEmpty
+          ? null
+          : _formData.fields.addAll(_variationEntries);
     }
 
     try {

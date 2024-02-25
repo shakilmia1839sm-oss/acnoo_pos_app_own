@@ -17,6 +17,7 @@ import '../../product_list/controllers/product_list_controller.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
+
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
 import '../../../../../data/products/types/types_repo.dart';
@@ -186,7 +187,39 @@ class AddNewProductController extends GetxController
               .format(editProductValue!.manufacturerDate!);
         }
         descriptionController.text = editProductValue?.description ?? '';
+        selectedProductType(editProductValue?.productType);
+        if (editProductValue?.productStocks?.isNotEmpty ?? false) {
+          editProductValue?.productStocks?.forEach((pStock) {
+            var _color = productColorRepo.productColor.firstWhereOrNull(
+              (pColor) => pColor.id == pStock.color?.id,
+            );
+            var _size = productSizeRepo.productSizes.firstWhereOrNull(
+              (pSize) => pSize.id == pStock.size?.id,
+            );
+            var _weight = productWeightRepo.productWeights.firstWhereOrNull(
+              (pWeight) => pWeight.id == pStock.weight?.id,
+            );
+            var _capacity =
+                productCapacityRepo.productCapacitys.firstWhereOrNull(
+              (pCapacity) => pCapacity.id == pStock.capacity?.id,
+            );
 
+            var _type = productTypeRepo.productTypes.firstWhereOrNull(
+              (pType) => pType.id == pStock.type?.id,
+            );
+            variationList.add(
+              productsModel.CustomVariation(
+                id: variationList.length + 1,
+                color: _color,
+                size: _size,
+                weight: _weight,
+                capacity: _capacity,
+                type: _type,
+                quantity: pStock.quantity ?? 0,
+              ),
+            );
+          });
+        }
         //Product Pricing Info
         purchasePriceController.text =
             editProductValue?.purchasePrice?.addCommaSeparator ?? '';
@@ -297,7 +330,6 @@ class AddNewProductController extends GetxController
             pModelID: selectedBrandModel.value?.toString(),
             warrantyID: selectedWarranty.value?.toString(),
             images: productImages,
-
             // Stock Info
             quantity: productQtyController.text.removeComma,
             serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
@@ -309,7 +341,6 @@ class AddNewProductController extends GetxController
             manufacturer: manufactureController.text,
             manufacturingDate: manufacturingDateController.text,
             description: descriptionController.text,
-
             // Stock Info
 
             // Pricing Info
@@ -323,8 +354,7 @@ class AddNewProductController extends GetxController
             wholesalePrice: wholeSalePriceController.text.removeComma,
             // Pricing Info
 
-            // TODO:Add Variation Later
-            // variations:
+            variations: variationList,
           );
 
           if (result != null) {
@@ -371,7 +401,6 @@ class AddNewProductController extends GetxController
             manufacturer: manufactureController.text,
             manufacturingDate: manufacturingDateController.text,
             description: descriptionController.text,
-
             // Stock Info
 
             // Pricing Info
@@ -385,8 +414,7 @@ class AddNewProductController extends GetxController
             wholesalePrice: wholeSalePriceController.text.removeComma,
             // Pricing Info
 
-            // TODO:Add Variation Later
-            // variations:
+            variations: variationList,
           );
 
           if (result != null) {

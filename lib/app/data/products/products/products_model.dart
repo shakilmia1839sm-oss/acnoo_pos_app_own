@@ -725,6 +725,7 @@ class Message {
 }
 
 class CustomVariation {
+  int? id;
   colorModel.ProductColor? color;
   sizeModel.ProductSize? size;
   weightModel.Weight? weight;
@@ -733,6 +734,7 @@ class CustomVariation {
   num quantity;
 
   CustomVariation({
+    this.id,
     this.color,
     this.size,
     this.weight,
@@ -740,4 +742,26 @@ class CustomVariation {
     this.type,
     required this.quantity,
   });
+
+  factory CustomVariation.fromJson(Map<String, dynamic> json) {
+    return CustomVariation(
+      color: colorModel.ProductColor.fromJson(json['color']),
+      size: sizeModel.ProductSize.fromJson(json['size']),
+      weight: weightModel.Weight.fromJson(json['weight']),
+      capacity: capacityModel.Capacity.fromJson(json['capacity']),
+      type: typeModel.Types.fromJson(json['type']),
+      quantity: json['quantity'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'color': color?.toJson(),
+      'size': size?.toJson(),
+      'weight': weight?.toJson(),
+      'capacity': capacity?.toJson(),
+      'type': type?.toJson(),
+      'quantity': quantity,
+    };
+  }
 }
