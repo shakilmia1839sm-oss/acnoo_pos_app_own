@@ -51,7 +51,6 @@ class AddSalesController extends GetxController {
   RxBool isLoading = false.obs;
   Future<void> getAPIData() async {
     isLoading(true);
-    await getCustomerList();
     bool complete = await paymentTypeRepo.getPaymentTypes();
 
     complete ? isLoading(false) : isLoading(true);
@@ -332,29 +331,23 @@ class AddSalesController extends GetxController {
   //-------------Sales Drawer Settings--------------//
 
   //--------Get Salable Customer's List---------//
-  RxList<partiesModel.Party> customerList = RxList<partiesModel.Party>([]);
-  // ignore: unused_field
-  late final Worker _debounceWorker;
-  Rx<String?> searchKey = Rx<String?>(null);
-  Future<void> getCustomerList({String? query}) async {
-    try {
-      var _data = await partiesRepo.searchPartiesList(
-        searchQuery: query,
-        extend: 'Sale',
-      );
+  RxList<partiesModel.Party?> customerList = RxList<partiesModel.Party?>([]);
+  List<partiesModel.Party?> handleSearch({required String query}) {
+    String _trimmedQuery = query.trim().toLowerCase();
 
-      if (_data == null) {
-        customerList([]);
-        return;
-      }
+    var _foundList = partiesRepo.partiesList.where((element) {
+      var _foundParty = element?.partyType != "1" &&
+              (element?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
+                  false) ||
+          (element?.phone?.trim().toLowerCase().contains(_trimmedQuery) ??
+              false) ||
+          (element?.email?.trim().toLowerCase().contains(_trimmedQuery) ??
+              false);
 
-      var _dataList = _data["data"] as partiesModel.PartiesModel?;
+      return _foundParty;
+    }).toList();
 
-      customerList(_dataList?.data?.parties?.data ?? <partiesModel.Party>[]);
-    } catch (error) {
-      print('Error fetching customer list: $error');
-      customerList([]);
-    }
+    return _foundList;
   }
   //--------Get Salable Customer's List---------//
 
@@ -1100,14 +1093,6 @@ class AddSalesController extends GetxController {
 
     isEditMode = Get.arguments['isEditMode'] ?? false;
 
-    //------------------Search Debouncer-------------------//
-    _debounceWorker = debounce(
-      searchKey,
-      (callback) async => await getCustomerList(query: callback),
-      time: Duration(milliseconds: 300),
-    );
-    //------------------Search Debouncer-------------------//
-
     await getAPIData().then((value) {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
@@ -1117,10 +1102,13 @@ class AddSalesController extends GetxController {
 
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       checkIfEditMode(isEditMode);
+
+      customerList(
+        (partiesRepo.partiesList.where((p) => p?.partyType != "1")).toList(),
+      );
       update();
     });
 
-    print(customerList.length);
     super.onInit();
   }
 
