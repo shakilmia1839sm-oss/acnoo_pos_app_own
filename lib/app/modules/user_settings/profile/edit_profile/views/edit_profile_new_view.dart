@@ -23,19 +23,23 @@ class EditProfileNewView extends StatelessWidget {
           onTap: () => FocusScope.of(context).unfocus(),
           child: Scaffold(
             appBar: AppBar(title: Text('Edit Profile')),
-            bottomNavigationBar: Container(
-              color: AcnooAppColors.kWhite,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-              child: TextButton(
-                onPressed: () => controller.handleSubmit(
-                  loadingWidget: AcnooLoadingWidget(),
-                ),
-                style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
-                  textStyle: MaterialStateProperty.all(
-                    TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            bottomNavigationBar: Visibility(
+              visible: !controller.isLoading.value,
+              child: Container(
+                color: AcnooAppColors.kWhite,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                child: TextButton(
+                  onPressed: () => controller.handleSubmit(
+                    loadingWidget: AcnooLoadingWidget(),
                   ),
+                  style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
+                    textStyle: MaterialStateProperty.all(
+                      TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  child: Text('Update'),
                 ),
-                child: Text('Update'),
               ),
             ),
             body: AcnooScaffoldContainer(
@@ -73,16 +77,16 @@ class EditProfileNewView extends StatelessWidget {
                                           image: FileImage(
                                               controller.profileImage.value!),
                                         )
-                                      : controller.userInfo!.image!
-                                              .split('storage/')
-                                              .join('')
-                                              .isNotEmpty
+                                      : controller.userInfo?.business?.image !=
+                                              null
                                           ? DecorationImage(
                                               fit: BoxFit.cover,
                                               image: NetworkImage(
                                                 controller
                                                         .apiConf.imageBaseUrl +
-                                                    controller.userInfo!.image!,
+                                                    (controller.userInfo
+                                                            ?.business?.image ??
+                                                        ''),
                                               ),
                                             )
                                           : DecorationImage(
@@ -188,29 +192,30 @@ class EditProfileNewView extends StatelessWidget {
                             const Gap(16),
 
                             // Language
-                            DropdownButtonFormField2(
-                                style: AcnooDropdownStyle.textStyle,
-                                iconStyleData: AcnooDropdownStyle.iconStyle,
-                                buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                                dropdownStyleData:
-                                    AcnooDropdownStyle.dropdownStyle,
-                                menuItemStyleData:
-                                    AcnooDropdownStyle.menuItemStyle,
-                                decoration: InputDecoration(
-                                  labelText: 'Language',
-                                ),
-                                hint: Text('Select Language'),
-                                value: controller.selectedLanguage,
-                                items: controller.localeRepo.languages
-                                    .map(
-                                      (language) => DropdownMenuItem(
-                                        child: Text(language.name ?? ''),
-                                        value: language.alias,
-                                      ),
-                                    )
-                                    .toList(),
-                                onChanged: (value) =>
-                                    controller.selectedLanguage = value),
+                            DropdownButtonFormField2<String?>(
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              decoration: InputDecoration(
+                                labelText: 'Language',
+                              ),
+                              hint: Text('Select Language'),
+                              value: controller.selectedLanguage,
+                              items: controller.localeRepo.languages
+                                  .map(
+                                    (language) => DropdownMenuItem(
+                                      child: Text(language.name ?? ''),
+                                      value: language.alias,
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (value) => controller
+                                  .selectedLanguage = value.toString(),
+                            ),
                             const Gap(16),
 
                             // Country

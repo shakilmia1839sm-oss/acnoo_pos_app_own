@@ -113,16 +113,14 @@ class UserSettingsView extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
-                image: controller.userInfoRepo.userInfo?.image != null &&
-                        controller.userInfoRepo.userInfo!.image!
-                            .split('storage/')
-                            .join('')
-                            .isNotEmpty
+                image: controller.userInfoRepo.userInfo?.business?.image != null
                     ? DecorationImage(
                         fit: BoxFit.cover,
                         image: NetworkImage(
                           controller.apiConfig.imageBaseUrl +
-                              controller.userInfoRepo.userInfo!.image!,
+                              (controller
+                                      .userInfoRepo.userInfo?.business?.image ??
+                                  ''),
                         ),
                       )
                     : DecorationImage(

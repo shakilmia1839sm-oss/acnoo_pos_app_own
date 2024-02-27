@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:reorderable_grid/reorderable_grid.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../controllers/home_controller.dart';
 import '../controllers/home_screen_controller.dart';
 
@@ -26,16 +26,14 @@ class HomeScreenView extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
-                image: controller.userInfoRepo.userInfo?.image != null &&
-                        controller.userInfoRepo.userInfo!.image!
-                            .split('storage/')
-                            .join('')
-                            .isNotEmpty
+                image: controller.userInfoRepo.userInfo?.business?.image != null
                     ? DecorationImage(
                         fit: BoxFit.cover,
                         image: NetworkImage(
                           controller.apiConfig.imageBaseUrl +
-                              controller.userInfoRepo.userInfo!.image!,
+                              (controller
+                                      .userInfoRepo.userInfo?.business?.image ??
+                                  ''),
                         ),
                       )
                     : DecorationImage(

@@ -58,18 +58,16 @@ class MyProfileNewView extends StatelessWidget {
                                     border: Border.all(
                                         color: AcnooAppColors.kPrimary,
                                         width: 2),
-                                    image: (controller.userInfo.value.image
-                                                ?.split('storage/')
-                                                .join('')
-                                                .isNotEmpty ??
-                                            false)
+                                    image: (controller.userInfo.value.business
+                                                ?.image !=
+                                            null)
                                         ? DecorationImage(
                                             fit: BoxFit.cover,
                                             image: NetworkImage(
                                               controller
                                                       .apiConfig.imageBaseUrl +
-                                                  controller
-                                                      .userInfo.value.image!,
+                                                  controller.userInfo.value
+                                                      .business!.image!,
                                             ),
                                           )
                                         : DecorationImage(
