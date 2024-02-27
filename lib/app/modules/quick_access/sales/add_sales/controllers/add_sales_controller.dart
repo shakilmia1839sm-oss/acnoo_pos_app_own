@@ -330,26 +330,34 @@ class AddSalesController extends GetxController {
   }
   //-------------Sales Drawer Settings--------------//
 
-  //--------Get Salable Customer's List---------//
+  //--------Get Customer's List---------//
   RxList<partiesModel.Party?> customerList = RxList<partiesModel.Party?>([]);
   List<partiesModel.Party?> handleSearch({required String query}) {
     String _trimmedQuery = query.trim().toLowerCase();
+    var _targetList = partiesRepo.partiesList.where((p) => p?.partyType != '1');
 
-    var _foundList = partiesRepo.partiesList.where((element) {
-      var _foundParty = element?.partyType != "1" &&
-              (element?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
+    var _foundList = _targetList.where((element) {
+      var _foundParty =
+          (element?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
                   false) ||
-          (element?.phone?.trim().toLowerCase().contains(_trimmedQuery) ??
-              false) ||
-          (element?.email?.trim().toLowerCase().contains(_trimmedQuery) ??
-              false);
+              (element?.phone?.trim().toLowerCase().contains(_trimmedQuery) ??
+                  false) ||
+              (element?.email?.trim().toLowerCase().contains(_trimmedQuery) ??
+                  false);
 
       return _foundParty;
     }).toList();
 
     return _foundList;
   }
-  //--------Get Salable Customer's List---------//
+
+  void updateCustomerList() {
+    customerList(
+      partiesRepo.partiesList.where((p) => p?.partyType != "1").toList(),
+    );
+  }
+
+  //--------Get Customer's List---------//
 
   //---------Selected Options----------//
   List<String> salesMode = ['Credit', 'Cash'];
@@ -1075,6 +1083,7 @@ class AddSalesController extends GetxController {
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     selectedSalesMode.value = salesMode.first;
     selectedProducts(salesRepo.items);
+    updateCustomerList();
 
     //--------Sale Drawer Settings--------//
     businessSettings.cloudSettings?.saleSettings
@@ -1102,10 +1111,6 @@ class AddSalesController extends GetxController {
 
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       checkIfEditMode(isEditMode);
-
-      customerList(
-        (partiesRepo.partiesList.where((p) => p?.partyType != "1")).toList(),
-      );
       update();
     });
 
