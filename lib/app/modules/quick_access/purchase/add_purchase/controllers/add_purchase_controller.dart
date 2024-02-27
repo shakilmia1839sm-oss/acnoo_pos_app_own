@@ -28,39 +28,6 @@ import '../../../../../widgets/constants.dart';
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  /*
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Transaction Header': {
-      'Invoice No': true.obs,
-      'Date': true.obs,
-      'Time on Transaction': false.obs,
-      'Parties name of billing': true.obs,
-      'Sales By': true.obs,
-      'Description': true.obs,
-      'Image': true.obs,
-    },
-    'Items Section': {
-      'Item Name': true.obs,
-      'Item Price': false.obs,
-      'Quantity': true.obs,
-      'Free Items': false.obs,
-      'Discount': true.obs,
-      'Tax': true.obs,
-      'Warehouse': false.obs,
-    },
-    'Taxes, Discount & Total': {
-      'Discount': true.obs,
-      'Tax': true.obs,
-    },
-    'Loan': {
-      "Interest": true.obs,
-      "Number of installment": true.obs,
-      "Amount of Installment": true.obs,
-      "Collect": true.obs,
-      "Installment Start Date": true.obs,
-    }
-  };
-  */
   //-----------Add Purchase Drawer Key----------//
 
   //-------------Purchase Drawer Settings--------------//
@@ -272,32 +239,32 @@ class AddPurchaseController extends GetxController {
   //-------------Add Purchase Form Field Controlelrs--------------//
 
   //--------Get Supplier's List---------//
-  //--------Get Salable Customer's List---------//
-  RxList<partiesModel.Party> supplierList = RxList<partiesModel.Party>([]);
-  // ignore: unused_field
-  late final Worker _debounceWorker;
-  Rx<String?> searchKey = Rx<String?>(null);
-  Future<void> getSupplierList({String? query}) async {
-    try {
-      var _data = await partiesRepo.searchPartiesList(
-        searchQuery: query,
-        extend: 'Purchase',
-      );
+  RxList<partiesModel.Party?> supplierList = RxList<partiesModel.Party?>([]);
+  List<partiesModel.Party?> handleSearch({required String query}) {
+    String _trimmedQuery = query.trim().toLowerCase();
+    var _targetList = partiesRepo.partiesList.where((p) => p?.partyType == '1');
 
-      if (_data == null) {
-        supplierList([]);
-        return;
-      }
+    var _foundList = _targetList.where((element) {
+      var _foundParty =
+          (element?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
+                  false) ||
+              (element?.phone?.trim().toLowerCase().contains(_trimmedQuery) ??
+                  false) ||
+              (element?.email?.trim().toLowerCase().contains(_trimmedQuery) ??
+                  false);
 
-      var _dataList = _data["data"] as partiesModel.PartiesModel?;
+      return _foundParty;
+    }).toList();
 
-      supplierList(_dataList?.data?.parties?.data ?? <partiesModel.Party>[]);
-    } catch (error) {
-      print('Error fetching customer list: $error');
-      supplierList([]);
-    }
+    return _foundList;
   }
-  //--------Get Salable Customer's List---------//
+
+  void updateSupplierList() {
+    supplierList(
+      partiesRepo.partiesList.where((p) => p?.partyType == "1").toList(),
+    );
+  }
+
   //--------Get Supplier's List---------//
 
   //-----------Selected Option-------------//
@@ -620,21 +587,14 @@ class AddPurchaseController extends GetxController {
     });
     //--------Purchase Drawer Settings--------//
 
-    //------------------Search Debouncer-------------------//
-    getSupplierList();
-    _debounceWorker = debounce(
-      searchKey,
-      (callback) async => await getSupplierList(query: callback),
-      time: Duration(milliseconds: 300),
-    );
-    //------------------Search Debouncer-------------------//
-
     await getAPIData().then((value) {
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
       var invoiceNumber = purchaseRepo.purchaseLists.isNotEmpty
           ? (purchaseRepo.purchaseLists.first.invoice ?? "")
           : '';
       invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
+
+      updateSupplierList();
       update();
     });
 
