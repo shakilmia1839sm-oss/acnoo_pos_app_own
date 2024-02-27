@@ -353,9 +353,10 @@ class AddNewProductNewView extends StatelessWidget {
                                 // Article Code / Product Code / SKU Code
                                 Visibility(
                                   visible: controller.drawerSettings[
-                                          "item_info"]!["sku_code"]! ||
-                                      controller.drawerSettings["item_info"]![
-                                          "barcode_scanning"]!,
+                                      "item_info"]!["sku_code"]!,
+                                  //     ||
+                                  // controller.drawerSettings["item_info"]![
+                                  //     "barcode_scanning"]!,
                                   child: Row(
                                     children: [
                                       // SKU Code Field
@@ -375,19 +376,19 @@ class AddNewProductNewView extends StatelessWidget {
                                         ),
                                       ),
                                       Visibility(
-                                        visible: controller.drawerSettings[
-                                                "item_info"]!["sku_code"]! &&
-                                            controller.drawerSettings[
-                                                    "scanner_settings"]![
-                                                "barcode_scanner"]!,
+                                        // visible: controller.drawerSettings[
+                                        //         "item_info"]!["sku_code"]! &&
+                                        //     controller.drawerSettings[
+                                        //             "scanner_settings"]![
+                                        //         "barcode_scanner"]!,
                                         child: const Gap(14),
                                       ),
 
                                       // Scan Button
                                       Visibility(
-                                        visible: controller.drawerSettings[
-                                                "scanner_settings"]![
-                                            "barcode_scanner"]!,
+                                        // visible: controller.drawerSettings[
+                                        //         "scanner_settings"]![
+                                        //     "barcode_scanner"]!,
                                         child: Expanded(
                                           flex: 1,
                                           child: InkResponse(
