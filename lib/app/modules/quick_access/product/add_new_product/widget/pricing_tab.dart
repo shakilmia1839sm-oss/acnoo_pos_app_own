@@ -1,15 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:get/get.dart';
-
-import '../../../../../../core/helpers/number_formatter.dart';
-import '../../../../../widgets/constants.dart';
-import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
-import '../controllers/add_new_product_controller.dart';
+part of '../views/add_new_product_new_view.dart';
 
 class PricingTab extends StatelessWidget {
-  const PricingTab({super.key, required this.controller});
+  const PricingTab({
+    super.key,
+    required this.controller,
+  });
 
   final AddNewProductController controller;
 
@@ -214,7 +209,7 @@ class PricingTab extends StatelessWidget {
                   Icons.add_circle_outline,
                   color: AcnooAppColors.kPrimary,
                 ),
-                RSizedBox(width: 8),
+                SizedBox(width: 8),
                 Text(
                   'Add Wholesale Price',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -222,11 +217,14 @@ class PricingTab extends StatelessWidget {
                     color: AcnooAppColors.kPrimary,
                   ),
                 ),
-                RSizedBox(width: 8),
+                SizedBox(width: 8),
                 Container(
-                  height: 24.h,
-                  width: 24.h,
-                  padding: REdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                  height: 24,
+                  width: 24,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 6,
+                  ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       color: AcnooAppColors.k05.withOpacity(0.20),

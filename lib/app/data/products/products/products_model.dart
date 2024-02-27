@@ -731,6 +731,7 @@ class CustomVariation {
   weightModel.Weight? weight;
   capacityModel.Capacity? capacity;
   typeModel.Types? type;
+  List<String>? serialNo;
   num quantity;
 
   CustomVariation({
@@ -740,6 +741,7 @@ class CustomVariation {
     this.weight,
     this.capacity,
     this.type,
+    this.serialNo,
     required this.quantity,
   });
 
@@ -750,6 +752,9 @@ class CustomVariation {
       weight: weightModel.Weight.fromJson(json['weight']),
       capacity: capacityModel.Capacity.fromJson(json['capacity']),
       type: typeModel.Types.fromJson(json['type']),
+      serialNo: json["serial_no"] == null
+          ? []
+          : List<String>.from(json["serial_no"]!.map((x) => x)),
       quantity: json['quantity'],
     );
   }
@@ -761,6 +766,8 @@ class CustomVariation {
       'weight': weight?.toJson(),
       'capacity': capacity?.toJson(),
       'type': type?.toJson(),
+      "serial_no":
+          serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
       'quantity': quantity,
     };
   }

@@ -1,15 +1,4 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
-import 'package:get/get.dart';
-import 'package:intl/intl.dart';
-
-import '../../../../../../core/helpers/number_formatter.dart';
-import '../../../../../widgets/constants.dart';
-import '../../../sales/add_items/widgets/serial_no_popup.dart';
-import '../controllers/add_new_product_controller.dart';
+part of '../views/add_new_product_new_view.dart';
 
 class StockTab extends StatelessWidget {
   const StockTab({super.key, required this.controller});

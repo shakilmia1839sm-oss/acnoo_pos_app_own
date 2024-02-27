@@ -1,15 +1,19 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
+import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../../data/products/types/types_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/helper_widgets/sticky_header_delegate.dart';
 import '../../../../../data/products/capacity/capacities_model.dart';
@@ -18,10 +22,9 @@ import '../../../../../data/products/sizes/sizes_model.dart';
 import '../../../../../data/products/weight/weights_mode.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../sales/add_items/widgets/serial_no_popup.dart';
 import '../controllers/add_new_product_controller.dart';
-import '../widget/pricing_tab.dart';
 import '../widget/product_settings_drawer.dart';
-import '../widget/stock_tab.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productModel;
 
@@ -31,6 +34,9 @@ import '../../../../../data/products/weight/weights_mode.dart' as weightModel;
 import '../../../../../data/products/capacity/capacities_model.dart'
     as capacityModel;
 import '../../../../../data/products/types/types_model.dart' as typeModel;
+
+part '../widget/stock_tab.dart';
+part '../widget/pricing_tab.dart';
 
 class AddNewProductNewView extends StatelessWidget {
   const AddNewProductNewView({super.key});
@@ -1146,6 +1152,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
   weightModel.Weight? selectedWeight;
   capacityModel.Capacity? selectedCapacity;
   typeModel.Types? selectedType;
+  List<String> selectedSerial = [];
 
   late final _qtyController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -1566,6 +1573,10 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                         decoration: InputDecoration(
                           labelText: 'Qty',
                           hintText: 'Enter Qty',
+                          suffixIcon: IconButton(
+                            onPressed: () => _getSerialNoPopup(context),
+                            icon: Icon(FeatherIcons.list),
+                          ),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -1600,6 +1611,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                       weight: selectedWeight,
                       capacity: selectedCapacity,
                       type: selectedType,
+                      serialNo: selectedSerial,
                       quantity: _qty,
                     );
 
@@ -1635,5 +1647,23 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
         );
       },
     );
+  }
+
+  Future<void> _getSerialNoPopup(BuildContext context) async {
+    var _slResult = await showDialog(
+      context: context,
+      builder: (popupContext) => PurchaseProductSerialNoPopup(
+        productName: '',
+        previousSerialNumbers: selectedSerial,
+        newlyAddedSerials: selectedSerial,
+        onSave: (updatedSL) => setState(() {
+          selectedSerial = updatedSL;
+        }),
+      ),
+    );
+
+    if (_slResult != null && _slResult is int) {
+      _qtyController.text = _slResult.addCommaSeparator;
+    }
   }
 }
