@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../../services/connectivity_service/connectivity.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/auth/user_authentication_provider.dart';
+import '../../../../data/business/business_settings/business_settings_repo.dart';
 
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -12,6 +13,8 @@ class SplashController extends GetxController
 
   final userAuthProvider = UserAuthenticationProvider();
   final _box = Get.find<AcnooLocalStorageService>();
+  final _businessSettings = Get.find<BusinessSettingsRepository>();
+
   final storageKeys = AcnooLocalStorageKeys();
 
   //---------Splash Animation----------//
@@ -61,7 +64,9 @@ class SplashController extends GetxController
 
     if (_onboardComplete) {
       if (loggedIn) {
+        _businessSettings.token = _box.readData(storageKeys.bearerToken);
         if (_profileUpdated) {
+          await _businessSettings.getBusinessSettings(reloadSettings: true);
           route = '/home';
         } else {
           route = '/profile-setup';
