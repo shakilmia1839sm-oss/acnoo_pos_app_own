@@ -10,16 +10,11 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../../data/products/types/types_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/helper_widgets/sticky_header_delegate.dart';
-import '../../../../../data/products/capacity/capacities_model.dart';
-import '../../../../../data/products/colors/colors_model.dart';
-import '../../../../../data/products/sizes/sizes_model.dart';
-import '../../../../../data/products/weight/weights_mode.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../sales/add_items/widgets/serial_no_popup.dart';
@@ -991,11 +986,12 @@ class AddNewProductNewView extends StatelessWidget {
         hasCapacity:
             controller.drawerSettings['variation']?['capacity'] ?? false,
         hasType: controller.drawerSettings['variation']?['type'] ?? false,
-        colorList: controller.productColorRepo.productColor,
-        sizeList: controller.productSizeRepo.productSizes,
-        weightList: controller.productWeightRepo.productWeights,
-        capacityList: controller.productCapacityRepo.productCapacitys,
-        typesList: controller.productTypeRepo.productTypes,
+        controller: controller,
+        // colorList: controller.productColorRepo.productColor,
+        // sizeList: controller.productSizeRepo.productSizes,
+        // weightList: controller.productWeightRepo.productWeights,
+        // capacityList: controller.productCapacityRepo.productCapacitys,
+        // typesList: controller.productTypeRepo.productTypes,
         variation: variation,
         onSave: (newVariation) {
           if (variation == null) {
@@ -1111,12 +1107,10 @@ class __BuildVariationSheet extends StatefulWidget {
     this.hasCapacity = true,
     this.hasType = true,
     //------------------Visibility Props------------------//
+    //------------------Fields Repos------------------//
+    required this.controller,
+    //------------------Fields Repos------------------//
 
-    required this.colorList,
-    required this.sizeList,
-    required this.weightList,
-    required this.capacityList,
-    required this.typesList,
     this.variation,
     required this.onSave,
   });
@@ -1127,14 +1121,10 @@ class __BuildVariationSheet extends StatefulWidget {
   final bool hasCapacity;
   final bool hasType;
   //------------------Visibility Props------------------//
+  //------------------Fields Repos------------------//
+  final AddNewProductController controller;
+  //------------------Fields Repos------------------//
 
-  //------------------Fields Props------------------//
-  final List<ProductColor> colorList;
-  final List<ProductSize> sizeList;
-  final List<Weight> weightList;
-  final List<Capacity> capacityList;
-  final List<Types> typesList;
-  //------------------Fields Props------------------//
   final productModel.CustomVariation? variation;
 
   final List<productModel.CustomVariation?> previousList;
@@ -1186,11 +1176,27 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
     selectedWeight = widget.variation?.weight;
     selectedCapacity = widget.variation?.capacity;
     selectedType = widget.variation?.type;
+    selectedSerial = widget.variation?.serialNo ?? [];
     _qtyController.text = widget.variation?.quantity.toString() ?? '';
+  }
+
+  late final _controller = widget.controller;
+
+  Future<void> _initRepos() async {
+    try {
+      await _controller.productColorRepo.getColorList();
+      await _controller.productSizeRepo.getSizeList();
+      await _controller.productWeightRepo.getWeightList();
+      await _controller.productCapacityRepo.getCapacityList();
+      await _controller.productTypeRepo.getTypeList();
+    } catch (e) {
+      print(e);
+    }
   }
 
   @override
   void initState() {
+    _initRepos().then((value) => setState(() {}));
     _isEditMode = widget.variation != null;
     _checkIfEditMode(_isEditMode);
     super.initState();
@@ -1280,14 +1286,12 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                       arguments: {},
                                     )?.then((value) {
                                       if (value != null && value is int?) {
-                                        var _color =
-                                            widget.colorList.firstWhere(
+                                        var _color = _controller
+                                            .productColorRepo.productColor
+                                            .firstWhere(
                                           (element) => element.id == value,
                                         );
-                                        selectedColor = colorModel.ProductColor(
-                                          id: _color.id,
-                                          name: _color.name,
-                                        );
+                                        selectedColor = _color;
                                       }
                                       setState(() {});
                                     });
@@ -1295,7 +1299,8 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                 ),
 
                                 // Colors List
-                                ...widget.colorList.map(
+                                ..._controller.productColorRepo.productColor
+                                    .map(
                                   (color) => DropdownMenuItem(
                                     key: Key(color.id.toString()),
                                     child: Text(color.name ?? 'N/A'),
@@ -1343,13 +1348,12 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                       arguments: {},
                                     )?.then((value) {
                                       if (value != null && value is int?) {
-                                        var _pSize = widget.sizeList.firstWhere(
+                                        var _pSize = _controller
+                                            .productSizeRepo.productSizes
+                                            .firstWhere(
                                           (element) => element.id == value,
                                         );
-                                        selectedSize = sizeModel.ProductSize(
-                                          id: _pSize.id,
-                                          name: _pSize.name,
-                                        );
+                                        selectedSize = _pSize;
                                       }
                                       setState(() {});
                                     });
@@ -1357,7 +1361,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                 ),
 
                                 // Size List
-                                ...widget.sizeList.map(
+                                ..._controller.productSizeRepo.productSizes.map(
                                   (pSize) => DropdownMenuItem(
                                     key: Key(pSize.id.toString()),
                                     child: Text(pSize.name ?? 'N/A'),
@@ -1405,14 +1409,12 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                       arguments: {},
                                     )?.then((value) {
                                       if (value != null && value is int?) {
-                                        var _weight =
-                                            widget.weightList.firstWhere(
+                                        var _weight = _controller
+                                            .productWeightRepo.productWeights
+                                            .firstWhere(
                                           (element) => element.id == value,
                                         );
-                                        selectedWeight = weightModel.Weight(
-                                          id: _weight.id,
-                                          name: _weight.name,
-                                        );
+                                        selectedWeight = _weight;
                                       }
                                       setState(() {});
                                     });
@@ -1420,7 +1422,8 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                 ),
 
                                 // Weight List
-                                ...widget.weightList.map(
+                                ..._controller.productWeightRepo.productWeights
+                                    .map(
                                   (pWeight) => DropdownMenuItem(
                                     key: Key(pWeight.id.toString()),
                                     child: Text(pWeight.name ?? 'N/A'),
@@ -1469,15 +1472,13 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                       arguments: {},
                                     )?.then((value) {
                                       if (value != null && value is int?) {
-                                        var _pCapacity =
-                                            widget.capacityList.firstWhere(
+                                        var _pCapacity = _controller
+                                            .productCapacityRepo
+                                            .productCapacitys
+                                            .firstWhere(
                                           (element) => element.id == value,
                                         );
-                                        selectedCapacity =
-                                            capacityModel.Capacity(
-                                          id: _pCapacity.id,
-                                          name: _pCapacity.name,
-                                        );
+                                        selectedCapacity = _pCapacity;
                                       }
                                       setState(() {});
                                     });
@@ -1485,7 +1486,9 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                 ),
 
                                 // Capacity List
-                                ...widget.capacityList.map(
+                                ..._controller
+                                    .productCapacityRepo.productCapacitys
+                                    .map(
                                   (pCapacity) => DropdownMenuItem(
                                     key: Key(pCapacity.id.toString()),
                                     child: Text(pCapacity.name ?? 'N/A'),
@@ -1532,14 +1535,12 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                       arguments: {},
                                     )?.then((value) {
                                       if (value != null && value is int?) {
-                                        var _pType =
-                                            widget.typesList.firstWhere(
+                                        var _pType = _controller
+                                            .productTypeRepo.productTypes
+                                            .firstWhere(
                                           (element) => element.id == value,
                                         );
-                                        selectedType = typeModel.Types(
-                                          id: _pType.id,
-                                          name: _pType.name,
-                                        );
+                                        selectedType = _pType;
                                       }
                                       setState(() {});
                                     });
@@ -1547,7 +1548,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                 ),
 
                                 // Capacity List
-                                ...widget.typesList.map(
+                                ..._controller.productTypeRepo.productTypes.map(
                                   (pType) => DropdownMenuItem(
                                     key: Key(pType.id.toString()),
                                     child: Text(pType.name ?? 'N/A'),
