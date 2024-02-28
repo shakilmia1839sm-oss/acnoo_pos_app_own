@@ -1,4 +1,3 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -64,7 +63,7 @@ class HomeScreenView extends StatelessWidget {
               )
             ],
           ),
-          actions: [
+          /*  actions: [
             IconButton(
               onPressed: () {},
               icon: Badge(
@@ -72,7 +71,7 @@ class HomeScreenView extends StatelessWidget {
               ),
             ),
             RSizedBox(width: 12)
-          ],
+          ], */
         ),
         body: AcnooScaffoldContainer(
           /* topBarBgColor: AcnooAppColors.kbg,
