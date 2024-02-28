@@ -10,12 +10,14 @@ class AcnooSearchInputField extends StatefulWidget {
   final Duration? debounceTime;
 
   final void Function()? onFilterTap;
+  final bool showFilterSuffix;
 
   AcnooSearchInputField({
     Key? key,
     this.onChanged,
     this.debounceTime = const Duration(milliseconds: 350),
     this.onFilterTap,
+    this.showFilterSuffix = true,
   }) : super(key: key);
 
   @override
@@ -31,9 +33,7 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
     super.initState();
     _debounceWorker = debounce(
       _text,
-      (value) {
-        widget.onChanged?.call(value);
-      },
+      (value) => widget.onChanged?.call(value),
       time: widget.debounceTime,
     );
   }
@@ -44,14 +44,14 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
       decoration: AcnooInputDecoration.kSearchTextField.copyWith(
         prefixIcon: Icon(FeatherIcons.search, size: 24),
         hintText: 'Search here...',
-        suffixIcon: InkWell(
-          onTap: widget.onFilterTap,
-          child: _buildFilterButton(),
-        ),
+        suffixIcon: widget.showFilterSuffix
+            ? InkWell(
+                onTap: widget.onFilterTap,
+                child: _buildFilterButton(),
+              )
+            : null,
       ),
-      onChanged: (value) {
-        _text.value = value;
-      },
+      onChanged: (value) => _text.value = value,
     );
   }
 
