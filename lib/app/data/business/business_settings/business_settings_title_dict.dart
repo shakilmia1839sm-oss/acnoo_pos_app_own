@@ -126,6 +126,7 @@ class AcnooSettingsDict {
     "party_reference": "Party Reference",
     "party_full_name": "Full Name",
     "party_mobile_number": "Mobile Number",
+    "party_phone_number": "Mobile Number",
 
     // Invoice Print Settings
     "invoice_printer_settings": "Printer Settings",

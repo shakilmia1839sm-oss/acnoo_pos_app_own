@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class BusinessSettingsModel {
   bool? success;
   Message? message;
@@ -10,11 +8,6 @@ class BusinessSettingsModel {
     this.message,
     this.data,
   });
-
-  factory BusinessSettingsModel.fromRawJson(String str) =>
-      BusinessSettingsModel.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory BusinessSettingsModel.fromJson(Map<String, dynamic> json) =>
       BusinessSettingsModel(
@@ -48,10 +41,6 @@ class Data {
     this.updatedAt,
   });
 
-  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         id: json["id"],
         businessId: json["business_id"],
@@ -78,6 +67,7 @@ class Data {
 
 class BaseSettings {
   Product? product;
+  Prefix? prefix;
   SaleSettings? saleSettings;
   PurchaseSettings? purchaseSettings;
   PartySettings? partySettings;
@@ -87,6 +77,7 @@ class BaseSettings {
 
   BaseSettings({
     this.product,
+    this.prefix,
     this.saleSettings,
     this.purchaseSettings,
     this.partySettings,
@@ -95,14 +86,10 @@ class BaseSettings {
     this.onlineStoreSettings,
   });
 
-  factory BaseSettings.fromRawJson(String str) =>
-      BaseSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory BaseSettings.fromJson(Map<String, dynamic> json) => BaseSettings(
         product:
             json["product"] == null ? null : Product.fromJson(json["product"]),
+        prefix: json["prefix"] == null ? null : Prefix.fromJson(json["prefix"]),
         saleSettings: json["sale_settings"] == null
             ? null
             : SaleSettings.fromJson(json["sale_settings"]),
@@ -125,6 +112,7 @@ class BaseSettings {
 
   Map<String, dynamic> toJson() => {
         "product": product?.toJson(),
+        "prefix": prefix?.toJson(),
         "sale_settings": saleSettings?.toJson(),
         "purchase_settings": purchaseSettings?.toJson(),
         "party_settings": partySettings?.toJson(),
@@ -148,11 +136,6 @@ class InvoicePrintSettings {
     this.invoiceItem,
     this.action,
   });
-
-  factory InvoicePrintSettings.fromRawJson(String str) =>
-      InvoicePrintSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory InvoicePrintSettings.fromJson(Map<String, dynamic> json) =>
       InvoicePrintSettings(
@@ -191,10 +174,6 @@ class Action {
     this.share,
   });
 
-  factory Action.fromRawJson(String str) => Action.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Action.fromJson(Map<String, dynamic> json) => Action(
         print: json["print"],
         posPrint: json["pos_print"],
@@ -220,11 +199,6 @@ class CompanyInfo {
     this.address,
     this.email,
   });
-
-  factory CompanyInfo.fromRawJson(String str) =>
-      CompanyInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory CompanyInfo.fromJson(Map<String, dynamic> json) => CompanyInfo(
         logo: json["logo"],
@@ -252,11 +226,6 @@ class InvoiceItem {
     this.vat,
   });
 
-  factory InvoiceItem.fromRawJson(String str) =>
-      InvoiceItem.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory InvoiceItem.fromJson(Map<String, dynamic> json) => InvoiceItem(
         warranty: json["warranty"],
         discount: json["discount"],
@@ -282,11 +251,6 @@ class PrintFooterSettings {
     this.showMessageTitle,
     this.showCustomMessage,
   });
-
-  factory PrintFooterSettings.fromRawJson(String str) =>
-      PrintFooterSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory PrintFooterSettings.fromJson(Map<String, dynamic> json) =>
       PrintFooterSettings(
@@ -315,11 +279,6 @@ class PrinterSettings {
     this.thermalPrinter,
   });
 
-  factory PrinterSettings.fromRawJson(String str) =>
-      PrinterSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PrinterSettings.fromJson(Map<String, dynamic> json) =>
       PrinterSettings(
         defaultPreview: json["default_preview"],
@@ -347,11 +306,6 @@ class NormalPrinter {
     this.textSize,
   });
 
-  factory NormalPrinter.fromRawJson(String str) =>
-      NormalPrinter.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory NormalPrinter.fromJson(Map<String, dynamic> json) => NormalPrinter(
         paperSize: json["paper_size"],
         textSize: json["text_size"],
@@ -369,11 +323,6 @@ class ThermalPrinter {
   ThermalPrinter({
     this.paperSize,
   });
-
-  factory ThermalPrinter.fromRawJson(String str) =>
-      ThermalPrinter.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory ThermalPrinter.fromJson(Map<String, dynamic> json) => ThermalPrinter(
         paperSize: json["paper_size"],
@@ -399,11 +348,6 @@ class OnlineStoreSettings {
     this.inStock,
   });
 
-  factory OnlineStoreSettings.fromRawJson(String str) =>
-      OnlineStoreSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory OnlineStoreSettings.fromJson(Map<String, dynamic> json) =>
       OnlineStoreSettings(
         acceptOnlineOrders: json["accept_online_orders"],
@@ -423,27 +367,17 @@ class OnlineStoreSettings {
 }
 
 class PartySettings {
-  PartySection? partySection;
   Balance? balance;
   Address? address;
   Reference? reference;
 
   PartySettings({
-    this.partySection,
     this.balance,
     this.address,
     this.reference,
   });
 
-  factory PartySettings.fromRawJson(String str) =>
-      PartySettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PartySettings.fromJson(Map<String, dynamic> json) => PartySettings(
-        partySection: json["party_section"] == null
-            ? null
-            : PartySection.fromJson(json["party_section"]),
         balance:
             json["balance"] == null ? null : Balance.fromJson(json["balance"]),
         address:
@@ -454,7 +388,6 @@ class PartySettings {
       );
 
   Map<String, dynamic> toJson() => {
-        "party_section": partySection?.toJson(),
         "balance": balance?.toJson(),
         "address": address?.toJson(),
         "reference": reference?.toJson(),
@@ -464,6 +397,7 @@ class PartySettings {
 class Address {
   bool? address;
   bool? email;
+
   bool? nidPassport;
 
   Address({
@@ -471,10 +405,6 @@ class Address {
     this.email,
     this.nidPassport,
   });
-
-  factory Address.fromRawJson(String str) => Address.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Address.fromJson(Map<String, dynamic> json) => Address(
         address: json["address"],
@@ -498,10 +428,6 @@ class Balance {
     this.date,
   });
 
-  factory Balance.fromRawJson(String str) => Balance.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Balance.fromJson(Map<String, dynamic> json) => Balance(
         creditLimit: json["credit_limit"],
         date: json["date"],
@@ -510,31 +436,6 @@ class Balance {
   Map<String, dynamic> toJson() => {
         "credit_limit": creditLimit,
         "date": date,
-      };
-}
-
-class PartySection {
-  bool? phoneNumber;
-  bool? email;
-
-  PartySection({
-    this.phoneNumber,
-    this.email,
-  });
-
-  factory PartySection.fromRawJson(String str) =>
-      PartySection.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory PartySection.fromJson(Map<String, dynamic> json) => PartySection(
-        phoneNumber: json["phone_number"],
-        email: json["email"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "phone_number": phoneNumber,
-        "email": email,
       };
 }
 
@@ -554,15 +455,66 @@ class Reference {
       };
 }
 
+class Prefix {
+  String? salePrefix;
+  String? purchasePrefix;
+  String? saleDuePrefix;
+  String? purchaseDuePrefix;
+  String? loanPrefix;
+  bool? saleInvoicePrefix;
+  bool? purchaseInvoicePrefix;
+  bool? saleDueInvoicePrefix;
+  bool? purchaseDueInvoicePrefix;
+  bool? loanInvoicePrefix;
+
+  Prefix({
+    this.salePrefix,
+    this.purchasePrefix,
+    this.saleDuePrefix,
+    this.purchaseDuePrefix,
+    this.loanPrefix,
+    this.saleInvoicePrefix,
+    this.purchaseInvoicePrefix,
+    this.saleDueInvoicePrefix,
+    this.purchaseDueInvoicePrefix,
+    this.loanInvoicePrefix,
+  });
+
+  factory Prefix.fromJson(Map<String, dynamic> json) => Prefix(
+        salePrefix: json["sale_prefix"],
+        purchasePrefix: json["purchase_prefix"],
+        saleDuePrefix: json["sale_due_prefix"],
+        purchaseDuePrefix: json["purchase_due_prefix"],
+        loanPrefix: json["loan_prefix"],
+        saleInvoicePrefix: json["sale_invoice_prefix"],
+        purchaseInvoicePrefix: json["purchase_invoice_prefix"],
+        saleDueInvoicePrefix: json["sale_due_invoice_prefix"],
+        purchaseDueInvoicePrefix: json["purchase_due_invoice_prefix"],
+        loanInvoicePrefix: json["loan_invoice_prefix"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "sale_prefix": salePrefix,
+        "purchase_prefix": purchasePrefix,
+        "sale_due_prefix": saleDuePrefix,
+        "purchase_due_prefix": purchaseDuePrefix,
+        "loan_prefix": loanPrefix,
+        "sale_invoice_prefix": saleInvoicePrefix,
+        "purchase_invoice_prefix": purchaseInvoicePrefix,
+        "sale_due_invoice_prefix": saleDueInvoicePrefix,
+        "purchase_due_invoice_prefix": purchaseDueInvoicePrefix,
+        "loan_invoice_prefix": loanInvoicePrefix,
+      };
+}
+
 class Product {
   ProductItemInfo? itemInfo;
   Price? price;
   TaxesDiscount? taxesDiscount;
-  Variation? variation;
+  ProductVariation? variation;
   ItemStock? itemStock;
   BulkProduct? bulkProduct;
   Application? application;
-  InvoicePrefix? invoicePrefix;
   ScannerSettings? scannerSettings;
 
   Product({
@@ -573,13 +525,8 @@ class Product {
     this.itemStock,
     this.bulkProduct,
     this.application,
-    this.invoicePrefix,
     this.scannerSettings,
   });
-
-  factory Product.fromRawJson(String str) => Product.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         itemInfo: json["item_info"] == null
@@ -591,7 +538,7 @@ class Product {
             : TaxesDiscount.fromJson(json["taxes_discount"]),
         variation: json["variation"] == null
             ? null
-            : Variation.fromJson(json["variation"]),
+            : ProductVariation.fromJson(json["variation"]),
         itemStock: json["item_stock"] == null
             ? null
             : ItemStock.fromJson(json["item_stock"]),
@@ -601,9 +548,6 @@ class Product {
         application: json["application"] == null
             ? null
             : Application.fromJson(json["application"]),
-        invoicePrefix: json["invoice_prefix"] == null
-            ? null
-            : InvoicePrefix.fromJson(json["invoice_prefix"]),
         scannerSettings: json["scanner_settings"] == null
             ? null
             : ScannerSettings.fromJson(json["scanner_settings"]),
@@ -617,7 +561,6 @@ class Product {
         "item_stock": itemStock?.toJson(),
         "bulk_product": bulkProduct?.toJson(),
         "application": application?.toJson(),
-        "invoice_prefix": invoicePrefix?.toJson(),
         "scanner_settings": scannerSettings?.toJson(),
       };
 }
@@ -636,11 +579,6 @@ class Application {
     this.backupDuration,
     this.tinNumber,
   });
-
-  factory Application.fromRawJson(String str) =>
-      Application.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Application.fromJson(Map<String, dynamic> json) => Application(
         onlineSale: json["online_sale"],
@@ -668,11 +606,6 @@ class BulkProduct {
     this.uploadForm,
   });
 
-  factory BulkProduct.fromRawJson(String str) =>
-      BulkProduct.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory BulkProduct.fromJson(Map<String, dynamic> json) => BulkProduct(
         downloadForm: json["download_form"],
         uploadForm: json["upload_form"],
@@ -681,39 +614,6 @@ class BulkProduct {
   Map<String, dynamic> toJson() => {
         "download_form": downloadForm,
         "upload_form": uploadForm,
-      };
-}
-
-class InvoicePrefix {
-  String? salePrefix;
-  String? purchasePrefix;
-  bool? saleInvoicePrefix;
-  bool? purchaseInvoicePrefix;
-
-  InvoicePrefix({
-    this.salePrefix,
-    this.purchasePrefix,
-    this.saleInvoicePrefix,
-    this.purchaseInvoicePrefix,
-  });
-
-  factory InvoicePrefix.fromRawJson(String str) =>
-      InvoicePrefix.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory InvoicePrefix.fromJson(Map<String, dynamic> json) => InvoicePrefix(
-        salePrefix: json["sale_prefix"],
-        purchasePrefix: json["purchase_prefix"],
-        saleInvoicePrefix: json["sale_invoice_prefix"],
-        purchaseInvoicePrefix: json["purchase_invoice_prefix"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "sale_prefix": salePrefix,
-        "purchase_prefix": purchasePrefix,
-        "sale_invoice_prefix": saleInvoicePrefix,
-        "purchase_invoice_prefix": purchaseInvoicePrefix,
       };
 }
 
@@ -737,11 +637,6 @@ class ProductItemInfo {
     this.warranty,
     this.description,
   });
-
-  factory ProductItemInfo.fromRawJson(String str) =>
-      ProductItemInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory ProductItemInfo.fromJson(Map<String, dynamic> json) =>
       ProductItemInfo(
@@ -786,11 +681,6 @@ class ItemStock {
     this.manufacturerDate,
   });
 
-  factory ItemStock.fromRawJson(String str) =>
-      ItemStock.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory ItemStock.fromJson(Map<String, dynamic> json) => ItemStock(
         unit: json["unit"],
         serialNo: json["serial_no"],
@@ -823,10 +713,6 @@ class Price {
     this.productDiscount,
   });
 
-  factory Price.fromRawJson(String str) => Price.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Price.fromJson(Map<String, dynamic> json) => Price(
         wholesalePrice: json["wholesale_price"],
         dealerPrice: json["dealer_price"],
@@ -848,11 +734,6 @@ class ScannerSettings {
     this.barcodeScanner,
     this.usbScanner,
   });
-
-  factory ScannerSettings.fromRawJson(String str) =>
-      ScannerSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory ScannerSettings.fromJson(Map<String, dynamic> json) =>
       ScannerSettings(
@@ -877,11 +758,6 @@ class TaxesDiscount {
     this.salePriceTax,
   });
 
-  factory TaxesDiscount.fromRawJson(String str) =>
-      TaxesDiscount.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory TaxesDiscount.fromJson(Map<String, dynamic> json) => TaxesDiscount(
         vatInvoice: json["vat_invoice"],
         purchasePriceTax: json["purchase_price_tax"],
@@ -895,35 +771,34 @@ class TaxesDiscount {
       };
 }
 
-class Variation {
+class ProductVariation {
   bool? variationMenu;
   bool? size;
   bool? color;
   bool? weight;
   bool? type;
   bool? capacity;
+  bool? serialNo;
 
-  Variation({
+  ProductVariation({
     this.variationMenu,
     this.size,
     this.color,
     this.weight,
     this.type,
     this.capacity,
+    this.serialNo,
   });
 
-  factory Variation.fromRawJson(String str) =>
-      Variation.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory Variation.fromJson(Map<String, dynamic> json) => Variation(
+  factory ProductVariation.fromJson(Map<String, dynamic> json) =>
+      ProductVariation(
         variationMenu: json["variation_menu"],
         size: json["size"],
         color: json["color"],
         weight: json["weight"],
         type: json["type"],
         capacity: json["capacity"],
+        serialNo: json["serial_no"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -933,6 +808,7 @@ class Variation {
         "weight": weight,
         "type": type,
         "capacity": capacity,
+        "serial_no": serialNo,
       };
 }
 
@@ -940,19 +816,16 @@ class PurchaseSettings {
   TransactionHeader? transactionHeader;
   PurchaseSettingsItemInfo? itemInfo;
   TaxesDiscountTotal? taxesDiscountTotal;
+  PurchaseSettingsVariation? variation;
   PurchaseSettingsSms? sms;
 
   PurchaseSettings({
     this.transactionHeader,
     this.itemInfo,
     this.taxesDiscountTotal,
+    this.variation,
     this.sms,
   });
-
-  factory PurchaseSettings.fromRawJson(String str) =>
-      PurchaseSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory PurchaseSettings.fromJson(Map<String, dynamic> json) =>
       PurchaseSettings(
@@ -965,6 +838,9 @@ class PurchaseSettings {
         taxesDiscountTotal: json["taxes_discount_total"] == null
             ? null
             : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
+        variation: json["variation"] == null
+            ? null
+            : PurchaseSettingsVariation.fromJson(json["variation"]),
         sms: json["sms"] == null
             ? null
             : PurchaseSettingsSms.fromJson(json["sms"]),
@@ -974,6 +850,7 @@ class PurchaseSettings {
         "transaction_header": transactionHeader?.toJson(),
         "item_info": itemInfo?.toJson(),
         "taxes_discount_total": taxesDiscountTotal?.toJson(),
+        "variation": variation?.toJson(),
         "sms": sms?.toJson(),
       };
 }
@@ -998,11 +875,6 @@ class PurchaseSettingsItemInfo {
     this.discount,
     this.tax,
   });
-
-  factory PurchaseSettingsItemInfo.fromRawJson(String str) =>
-      PurchaseSettingsItemInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory PurchaseSettingsItemInfo.fromJson(Map<String, dynamic> json) =>
       PurchaseSettingsItemInfo(
@@ -1037,11 +909,6 @@ class PurchaseSettingsSms {
     this.purchaseDueSms,
   });
 
-  factory PurchaseSettingsSms.fromRawJson(String str) =>
-      PurchaseSettingsSms.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PurchaseSettingsSms.fromJson(Map<String, dynamic> json) =>
       PurchaseSettingsSms(
         purchaseSms: json["purchase_sms"],
@@ -1062,11 +929,6 @@ class TaxesDiscountTotal {
     this.discount,
     this.vat,
   });
-
-  factory TaxesDiscountTotal.fromRawJson(String str) =>
-      TaxesDiscountTotal.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory TaxesDiscountTotal.fromJson(Map<String, dynamic> json) =>
       TaxesDiscountTotal(
@@ -1095,11 +957,6 @@ class TransactionHeader {
     this.dueDate,
   });
 
-  factory TransactionHeader.fromRawJson(String str) =>
-      TransactionHeader.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory TransactionHeader.fromJson(Map<String, dynamic> json) =>
       TransactionHeader(
         time: json["time"],
@@ -1118,44 +975,78 @@ class TransactionHeader {
       };
 }
 
+class PurchaseSettingsVariation {
+  bool? size;
+  bool? color;
+  bool? weight;
+  bool? type;
+  bool? capacity;
+
+  PurchaseSettingsVariation({
+    this.size,
+    this.color,
+    this.weight,
+    this.type,
+    this.capacity,
+  });
+
+  factory PurchaseSettingsVariation.fromJson(Map<String, dynamic> json) =>
+      PurchaseSettingsVariation(
+        size: json["size"],
+        color: json["color"],
+        weight: json["weight"],
+        type: json["type"],
+        capacity: json["capacity"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "size": size,
+        "color": color,
+        "weight": weight,
+        "type": type,
+        "capacity": capacity,
+      };
+}
+
 class SaleSettings {
   TransactionHeader? transactionHeader;
-  TaxesDiscountTotal? taxesDiscountTotal;
   PurchaseSettingsItemInfo? itemInfo;
+  TaxesDiscountTotal? taxesDiscountTotal;
+  PurchaseSettingsVariation? variation;
   Loan? loan;
   SaleSettingsSms? sms;
 
   SaleSettings({
     this.transactionHeader,
-    this.taxesDiscountTotal,
     this.itemInfo,
+    this.taxesDiscountTotal,
+    this.variation,
     this.loan,
     this.sms,
   });
-
-  factory SaleSettings.fromRawJson(String str) =>
-      SaleSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory SaleSettings.fromJson(Map<String, dynamic> json) => SaleSettings(
         transactionHeader: json["transaction_header"] == null
             ? null
             : TransactionHeader.fromJson(json["transaction_header"]),
-        taxesDiscountTotal: json["taxes_discount_total"] == null
-            ? null
-            : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
         itemInfo: json["item_info"] == null
             ? null
             : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
+        taxesDiscountTotal: json["taxes_discount_total"] == null
+            ? null
+            : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
+        variation: json["variation"] == null
+            ? null
+            : PurchaseSettingsVariation.fromJson(json["variation"]),
         loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         sms: json["sms"] == null ? null : SaleSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader?.toJson(),
-        "taxes_discount_total": taxesDiscountTotal?.toJson(),
         "item_info": itemInfo?.toJson(),
+        "taxes_discount_total": taxesDiscountTotal?.toJson(),
+        "variation": variation?.toJson(),
         "loan": loan?.toJson(),
         "sms": sms?.toJson(),
       };
@@ -1175,10 +1066,6 @@ class Loan {
     this.collect,
     this.installmentStartDate,
   });
-
-  factory Loan.fromRawJson(String str) => Loan.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Loan.fromJson(Map<String, dynamic> json) => Loan(
         interest: json["interest"],
@@ -1208,11 +1095,6 @@ class SaleSettingsSms {
     this.saleLoanSms,
   });
 
-  factory SaleSettingsSms.fromRawJson(String str) =>
-      SaleSettingsSms.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory SaleSettingsSms.fromJson(Map<String, dynamic> json) =>
       SaleSettingsSms(
         saleSms: json["sale_sms"],
@@ -1237,11 +1119,6 @@ class SmsSettings {
     this.menu,
     this.inputContent,
   });
-
-  factory SmsSettings.fromRawJson(String str) =>
-      SmsSettings.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory SmsSettings.fromJson(Map<String, dynamic> json) => SmsSettings(
         useSmsSystems: json["use_sms_systems"] == null
@@ -1274,11 +1151,6 @@ class InputContent {
     this.insertSmsTemplate,
     this.scheduleSms,
   });
-
-  factory InputContent.fromRawJson(String str) =>
-      InputContent.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory InputContent.fromJson(Map<String, dynamic> json) => InputContent(
         selectSenderId: json["select_sender_id"],
@@ -1314,10 +1186,6 @@ class Menu {
     this.report,
   });
 
-  factory Menu.fromRawJson(String str) => Menu.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Menu.fromJson(Map<String, dynamic> json) => Menu(
         sendSms: json["send_sms"],
         group: json["group"],
@@ -1348,11 +1216,6 @@ class UseSmsSystems {
     this.otherBusiness,
   });
 
-  factory UseSmsSystems.fromRawJson(String str) =>
-      UseSmsSystems.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory UseSmsSystems.fromJson(Map<String, dynamic> json) => UseSmsSystems(
         posSystem: json["pos_system"],
         personalUse: json["personal_use"],
@@ -1374,10 +1237,6 @@ class Message {
     this.message,
     this.alertType,
   });
-
-  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],
