@@ -26,8 +26,6 @@ import '../modules/authentication/splash/bindings/splash_binding.dart';
 import '../modules/authentication/splash/views/splash_view.dart';
 import '../modules/authentication/welcome/bindings/welcome_binding.dart';
 import '../modules/authentication/welcome/views/welcome_new_view.dart';
-import '../modules/reports/daily_collection_report/bindings/daily_collection_report_binding.dart';
-import '../modules/reports/daily_collection_report/views/daily_collection_report_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home/modules/home_screen/views/home_screen_view.dart';
@@ -38,6 +36,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/quick_access/loan/loan_list/bindings/loan_list_binding.dart';
+import '../modules/quick_access/loan/loan_list/views/loan_list_view.dart';
 import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
 import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
@@ -180,6 +180,8 @@ import '../modules/reports/all_transactions_report/bindings/all_transactions_rep
 import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
 import '../modules/reports/cashflow_report/bindings/cashflow_report_binding.dart';
 import '../modules/reports/cashflow_report/views/cashflow_report_view.dart';
+import '../modules/reports/daily_collection_report/bindings/daily_collection_report_binding.dart';
+import '../modules/reports/daily_collection_report/views/daily_collection_report_view.dart';
 import '../modules/reports/due_report/due_collection_report/bindings/due_collection_report_binding.dart';
 import '../modules/reports/due_report/due_collection_report/views/due_collection_report_view.dart';
 import '../modules/reports/due_report/due_list_report/bindings/due_list_report_binding.dart';
@@ -919,6 +921,11 @@ class AppPages {
       name: _Paths.DAILY_COLLECTION_REPORT,
       page: () => const DailyCollectionReportView(),
       binding: DailyCollectionReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOAN_LIST,
+      page: () => const LoanListView(),
+      binding: LoanListBinding(),
     ),
   ];
 }
