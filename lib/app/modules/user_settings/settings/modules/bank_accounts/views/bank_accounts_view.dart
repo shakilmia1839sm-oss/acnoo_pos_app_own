@@ -1,17 +1,17 @@
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../widgets/empty_view.dart';
 import '../../../../../../data/user_info/bank_accounts/banks_model.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/constants.dart';
 import '../controllers/bank_accounts_controller.dart';
 
 class BankAccountsView extends StatelessWidget {
-  const BankAccountsView({Key? key}) : super(key: key);
+  const BankAccountsView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<BankAccountsController>(
@@ -31,6 +31,8 @@ class BankAccountsView extends StatelessWidget {
               )
             ],
           ),
+          // TODO: Enable this for next version
+          /*
           actions: [
             Align(
               alignment: Alignment.center,
@@ -54,6 +56,7 @@ class BankAccountsView extends StatelessWidget {
             ),
             Gap(20)
           ],
+          */
         ),
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
