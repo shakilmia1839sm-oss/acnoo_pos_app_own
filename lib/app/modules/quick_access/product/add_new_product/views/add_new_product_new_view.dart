@@ -649,7 +649,7 @@ class AddNewProductNewView extends StatelessWidget {
 
                           // Other Product Info
                           SliverPadding(
-                            padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                            padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
                             sliver: SliverList.list(
                               children: [
                                 // Brand & Model
