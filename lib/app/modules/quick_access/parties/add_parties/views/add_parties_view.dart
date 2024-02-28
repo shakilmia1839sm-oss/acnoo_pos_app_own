@@ -507,7 +507,6 @@ class __AddressTab extends StatelessWidget {
                               ? DecorationImage(
                                   image: NetworkImage(
                                     controller.apiConf.imageBaseUrl +
-                                        'storage/' +
                                         controller
                                             .editPartyValue!.nidPassportImage!,
                                   ),
@@ -717,17 +716,16 @@ class __ReferenceTab extends StatelessWidget {
                               fit: BoxFit.fitWidth,
                               image: FileImage(controller.referenceNidImage!),
                             )
-                          // : controller.editPartyValue?.nidPassportImage != null
-                          //     ? DecorationImage(
-                          //         image: NetworkImage(
-                          //           controller.apiConf.imageBaseUrl +
-                          //               'storage/' +
-                          //               controller
-                          //                   .editPartyValue!.nidPassportImage!,
-                          //         ),
-                          //         fit: BoxFit.fitWidth,
-                          //       )
-                          : null,
+                          : controller.referenceEditModel?.nidPassImage != null
+                              ? DecorationImage(
+                                  image: NetworkImage(
+                                    controller.apiConf.imageBaseUrl +
+                                        controller
+                                            .referenceEditModel!.nidPassImage!,
+                                  ),
+                                  fit: BoxFit.fitWidth,
+                                )
+                              : null,
                     ),
                     child: Container(
                       height: 36,
