@@ -105,12 +105,13 @@ class HomeScreenController extends GetxController {
       "navigation": "/purchase-list",
       "image": "assets/images/grid_menu/light_theme/grid_item09.png"
     },
-    {
+
+    /*{
       "title": "Loan List",
       "color": 0xffEDFAFF,
       "navigation": "/loan-list",
       "image": "assets/images/grid_menu/light_theme/grid_item18.png"
-    },
+    },*/
     {
       "title": "Loss/Profit",
       "color": 0xffEDFAFF,
@@ -141,7 +142,8 @@ class HomeScreenController extends GetxController {
       "navigation": "/expense-list",
       "image": "assets/images/grid_menu/light_theme/grid_item15.png"
     },
-    {
+
+    /*{
       "title": "Warranty",
       "color": 0xffEDFAFF,
       "navigation": "/product-warranty",
@@ -164,7 +166,7 @@ class HomeScreenController extends GetxController {
       "color": 0xffFFF6ED,
       "navigation": "/topup",
       "image": "assets/images/grid_menu/light_theme/grid_item16.png"
-    },
+    },*/
   ];
 
   void getUserInfo() async {
