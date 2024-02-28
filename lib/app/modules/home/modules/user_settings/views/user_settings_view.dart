@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,13 +7,15 @@ import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../controllers/user_settings_controller.dart';
 
 class UserSettingsView extends StatelessWidget {
-  const UserSettingsView({Key? key}) : super(key: key);
+  const UserSettingsView({super.key});
   @override
   Widget build(BuildContext context) {
     List<Map<String, dynamic>> settingsItems = [
+      // TODO:Enable disabled features for next version
       {
         'title': 'My Profile',
         'icon': FeatherIcons.user,
@@ -36,6 +37,7 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '/dashboard',
         'arguments': {'fromSettings': true},
       },
+      /*
       {
         'title': 'Employee',
         'icon': FeatherIcons.users,
@@ -43,6 +45,7 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '/employee-management',
         'arguments': null,
       },
+      */
       {
         'title': 'Settings',
         'icon': FeatherIcons.tool,
@@ -57,6 +60,7 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '/invoice-print-setting',
         'arguments': {'fromTransaction': false},
       },
+      /*
       {
         'title': 'Dark Theme',
         'icon': UniconsLine.brightness_half,
@@ -64,6 +68,7 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '',
         'arguments': null,
       },
+      */
       {
         'title': 'Support & Helpdesk',
         'icon': IconlyLight.chat,
@@ -71,6 +76,7 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '/support-helpdesk',
         'arguments': null,
       },
+      /*
       {
         'title': 'Feedback',
         'icon': IconlyLight.info_circle,
@@ -78,6 +84,7 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '/feedback-list',
         'arguments': null,
       },
+      */
       {
         'title': 'Terms & Conditions',
         'icon': FeatherIcons.helpCircle,
