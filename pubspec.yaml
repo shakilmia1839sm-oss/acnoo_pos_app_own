@@ -63,6 +63,7 @@ dependencies:
   invoice_generator:
     path: packages/invoice_generator
   permission_handler: ^11.0.1
+  step_progress_indicator: ^1.0.2
   
   
 
