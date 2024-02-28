@@ -108,7 +108,7 @@ class HomeScreenController extends GetxController {
     {
       "title": "Loan List",
       "color": 0xffEDFAFF,
-      "navigation": null,
+      "navigation": "/loan-list",
       "image": "assets/images/grid_menu/light_theme/grid_item18.png"
     },
     {
