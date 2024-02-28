@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart' as pm;
 import '../../../../../widgets/constants.dart' show AcnooUtils;
 import '../../../../../data/business/parties/add_parties_model.dart';
@@ -19,6 +20,33 @@ class AddPartiesController extends GetxController
   final partiesRepo = PartiesRepoSingleton.instance;
   final apiConf = AcnooAppApi();
   //--------------------Dependencies--------------------//
+
+  //--------------------Drawer Settings--------------------//
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  Map<String, Map<String, bool>> drawerSettings = {};
+  Future<void> handleSavingSettings({
+    required bool isOpened,
+    Function(String error)? onError,
+  }) async {
+    if (!isOpened) {
+      try {
+        String? _savedSettings = await businessSettings.updateBusinessSettings(
+          settingsType: ABSettingsType.PARTY,
+          settings: drawerSettings,
+        );
+
+        if (_savedSettings != null) {
+          await onError?.call(_savedSettings);
+        }
+      } catch (error) {
+        await onError?.call(
+          'An unexpected error occurred while saving settings.',
+        );
+      }
+    }
+  }
+  //--------------------Drawer Settings--------------------//
 
   //--------------------Set Edit Mode--------------------//
   bool isEditMode = false;
@@ -252,6 +280,20 @@ class AddPartiesController extends GetxController
 
     isEditMode = Get.arguments?['isEditMode'];
     await handleEditMode(isEditMode).then((_) => update());
+
+    businessSettings.cloudSettings?.partySettings
+        ?.toJson()
+        .forEach((key, value) {
+      Map<String, Map<String, bool>> _temp = {};
+      _temp[key] = {};
+      value.forEach((innerKey, innerValue) {
+        if (innerValue is bool) {
+          _temp[key]![innerKey] = innerValue;
+        }
+      });
+      drawerSettings.addAll(_temp);
+    });
+
     super.onInit();
   }
 

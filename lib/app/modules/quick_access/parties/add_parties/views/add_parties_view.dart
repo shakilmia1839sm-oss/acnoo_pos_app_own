@@ -6,12 +6,15 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../controllers/add_parties_controller.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+
+part '../widgets/add_parties_drawer.dart';
 
 class AddPartiesView extends StatelessWidget {
   const AddPartiesView({super.key});
@@ -21,8 +24,20 @@ class AddPartiesView extends StatelessWidget {
     return GetBuilder<AddPartiesController>(
       init: AddPartiesController(),
       builder: (controller) => Scaffold(
+        key: controller.scaffoldKey,
         appBar: AppBar(
           title: Text(controller.isEditMode ? 'Edit Party' : 'Add Party'),
+          actions: [
+            // Settings Drawer Button
+            IconButton(
+              onPressed: () =>
+                  controller.scaffoldKey.currentState?.openEndDrawer(),
+              icon: Icon(
+                IconlyLight.setting,
+                size: 24,
+              ),
+            ),
+          ],
         ),
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
@@ -52,6 +67,19 @@ class AddPartiesView extends StatelessWidget {
             child: Text(controller.isEditMode ? 'Update' : 'Save'),
           ),
         ),
+
+        // Settings Drawer
+        endDrawer: __AddPartiesDrawerSettings(controller: controller),
+        onEndDrawerChanged: (isOpened) {
+          controller.handleSavingSettings(
+            isOpened: isOpened,
+            onError: (error) => showScaffoldToast(
+              context: context,
+              message: error,
+            ),
+          );
+        },
+
         body: AcnooScaffoldContainer(
           child: Form(
             key: controller.formKey,
@@ -282,72 +310,95 @@ class __BalanceTab extends StatelessWidget {
             )
           ],
         ).marginOnly(bottom: 16),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Credit Limit
-            Expanded(
-              child: TextFormField(
-                controller: controller.creditLimitController,
-                decoration: InputDecoration(
-                  labelText: 'Credit Limit',
-                  hintText: 'Enter credit limit',
-                ),
-                keyboardType: TextInputType.number,
-                inputFormatters: [
-                  AcnooInputNumberFormatter.commaSeparator,
-                ],
-                validator: (value) {
-                  if (value == null ||
-                      controller.openingBalanceController.text.isEmpty) {
-                    return null;
-                  }
-
-                  if (value.isNotEmpty) {
-                    if (controller.selectedBalanceType == 'Due') {
-                      num _creditLimit = num.parse(value.removeComma);
-                      num _openingBalance = num.parse(
-                        controller.openingBalanceController.text.removeComma,
-                      );
-
-                      if (_creditLimit < _openingBalance) {
-                        showScaffoldToast(
-                          context: context,
-                          message:
-                              'Credit limit must be greater than opening due balance',
-                        );
-                        return '';
+        Visibility(
+          visible: (controller.drawerSettings["balance"]?["credit_limit"] ??
+                  false) ||
+              (controller.drawerSettings["balance"]?["date"] ?? false),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Credit Limit
+              Visibility(
+                visible: (controller.drawerSettings["balance"]
+                        ?["credit_limit"] ??
+                    false),
+                child: Expanded(
+                  child: TextFormField(
+                    controller: controller.creditLimitController,
+                    decoration: InputDecoration(
+                      labelText: 'Credit Limit',
+                      hintText: 'Enter credit limit',
+                    ),
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      AcnooInputNumberFormatter.commaSeparator,
+                    ],
+                    validator: (value) {
+                      if (value == null ||
+                          controller.openingBalanceController.text.isEmpty) {
+                        return null;
                       }
-                    }
-                  }
-                  return null;
-                },
-              ).marginOnly(right: 14),
-            ),
 
-            // As Of Date
-            Expanded(
-              child: TextFormField(
-                readOnly: true,
-                controller: controller.asOfDateController,
-                decoration: InputDecoration(
-                  labelText: 'As of Date',
-                  hintText: 'Select Date',
-                ),
-                onTap: () => showDatePicker(
-                  context: context,
-                  initialDate: DateTime.now(),
-                  firstDate: DateTime(2014),
-                  lastDate: DateTime(2035),
-                ).then(
-                  (selectedDate) => selectedDate == null
-                      ? null
-                      : controller.asOfDateController.text =
-                          DateFormat('dd/MM/yyyy').format(selectedDate),
+                      if (value.isNotEmpty) {
+                        if (controller.selectedBalanceType == 'Due') {
+                          num _creditLimit = num.parse(value.removeComma);
+                          num _openingBalance = num.parse(
+                            controller
+                                .openingBalanceController.text.removeComma,
+                          );
+
+                          if (_creditLimit < _openingBalance) {
+                            showScaffoldToast(
+                              context: context,
+                              message:
+                                  'Credit limit must be greater than opening due balance',
+                            );
+                            return '';
+                          }
+                        }
+                      }
+                      return null;
+                    },
+                  ),
                 ),
               ),
-            )
-          ],
+              Visibility(
+                visible: (controller.drawerSettings["balance"]
+                            ?["credit_limit"] ??
+                        false) &&
+                    (controller.drawerSettings["balance"]?["date"] ?? false),
+                child: SizedBox(
+                  width: 14,
+                ),
+              ),
+              // As Of Date
+              Visibility(
+                visible:
+                    (controller.drawerSettings["balance"]?["date"] ?? false),
+                child: Expanded(
+                  child: TextFormField(
+                    readOnly: true,
+                    controller: controller.asOfDateController,
+                    decoration: InputDecoration(
+                      labelText: 'As of Date',
+                      hintText: 'Select Date',
+                    ),
+                    onTap: () => showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime(2014),
+                      lastDate: DateTime(2035),
+                    ).then(
+                      (selectedDate) => selectedDate == null
+                          ? null
+                          : controller.asOfDateController.text =
+                              DateFormat('dd/MM/yyyy').format(selectedDate),
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ],
     ).marginAll(20);
@@ -360,104 +411,131 @@ class __AddressTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Party Address
-        TextFormField(
-          controller: controller.partyAddressController,
-          decoration: InputDecoration(
-            labelText: 'Address',
-            hintText: 'Enter party\'s address',
-          ),
-          keyboardType: TextInputType.streetAddress,
-        ).marginOnly(bottom: 16),
+    bool _isDisabled =
+        !((controller.drawerSettings["address"]?["address"] ?? false) ||
+            (controller.drawerSettings["address"]?["email"] ?? false) ||
+            (controller.drawerSettings["address"]?["nid_passport"] ?? false));
 
-        // Party Email Address
-        TextFormField(
-          controller: controller.partyEmailController,
-          decoration: InputDecoration(
-            labelText: 'Email',
-            hintText: 'Enter party email address',
-          ),
-          keyboardType: TextInputType.streetAddress,
-        ).marginOnly(bottom: 16),
-
-        // Party NID Image
-        Text(
-          'NID/Passport',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w500,
+    if (_isDisabled) {
+      return Text(
+        'Address settings is disabled\nfrom drawer settings.',
+        textAlign: TextAlign.center,
+      ).marginSymmetric(vertical: 24);
+    } else {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Party Address
+          Visibility(
+            visible:
+                (controller.drawerSettings["address"]?["address"] ?? false),
+            child: TextFormField(
+              controller: controller.partyAddressController,
+              decoration: InputDecoration(
+                labelText: 'Address',
+                hintText: 'Enter party\'s address',
               ),
-        ).marginOnly(bottom: 8),
+              keyboardType: TextInputType.streetAddress,
+            ).marginOnly(bottom: 16),
+          ),
 
-        DottedBorder(
-          color: AcnooAppColors.k03,
-          radius: Radius.circular(4),
-          dashPattern: [5, 5, 5],
-          strokeCap: StrokeCap.round,
-          borderType: BorderType.RRect,
-          child: AspectRatio(
-            aspectRatio: 322 / 204,
-            child: InkWell(
-              onTap: () => showDialog(
-                context: context,
-                builder: (context) => AcnooImagePickerPopup(
-                  cameraImage: () async => await controller
-                      .addNidPassportImage(
-                        initImage: controller.partyNidImage,
-                        isCamera: true,
-                      )
-                      .then((value) => controller.partyNidImage = value)
-                      .then((value) => controller.update()),
-                  galleryImage: () async => await controller
-                      .addNidPassportImage(
-                        initImage: controller.partyNidImage,
-                      )
-                      .then((value) => controller.partyNidImage = value)
-                      .then((value) => controller.update()),
-                ),
+          // Party Email Address
+          Visibility(
+            visible: (controller.drawerSettings["address"]?["email"] ?? false),
+            child: TextFormField(
+              controller: controller.partyEmailController,
+              decoration: InputDecoration(
+                labelText: 'Email',
+                hintText: 'Enter party email address',
               ),
-              child: Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  image: controller.partyNidImage != null
-                      ? DecorationImage(
-                          fit: BoxFit.fitWidth,
-                          image: FileImage(controller.partyNidImage!),
-                        )
-                      : controller.editPartyValue?.nidPassportImage != null
-                          ? DecorationImage(
-                              image: NetworkImage(
-                                controller.apiConf.imageBaseUrl +
-                                    'storage/' +
-                                    controller
-                                        .editPartyValue!.nidPassportImage!,
-                              ),
-                              fit: BoxFit.fitWidth,
-                            )
-                          : null,
-                ),
-                child: Container(
-                  height: 36,
-                  width: 36,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AcnooAppColors.kPrimary,
+              keyboardType: TextInputType.streetAddress,
+            ).marginOnly(bottom: 16),
+          ),
+
+          // Party NID Image
+          Visibility(
+            visible: (controller.drawerSettings["address"]?["nid_passport"] ??
+                false),
+            child: Text(
+              'NID/Passport',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
                   ),
-                  child: Icon(
-                    BootstrapIcons.camera,
-                    size: 20,
-                    color: AcnooAppColors.kWhite,
+            ).marginOnly(bottom: 8),
+          ),
+
+          Visibility(
+            visible: (controller.drawerSettings["address"]?["nid_passport"] ??
+                false),
+            child: DottedBorder(
+              color: AcnooAppColors.k03,
+              radius: Radius.circular(4),
+              dashPattern: [5, 5, 5],
+              strokeCap: StrokeCap.round,
+              borderType: BorderType.RRect,
+              child: AspectRatio(
+                aspectRatio: 322 / 204,
+                child: InkWell(
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (context) => AcnooImagePickerPopup(
+                      cameraImage: () async => await controller
+                          .addNidPassportImage(
+                            initImage: controller.partyNidImage,
+                            isCamera: true,
+                          )
+                          .then((value) => controller.partyNidImage = value)
+                          .then((value) => controller.update()),
+                      galleryImage: () async => await controller
+                          .addNidPassportImage(
+                            initImage: controller.partyNidImage,
+                          )
+                          .then((value) => controller.partyNidImage = value)
+                          .then((value) => controller.update()),
+                    ),
+                  ),
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      image: controller.partyNidImage != null
+                          ? DecorationImage(
+                              fit: BoxFit.fitWidth,
+                              image: FileImage(controller.partyNidImage!),
+                            )
+                          : controller.editPartyValue?.nidPassportImage != null
+                              ? DecorationImage(
+                                  image: NetworkImage(
+                                    controller.apiConf.imageBaseUrl +
+                                        'storage/' +
+                                        controller
+                                            .editPartyValue!.nidPassportImage!,
+                                  ),
+                                  fit: BoxFit.fitWidth,
+                                )
+                              : null,
+                    ),
+                    child: Container(
+                      height: 36,
+                      width: 36,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                      child: Icon(
+                        BootstrapIcons.camera,
+                        size: 20,
+                        color: AcnooAppColors.kWhite,
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        )
-      ],
-    ).marginAll(20);
+          )
+        ],
+      ).marginAll(20);
+    }
   }
 }
 
@@ -467,249 +545,260 @@ class __ReferenceTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: controller.refFormKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Reference Counter
-          Flexible(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text.rich(
-                TextSpan(
-                  text: 'Reference  ',
-                  children: [
-                    TextSpan(
-                      text: '(${controller.partyReferences.length} of 3)',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: 18,
-                            color: AcnooAppColors.kParagraphColor,
-                          ),
-                    ),
-                  ],
-                ),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 20,
-                    ),
-              ),
-            ),
-          ),
-          ...List.generate(controller.partyReferences.length, (index) {
-            final _reference = controller.partyReferences[index];
-            return Padding(
-              padding: EdgeInsets.only(
-                top: index == 0 ? 10 : 0,
-                bottom: 10,
-              ),
-              child: __buildReferenceTile(
-                context,
-                isEditing: _reference?.editing,
-                refName: _reference?.name ?? '',
-                refMobileNumber: _reference?.phone ?? '',
-                onEdit: () {
-                  controller.setRefEditFields(_reference?.id);
-                },
-                onDelete: () {
-                  controller.partyReferences.removeWhere(
-                    (element) => element?.id == _reference?.id,
-                  );
-                  controller.update();
-                },
-              ),
-            );
-          }),
-
-          // Reference Field
-          Flexible(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Add Reference',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 18,
-                    ),
-              ).marginOnly(bottom: 8),
-            ),
-          ),
-
-          // Reference Full Name
-          TextFormField(
-            controller: controller.referenceFullNameController,
-            decoration: InputDecoration(
-              labelText: 'Full Name*',
-              hintText: 'Enter full name',
-            ),
-            keyboardType: TextInputType.name,
-            // autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Reference name is required';
-              }
-              return null;
-            },
-          ).marginOnly(bottom: 16),
-
-          // Reference Mobile Number
-          TextFormField(
-            controller: controller.referencePhoneNumberController,
-            decoration: InputDecoration(
-              labelText: 'Mobile Number*',
-              hintText: 'Enter mobile number',
-            ),
-            keyboardType: TextInputType.phone,
-            // autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Reference mobile number required';
-              }
-              return null;
-            },
-          ).marginOnly(bottom: 16),
-
-          // Reference Email
-          TextFormField(
-            controller: controller.referenceEmailAddressController,
-            decoration: InputDecoration(
-              labelText: 'Email',
-              hintText: 'Enter email',
-            ),
-            keyboardType: TextInputType.emailAddress,
-          ).marginOnly(bottom: 16),
-
-          // Reference Address
-          TextFormField(
-            controller: controller.referenceAddressController,
-            decoration: InputDecoration(
-              labelText: 'Address',
-              hintText: 'Enter address',
-            ),
-            keyboardType: TextInputType.streetAddress,
-          ).marginOnly(bottom: 16),
-
-          // Reference NID
-          Text(
-            'NID/Passport',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-          ).marginOnly(bottom: 8),
-
-          DottedBorder(
-            color: AcnooAppColors.k03,
-            radius: Radius.circular(4),
-            dashPattern: [5, 5, 5],
-            strokeCap: StrokeCap.round,
-            borderType: BorderType.RRect,
-            child: AspectRatio(
-              aspectRatio: 322 / 204,
-              child: InkWell(
-                onTap: () => showDialog(
-                  context: context,
-                  builder: (context) => AcnooImagePickerPopup(
-                    cameraImage: () async => await controller
-                        .addNidPassportImage(
-                          initImage: controller.referenceNidImage,
-                          isCamera: true,
-                        )
-                        .then((value) => controller.referenceNidImage = value)
-                        .then((value) => controller.update()),
-                    galleryImage: () async => await controller
-                        .addNidPassportImage(
-                          initImage: controller.referenceNidImage,
-                        )
-                        .then((value) => controller.referenceNidImage = value)
-                        .then((value) => controller.update()),
+    bool _isDisabled =
+        !(controller.drawerSettings["reference"]?["reference"] ?? false);
+    if (_isDisabled) {
+      return Text(
+        'Reference settings is disabled\nfrom drawer settings.',
+        textAlign: TextAlign.center,
+      ).marginSymmetric(vertical: 24);
+    } else {
+      return Form(
+        key: controller.refFormKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Reference Counter
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Reference  ',
+                    children: [
+                      TextSpan(
+                        text: '(${controller.partyReferences.length} of 3)',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: 18,
+                              color: AcnooAppColors.kParagraphColor,
+                            ),
+                      ),
+                    ],
                   ),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: 20,
+                      ),
                 ),
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    image: controller.referenceNidImage != null
-                        ? DecorationImage(
-                            fit: BoxFit.fitWidth,
-                            image: FileImage(controller.referenceNidImage!),
+              ),
+            ),
+            ...List.generate(controller.partyReferences.length, (index) {
+              final _reference = controller.partyReferences[index];
+              return Padding(
+                padding: EdgeInsets.only(
+                  top: index == 0 ? 10 : 0,
+                  bottom: 10,
+                ),
+                child: __buildReferenceTile(
+                  context,
+                  isEditing: _reference?.editing,
+                  refName: _reference?.name ?? '',
+                  refMobileNumber: _reference?.phone ?? '',
+                  onEdit: () {
+                    controller.setRefEditFields(_reference?.id);
+                  },
+                  onDelete: () {
+                    controller.partyReferences.removeWhere(
+                      (element) => element?.id == _reference?.id,
+                    );
+                    controller.update();
+                  },
+                ),
+              );
+            }),
+
+            // Reference Field
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Add Reference',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: 18,
+                      ),
+                ).marginOnly(bottom: 8),
+              ),
+            ),
+
+            // Reference Full Name
+            TextFormField(
+              controller: controller.referenceFullNameController,
+              decoration: InputDecoration(
+                labelText: 'Full Name*',
+                hintText: 'Enter full name',
+              ),
+              keyboardType: TextInputType.name,
+              // autovalidateMode: AutovalidateMode.onUserInteraction,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Reference name is required';
+                }
+                return null;
+              },
+            ).marginOnly(bottom: 16),
+
+            // Reference Mobile Number
+            TextFormField(
+              controller: controller.referencePhoneNumberController,
+              decoration: InputDecoration(
+                labelText: 'Mobile Number*',
+                hintText: 'Enter mobile number',
+              ),
+              keyboardType: TextInputType.phone,
+              // autovalidateMode: AutovalidateMode.onUserInteraction,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Reference mobile number required';
+                }
+                return null;
+              },
+            ).marginOnly(bottom: 16),
+
+            // Reference Email
+            TextFormField(
+              controller: controller.referenceEmailAddressController,
+              decoration: InputDecoration(
+                labelText: 'Email',
+                hintText: 'Enter email',
+              ),
+              keyboardType: TextInputType.emailAddress,
+            ).marginOnly(bottom: 16),
+
+            // Reference Address
+            TextFormField(
+              controller: controller.referenceAddressController,
+              decoration: InputDecoration(
+                labelText: 'Address',
+                hintText: 'Enter address',
+              ),
+              keyboardType: TextInputType.streetAddress,
+            ).marginOnly(bottom: 16),
+
+            // Reference NID
+            Text(
+              'NID/Passport',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+            ).marginOnly(bottom: 8),
+
+            DottedBorder(
+              color: AcnooAppColors.k03,
+              radius: Radius.circular(4),
+              dashPattern: [5, 5, 5],
+              strokeCap: StrokeCap.round,
+              borderType: BorderType.RRect,
+              child: AspectRatio(
+                aspectRatio: 322 / 204,
+                child: InkWell(
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (context) => AcnooImagePickerPopup(
+                      cameraImage: () async => await controller
+                          .addNidPassportImage(
+                            initImage: controller.referenceNidImage,
+                            isCamera: true,
                           )
-                        // : controller.editPartyValue?.nidPassportImage != null
-                        //     ? DecorationImage(
-                        //         image: NetworkImage(
-                        //           controller.apiConf.imageBaseUrl +
-                        //               'storage/' +
-                        //               controller
-                        //                   .editPartyValue!.nidPassportImage!,
-                        //         ),
-                        //         fit: BoxFit.fitWidth,
-                        //       )
-                        : null,
+                          .then((value) => controller.referenceNidImage = value)
+                          .then((value) => controller.update()),
+                      galleryImage: () async => await controller
+                          .addNidPassportImage(
+                            initImage: controller.referenceNidImage,
+                          )
+                          .then((value) => controller.referenceNidImage = value)
+                          .then((value) => controller.update()),
+                    ),
                   ),
                   child: Container(
-                    height: 36,
-                    width: 36,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AcnooAppColors.kPrimary,
+                      image: controller.referenceNidImage != null
+                          ? DecorationImage(
+                              fit: BoxFit.fitWidth,
+                              image: FileImage(controller.referenceNidImage!),
+                            )
+                          // : controller.editPartyValue?.nidPassportImage != null
+                          //     ? DecorationImage(
+                          //         image: NetworkImage(
+                          //           controller.apiConf.imageBaseUrl +
+                          //               'storage/' +
+                          //               controller
+                          //                   .editPartyValue!.nidPassportImage!,
+                          //         ),
+                          //         fit: BoxFit.fitWidth,
+                          //       )
+                          : null,
                     ),
-                    child: Icon(
-                      BootstrapIcons.camera,
-                      size: 20,
-                      color: AcnooAppColors.kWhite,
+                    child: Container(
+                      height: 36,
+                      width: 36,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AcnooAppColors.kPrimary,
+                      ),
+                      child: Icon(
+                        BootstrapIcons.camera,
+                        size: 20,
+                        color: AcnooAppColors.kWhite,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16),
 
-          // Add Reference
-          InkWell(
-            onTap: () {
-              if (controller.refFormKey.currentState!.validate()) {
-                var _status = (controller.referenceEditModel == null
-                    ? controller.handlePartyReference(
-                        refName: controller.referenceFullNameController.text,
-                        refPhone:
-                            controller.referencePhoneNumberController.text,
-                        refEmail:
-                            controller.referenceEmailAddressController.text,
-                        refAddress: controller.referenceAddressController.text,
-                        refNidImage: controller.referenceNidImage,
-                      )
-                    : controller.handleEditPartyReference(
-                        refName: controller.referenceFullNameController.text,
-                        refPhone:
-                            controller.referencePhoneNumberController.text,
-                        refEmail:
-                            controller.referenceEmailAddressController.text,
-                        refAddress: controller.referenceAddressController.text,
-                        refNidImage: controller.referenceNidImage,
-                      ));
+            // Add Reference
+            InkWell(
+              onTap: () {
+                if (controller.refFormKey.currentState!.validate()) {
+                  var _status = (controller.referenceEditModel == null
+                      ? controller.handlePartyReference(
+                          refName: controller.referenceFullNameController.text,
+                          refPhone:
+                              controller.referencePhoneNumberController.text,
+                          refEmail:
+                              controller.referenceEmailAddressController.text,
+                          refAddress:
+                              controller.referenceAddressController.text,
+                          refNidImage: controller.referenceNidImage,
+                        )
+                      : controller.handleEditPartyReference(
+                          refName: controller.referenceFullNameController.text,
+                          refPhone:
+                              controller.referencePhoneNumberController.text,
+                          refEmail:
+                              controller.referenceEmailAddressController.text,
+                          refAddress:
+                              controller.referenceAddressController.text,
+                          refNidImage: controller.referenceNidImage,
+                        ));
 
-                if (_status != null) {
-                  showScaffoldToast(context: context, message: _status);
+                  if (_status != null) {
+                    showScaffoldToast(context: context, message: _status);
+                  }
                 }
-              }
 
-              controller.update();
-            },
-            child: Row(
-              children: [
-                Icon(
-                  Icons.add_circle_outline,
-                  color: AcnooAppColors.kPrimary,
-                ).marginOnly(right: 6),
-                Text(
-                  controller.referenceEditModel == null
-                      ? 'Add Reference'
-                      : 'Update Reference',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
-            ),
-          )
-        ],
-      ).marginOnly(left: 20, right: 20, top: 16, bottom: 20),
-    );
+                controller.update();
+              },
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.add_circle_outline,
+                    color: AcnooAppColors.kPrimary,
+                  ).marginOnly(right: 6),
+                  Text(
+                    controller.referenceEditModel == null
+                        ? 'Add Reference'
+                        : 'Update Reference',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            )
+          ],
+        ).marginOnly(left: 20, right: 20, top: 16, bottom: 20),
+      );
+    }
   }
 
   Widget __buildReferenceTile(
