@@ -61,7 +61,8 @@ class OwnerLoginController extends GetxController {
             if (statusCode != 200) {
               showScaffoldToast(
                 context: Get.context!,
-                message: result['data']['message']['message'].toString(),
+                message: result['data']?['message']?['message']?.toString() ??
+                    'Something went wrong, please try again!',
               );
             } else {
               LoginResponseModel _responseModel =
