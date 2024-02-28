@@ -32,13 +32,13 @@ class InvoicePrintSettingView extends StatelessWidget {
         appBar: AppBar(
           title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
           actions: [
-            Visibility(
+            /* Visibility(
               visible: !controller.fromTransaction,
               child: IconButton(
                 onPressed: () {},
                 icon: Icon(MdiIcons.storefrontOutline),
               ),
-            ),
+             ), */
             IconButton(
               onPressed: () =>
                   controller.scaffoldKey.currentState?.openEndDrawer(),
@@ -153,7 +153,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                         return;
                       }
 
-                      final result = await Share.shareXFiles(
+                      await Share.shareXFiles(
                         [XFile(_path)],
                         text: 'Invoice',
                       );
