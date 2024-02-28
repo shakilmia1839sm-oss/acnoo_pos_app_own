@@ -130,6 +130,7 @@ abstract class Routes {
   static const DAILY_COLLECTION_REPORT = _Paths.DAILY_COLLECTION_REPORT;
   static const LOAN_LIST = _Paths.LOAN_LIST;
   static const LOAN_DETAILS = _Paths.LOAN_DETAILS;
+  static const LOAN_COLLECTION = _Paths.LOAN_COLLECTION;
 }
 
 abstract class _Paths {
@@ -261,4 +262,5 @@ abstract class _Paths {
   static const DAILY_COLLECTION_REPORT = '/daily-collection-report';
   static const LOAN_LIST = '/loan-list';
   static const LOAN_DETAILS = '/loan-details';
+  static const LOAN_COLLECTION = '/loan-collection';
 }
