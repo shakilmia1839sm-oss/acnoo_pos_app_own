@@ -36,8 +36,8 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/quick_access/loan/loan_list/bindings/loan_list_binding.dart';
-import '../modules/quick_access/loan/loan_list/views/loan_list_view.dart';
+import '../modules/quick_access/loan/loan_details/bindings/loan_details_binding.dart';
+import '../modules/quick_access/loan/loan_details/views/loan_details_view.dart';
 import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
 import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
@@ -66,6 +66,8 @@ import '../modules/quick_access/ledger/ledger_details/bindings/ledger_details_bi
 import '../modules/quick_access/ledger/ledger_details/views/ledger_details_view.dart';
 import '../modules/quick_access/ledger/ledger_list/bindings/ledger_list_binding.dart';
 import '../modules/quick_access/ledger/ledger_list/views/ledger_list_view.dart';
+import '../modules/quick_access/loan/loan_list/bindings/loan_list_binding.dart';
+import '../modules/quick_access/loan/loan_list/views/loan_list_view.dart';
 import '../modules/quick_access/loss_profits/loss_profit/bindings/loss_profit_binding.dart';
 import '../modules/quick_access/loss_profits/loss_profit/views/loss_profit_view.dart';
 import '../modules/quick_access/loss_profits/loss_profit_info/bindings/loss_profit_info_binding.dart';
@@ -926,6 +928,11 @@ class AppPages {
       name: _Paths.LOAN_LIST,
       page: () => const LoanListView(),
       binding: LoanListBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOAN_DETAILS,
+      page: () => const LoanDetailsView(),
+      binding: LoanDetailsBinding(),
     ),
   ];
 }

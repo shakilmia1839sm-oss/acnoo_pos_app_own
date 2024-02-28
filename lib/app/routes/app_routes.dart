@@ -129,6 +129,7 @@ abstract class Routes {
   static const ADD_NEW_FEEDBACK = _Paths.ADD_NEW_FEEDBACK;
   static const DAILY_COLLECTION_REPORT = _Paths.DAILY_COLLECTION_REPORT;
   static const LOAN_LIST = _Paths.LOAN_LIST;
+  static const LOAN_DETAILS = _Paths.LOAN_DETAILS;
 }
 
 abstract class _Paths {
@@ -259,4 +260,5 @@ abstract class _Paths {
   static const ADD_NEW_FEEDBACK = '/add-new-feedback';
   static const DAILY_COLLECTION_REPORT = '/daily-collection-report';
   static const LOAN_LIST = '/loan-list';
+  static const LOAN_DETAILS = '/loan-details';
 }
