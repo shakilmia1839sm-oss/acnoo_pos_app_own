@@ -10,8 +10,8 @@ import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/settings_controller.dart';
 
-class SettingsView extends GetView<SettingsController> {
-  const SettingsView({Key? key}) : super(key: key);
+class SettingsView extends StatelessWidget {
+  const SettingsView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SettingsController>(
@@ -38,6 +38,8 @@ class SettingsView extends GetView<SettingsController> {
                     trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
                 SizedBox(height: 4.h),
 
+                // TODO: Enable this for next verison
+                /*
                 //Notification
                 ListTile(
                     onTap: () => Get.toNamed('/notification'),
@@ -52,7 +54,7 @@ class SettingsView extends GetView<SettingsController> {
                             fontSize: 16.sp, color: AcnooAppColors.kMenuTitle)),
                     trailing: Icon(UniconsLine.angle_right, size: 24.sp)),
                 SizedBox(height: 4.h),
-
+                */
                 //Language
                 ListTile(
                     onTap: () => Get.toNamed('/languages'),
