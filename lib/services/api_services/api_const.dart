@@ -62,7 +62,7 @@ class AcnooAppApi {
   final String banks = "/bank";
 
   //Income-Expense
-  final String categoryList = "/income-expense-category";
+  final String incomeExpenseCategoryList = "/income-expense-category";
   final String incomeList = "/income";
   final String expenseList = "/expense";
 }
