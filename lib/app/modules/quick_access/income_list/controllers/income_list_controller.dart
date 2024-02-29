@@ -1,65 +1,154 @@
-import 'package:electronics_pos/app/data/business/income%20expense/icome_repo.dart';
-import 'package:electronics_pos/app/data/business/income%20expense/income_expense_category_list_model.dart';
-import 'package:electronics_pos/app/data/business/income%20expense/income_list_model.dart' as income;
-import 'package:electronics_pos/app/modules/reports/income_report/bindings/income_report_binding.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
+
+import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../data/business/income_expense/income_list_model.dart'
+    as income;
 
 class IncomeListController extends GetxController
     with GetSingleTickerProviderStateMixin {
-  late TabController tabController;
-  List<String> tabTitle = [
-    "All Income",
-    "Income Category",
-  ];
+  //------------Dependencies------------//
+  final incomeRepo = IncomeExpenseRepository.getInstance();
 
-  //Filter By Frequency
-  List<String> filterFrequency = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-  ];
-  RxString selectedFilterFrequency = ''.obs;
-  income.IncomeListModel? incomeListModel;
-  final incomeRepo = IncomeRepository.getInstance();
-  //Income Category
-  RxList<String> incomeCategory = <String>[
-    'Man Shoes',
-  ].obs;
-  var categoryList = <IncomeExpenseCategory>[].obs;
-  @override
-  void onInit() {
-    super.onInit();
-    getIncomeExpenseCategory();
-    initOverviewData("Daily","");
-    selectedFilterFrequency.value = filterFrequency.first;
-    tabController = TabController(length: tabTitle.length, vsync: this);
-    tabController.addListener(() => update());
+  bool isLoading = false;
+  Future<void> _getApiData() async {
+    isLoading = true;
+    await incomeRepo.getIncomeExpenseCategory();
+  }
+  //------------Dependencies------------//
+
+  //------------Sales List Filter Properties------------//
+  RxNum totalIncome = RxNum(0);
+  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  //------------Income List Filter Properties------------//
+  late final tabController = TabController(length: 2, vsync: this);
+
+  //------------Income List Pagination Properties------------//
+  final PagingController<int, income.Datum> pagingController =
+      PagingController(firstPageKey: 1);
+
+  bool _isLastPage = false;
+
+  void _calculateOverview(income.IncomeListModel? incomeListModel) {
+    if (incomeListModel == null) {
+      totalIncome(0);
+      return;
+    }
+
+    totalIncome(incomeListModel.data?.totalIncome);
   }
 
+  Future<List<income.Datum>> getIncomeList(int pageKey) async {
+    try {
+      final _result = await incomeRepo.fetchIncomeList(
+        nextPage: pageKey.toString(),
+        fromDate: fromDate,
+        toDate: toDate,
+      );
 
-  Future<void> getIncomeExpenseCategory() async {
-    categoryList.clear();
-    await incomeRepo.getCategoryList().then((itemData) {
-      if(itemData != null){
-        itemData.data!.incomeexpensecategory!.forEach((element) {
-          if(element.value == "Income"){
-            categoryList.add(element);
-          }
-        });
-        categoryList.refresh();
+      _calculateOverview(_result);
+      if (_result != null) {
+        _isLastPage =
+            _result.data?.income?.currentPage == _result.data?.income?.lastPage;
+
+        totalIncome(_result.data?.totalIncome);
+        return _result.data?.income?.data ?? [];
       }
-      update();
-    });
+    } catch (error) {
+      print('Error fetching sales list: $error');
+    }
+    return [];
   }
 
-  Future<void> initOverviewData(String filter, String? query) async {
-    incomeListModel = income.IncomeListModel();
-    await incomeRepo.getIncomeList(getFromAndToDate(filter),query).then((itemData) {
-      incomeListModel = itemData!;
-      update();
-    });
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getIncomeList(pageKey);
+      if (_isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+  //------------Sales List Pagination Properties------------//
+
+  Future<void> deleteIncome(int? incomeId) async {
+    if (incomeId == null) return;
+
+    var _result = await Get.showOverlay(
+      asyncFunction: () async => incomeRepo.deleteIncome(incomeId),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result == null && _result is! Map<String, dynamic>) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong, please try again',
+      );
+      return;
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode != 204) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?["message"]?.toString() ?? '',
+      );
+      return;
+    }
+
+    pagingController.refresh();
+  }
+
+  Future<void> deleteIncomeExpenseCategory(int? incomeId) async {
+    if (incomeId == null) return;
+
+    var _result = await Get.showOverlay(
+      asyncFunction: () async => incomeRepo.deleteIncomeExpenseCategory(
+        incomeId,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result == null && _result is! Map<String, dynamic>) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong, please try again',
+      );
+      return;
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode != 204) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?["message"]?.toString() ?? '',
+      );
+      return;
+    }
+
+    await incomeRepo.getIncomeExpenseCategory(update: true);
+  }
+
+  @override
+  void onInit() async {
+    tabController.animation?.addListener(() => update());
+    await _getApiData()
+        .then((value) => isLoading = false)
+        .then((value) => update());
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
+    super.onInit();
   }
 }
