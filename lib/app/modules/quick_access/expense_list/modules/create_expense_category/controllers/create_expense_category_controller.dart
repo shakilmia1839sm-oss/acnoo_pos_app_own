@@ -9,7 +9,7 @@ import '../../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class CreateExpenseCategoryController extends GetxController {
   //--------------------Dependencies--------------------//
-  final incomeRepo = IncomeExpenseRepository.getInstance();
+  final expenseRepo = IncomeExpenseRepository.getInstance();
   //--------------------Dependencies--------------------//
 
   bool isEditMode = false;
@@ -30,9 +30,9 @@ class CreateExpenseCategoryController extends GetxController {
   late final categoryNameController = TextEditingController();
   //--------------------Form Field Props--------------------//
 
-  Future<void> createIncomeCategory() async {
+  Future<void> createExpenseCategory() async {
     var _result = await Get.showOverlay(
-      asyncFunction: () async => incomeRepo.createCategory(
+      asyncFunction: () async => expenseRepo.createCategory(
         categoryName: categoryNameController.text,
         categoryType: 'Expense',
       ),
@@ -50,14 +50,14 @@ class CreateExpenseCategoryController extends GetxController {
         );
         return;
       }
-      await incomeRepo.getIncomeExpenseCategory(update: true);
+      await expenseRepo.getIncomeExpenseCategory(update: true);
       Get.back(closeOverlays: true, result: {'update': true});
     }
   }
 
-  Future<void> updateIncomeCategory() async {
+  Future<void> updateExpenseCategory() async {
     final _result = await Get.showOverlay(
-      asyncFunction: () => incomeRepo.updateCategory(
+      asyncFunction: () => expenseRepo.updateCategory(
         categoryId: editValue!.id!,
         categoryName: categoryNameController.text,
         categoryType: 'Expense',
@@ -69,7 +69,7 @@ class CreateExpenseCategoryController extends GetxController {
       final statusCode = _result['statusCode'] as int;
 
       if (statusCode >= 200 && statusCode <= 299) {
-        await incomeRepo.getIncomeExpenseCategory(update: true);
+        await expenseRepo.getIncomeExpenseCategory(update: true);
         Get.back(closeOverlays: true, result: {'update': true});
       } else {
         showScaffoldToast(

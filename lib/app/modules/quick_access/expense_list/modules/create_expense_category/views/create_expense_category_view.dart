@@ -1,8 +1,8 @@
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../widgets/constants.dart';
 import '../controllers/create_expense_category_controller.dart';
 
@@ -50,9 +50,9 @@ class CreateExpenseCategoryView extends StatelessWidget {
                           FocusManager.instance.primaryFocus?.unfocus();
                           if (controller.formKey.currentState!.validate()) {
                             if (controller.isEditMode) {
-                              await controller.updateIncomeCategory();
+                              await controller.updateExpenseCategory();
                             } else {
-                              await controller.createIncomeCategory();
+                              await controller.createExpenseCategory();
                             }
                           }
                         },
