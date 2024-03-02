@@ -1,88 +1,119 @@
-import 'package:electronics_pos/app/data/business/income_expense/income_expense_category_model.dart';
-import 'package:electronics_pos/app/data/business/income_expense/expense_list_model.dart'
-    as expense;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../../core/helpers/extensions.dart';
+import '../../../../../../data/business/income_expense/expense_list_model.dart'
+    as elm;
+import '../../../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../../controllers/expense_list_controller.dart';
 
 class CreateExpenseController extends GetxController {
-  final TextEditingController dateController = TextEditingController();
-  final TextEditingController timeController = TextEditingController();
-  final TextEditingController expenseTitleController = TextEditingController();
-  final TextEditingController paymentController = TextEditingController();
-  final TextEditingController noteController = TextEditingController();
-  var selectedPaymentMethod = "Cash".obs;
-  // final incomeRepo = IncomeRepository.getInstance();
-  var selectedCategory = IncomeExpenseCategory().obs;
-  var isEditMode = false.obs;
-  var categoryList = <IncomeExpenseCategory>[].obs;
-  late RxList<String> expenseCategory;
-  var expenseId = 0.obs;
+  //--------------------Dependencies--------------------//
+  final expenseRepo = IncomeExpenseRepository.getInstance();
+  //--------------------Dependencies--------------------//
+  bool isEditMode = false;
+  elm.Datum? editValue;
+  void checkIfEditMode(bool mode) {
+    if (!mode) return;
+
+    final _data = Get.arguments?['editValue'];
+
+    if (_data != null && _data is elm.Datum) {
+      if (_data.expenseDate != null) {
+        dateController.text =
+            DateFormat('dd/MM/yyyy').format(_data.expenseDate!);
+        timeController.text = DateFormat('hh:mm a').format(_data.expenseDate!);
+      }
+      expenseTitleController.text = _data.sector ?? '';
+      expenseCategoryId = _data.incomeExpenseCategoryId;
+      selectedPaymentType = _data.paymentType;
+      amountController.text = _data.amount?.addCommaSeparator ?? '';
+      noteController.text = _data.note ?? '';
+    }
+
+    editValue = _data;
+  }
+
+  //--------------Form Field Props--------------//
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  late final dateController = TextEditingController();
+  late final timeController = TextEditingController();
+  late final expenseTitleController = TextEditingController();
+  int? expenseCategoryId;
+  String? selectedPaymentType = "Cash";
+  late final amountController = TextEditingController();
+  late final noteController = TextEditingController();
+  //--------------Form Field Props--------------//
+
+  Future<void> createExpense() async {
+    var _result = await Get.showOverlay(
+      asyncFunction: () async => expenseRepo.createExpense(
+        expenseDate: dateController.text,
+        categoryId: expenseCategoryId,
+        expenseName: expenseTitleController.text,
+        paymentType: selectedPaymentType,
+        amount: amountController.text.removeComma,
+        note: noteController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result != null) {
+      int _statusCode = _result['statusCode'] as int;
+
+      if (_statusCode >= 200 && _statusCode <= 299) {
+        Get.back(closeOverlays: true, result: {"update": true});
+        return;
+      } else {
+        showScaffoldToast(
+          context: Get.context!,
+          message: _result['message']?['message']?.toString() ??
+              'Somethign went wrong, please try again',
+        );
+        return;
+      }
+    }
+  }
+
+  Future<void> updateExpense() async {
+    var _result = await Get.showOverlay(
+      asyncFunction: () async => expenseRepo.updateExpense(
+        expenseId: editValue!.id!,
+        expenseDate: dateController.text,
+        categoryId: expenseCategoryId,
+        expenseName: expenseTitleController.text,
+        paymentType: selectedPaymentType,
+        amount: amountController.text.removeComma,
+        note: noteController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result != null) {
+      int _statusCode = _result['statusCode'] as int;
+
+      if (_statusCode >= 200 && _statusCode <= 299) {
+        Get.back(closeOverlays: true, result: {"update": true});
+        return;
+      } else {
+        showScaffoldToast(
+          context: Get.context!,
+          message: _result['message']?['message']?.toString() ??
+              'Somethign went wrong, please try again',
+        );
+        return;
+      }
+    }
+  }
 
   @override
   void onInit() {
-    super.onInit();
-    categoryList.addAll(Get.find<ExpenseListController>().categoryList);
-    try {
-      isEditMode.value = Get.arguments['isEditMode'];
-    } catch (e) {}
-    if (isEditMode.value) {
-      try {
-        expense.Data expenses = Get.arguments['editValue'];
-        expenseId.value = expenses.id?.toInt() ?? 0;
-        expenseTitleController.text = expenses.sector ?? "";
-        paymentController.text = expenses.amount?.toString() ?? "";
-        noteController.text = expenses.note ?? "";
-        selectedPaymentMethod.value = expenses.paymentType ?? "";
-        selectedCategory.value = expenses.incomeExpenseCategory == null
-            ? categoryList.first
-            : categoryList.firstWhere(
-                (element) => element.id == expenses.incomeExpenseCategoryId);
-        dateController.text = DateFormat('dd/MM/yyyy')
-            .format(DateTime.parse(expenses.expenseDate!));
-        update();
-      } catch (e) {}
-    } else {
-      selectedCategory.value = categoryList.value.first;
-    }
-    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    dateController.text = DateFormat("dd/MM/yyyy").format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
-  }
-
-  saveExpense() async {
-    Get.showOverlay(
-      asyncFunction: () async {
-        try {
-          if (!isEditMode.value) {
-            // await incomeRepo.createExpense(
-            //     dateController.text,
-            //     expenseTitleController.text,
-            //     selectedCategory.value.id!.toString(),
-            //     paymentController.text,
-            //     selectedPaymentMethod.value,
-            //     noteController.text);
-          } else {
-            // await incomeRepo.updateExpense(
-            //     dateController.text,
-            //     expenseTitleController.text,
-            //     selectedCategory.value.id!.toString(),
-            //     paymentController.text,
-            //     selectedPaymentMethod.value,
-            //     noteController.text,
-            //     expenseId.value.toString());
-          }
-          await Get.find<ExpenseListController>().initOverviewData(
-              Get.find<ExpenseListController>().selectedFilterFrequency.value,
-              "");
-          Get.back();
-        } catch (e) {
-          FlutterError(e.toString());
-        }
-      },
-      loadingWidget: AcnooLoadingWidget(),
-    );
+    isEditMode = Get.arguments?['isEditMode'] ?? false;
+    checkIfEditMode(isEditMode);
+    super.onInit();
   }
 }

@@ -5,6 +5,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'income_list_model.dart' as income;
+import 'expense_list_model.dart' as expense;
 import 'income_expense_category_model.dart' as iecm;
 
 class IncomeExpenseRepository {
@@ -155,9 +156,7 @@ class IncomeExpenseRepository {
       };
     }
   }
-  //----------Income List---------//
 
-  //----------Delete Income---------//
   Future<Map<String, dynamic>?> deleteIncome(int incomeId) async {
     try {
       dio.Response _response = await _dioClient.delete(
@@ -176,7 +175,7 @@ class IncomeExpenseRepository {
       };
     }
   }
-  //----------Delete Income---------//
+  //----------Income List---------//
 
   //----------Income Expense Category---------//
   List<iecm.IncomeExpenseCategory> incomeExpenseCategory = [];
@@ -281,4 +280,130 @@ class IncomeExpenseRepository {
     }
   }
   //----------Income Expense Category---------//
+
+  //----------Expense List---------//
+  Future<expense.ExpenseListModel?> fetchExpenseList({
+    String? fromDate,
+    String? toDate,
+    String? searchQuery,
+    String? nextPage,
+    int? perPage,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.expenseList,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        queryParameters: {
+          "from_date": fromDate,
+          "to_date": toDate,
+          "search": searchQuery,
+          "per_page": perPage,
+          "page": nextPage,
+        },
+      );
+
+      if (_response.statusCode == 200) {
+        expense.ExpenseListModel _model =
+            expense.ExpenseListModel.fromJson(_response.data);
+
+        return _model;
+      }
+
+      return null;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>?> createExpense({
+    required String expenseDate,
+    int? categoryId,
+    required String expenseName,
+    String? paymentType,
+    String? amount,
+    String? note,
+  }) async {
+    final _formData = dio.FormData.fromMap({
+      "expense_date": expenseDate,
+      "income_expense_category_id": categoryId,
+      "sector": expenseName,
+      "payment_type": paymentType,
+      "amount": amount,
+      "note": note,
+    });
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.expenseList,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: _formData,
+      );
+
+      return {
+        "statusCode": _response.statusCode,
+        "message": _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.response?.data,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> updateExpense({
+    required int expenseId,
+    required String expenseDate,
+    int? categoryId,
+    required String expenseName,
+    String? paymentType,
+    String? amount,
+    String? note,
+  }) async {
+    final _formData = dio.FormData.fromMap({
+      "expense_date": expenseDate,
+      "income_expense_category_id": categoryId,
+      "sector": expenseName,
+      "payment_type": paymentType,
+      "amount": amount,
+      "note": note,
+    });
+    try {
+      dio.Response _response = await _dioClient.put(
+        _apiConf.expenseList + '/$expenseId',
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: _formData,
+      );
+
+      return {
+        "statusCode": _response.statusCode,
+        "message": _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.response?.data,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> deleteExpense(int expenseId) async {
+    try {
+      dio.Response _response = await _dioClient.delete(
+        _apiConf.expenseList + '/$expenseId',
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+      );
+
+      return {
+        "statusCode": _response.statusCode,
+        "message": _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode,
+        "message": e.response?.data,
+      };
+    }
+  }
+  //----------Expense List---------//
 }
