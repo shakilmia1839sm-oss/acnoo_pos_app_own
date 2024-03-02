@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -8,6 +7,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/empty_view.dart';
 import '../controllers/income_list_controller.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../../core/helpers/extensions.dart';
@@ -26,7 +26,7 @@ class IncomeListView extends StatelessWidget {
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
           final _size = constraints.biggest;
-
+          bool _showBtn = MediaQuery.viewInsetsOf(context).bottom <= 0;
           return Scaffold(
             appBar: AppBar(
               title: Text('Income'),
@@ -88,8 +88,14 @@ class IncomeListView extends StatelessWidget {
                   : TabBarView(
                       controller: controller.tabController,
                       children: [
-                        __AllIncomeTab(controller: controller),
-                        __IncomeCategoryTab(controller: controller),
+                        __AllIncomeTab(
+                          controller: controller,
+                          showActionButton: _showBtn,
+                        ),
+                        __IncomeCategoryTab(
+                          controller: controller,
+                          showActionButton: _showBtn,
+                        ),
                       ],
                     ),
             ),
@@ -101,8 +107,13 @@ class IncomeListView extends StatelessWidget {
 }
 
 class __AllIncomeTab extends StatelessWidget {
-  const __AllIncomeTab({super.key, required this.controller});
+  const __AllIncomeTab({
+    super.key,
+    required this.controller,
+    this.showActionButton = true,
+  });
   final IncomeListController controller;
+  final bool showActionButton;
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +133,10 @@ class __AllIncomeTab extends StatelessWidget {
             // Search Field
             AcnooSearchInputField(
               showFilterSuffix: false,
-              onChanged: (value) {},
+              onChanged: (value) {
+                controller.incomeSearchController.text = value;
+                controller.pagingController.refresh();
+              },
             ).marginSymmetric(
               horizontal: 20.fWidth(_size),
               vertical: 16.fWidth(_size),
@@ -153,17 +167,20 @@ class __AllIncomeTab extends StatelessWidget {
             ),
 
             // Create Income Button
-            TextButton(
-              onPressed: () async => Get.toNamed('/create-income')?.then(
-                (value) {
-                  if (value != null) {
-                    controller.pagingController.refresh();
-                  }
-                },
-              ),
-              style: AcnooButtonStyle.kPrimaryTextButton,
-              child: Text('+ Create Income'),
-            ).marginAll(16.fWidth(_size))
+            Visibility(
+              visible: showActionButton,
+              child: TextButton(
+                onPressed: () async => Get.toNamed('/create-income')?.then(
+                  (value) {
+                    if (value != null) {
+                      controller.pagingController.refresh();
+                    }
+                  },
+                ),
+                style: AcnooButtonStyle.kPrimaryTextButton,
+                child: Text('+ Create Income'),
+              ).marginAll(16.fWidth(_size)),
+            )
           ],
         );
       },
@@ -374,8 +391,13 @@ class __IncomeDetailsDialog extends StatelessWidget {
 }
 
 class __IncomeCategoryTab extends StatelessWidget {
-  const __IncomeCategoryTab({super.key, required this.controller});
+  const __IncomeCategoryTab({
+    super.key,
+    required this.controller,
+    this.showActionButton = true,
+  });
   final IncomeListController controller;
+  final bool showActionButton;
 
   @override
   Widget build(BuildContext context) {
@@ -397,6 +419,10 @@ class __IncomeCategoryTab extends StatelessWidget {
             // Search Field
             AcnooSearchInputField(
               showFilterSuffix: false,
+              onChanged: (value) {
+                controller.categorySearchController.text = value;
+                controller.handleCategorySearch(query: value);
+              },
             ).marginSymmetric(
               horizontal: 20.fWidth(_size),
               vertical: 16.fWidth(_size),
@@ -404,125 +430,121 @@ class __IncomeCategoryTab extends StatelessWidget {
 
             // Income Category List
             Expanded(
-              child: Builder(
-                builder: (context) {
-                  final _categoryList = controller
-                      .incomeRepo.incomeExpenseCategory
-                      .where((c) => c.value?.toLowerCase() == 'income')
-                      .toList();
-                  return _categoryList.isEmpty
-                      ? AcnooEmptyScreen(yourMsg: 'No Category added')
-                      : ListView.builder(
-                          shrinkWrap: true,
-                          addAutomaticKeepAlives: false,
-                          itemCount: _categoryList.length,
-                          itemBuilder: (context, index) {
-                            final _category = _categoryList[index];
+              child: controller.incomeCategoryList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: 'No category found')
+                  : ListView.builder(
+                      shrinkWrap: true,
+                      addAutomaticKeepAlives: false,
+                      itemCount: controller.incomeCategoryList.length,
+                      itemBuilder: (context, index) {
+                        final _category = controller.incomeCategoryList[index];
 
-                            return Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                20,
-                                index == 0 ? 12 : 0,
-                                20,
-                                16,
+                        return Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            20,
+                            index == 0 ? 12 : 0,
+                            20,
+                            16,
+                          ),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: AcnooAppColors.kLine),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: ListTile(
+                              visualDensity: VisualDensity(
+                                horizontal: -2,
+                                vertical: -2,
                               ),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  border:
-                                      Border.all(color: AcnooAppColors.kLine),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: ListTile(
-                                  visualDensity: VisualDensity(
-                                    horizontal: -2,
-                                    vertical: -2,
-                                  ),
-                                  contentPadding:
-                                      const EdgeInsets.fromLTRB(12, 0, 8, 0),
-                                  title: Text(
-                                    _category.name ?? 'N/A',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyLarge
-                                        ?.copyWith(
-                                          fontSize: 16.fWidth(_size),
-                                        ),
-                                  ),
-                                  trailing: Wrap(
-                                    children: [
-                                      IconButton(
-                                        onPressed: () async =>
-                                            await Get.toNamed(
-                                          '/create-income-category',
-                                          arguments: {
-                                            'isEditMode': true,
-                                            'editValue': _category,
-                                          },
-                                        )?.then(
-                                          (value) {
-                                            if (value != null) {
-                                              controller.update();
-                                            }
-                                          },
-                                        ),
-                                        icon: Icon(IconlyLight.edit),
-                                        color: AcnooAppColors.k09,
-                                        visualDensity: VisualDensity(
-                                          horizontal: -4,
-                                          vertical: -4,
-                                        ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () async => showDialog(
-                                          context: context,
-                                          builder: (popupContext) =>
-                                              ShowRemoveAlert(
-                                            msg:
-                                                'Are you sure you want to delete this category?',
-                                            onCancel: () =>
-                                                Navigator.pop(popupContext),
-                                            onYes: () async => await controller
-                                                .deleteIncomeExpenseCategory(
-                                                    _category.id)
-                                                .then((value) =>
-                                                    controller.update())
-                                                .then(
-                                                  (value) => Navigator.pop(
-                                                      popupContext),
-                                                ),
-                                          ),
-                                        ),
-                                        icon: Icon(IconlyLight.delete),
-                                        color: AcnooAppColors.k06,
-                                        visualDensity: VisualDensity(
-                                          horizontal: -4,
-                                          vertical: -4,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                              contentPadding:
+                                  const EdgeInsets.fromLTRB(12, 0, 8, 0),
+                              title: Text(
+                                _category.name ?? 'N/A',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                      fontSize: 16.fWidth(_size),
+                                    ),
                               ),
-                            );
-                          },
+                              trailing: Wrap(
+                                children: [
+                                  IconButton(
+                                    onPressed: () async => await Get.toNamed(
+                                      '/create-income-category',
+                                      arguments: {
+                                        'isEditMode': true,
+                                        'editValue': _category,
+                                      },
+                                    )?.then(
+                                      (value) {
+                                        if (value != null) {
+                                          controller.handleCategorySearch(
+                                            query: controller
+                                                .categorySearchController.text,
+                                          );
+                                        }
+                                      },
+                                    ),
+                                    icon: Icon(IconlyLight.edit),
+                                    color: AcnooAppColors.k09,
+                                    visualDensity: VisualDensity(
+                                      horizontal: -4,
+                                      vertical: -4,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: () async => showDialog(
+                                      context: context,
+                                      builder: (popupContext) =>
+                                          ShowRemoveAlert(
+                                        msg:
+                                            'Are you sure you want to delete this category?',
+                                        onCancel: () =>
+                                            Navigator.pop(popupContext),
+                                        onYes: () async => await controller
+                                            .deleteIncomeExpenseCategory(
+                                                _category.id)
+                                            .then(
+                                                (value) => controller.update())
+                                            .then(
+                                              (value) =>
+                                                  Navigator.pop(popupContext),
+                                            ),
+                                      ),
+                                    ),
+                                    icon: Icon(IconlyLight.delete),
+                                    color: AcnooAppColors.k06,
+                                    visualDensity: VisualDensity(
+                                      horizontal: -4,
+                                      vertical: -4,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         );
-                },
-              ),
+                      },
+                    ),
             ),
 
             // Create Income Button
-            TextButton(
-              onPressed: () async =>
-                  await Get.toNamed('/create-income-category')?.then(
-                (value) {
-                  if (value != null) {
-                    controller.update();
-                  }
-                },
-              ),
-              style: AcnooButtonStyle.kPrimaryTextButton,
-              child: Text('+ Add Category'),
-            ).marginAll(16.fWidth(_size))
+            Visibility(
+              visible: showActionButton,
+              child: TextButton(
+                onPressed: () async =>
+                    await Get.toNamed('/create-income-category')?.then(
+                  (value) {
+                    if (value != null) {
+                      controller.update();
+                    }
+                  },
+                ),
+                style: AcnooButtonStyle.kPrimaryTextButton,
+                child: Text('+ Add Category'),
+              ).marginAll(16.fWidth(_size)),
+            )
           ],
         );
       },

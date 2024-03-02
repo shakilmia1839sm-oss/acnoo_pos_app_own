@@ -8,6 +8,8 @@ import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../data/business/income_expense/income_expense_repo.dart';
 import '../../../../data/business/income_expense/income_list_model.dart'
     as income;
+import '../../../../data/business/income_expense/income_expense_category_model.dart'
+    as iecm;
 
 class IncomeListController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -29,6 +31,8 @@ class IncomeListController extends GetxController
   late final tabController = TabController(length: 2, vsync: this);
 
   //------------Income List Pagination Properties------------//
+  RxList<iecm.IncomeExpenseCategory> incomeCategoryList =
+      RxList(<iecm.IncomeExpenseCategory>[]);
   final PagingController<int, income.Datum> pagingController =
       PagingController(firstPageKey: 1);
 
@@ -43,12 +47,14 @@ class IncomeListController extends GetxController
     totalIncome(incomeListModel.data?.totalIncome);
   }
 
+  late final incomeSearchController = TextEditingController();
   Future<List<income.Datum>> getIncomeList(int pageKey) async {
     try {
       final _result = await incomeRepo.fetchIncomeList(
         nextPage: pageKey.toString(),
         fromDate: fromDate,
         toDate: toDate,
+        searchQuery: incomeSearchController.text,
       );
 
       _calculateOverview(_result);
@@ -78,7 +84,7 @@ class IncomeListController extends GetxController
       pagingController.error = error;
     }
   }
-  //------------Sales List Pagination Properties------------//
+  //------------Income List Pagination Properties------------//
 
   Future<void> deleteIncome(int? incomeId) async {
     if (incomeId == null) return;
@@ -145,10 +151,40 @@ class IncomeListController extends GetxController
     tabController.animation?.addListener(() => update());
     await _getApiData()
         .then((value) => isLoading = false)
+        .then(
+          (value) => incomeCategoryList(incomeRepo.incomeExpenseCategory
+              .where((c) => c.value?.toLowerCase() == 'income')
+              .toList()),
+        )
         .then((value) => update());
+
     pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
     );
     super.onInit();
+  }
+
+  late final categorySearchController = TextEditingController();
+  void handleCategorySearch({String? query}) {
+    incomeCategoryList.clear();
+    if (query == null || query.isEmpty) {
+      incomeCategoryList.addAll(incomeRepo.incomeExpenseCategory
+          .where((c) => c.value?.toLowerCase() == 'income')
+          .toList());
+
+      return update();
+    }
+
+    String _trimmedQuery = query.trim().toLowerCase();
+
+    var _foundList = incomeRepo.incomeExpenseCategory.where((c) {
+      bool _isExpense = c.value?.trim().toLowerCase() == 'income';
+      bool _foundCategory =
+          (c.name?.trim().toLowerCase().contains(_trimmedQuery) ?? false);
+      return _isExpense && _foundCategory;
+    });
+
+    incomeCategoryList.addAll(_foundList);
+    return update();
   }
 }
