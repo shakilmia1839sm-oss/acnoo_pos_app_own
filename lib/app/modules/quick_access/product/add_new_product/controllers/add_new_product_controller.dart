@@ -188,37 +188,42 @@ class AddNewProductController extends GetxController
         }
         descriptionController.text = editProductValue?.description ?? '';
         selectedProductType(editProductValue?.productType);
-        if (editProductValue?.productStocks?.isNotEmpty ?? false) {
-          editProductValue?.productStocks?.forEach((pStock) {
-            var _color = productColorRepo.productColor.firstWhereOrNull(
-              (pColor) => pColor.id == pStock.color?.id,
-            );
-            var _size = productSizeRepo.productSizes.firstWhereOrNull(
-              (pSize) => pSize.id == pStock.size?.id,
-            );
-            var _weight = productWeightRepo.productWeights.firstWhereOrNull(
-              (pWeight) => pWeight.id == pStock.weight?.id,
-            );
-            var _capacity =
-                productCapacityRepo.productCapacitys.firstWhereOrNull(
-              (pCapacity) => pCapacity.id == pStock.capacity?.id,
-            );
 
-            var _type = productTypeRepo.productTypes.firstWhereOrNull(
-              (pType) => pType.id == pStock.type?.id,
-            );
-            variationList.add(
-              productsModel.CustomVariation(
-                id: variationList.length + 1,
-                color: _color,
-                size: _size,
-                weight: _weight,
-                capacity: _capacity,
-                type: _type,
-                quantity: pStock.quantity ?? 0,
-              ),
-            );
-          });
+        if (editProductValue?.productStocks?.isNotEmpty ?? false) {
+          editProductValue?.productStocks?.forEach(
+            (pStock) {
+              var _color = productColorRepo.productColor.firstWhereOrNull(
+                (pColor) => pColor.id == pStock.color?.id,
+              );
+              var _size = productSizeRepo.productSizes.firstWhereOrNull(
+                (pSize) => pSize.id == pStock.size?.id,
+              );
+              var _weight = productWeightRepo.productWeights.firstWhereOrNull(
+                (pWeight) => pWeight.id == pStock.weight?.id,
+              );
+              var _capacity =
+                  productCapacityRepo.productCapacitys.firstWhereOrNull(
+                (pCapacity) => pCapacity.id == pStock.capacity?.id,
+              );
+
+              var _type = productTypeRepo.productTypes.firstWhereOrNull(
+                (pType) => pType.id == pStock.type?.id,
+              );
+
+              variationList.add(
+                productsModel.CustomVariation(
+                  id: variationList.length + 1,
+                  color: _color,
+                  size: _size,
+                  weight: _weight,
+                  capacity: _capacity,
+                  type: _type,
+                  serialNo: pStock.serialNo,
+                  quantity: pStock.quantity ?? 0,
+                ),
+              );
+            },
+          );
         }
         //Product Pricing Info
         purchasePriceController.text =

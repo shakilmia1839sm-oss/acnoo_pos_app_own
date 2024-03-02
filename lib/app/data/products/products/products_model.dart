@@ -464,6 +464,7 @@ class ProductStocks {
   num? weightId;
   Color? color;
   num? quantity;
+  List<String>? serialNo;
   Size? size;
   Capacity? capacity;
   Weight? weight;
@@ -478,6 +479,7 @@ class ProductStocks {
     this.capacityId,
     this.weightId,
     this.quantity,
+    this.serialNo,
     this.color,
     this.size,
     this.capacity,
@@ -509,6 +511,11 @@ class ProductStocks {
     }
     if (json["quantity"] is num) {
       quantity = json["quantity"];
+    }
+    if (json['serial_no'] is List) {
+      serialNo = json["serial_no"] == null
+          ? []
+          : List<String>.from(json["serial_no"]!.map((x) => x));
     }
     if (json["color"] is Map) {
       color = json["color"] == null ? null : Color.fromJson(json["color"]);

@@ -184,24 +184,28 @@ class _ProductRepository {
 
     if (variations != null && variations.isNotEmpty) {
       List<MapEntry<String, String>> _variationEntries = [];
+
       for (int i = 0; i < variations.length; i++) {
         var _vari = variations[i];
-        _variationEntries.addAll(
-          [
-            MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
-            MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
-            MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
-            MapEntry(
-                "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
-            MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
-            MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ""}"),
-          ],
-        );
+
+        bool _hasSerialNumbers =
+            _vari?.serialNo != null && _vari!.serialNo!.isNotEmpty;
+
+        _variationEntries.addAll([
+          MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
+          MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
+          MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
+          MapEntry(
+              "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
+          MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
+          if (_hasSerialNumbers)
+            ..._vari.serialNo!.asMap().entries.map((sl) =>
+                MapEntry('variation[$i][serial_no][${sl.key}]', sl.value)),
+          MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ''}"),
+        ]);
       }
 
-      _variationEntries.isEmpty
-          ? null
-          : _formData.fields.addAll(_variationEntries);
+      _formData.fields.addAll(_variationEntries);
     }
 
     try {
@@ -304,27 +308,30 @@ class _ProductRepository {
         }
       }
     }
-
     if (variations != null && variations.isNotEmpty) {
       List<MapEntry<String, String>> _variationEntries = [];
+
       for (int i = 0; i < variations.length; i++) {
         var _vari = variations[i];
-        _variationEntries.addAll(
-          [
-            MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
-            MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
-            MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
-            MapEntry(
-                "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
-            MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
-            MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ""}"),
-          ],
-        );
+
+        bool _hasSerialNumbers =
+            _vari?.serialNo != null && _vari!.serialNo!.isNotEmpty;
+
+        _variationEntries.addAll([
+          MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
+          MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
+          MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
+          MapEntry(
+              "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
+          MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
+          if (_hasSerialNumbers)
+            ..._vari.serialNo!.asMap().entries.map((sl) =>
+                MapEntry('variation[$i][serial_no][${sl.key}]', sl.value)),
+          MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ''}"),
+        ]);
       }
 
-      _variationEntries.isEmpty
-          ? null
-          : _formData.fields.addAll(_variationEntries);
+      _formData.fields.addAll(_variationEntries);
     }
 
     try {
