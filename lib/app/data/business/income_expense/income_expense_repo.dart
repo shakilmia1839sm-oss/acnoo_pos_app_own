@@ -130,18 +130,21 @@ class IncomeExpenseRepository {
     String? amount,
     String? note,
   }) async {
-    final _formData = dio.FormData.fromMap({
+    final _formData = {
       "income_date": incomeDate,
       "income_expense_category_id": categoryId,
       "sector": incomeName,
       "payment_type": paymentType,
       "amount": amount,
       "note": note,
-    });
+    };
     try {
       dio.Response _response = await _dioClient.put(
         _apiConf.incomeList + '/$incomeId',
-        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+          contentType: dio.Headers.formUrlEncodedContentType,
+        ),
         data: _formData,
       );
 
@@ -360,18 +363,21 @@ class IncomeExpenseRepository {
     String? amount,
     String? note,
   }) async {
-    final _formData = dio.FormData.fromMap({
+    final _formData = {
       "expense_date": expenseDate,
       "income_expense_category_id": categoryId,
       "sector": expenseName,
       "payment_type": paymentType,
       "amount": amount,
       "note": note,
-    });
+    };
     try {
-      dio.Response _response = await _dioClient.put(
+      dio.Response _response = await _dioClient.patch(
         _apiConf.expenseList + '/$expenseId',
-        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+          contentType: dio.Headers.formUrlEncodedContentType,
+        ),
         data: _formData,
       );
 
