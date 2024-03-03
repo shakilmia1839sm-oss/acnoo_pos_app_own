@@ -93,6 +93,7 @@ class LossProfitInfoView extends StatelessWidget {
                       0,
                   title: 'Total Qty',
                   bgColor: Color(0xffFFECD7),
+                  showDollaSign: false,
                 ),
               ),
               const Gap(8),
