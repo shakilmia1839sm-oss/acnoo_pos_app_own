@@ -1,406 +1,176 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:unicons/unicons.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
+import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/loss_profit_report_controller.dart';
+import '../../../../widgets/common_widgets.dart';
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 
-class LossProfitReportView extends GetView<LossProfitReportController> {
-  const LossProfitReportView({Key? key}) : super(key: key);
+class LossProfitReportView extends StatelessWidget {
+  const LossProfitReportView({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Loss/Profit Report'),
-        actions: [
-          Padding(
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              children: [
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      // color: AcnooAppColors.kWhite.withOpacity(0.22),
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Image.asset(
-                        'assets/images/acnoo_assets/sheet_icon.png'),
-                  ),
-                ),
-                RSizedBox.horizontal(16),
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child:
-                        Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
-                  ),
-                ),
-                RSizedBox.horizontal(16),
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Image.asset(
-                        'assets/images/acnoo_assets/printer_icon.png'),
-                  ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-      body: AcnooScaffoldContainer(
-        topBar: Column(
-          children: [
-            //Filters
-            Padding(
-              padding: REdgeInsets.fromLTRB(24, 24, 24, 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      controller: controller.fromDateController,
-                      readOnly: true,
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.spMax),
-                      decoration: InputDecoration(
-                        labelText: 'From Date',
-                        hintText: 'Select Date',
-                        contentPadding:
-                            REdgeInsets.symmetric(horizontal: 8, vertical: 14),
-                      ),
-                      onTap: () => showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(2023),
-                        lastDate: DateTime(2024),
-                      ).then(
-                        (value) => controller.fromDateController.text =
-                            DateFormat('dd MMM yyyy').format(value!),
-                      ),
-                    ),
-                  ),
-                  RSizedBox(width: 12),
+    return GetBuilder<LossProfitReportController>(
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
 
-                  //To Date Selector
-                  Expanded(
-                    child: TextFormField(
-                      controller: controller.toDateController,
-                      readOnly: true,
-                      style: AcnooTextStyle.kSubtitleText
-                          .copyWith(fontSize: 14.spMax),
-                      decoration: InputDecoration(
-                        labelText: 'To Date',
-                        hintText: 'Select Date',
-                        contentPadding:
-                            REdgeInsets.symmetric(horizontal: 8, vertical: 14),
-                      ),
-                      onTap: () => showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(2023),
-                        lastDate: DateTime(2024),
-                      ).then(
-                        (value) => controller.toDateController.text =
-                            DateFormat('dd MMM yyyy').format(value!),
-                      ),
-                    ),
-                  ),
-                  RSizedBox(width: 12),
-
-                  //Frequency Selector
-                  Expanded(
-                    child: DropdownButton2(
-                      underline: SizedBox(),
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.spMax,
-                        color: AcnooAppColors.k03,
-                      ),
-                      dropdownStyleData: DropdownStyleData(width: 100),
-                      customButton: InputDecorator(
-                        decoration: InputDecoration(
-                          label: Text(
-                            'Daily',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 20.sp,
-                              color: AcnooAppColors.k02,
+          return Scaffold(
+            appBar: AppBar(
+              title: Text('Loss/Profit Report'),
+              actions: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  child: Row(
+                    children: [
+                      InkWell(
+                        child: Container(
+                          height: 30.fWidth(_size),
+                          width: 30.fWidth(_size),
+                          padding: EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            // color: AcnooAppColors.kWhite.withOpacity(0.05),
+                            border: Border.all(
+                              color: AcnooAppColors.kWhite,
+                              width: 1.2,
+                              strokeAlign: BorderSide.strokeAlignOutside,
                             ),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Image.asset(
+                            'assets/images/acnoo_assets/sheet_icon.png',
                           ),
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(controller.selectedFilterByFrequency.value),
-                            Icon(
-                              UniconsLine.angle_down,
-                              size: 16.spMax,
-                              color: AcnooAppColors.k03,
-                            )
-                          ],
+                      ),
+                      SizedBox(width: 16),
+                      InkWell(
+                        child: Container(
+                          height: 30.fWidth(_size),
+                          width: 30.fWidth(_size),
+                          padding: EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: AcnooAppColors.kWhite,
+                              width: 1.2,
+                              strokeAlign: BorderSide.strokeAlignOutside,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Image.asset(
+                            'assets/images/acnoo_assets/pdf_icon.png',
+                          ),
                         ),
                       ),
-                      items: controller.filterByFrequency
-                          .map(
-                              (e) => DropdownMenuItem(child: Text(e), value: e))
-                          .toList(),
+                      SizedBox(width: 16),
+                      InkWell(
+                        child: Container(
+                          height: 30.fWidth(_size),
+                          width: 30.fWidth(_size),
+                          padding: EdgeInsets.all(5),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: AcnooAppColors.kWhite,
+                              width: 1.2,
+                              strokeAlign: BorderSide.strokeAlignOutside,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Image.asset(
+                            'assets/images/acnoo_assets/printer_icon.png',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+            body: AcnooScaffoldContainer(
+              topBar: Column(
+                children: [
+                  //Filters
+                  AcnooTopbarFilter(
+                    onSelectDate: (fromDate, toDate) {
+                      controller.fromDate = fromDate;
+                      controller.toDate = toDate;
+                      controller.pagingController.refresh();
+                    },
+                  ),
+
+                  Obx(
+                    () => Row(
+                      children: [
+                        Expanded(
+                          child: OverviewContainer(
+                            amount: controller.totalProfit.value,
+                            title: 'Total Profit',
+                            bgColor: Color(0xffD7FFEE),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OverviewContainer(
+                            amount: controller.totalLoss.value.abs(),
+                            title: 'Total Loss',
+                            bgColor: Color(0xffFFD9D9),
+                          ),
+                        ),
+                      ],
+                    ).marginOnly(left: 20, right: 20, top: 14),
+                  ),
+
+                  //Search Field
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(24, 16, 24, 12),
+                    child: AcnooSearchInputField(
+                      showFilterSuffix: false,
                       onChanged: (value) {
-                        controller.selectedFilterByFrequency.value = value!;
-                        controller.update();
+                        controller.searchController.text = value;
+                        controller.pagingController.refresh();
                       },
                     ),
                   ),
                 ],
               ),
-            ),
-
-            //Overview Card
-            Container(
-              padding: REdgeInsets.symmetric(vertical: 12),
-              color: AcnooAppColors.kbg3,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      Text(
-                        '\$400,000.00',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16.spMax,
-                          fontWeight: FontWeight.w600,
-                          color: AcnooAppColors.k09,
-                        ),
+              child: RefreshIndicator.adaptive(
+                onRefresh: () =>
+                    Future.sync(() => controller.pagingController.refresh()),
+                child: PagedListView(
+                  pagingController: controller.pagingController,
+                  padding: EdgeInsets.only(bottom: 80),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  builderDelegate: PagedChildBuilderDelegate<slp.LossProfit>(
+                    itemBuilder: (context, item, index) => LossProfitInfoWidget(
+                      customerName: item.party?.name,
+                      totalAmount: item.grandTotal,
+                      profitAmount: item.saleDetailsSumProfit,
+                      lossAmount: item.saleDetailsSumLoss,
+                      transactionID: item.invoice,
+                      dateTime: item.saleDate,
+                      onTap: () => Get.toNamed(
+                        '/loss-profit-info',
+                        arguments: {'data': item},
                       ),
-                      RSizedBox.vertical(4),
-                      Text(
-                        'Total Profit',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          color: AcnooAppColors.kParagraphColor,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Container(
-                    height: 54.h,
-                    width: 2.5,
-                    margin: REdgeInsets.symmetric(horizontal: 20),
-                    color: AcnooAppColors.kLine,
-                  ),
-                  Column(
-                    children: [
-                      Text(
-                        '\$50,000.00',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 16.spMax,
-                          fontWeight: FontWeight.w600,
-                          color: AcnooAppColors.k05,
-                        ),
-                      ),
-                      RSizedBox.vertical(4),
-                      Text(
-                        'Total Loss',
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 14.spMax,
-                          color: AcnooAppColors.kParagraphColor,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            ),
-
-            //Search Field
-            Padding(
-              padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
-              child: TextFormField(
-                decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                  prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                  hintText: 'Search here...',
-                  suffixIcon: InkResponse(
-                    onTap: () => Get.bottomSheet(
-                      LossProfitReportBottomSheet(),
-                      backgroundColor: AcnooAppColors.kWhite,
-                      isScrollControlled: false,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(30),
-                        ),
-                      ),
-                    ),
-                    child: Container(
-                      margin: REdgeInsets.all(4),
-                      height: 44.h,
-                      width: 44.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AcnooAppColors.kPrimary,
-                      ),
-                      child: Icon(
-                        MdiIcons.tuneVariant,
-                        color: AcnooAppColors.kWhite,
-                        size: 24.sp,
-                      ),
+                      status:
+                          (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
+                      showOptions: false,
                     ),
                   ),
                 ),
               ),
             ),
-          ],
-        ),
-        child: ListView.builder(
-          itemCount: 15,
-          itemBuilder: (context, index) => TransactionInfoWidget(
-            status: index % 2 == 0 ? 'Paid' : 'Unpaid',
-            customerName: 'Kathryn Murphy',
-            totalAmount: 2000,
-            paidAmount: 1500,
-            dueAmount: 500,
-            transactionID: 'TR600${index + 1}',
-            dateTime: DateTime.now(),
-          ),
-        ),
+          );
+        },
       ),
-    );
-  }
-}
-
-class LossProfitReportBottomSheet extends StatelessWidget {
-  const LossProfitReportBottomSheet({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    List<String> status = [
-      "Due",
-      "Paid",
-      "Advanced",
-    ];
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        //Heading
-        Container(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Filter',
-                style: AcnooTextStyle.kSubtitleText.copyWith(
-                  fontSize: 14.spMax,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              InkWell(
-                onTap: () => Get.close(1),
-                child: Icon(Icons.close, size: 24.sp),
-              )
-            ],
-          ),
-        ),
-        Padding(
-          padding: REdgeInsets.all(24),
-          child: Column(
-            children: [
-              DropdownButtonFormField2(
-                dropdownStyleData: DropdownStyleData(width: 366.w),
-                decoration: InputDecoration(
-                  labelText: 'Status*',
-                  hintText: 'Select one Ex: paid, unpaid, return',
-                ),
-                items: status
-                    .map(
-                      (element) => DropdownMenuItem(
-                        child: Text(element),
-                        value: element,
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) {},
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: REdgeInsets.fromLTRB(24, 0, 24, 24),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: () => Get.close(1),
-                  style: AcnooButtonStyle.kSecondaryButton.copyWith(
-                    foregroundColor:
-                        MaterialStateProperty.all(AcnooAppColors.k06),
-                    backgroundColor: MaterialStateProperty.all(
-                      AcnooAppColors.k06.withOpacity(0.1),
-                    ),
-                    shape: MaterialStateProperty.all(
-                      RoundedRectangleBorder(
-                        side: BorderSide(
-                          color: AcnooAppColors.k06,
-                          width: 1.25,
-                        ),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                  ),
-                  child: Text('Cancel'),
-                ),
-              ),
-              RSizedBox(width: 18),
-              Expanded(
-                child: TextButton(
-                  onPressed: () {},
-                  style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text('Apply'),
-                ),
-              )
-            ],
-          ),
-        )
-      ],
     );
   }
 }

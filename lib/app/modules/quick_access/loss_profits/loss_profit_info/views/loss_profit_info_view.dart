@@ -18,6 +18,8 @@ class LossProfitInfoView extends StatelessWidget {
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: Text(controller.lossProfit?.party?.name ?? ''),
+
+          /*
           actions: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -82,6 +84,7 @@ class LossProfitInfoView extends StatelessWidget {
               ),
             )
           ],
+          */
         ),
         body: AcnooScaffoldContainer(
           topBar: Row(

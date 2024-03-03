@@ -30,7 +30,7 @@ class ReportsController extends GetxController {
       "title": 'Profit & Loss',
       "icon": "assets/images/report_icons/profit_loss.svg",
       "navigation": "/loss-profit-report",
-      "hasFeature": false,
+      "hasFeature": true,
     },
     {
       "title": 'Ledger',
