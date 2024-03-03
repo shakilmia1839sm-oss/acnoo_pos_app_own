@@ -2,14 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/brands/brands_repo.dart';
+import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
+import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
+import '../../../../../data/products/types/types_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/warranty/warranty_repo.dart';
+import '../../../../../data/products/weight/weight_repo.dart';
 
 class ProductListController extends GetxController
     with GetTickerProviderStateMixin {
@@ -29,10 +34,15 @@ class ProductListController extends GetxController
   final productsRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
   final brandRepo = BrandRepositorySingleton.instance;
+  final brandModelRepo = ProductBrandModelRepositorySingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final productColorRepo = ProductColorRepoSingleton.instance;
   final productSizeRepo = ProductSizesRepoSingleton.instance;
+  final productWeightRepo = ProductWeightRepoSingleton.instance;
+  final productCapacityRepo = ProductCapacityRepoSingleton.instance;
+  final productTypeRepo = ProductTypeRepoSingleton.instance;
+  final productWarrantyRepo = ProductWarrantyRepoSingleton.instance;
 
   //-------Get Product List From Repo------//
   RxBool isLoading = false.obs;
@@ -45,10 +55,13 @@ class ProductListController extends GetxController
     //Other Product Data
     brandRepo.getBrandList();
     unitRepo.getUnitList();
-
     warehouseRepo.getWarehouseList();
+
     productColorRepo.getColorList();
     productSizeRepo.getSizeList();
+    productWeightRepo.getWeightList();
+    productTypeRepo.getTypeList();
+    productCapacityRepo.getCapacityList();
   }
 
   late TabController tabController;
