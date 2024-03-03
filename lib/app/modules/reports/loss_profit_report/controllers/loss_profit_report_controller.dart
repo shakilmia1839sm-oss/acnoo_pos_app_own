@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
+import '../../../../widgets/generate_pdf.dart';
 
 class LossProfitReportController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
@@ -89,5 +91,14 @@ class LossProfitReportController extends GetxController {
       (pageKey) => pagination(pageKey: pageKey),
     );
     super.onInit();
+  }
+
+  Future<void> getPdfLossProfitReport() async {
+    var data = await generateLossProfitReportPdf(
+      lossProfitData: pagingController.itemList ?? [],
+      fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+      toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+    );
+    await Share.shareXFiles([XFile(data)], text: 'Sales Report');
   }
 }

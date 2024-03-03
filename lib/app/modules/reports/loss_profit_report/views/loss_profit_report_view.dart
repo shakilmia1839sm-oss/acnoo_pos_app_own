@@ -51,6 +51,7 @@ class LossProfitReportView extends StatelessWidget {
                       ),
                       SizedBox(width: 16),
                       InkWell(
+                        onTap: controller.getPdfLossProfitReport,
                         child: Container(
                           height: 30.fWidth(_size),
                           width: 30.fWidth(_size),
