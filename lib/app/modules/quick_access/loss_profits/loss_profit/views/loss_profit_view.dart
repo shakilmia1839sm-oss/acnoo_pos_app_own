@@ -64,6 +64,7 @@ class LossProfitView extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.fromLTRB(24, 16, 24, 12),
                 child: AcnooSearchInputField(
+                  showFilterSuffix: false,
                   onFilterTap: () => showModalBottomSheet(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
