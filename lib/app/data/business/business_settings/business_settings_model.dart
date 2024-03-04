@@ -397,7 +397,6 @@ class PartySettings {
 class Address {
   bool? address;
   bool? email;
-
   bool? nidPassport;
 
   Address({
@@ -567,32 +566,24 @@ class Product {
 
 class Application {
   bool? onlineSale;
-  String? currency;
   bool? backup;
-  String? backupDuration;
   bool? tinNumber;
 
   Application({
     this.onlineSale,
-    this.currency,
     this.backup,
-    this.backupDuration,
     this.tinNumber,
   });
 
   factory Application.fromJson(Map<String, dynamic> json) => Application(
         onlineSale: json["online_sale"],
-        currency: json["currency"],
         backup: json["backup"],
-        backupDuration: json["backup_duration"],
         tinNumber: json["tin_number"],
       );
 
   Map<String, dynamic> toJson() => {
         "online_sale": onlineSale,
-        "currency": currency,
         "backup": backup,
-        "backup_duration": backupDuration,
         "tin_number": tinNumber,
       };
 }
@@ -1010,18 +1001,18 @@ class PurchaseSettingsVariation {
 
 class SaleSettings {
   TransactionHeader? transactionHeader;
-  PurchaseSettingsItemInfo? itemInfo;
   TaxesDiscountTotal? taxesDiscountTotal;
-  PurchaseSettingsVariation? variation;
+  PurchaseSettingsItemInfo? itemInfo;
   Loan? loan;
+  PurchaseSettingsVariation? variation;
   SaleSettingsSms? sms;
 
   SaleSettings({
     this.transactionHeader,
-    this.itemInfo,
     this.taxesDiscountTotal,
-    this.variation,
+    this.itemInfo,
     this.loan,
+    this.variation,
     this.sms,
   });
 
@@ -1029,25 +1020,25 @@ class SaleSettings {
         transactionHeader: json["transaction_header"] == null
             ? null
             : TransactionHeader.fromJson(json["transaction_header"]),
-        itemInfo: json["item_info"] == null
-            ? null
-            : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
         taxesDiscountTotal: json["taxes_discount_total"] == null
             ? null
             : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
+        itemInfo: json["item_info"] == null
+            ? null
+            : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
+        loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         variation: json["variation"] == null
             ? null
             : PurchaseSettingsVariation.fromJson(json["variation"]),
-        loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         sms: json["sms"] == null ? null : SaleSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader?.toJson(),
-        "item_info": itemInfo?.toJson(),
         "taxes_discount_total": taxesDiscountTotal?.toJson(),
-        "variation": variation?.toJson(),
+        "item_info": itemInfo?.toJson(),
         "loan": loan?.toJson(),
+        "variation": variation?.toJson(),
         "sms": sms?.toJson(),
       };
 }

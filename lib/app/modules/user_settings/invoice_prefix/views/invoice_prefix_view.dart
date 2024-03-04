@@ -3,22 +3,197 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/invoice_prefix_controller.dart';
+import '../../../../widgets/constants.dart';
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../widgets/common_widgets.dart';
 
-class InvoicePrefixView extends GetView<InvoicePrefixController> {
-  const InvoicePrefixView({Key? key}) : super(key: key);
+class InvoicePrefixView extends StatelessWidget {
+  const InvoicePrefixView({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('InvoicePrefixView'),
-        centerTitle: true,
+    return GetBuilder<InvoicePrefixController>(
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
+
+          return Scaffold(
+            appBar: AppBar(
+              title: const Text('Invoice Prefix'),
+            ),
+            bottomNavigationBar: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: 20.fWidth(_size),
+                vertical: 16.fHeight(_size),
+              ),
+              color: AcnooAppColors.kWhite,
+              child: TextButton(
+                onPressed: () async {
+                  var _status = await controller.handleSavingSettings();
+
+                  if (_status == null) {
+                    Get.back(closeOverlays: true);
+                    return;
+                  }
+
+                  showScaffoldToast(context: context, message: _status);
+                },
+                style: AcnooButtonStyle.kPrimaryTextButton,
+                child: Text('Save Change'),
+              ),
+            ),
+            body: AcnooScaffoldContainer(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    // Sale Prefix
+                    __buildCheckboxField(
+                      context,
+                      enabled: (controller.prefixSettings['sale_invoice_prefix']
+                          as bool?),
+                      onCheck: (value) {
+                        controller.prefixSettings['sale_invoice_prefix'] =
+                            value;
+                        controller.update();
+                      },
+                      title: 'Sale Prefix',
+                      hintText: 'Enter sale prefix',
+                      prefixValue: controller.prefixSettings['sale_prefix'],
+                      onPrefixChange: (value) {
+                        controller.prefixSettings['sale_prefix'] = value;
+                      },
+                    ).marginOnly(bottom: 16.fHeight(_size)),
+
+                    // Purchase Prefix
+                    __buildCheckboxField(
+                      context,
+                      enabled: (controller
+                          .prefixSettings['purchase_invoice_prefix'] as bool?),
+                      onCheck: (value) {
+                        controller.prefixSettings['purchase_invoice_prefix'] =
+                            value;
+                        controller.update();
+                      },
+                      title: 'Purchase Prefix',
+                      hintText: 'Enter purchase prefix',
+                      prefixValue: controller.prefixSettings['purchase_prefix'],
+                      onPrefixChange: (value) {
+                        controller.prefixSettings['purchase_prefix'] = value;
+                      },
+                    ).marginOnly(bottom: 16.fHeight(_size)),
+
+                    // Sale Due prefix
+                    __buildCheckboxField(
+                      context,
+                      enabled: (controller
+                          .prefixSettings['sale_due_invoice_prefix'] as bool?),
+                      onCheck: (value) {
+                        controller.prefixSettings['sale_due_invoice_prefix'] =
+                            value;
+                        controller.update();
+                      },
+                      title: 'Sale Due Prefix',
+                      hintText: 'Enter sale due prefix',
+                      prefixValue: controller.prefixSettings['sale_due_prefix'],
+                      onPrefixChange: (value) {
+                        controller.prefixSettings['sale_due_prefix'] = value;
+                      },
+                    ).marginOnly(bottom: 16.fHeight(_size)),
+
+                    // Purchase Due prefix
+                    __buildCheckboxField(
+                      context,
+                      enabled: (controller
+                              .prefixSettings['purchase_due_invoice_prefix']
+                          as bool?),
+                      onCheck: (value) {
+                        controller
+                                .prefixSettings['purchase_due_invoice_prefix'] =
+                            value;
+                        controller.update();
+                      },
+                      title: 'Purchase Due Prefix',
+                      hintText: 'Enter Purchase due prefix',
+                      prefixValue:
+                          controller.prefixSettings['purchase_due_prefix'],
+                      onPrefixChange: (value) {
+                        controller.prefixSettings['purchase_due_prefix'] =
+                            value;
+                      },
+                    ).marginOnly(bottom: 16.fHeight(_size)),
+
+                    // Loan Prefix
+                    __buildCheckboxField(
+                      context,
+                      enabled: (controller.prefixSettings['loan_invoice_prefix']
+                          as bool?),
+                      onCheck: (value) {
+                        controller.prefixSettings['loan_invoice_prefix'] =
+                            value;
+                        controller.update();
+                      },
+                      title: 'Loan Prefix',
+                      hintText: 'Enter loan prefix',
+                      prefixValue: controller.prefixSettings['loan_prefix'],
+                      onPrefixChange: (value) {
+                        controller.prefixSettings['loan_prefix'] = value;
+                      },
+                    ).marginOnly(bottom: 16.fHeight(_size))
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
-      body: const Center(
-        child: Text(
-          'InvoicePrefixView is working',
-          style: TextStyle(fontSize: 20),
-        ),
-      ),
+    );
+  }
+
+  Widget __buildCheckboxField(
+    BuildContext context, {
+    required bool? enabled,
+    required void Function(bool? value)? onCheck,
+    required String title,
+    String? hintText,
+    String? prefixValue,
+    void Function(String value)? onPrefixChange,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              onTap: () => onCheck?.call(enabled != null ? !enabled : null),
+              child: Row(
+                children: [
+                  Checkbox(
+                    value: enabled,
+                    onChanged: onCheck,
+                    visualDensity: VisualDensity(horizontal: -4, vertical: -4),
+                  ),
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
+                  )
+                ],
+              ),
+            ),
+            SizedBox(height: 12.fWidth(_size)),
+            TextFormField(
+              controller: TextEditingController(text: prefixValue),
+              enabled: enabled,
+              decoration: InputDecoration(labelText: title, hintText: hintText),
+              onChanged: onPrefixChange,
+            )
+          ],
+        );
+      },
     );
   }
 }

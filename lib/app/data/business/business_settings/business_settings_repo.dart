@@ -24,10 +24,10 @@ class BusinessSettingsRepository extends GetxService {
     ))
       ..interceptors.add(
         PrettyDioLogger(
-          requestHeader: false,
-          requestBody: false,
-          responseBody: false,
-          compact: false,
+          requestHeader: true,
+          requestBody: true,
+          responseBody: true,
+          compact: true,
         ),
       );
 
@@ -117,6 +117,55 @@ class BusinessSettingsRepository extends GetxService {
       case ABSettingsType.ONLINE_STORE:
         _newSettings[ABSettingsType.ONLINE_STORE.postPrefix] = settings;
         break;
+      default:
+    }
+
+    try {
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.businessSettings,
+        options: dio.Options(
+          headers: _getHeaders(token: _token),
+        ),
+        data: _newSettings,
+      )
+          .timeout(Duration(seconds: 20), onTimeout: () {
+        throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+      });
+      if (_response.statusCode == 200) {
+        await getBusinessSettings(reloadSettings: true);
+        return null;
+      }
+      return 'Something went wrong, please try again';
+    } on dio.DioException catch (e) {
+      String? _errorMessage;
+      switch (e.type) {
+        case dio.DioExceptionType.sendTimeout ||
+              dio.DioExceptionType.receiveTimeout ||
+              dio.DioExceptionType.connectionTimeout:
+          _errorMessage = 'Could not save settings, please try again';
+          break;
+
+        case dio.DioExceptionType.unknown:
+          _errorMessage = 'Could not save settings, please try again';
+          break;
+        default:
+      }
+
+      return _errorMessage;
+    }
+  }
+
+  Future<String?> updateSingleBusinessSettings({
+    required ABSettingsType settingsType,
+    required Map<String, dynamic> settings,
+  }) async {
+    Map<String, Map<String, dynamic>> _newSettings = {};
+    switch (settingsType) {
+      case ABSettingsType.PREFIX:
+        _newSettings[ABSettingsType.PREFIX.postPrefix] = settings;
+        break;
+
       default:
     }
 

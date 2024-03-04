@@ -213,6 +213,10 @@ enum ABSettingsType {
     titlePrefix: 'invoice_',
     postPrefix: 'invoice_print_settings',
   ),
+  PREFIX(
+    titlePrefix: 'prefix_',
+    postPrefix: 'prefix',
+  ),
   SMS(
     titlePrefix: 'sms_',
     postPrefix: 'sms_settings',

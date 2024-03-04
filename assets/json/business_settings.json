@@ -5,25 +5,25 @@
         "alert-type": "success"
     },
     "data": {
-        "id": 36,
-        "business_id": 48,
+        "id": 3,
+        "business_id": 5,
         "key": "business settings",
         "value": {
             "product": {
                 "item_info": {
-                    "warehouse": false,
+                    "warehouse": true,
                     "sku_code": true,
                     "brand": true,
-                    "model": false,
+                    "model": true,
                     "shipping_service_charge": false,
                     "image": true,
-                    "warranty": false,
-                    "description": false
+                    "warranty": true,
+                    "description": true
                 },
                 "price": {
-                    "wholesale_price": false,
-                    "dealer_price": false,
-                    "product_discount": false
+                    "wholesale_price": true,
+                    "dealer_price": true,
+                    "product_discount": true
                 },
                 "taxes_discount": {
                     "vat_invoice": true,
@@ -32,24 +32,24 @@
                 },
                 "variation": {
                     "variation_menu": true,
-                    "size": false,
-                    "color": false,
-                    "weight": false,
-                    "type": false,
-                    "capacity": false,
-                    "serial_no": false
+                    "size": true,
+                    "color": true,
+                    "weight": true,
+                    "type": true,
+                    "capacity": true,
+                    "serial_no": true
                 },
                 "item_stock": {
-                    "unit": false,
+                    "unit": true,
                     "serial_no": true,
-                    "free_quantity": false,
-                    "low_quantity": false,
-                    "expire_date": false,
-                    "manufacturer": false,
-                    "manufacturer_date": false
+                    "free_quantity": true,
+                    "low_quantity": true,
+                    "expire_date": true,
+                    "manufacturer": true,
+                    "manufacturer_date": true
                 },
                 "bulk_product": {
-                    "download_form": false,
+                    "download_form": true,
                     "upload_form": true
                 },
                 "application": {
@@ -65,16 +65,16 @@
                 }
             },
             "prefix": {
-                "sale_prefix": "8989",
-                "purchase_prefix": "8989",
-                "sale_due_prefix": "8989",
-                "purchase_due_prefix": "8989",
-                "loan_prefix": "8989",
+                "sale_prefix": "new sale",
+                "purchase_prefix": "toricool123",
+                "sale_due_prefix": "974123",
+                "purchase_due_prefix": "6123123",
+                "loan_prefix": "1007",
                 "sale_invoice_prefix": false,
-                "purchase_invoice_prefix": false,
-                "sale_due_invoice_prefix": false,
-                "purchase_due_invoice_prefix": false,
-                "loan_invoice_prefix": false
+                "purchase_invoice_prefix": true,
+                "sale_due_invoice_prefix": true,
+                "purchase_due_invoice_prefix": true,
+                "loan_invoice_prefix": true
             },
             "sale_settings": {
                 "transaction_header": {
@@ -83,6 +83,10 @@
                     "description": true,
                     "image": true,
                     "due_date": false
+                },
+                "taxes_discount_total": {
+                    "discount": true,
+                    "vat": true
                 },
                 "item_info": {
                     "sale_price": false,
@@ -94,9 +98,12 @@
                     "discount": true,
                     "tax": true
                 },
-                "taxes_discount_total": {
-                    "discount": true,
-                    "vat": true
+                "loan": {
+                    "interest": true,
+                    "Number_of_installment": true,
+                    "amount_of_installment": true,
+                    "collect": true,
+                    "installment_start_date": true
                 },
                 "variation": {
                     "size": false,
@@ -104,13 +111,6 @@
                     "weight": false,
                     "type": false,
                     "capacity": false
-                },
-                "loan": {
-                    "interest": true,
-                    "Number_of_installment": true,
-                    "amount_of_installment": true,
-                    "collect": true,
-                    "installment_start_date": true
                 },
                 "sms": {
                     "sale_sms": false,
@@ -230,7 +230,7 @@
                 "in_stock": false
             }
         },
-        "created_at": "2024-02-18T07:22:01.000000Z",
-        "updated_at": "2024-02-28T03:39:42.000000Z"
+        "created_at": "2024-01-17T10:17:01.000000Z",
+        "updated_at": "2024-03-04T09:35:32.000000Z"
     }
 }
