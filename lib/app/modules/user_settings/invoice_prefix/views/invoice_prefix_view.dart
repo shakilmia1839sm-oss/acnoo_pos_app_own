@@ -45,10 +45,10 @@ class InvoicePrefixView extends StatelessWidget {
               ),
             ),
             body: AcnooScaffoldContainer(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Form(
-                  key: controller.formKey,
+              child: Form(
+                key: controller.formKey,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
                       // Sale Prefix
@@ -176,6 +176,7 @@ class InvoicePrefixView extends StatelessWidget {
                         },
                       ).marginOnly(bottom: 16.fHeight(_size)),
 
+                      /*
                       // Loan Prefix
                       __buildCheckboxField(
                         context,
@@ -204,6 +205,7 @@ class InvoicePrefixView extends StatelessWidget {
                           return null;
                         },
                       ).marginOnly(bottom: 16.fHeight(_size))
+                      */
                     ],
                   ),
                 ),
