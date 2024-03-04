@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -79,77 +80,91 @@ class HomeView extends StatelessWidget {
     ];
     return GetX<HomeController>(
       init: HomeController(),
-      builder: (controller) => Scaffold(
-        bottomNavigationBar: Container(
-          height: MediaQuery.of(context).size.height * 0.095,
-          decoration: BoxDecoration(
-            color: AcnooAppColors.kWhite,
-          ),
-          child: Row(
-            children: List.generate(navItems.length, (index) {
-              final item = navItems[index];
-              return Expanded(
-                child: Material(
-                  child: InkWell(
-                    onTap: () => controller.currentIndex(index),
-                    child: Tooltip(
-                      message: item.label,
-                      child: AspectRatio(
-                        aspectRatio: 83 / 72,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: index == controller.currentIndex.value
-                                ? AcnooAppColors.kbg
-                                : null,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                child: index == controller.currentIndex.value
-                                    ? item.activeIcon
-                                    : item.icon,
-                              ),
-                              Gap(4),
-                              Flexible(
-                                child: Text(
-                                  item.label ?? '',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context)
-                                      .bottomNavigationBarTheme
-                                      .unselectedLabelStyle
-                                      ?.copyWith(
-                                        color: index ==
-                                                controller.currentIndex.value
-                                            ? AcnooAppColors.kPrimary
-                                            : AcnooAppColors.kParagraphColor,
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 12,
-                                      ),
+      builder: (controller) => WillPopScope(
+        onWillPop: () async {
+          var _result = await showDialog<bool>(
+            context: context,
+            builder: (popupContext) => ShowRemoveAlert(
+              msg: 'Are you sure to exit aPOS?',
+              onCancel: () => Navigator.pop(popupContext, false),
+              onYes: () => Navigator.pop(popupContext, true),
+            ),
+          );
+          if (_result == null) return false;
+          return _result;
+        },
+        child: Scaffold(
+          bottomNavigationBar: Container(
+            height: MediaQuery.of(context).size.height * 0.095,
+            decoration: BoxDecoration(
+              color: AcnooAppColors.kWhite,
+            ),
+            child: Row(
+              children: List.generate(navItems.length, (index) {
+                final item = navItems[index];
+                return Expanded(
+                  child: Material(
+                    child: InkWell(
+                      onTap: () => controller.currentIndex(index),
+                      child: Tooltip(
+                        message: item.label,
+                        child: AspectRatio(
+                          aspectRatio: 83 / 72,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: index == controller.currentIndex.value
+                                  ? AcnooAppColors.kbg
+                                  : null,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Flexible(
+                                  child: index == controller.currentIndex.value
+                                      ? item.activeIcon
+                                      : item.icon,
                                 ),
-                              ),
-                            ],
+                                Gap(4),
+                                Flexible(
+                                  child: Text(
+                                    item.label ?? '',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .bottomNavigationBarTheme
+                                        .unselectedLabelStyle
+                                        ?.copyWith(
+                                          color: index ==
+                                                  controller.currentIndex.value
+                                              ? AcnooAppColors.kPrimary
+                                              : AcnooAppColors.kParagraphColor,
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 12,
+                                        ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              );
-            }),
+                );
+              }),
+            ),
           ),
-        ),
-        body: IndexedStack(
-          index: controller.currentIndex.value,
-          children: [
-            HomeScreenView(),
-            DashboardView(),
-            ReportsView(),
-            // OnlineStoreView(),
-            UserSettingsView(),
-          ],
+          body: IndexedStack(
+            index: controller.currentIndex.value,
+            children: [
+              HomeScreenView(),
+              DashboardView(),
+              ReportsView(),
+              // OnlineStoreView(),
+              UserSettingsView(),
+            ],
+          ),
         ),
       ),
     );

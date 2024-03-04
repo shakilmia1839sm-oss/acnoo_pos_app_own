@@ -10,7 +10,6 @@ import '../../../data/products/sizes/sizes_repo.dart';
 import '../../../data/products/units/units_repo.dart';
 import '../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../data/user_info/user_info_repo.dart';
-import '../../../widgets/common_widgets.dart';
 
 class HomeController extends GetxController {
   RxInt currentIndex = 0.obs;
@@ -35,21 +34,6 @@ class HomeController extends GetxController {
   }
 
   void handleOntap(int value) => currentIndex.value = value;
-
-  DateTime? currentBackPressTime;
-  Future<bool> onWillPop() {
-    DateTime now = DateTime.now();
-    if (currentBackPressTime == null ||
-        now.difference(currentBackPressTime!) > Duration(seconds: 2)) {
-      currentBackPressTime = now;
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'Are you sure you want to exit? Press back again to exit.',
-      );
-      return Future.value(false);
-    }
-    return Future.value(true);
-  }
 
   @override
   void onInit() async {
