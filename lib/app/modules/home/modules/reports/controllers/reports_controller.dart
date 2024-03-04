@@ -20,12 +20,12 @@ class ReportsController extends GetxController {
       "navigation": "/return-sales-report",
       "hasFeature": false,
     },
-    {
+    /*{
       "title": 'All Transactions',
       "icon": "assets/images/report_icons/all_transactions.svg",
       "navigation": "/all-transactions-report",
       "hasFeature": false,
-    },
+    },*/
     {
       "title": 'Profit & Loss',
       "icon": "assets/images/report_icons/profit_loss.svg",
@@ -56,19 +56,19 @@ class ReportsController extends GetxController {
     //   "navigation": "/daily-collection-report",
     //   "hasFeature": true,
     // },
-    {
+    /*{
       "title": 'Cashflow',
       "icon": "assets/images/report_icons/cashflow.svg",
       "navigation": "/cashflow-report",
       "hasFeature": false,
-    },
+    },*/
     {
       "title": 'Party Statement',
       "icon": "assets/images/report_icons/party_statement.svg",
       "navigation": "/party-statement-report",
       "hasFeature": false,
     },
-    {
+    /*{
       "title": 'All Parties Report',
       "icon": "assets/images/report_icons/all_parties.svg",
       "navigation": "/all-parties-report",
@@ -79,26 +79,26 @@ class ReportsController extends GetxController {
       "icon": "assets/images/report_icons/item_wise_discount.svg",
       "navigation": "/item-wise-discount-report",
       "hasFeature": false,
-    },
+    },*/
     {
       "title": 'Expense Report',
       "icon": "assets/images/report_icons/expense.svg",
       "navigation": "/expense-report",
       "hasFeature": false,
     },
-    {
+    /*{
       "title": 'Expense Category Report',
       "icon": "assets/images/report_icons/expense_category.svg",
       "navigation": "/expense-category-report",
       "hasFeature": false,
-    },
+    },*/
     {
       "title": 'Income Report',
       "icon": "assets/images/report_icons/income.svg",
       "navigation": "/income-report",
       "hasFeature": false,
     },
-    {
+    /*{
       "title": 'Income Category Report',
       "icon": "assets/images/report_icons/income_category.svg",
       "navigation": "/income-category-report",
@@ -109,6 +109,6 @@ class ReportsController extends GetxController {
       "icon": "assets/images/report_icons/loan.svg",
       "navigation": "/loan-statement-report",
       "hasFeature": false,
-    },
+    },*/
   ];
 }
