@@ -60,6 +60,13 @@ class UserSettingsView extends StatelessWidget {
         'navigation': '/invoice-print-setting',
         'arguments': {'fromTransaction': false},
       },
+      {
+        'title': 'Invoice Prefix',
+        'icon': Icons.receipt_long,
+        'color': 0xff9C00E5,
+        'navigation': '/invoice-prefix',
+        'arguments': {'fromTransaction': false},
+      },
       /*
       {
         'title': 'Dark Theme',

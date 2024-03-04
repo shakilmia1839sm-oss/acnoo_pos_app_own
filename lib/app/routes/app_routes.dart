@@ -131,6 +131,7 @@ abstract class Routes {
   static const LOAN_LIST = _Paths.LOAN_LIST;
   static const LOAN_DETAILS = _Paths.LOAN_DETAILS;
   static const LOAN_COLLECTION = _Paths.LOAN_COLLECTION;
+  static const INVOICE_PREFIX = _Paths.INVOICE_PREFIX;
 }
 
 abstract class _Paths {
@@ -263,4 +264,5 @@ abstract class _Paths {
   static const LOAN_LIST = '/loan-list';
   static const LOAN_DETAILS = '/loan-details';
   static const LOAN_COLLECTION = '/loan-collection';
+  static const INVOICE_PREFIX = '/invoice-prefix';
 }
