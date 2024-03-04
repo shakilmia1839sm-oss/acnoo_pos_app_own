@@ -29,14 +29,16 @@ class InvoicePrefixView extends StatelessWidget {
               color: AcnooAppColors.kWhite,
               child: TextButton(
                 onPressed: () async {
-                  var _status = await controller.handleSavingSettings();
+                  if (controller.formKey.currentState!.validate()) {
+                    var _status = await controller.handleSavingSettings();
 
-                  if (_status == null) {
-                    Get.back(closeOverlays: true);
-                    return;
+                    if (_status == null) {
+                      Get.back(closeOverlays: true);
+                      return;
+                    }
+
+                    showScaffoldToast(context: context, message: _status);
                   }
-
-                  showScaffoldToast(context: context, message: _status);
                 },
                 style: AcnooButtonStyle.kPrimaryTextButton,
                 child: Text('Save Change'),
@@ -45,102 +47,165 @@ class InvoicePrefixView extends StatelessWidget {
             body: AcnooScaffoldContainer(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    // Sale Prefix
-                    __buildCheckboxField(
-                      context,
-                      enabled: (controller.prefixSettings['sale_invoice_prefix']
-                          as bool?),
-                      onCheck: (value) {
-                        controller.prefixSettings['sale_invoice_prefix'] =
-                            value;
-                        controller.update();
-                      },
-                      title: 'Sale Prefix',
-                      hintText: 'Enter sale prefix',
-                      prefixValue: controller.prefixSettings['sale_prefix'],
-                      onPrefixChange: (value) {
-                        controller.prefixSettings['sale_prefix'] = value;
-                      },
-                    ).marginOnly(bottom: 16.fHeight(_size)),
+                child: Form(
+                  key: controller.formKey,
+                  child: Column(
+                    children: [
+                      // Sale Prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                            .prefixSettings['sale_invoice_prefix'] as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings['sale_invoice_prefix'] =
+                              value;
+                          controller.update();
+                        },
+                        title: 'Sale Prefix',
+                        hintText: 'Enter sale prefix',
+                        prefixValue: controller.prefixSettings['sale_prefix'],
+                        onPrefixChange: (value) =>
+                            controller.prefixSettings['sale_prefix'] = value,
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller
+                              .prefixSettings['sale_invoice_prefix'] as bool?);
 
-                    // Purchase Prefix
-                    __buildCheckboxField(
-                      context,
-                      enabled: (controller
-                          .prefixSettings['purchase_invoice_prefix'] as bool?),
-                      onCheck: (value) {
-                        controller.prefixSettings['purchase_invoice_prefix'] =
-                            value;
-                        controller.update();
-                      },
-                      title: 'Purchase Prefix',
-                      hintText: 'Enter purchase prefix',
-                      prefixValue: controller.prefixSettings['purchase_prefix'],
-                      onPrefixChange: (value) {
-                        controller.prefixSettings['purchase_prefix'] = value;
-                      },
-                    ).marginOnly(bottom: 16.fHeight(_size)),
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter sale prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
 
-                    // Sale Due prefix
-                    __buildCheckboxField(
-                      context,
-                      enabled: (controller
-                          .prefixSettings['sale_due_invoice_prefix'] as bool?),
-                      onCheck: (value) {
-                        controller.prefixSettings['sale_due_invoice_prefix'] =
-                            value;
-                        controller.update();
-                      },
-                      title: 'Sale Due Prefix',
-                      hintText: 'Enter sale due prefix',
-                      prefixValue: controller.prefixSettings['sale_due_prefix'],
-                      onPrefixChange: (value) {
-                        controller.prefixSettings['sale_due_prefix'] = value;
-                      },
-                    ).marginOnly(bottom: 16.fHeight(_size)),
+                      // Purchase Prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                                .prefixSettings['purchase_invoice_prefix']
+                            as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings['purchase_invoice_prefix'] =
+                              value;
+                          controller.update();
+                        },
+                        title: 'Purchase Prefix',
+                        hintText: 'Enter purchase prefix',
+                        prefixValue:
+                            controller.prefixSettings['purchase_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['purchase_prefix'] = value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller
+                                  .prefixSettings['purchase_invoice_prefix']
+                              as bool?);
 
-                    // Purchase Due prefix
-                    __buildCheckboxField(
-                      context,
-                      enabled: (controller
-                              .prefixSettings['purchase_due_invoice_prefix']
-                          as bool?),
-                      onCheck: (value) {
-                        controller
-                                .prefixSettings['purchase_due_invoice_prefix'] =
-                            value;
-                        controller.update();
-                      },
-                      title: 'Purchase Due Prefix',
-                      hintText: 'Enter Purchase due prefix',
-                      prefixValue:
-                          controller.prefixSettings['purchase_due_prefix'],
-                      onPrefixChange: (value) {
-                        controller.prefixSettings['purchase_due_prefix'] =
-                            value;
-                      },
-                    ).marginOnly(bottom: 16.fHeight(_size)),
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter purchase prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
 
-                    // Loan Prefix
-                    __buildCheckboxField(
-                      context,
-                      enabled: (controller.prefixSettings['loan_invoice_prefix']
-                          as bool?),
-                      onCheck: (value) {
-                        controller.prefixSettings['loan_invoice_prefix'] =
-                            value;
-                        controller.update();
-                      },
-                      title: 'Loan Prefix',
-                      hintText: 'Enter loan prefix',
-                      prefixValue: controller.prefixSettings['loan_prefix'],
-                      onPrefixChange: (value) {
-                        controller.prefixSettings['loan_prefix'] = value;
-                      },
-                    ).marginOnly(bottom: 16.fHeight(_size))
-                  ],
+                      // Sale Due prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                                .prefixSettings['sale_due_invoice_prefix']
+                            as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings['sale_due_invoice_prefix'] =
+                              value;
+                          controller.update();
+                        },
+                        title: 'Sale Due Prefix',
+                        hintText: 'Enter sale due prefix',
+                        prefixValue:
+                            controller.prefixSettings['sale_due_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['sale_due_prefix'] = value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller
+                                  .prefixSettings['sale_due_invoice_prefix']
+                              as bool?);
+
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter sale due prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
+
+                      // Purchase Due prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                                .prefixSettings['purchase_due_invoice_prefix']
+                            as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings[
+                              'purchase_due_invoice_prefix'] = value;
+                          controller.update();
+                        },
+                        title: 'Purchase Due Prefix',
+                        hintText: 'Enter Purchase due prefix',
+                        prefixValue:
+                            controller.prefixSettings['purchase_due_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['purchase_due_prefix'] =
+                              value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller
+                                  .prefixSettings['purchase_due_invoice_prefix']
+                              as bool?);
+
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter purchase due prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
+
+                      // Loan Prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                            .prefixSettings['loan_invoice_prefix'] as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings['loan_invoice_prefix'] =
+                              value;
+                          controller.update();
+                        },
+                        title: 'Loan Prefix',
+                        hintText: 'Enter loan prefix',
+                        prefixValue: controller.prefixSettings['loan_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['loan_prefix'] = value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller
+                              .prefixSettings['loan_invoice_prefix'] as bool?);
+
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter loan prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size))
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -158,6 +223,7 @@ class InvoicePrefixView extends StatelessWidget {
     String? hintText,
     String? prefixValue,
     void Function(String value)? onPrefixChange,
+    String? Function(String? value)? fieldValidator,
   }) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -192,6 +258,7 @@ class InvoicePrefixView extends StatelessWidget {
                     ? prefixValue
                     : DateFormat('ddMMyy').format(DateTime.now()),
               ),
+              validator: fieldValidator,
               enabled: enabled,
               decoration: InputDecoration(labelText: title, hintText: hintText),
               onChanged: onPrefixChange,

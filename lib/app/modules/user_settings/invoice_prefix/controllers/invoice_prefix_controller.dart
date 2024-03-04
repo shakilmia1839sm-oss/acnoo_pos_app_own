@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../../../../data/business/business_settings/business_settings_repo.dart';
@@ -6,6 +7,8 @@ import '../../../../widgets/helper_widgets/loading_widget.dart';
 class InvoicePrefixController extends GetxController {
   final businessSettings = Get.find<BusinessSettingsRepository>();
   Map<String, dynamic> prefixSettings = {};
+
+  final formKey = GlobalKey<FormState>();
 
   Future<String?> handleSavingSettings() async {
     var _result = await Get.showOverlay(
