@@ -18,6 +18,7 @@ class StockTab extends StatelessWidget {
               controller: controller.productQtyController,
               keyboardType: TextInputType.number,
               enabled: controller.selectedProductType.value == 'Standard',
+              readOnly: controller.serialNumbers.isNotEmpty,
               decoration: InputDecoration(
                 labelText: 'Quantity*',
                 hintText: 'Enter Quantity',
