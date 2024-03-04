@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:dio/dio.dart' as dio;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../services/api_services/api_const.dart';
 import '../../../services/storage_service/local_storage_service.dart';
 import '../auth/business_categories.dart' as businessCategories;
 import 'user_info_model.dart';
+import 'invoice_prefix_model.dart' as ivPx;
 
 class _UserInfoRepo {
   final _box = Get.find<AcnooLocalStorageService>();
@@ -18,13 +20,20 @@ class _UserInfoRepo {
   UserInfo? userInfo;
   List<businessCategories.BusinessCategory> businessCategory = [];
 
-  final dio.Dio _dioClient = dio.Dio(
-    dio.BaseOptions(
-      sendTimeout: Duration(seconds: 20),
-      connectTimeout: Duration(seconds: 20),
-      receiveTimeout: Duration(seconds: 20),
-    ),
-  );
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
+    sendTimeout: Duration(seconds: 20),
+    connectTimeout: Duration(seconds: 20),
+    receiveTimeout: Duration(seconds: 20),
+    baseUrl: AcnooAppApi().baseUrl,
+  ))
+    ..interceptors.add(PrettyDioLogger(
+      requestHeader: true,
+      requestBody: true,
+      responseBody: true,
+      compact: false,
+    ));
+  //----------Http Client---------//
 
   //-----------Request Header-------------//
   Map<String, String?> _getHeaders({String? token}) {
@@ -56,7 +65,7 @@ class _UserInfoRepo {
       _fetchBusinessCategory() async {
     try {
       dio.Response _response = await _dioClient.get(
-        _apiConf.baseUrl + _apiConf.businessCategories,
+        _apiConf.businessCategories,
         options: dio.Options(headers: _getHeaders()),
       );
 
@@ -187,6 +196,23 @@ class _UserInfoRepo {
         "statusCode": -1,
         "message": e.message,
       };
+    }
+  }
+
+  Future<ivPx.Data?> getNextInvoice() async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.prefixInvoice,
+        options: dio.Options(
+          headers: _getHeaders(token: await _getJWT()),
+        ),
+      );
+      var _data = ivPx.InvoicePrefixModel.fromJson(_response.data);
+
+      return _data.data;
+    } on dio.DioException catch (e) {
+      e.response?.data;
+      return null;
     }
   }
 }

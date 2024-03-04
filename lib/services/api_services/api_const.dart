@@ -8,6 +8,7 @@ class AcnooAppApi {
   final String resetPassword = '/reset-password';
   final String resendOtp = '/user-otp-resend';
   final String userInfo = '/user-info';
+  final String prefixInvoice = '/prefix-invoice';
   final String profileUpdate = "/profile-update";
   final String businessCategories = '/business-categories';
   final String languages = '/language';
