@@ -10,7 +10,6 @@ import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 
-import '../../../../../widgets/constants.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
@@ -1105,13 +1104,13 @@ class AddSalesController extends GetxController {
     await getAPIData().then((value) {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
-      var invoiceNumber = salesRepo.saleList.isNotEmpty
-          ? (salesRepo.saleList.first.invoice ?? '')
-          : "";
-
-      invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
       checkIfEditMode(isEditMode);
       update();
+    });
+    await userInfoRepo.getNextInvoice().then((value) {
+      if (value != null && !isEditMode) {
+        invoiceNoController.text = value.saleInvoice ?? '';
+      }
     });
 
     super.onInit();
