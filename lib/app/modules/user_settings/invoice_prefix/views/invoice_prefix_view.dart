@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../controllers/invoice_prefix_controller.dart';
 import '../../../../widgets/constants.dart';
@@ -186,7 +187,11 @@ class InvoicePrefixView extends StatelessWidget {
             ),
             SizedBox(height: 12.fWidth(_size)),
             TextFormField(
-              controller: TextEditingController(text: prefixValue),
+              controller: TextEditingController(
+                text: (enabled ?? false)
+                    ? prefixValue
+                    : DateFormat('ddMMyy').format(DateTime.now()),
+              ),
               enabled: enabled,
               decoration: InputDecoration(labelText: title, hintText: hintText),
               onChanged: onPrefixChange,
