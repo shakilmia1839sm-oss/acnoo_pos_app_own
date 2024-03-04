@@ -505,11 +505,14 @@ class __IncomeCategoryTab extends StatelessWidget {
                                         onYes: () async => await controller
                                             .deleteIncomeExpenseCategory(
                                                 _category.id)
+                                            .then((value) =>
+                                                Navigator.pop(popupContext))
                                             .then(
-                                                (value) => controller.update())
-                                            .then(
-                                              (value) =>
-                                                  Navigator.pop(popupContext),
+                                              (value) => controller
+                                                  .handleCategorySearch(
+                                                      query: controller
+                                                          .categorySearchController
+                                                          .text),
                                             ),
                                       ),
                                     ),
@@ -537,7 +540,9 @@ class __IncomeCategoryTab extends StatelessWidget {
                     await Get.toNamed('/create-income-category')?.then(
                   (value) {
                     if (value != null) {
-                      controller.update();
+                      controller.handleCategorySearch(
+                        query: controller.categorySearchController.text,
+                      );
                     }
                   },
                 ),
