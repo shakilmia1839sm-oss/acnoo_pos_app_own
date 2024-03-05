@@ -3,11 +3,7 @@ class BusinessSettingsModel {
   Message? message;
   Data? data;
 
-  BusinessSettingsModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+  BusinessSettingsModel({this.success, this.message, this.data});
 
   factory BusinessSettingsModel.fromJson(Map<String, dynamic> json) =>
       BusinessSettingsModel(
@@ -566,24 +562,32 @@ class Product {
 
 class Application {
   bool? onlineSale;
+  String? currency;
   bool? backup;
+  String? backupDuration;
   bool? tinNumber;
 
   Application({
     this.onlineSale,
+    this.currency,
     this.backup,
+    this.backupDuration,
     this.tinNumber,
   });
 
   factory Application.fromJson(Map<String, dynamic> json) => Application(
         onlineSale: json["online_sale"],
+        currency: json["currency"],
         backup: json["backup"],
+        backupDuration: json["backup_duration"],
         tinNumber: json["tin_number"],
       );
 
   Map<String, dynamic> toJson() => {
         "online_sale": onlineSale,
+        "currency": currency,
         "backup": backup,
+        "backup_duration": backupDuration,
         "tin_number": tinNumber,
       };
 }
@@ -1001,18 +1005,18 @@ class PurchaseSettingsVariation {
 
 class SaleSettings {
   TransactionHeader? transactionHeader;
-  TaxesDiscountTotal? taxesDiscountTotal;
   PurchaseSettingsItemInfo? itemInfo;
-  Loan? loan;
+  TaxesDiscountTotal? taxesDiscountTotal;
   PurchaseSettingsVariation? variation;
+  Loan? loan;
   SaleSettingsSms? sms;
 
   SaleSettings({
     this.transactionHeader,
-    this.taxesDiscountTotal,
     this.itemInfo,
-    this.loan,
+    this.taxesDiscountTotal,
     this.variation,
+    this.loan,
     this.sms,
   });
 
@@ -1020,25 +1024,25 @@ class SaleSettings {
         transactionHeader: json["transaction_header"] == null
             ? null
             : TransactionHeader.fromJson(json["transaction_header"]),
-        taxesDiscountTotal: json["taxes_discount_total"] == null
-            ? null
-            : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
         itemInfo: json["item_info"] == null
             ? null
             : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
-        loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
+        taxesDiscountTotal: json["taxes_discount_total"] == null
+            ? null
+            : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
         variation: json["variation"] == null
             ? null
             : PurchaseSettingsVariation.fromJson(json["variation"]),
+        loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         sms: json["sms"] == null ? null : SaleSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader?.toJson(),
-        "taxes_discount_total": taxesDiscountTotal?.toJson(),
         "item_info": itemInfo?.toJson(),
-        "loan": loan?.toJson(),
+        "taxes_discount_total": taxesDiscountTotal?.toJson(),
         "variation": variation?.toJson(),
+        "loan": loan?.toJson(),
         "sms": sms?.toJson(),
       };
 }
