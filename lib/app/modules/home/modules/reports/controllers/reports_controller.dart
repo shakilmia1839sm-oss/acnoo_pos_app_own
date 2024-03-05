@@ -84,7 +84,7 @@ class ReportsController extends GetxController {
       "title": 'Expense Report',
       "icon": "assets/images/report_icons/expense.svg",
       "navigation": "/expense-report",
-      "hasFeature": false,
+      "hasFeature": true,
     },
     /*{
       "title": 'Expense Category Report',
@@ -96,7 +96,7 @@ class ReportsController extends GetxController {
       "title": 'Income Report',
       "icon": "assets/images/report_icons/income.svg",
       "navigation": "/income-report",
-      "hasFeature": false,
+      "hasFeature": true,
     },
     /*{
       "title": 'Income Category Report',

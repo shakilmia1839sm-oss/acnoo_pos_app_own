@@ -1,27 +1,79 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
-class IncomeReportController extends GetxController {
-  final TextEditingController fromDateController = TextEditingController();
-  final TextEditingController toDateController = TextEditingController();
+import '../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../data/business/income_expense/income_list_model.dart'
+    as income;
 
-  List<String> filterByFrequency = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
-  ];
-  RxString selectedFilterByFrequency = ''.obs;
+class IncomeReportController extends GetxController {
+  final incomeRepo = IncomeExpenseRepository.getInstance();
+
+  //------------Income List Filter Properties------------//
+  RxNum totalIncome = RxNum(0);
+  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  //------------Income List Filter Properties------------//
+  //------------Income List Pagination Properties------------//
+  final PagingController<int, income.Datum> pagingController =
+      PagingController(firstPageKey: 1);
+
+  bool _isLastPage = false;
+
+  void _calculateOverview(income.IncomeListModel? incomeListModel) {
+    if (incomeListModel == null) {
+      totalIncome(0);
+      return;
+    }
+
+    totalIncome(incomeListModel.data?.totalIncome);
+  }
+
+  late final incomeSearchController = TextEditingController();
+  Future<List<income.Datum>> getIncomeList(int pageKey) async {
+    try {
+      final _result = await incomeRepo.fetchIncomeList(
+        nextPage: pageKey.toString(),
+        fromDate: fromDate,
+        toDate: toDate,
+        searchQuery: incomeSearchController.text,
+      );
+
+      _calculateOverview(_result);
+      if (_result != null) {
+        _isLastPage =
+            _result.data?.income?.currentPage == _result.data?.income?.lastPage;
+
+        totalIncome(_result.data?.totalIncome);
+        return _result.data?.income?.data ?? [];
+      }
+    } catch (error) {
+      print('Error fetching sales list: $error');
+    }
+    return [];
+  }
+
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getIncomeList(pageKey);
+      if (_isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+  //------------Income List Pagination Properties------------//
 
   @override
   void onInit() {
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
     super.onInit();
-    selectedFilterByFrequency.value = filterByFrequency.first;
-
-    fromDateController.text = DateFormat('dd MMM yyyy')
-        .format(DateTime.now().subtract(Duration(days: 2)));
-
-    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }
