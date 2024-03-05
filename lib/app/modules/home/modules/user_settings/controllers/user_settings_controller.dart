@@ -1,27 +1,37 @@
-import 'package:electronics_pos/app/data/business/due_list/due_list_repo.dart';
-import 'package:electronics_pos/app/data/business/parties/parties_repo.dart';
-import 'package:electronics_pos/app/data/business/sales/installment_days/days_repo.dart';
-import 'package:electronics_pos/app/data/business/sales/installment_type/installment_type_repo.dart';
-import 'package:electronics_pos/app/data/business/sales/payment_type/payment_type_repo.dart';
-import 'package:electronics_pos/app/data/business/sales/sale/sales_repo.dart';
-import 'package:electronics_pos/app/data/products/brands/brands_repo.dart';
-import 'package:electronics_pos/app/data/products/category/categories_repo.dart';
-import 'package:electronics_pos/app/data/products/colors/colors_repo.dart';
-import 'package:electronics_pos/app/data/products/products/products_repo.dart';
-import 'package:electronics_pos/app/data/products/purchase/purchase_repo.dart';
-import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
-import 'package:electronics_pos/app/data/products/units/units_repo.dart';
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
-import 'package:electronics_pos/app/data/user_info/bank_accounts/banks_repo.dart';
-import 'package:electronics_pos/app/data/user_info/user_info_repo.dart';
-import 'package:electronics_pos/services/storage_service/local_storage_service.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../../services/storage_service/local_storage_service.dart';
+
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../data/products/sizes/sizes_repo.dart';
+import '../../../../../data/products/colors/colors_repo.dart';
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
+import '../../../../../data/business/dashboard_overview/overview_repo.dart';
+import '../../../../../data/business/due_list/due_list_repo.dart';
+import '../../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/sales/installment_days/days_repo.dart';
+import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
+import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
+import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/brands/brands_repo.dart';
+import '../../../../../data/products/capacity/capacity_repo.dart';
+import '../../../../../data/products/category/categories_repo.dart';
+import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
+import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../../data/products/types/types_repo.dart';
+import '../../../../../data/products/units/units_repo.dart';
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/weight/weight_repo.dart';
+import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
+import '../../../../../data/user_info/locale/locale_repo.dart';
 
 class UserSettingsController extends GetxController {
-  final GetStorage box = GetStorage();
+  final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
 
   RxBool isDarkMode = Get.isDarkMode.obs;
@@ -29,39 +39,65 @@ class UserSettingsController extends GetxController {
   final apiConfig = AcnooAppApi();
   final userInfoRepo = UserInfoRepoSingleton.instance;
 
-  void eraseRepo() {
-    //----------User Related Repos----------//
+  void _eraseRepo() {
+    // Business Related Repo
     UserInfoRepoSingleton.clearInstance();
+    PartiesRepoSingleton.clearInstance();
+    PaymentTypesRepoSingleton.clearInstance();
+    LocaleRepoSingleton.clearInstance();
+    DueListRepoSingleton.clearInstance();
     BanksRepoSingleton.clearInstance();
+    IncomeExpenseRepository.dispose();
+    Get.delete<BusinessSettingsRepository>(force: true);
 
-    //----------Products Related Repos----------//
-    BrandRepositorySingleton.clearInstance();
-    ProductCategoriesRepoSingleton.clearInstance();
+    // Product Related Repo
     ProductColorRepoSingleton.clearInstance();
-    ProductRepoSingleton.clearInstance();
     ProductSizesRepoSingleton.clearInstance();
+    ProductTypeRepoSingleton.clearInstance();
+    ProductRepoSingleton.clearInstance();
     UnitRepositorySingleton.clearInstance();
     WarehouseRepoSingleton.clearInstance();
-    PurchaseRepoSingleton.clearInstance();
+    ProductBrandModelRepositorySingleton.clearInstance();
+    ProductWeightRepoSingleton.clearInstance();
+    ProductCategoriesRepoSingleton.clearInstance();
+    WarehouseRepoSingleton.clearInstance();
+    ProductCapacityRepoSingleton.clearInstance();
+    BrandRepositorySingleton.clearInstance();
 
-    //----------Parties Related Repos----------//
-    PartiesRepoSingleton.clearInstance();
+    // Other Repo
+    OverviewRepository.dispose();
+
+    // Sales Releated Repo
     SalesRepoSingleton.clearInstance();
-    DueListRepoSingleton.clearInstance();
     InstallmentDaysRepoSingleton.clearInstance();
     InstallmentTypeRepoSingleton.clearInstance();
-    PaymentTypesRepoSingleton.clearInstance();
+
+    // Purchase Related Repo
+    PurchaseRepoSingleton.clearInstance();
   }
 
-  Future<void> eraseSavedValues() async {
-    await box.remove(storageKeys.bearerToken);
-    await box.remove(storageKeys.profileUpdated);
-    eraseRepo();
+  Future<void> _eraseSavedValues() async {
+    await _box.deleteData(storageKeys.bearerToken);
+    await _box.deleteData(storageKeys.profileUpdated);
+    _eraseRepo();
   }
 
-  void handleLogout() async => await eraseSavedValues().then(
-        (value) {
-          Get.offAllNamed('/welcome');
-        },
+  Future<void> handleLogout() async {
+    var _result = await Get.showOverlay(
+      asyncFunction: () async => userInfoRepo.logOut(),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong, please try again',
       );
+    }
+
+    if (_result >= 200 && _result <= 299) {
+      await _eraseSavedValues().then((value) => Get.offAllNamed('/welcome'));
+      return;
+    }
+  }
 }

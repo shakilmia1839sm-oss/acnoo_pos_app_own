@@ -21,18 +21,21 @@ class _UserInfoRepo {
   List<businessCategories.BusinessCategory> businessCategory = [];
 
   //----------Http Client----------//
-  dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-    baseUrl: AcnooAppApi().baseUrl,
-  ))
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      compact: false,
-    ));
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
   //----------Http Client---------//
 
   //-----------Request Header-------------//
@@ -196,6 +199,21 @@ class _UserInfoRepo {
         "statusCode": -1,
         "message": e.message,
       };
+    }
+  }
+
+  Future<int?> logOut() async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.logOut,
+        options: dio.Options(
+          headers: _getHeaders(token: await _getJWT()),
+        ),
+      );
+
+      return _response.statusCode;
+    } on dio.DioException catch (e) {
+      return e.response?.statusCode;
     }
   }
 

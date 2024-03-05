@@ -2,6 +2,7 @@ class AcnooAppApi {
   final String baseUrl = 'https://aposadmin.acnoo.com/api/v1';
   final String imageBaseUrl = 'https://aposadmin.acnoo.com/';
   final String userLogin = '/user-login';
+  final String logOut = '/sign-out';
   final String userRegister = '/user-registration';
   final String otpVerification = '/user-verification';
   final String forgotPassword = '/send-reset-otp';
