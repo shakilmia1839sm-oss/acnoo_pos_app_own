@@ -23,7 +23,7 @@ class OverviewRepository {
     return _instance ??= OverviewRepository._();
   }
 
-  void dispose() => _instance = null;
+  static void dispose() => _instance = null;
   //----------------Singleton Instance----------------//
 
   final apiConf = AcnooAppApi();
@@ -91,7 +91,7 @@ class OverviewRepository {
       );
       print(_response.data);
       SalesOverviewModel? _salesOverview =
-      SalesOverviewModel.fromJson(_response.data);
+          SalesOverviewModel.fromJson(_response.data);
       return _salesOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -112,7 +112,7 @@ class OverviewRepository {
       );
       print(_response.data);
       PurchaseOverviewModel? _purchaseOverview =
-      PurchaseOverviewModel.fromJson(_response.data);
+          PurchaseOverviewModel.fromJson(_response.data);
       return _purchaseOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -133,7 +133,7 @@ class OverviewRepository {
       );
       print(_response.data);
       LossProfitOverviewModel? _lossProfitOverview =
-      LossProfitOverviewModel.fromJson(_response.data);
+          LossProfitOverviewModel.fromJson(_response.data);
       return _lossProfitOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -141,7 +141,8 @@ class OverviewRepository {
     return null;
   }
 
-  Future<IncomeExpenseOverviewModel?> getIncomeExpenseOverview(DateTime from) async {
+  Future<IncomeExpenseOverviewModel?> getIncomeExpenseOverview(
+      DateTime from) async {
     try {
       String token = await _getJWT();
       String fromDate = DateFormat("dd/MM/yyyy").format(from);
@@ -154,7 +155,7 @@ class OverviewRepository {
       );
       print(_response.data);
       IncomeExpenseOverviewModel? _incomeExpenseOverviewModel =
-      IncomeExpenseOverviewModel.fromJson(_response.data);
+          IncomeExpenseOverviewModel.fromJson(_response.data);
       return _incomeExpenseOverviewModel;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -162,38 +163,43 @@ class OverviewRepository {
     return null;
   }
 
-  Future<SalesGraphDataModel?> getSalesGraphOverview(DateTime from, String filter) async {
+  Future<SalesGraphDataModel?> getSalesGraphOverview(
+      DateTime from, String filter) async {
     try {
       String token = await _getJWT();
       String fromDate = DateFormat("dd/MM/yyyy").format(from);
       String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
       dio.Response _response = await _dioClient.get(
-        apiConf.salesGraphOverview +"?from_date=$fromDate&to_date=$toDate&filter=$filter",
+        apiConf.salesGraphOverview +
+            "?from_date=$fromDate&to_date=$toDate&filter=$filter",
         options: dio.Options(
           headers: _getHeaders(token: token),
         ),
       );
       SalesGraphDataModel? _itemOverview =
-      SalesGraphDataModel.fromJson(_response.data);
+          SalesGraphDataModel.fromJson(_response.data);
       return _itemOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
     }
     return null;
   }
-  Future<SalesGraphDataModel?> getPurchaseGraphOverview(DateTime from, String filter) async {
+
+  Future<SalesGraphDataModel?> getPurchaseGraphOverview(
+      DateTime from, String filter) async {
     try {
       String token = await _getJWT();
       String fromDate = DateFormat("dd/MM/yyyy").format(from);
       String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
       dio.Response _response = await _dioClient.get(
-        apiConf.purchaseGraphOverview +"?from_date=$fromDate&to_date=$toDate&filter=$filter",
+        apiConf.purchaseGraphOverview +
+            "?from_date=$fromDate&to_date=$toDate&filter=$filter",
         options: dio.Options(
           headers: _getHeaders(token: token),
         ),
       );
       SalesGraphDataModel? _itemOverview =
-      SalesGraphDataModel.fromJson(_response.data);
+          SalesGraphDataModel.fromJson(_response.data);
       return _itemOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
