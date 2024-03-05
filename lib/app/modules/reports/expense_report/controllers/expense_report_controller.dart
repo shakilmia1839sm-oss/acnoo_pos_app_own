@@ -1,27 +1,79 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
-class ExpenseReportController extends GetxController {
-  final TextEditingController fromDateController = TextEditingController();
-  final TextEditingController toDateController = TextEditingController();
+import '../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../data/business/income_expense/expense_list_model.dart'
+    as expense;
 
-  List<String> filterByFrequency = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
-  ];
-  RxString selectedFilterByFrequency = ''.obs;
+class ExpenseReportController extends GetxController {
+  final expenseRepo = IncomeExpenseRepository.getInstance();
+
+  //------------Expense List Filter Properties------------//
+  RxNum totalExpense = RxNum(0);
+  String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  //------------Expense List Filter Properties------------//
+
+  //------------Expense List Pagination Properties------------//
+  final PagingController<int, expense.Datum> pagingController =
+      PagingController(firstPageKey: 1);
+  bool _isLastPage = false;
+
+  void _calculateOverview(expense.ExpenseListModel? expenseListModel) {
+    if (expenseListModel == null) {
+      totalExpense(0);
+      return;
+    }
+
+    totalExpense(expenseListModel.data?.totalExpense);
+  }
+
+  late final expenseSearchController = TextEditingController();
+  Future<List<expense.Datum>> getExpenseList(int pageKey) async {
+    try {
+      final _result = await expenseRepo.fetchExpenseList(
+        nextPage: pageKey.toString(),
+        fromDate: fromDate,
+        toDate: toDate,
+        searchQuery: expenseSearchController.text,
+      );
+
+      _calculateOverview(_result);
+      if (_result != null) {
+        _isLastPage = _result.data?.expense?.currentPage ==
+            _result.data?.expense?.lastPage;
+
+        totalExpense(_result.data?.totalExpense);
+        return _result.data?.expense?.data ?? [];
+      }
+    } catch (error) {
+      print('Error fetching sales list: $error');
+    }
+    return [];
+  }
+
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getExpenseList(pageKey);
+      if (_isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+  //------------Expense List Pagination Properties------------//
 
   @override
   void onInit() {
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
     super.onInit();
-    selectedFilterByFrequency.value = filterByFrequency.first;
-
-    fromDateController.text = DateFormat('dd MMM yyyy')
-        .format(DateTime.now().subtract(Duration(days: 2)));
-
-    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }
