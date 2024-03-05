@@ -2,7 +2,6 @@ import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import 'app/data/business/business_settings/business_settings_repo.dart';
 import 'app/routes/app_pages.dart';
@@ -11,7 +10,6 @@ import 'services/storage_service/local_storage_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GetStorage.init();
   await ScreenUtil.ensureScreenSize();
   await Get.putAsync(() => AcnooLocalStorageService().init());
   await Get.putAsync(() => BusinessSettingsRepository().init());

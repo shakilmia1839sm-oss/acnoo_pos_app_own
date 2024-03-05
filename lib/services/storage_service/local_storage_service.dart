@@ -14,12 +14,13 @@ class AcnooLocalStorageService extends GetxService {
   late GetStorage _box;
   Future<AcnooLocalStorageService> init() async {
     _box = GetStorage();
-    return this;
+    if (await _box.initStorage) return this;
+
+    print('Initialization failed.');
+    throw Exception('Initialization failed.');
   }
 
-  T? readData<T>(String key) {
-    return _box.read<T>(key);
-  }
+  T? readData<T>(String key) => _box.read<T>(key);
 
   Future<void> writeData(String key, dynamic value) async {
     await _box.write(key, value);
@@ -29,7 +30,5 @@ class AcnooLocalStorageService extends GetxService {
     await _box.writeIfNull(key, value);
   }
 
-  Future<void> deleteData(String key) async {
-    await _box.remove(key);
-  }
+  Future<void> deleteData(String key) async => await _box.remove(key);
 }
