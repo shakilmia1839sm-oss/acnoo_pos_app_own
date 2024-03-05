@@ -987,6 +987,8 @@ class AddNewProductNewView extends StatelessWidget {
         hasCapacity:
             controller.drawerSettings['variation']?['capacity'] ?? false,
         hasType: controller.drawerSettings['variation']?['type'] ?? false,
+        hasSerialNo:
+            controller.drawerSettings['variation']?['serial_no'] ?? false,
         controller: controller,
         // colorList: controller.productColorRepo.productColor,
         // sizeList: controller.productSizeRepo.productSizes,
@@ -1107,6 +1109,7 @@ class __BuildVariationSheet extends StatefulWidget {
     this.hasWeight = true,
     this.hasCapacity = true,
     this.hasType = true,
+    this.hasSerialNo = true,
     //------------------Visibility Props------------------//
     //------------------Fields Repos------------------//
     required this.controller,
@@ -1121,6 +1124,7 @@ class __BuildVariationSheet extends StatefulWidget {
   final bool hasWeight;
   final bool hasCapacity;
   final bool hasType;
+  final bool hasSerialNo;
   //------------------Visibility Props------------------//
   //------------------Fields Repos------------------//
   final AddNewProductController controller;
@@ -1567,18 +1571,22 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                           )
                         : SizedBox.shrink(),
 
+                    // Qty & Serial No.
                     SizedBox(
                       width: (_size.width / 2) - (_size.width * 0.036),
                       child: TextFormField(
                         controller: _qtyController,
+                        readOnly: selectedSerial.isNotEmpty,
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
                           labelText: 'Qty',
                           hintText: 'Enter Qty',
-                          suffixIcon: IconButton(
-                            onPressed: () => _getSerialNoPopup(context),
-                            icon: Icon(FeatherIcons.list),
-                          ),
+                          suffixIcon: !widget.hasSerialNo
+                              ? null
+                              : IconButton(
+                                  onPressed: () => _getSerialNoPopup(context),
+                                  icon: Icon(FeatherIcons.list),
+                                ),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
