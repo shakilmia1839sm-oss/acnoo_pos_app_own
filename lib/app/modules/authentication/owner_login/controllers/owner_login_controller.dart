@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/auth/login_response_model.dart';
+import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/auth/user_authentication_provider.dart';
 import '../../../../shared_controller/form_validation_controller.dart';
 import '../../../../widgets/common_widgets.dart';
@@ -49,38 +50,46 @@ class OwnerLoginController extends GetxController {
   //-------------Save / Retrive Password Func--------------//
 
   //-------------Login Function--------------//
-  void loginSubmit({Widget? loadingWidget}) => Get.showOverlay(
-        asyncFunction: () async {
-          Map<String, dynamic>? result = await userAuthProvider.userLogin(
-            email: emailController.text,
-            password: passwordController.text,
+  Future<void> loginSubmit({Widget? loadingWidget}) async {
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await userAuthProvider.userLogin(
+        email: emailController.text,
+        password: passwordController.text,
+      ),
+      loadingWidget: loadingWidget,
+    );
+
+    if (_result != null) {
+      final int _statusCode = _result['statusCode'];
+
+      if (_statusCode != 200) {
+        final String _message =
+            _result['data']?['message']?['message']?.toString() ??
+                'Something went wrong, please try again!';
+        return showScaffoldToast(context: Get.context!, message: _message);
+      } else {
+        final _responseModel = LoginResponseModel.fromJson(_result['data']);
+        final _bearerToken = _responseModel.data?.token ?? '';
+        final _profileUpdated = _responseModel.data?.business != null;
+
+        _box.writeData(storageKeys.bearerToken, _bearerToken);
+        _box.writeData(storageKeys.profileUpdated, _profileUpdated);
+        await _handleSavePassword();
+
+        if (!Get.isRegistered<BusinessSettingsRepository>()) {
+          final _businessSettings = await Get.putAsync(
+            () => BusinessSettingsRepository().init(),
           );
+          _businessSettings.token = _bearerToken;
 
-          if (result != null) {
-            int statusCode = result['statusCode'];
-            if (statusCode != 200) {
-              showScaffoldToast(
-                context: Get.context!,
-                message: result['data']?['message']?['message']?.toString() ??
-                    'Something went wrong, please try again!',
-              );
-            } else {
-              LoginResponseModel _responseModel =
-                  LoginResponseModel.fromJson(result['data']);
-              String _bearerToken = _responseModel.data?.token ?? '';
-              bool _profileUpdated = _responseModel.data?.business != null;
-
-              _box.writeData(storageKeys.bearerToken, _bearerToken);
-              _box.writeData(storageKeys.profileUpdated, _profileUpdated);
-
-              await _handleSavePassword();
-
-              Get.offAllNamed(_profileUpdated ? '/home' : '/profile-setup');
-            }
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
+          await _businessSettings.getBusinessSettings(reloadSettings: true);
+          Get.offAllNamed(_profileUpdated ? '/home' : '/profile-setup');
+        } else {
+          Get.offAllNamed(_profileUpdated ? '/home' : '/profile-setup');
+        }
+      }
+    }
+  }
   //-------------Login Function--------------//
 
   @override
