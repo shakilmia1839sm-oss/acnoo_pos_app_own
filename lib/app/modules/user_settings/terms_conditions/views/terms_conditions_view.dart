@@ -23,7 +23,11 @@ class TermsConditionsView extends StatelessWidget {
                   ? Center(child: CircularProgressIndicator())
                   : SingleChildScrollView(
                       padding: EdgeInsets.all(20.fWidth(_size)),
-                      child: Html(data: controller.htmlData),
+                      child: Html(
+                        data: controller.htmlData,
+                        onLinkTap: (url, attributes, element) =>
+                            controller.launchURL(url),
+                      ),
                     ),
             ),
           );
