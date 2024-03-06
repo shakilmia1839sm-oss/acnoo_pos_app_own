@@ -1,23 +1,21 @@
 import 'package:get/get.dart';
 
-class AboutUsController extends GetxController {
-  //TODO: Implement AboutUsController
+import '../../../../data/app_info/app_info_repo.dart';
 
-  final count = 0.obs;
+class AboutUsController extends GetxController {
+  final _appInfoRepo = AppInfoRepository.getInstance();
+  RxBool isLoading = false.obs;
+
+  String htmlData = 'No Data Found!';
+
   @override
-  void onInit() {
+  void onInit() async {
+    isLoading(true);
+    await _appInfoRepo.getAboutUs().then((value) {
+      htmlData = value ?? '';
+      isLoading(false);
+      update();
+    });
     super.onInit();
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }

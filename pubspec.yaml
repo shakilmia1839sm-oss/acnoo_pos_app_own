@@ -64,6 +64,7 @@ dependencies:
     path: packages/invoice_generator
   permission_handler: ^11.0.1
   step_progress_indicator: ^1.0.2
+  flutter_html: ^3.0.0-beta.2
   
   
 
