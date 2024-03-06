@@ -5,6 +5,7 @@ import '../../../services/api_services/api_const.dart';
 
 import 'faq_list_model.dart' as faqModel;
 import 'tutorial_list_model.dart' as tlm;
+import 'terms_conditions_model.dart' as tcm;
 
 class AppInfoRepository {
   //----------------Singleton Instance----------------//
@@ -101,6 +102,19 @@ class AppInfoRepository {
           .toList();
 
       return model.copyWith(data: updatedData);
+    } on dio.DioException catch (e) {
+      return null;
+    }
+  }
+
+  Future<tcm.TermsConditionsModel?> getTermsConditions() async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        '/term-condition',
+        options: dio.Options(headers: _getHeaders()),
+      );
+      final _model = tcm.TermsConditionsModel.fromJson(_response.data);
+      return _model;
     } on dio.DioException catch (e) {
       return null;
     }
