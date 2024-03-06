@@ -2,12 +2,15 @@ import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../widgets/constants.dart';
+import '../../../../widgets/empty_view.dart';
 import '../controllers/support_helpdesk_controller.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../data/app_info/faq_list_model.dart' as faq;
+import '../../../../data/app_info/tutorial_list_model.dart' as tutorial;
 
 class SupportHelpdeskView extends StatelessWidget {
   const SupportHelpdeskView({super.key});
@@ -26,29 +29,36 @@ class SupportHelpdeskView extends StatelessWidget {
             body: DefaultTabController(
               length: 2,
               child: AcnooScaffoldContainer(
-                topBar: TabBar(
-                  tabs: [
-                    "FAQs",
-                    "Tutorials",
-                  ].map((_tab) => Tab(child: Text(_tab))).toList(),
-                  labelColor: AcnooAppColors.kPrimary,
-                  indicator: BoxDecoration(
-                    color: AcnooAppColors.kPrimary.withOpacity(0.05),
-                    border: Border(
-                      bottom: BorderSide(
-                        color: AcnooAppColors.kPrimary,
-                        width: 1.2,
+                topBar: Visibility(
+                  visible: !controller.isLoading.value,
+                  child: TabBar(
+                    tabs: [
+                      "FAQs",
+                      "Tutorials",
+                    ].map((_tab) => Tab(child: Text(_tab))).toList(),
+                    labelColor: AcnooAppColors.kPrimary,
+                    indicator: BoxDecoration(
+                      color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                      border: Border(
+                        bottom: BorderSide(
+                          color: AcnooAppColors.kPrimary,
+                          width: 1.2,
+                        ),
                       ),
                     ),
+                    unselectedLabelColor: AcnooAppColors.kParagraphColor,
                   ),
-                  unselectedLabelColor: AcnooAppColors.kParagraphColor,
                 ),
-                child: TabBarView(
-                  children: [
-                    __FAQListTab(faqList: controller.faqList),
-                    __TutorialsTab(),
-                  ],
-                ),
+                child: controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : TabBarView(
+                        children: [
+                          __FAQListTab(faqList: controller.faqList),
+                          __TutorialsTab(
+                            tutorialList: controller.tutorialList,
+                          ),
+                        ],
+                      ),
               ),
             ),
           );
@@ -138,7 +148,23 @@ class __FAQListTab extends StatelessWidget {
 }
 
 class __TutorialsTab extends StatelessWidget {
-  const __TutorialsTab({super.key});
+  const __TutorialsTab({super.key, required this.tutorialList});
+
+  final List<tutorial.Datum> tutorialList;
+
+  Future<void> _launchURL(String? tutorialURL) async {
+    if (tutorialURL != null && tutorialURL.isNotEmpty) {
+      Uri uri = Uri.parse(tutorialURL);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No email address added!',
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -146,8 +172,50 @@ class __TutorialsTab extends StatelessWidget {
       builder: (context, constraints) {
         final _size = constraints.biggest;
 
-        return SingleChildScrollView();
+        return tutorialList.isEmpty
+            ? AcnooEmptyScreen(yourMsg: 'No data found')
+            : ListView.builder(
+                shrinkWrap: true,
+                addAutomaticKeepAlives: false,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                itemCount: tutorialList.length,
+                itemBuilder: (context, index) {
+                  final _tutorial = tutorialList[index];
+
+                  return InkWell(
+                    onTap: () => _launchURL(_tutorial.video),
+                    child: __buildTutorialCard(context, _tutorial).marginOnly(
+                      bottom: 24.fHeight(_size),
+                    ),
+                  );
+                },
+              );
       },
+    );
+  }
+
+  Widget __buildTutorialCard(BuildContext context, tutorial.Datum data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          data.title ?? 'N/A',
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+        ),
+        const SizedBox(height: 12),
+        AspectRatio(
+          aspectRatio: 366 / 180,
+          child: Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(image: NetworkImage(data.thumbnail ?? '')),
+            ),
+          ),
+        )
+      ],
     );
   }
 }

@@ -1,11 +1,10 @@
-import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../services/api_services/api_const.dart';
-import '../../../services/storage_service/local_storage_service.dart';
 
 import 'faq_list_model.dart' as faqModel;
+import 'tutorial_list_model.dart' as tlm;
 
 class AppInfoRepository {
   //----------------Singleton Instance----------------//
@@ -19,9 +18,6 @@ class AppInfoRepository {
   //----------------Singleton Instance----------------//
 
   final apiConf = AcnooAppApi();
-  final _box = Get.find<AcnooLocalStorageService>();
-  final _storageKeys = AcnooLocalStorageKeys();
-  String _getJWT() => _box.readData<String>(_storageKeys.bearerToken) ?? '';
 
   //-----------Request Header-------------//
   Map<String, String?> _getHeaders({String? token}) {
@@ -84,6 +80,27 @@ class AppInfoRepository {
       final _model = faqModel.FaqListModel.fromJson(_response.data);
 
       return _model;
+    } on dio.DioException catch (e) {
+      return null;
+    }
+  }
+
+  Future<tlm.TutorialListModel?> getTutorials() async {
+    try {
+      final response = await _dioClient.get(
+        '/tutorial',
+        options: dio.Options(headers: _getHeaders()),
+      );
+
+      final model = tlm.TutorialListModel.fromJson(response.data);
+
+      final updatedData = model.data
+          ?.map((tutData) => tutData.copyWith(
+                thumbnail: apiConf.imageBaseUrl + (tutData.thumbnail ?? ''),
+              ))
+          .toList();
+
+      return model.copyWith(data: updatedData);
     } on dio.DioException catch (e) {
       return null;
     }
