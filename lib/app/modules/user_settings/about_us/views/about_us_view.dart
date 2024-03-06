@@ -25,6 +25,8 @@ class AboutUsView extends StatelessWidget {
                   : SingleChildScrollView(
                       padding: EdgeInsets.all(20.fWidth(_size)),
                       child: Html(
+                        onLinkTap: (url, attributes, element) =>
+                            controller.launchURL(url),
                         data: controller.htmlData,
                       ),
                     ),
