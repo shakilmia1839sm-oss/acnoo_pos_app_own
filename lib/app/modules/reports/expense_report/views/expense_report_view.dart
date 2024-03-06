@@ -56,7 +56,7 @@ class ExpenseReportView extends StatelessWidget {
                       ),
                       SizedBox(width: 16.fWidth(_size)),
                       InkWell(
-                        onTap: () {},
+                        onTap: controller.getExpenseListReport,
                         child: Container(
                           height: 30.fHeight(_size),
                           width: 30.fHeight(_size),
