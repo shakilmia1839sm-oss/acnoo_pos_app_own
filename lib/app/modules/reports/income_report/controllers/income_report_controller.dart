@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../data/business/income_expense/income_expense_repo.dart';
 import '../../../../data/business/income_expense/income_list_model.dart'
     as income;
+import '../../../../widgets/generate_pdf.dart';
 
 class IncomeReportController extends GetxController {
   final incomeRepo = IncomeExpenseRepository.getInstance();
@@ -75,5 +77,13 @@ class IncomeReportController extends GetxController {
       (pageKey) => pagination(pageKey: pageKey),
     );
     super.onInit();
+  }
+
+  Future<void> getIncomeListReport() async {
+    var data = await generateIncomeReportPdf(
+        incomeList: pagingController.itemList ?? [],
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+    await Share.shareXFiles([XFile(data)], text: 'Due Report');
   }
 }

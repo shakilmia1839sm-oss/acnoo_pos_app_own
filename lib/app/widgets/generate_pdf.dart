@@ -16,7 +16,7 @@ import '../data/business/sales/sale/sales_list_model.dart';
 import '../data/business/due_list/due_collection_list_model.dart' as dclm;
 import '../data/products/products/products_model.dart' as productsModel;
 import '../data/business/sales/sale_loss_profit_model.dart' as slp;
-
+import '../data/business/income_expense/income_list_model.dart' as income;
 import 'package:pdf/widgets.dart' as pw;
 
 import '../data/user_info/user_info_model.dart';
@@ -1992,6 +1992,74 @@ FutureOr<String> generateLossProfitReportPdf({
 
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/Loss Profit Report.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
+FutureOr<String> generateIncomeReportPdf({
+  required List<income.Datum> incomeList,
+  required String fromDate,
+  required String toDate,
+}) async {
+  final pw.Document doc = pw.Document();
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+
+  const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(_pageFormat),
+    header: (context) => pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Align(
+          child: pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: 20.pdfWidth(_size)),
+            child: pw.Column(
+              mainAxisSize: pw.MainAxisSize.min,
+              children: [
+                pw.Text(
+                  userInfo?.business?.name ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 7.pdfHeight(_size)),
+                pw.Text(
+                  'Income Report',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
+                pw.Text(
+                  "Date : ${DateFormat('dd/MM/yyyy').format(DateTime.now())}",
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        color: PdfColors.grey600,
+                        fontSize: 10.pdfWidth(_size),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+    build: (context) => <pw.Widget>[
+      __IncomeReportItems(incomeList: incomeList),
+    ],
+    footer: (context) => __ReportFooter(),
+  );
+
+  doc.addPage(_page);
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path = '$dir/Income Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
@@ -4110,6 +4178,135 @@ class __LossProfitReportItems extends pw.StatelessWidget {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+}
+
+class __IncomeReportItems extends pw.StatelessWidget {
+  __IncomeReportItems({required this.incomeList});
+  final List<income.Datum> incomeList;
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+        final _tableBorder = pw.BorderSide(
+          width: 0.5.pdfWidth(_size),
+          color: PdfColor.fromHex('DEDEDE'),
+        );
+
+        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+              fontSize: 10.pdfWidth(_size),
+            );
+        return pw.Table(
+          border: pw.TableBorder(
+            horizontalInside: _tableBorder,
+            left: _tableBorder,
+            right: _tableBorder,
+            bottom: _tableBorder,
+            top: _tableBorder,
+          ),
+          children: [
+            // Header Row
+            pw.TableRow(
+              decoration: pw.BoxDecoration(color: PdfColor.fromHex('DEDEDE')),
+              children: ["S.L", "Date", "Name", "Category", "Amount"]
+                  .map(
+                    (header) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 10.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
+                      ),
+                      child: pw.Text(
+                        header,
+                        textAlign: header == "Amount"
+                            ? pw.TextAlign.end
+                            : pw.TextAlign.start,
+                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                              fontSize: 12.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColor.fromHex('2E2E3E'),
+                            ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+
+            // Income List
+            ...incomeList.asMap().entries.map(
+                  (eV) => pw.TableRow(
+                    children: [
+                      pw.Text((eV.key + 1).toString(), style: _cellStyle),
+                      pw.Text(
+                        DateFormat('dd MMM yyyy').format(eV.value.incomeDate!),
+                        style: _cellStyle,
+                      ),
+                      pw.Text(eV.value.sector ?? 'N/A', style: _cellStyle),
+                      pw.Text(
+                        eV.value.incomeExpenseCategory?.name ?? 'N/A',
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        "\$${eV.value.amount?.addCommaSeparator ?? 0}",
+                        textAlign: pw.TextAlign.end,
+                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                              fontSize: 12.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColor.fromHex('2E2E3E'),
+                            ),
+                      ),
+                    ]
+                        .map(
+                          (rowWidget) => pw.Padding(
+                            padding: pw.EdgeInsets.symmetric(
+                              horizontal: 10.pdfWidth(_size),
+                              vertical: 5.pdfHeight(_size),
+                            ),
+                            child: rowWidget,
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+
+            // Total Calculation
+            pw.TableRow(
+              children: [
+                ...List.generate(3, (index) => pw.SizedBox()),
+                pw.Text(
+                  'Total Income : ',
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "\$${incomeList.fold<num>(0, (p, e) => p + (e.amount ?? 0)).addCommaSeparator}",
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+              ]
+                  .map(
+                    (widget) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 10.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
+                      ),
+                      child: widget,
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
         );
       },
     );
