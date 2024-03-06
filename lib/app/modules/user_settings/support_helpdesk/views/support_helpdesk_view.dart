@@ -1,159 +1,153 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../widgets/constants.dart';
 import '../controllers/support_helpdesk_controller.dart';
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../widgets/common_widgets.dart';
+import '../../../../data/app_info/faq_list_model.dart' as faq;
 
-class SupportHelpdeskView extends GetView<SupportHelpdeskController> {
-  const SupportHelpdeskView({Key? key}) : super(key: key);
+class SupportHelpdeskView extends StatelessWidget {
+  const SupportHelpdeskView({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Support & Helpdesk'),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Image.asset(
-              'assets/images/acnoo_assets/whatsapp_icon.png',
-              height: 32.h,
-              width: 32.h,
+    return GetBuilder<SupportHelpdeskController>(
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
+
+          return Scaffold(
+            appBar: AppBar(
+              title: const Text('Support & Helpdesk'),
             ),
-          )
-        ],
-      ),
-      body: AcnooScaffoldContainer(
-        topBar: DecoratedBox(
-          decoration: BoxDecoration(color: AcnooAppColors.kbg),
-          child: TabBar(
-            controller: controller.tabController,
-            labelColor: AcnooAppColors.kPrimary,
-            unselectedLabelColor: AcnooAppColors.k03,
-            tabs: [
-              Tab(text: 'FAQs'),
-              Tab(text: 'Tutorials'),
-            ],
-          ),
-        ),
-        child: TabBarView(
-          controller: controller.tabController,
-          children: [
-            FAQTab(),
-            TutorialsTab(),
-          ],
-        ),
+            body: DefaultTabController(
+              length: 2,
+              child: AcnooScaffoldContainer(
+                topBar: TabBar(
+                  tabs: [
+                    "FAQs",
+                    "Tutorials",
+                  ].map((_tab) => Tab(child: Text(_tab))).toList(),
+                  labelColor: AcnooAppColors.kPrimary,
+                  indicator: BoxDecoration(
+                    color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                    border: Border(
+                      bottom: BorderSide(
+                        color: AcnooAppColors.kPrimary,
+                        width: 1.2,
+                      ),
+                    ),
+                  ),
+                  unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                ),
+                child: TabBarView(
+                  children: [
+                    __FAQListTab(faqList: controller.faqList),
+                    __TutorialsTab(),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
 }
 
-class FAQTab extends GetView<SupportHelpdeskController> {
-  const FAQTab({super.key});
+class __FAQListTab extends StatelessWidget {
+  const __FAQListTab({super.key, required this.faqList});
+  final List<faq.Faq> faqList;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'FAQ',
-          style: AcnooTextStyle.kSubtitleText.copyWith(
-            fontSize: 18.spMax,
-            fontWeight: FontWeight.w600,
-          ),
-        ).marginOnly(top: 20.h, left: 24.w, right: 24.w, bottom: 0.h),
-        Expanded(
-          child: ListView.builder(
-            padding: REdgeInsets.symmetric(horizontal: 20),
-            itemCount: controller.faqs.length,
-            itemBuilder: (context, index) => Padding(
-              padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
-              child: Container(
-                padding: REdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AcnooAppColors.kLine),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: ExpansionWidget(
-                  titleBuilder: (animationValue, easeInValue, isExpanded,
-                          toggleFunction) =>
-                      InkWell(
-                    onTap: () => toggleFunction(animated: true),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            controller.faqs.keys.toList()[index],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'FAQ',
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+              ).marginOnly(bottom: 16.fHeight(_size)),
+
+              // FAQ List
+              ...faqList
+                  .map(
+                    (faqs) => Padding(
+                      padding: EdgeInsets.only(bottom: 16.fHeight(_size)),
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: AcnooAppColors.kLine),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: ExpansionWidget(
+                          titleBuilder: (animationValue, easeInValue,
+                                  isExpanded, toggleFunction) =>
+                              InkWell(
+                            onTap: () => toggleFunction(animated: true),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    faqs.question ?? '',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                Icon(
+                                  isExpanded
+                                      ? UniconsLine.angle_up
+                                      : UniconsLine.angle_down,
+                                ),
+                              ],
+                            ),
+                          ),
+                          content: Text(
+                            faqs.answer ?? '',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              color: AcnooAppColors.kParagraphColor,
                             ),
                           ),
                         ),
-                        Icon(isExpanded
-                            ? UniconsLine.angle_up
-                            : UniconsLine.angle_down),
-                      ],
+                      ),
                     ),
-                  ),
-                  content: Text(
-                    controller.faqs.values.toList()[index],
-                    style: AcnooTextStyle.kSubtitleText.copyWith(
-                      fontSize: 13.spMax,
-                      color: AcnooAppColors.kParagraphColor,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+                  )
+                  .toList()
+            ],
           ),
-        ),
-      ],
+        );
+      },
     );
   }
 }
 
-class TutorialsTab extends StatelessWidget {
-  const TutorialsTab({super.key});
+class __TutorialsTab extends StatelessWidget {
+  const __TutorialsTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: REdgeInsets.symmetric(horizontal: 20),
-      itemCount: 10,
-      itemBuilder: (context, index) => Padding(
-        padding: REdgeInsets.only(top: index == 0 ? 16 : 0, bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'How to use Add Sales',
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 16.spMax,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            RSizedBox.vertical(16),
-            Container(
-              height: 180.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                image: DecorationImage(
-                  image: AssetImage(
-                    'assets/images/acnoo_assets/demo_tuts.png',
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+
+        return SingleChildScrollView();
+      },
     );
   }
 }

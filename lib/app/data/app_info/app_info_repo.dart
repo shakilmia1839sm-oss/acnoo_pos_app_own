@@ -5,6 +5,8 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../services/api_services/api_const.dart';
 import '../../../services/storage_service/local_storage_service.dart';
 
+import 'faq_list_model.dart' as faqModel;
+
 class AppInfoRepository {
   //----------------Singleton Instance----------------//
   AppInfoRepository._();
@@ -69,6 +71,21 @@ class AppInfoRepository {
       }
     } on dio.DioException catch (e) {
       return e.response?.statusMessage;
+    }
+  }
+
+  Future<faqModel.FaqListModel?> getFAQs() async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        '/faq',
+        options: dio.Options(headers: _getHeaders()),
+      );
+
+      final _model = faqModel.FaqListModel.fromJson(_response.data);
+
+      return _model;
+    } on dio.DioException catch (e) {
+      return null;
     }
   }
 }

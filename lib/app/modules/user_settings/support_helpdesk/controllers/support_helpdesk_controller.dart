@@ -1,22 +1,19 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SupportHelpdeskController extends GetxController
-    with GetSingleTickerProviderStateMixin {
-  late TabController tabController;
+import '../../../../data/app_info/app_info_repo.dart';
+import '../../../../data/app_info/faq_list_model.dart' as faq;
 
-  Map<String, String> faqs = {
-    "What is a POS system?":
-        'Egestas placerat et nec sed. Amet at tellus nisl risus. Sit purus enim feugiat suspendisse morbi duis. Amet vitae ultrices eget nec.',
-    "Is a POS system secure?": '',
-    "How does a POS system help my business?": '',
-    "Can I track inventory with a POS system?": '',
-    "What happens if the internet goes down?": '',
-  };
+class SupportHelpdeskController extends GetxController {
+  final _appInfoRepo = AppInfoRepository.getInstance();
+
+  List<faq.Faq> faqList = [];
 
   @override
-  void onInit() {
+  void onInit() async {
+    await _appInfoRepo.getFAQs().then((value) {
+      faqList = value?.data?.faq ?? [];
+      update();
+    });
     super.onInit();
-    tabController = TabController(length: 2, vsync: this);
   }
 }
