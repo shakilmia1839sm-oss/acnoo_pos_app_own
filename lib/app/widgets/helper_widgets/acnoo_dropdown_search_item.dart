@@ -150,4 +150,87 @@ class AcnooDropdownSearchItem<T> {
       ),
     );
   }
+
+  static SearchFieldListItem<T> productItems<T>({
+    required String searchKey,
+    required Text productName,
+    String? color,
+    String? size,
+    String? weight,
+    String? capacity,
+    String? productType,
+    Text? stockQuantity,
+    String? purchasePrice,
+    String? salePrice,
+    T? item,
+  }) {
+    return SearchFieldListItem<T>(
+      searchKey,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [productName, stockQuantity ?? SizedBox.shrink()],
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: Wrap(
+                    children: [
+                      ...{
+                        'Color': color,
+                        'Size': size,
+                        'Weight': weight,
+                        'Capacity': capacity,
+                        'Type': productType,
+                        'Purchase': "\$$purchasePrice",
+                        'Sale': "\$$salePrice",
+                      }.entries.map(
+                            (v) => SizedBox(
+                              width: (_size.width / 3) - (_size.width * 0.024),
+                              child: Text.rich(
+                                TextSpan(
+                                  text: '${v.key} : ',
+                                  children: [
+                                    TextSpan(
+                                      text: v.value ?? 'N/A',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            fontSize: 13,
+                                            color: AcnooAppColors.k02,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                maxLines: 1,
+                                textAlign: TextAlign.start,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      fontSize: 13,
+                                      color: AcnooAppColors.kParagraphColor,
+                                    ),
+                              ),
+                            ),
+                          ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          );
+        },
+      ),
+      item: item,
+    );
+  }
 }

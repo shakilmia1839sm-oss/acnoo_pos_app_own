@@ -4,8 +4,8 @@ import 'package:get/get.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
-import '../../../../../data/products/products/products_model.dart'
-    as productsModel;
+import '../../../../../data/products/products/product_search_list_model.dart'
+    as pslm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
@@ -30,8 +30,8 @@ class AddItemsController extends GetxController {
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
         bool? _isPercent = editItem?.isPercentDiscount;
-        var _baseProduct = productsRepo.productList.singleWhere(
-          (element) => element.id == int.tryParse(editItem?.productId ?? ''),
+        var _baseProduct = productList.firstWhereOrNull(
+          (element) => element?.id == int.tryParse(editItem?.productId ?? ''),
         );
         selectedProduct(_handleConvertingItem(_baseProduct));
 
@@ -75,7 +75,7 @@ class AddItemsController extends GetxController {
   //--------Form Field Props---------//
 
   //--------Get Product List---------//
-  RxList<productsModel.Product> productList = RxList<productsModel.Product>([]);
+  RxList<pslm.Product?> productList = RxList<pslm.Product?>([]);
   //--------Get Product List---------//
 
   //--------Selected Options---------//
@@ -87,21 +87,24 @@ class AddItemsController extends GetxController {
   //--------Selected Options---------//
 
   //--------Handle Product Selection---------//
-  TransactionableProduct _handleConvertingItem(productsModel.Product product) =>
-      TransactionableProduct(
-        productId: product.id.toString(),
-        productName: product.name ?? '',
-        quantity: product.quantity ?? 0,
-        freeQuantity: product.freeQuantity ?? 0,
-        purchasePrice: product.purchasePrice ?? 0,
-        salePrice: product.salePrice ?? 0,
-        wholesalePrice: product.wholesalePrice ?? 0,
-        dealerPrice: product.dealerPrice ?? 0,
-        unit: product.unit,
-        serialNo: product.serialNo ?? [],
-      );
+  TransactionableProduct? _handleConvertingItem(pslm.Product? product) {
+    if (product == null) return null;
 
-  void handleItemChanging(productsModel.Product? product) {
+    return TransactionableProduct(
+      productId: product.id.toString(),
+      productName: product.name ?? '',
+      quantity: product.quantity ?? 0,
+      freeQuantity: product.freeQuantity ?? 0,
+      purchasePrice: product.purchasePrice ?? 0,
+      salePrice: product.salePrice ?? 0,
+      wholesalePrice: product.wholesalePrice ?? 0,
+      dealerPrice: product.dealerPrice ?? 0,
+      // unit: product.unit,
+      serialNo: product.serialNo ?? [],
+    );
+  }
+
+  void handleItemChanging(pslm.Product? product) {
     if (product == null) return;
     availableSerial.clear();
     selectedSerial.clear();
@@ -252,24 +255,24 @@ class AddItemsController extends GetxController {
   //--------Handle Product Selection---------//
 
   //--------Handle Product Search---------//
-  List<productsModel.Product> handleSearch({required String query}) {
-    String _trimmedQuery = query.trim().toLowerCase();
+  late Worker _worker;
+  Rx<String?> searchKey = Rx<String?>(null);
+  Future<void> handleSearch({String? query}) async {
+    try {
+      var _data = await productsRepo.searchProductList(
+        searchQuery: query,
+        perPage: 50,
+      );
 
-    var _foundList = productsRepo.productList.where((element) {
-      var _foundProduct = (element.name
-                  ?.trim()
-                  .toLowerCase()
-                  .contains(_trimmedQuery) ??
-              false) ||
-          (element.skuCode?.trim().toLowerCase().contains(_trimmedQuery) ??
-              false) ||
-          (element.pModel?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
-              false);
-
-      return _foundProduct;
-    }).toList();
-
-    return _foundList;
+      if (_data == null) {
+        productList([]);
+        return;
+      }
+      productList(_data);
+    } catch (error) {
+      print('Error fetching customer list: $error');
+      productList([]);
+    }
   }
   //--------Handle Product Search---------//
 
@@ -325,11 +328,30 @@ class AddItemsController extends GetxController {
       drawerSettings.addAll(_temp);
     });
 
+    await productsRepo.searchProductList();
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    productList(productsRepo.productList);
-    await checkIfEditMode(isEditMode).then((value) => update());
+    // productList(await productsRepo.searchProductList());
+
+    await handleSearch().then(
+      (value) async =>
+          await checkIfEditMode(isEditMode).then((value) => update()),
+    );
+    _worker = debounce(
+      searchKey,
+      (callback) {
+        print(callback);
+        return handleSearch(query: callback);
+      },
+      time: const Duration(milliseconds: 350),
+    );
 
     super.onInit();
+  }
+
+  @override
+  void onClose() {
+    _worker.dispose();
+    super.onClose();
   }
 }

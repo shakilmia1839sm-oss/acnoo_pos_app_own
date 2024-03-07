@@ -10,6 +10,7 @@ import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'products_model.dart';
+import 'product_search_list_model.dart' as pslm;
 
 class _ProductRepository {
   final GetStorage _box = GetStorage();
@@ -52,21 +53,35 @@ class _ProductRepository {
     return loadingComplete;
   }
 
-  Future<Map<String, dynamic>?> searchProductList({
+  Future<List<pslm.Product>?> searchProductList({
     String? searchQuery,
     String? nextPage,
     int perPage = 5,
+    int? warehouseId,
   }) async {
-    bool _loading = true;
-
-    var _data = await _fetchProducts(
-      searchQuery: searchQuery,
-      nextPage: nextPage,
-      perPage: perPage.toString(),
-    );
-    _loading = false;
-
-    return {"loading": _loading, "data": _data};
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.productListSearch,
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ${_getJWT()}',
+          },
+        ),
+        queryParameters: {
+          "per_page": perPage,
+          "warehouse_id": warehouseId,
+          "search": searchQuery,
+        },
+      );
+      if (_response.statusCode == 200) {
+        final _model = pslm.ProductSearchListModel.fromJson(_response.data);
+        return _model.data?.products;
+      }
+    } on dio.DioException catch (e) {
+      print(e.error.toString());
+      return null;
+    }
   }
 
   ProductsModel? productsModel;
