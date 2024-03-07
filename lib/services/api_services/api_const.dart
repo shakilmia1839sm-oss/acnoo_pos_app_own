@@ -67,4 +67,7 @@ class AcnooAppApi {
   final String incomeExpenseCategoryList = "/income-expense-category";
   final String incomeList = "/income";
   final String expenseList = "/expense";
+
+  // Plans & Subscription
+  final String planHistory = "/plan-history";
 }

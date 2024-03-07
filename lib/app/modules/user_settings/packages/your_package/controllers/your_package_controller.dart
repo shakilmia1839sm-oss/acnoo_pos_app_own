@@ -1,23 +1,21 @@
 import 'package:get/get.dart';
 
-class YourPackageController extends GetxController {
-  //TODO: Implement YourPackageController
+import '../../../../../data/user_info/subscriptions/subscription_repo.dart';
+import '../../../../../data/user_info/subscriptions/plan_history_model.dart'
+    as plan;
 
-  final count = 0.obs;
+class YourPackageController extends GetxController {
+  final _subscriptionRepo = SubscriptionRepository.getInstance();
+  plan.Data? planDetails;
+  bool isLoading = true;
+
   @override
-  void onInit() {
+  void onInit() async {
+    await _subscriptionRepo
+        .getPlanHistory()
+        .then((value) => planDetails = value?.data)
+        .then((value) => isLoading = false)
+        .then((value) => update());
     super.onInit();
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
