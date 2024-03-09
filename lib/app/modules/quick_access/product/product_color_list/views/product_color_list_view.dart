@@ -11,7 +11,7 @@ import '../../../../../widgets/empty_view.dart';
 import '../controllers/product_color_list_controller.dart';
 
 class ProductColorListView extends StatelessWidget {
-  const ProductColorListView({Key? key}) : super(key: key);
+  const ProductColorListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ProductColorListController>(
@@ -36,10 +36,7 @@ class ProductColorListView extends StatelessWidget {
                   onTap: () async => await Get.toNamed(
                     '/add-new-product-color',
                     arguments: {'isEditMode': false},
-                  )!
-                      .then(
-                    (value) => controller.update(),
-                  ),
+                  )?.then((value) => controller.update()),
                   child: Container(
                     height: 50.h,
                     width: 50.h,
@@ -62,13 +59,13 @@ class ProductColorListView extends StatelessWidget {
           child: Obx(
             () => controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
-                : controller.productColorRepo.productColor.value.isEmpty
+                : controller.productColorRepo.productColor.isEmpty
                     ? AcnooEmptyScreen(
                         yourMsg: 'No Brand Added Yet',
                       )
                     : ListView.builder(
-                        itemCount: controller
-                            .productColorRepo.productColor.value.length,
+                        itemCount:
+                            controller.productColorRepo.productColor.length,
                         itemBuilder: (context, index) => Container(
                           padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
                           decoration: BoxDecoration(
@@ -96,7 +93,7 @@ class ProductColorListView extends StatelessWidget {
                                       arguments: {
                                         'isEditMode': true,
                                         'editValue': controller.productColorRepo
-                                            .productColor.value[index],
+                                            .productColor[index],
                                       },
                                     )!
                                         .then(
