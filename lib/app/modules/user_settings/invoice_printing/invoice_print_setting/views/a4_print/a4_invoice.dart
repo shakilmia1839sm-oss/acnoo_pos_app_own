@@ -27,7 +27,7 @@ class AcnooA4PrintPreview extends StatelessWidget {
                         false)
                     ? NetworkImage(
                         controller.apiConf.imageBaseUrl +
-                            controller.userInfo!.image!,
+                            controller.userInfo!.business!.image!,
                       )
                     : null,
                 companyName: controller.userInfo?.business?.name,
