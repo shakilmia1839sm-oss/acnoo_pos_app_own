@@ -645,7 +645,7 @@ class AddItemsView extends StatelessWidget {
                         controller.selectedWarehouse = value;
                         controller.update();
                       },
-                    ),
+                    ).marginOnly(bottom: 16),
                     //Description
                     Visibility(
                       visible: controller
