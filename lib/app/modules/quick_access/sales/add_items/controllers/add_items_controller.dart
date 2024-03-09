@@ -327,18 +327,17 @@ class AddItemsController extends GetxController {
 
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
     isEditMode = Get.arguments['isEditMode'] ?? false;
+    _worker = debounce(
+      searchKey,
+      (callback) async {
+        return await handleSearch(query: callback);
+      },
+      time: const Duration(milliseconds: 350),
+    );
     await warehouseRepo.getWarehouseList();
     // productList(await productsRepo.searchProductList());
     await checkIfEditMode(isEditMode).then((value) => update());
     await handleSearch();
-    _worker = debounce(
-      searchKey,
-      (callback) {
-        print(callback);
-        return handleSearch(query: callback);
-      },
-      time: const Duration(milliseconds: 350),
-    );
 
     super.onInit();
   }
