@@ -59,7 +59,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                     (controller.dueInvoice?.purchase?.party?.phone ??
                         controller.dueInvoice?.sale?.party?.phone),
                 invoiceNumber: controller.saleInvoice?.invoice ??
-                    controller.purchaseInvoice?.purchaseInvoice ??
+                    controller.purchaseInvoice?.invoice ??
                     controller.dueInvoice?.invoice,
                 invoiceDate: DateFormat('dd/MM/yyyy').format(
                   controller.purchaseInvoice?.purchaseDate ??
@@ -126,7 +126,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                         controller.purchaseInvoice?.discount ??
                         0,
                     invoiceVAT: controller.saleInvoice?.vatAmount ??
-                        controller.purchaseInvoice?.vatAmount ??
+                        controller.purchaseInvoice?.vat ??
                         0,
 
                     // TODO: Fix Service Charge For Purchase Later

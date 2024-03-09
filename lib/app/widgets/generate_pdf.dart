@@ -1471,7 +1471,7 @@ FutureOr<String> generatePurchaseDocument(
                                     alignment: pw.Alignment.centerRight,
                                     width: 150.0,
                                     child: pw.Text(
-                                      saleInvoice.vatAmount?.toString() ?? '0',
+                                      saleInvoice.vat?.toString() ?? '0',
                                       style: pw.Theme.of(context)
                                           .defaultTextStyle
                                           .copyWith(

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class PurchaseListModel {
   bool? success;
   Message? message;
@@ -10,11 +8,6 @@ class PurchaseListModel {
     this.message,
     this.data,
   });
-
-  factory PurchaseListModel.fromRawJson(String str) =>
-      PurchaseListModel.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory PurchaseListModel.fromJson(Map<String, dynamic> json) =>
       PurchaseListModel(
@@ -41,10 +34,6 @@ class Data {
     this.purchaseGrandInfo,
     this.purchaseFilterTotal,
   });
-
-  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         purchase: json["purchase"] == null
@@ -102,11 +91,6 @@ class Purchase {
     this.total,
   });
 
-  factory Purchase.fromRawJson(String str) =>
-      Purchase.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Purchase.fromJson(Map<String, dynamic> json) => Purchase(
         currentPage: json["current_page"],
         data: json["data"] == null
@@ -154,21 +138,20 @@ class PurchaseData {
   int? businessId;
   int? userId;
   int? partyId;
-  int? warehouseId;
+  String? prefix;
   String? invoice;
-  String? purchaseInvoice;
-  num? reward;
-  num? totalAmount;
-  num? discount;
-  num? discountPercent;
-  num? vatAmount;
-  num? vatPercent;
-  num? serviceCharge;
-  num? grandTotal;
+  int? reward;
+  int? totalAmount;
+  int? discount;
+  int? discountPercent;
+  double? vat;
+  double? vatPercent;
+  int? serviceCharge;
+  double? grandTotal;
   String? paidStatus;
-  num? paidAmount;
-  num? dueAmount;
-  num? payableDueAmount;
+  int? paidAmount;
+  double? dueAmount;
+  double? payableDueAmount;
   int? status;
   int? paymentTypeId;
   String? paymentAccountCard;
@@ -179,26 +162,24 @@ class PurchaseData {
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
-  int? laravelThroughKey;
   Party? party;
   List<PurchaseDetail>? purchaseDetails;
   PaymentType? paymentType;
   PaymentType? user;
-  PaymentType? warehouse;
+  dynamic warehouse;
 
   PurchaseData({
     this.id,
     this.businessId,
     this.userId,
     this.partyId,
-    this.warehouseId,
+    this.prefix,
     this.invoice,
-    this.purchaseInvoice,
     this.reward,
     this.totalAmount,
     this.discount,
     this.discountPercent,
-    this.vatAmount,
+    this.vat,
     this.vatPercent,
     this.serviceCharge,
     this.grandTotal,
@@ -216,7 +197,6 @@ class PurchaseData {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
-    this.laravelThroughKey,
     this.party,
     this.purchaseDetails,
     this.paymentType,
@@ -224,31 +204,25 @@ class PurchaseData {
     this.warehouse,
   });
 
-  factory PurchaseData.fromRawJson(String str) =>
-      PurchaseData.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PurchaseData.fromJson(Map<String, dynamic> json) => PurchaseData(
         id: json["id"],
         businessId: json["business_id"],
         userId: json["user_id"],
         partyId: json["party_id"],
-        warehouseId: json["warehouse_id"],
+        prefix: json["prefix"],
         invoice: json["invoice"],
-        purchaseInvoice: json["purchase_invoice"],
         reward: json["reward"],
         totalAmount: json["total_amount"],
         discount: json["discount"],
         discountPercent: json["discount_percent"],
-        vatAmount: json["vat"],
-        vatPercent: json["vat_percent"],
+        vat: json["vat"]?.toDouble(),
+        vatPercent: json["vat_percent"]?.toDouble(),
         serviceCharge: json["service_charge"],
-        grandTotal: json["grand_total"],
+        grandTotal: json["grand_total"]?.toDouble(),
         paidStatus: json["paid_status"],
         paidAmount: json["paid_amount"],
-        dueAmount: json["due_amount"],
-        payableDueAmount: json["payable_due_amount"],
+        dueAmount: json["due_amount"]?.toDouble(),
+        payableDueAmount: json["payable_due_amount"]?.toDouble(),
         status: json["status"],
         paymentTypeId: json["payment_type_id"],
         paymentAccountCard: json["payment_account_card"],
@@ -265,8 +239,9 @@ class PurchaseData {
         updatedAt: json["updated_at"] == null
             ? null
             : DateTime.parse(json["updated_at"]),
-        deletedAt: json["deleted_at"],
-        laravelThroughKey: json["laravel_through_key"],
+        deletedAt: json["deleted_at"] == null
+            ? null
+            : DateTime.parse(json["deleted_at"]),
         party: json["party"] == null ? null : Party.fromJson(json["party"]),
         purchaseDetails: json["purchase_details"] == null
             ? []
@@ -276,9 +251,7 @@ class PurchaseData {
             ? null
             : PaymentType.fromJson(json["payment_type"]),
         user: json["user"] == null ? null : PaymentType.fromJson(json["user"]),
-        warehouse: json["warehouse"] == null
-            ? null
-            : PaymentType.fromJson(json["warehouse"]),
+        warehouse: json["warehouse"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -286,14 +259,13 @@ class PurchaseData {
         "business_id": businessId,
         "user_id": userId,
         "party_id": partyId,
-        "warehouse_id": warehouseId,
+        "prefix": prefix,
         "invoice": invoice,
-        "purchase_invoice": purchaseInvoice,
         "reward": reward,
         "total_amount": totalAmount,
         "discount": discount,
         "discount_percent": discountPercent,
-        "vat": vatAmount,
+        "vat": vat,
         "vat_percent": vatPercent,
         "service_charge": serviceCharge,
         "grand_total": grandTotal,
@@ -310,147 +282,60 @@ class PurchaseData {
         "image": image,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "deleted_at": deletedAt,
-        "laravel_through_key": laravelThroughKey,
+        "deleted_at": deletedAt?.toIso8601String(),
         "party": party?.toJson(),
         "purchase_details": purchaseDetails == null
             ? []
             : List<dynamic>.from(purchaseDetails!.map((x) => x.toJson())),
         "payment_type": paymentType?.toJson(),
         "user": user?.toJson(),
-        "warehouse": warehouse?.toJson(),
-      };
-}
-
-class PaymentType {
-  int? id;
-  String? name;
-
-  PaymentType({
-    this.id,
-    this.name,
-  });
-
-  factory PaymentType.fromRawJson(String str) =>
-      PaymentType.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory PaymentType.fromJson(Map<String, dynamic> json) => PaymentType(
-        id: json["id"],
-        name: json["name"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "name": name,
+        "warehouse": warehouse,
       };
 }
 
 class Party {
   int? id;
-  int? businessId;
   String? name;
-  String? email;
   String? phone;
-  String? partyType;
+  String? email;
   String? address;
-  num? balance;
-  num? creditLimit;
+  int? balance;
+  int? creditLimit;
   BalanceInfo? balanceInfo;
-  DateTime? date;
-  String? image;
-  String? nidPassportImage;
-  List<Reference>? reference;
-  int? status;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  num? totalAmount;
-  num? totalPaid;
-  num? totalDue;
 
   Party({
     this.id,
-    this.businessId,
     this.name,
-    this.email,
     this.phone,
-    this.partyType,
+    this.email,
     this.address,
     this.balance,
     this.creditLimit,
     this.balanceInfo,
-    this.date,
-    this.image,
-    this.nidPassportImage,
-    this.reference,
-    this.status,
-    this.createdAt,
-    this.updatedAt,
-    this.totalAmount,
-    this.totalPaid,
-    this.totalDue,
   });
-
-  factory Party.fromRawJson(String str) => Party.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
-        businessId: json["business_id"],
         name: json["name"],
-        email: json["email"],
         phone: json["phone"],
-        partyType: json["party_type"],
+        email: json["email"],
         address: json["address"],
         balance: json["balance"],
         creditLimit: json["credit_limit"],
         balanceInfo: json["balance_info"] == null
             ? null
             : BalanceInfo.fromJson(json["balance_info"]),
-        date: json["date"] == null ? null : DateTime.parse(json["date"]),
-        image: json["image"],
-        nidPassportImage: json["nid_passport_image"],
-        reference: json["reference"] == null
-            ? []
-            : List<Reference>.from(
-                json["reference"]!.map((x) => Reference.fromJson(x))),
-        status: json["status"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        updatedAt: json["updated_at"] == null
-            ? null
-            : DateTime.parse(json["updated_at"]),
-        totalAmount: json["total-amount"],
-        totalPaid: json["total-paid"],
-        totalDue: json["total-due"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "business_id": businessId,
         "name": name,
-        "email": email,
         "phone": phone,
-        "party_type": partyType,
+        "email": email,
         "address": address,
         "balance": balance,
         "credit_limit": creditLimit,
         "balance_info": balanceInfo?.toJson(),
-        "date": date?.toIso8601String(),
-        "image": image,
-        "nid_passport_image": nidPassportImage,
-        "reference": reference == null
-            ? []
-            : List<dynamic>.from(reference!.map((x) => x.toJson())),
-        "status": status,
-        "created_at": createdAt?.toIso8601String(),
-        "updated_at": updatedAt?.toIso8601String(),
-        "total-amount": totalAmount,
-        "total-paid": totalPaid,
-        "total-due": totalDue,
       };
 }
 
@@ -463,11 +348,6 @@ class BalanceInfo {
     this.openingBalanceType,
   });
 
-  factory BalanceInfo.fromRawJson(String str) =>
-      BalanceInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
         openingBalance: json["opening_balance"],
         openingBalanceType: json["opening_balance_type"],
@@ -479,40 +359,23 @@ class BalanceInfo {
       };
 }
 
-class Reference {
+class PaymentType {
+  int? id;
   String? name;
-  String? phone;
-  String? email;
-  String? address;
-  String? nidPassImage;
 
-  Reference({
+  PaymentType({
+    this.id,
     this.name,
-    this.phone,
-    this.email,
-    this.address,
-    this.nidPassImage,
   });
 
-  factory Reference.fromRawJson(String str) =>
-      Reference.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory Reference.fromJson(Map<String, dynamic> json) => Reference(
+  factory PaymentType.fromJson(Map<String, dynamic> json) => PaymentType(
+        id: json["id"],
         name: json["name"],
-        phone: json["phone"],
-        email: json["email"],
-        address: json["address"],
-        nidPassImage: json["nid_pass_image"],
       );
 
   Map<String, dynamic> toJson() => {
+        "id": id,
         "name": name,
-        "phone": phone,
-        "email": email,
-        "address": address,
-        "nid_pass_image": nidPassImage,
       };
 }
 
@@ -520,17 +383,16 @@ class PurchaseDetail {
   int? id;
   int? purchaseId;
   int? productId;
+  int? warehouseId;
   List<String>? serialNo;
   int? quantity;
   int? freeQuantity;
-  num? discount;
-  num? purchasePrice;
-  num? totalPrice;
-  num? salePrice;
-  num? wholesalePrice;
-  num? dealerPrice;
+  int? purchasePrice;
+  int? totalPrice;
+  int? salePrice;
+  int? wholesalePrice;
+  int? dealerPrice;
   List<dynamic>? variation;
-  String? warranty;
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
@@ -540,37 +402,31 @@ class PurchaseDetail {
     this.id,
     this.purchaseId,
     this.productId,
+    this.warehouseId,
     this.serialNo,
     this.quantity,
     this.freeQuantity,
-    this.discount,
     this.purchasePrice,
     this.totalPrice,
     this.salePrice,
     this.wholesalePrice,
     this.dealerPrice,
     this.variation,
-    this.warranty,
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
     this.product,
   });
 
-  factory PurchaseDetail.fromRawJson(String str) =>
-      PurchaseDetail.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PurchaseDetail.fromJson(Map<String, dynamic> json) => PurchaseDetail(
         id: json["id"],
         purchaseId: json["purchase_id"],
         productId: json["product_id"],
+        warehouseId: json["warehouse_id"],
         serialNo: json["serial_no"] == null
             ? []
             : List<String>.from(json["serial_no"]!.map((x) => x)),
         quantity: json["quantity"],
-        discount: json["discount"],
         freeQuantity: json["free_quantity"],
         purchasePrice: json["purchase_price"],
         totalPrice: json["total_price"],
@@ -580,7 +436,6 @@ class PurchaseDetail {
         variation: json["variation"] == null
             ? []
             : List<dynamic>.from(json["variation"]!.map((x) => x)),
-        warranty: json["warranty"],
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),
@@ -598,6 +453,7 @@ class PurchaseDetail {
         "id": id,
         "purchase_id": purchaseId,
         "product_id": productId,
+        "warehouse_id": warehouseId,
         "serial_no":
             serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
         "quantity": quantity,
@@ -624,25 +480,24 @@ class Product {
   int? brandId;
   int? pModelId;
   int? unitId;
-  int? warehouseId;
   String? name;
   String? productType;
   int? quantity;
   int? freeQuantity;
   int? lowQuantity;
-  num? purchasePrice;
-  num? unitPrice;
-  num? salePrice;
-  num? wholesalePrice;
-  num? dealerPrice;
+  int? purchasePrice;
+  int? unitPrice;
+  int? salePrice;
+  int? wholesalePrice;
+  int? dealerPrice;
   String? discountType;
-  num? discount;
-  num? discountPercent;
-  num? vat;
+  int? discount;
+  int? discountPercent;
+  int? vat;
   List<String>? serialNo;
   String? skuCode;
   int? warrantyId;
-  List<String>? image;
+  String? image;
   String? manufacturer;
   int? status;
   DateTime? manufacturerDate;
@@ -659,7 +514,6 @@ class Product {
     this.brandId,
     this.pModelId,
     this.unitId,
-    this.warehouseId,
     this.name,
     this.productType,
     this.quantity,
@@ -688,10 +542,6 @@ class Product {
     this.deletedAt,
   });
 
-  factory Product.fromRawJson(String str) => Product.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         id: json["id"],
         businessId: json["business_id"],
@@ -699,7 +549,6 @@ class Product {
         brandId: json["brand_id"],
         pModelId: json["p_model_id"],
         unitId: json["unit_id"],
-        warehouseId: json["warehouse_id"],
         name: json["name"],
         productType: json["product_type"],
         quantity: json["quantity"],
@@ -719,9 +568,7 @@ class Product {
             : List<String>.from(json["serial_no"]!.map((x) => x)),
         skuCode: json["sku_code"],
         warrantyId: json["warranty_id"],
-        image: json["image"] == null
-            ? []
-            : List<String>.from(json["image"]!.map((x) => x)),
+        image: json["image"],
         manufacturer: json["manufacturer"],
         status: json["status"],
         manufacturerDate: json["manufacturer_date"] == null
@@ -749,7 +596,6 @@ class Product {
         "brand_id": brandId,
         "p_model_id": pModelId,
         "unit_id": unitId,
-        "warehouse_id": warehouseId,
         "name": name,
         "product_type": productType,
         "quantity": quantity,
@@ -768,13 +614,11 @@ class Product {
             serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
         "sku_code": skuCode,
         "warranty_id": warrantyId,
-        "image": image == null ? [] : List<dynamic>.from(image!.map((x) => x)),
+        "image": image,
         "manufacturer": manufacturer,
         "status": status,
-        "manufacturer_date":
-            "${manufacturerDate!.year.toString().padLeft(4, '0')}-${manufacturerDate!.month.toString().padLeft(2, '0')}-${manufacturerDate!.day.toString().padLeft(2, '0')}",
-        "expire_date":
-            "${expireDate!.year.toString().padLeft(4, '0')}-${expireDate!.month.toString().padLeft(2, '0')}-${expireDate!.day.toString().padLeft(2, '0')}",
+        "manufacturer_date": manufacturerDate?.toIso8601String(),
+        "expire_date": expireDate?.toIso8601String(),
         "description": description,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
@@ -793,10 +637,6 @@ class Link {
     this.active,
   });
 
-  factory Link.fromRawJson(String str) => Link.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Link.fromJson(Map<String, dynamic> json) => Link(
         url: json["url"],
         label: json["label"],
@@ -811,9 +651,9 @@ class Link {
 }
 
 class PurchaseFilterTotal {
-  num? purchaseTotal;
-  num? purchasePaid;
-  num? purchaseDue;
+  double? purchaseTotal;
+  int? purchasePaid;
+  double? purchaseDue;
 
   PurchaseFilterTotal({
     this.purchaseTotal,
@@ -821,16 +661,11 @@ class PurchaseFilterTotal {
     this.purchaseDue,
   });
 
-  factory PurchaseFilterTotal.fromRawJson(String str) =>
-      PurchaseFilterTotal.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PurchaseFilterTotal.fromJson(Map<String, dynamic> json) =>
       PurchaseFilterTotal(
-        purchaseTotal: json["purchase_total"],
+        purchaseTotal: json["purchase_total"]?.toDouble(),
         purchasePaid: json["purchase_paid"],
-        purchaseDue: json["purchase_due"],
+        purchaseDue: json["purchase_due"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -841,9 +676,9 @@ class PurchaseFilterTotal {
 }
 
 class PurchaseGrandInfo {
-  num? purchaseTotalAmount;
-  num? purchasePaidAmount;
-  num? purchaseDueAmount;
+  double? purchaseTotalAmount;
+  int? purchasePaidAmount;
+  double? purchaseDueAmount;
 
   PurchaseGrandInfo({
     this.purchaseTotalAmount,
@@ -851,16 +686,11 @@ class PurchaseGrandInfo {
     this.purchaseDueAmount,
   });
 
-  factory PurchaseGrandInfo.fromRawJson(String str) =>
-      PurchaseGrandInfo.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory PurchaseGrandInfo.fromJson(Map<String, dynamic> json) =>
       PurchaseGrandInfo(
-        purchaseTotalAmount: json["purchase_total_amount"],
+        purchaseTotalAmount: json["purchase_total_amount"]?.toDouble(),
         purchasePaidAmount: json["purchase_paid_amount"],
-        purchaseDueAmount: json["purchase_due_amount"],
+        purchaseDueAmount: json["purchase_due_amount"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -878,10 +708,6 @@ class Message {
     this.message,
     this.alertType,
   });
-
-  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],

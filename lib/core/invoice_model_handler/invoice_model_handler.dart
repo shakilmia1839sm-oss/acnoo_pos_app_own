@@ -30,7 +30,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       customerName: saleData?.party?.name ?? purchaseData?.party?.name,
       customerMobile: saleData?.party?.phone ?? purchaseData?.party?.name,
       customerAddress: saleData?.party?.address ?? purchaseData?.party?.address,
-      invoiceNo: saleData?.invoice ?? purchaseData?.purchaseInvoice,
+      invoiceNo: saleData?.invoice ?? purchaseData?.invoice,
       date: saleData?.saleDate ?? purchaseData?.purchaseDate,
       billType: saleData?.paymentTypeId ?? purchaseData?.paymentTypeId,
       soldBy: userInfo.name,
@@ -54,16 +54,16 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                     quantity: item.quantity,
                     unitPrice: item.purchasePrice,
                     subtotalAmount: item.totalPrice,
-                    discount: item.discount,
+                    // discount: item.discount,
                     serialNo: item.serialNo,
-                    warranty: item.warranty,
+                    // warranty: item.warranty,
                   ))
               .toList(),
       invoiceSubtotal: saleData?.totalAmount ?? purchaseData?.totalAmount,
       invoiceDiscount: saleData?.discount ?? purchaseData?.discount,
       invoiceDiscountPercentage:
           saleData?.discountPercent ?? purchaseData?.discountPercent,
-      invoiceVat: saleData?.vatAmount ?? purchaseData?.vatAmount,
+      invoiceVat: saleData?.vatAmount ?? purchaseData?.vat,
       invoiceVatPercentage: saleData?.vatPercent ?? purchaseData?.vatPercent,
       invoiceServiceCharge:
           saleData?.serviceCharge ?? purchaseData?.serviceCharge,

@@ -64,9 +64,14 @@ class AcnooA4PrintPreview extends StatelessWidget {
                       controller.saleInvoice?.dueInstallmentDate ??
                       DateTime.now(),
                 ),
-                invoiceNumber: controller.saleInvoice?.invoice ??
-                    controller.purchaseInvoice?.purchaseInvoice ??
-                    controller.dueInvoice?.invoice,
+                // invoiceNumber: controller.saleInvoice?.invoice ??
+                //     (controller.purchaseInvoice?.prefix +
+                //         controller.purchaseInvoice?.invoice) ??
+                //     controller.dueInvoice?.invoice,
+                invoiceNumber: _generateInvoice(
+                  controller.purchaseInvoice?.prefix,
+                  controller.purchaseInvoice?.prefix,
+                ),
                 invoiceDate: DateFormat('dd/MM/yyyy').format(
                   controller.purchaseInvoice?.purchaseDate ??
                       controller.saleInvoice?.saleDate ??
@@ -110,6 +115,13 @@ class AcnooA4PrintPreview extends StatelessWidget {
         );
       },
     );
+  }
+
+  String? _generateInvoice(String? prefix, String? invoice) {
+    if (prefix == null) return invoice;
+    if (invoice == null) return prefix;
+
+    return prefix + invoice;
   }
 }
 
@@ -484,7 +496,7 @@ class __A4ItemsWrapperWithCredit extends StatelessWidget {
                     controller.purchaseInvoice?.discount ??
                     0,
                 invoiceVAT: controller.saleInvoice?.vatAmount ??
-                    controller.purchaseInvoice?.vatAmount ??
+                    controller.purchaseInvoice?.vat ??
                     0,
                 // TODO: Fix Service Charge For Purchase Later
                 invoiceServiceCharge:

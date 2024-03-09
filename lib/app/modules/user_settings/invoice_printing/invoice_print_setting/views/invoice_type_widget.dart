@@ -86,7 +86,7 @@ class _SalePurchaseInvoice extends StatelessWidget {
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
                 Text(
-                  '\$${controller.saleInvoice?.vatAmount ?? controller.purchaseInvoice?.vatAmount ?? 0}',
+                  '\$${controller.saleInvoice?.vatAmount ?? controller.purchaseInvoice?.vat ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
 

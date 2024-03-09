@@ -170,8 +170,7 @@ class AddPurchaseController extends GetxController {
 
         vatInPercentController.text =
             (editPurchaseValue?.vatPercent ?? 0).toString();
-        vatInCashController.text =
-            (editPurchaseValue?.vatAmount ?? 0).toString();
+        vatInCashController.text = (editPurchaseValue?.vat ?? 0).toString();
         handleUpdatingValues(
           receivedAmount: editPurchaseValue?.paidAmount?.toString() ?? "0",
           isPercentDiscount: true,
