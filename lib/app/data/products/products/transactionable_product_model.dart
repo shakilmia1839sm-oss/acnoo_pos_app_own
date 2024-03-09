@@ -15,6 +15,7 @@ class TransactionableProduct {
   num salePrice;
   num wholesalePrice;
   num dealerPrice;
+  TransactionableProductType? productType;
   List<String>? serialNo;
   List<String>? selectedSerialNo;
   List<pm.CustomVariation>? variation;
@@ -34,6 +35,7 @@ class TransactionableProduct {
     required this.salePrice,
     required this.wholesalePrice,
     required this.dealerPrice,
+    this.productType,
     required this.serialNo,
     this.selectedSerialNo,
     this.variation,
@@ -54,6 +56,7 @@ class TransactionableProduct {
     num? salePrice,
     num? wholesalePrice,
     num? dealerPrice,
+    TransactionableProductType? productType,
     List<String>? serialNo,
     List<String>? selectedSerialNo,
     List<pm.CustomVariation>? variation,
@@ -73,8 +76,11 @@ class TransactionableProduct {
         salePrice: salePrice ?? this.salePrice,
         wholesalePrice: wholesalePrice ?? this.wholesalePrice,
         dealerPrice: dealerPrice ?? this.dealerPrice,
+        productType: productType ?? this.productType,
         serialNo: serialNo ?? this.serialNo,
         selectedSerialNo: selectedSerialNo ?? this.selectedSerialNo,
         variation: variation ?? this.variation,
       );
 }
+
+enum TransactionableProductType { STANDARD, VARIATION }

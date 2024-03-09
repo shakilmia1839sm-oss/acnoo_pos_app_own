@@ -85,6 +85,20 @@ class _PurchaseRepository {
       //!TotalPrice was removed after db migration
       // num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
       //     (num.tryParse(item.quantity) ?? 0);
+      List<Map<String, dynamic>> _newVariation = [];
+      if (item.variation != null || item.variation!.isNotEmpty) {
+        for (var _v in item.variation!) {
+          _newVariation.add({
+            'color_id': _v.color?.id,
+            'size_id': _v.size?.id,
+            'weight_id': _v.weight?.id,
+            'capacity_id': _v.capacity?.id,
+            'type_id': _v.type?.id,
+            if (item.productType == TransactionableProductType.VARIATION)
+              'serial_no': _v.serialNo,
+          });
+        }
+      }
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -93,14 +107,14 @@ class _PurchaseRepository {
         "sale_price": item.salePrice,
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
+        "warehouse_id": item.warehouseId,
         "serial_no": item.selectedSerialNo ?? [],
         "variation": item.variation ?? [],
       };
     });
-    print(vatAmount);
 
     final newPurchase = {
-      "purchase_invoice": invoiceNumber,
+      "invoice": invoiceNumber,
       "party_id": partyID,
       "user_id": userID,
       "warehouse_id": warehouseID,

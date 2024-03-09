@@ -8,15 +8,17 @@ import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class AddItemsController extends GetxController {
-  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final scaffoldKey = GlobalKey<ScaffoldState>();
 
   final productsRepo = ProductRepoSingleton.instance;
   final purchaseRepo = PurchaseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepoSingleton.instance;
 
   bool isEditMode = false;
   TransactionableProduct? editItem;
@@ -30,10 +32,7 @@ class AddItemsController extends GetxController {
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
         bool? _isPercent = editItem?.isPercentDiscount;
-        var _baseProduct = productList.firstWhereOrNull(
-          (element) => element?.id == int.tryParse(editItem?.productId ?? ''),
-        );
-        selectedProduct(_handleConvertingItem(_baseProduct));
+        selectedProduct(editItem);
 
         availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
         selectedSerial.addAll(selectedProduct.value?.selectedSerialNo ?? []);
@@ -55,23 +54,22 @@ class AddItemsController extends GetxController {
             : editItem?.discount?.addCommaSeparator ?? '';
         selectedDiscountType =
             (editItem?.isPercentDiscount ?? false) ? 'Percentage' : 'Fixed';
+        selectedWarehouse = editItem?.warehouseId;
       }
     }
   }
 
   //--------Form Field Props---------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final TextEditingController itemNameController = TextEditingController();
-  final TextEditingController quantityController = TextEditingController();
-  final TextEditingController freeQuantityController = TextEditingController();
-  final TextEditingController purchasePriceController = TextEditingController();
-  final TextEditingController salesPriceController = TextEditingController();
-  final TextEditingController dealerPriceController = TextEditingController();
-  final TextEditingController wholesalePriceController =
-      TextEditingController();
-  final TextEditingController discountSalesPriceController =
-      TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
+  late final itemNameController = TextEditingController();
+  late final quantityController = TextEditingController();
+  late final freeQuantityController = TextEditingController();
+  late final purchasePriceController = TextEditingController();
+  late final salesPriceController = TextEditingController();
+  late final dealerPriceController = TextEditingController();
+  late final wholesalePriceController = TextEditingController();
+  late final discountSalesPriceController = TextEditingController();
+  late final descriptionController = TextEditingController();
   //--------Form Field Props---------//
 
   //--------Get Product List---------//
@@ -84,6 +82,7 @@ class AddItemsController extends GetxController {
   RxList<String> availableSerial = RxList(<String>[]);
   RxList<String> selectedSerial = RxList(<String>[]);
   String? selectedDiscountType;
+  int? selectedWarehouse;
   //--------Selected Options---------//
 
   //--------Handle Product Selection---------//
@@ -99,6 +98,9 @@ class AddItemsController extends GetxController {
       salePrice: product.salePrice ?? 0,
       wholesalePrice: product.wholesalePrice ?? 0,
       dealerPrice: product.dealerPrice ?? 0,
+      productType: product.variationId == null
+          ? TransactionableProductType.STANDARD
+          : TransactionableProductType.VARIATION,
       // unit: product.unit,
       serialNo: product.serialNo ?? [],
     );
@@ -126,10 +128,6 @@ class AddItemsController extends GetxController {
     availableSerial.addAll(product.serialNo ?? []);
 
     selectedProduct(_handleConvertingItem(product));
-
-    print("Product Cash Discount:${product.discount}");
-    print("Product Percent Discount:${product.discountPercent}");
-    print("TProduct Discount:${selectedProduct.value?.productName}");
   }
 
   void clearIfProductisNull(TransactionableProduct? item) {
@@ -206,6 +204,7 @@ class AddItemsController extends GetxController {
           ? (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0)
           : _discountAmount,
       isPercentDiscount: _isPercentage,
+      warehouseId: selectedWarehouse,
     );
 
     // Get the list of items
@@ -319,24 +318,19 @@ class AddItemsController extends GetxController {
       Map<String, Map<String, bool>> _temp = {};
       _temp[key] = {};
       value.forEach((innerKey, innerValue) {
-        // if (_fieldsNeeded.contains(innerKey)) {
         if (innerValue is bool) {
-          _temp[key]![innerKey] = innerValue;
+          _temp[key]?[innerKey] = innerValue;
         }
-        // }
       });
       drawerSettings.addAll(_temp);
     });
 
-    await productsRepo.searchProductList();
     fromPurchase = Get.arguments["fromPurchase"] ?? false;
     isEditMode = Get.arguments['isEditMode'] ?? false;
+    await warehouseRepo.getWarehouseList();
     // productList(await productsRepo.searchProductList());
-
-    await handleSearch().then(
-      (value) async =>
-          await checkIfEditMode(isEditMode).then((value) => update()),
-    );
+    await checkIfEditMode(isEditMode).then((value) => update());
+    await handleSearch();
     _worker = debounce(
       searchKey,
       (callback) {

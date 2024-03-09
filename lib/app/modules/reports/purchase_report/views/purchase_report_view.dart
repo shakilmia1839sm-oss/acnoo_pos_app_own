@@ -191,7 +191,7 @@ class PurchaseReportView extends StatelessWidget {
                     totalAmount: ((purchaseData.grandTotal ?? 0)).toInt(),
                     paidAmount: purchaseData.paidAmount?.round(),
                     dueAmount: purchaseData.dueAmount?.round(),
-                    transactionID: purchaseData.purchaseInvoice,
+                    transactionID: purchaseData.invoice,
                     dateTime: purchaseData.purchaseDate,
                     status: (purchaseData.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
                     onShareTap: () async {

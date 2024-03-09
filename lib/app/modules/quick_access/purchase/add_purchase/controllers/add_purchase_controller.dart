@@ -115,14 +115,14 @@ class AddPurchaseController extends GetxController {
         partyListController.text = editPurchaseValue?.party?.name ?? '';
 
         // Set Basic Info
-        invoiceNoController.text = editPurchaseValue?.purchaseInvoice ?? '';
+        invoiceNoController.text = editPurchaseValue?.invoice ?? '';
 
         dateController.text = editPurchaseValue?.purchaseDate != null
             ? DateFormat("dd/MM/yyyy").format(editPurchaseValue!.purchaseDate!)
             : '';
 
         var warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
-            (element) => element.id == editPurchaseValue?.warehouseId);
+            (element) => element.id == editPurchaseValue?.warehouse);
         if (warehouse != null) {
           selectedWarehouse(warehouse);
         }
@@ -151,6 +151,9 @@ class AddPurchaseController extends GetxController {
               //TODO:Need to fix this after api update
               wholesalePrice: 0, //"${sale}",
               dealerPrice: 0, //"${sale.dealerPrice}",
+              productType: purchase.variation == null
+                  ? TransactionableProductType.STANDARD
+                  : TransactionableProductType.VARIATION,
               serialNo: purchase.product?.serialNo,
               selectedSerialNo: purchase.serialNo,
               discountInPercent: null,
