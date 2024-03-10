@@ -213,6 +213,7 @@ class _ProductRepository {
           MapEntry(
               "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
           MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
+          if (!_hasSerialNumbers) MapEntry('variation[$i][serial_no][]', ''),
           if (_hasSerialNumbers)
             ..._vari.serialNo!.asMap().entries.map((sl) =>
                 MapEntry('variation[$i][serial_no][${sl.key}]', sl.value)),
