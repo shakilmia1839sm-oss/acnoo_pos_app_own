@@ -1286,7 +1286,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                   actionTitle: '+ Add New',
                                   value: null,
                                   onTap: () async {
-                                    // selecteo.value = null;
+                                    selectedColor = null;
                                     await Get.offNamed(
                                       '/product-color-list',
                                       //Sending blank object to trigger !=null condition on CategoryListView
@@ -1313,7 +1313,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                     child: Text(color.name ?? 'N/A'),
                                     value: color,
                                   ),
-                                )
+                                ),
                               ],
                               onChanged: (value) => setState(
                                 () => selectedColor = value,
@@ -1348,7 +1348,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                   actionTitle: '+ Add New',
                                   value: null,
                                   onTap: () async {
-                                    // selecteo.value = null;
+                                    selectedSize = null;
                                     await Get.offNamed(
                                       '/product-size-list',
                                       //Sending blank object to trigger !=null condition on CategoryListView
@@ -1409,7 +1409,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                   actionTitle: '+ Add New',
                                   value: null,
                                   onTap: () async {
-                                    // selecteo.value = null;
+                                    selectedWeight = null;
                                     await Get.offNamed(
                                       '/product-weight-list',
                                       //Sending blank object to trigger !=null condition on CategoryListView
@@ -1472,7 +1472,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                   actionTitle: '+ Add New',
                                   value: null,
                                   onTap: () async {
-                                    // selecteo.value = null;
+                                    selectedCapacity = null;
                                     await Get.offNamed(
                                       '/product-capacity-list',
                                       //Sending blank object to trigger !=null condition on CategoryListView
@@ -1535,7 +1535,7 @@ class __BuildVariationSheetState extends State<__BuildVariationSheet> {
                                   actionTitle: '+ Add New',
                                   value: null,
                                   onTap: () async {
-                                    // selecteo.value = null;
+                                    selectedType = null;
                                     await Get.offNamed(
                                       '/product-type-list',
                                       //Sending blank object to trigger !=null condition on CategoryListView
