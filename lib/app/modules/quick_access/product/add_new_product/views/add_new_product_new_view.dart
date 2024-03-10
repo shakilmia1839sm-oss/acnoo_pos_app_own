@@ -449,8 +449,10 @@ class AddNewProductNewView extends StatelessWidget {
                                         ),
                                       ],
                                       // Disabling dropdown if Variation is turned off
-                                      onChanged: (value) =>
-                                          selectedProductType.value = value,
+                                      onChanged: (value) {
+                                        controller.variationList.clear();
+                                        selectedProductType.value = value;
+                                      },
                                     ),
                                     controller.selectedProductType,
                                   ).marginOnly(bottom: 16),
