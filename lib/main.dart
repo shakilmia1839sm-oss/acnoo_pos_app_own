@@ -1,4 +1,3 @@
-import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -23,16 +22,13 @@ class AcnooApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      builder: (context, child) => ThemeProvider(
-        initTheme: AcnooTheme.lightTheme,
-        builder: (p0, theme) => GetMaterialApp(
-          title: "Acnoo POS",
-          initialRoute: AppPages.INITIAL,
-          getPages: AppPages.routes,
-          themeMode: ThemeMode.light,
-          theme: AcnooTheme.lightTheme,
-          darkTheme: AcnooTheme.darkTheme,
-        ),
+      builder: (context, child) => GetMaterialApp(
+        title: "Acnoo POS",
+        initialRoute: AppPages.INITIAL,
+        getPages: AppPages.routes,
+        themeMode: ThemeMode.light,
+        theme: AcnooTheme.lightTheme,
+        darkTheme: AcnooTheme.darkTheme,
       ),
       designSize: Size(414, 896),
     );
