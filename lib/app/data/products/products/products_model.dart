@@ -739,7 +739,7 @@ class CustomVariation {
   capacityModel.Capacity? capacity;
   typeModel.Types? type;
   List<String>? serialNo;
-  num quantity;
+  num? quantity;
 
   CustomVariation({
     this.id,
@@ -749,7 +749,7 @@ class CustomVariation {
     this.capacity,
     this.type,
     this.serialNo,
-    required this.quantity,
+    this.quantity,
   });
 
   factory CustomVariation.fromJson(Map<String, dynamic> json) {
