@@ -25,6 +25,13 @@ import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 
+import '../../../../../data/products/products/products_model.dart' as pdm;
+import '../../../../../data/products/colors/colors_model.dart' as pdc;
+import '../../../../../data/products/sizes/sizes_model.dart' as pds;
+import '../../../../../data/products/weight/weights_mode.dart' as pdw;
+import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
+import '../../../../../data/products/types/types_model.dart' as pdT;
+
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
@@ -121,11 +128,11 @@ class AddPurchaseController extends GetxController {
             ? DateFormat("dd/MM/yyyy").format(editPurchaseValue!.purchaseDate!)
             : '';
 
-        var warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
-            (element) => element.id == editPurchaseValue?.warehouse);
-        if (warehouse != null) {
-          selectedWarehouse(warehouse);
-        }
+        // var warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+        //     (element) => element.id == editPurchaseValue?.warehouse);
+        // if (warehouse != null) {
+        //   selectedWarehouse(warehouse);
+        // }
 
         //purchase Amounts
         totalAmount = editPurchaseValue?.totalAmount ?? 0;
@@ -139,6 +146,21 @@ class AddPurchaseController extends GetxController {
 
         //Retrive Added Items
         for (var purchase in editPurchaseValue!.purchaseDetails!) {
+          List<pdm.CustomVariation> _variationList = [];
+          if (purchase.variation != null && purchase.variation!.isNotEmpty) {
+            for (final _v in purchase.variation!) {
+              final _variation = pdm.CustomVariation(
+                color: pdc.ProductColor(id: _v.colorId),
+                size: pds.ProductSize(id: _v.sizeId),
+                weight: pdw.Weight(id: _v.weightId),
+                capacity: pdcp.Capacity(id: _v.capacityId),
+                type: pdT.Types(id: _v.typeId),
+                quantity: _v.quantity ?? 0,
+              );
+              _variationList.add(_variation);
+            }
+          }
+
           purchaseRepo.items.add(
             TransactionableProduct(
               productId: "${purchase.product?.id ?? 0}",
@@ -158,6 +180,8 @@ class AddPurchaseController extends GetxController {
               selectedSerialNo: purchase.serialNo,
               discountInPercent: null,
               unit: null,
+              warehouseId: purchase.warehouseId,
+              variation: _variationList,
             ),
           );
         }

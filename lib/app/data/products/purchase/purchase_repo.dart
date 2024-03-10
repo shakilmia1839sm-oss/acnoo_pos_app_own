@@ -81,24 +81,27 @@ class _PurchaseRepository {
     //Item Conversion
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
-
-      //!TotalPrice was removed after db migration
-      // num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-      //     (num.tryParse(item.quantity) ?? 0);
       List<Map<String, dynamic>> _newVariation = [];
-      if (item.variation != null || item.variation!.isNotEmpty) {
+      if (item.variation != null && item.variation!.isNotEmpty) {
         for (var _v in item.variation!) {
+          print(_v.quantity);
           _newVariation.add({
             'color_id': _v.color?.id,
             'size_id': _v.size?.id,
             'weight_id': _v.weight?.id,
             'capacity_id': _v.capacity?.id,
             'type_id': _v.type?.id,
-            if (item.productType == TransactionableProductType.VARIATION)
-              'serial_no': _v.serialNo,
+            'serial_no':
+                item.productType == TransactionableProductType.VARIATION
+                    ? item.selectedSerialNo
+                    : [],
+            "quantity": item.productType == TransactionableProductType.VARIATION
+                ? item.quantity
+                : null,
           });
         }
       }
+
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -108,8 +111,10 @@ class _PurchaseRepository {
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
         "warehouse_id": item.warehouseId,
-        "serial_no": item.selectedSerialNo ?? [],
-        "variation": item.variation ?? [],
+        "serial_no": item.productType == TransactionableProductType.VARIATION
+            ? []
+            : (item.selectedSerialNo ?? []),
+        "variation": _newVariation,
       };
     });
 
@@ -193,10 +198,27 @@ class _PurchaseRepository {
     //Item Conversion
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
+      List<Map<String, dynamic>> _newVariation = [];
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        for (var _v in item.variation!) {
+          print(_v.quantity);
+          _newVariation.add({
+            'color_id': _v.color?.id,
+            'size_id': _v.size?.id,
+            'weight_id': _v.weight?.id,
+            'capacity_id': _v.capacity?.id,
+            'type_id': _v.type?.id,
+            'serial_no':
+                item.productType == TransactionableProductType.VARIATION
+                    ? item.selectedSerialNo
+                    : [],
+            "quantity": item.productType == TransactionableProductType.VARIATION
+                ? item.quantity
+                : null,
+          });
+        }
+      }
 
-      //!TotalPrice was removed after db migration
-      // num? _totalPrice = (num.tryParse(item.salePrice) ?? 0) *
-      //     (num.tryParse(item.quantity) ?? 0);
       return {
         "product_id": item.productId,
         "quantity": item.quantity,
@@ -205,13 +227,16 @@ class _PurchaseRepository {
         "sale_price": item.salePrice,
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
-        "serial_no": item.selectedSerialNo ?? [],
-        "variation": item.variation ?? [],
+        "warehouse_id": item.warehouseId,
+        "serial_no": item.productType == TransactionableProductType.VARIATION
+            ? []
+            : (item.selectedSerialNo ?? []),
+        "variation": _newVariation,
       };
     });
 
     final newPurchase = {
-      "purchase_invoice": invoiceNumber,
+      "invoice": invoiceNumber,
       "party_id": partyID,
       "user_id": userID,
       "warehouse_id": warehouseID,
@@ -222,6 +247,7 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
+      // "vat_amount": vatAmount,
       "vat": vatAmount,
       "vat_percent": vatInPercent,
       "grand_total": grandTotalAmount,
