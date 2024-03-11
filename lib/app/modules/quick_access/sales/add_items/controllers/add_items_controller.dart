@@ -277,11 +277,13 @@ class AddItemsController extends GetxController {
   //--------Handle Product Search---------//
   late Worker _worker;
   Rx<String?> searchKey = Rx<String?>(null);
+  int? _saleWarehouseId;
   Future<void> handleSearch({String? query}) async {
     try {
       var _data = await productsRepo.searchProductList(
         searchQuery: query,
         perPage: 50,
+        warehouseId: _saleWarehouseId,
       );
 
       if (_data == null) {
@@ -346,8 +348,11 @@ class AddItemsController extends GetxController {
       drawerSettings.addAll(_temp);
     });
 
-    fromPurchase = Get.arguments["fromPurchase"] ?? false;
-    isEditMode = Get.arguments['isEditMode'] ?? false;
+    fromPurchase = Get.arguments?["fromPurchase"] ?? false;
+    isEditMode = Get.arguments?['isEditMode'] ?? false;
+    if (!fromPurchase) {
+      _saleWarehouseId = Get.arguments?['warehouseId'];
+    }
     _worker = debounce(
       searchKey,
       (callback) async {
