@@ -126,6 +126,7 @@ class AddItemsController extends GetxController {
       variation: product.productType?.trim().toLowerCase() == 'standard'
           ? []
           : [_variation],
+      warehouseId: product.warehouseId,
     );
   }
 
@@ -227,7 +228,7 @@ class AddItemsController extends GetxController {
           ? (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0)
           : _discountAmount,
       isPercentDiscount: _isPercentage,
-      warehouseId: selectedWarehouse,
+      warehouseId: selectedWarehouse ?? selectedItem.warehouseId,
     );
 
     // Get the list of items
