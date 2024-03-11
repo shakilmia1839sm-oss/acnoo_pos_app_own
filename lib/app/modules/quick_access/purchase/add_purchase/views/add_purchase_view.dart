@@ -496,10 +496,10 @@ class AddPurchaseView extends StatelessWidget {
                                       ),
                                       controller.supplierList,
                                     ).marginOnly(bottom: 20),
-                                    RSizedBox(height: 20),
                                   ],
                                 ),
 
+                                /*
                                 DropdownButtonFormField2(
                                   hint: Text('Select Warehouse'),
                                   decoration:
@@ -592,8 +592,7 @@ class AddPurchaseView extends StatelessWidget {
                                     controller.update();
                                   },
                                 ),
-
-                                RSizedBox(height: 16),
+                                */
 
                                 //Item Added
                                 Column(
