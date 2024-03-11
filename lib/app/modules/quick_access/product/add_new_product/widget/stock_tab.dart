@@ -135,7 +135,7 @@ class StockTab extends StatelessWidget {
                     title: 'Select Warehouse',
                     actionTitle: '+Add New',
                     onTap: () async {
-                      controller.selectedUnit.value = null;
+                      controller.selectedWarehouse.value = null;
 
                       await Get.offNamed(
                         '/warehouse-list',
