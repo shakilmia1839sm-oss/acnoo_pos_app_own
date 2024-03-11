@@ -290,7 +290,7 @@ class AddSalesView extends StatelessWidget {
 
                                     //Party List
                                     ObxValue(
-                                      (supplierList) =>
+                                      (customerList) =>
                                           SearchField<partiesModel.Party>(
                                         controller:
                                             controller.partyListController,
@@ -305,7 +305,9 @@ class AddSalesView extends StatelessWidget {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
                                               '/parties-list',
-                                            )?.then((value) async {});
+                                            )?.then((value) {
+                                              controller.updateCustomerList();
+                                            });
                                           },
                                         ),
                                         inputType: TextInputType.name,
@@ -321,15 +323,15 @@ class AddSalesView extends StatelessWidget {
                                               FocusScope.of(context).unfocus();
                                               await Get.toNamed(
                                                 '/parties-list',
-                                              )?.then((value) async {
-                                                controller.update();
+                                              )?.then((value) {
+                                                controller.updateCustomerList();
                                               });
                                             },
                                           ),
 
                                           // Other Suppliers
                                           ...List.generate(
-                                            supplierList.length,
+                                            customerList.length,
                                             (index) {
                                               final _sCustomer = controller
                                                   .customerList[index];
@@ -822,6 +824,7 @@ class AddSalesView extends StatelessWidget {
                                 onTap: () async =>
                                     await Get.toNamed('/add-items', arguments: {
                                   "fromPurchase": false,
+                                  "warehouseId": controller.selectedWarehouse,
                                 })?.then(
                                   (value) {
                                     controller.handleUpdatingValues(
