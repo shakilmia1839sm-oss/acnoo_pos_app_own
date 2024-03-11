@@ -123,7 +123,9 @@ class AddItemsController extends GetxController {
           : TransactionableProductType.VARIATION,
       // unit: product.unit,
       serialNo: product.serialNo ?? [],
-      variation: [_variation],
+      variation: product.productType?.trim().toLowerCase() == 'standard'
+          ? []
+          : [_variation],
     );
   }
 
