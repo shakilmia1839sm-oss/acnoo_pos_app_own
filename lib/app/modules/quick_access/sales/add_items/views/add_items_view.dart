@@ -623,29 +623,32 @@ class AddItemsView extends StatelessWidget {
                     ),
 
                     // Warehouse
-                    DropdownButtonFormField2<int?>(
-                      style: AcnooDropdownStyle.textStyle,
-                      iconStyleData: AcnooDropdownStyle.iconStyle,
-                      buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                      decoration: InputDecoration(
-                        labelText: 'Warehouse',
-                      ),
-                      value: controller.selectedWarehouse,
-                      items: controller.warehouseRepo.warehouseList
-                          .map(
-                            (warehouse) => DropdownMenuItem<int?>(
-                              child: Text(warehouse.name ?? 'N/A'),
-                              value: warehouse.id,
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (value) {
-                        controller.selectedWarehouse = value;
-                        controller.update();
-                      },
-                    ).marginOnly(bottom: 16),
+                    Visibility(
+                      visible: controller.fromPurchase,
+                      child: DropdownButtonFormField2<int?>(
+                        style: AcnooDropdownStyle.textStyle,
+                        iconStyleData: AcnooDropdownStyle.iconStyle,
+                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                        decoration: InputDecoration(
+                          labelText: 'Warehouse',
+                        ),
+                        value: controller.selectedWarehouse,
+                        items: controller.warehouseRepo.warehouseList
+                            .map(
+                              (warehouse) => DropdownMenuItem<int?>(
+                                child: Text(warehouse.name ?? 'N/A'),
+                                value: warehouse.id,
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (value) {
+                          controller.selectedWarehouse = value;
+                          controller.update();
+                        },
+                      ).marginOnly(bottom: 16),
+                    ),
                     //Description
                     Visibility(
                       visible: controller
