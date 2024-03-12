@@ -103,6 +103,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
         padding: REdgeInsets.all(8),
         color: AcnooAppColors.kbg,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //Item Title & Price
             Row(
@@ -405,25 +406,17 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
             ),
 
             // Warehouse
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Warehouse : ',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 14.sp,
-                    color: AcnooAppColors.k03,
-                  ),
-                ),
-                Text(
-                  '${widget.warehouseName ?? 'N/A'}',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 14.sp,
-                    color: AcnooAppColors.k03,
-                  ),
-                )
-              ],
-            )
+            Text.rich(
+              TextSpan(
+                text: 'Warehouse : ',
+                children: [TextSpan(text: widget.warehouseName ?? 'N/A')],
+              ),
+              textAlign: TextAlign.start,
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 14.sp,
+                color: AcnooAppColors.k03,
+              ),
+            ),
           ],
         ),
       ),
