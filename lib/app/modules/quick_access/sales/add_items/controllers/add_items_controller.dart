@@ -118,7 +118,7 @@ class AddItemsController extends GetxController {
       salePrice: product.salePrice ?? 0,
       wholesalePrice: product.wholesalePrice ?? 0,
       dealerPrice: product.dealerPrice ?? 0,
-      productType: product.variationId == null
+      productType: product.productType?.trim().toLowerCase() == 'standard'
           ? TransactionableProductType.STANDARD
           : TransactionableProductType.VARIATION,
       // unit: product.unit,
@@ -126,7 +126,7 @@ class AddItemsController extends GetxController {
       variation: product.productType?.trim().toLowerCase() == 'standard'
           ? []
           : [_variation],
-      warehouseId: product.warehouseId,
+      warehouseId: isEditMode ? product.warehouseId : null,
     );
   }
 
@@ -228,7 +228,7 @@ class AddItemsController extends GetxController {
           ? (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0)
           : _discountAmount,
       isPercentDiscount: _isPercentage,
-      warehouseId: selectedWarehouse ?? selectedItem.warehouseId,
+      warehouseId: selectedWarehouse,
     );
 
     // Get the list of items
@@ -273,20 +273,21 @@ class AddItemsController extends GetxController {
     } else {
       _addedItemList.add(_currentItem);
     }
-    Get.back();
+    Get.back(closeOverlays: true);
   }
   //--------Handle Product Selection---------//
 
   //--------Handle Product Search---------//
   late Worker _worker;
   Rx<String?> searchKey = Rx<String?>(null);
-  int? _saleWarehouseId;
+  int? _prevWarehouseId;
   Future<void> handleSearch({String? query}) async {
     try {
       var _data = await productsRepo.searchProductList(
         searchQuery: query,
         perPage: 50,
-        warehouseId: _saleWarehouseId,
+        warehouseId: !fromPurchase ? _prevWarehouseId : null,
+        filter: fromPurchase ? 'Purchase' : null,
       );
 
       if (_data == null) {
@@ -353,9 +354,10 @@ class AddItemsController extends GetxController {
 
     fromPurchase = Get.arguments?["fromPurchase"] ?? false;
     isEditMode = Get.arguments?['isEditMode'] ?? false;
-    if (!fromPurchase) {
-      _saleWarehouseId = Get.arguments?['warehouseId'];
-    }
+
+    _prevWarehouseId = Get.arguments?['warehouseId'];
+    if (!isEditMode) selectedWarehouse = _prevWarehouseId;
+
     _worker = debounce(
       searchKey,
       (callback) async {
