@@ -697,6 +697,8 @@ class AddPurchaseView extends StatelessWidget {
                                                             controller.update();
                                                           },
                                                         ),
+                                                        warehouseName: product
+                                                            .warehouseName,
                                                         serialNo: index + 1,
                                                         productName:
                                                             product.productName,
@@ -882,6 +884,10 @@ class AddPurchaseView extends StatelessWidget {
                                           '/add-items',
                                           arguments: {
                                             "fromPurchase": true,
+                                            "warehouseId": controller
+                                                .selectedProducts
+                                                .lastOrNull
+                                                ?.warehouseId,
                                           })?.then(
                                         (value) {
                                           controller.handleUpdatingValues(
