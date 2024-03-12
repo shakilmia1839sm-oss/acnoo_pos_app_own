@@ -64,7 +64,7 @@ class TransactionableProduct {
       TransactionableProduct(
         productId: productId ?? this.productId,
         productName: productName ?? this.productName,
-        warehouseId: warehouseId ?? this.warehouseId,
+        warehouseId: warehouseId,
         unit: unit ?? this.unit,
         discount: discount ?? this.discount,
         discountInPercent: discountInPercent ?? this.discountInPercent,
