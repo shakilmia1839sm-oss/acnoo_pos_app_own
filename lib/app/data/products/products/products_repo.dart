@@ -58,6 +58,7 @@ class _ProductRepository {
     String? nextPage,
     int perPage = 5,
     int? warehouseId,
+    String? filter,
   }) async {
     try {
       dio.Response _response = await _dioClient.get(
@@ -72,6 +73,7 @@ class _ProductRepository {
           "per_page": perPage,
           "warehouse_id": warehouseId,
           "search": searchQuery,
+          "filter": filter,
         },
       );
       if (_response.statusCode == 200) {
@@ -82,6 +84,7 @@ class _ProductRepository {
       print(e.error.toString());
       return null;
     }
+    return null;
   }
 
   ProductsModel? productsModel;
