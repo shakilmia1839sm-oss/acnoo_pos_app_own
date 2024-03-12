@@ -4,6 +4,7 @@ class TransactionableProduct {
   String productId;
   String productName;
   int? warehouseId;
+  String? warehouseName;
   pm.Unit? unit;
   num? discount;
   num? discountInPercent;
@@ -24,6 +25,7 @@ class TransactionableProduct {
     required this.productId,
     required this.productName,
     this.warehouseId,
+    this.warehouseName,
     this.unit,
     this.discount,
     this.discountInPercent,
@@ -45,6 +47,7 @@ class TransactionableProduct {
     String? productId,
     String? productName,
     int? warehouseId,
+    String? warehouseName,
     pm.Unit? unit,
     num? discount,
     num? discountInPercent,
@@ -65,6 +68,7 @@ class TransactionableProduct {
         productId: productId ?? this.productId,
         productName: productName ?? this.productName,
         warehouseId: warehouseId,
+        warehouseName: warehouseName,
         unit: unit ?? this.unit,
         discount: discount ?? this.discount,
         discountInPercent: discountInPercent ?? this.discountInPercent,

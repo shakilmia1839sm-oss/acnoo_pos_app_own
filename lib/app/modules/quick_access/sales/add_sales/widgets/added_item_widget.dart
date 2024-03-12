@@ -22,6 +22,7 @@ class AddedItemWidget extends StatefulWidget {
     this.discountInPercent = 0,
     this.tax = 0,
     this.taxInPercent = 0,
+    this.warehouseName,
     this.fromReturn = false,
     this.prefixIcon,
     this.suffixIcon,
@@ -55,6 +56,7 @@ class AddedItemWidget extends StatefulWidget {
   final num discountInPercent;
   final num tax;
   final num taxInPercent;
+  final String? warehouseName;
   final bool fromReturn;
   final Icon? suffixIcon;
   final Icon? prefixIcon;
@@ -399,8 +401,29 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     ),
                   )
                 ],
-              ),
+              ).marginOnly(bottom: 8),
             ),
+
+            // Warehouse
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Warehouse : ',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
+                ),
+                Text(
+                  '${widget.warehouseName ?? 'N/A'}',
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                    color: AcnooAppColors.k03,
+                  ),
+                )
+              ],
+            )
           ],
         ),
       ),
