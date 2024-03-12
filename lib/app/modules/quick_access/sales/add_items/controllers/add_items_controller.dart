@@ -208,6 +208,10 @@ class AddItemsController extends GetxController {
       isPercent: _isPercentage,
     );
 
+    final _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+      (_w) => _w.id == selectedWarehouse,
+    );
+
     final _currentItem = selectedItem.copyWith(
       quantity: num.tryParse(quantityController.text.removeComma) ?? 0,
       freeQuantity: freeQuantityController.text.isEmpty
@@ -229,6 +233,7 @@ class AddItemsController extends GetxController {
           : _discountAmount,
       isPercentDiscount: _isPercentage,
       warehouseId: selectedWarehouse,
+      warehouseName: _warehouse?.name,
     );
 
     // Get the list of items
