@@ -93,6 +93,48 @@ class AddItemsView extends StatelessWidget {
                 key: controller.formKey,
                 child: Column(
                   children: [
+                    // Warehouse
+                    Visibility(
+                      visible: controller.fromPurchase,
+                      child: DropdownButtonFormField2<int?>(
+                        style: AcnooDropdownStyle.textStyle,
+                        iconStyleData: AcnooDropdownStyle.iconStyle,
+                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                        decoration: InputDecoration(
+                          labelText: 'Warehouse',
+                        ),
+                        value: controller.selectedWarehouse,
+                        items: controller.warehouseRepo.warehouseList
+                            .map(
+                              (warehouse) => DropdownMenuItem<int?>(
+                                child: Text(warehouse.name ?? 'N/A'),
+                                value: warehouse.id,
+                              ),
+                            )
+                            .toList()
+                          ..insert(
+                            0,
+                            DropdownMenuItem(child: Text('None'), value: null),
+                          ),
+                        onChanged: (value) {
+                          controller.selectedWarehouse = value;
+                          controller.update();
+                        },
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        /*  validator: !controller.fromPurchase &&
+                                controller.warehouseRepo.warehouseList.isEmpty
+                            ? null
+                            : (value) {
+                                if (value == null) {
+                                  return 'Please select warehouse';
+                                }
+                                return null;
+                              }, */
+                      ).marginOnly(bottom: 16),
+                    ),
+
                     //Item Name
                     ObxValue(
                       (productList) => SearchField<pslm.Product?>(
@@ -622,33 +664,6 @@ class AddItemsView extends StatelessWidget {
                       ),
                     ),
 
-                    // Warehouse
-                    Visibility(
-                      visible: controller.fromPurchase,
-                      child: DropdownButtonFormField2<int?>(
-                        style: AcnooDropdownStyle.textStyle,
-                        iconStyleData: AcnooDropdownStyle.iconStyle,
-                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                        decoration: InputDecoration(
-                          labelText: 'Warehouse',
-                        ),
-                        value: controller.selectedWarehouse,
-                        items: controller.warehouseRepo.warehouseList
-                            .map(
-                              (warehouse) => DropdownMenuItem<int?>(
-                                child: Text(warehouse.name ?? 'N/A'),
-                                value: warehouse.id,
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (value) {
-                          controller.selectedWarehouse = value;
-                          controller.update();
-                        },
-                      ).marginOnly(bottom: 16),
-                    ),
                     //Description
                     Visibility(
                       visible: controller
