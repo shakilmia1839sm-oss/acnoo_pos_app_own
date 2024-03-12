@@ -385,6 +385,7 @@ class PurchaseDetail {
   DateTime? updatedAt;
   DateTime? deletedAt;
   Product? product;
+  PaymentType? warehouse;
 
   PurchaseDetail({
     this.id,
@@ -404,6 +405,7 @@ class PurchaseDetail {
     this.updatedAt,
     this.deletedAt,
     this.product,
+    this.warehouse,
   });
 
   factory PurchaseDetail.fromJson(Map<String, dynamic> json) => PurchaseDetail(
@@ -436,6 +438,9 @@ class PurchaseDetail {
             : DateTime.parse(json["deleted_at"]),
         product:
             json["product"] == null ? null : Product.fromJson(json["product"]),
+        warehouse: json["warehouse"] == null
+            ? null
+            : PaymentType.fromJson(json["warehouse"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -459,6 +464,7 @@ class PurchaseDetail {
         "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt?.toIso8601String(),
         "product": product?.toJson(),
+        "warehouse": warehouse?.toJson(),
       };
 }
 
