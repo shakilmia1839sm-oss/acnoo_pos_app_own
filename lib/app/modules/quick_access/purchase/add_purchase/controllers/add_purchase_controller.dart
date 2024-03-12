@@ -145,7 +145,7 @@ class AddPurchaseController extends GetxController {
         );
 
         //Retrive Added Items
-        for (var purchase in editPurchaseValue!.purchaseDetails!) {
+        for (final purchase in editPurchaseValue!.purchaseDetails!) {
           List<pdm.CustomVariation> _variationList = [];
           if (purchase.variation != null && purchase.variation!.isNotEmpty) {
             for (final _v in purchase.variation!) {
@@ -156,34 +156,33 @@ class AddPurchaseController extends GetxController {
                 capacity: pdcp.Capacity(id: _v.capacityId),
                 type: pdT.Types(id: _v.typeId),
                 quantity: _v.quantity ?? 0,
+                serialNo: _v.serialNo,
               );
               _variationList.add(_variation);
             }
           }
 
-          purchaseRepo.items.add(
-            TransactionableProduct(
-              productId: "${purchase.product?.id ?? 0}",
-              productName: purchase.product?.name ?? '',
-              quantity: purchase.quantity ?? 0,
-              freeQuantity: purchase.freeQuantity ?? 0,
-              purchasePrice: purchase.purchasePrice ?? 0,
-              salePrice: purchase.salePrice ?? 0,
-
-              //TODO:Need to fix this after api update
-              wholesalePrice: 0, //"${sale}",
-              dealerPrice: 0, //"${sale.dealerPrice}",
-              productType: purchase.variation == null
-                  ? TransactionableProductType.STANDARD
-                  : TransactionableProductType.VARIATION,
-              serialNo: purchase.product?.serialNo,
-              selectedSerialNo: purchase.serialNo,
-              discountInPercent: null,
-              unit: null,
-              warehouseId: purchase.warehouseId,
-              variation: _variationList,
-            ),
+          final _nP = TransactionableProduct(
+            productId: "${purchase.product?.id ?? 0}",
+            productName: purchase.product?.name ?? '',
+            quantity: purchase.quantity ?? 0,
+            freeQuantity: purchase.freeQuantity ?? 0,
+            purchasePrice: purchase.purchasePrice ?? 0,
+            salePrice: purchase.salePrice ?? 0,
+            wholesalePrice: purchase.wholesalePrice ?? 0,
+            dealerPrice: purchase.dealerPrice ?? 0,
+            productType:
+                (purchase.variation == null || purchase.variation!.isEmpty)
+                    ? TransactionableProductType.STANDARD
+                    : TransactionableProductType.VARIATION,
+            serialNo: purchase.product?.serialNo,
+            selectedSerialNo: purchase.serialNo,
+            discountInPercent: null,
+            unit: null,
+            warehouseId: purchase.warehouseId,
+            variation: _variationList,
           );
+          purchaseRepo.items.add(_nP);
         }
 
         //Discount & VAT
