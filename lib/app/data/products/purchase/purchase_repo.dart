@@ -84,7 +84,6 @@ class _PurchaseRepository {
       List<Map<String, dynamic>> _newVariation = [];
       if (item.variation != null && item.variation!.isNotEmpty) {
         for (var _v in item.variation!) {
-          print(_v.quantity);
           _newVariation.add({
             'color_id': _v.color?.id,
             'size_id': _v.size?.id,
@@ -198,10 +197,12 @@ class _PurchaseRepository {
     //Item Conversion
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
+
+      bool _isVaritation =
+          item.productType == TransactionableProductType.VARIATION;
       List<Map<String, dynamic>> _newVariation = [];
-      if (item.variation != null && item.variation!.isNotEmpty) {
+      if (_isVaritation) {
         for (var _v in item.variation!) {
-          print(_v.quantity);
           _newVariation.add({
             'color_id': _v.color?.id,
             'size_id': _v.size?.id,
@@ -327,8 +328,6 @@ class _PurchaseRepository {
         return MapEntry("", "");
       }),
     );
-
-    print(_uri);
 
     try {
       http.Response response = await http.get(
