@@ -118,7 +118,8 @@ class AddPurchaseController extends GetxController {
         //Change Party Data based
         selectedParty(
           partiesRepo.partiesList.firstWhereOrNull(
-              (element) => element?.id == editPurchaseValue?.partyId),
+            (element) => element?.id == editPurchaseValue?.partyId,
+          ),
         );
         partyListController.text = editPurchaseValue?.party?.name ?? '';
 
@@ -128,12 +129,6 @@ class AddPurchaseController extends GetxController {
         dateController.text = editPurchaseValue?.purchaseDate != null
             ? DateFormat("dd/MM/yyyy").format(editPurchaseValue!.purchaseDate!)
             : '';
-
-        // var warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
-        //     (element) => element.id == editPurchaseValue?.warehouse);
-        // if (warehouse != null) {
-        //   selectedWarehouse(warehouse);
-        // }
 
         //purchase Amounts
         totalAmount = editPurchaseValue?.totalAmount ?? 0;
@@ -148,7 +143,7 @@ class AddPurchaseController extends GetxController {
         //Retrive Added Items
         for (final purchase in editPurchaseValue!.purchaseDetails!) {
           final bool _isVariation =
-              !(purchase.variation == null || purchase.variation!.isEmpty);
+              (purchase.variation != null && purchase.variation!.isNotEmpty);
 
           List<pdm.CustomVariation> _variationList = [];
           if (_isVariation) {
@@ -208,7 +203,7 @@ class AddPurchaseController extends GetxController {
             salePrice: purchase.salePrice ?? 0,
             wholesalePrice: purchase.wholesalePrice ?? 0,
             dealerPrice: purchase.dealerPrice ?? 0,
-            productType: _isVariation
+            productType: !_isVariation
                 ? TransactionableProductType.STANDARD
                 : TransactionableProductType.VARIATION,
             serialNo: _prevSerial,
@@ -574,12 +569,13 @@ class AddPurchaseController extends GetxController {
   //---------Add Purchase Function----------//
 
   //---------Edit Purchase Function----------//
+
   void handleEditPurchase({Widget? loadingWidget}) {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
-          invoiceNumber: invoiceNoController.text,
           purchaseID: editPurchaseValue!.id!,
+          invoiceNumber: invoiceNoController.text,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
           warehouseID: selectedWarehouse.value?.id,
@@ -587,13 +583,15 @@ class AddPurchaseController extends GetxController {
               dateController.text.addTimeWithDate(timeController.text),
           dueDate: dueDateController.text,
           items: purchaseRepo.items,
+
+          //TODO:Fix GT Calculation
           totalAmount: subtotalAmount,
           grandTotalAmount: grandTotal,
           discountInPercent:
               num.tryParse(discountInPercentController.text) ?? 0,
+          discountAmount: discountAmount,
           vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
           vatAmount: vatAmount,
-          discountAmount: discountAmount,
           paidAmount: paidAmount,
           dueAmount: dueAmount,
           paymentTypeID: selectedPaymentType.value!.id,
