@@ -13,6 +13,13 @@ import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
+import '../../../../../data/products/products/products_model.dart' as pm;
+
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/types/types_model.dart' as pTm;
 
 import '../../sales_list/controllers/sales_list_controller.dart';
 import '../../../../../../core/helpers/extensions.dart';
@@ -138,24 +145,40 @@ class AddSalesController extends GetxController {
         //Retrive Added Items
         for (var sale in editSaleValue!.saleDetails!) {
           //Adding Product to list
-          salesRepo.items.add(
-            TransactionableProduct(
-              productId: "${sale.product?.id ?? 0}",
-              productName: sale.product?.name ?? '',
-              quantity: sale.quantity ?? 0,
-              freeQuantity: sale.freeQuantity ?? 0,
-              purchasePrice: sale.purchasePrice ?? 0,
-              salePrice: sale.salePrice ?? 0,
+          List<pm.CustomVariation> _variList = [];
+          if (sale.variation != null && sale.variation!.isNotEmpty) {
+            for (final _v in sale.variation!) {
+              final _nV = pm.CustomVariation(
+                id: _variList.length + 1,
+                color: pCm.ProductColor(id: _v.colorId),
+                size: pSm.ProductSize(id: _v.sizeId),
+                weight: pWm.Weight(id: _v.weightId),
+                capacity: pCpm.Capacity(id: _v.capacityId),
+                type: pTm.Types(id: _v.typeId),
+                serialNo: _v.serialNo,
+                quantity: _v.quantity,
+              );
+              _variList.add(_nV);
+            }
+          }
 
-              //TODO:Need to fix this after api update
-              wholesalePrice: 0, //"${sale}",
-              dealerPrice: 0, //"${sale.dealerPrice}",
-              serialNo: (sale.product?.serialNo ?? []) + (sale.serialNo ?? []),
-              selectedSerialNo: sale.serialNo,
-              discountInPercent: null,
-              unit: null,
-            ),
+          final _ep = TransactionableProduct(
+            productId: "${sale.product?.id ?? 0}",
+            productName: sale.product?.name ?? '',
+            quantity: sale.quantity ?? 0,
+            freeQuantity: sale.freeQuantity ?? 0,
+            purchasePrice: sale.purchasePrice ?? 0,
+            salePrice: sale.salePrice ?? 0,
+            wholesalePrice: sale.product?.wholesalePrice ?? 0,
+            dealerPrice: sale.product?.dealerPrice ?? 0,
+            serialNo: (sale.product?.serialNo ?? []) + (sale.serialNo ?? []),
+            selectedSerialNo: sale.serialNo,
+            discountInPercent: null,
+            unit: null,
+            variation: _variList,
           );
+          getPriceBasedOnPartyType(_ep);
+          salesRepo.items.add(_ep);
         }
 
         //Discount & VAT

@@ -129,7 +129,6 @@ class _SalesRepository {
       if (response.statusCode == 200 || response.statusCode == 404) {
         SalesListModel salesListModel =
             SalesListModel.fromJson(jsonDecode(response.body));
-
         return salesListModel;
       } else {
         return null;
@@ -236,13 +235,32 @@ class _SalesRepository {
     File? image,
     String? note,
   }) async {
-    String token = await _getJWT();
     String? imageBase64 = image != null ? await imageToBase64(image) : null;
 
     //Item Conversion
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
 
+      List<Map<String, dynamic>> _newVariation = [];
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        for (var _v in item.variation!) {
+          _newVariation.add({
+            'color_id': _v.color?.id,
+            'size_id': _v.size?.id,
+            'weight_id': _v.weight?.id,
+            'capacity_id': _v.capacity?.id,
+            'type_id': _v.type?.id,
+            'serial_no':
+                item.productType == TransactionableProductType.VARIATION
+                    ? item.selectedSerialNo
+                    : [],
+            "quantity": item.productType == TransactionableProductType.VARIATION
+                ? item.quantity
+                : null,
+          });
+        }
+      }
+      print(item.productType);
       num? _totalPrice = item.salePrice * item.quantity;
       return {
         "product_id": item.productId,
@@ -251,8 +269,11 @@ class _SalesRepository {
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
         "total_price": "$_totalPrice",
-        "serial_no": item.selectedSerialNo ?? [],
-        "variation": item.variation ?? [],
+        "warehouse_id": item.warehouseId,
+        "serial_no": item.productType == TransactionableProductType.VARIATION
+            ? []
+            : item.selectedSerialNo,
+        "variation": _newVariation,
       };
     });
 
@@ -268,7 +289,6 @@ class _SalesRepository {
       "name": buyerName,
       "phone": buyerPhoneNumber,
       "user_id": "$userID",
-      "warehouse_id": warehouseID == null ? null : "$warehouseID",
       "sale_date": "$saleDate",
       "items": newItems,
       "total_amount": "$subtotalAmount",
@@ -302,28 +322,29 @@ class _SalesRepository {
       "image": imageBase64
     };
 
-    try {
-      dio.Response response = await dioClient.post(
-        _apiConf.baseUrl + _apiConf.sale,
-        options: dio.Options(
-          headers: {
-            "Authorization": "Bearer $token",
-            "Accept": "application/json",
-          },
-        ),
-        data: newSale,
-      );
-      return {
-        "statusCode": response.statusCode,
-        "message": response.data,
-      };
-    } on dio.DioException catch (e) {
-      print(e.response?.data);
-      return {
-        "statusCode": -1,
-        "message": e.response?.data,
-      };
-    }
+    log(jsonEncode(newSale));
+    // try {
+    //   dio.Response response = await dioClient.post(
+    //     _apiConf.baseUrl + _apiConf.sale,
+    //     options: dio.Options(
+    //       headers: {
+    //         "Authorization": "Bearer ${_getJWT()}",
+    //         "Accept": "application/json",
+    //       },
+    //     ),
+    //     data: newSale,
+    //   );
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "message": response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   print(e.response?.data);
+    //   return {
+    //     "statusCode": -1,
+    //     "message": e.response?.data,
+    //   };
+    // }
   }
   //------Add Sale-------//
 
@@ -359,20 +380,40 @@ class _SalesRepository {
     num? installmentAmount,
     List<daysModel.Day>? daysID,
 
-    //Bank Payment
+    //Bank & Mobile Banking Payment
     int? bankID,
     String? transactionID,
 
-    //
+    //Cheque Payment
+    String? chequeNo,
     File? image,
     String? note,
   }) async {
-    String token = await _getJWT();
     String? imageBase64 = image != null ? await imageToBase64(image) : null;
 
     //Item Conversion
     List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
       final item = items[index];
+
+      List<Map<String, dynamic>> _newVariation = [];
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        for (var _v in item.variation!) {
+          _newVariation.add({
+            'color_id': _v.color?.id,
+            'size_id': _v.size?.id,
+            'weight_id': _v.weight?.id,
+            'capacity_id': _v.capacity?.id,
+            'type_id': _v.type?.id,
+            'serial_no':
+                item.productType == TransactionableProductType.VARIATION
+                    ? item.selectedSerialNo
+                    : [],
+            "quantity": item.productType == TransactionableProductType.VARIATION
+                ? item.quantity
+                : null,
+          });
+        }
+      }
 
       num? _totalPrice = item.salePrice * item.quantity;
       return {
@@ -382,8 +423,9 @@ class _SalesRepository {
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
         "total_price": "$_totalPrice",
+        "warehouse_id": item.warehouseId,
         "serial_no": item.selectedSerialNo ?? [],
-        "variation": item.variation ?? [],
+        "variation": _newVariation,
       };
     });
 
@@ -399,7 +441,6 @@ class _SalesRepository {
       "name": buyerName,
       "phone": buyerPhoneNumber,
       "user_id": "$userID",
-      "warehouse_id": warehouseID == null ? null : "$warehouseID",
       "sale_date": "$saleDate",
       "items": newItems,
       "total_amount": "$subtotalAmount",
@@ -433,28 +474,29 @@ class _SalesRepository {
       "image": imageBase64
     };
 
-    try {
-      dio.Response response = await dioClient.put(
-        _apiConf.baseUrl + _apiConf.sale + '/$saleID',
-        options: dio.Options(
-          headers: {
-            "Authorization": "Bearer $token",
-            "Accept": "application/json",
-          },
-        ),
-        data: newSale,
-      );
-      return {
-        "statusCode": response.statusCode,
-        "message": response.data,
-      };
-    } on dio.DioException catch (e) {
-      print(e.response?.data);
-      return {
-        "statusCode": -1,
-        "message": e.response?.data,
-      };
-    }
+    log(jsonEncode(newSale));
+    // try {
+    //   dio.Response response = await dioClient.put(
+    //     _apiConf.baseUrl + _apiConf.sale + '/$saleID',
+    //     options: dio.Options(
+    //       headers: {
+    //         "Authorization": "Bearer ${_getJWT()}",
+    //         "Accept": "application/json",
+    //       },
+    //     ),
+    //     data: newSale,
+    //   );
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "message": response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   print(e.response?.data);
+    //   return {
+    //     "statusCode": -1,
+    //     "message": e.response?.data,
+    //   };
+    // }
   }
   //------Edit Sale-------//
 
