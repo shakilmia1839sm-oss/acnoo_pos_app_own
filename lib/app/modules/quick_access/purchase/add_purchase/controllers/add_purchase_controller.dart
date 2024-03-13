@@ -14,7 +14,7 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/products/products_repo.dart';
-import '../../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../../data/products/purchase/purchase_list_model.dart' as pLm;
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart';
@@ -104,14 +104,15 @@ class AddPurchaseController extends GetxController {
 
   //-----------Purchase Editing Functions----------//
   bool isEditMode = false;
-  PurchaseData? editPurchaseValue;
+  pLm.PurchaseData? editPurchaseValue;
+
   Future<void> checkIfEditMode(bool mode) async {
     if (mode) {
       // If in edit mode, try to get the value associated with the key
       var argumentValue = Get.arguments?["editPurchaseValue"];
 
       // Check if the argumentValue is not null and is of type Product
-      if (argumentValue != null && argumentValue is PurchaseData) {
+      if (argumentValue != null && argumentValue is pLm.PurchaseData) {
         editPurchaseValue = argumentValue;
 
         //Change Party Data based
@@ -146,10 +147,14 @@ class AddPurchaseController extends GetxController {
 
         //Retrive Added Items
         for (final purchase in editPurchaseValue!.purchaseDetails!) {
+          final bool _isVariation =
+              !(purchase.variation == null || purchase.variation!.isEmpty);
+
           List<pdm.CustomVariation> _variationList = [];
-          if (purchase.variation != null && purchase.variation!.isNotEmpty) {
+          if (_isVariation) {
             for (final _v in purchase.variation!) {
               final _variation = pdm.CustomVariation(
+                id: _v.id,
                 color: pdc.ProductColor(id: _v.colorId),
                 size: pds.ProductSize(id: _v.sizeId),
                 weight: pdw.Weight(id: _v.weightId),
@@ -162,6 +167,38 @@ class AddPurchaseController extends GetxController {
             }
           }
 
+          List<String>? _prevSerial = [];
+          List<String>? _selectedSerial = [];
+
+          if (!_isVariation) {
+            _prevSerial = purchase.product?.serialNo;
+            _selectedSerial = purchase.serialNo;
+          } else {
+            final _pVS = purchase.product?.productStocks?.firstWhereOrNull(
+              (prevData) => _variationList.any(
+                (currData) {
+                  return prevData.colorId == currData.color?.id &&
+                      prevData.sizeId == currData.size?.id &&
+                      prevData.weightId == currData.weight?.id &&
+                      prevData.capacityId == currData.capacity?.id &&
+                      prevData.typeId == currData.type?.id;
+                },
+              ),
+            );
+            _prevSerial.addAll(_pVS?.serialNo ?? []);
+            final _sVS = purchase.variation?.firstWhereOrNull(
+              (prevData) => _variationList.any((currData) {
+                return prevData.colorId == currData.color?.id &&
+                    prevData.sizeId == currData.size?.id &&
+                    prevData.weightId == currData.weight?.id &&
+                    prevData.capacityId == currData.capacity?.id &&
+                    prevData.typeId == currData.type?.id;
+              }),
+            );
+
+            _selectedSerial.addAll(_sVS?.serialNo ?? []);
+          }
+
           final _nP = TransactionableProduct(
             productId: "${purchase.product?.id ?? 0}",
             productName: purchase.product?.name ?? '',
@@ -171,15 +208,15 @@ class AddPurchaseController extends GetxController {
             salePrice: purchase.salePrice ?? 0,
             wholesalePrice: purchase.wholesalePrice ?? 0,
             dealerPrice: purchase.dealerPrice ?? 0,
-            productType:
-                (purchase.variation == null || purchase.variation!.isEmpty)
-                    ? TransactionableProductType.STANDARD
-                    : TransactionableProductType.VARIATION,
-            serialNo: purchase.product?.serialNo,
-            selectedSerialNo: purchase.serialNo,
-            discountInPercent: null,
+            productType: _isVariation
+                ? TransactionableProductType.STANDARD
+                : TransactionableProductType.VARIATION,
+            serialNo: _prevSerial,
+            selectedSerialNo: _selectedSerial,
+            discountInPercent: purchase.product?.discountPercent,
             unit: null,
             warehouseId: purchase.warehouseId,
+            warehouseName: purchase.warehouse?.name,
             variation: _variationList,
           );
           purchaseRepo.items.add(_nP);
@@ -522,8 +559,8 @@ class AddPurchaseController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
 
-            PurchaseData? _purchaseInvoiceData =
-                PurchaseData.fromJson(result['message']?['data']?['purchase']);
+            pLm.PurchaseData? _purchaseInvoiceData = pLm.PurchaseData.fromJson(
+                result['message']?['data']?['purchase']);
             Get.offNamed(
               'invoice-print-setting',
               arguments: {'invoiceData': _purchaseInvoiceData},
@@ -578,8 +615,8 @@ class AddPurchaseController extends GetxController {
             productRepo.updateProductList();
             partiesRepo.updatePartiesList();
 
-            PurchaseData? _purchaseInvoiceData =
-                PurchaseData.fromJson(result['message']?['data']?['purchase']);
+            pLm.PurchaseData? _purchaseInvoiceData = pLm.PurchaseData.fromJson(
+                result['message']?['data']?['purchase']);
             Get.offNamed(
               'invoice-print-setting',
               arguments: {'invoiceData': _purchaseInvoiceData},
