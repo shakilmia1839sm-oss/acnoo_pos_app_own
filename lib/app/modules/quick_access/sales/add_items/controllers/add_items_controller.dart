@@ -41,11 +41,16 @@ class AddItemsController extends GetxController {
         bool? _isPercent = editItem?.isPercentDiscount;
         selectedProduct(editItem);
 
+        if (editItem?.productType == TransactionableProductType.VARIATION) {
+          selectedSerial.addAll(editItem?.selectedSerialNo ?? []);
+          availableSerial.addAll(editItem?.serialNo ?? []);
+        } else {
+          selectedSerial.addAll(editItem?.selectedSerialNo ?? []);
+          availableSerial.addAll(editItem?.serialNo ?? []);
+        }
+
         availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
-        selectedSerial.addAll(selectedProduct.value?.selectedSerialNo ?? []);
-
         itemNameController.text = editItem?.productName ?? '';
-
         quantityController.text = editItem?.quantity.addCommaSeparator ?? "";
         freeQuantityController.text =
             editItem?.freeQuantity.addCommaSeparator ?? "";
@@ -56,6 +61,7 @@ class AddItemsController extends GetxController {
             editItem?.dealerPrice.addCommaSeparator ?? "";
         wholesalePriceController.text =
             editItem?.wholesalePrice.addCommaSeparator ?? "";
+
         discountSalesPriceController.text = (_isPercent ?? false)
             ? editItem?.discountInPercent?.toString() ?? ''
             : editItem?.discount?.addCommaSeparator ?? '';
@@ -95,37 +101,35 @@ class AddItemsController extends GetxController {
   //--------Handle Product Selection---------//
   TransactionableProduct? _handleConvertingItem(pslm.Product? product) {
     if (product == null) return null;
-    final _variation = pdm.CustomVariation(
-      color: pdc.ProductColor(id: product.colorId),
-      size: pds.ProductSize(id: product.sizeId),
-      weight: pdw.Weight(id: product.weightId),
-      capacity: pdcp.Capacity(id: product.capacityId),
-      type: pdT.Types(id: product.typeId),
-      serialNo: product.productType?.trim().toLowerCase() == 'standard'
-          ? null
-          : product.serialNo,
-      quantity: product.productType?.trim().toLowerCase() == 'standard'
-          ? null
-          : product.quantity,
-    );
+
+    final isStandardProduct =
+        product.productType?.trim().toLowerCase() == 'standard';
+    final _variation = isStandardProduct
+        ? null
+        : pdm.CustomVariation(
+            color: pdc.ProductColor(id: product.colorId),
+            size: pds.ProductSize(id: product.sizeId),
+            weight: pdw.Weight(id: product.weightId),
+            capacity: pdcp.Capacity(id: product.capacityId),
+            type: pdT.Types(id: product.typeId),
+            serialNo: product.serialNo,
+            quantity: product.quantity,
+          );
 
     return TransactionableProduct(
       productId: product.id.toString(),
       productName: product.name ?? '',
-      quantity: product.quantity ?? 0,
-      freeQuantity: product.freeQuantity ?? 0,
+      quantity: isStandardProduct ? 0 : product.quantity ?? 0,
+      freeQuantity: isStandardProduct ? 0 : product.freeQuantity ?? 0,
       purchasePrice: product.purchasePrice ?? 0,
       salePrice: product.salePrice ?? 0,
       wholesalePrice: product.wholesalePrice ?? 0,
       dealerPrice: product.dealerPrice ?? 0,
-      productType: product.productType?.trim().toLowerCase() == 'standard'
+      productType: isStandardProduct
           ? TransactionableProductType.STANDARD
           : TransactionableProductType.VARIATION,
-      // unit: product.unit,
-      serialNo: product.serialNo ?? [],
-      variation: product.productType?.trim().toLowerCase() == 'standard'
-          ? []
-          : [_variation],
+      serialNo: isStandardProduct ? [] : product.serialNo ?? [],
+      variation: isStandardProduct ? [] : [_variation!],
       warehouseId: isEditMode ? product.warehouseId : null,
     );
   }
