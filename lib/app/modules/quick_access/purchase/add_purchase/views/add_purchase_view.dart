@@ -1377,7 +1377,7 @@ class AddPurchaseView extends StatelessWidget {
                                               children: [
                                                 Expanded(
                                                   child: Text(
-                                                    'Balance Due',
+                                                    'Due Amount',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
