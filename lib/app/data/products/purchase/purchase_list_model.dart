@@ -469,6 +469,7 @@ class PurchaseDetail {
 }
 
 class Variation {
+  int? id;
   int? colorId;
   int? sizeId;
   int? weightId;
@@ -478,6 +479,7 @@ class Variation {
   List<String>? serialNo;
 
   Variation({
+    this.id,
     this.colorId,
     this.sizeId,
     this.weightId,
@@ -488,6 +490,7 @@ class Variation {
   });
 
   factory Variation.fromJson(Map<String, dynamic> json) => Variation(
+        id: json["id"],
         colorId: int.tryParse(json["color_id"].toString()),
         sizeId: int.tryParse(json["size_id"].toString()),
         weightId: int.tryParse(json["weight_id"].toString()),
@@ -500,6 +503,7 @@ class Variation {
       );
 
   Map<String, dynamic> toJson() => {
+        "id": id,
         "color_id": colorId,
         "size_id": sizeId,
         "weight_id": weightId,
@@ -544,6 +548,7 @@ class Product {
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
+  List<Variation>? productStocks;
 
   Product({
     this.id,
@@ -578,6 +583,7 @@ class Product {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
+    this.productStocks,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -625,6 +631,10 @@ class Product {
         deletedAt: json["deleted_at"] == null
             ? null
             : DateTime.parse(json["deleted_at"]),
+        productStocks: json["product_stocks"] == null
+            ? []
+            : List<Variation>.from(
+                json["product_stocks"]!.map((x) => Variation.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -661,6 +671,9 @@ class Product {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "deleted_at": deletedAt?.toIso8601String(),
+        "product_stocks": productStocks == null
+            ? []
+            : List<dynamic>.from(productStocks!.map((x) => x.toJson())),
       };
 }
 
