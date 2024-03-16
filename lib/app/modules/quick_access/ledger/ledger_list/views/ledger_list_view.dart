@@ -1,128 +1,176 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
-import 'package:unicons/unicons.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../controllers/ledger_list_controller.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../data/business/parties/party_ledger_list_model.dart'
+    as pllm;
 
-class LedgerListView extends GetView<LedgerListController> {
-  const LedgerListView({Key? key}) : super(key: key);
+class LedgerListView extends StatelessWidget {
+  const LedgerListView({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Ledger'),
-        actions: [
-          Padding(
-            padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-            child: DropdownButton2(
-              underline: SizedBox(),
-              style: AcnooTextStyle.kSubtitleText.copyWith(
-                fontSize: 12.spMax,
-                color: AcnooAppColors.k02,
-              ),
-              customButton: Container(
-                padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: AcnooAppColors.kLine,
-                  ),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Row(
-                  children: [
-                    Obx(
-                      () => Text(
-                        controller.selectedFilterFrequency.value,
-                        style: AcnooTextStyle.kSubtitleText.copyWith(
-                          fontSize: 12.spMax,
-                          fontWeight: FontWeight.w500,
-                          color: AcnooAppColors.kWhite,
-                        ),
+    return GetBuilder<LedgerListController>(
+      init: LedgerListController(),
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
+
+          return GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: Scaffold(
+              appBar: AppBar(title: const Text('Ledger')),
+              body: AcnooScaffoldContainer(
+                topBar: AcnooSearchInputField(
+                  onFilterTap: () => showModalBottomSheet(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(30),
                       ),
                     ),
-                    RSizedBox(width: 6),
-                    Icon(
-                      UniconsLine.angle_down,
-                      size: 16.sp,
-                      color: AcnooAppColors.kWhite,
+                    context: context,
+                    builder: (context) => AcnooFilterBottomSheet<int?>(
+                      filters: [
+                        AcnooCustomFilters(
+                          title: 'Party Type*',
+                          filterItems: {
+                            null: 'All',
+                            1: 'Supplier',
+                            2: 'Dealer',
+                            3: 'Retailer',
+                            4: 'Wholesaler',
+                          }
+                              .entries
+                              .map(
+                                (e) => DropdownMenuItem<int?>(
+                                  child: Text(e.value),
+                                  value: e.key,
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      ],
+                      selectedValues: {
+                        'Party Type*': controller.selectedPartyType,
+                      },
+                      onChanged: (value) {
+                        controller.selectedPartyType = value?['Party Type*'];
+                        controller.pagingController.refresh();
+                      },
                     ),
-                  ],
-                ),
-              ),
-              dropdownStyleData: DropdownStyleData(width: 110.w),
-              items: controller.filterFrequency
-                  .map(
-                    (e) => DropdownMenuItem(
-                      child: Text(e),
-                      value: e,
-                    ),
-                  )
-                  .toList(),
-              onChanged: (value) =>
-                  controller.selectedFilterFrequency.value = value!,
-            ),
-          )
-        ],
-      ),
-      body: AcnooScaffoldContainer(
-        topBar: Column(
-          children: [
-            TabBar(
-              controller: controller.tabController,
-              labelColor: AcnooAppColors.kPrimary,
-              unselectedLabelColor: AcnooAppColors.k03,
-              isScrollable: true,
-              tabs: controller.roleList
-                  .map(
-                    (e) => Tab(text: e),
-                  )
-                  .toList(),
-            ),
-            Padding(
-              padding: REdgeInsets.fromLTRB(20, 16, 20, 12),
-              child: TextFormField(
-                decoration: AcnooInputDecoration.kSearchTextField.copyWith(
-                  prefixIcon: Icon(FeatherIcons.search, size: 24.sp),
-                  hintText: 'Search here...',
-                ),
-              ),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Flexible(
-              child: TabBarView(
-                controller: controller.tabController,
-                children: controller.roleList.map(
-                  (role) {
-                    final filteredCustomers = controller.customerList
-                        .where((customer) => customer.role == role)
-                        .toList();
-                    return ListView.builder(
-                      itemCount: filteredCustomers.length,
-                      itemBuilder: (context, index) => SizedBox(),
-                      //  CustomerTile(
-                      //   onTap: () => Get.toNamed(
-                      //     '/ledger-details',
-                      //     arguments: {'customer': filteredCustomers[index]},
-                      //   ),
-                      //   customer: filteredCustomers[index],
-                      // ),
-                    );
+                  ),
+                  onChanged: (value) {
+                    controller.searchController.text = value;
+                    controller.pagingController.refresh();
                   },
-                ).toList(),
+                ).marginAll(20.fHeight(_size)),
+                child: RefreshIndicator.adaptive(
+                  onRefresh: () =>
+                      Future.sync(() => controller.pagingController.refresh()),
+                  child: PagedListView(
+                    pagingController: controller.pagingController,
+                    padding: EdgeInsets.only(bottom: 80),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    builderDelegate: PagedChildBuilderDelegate<pllm.Datum?>(
+                      itemBuilder: (context, item, index) {
+                        final num _closingBalance =
+                            ((item?.balance ?? 0) - (item?.partyTotalDue ?? 0));
+
+                        return __buildDuePartyTile(
+                          context,
+                          partyName: item?.name ?? 'N/A',
+                          partyType: int.tryParse(item?.partyType ?? '0'),
+                          closingBalance: _closingBalance,
+                          onTap: () async => await Get.toNamed(
+                            '/ledger-details/?id=${item?.id}',
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
               ),
             ),
-          ],
-        ),
+          );
+        },
       ),
+    );
+  }
+
+  Widget __buildDuePartyTile(
+    BuildContext context, {
+    String? partyName,
+    int? partyType,
+    required num closingBalance,
+    void Function()? onTap,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints.biggest;
+        return ListTile(
+          onTap: onTap,
+          horizontalTitleGap: 12.fWidth(_size),
+          visualDensity: VisualDensity(horizontal: -2, vertical: -2),
+          leading: AcnooInitialsAvatar(
+            fullName: partyName ?? 'N/A',
+          ),
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                partyName ?? '',
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AcnooAppColors.k02,
+                    ),
+              ),
+              Text(
+                "\$${closingBalance.abs().addCommaSeparator}",
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AcnooAppColors.k02,
+                    ),
+              ),
+            ],
+          ),
+          subtitle: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                switch (partyType) {
+                  1 => 'Supplier',
+                  2 => 'Dealer',
+                  3 => 'Retailer',
+                  4 => 'Wholesaler',
+                  _ => 'Retailer',
+                },
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: switch (partyType) {
+                        1 => AcnooAppColors.kPrimary,
+                        2 => AcnooAppColors.k07,
+                        3 => AcnooAppColors.k09,
+                        4 => AcnooAppColors.k06,
+                        _ => AcnooAppColors.k09,
+                      },
+                    ),
+              ),
+              Text(
+                closingBalance <= 0 ? 'Due' : 'Advance',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: closingBalance <= 0
+                          ? AcnooAppColors.k05
+                          : AcnooAppColors.k09,
+                    ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

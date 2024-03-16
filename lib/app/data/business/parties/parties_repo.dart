@@ -10,6 +10,7 @@ import '../../../widgets/constants.dart' show AcnooUtils;
 import '../../../../services/storage_service/local_storage_service.dart';
 import 'add_parties_model.dart';
 import 'parties_model.dart';
+import 'party_ledger_list_model.dart' as pllm;
 
 class _PartiesRepository {
   final GetStorage _box = GetStorage();
@@ -293,6 +294,34 @@ class _PartiesRepository {
         "statusCode": e.response?.statusCode,
         "message": e.response?.data,
       };
+    }
+  }
+
+  Future<pllm.PartyLedgerListModel?> getPartyLedgerList({
+    int? nextPage,
+    int? perPage,
+    String? search,
+    int? filter,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.partyLedgerList,
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+        queryParameters: {
+          "page": nextPage,
+          "per_page": perPage,
+          "search": search,
+          "filter": filter,
+        },
+      );
+      final _model = pllm.PartyLedgerListModel.fromJson(_response.data);
+
+      return _model;
+    } on dio.DioException catch (e) {
+      print(e.error.toString());
+      return null;
     }
   }
 }

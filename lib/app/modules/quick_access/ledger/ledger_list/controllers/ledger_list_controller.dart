@@ -1,40 +1,64 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../../data/customer_demo.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/parties/party_ledger_list_model.dart'
+    as pllm;
 
-class LedgerListController extends GetxController
-    with GetSingleTickerProviderStateMixin {
-  final RxList<AcnooDemoCustomer> customerList =
-      AcnooDemoCustomerList.demoCustomers.obs;
+class LedgerListController extends GetxController {
+  final partiesRepo = PartiesRepoSingleton.instance;
 
-  //TabBarController  & Titles
-  late TabController tabController;
-  RxList<String> roleList = <String>[].obs;
-  void extractRoles() {
-    roleList.clear();
-    for (var customer in customerList) {
-      if (!roleList.contains(customer.role)) {
-        roleList.add(customer.role);
+  //------------Ledger List Pagination Properties------------//
+  final PagingController<int, pllm.Datum?> pagingController =
+      PagingController(firstPageKey: 1);
+  bool _isLastPage = false;
+  late final searchController = TextEditingController();
+  int? selectedPartyType;
+
+  Future<List<pllm.Datum>> getLedgerList(int pageKey) async {
+    pllm.PartyLedgerListModel? _data;
+    try {
+      final result = await partiesRepo.getPartyLedgerList(
+        nextPage: pageKey,
+        search: searchController.text,
+        perPage: 10,
+        filter: selectedPartyType,
+      );
+
+      if (result != null) {
+        _data = result;
+        _isLastPage = _data.data?.lastPage == _data.data?.currentPage;
+        return _data.data?.data ?? [];
       }
+    } catch (error) {
+      pagingController.error = error;
+      print('Error fetching ledger list: $error');
     }
+    return [];
   }
 
-  //Filter By Frequency
-  List<String> filterFrequency = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-  ];
-  RxString selectedFilterFrequency = ''.obs;
+  Future<void> pagination({required int pageKey}) async {
+    try {
+      final newItems = await getLedgerList(pageKey);
+
+      if (_isLastPage) {
+        pagingController.appendLastPage(newItems);
+      } else {
+        final nextPageKey = pageKey + 1;
+        pagingController.appendPage(newItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+  //------------Ledger List Pagination Properties------------//
 
   @override
   void onInit() {
+    pagingController.addPageRequestListener(
+      (pageKey) => pagination(pageKey: pageKey),
+    );
     super.onInit();
-    selectedFilterFrequency.value = filterFrequency.first;
-
-    extractRoles();
-    tabController = TabController(length: roleList.length, vsync: this);
   }
 }
