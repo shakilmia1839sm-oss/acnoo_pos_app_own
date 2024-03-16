@@ -36,8 +36,6 @@ import '../modules/home/modules/reports/views/reports_view.dart';
 import '../modules/home/modules/user_settings/bindings/user_settings_binding.dart';
 import '../modules/home/modules/user_settings/views/user_settings_view.dart';
 import '../modules/home/views/home_view.dart';
-import '../modules/user_settings/invoice_prefix/bindings/invoice_prefix_binding.dart';
-import '../modules/user_settings/invoice_prefix/views/invoice_prefix_view.dart';
 import '../modules/online_store/add_new_store/bindings/add_new_store_binding.dart';
 import '../modules/online_store/add_new_store/views/add_new_store_view.dart';
 import '../modules/online_store/all_online_store_item/bindings/all_online_store_item_binding.dart';
@@ -232,6 +230,8 @@ import '../modules/user_settings/employee_management/modules/view_employee_detai
 import '../modules/user_settings/employee_management/views/employee_management_view.dart';
 import '../modules/user_settings/feedback_list/bindings/feedback_list_binding.dart';
 import '../modules/user_settings/feedback_list/views/feedback_list_view.dart';
+import '../modules/user_settings/invoice_prefix/bindings/invoice_prefix_binding.dart';
+import '../modules/user_settings/invoice_prefix/views/invoice_prefix_view.dart';
 import '../modules/user_settings/invoice_printing/invoice_print_setting/bindings/invoice_print_setting_binding.dart';
 import '../modules/user_settings/invoice_printing/invoice_print_setting/views/invoice_print_setting_view.dart';
 import '../modules/user_settings/invoice_printing/print_invoice/bindings/print_invoice_binding.dart';
@@ -258,6 +258,8 @@ import '../modules/user_settings/support_helpdesk/bindings/support_helpdesk_bind
 import '../modules/user_settings/support_helpdesk/views/support_helpdesk_view.dart';
 import '../modules/user_settings/terms_conditions/bindings/terms_conditions_binding.dart';
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
+import '../modules/quick_access/product/warehouse_list/modules/warehouse_details/bindings/warehouse_details_binding.dart';
+import '../modules/quick_access/product/warehouse_list/modules/warehouse_details/views/warehouse_details_view.dart';
 
 // Previous SplashView
 
@@ -947,6 +949,11 @@ class AppPages {
       name: _Paths.INVOICE_PREFIX,
       page: () => const InvoicePrefixView(),
       binding: InvoicePrefixBinding(),
+    ),
+    GetPage(
+      name: _Paths.WAREHOUSE_DETAILS,
+      page: () => const WarehouseDetailsView(),
+      binding: WarehouseDetailsBinding(),
     ),
   ];
 }
