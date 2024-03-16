@@ -1,6 +1,7 @@
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
 
 class WarehouseListController extends GetxController {
   final warehouseRepo = WarehouseRepoSingleton.instance;
@@ -12,7 +13,8 @@ class WarehouseListController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
-  Future<void> deleteWarehouse(int warehouseID) async {
+  Future<void> deleteWarehouse(int? warehouseID) async {
+    if (warehouseID == null) return;
     await Get.showOverlay(
       asyncFunction: () async {
         try {
@@ -26,9 +28,7 @@ class WarehouseListController extends GetxController {
       loadingWidget: Center(
         child: CircularProgressIndicator(),
       ),
-    ).then(
-      (value) => update(),
-    );
+    ).then((value) => update());
   }
 
   RxBool foundWarehouse = RxBool(false);

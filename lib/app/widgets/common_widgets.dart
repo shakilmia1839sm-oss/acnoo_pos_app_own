@@ -1,4 +1,5 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -597,12 +598,14 @@ class AcnooInfoRow extends StatelessWidget {
     this.titleTextStyle,
     this.valueTextStyle,
     this.width = 160,
+    this.onTap,
   }) : super(key: key);
   final double? width;
   final String title;
   final String? value;
   final TextStyle? titleTextStyle;
   final TextStyle? valueTextStyle;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -632,8 +635,11 @@ class AcnooInfoRow extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(
-              '$value',
+            child: Text.rich(
+              TextSpan(
+                text: value,
+                recognizer: TapGestureRecognizer()..onTap = onTap,
+              ),
               style: valueTextStyle ??
                   AcnooTextStyle.kSubtitleText.copyWith(fontSize: 14.spMax),
             ),
