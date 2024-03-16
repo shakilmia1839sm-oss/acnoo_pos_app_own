@@ -89,7 +89,7 @@ class LedgerListView extends StatelessWidget {
                           partyType: int.tryParse(item?.partyType ?? '0'),
                           closingBalance: _closingBalance,
                           onTap: () async => await Get.toNamed(
-                            '/ledger-details/?id=${item?.id}',
+                            '/ledger-details/?id=${item?.id}&partyName=${item?.name}',
                           ),
                         );
                       },
