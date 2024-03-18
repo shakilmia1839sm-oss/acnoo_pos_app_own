@@ -4,6 +4,8 @@ import '../weight/weights_mode.dart' as weightModel;
 import '../capacity/capacities_model.dart' as capacityModel;
 import '../types/types_model.dart' as typeModel;
 
+import '../../../../core/helpers/extensions.dart';
+
 class ProductsModel {
   bool? success;
   Message? message;
@@ -153,7 +155,7 @@ class Product {
   int? pModelId;
   int? unitId;
   String? name;
-  String? productType;
+  ProductType? productType;
   int? quantity;
   int? freeQuantity;
   int? lowQuantity;
@@ -214,7 +216,11 @@ class Product {
         pModelId: json["p_model_id"],
         unitId: json["unit_id"],
         name: json["name"],
-        productType: json["product_type"],
+        productType: json["product_type"] == null
+            ? null
+            : json["product_type"]?.trim().toLowerCase() == 'standard'
+                ? ProductType.Standard
+                : ProductType.Variation,
         quantity: json["quantity"],
         freeQuantity: json["free_quantity"],
         lowQuantity: json["low_quantity"],
@@ -263,7 +269,7 @@ class Product {
         "p_model_id": pModelId,
         "unit_id": unitId,
         "name": name,
-        "product_type": productType,
+        "product_type": productType?.name.toTitleCase,
         "quantity": quantity,
         "free_quantity": freeQuantity,
         "low_quantity": lowQuantity,
@@ -288,6 +294,8 @@ class Product {
             : List<dynamic>.from(productStocks!.map((x) => x.toJson())),
       };
 }
+
+enum ProductType { Standard, Variation }
 
 class Brand {
   int? id;
