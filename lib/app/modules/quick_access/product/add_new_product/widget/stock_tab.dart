@@ -12,38 +12,40 @@ class StockTab extends StatelessWidget {
       child: Column(
         children: [
           // Product Quantity Field
-          Visibility(
-            // visible: controller.drawerSettings["item_stock"]!["quantity"]!,
-            child: TextFormField(
-              controller: controller.productQtyController,
-              keyboardType: TextInputType.number,
-              enabled: controller.selectedProductType.value == 'Standard',
-              readOnly: controller.serialNumbers.isNotEmpty,
-              decoration: InputDecoration(
-                labelText: 'Quantity*',
-                hintText: 'Enter Quantity',
+          TextFormField(
+            controller: controller.productQtyController,
+            keyboardType: TextInputType.number,
+            enabled: controller.selectedProductType.value ==
+                productModel.ProductType.Standard,
+            readOnly: controller.serialNumbers.isNotEmpty,
+            decoration: InputDecoration(
+              labelText: controller.selectedProductType.value ==
+                      productModel.ProductType.Variation
+                  ? 'Total Qty'
+                  : 'Quantity*',
+              hintText: 'Enter Quantity',
 
-                // Add Serial No.
-                suffixIcon: Visibility(
-                  visible:
-                      controller.drawerSettings["item_stock"]!["serial_no"]!,
-                  child: IconButton(
-                    onPressed: () => _getSerialPopup(
-                      context,
-                      controller: controller,
-                    ),
-                    icon: Icon(FeatherIcons.list),
+              // Add Serial No.
+              suffixIcon: Visibility(
+                visible: controller.selectedProductType.value ==
+                        productModel.ProductType.Standard &&
+                    controller.drawerSettings["item_stock"]!["serial_no"]!,
+                child: IconButton(
+                  onPressed: () => _getSerialPopup(
+                    context,
+                    controller: controller,
                   ),
+                  icon: Icon(FeatherIcons.list),
                 ),
               ),
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                AcnooInputNumberFormatter.commaSeparator,
-              ],
-              onTap: () =>
-                  AcnooUtils.clearIfZero(controller.productQtyController),
-            ).marginOnly(bottom: 20),
-          ),
+            ),
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              AcnooInputNumberFormatter.commaSeparator,
+            ],
+            onTap: () =>
+                AcnooUtils.clearIfZero(controller.productQtyController),
+          ).marginOnly(bottom: 20),
 
           // Product Free Quantity
           Visibility(
