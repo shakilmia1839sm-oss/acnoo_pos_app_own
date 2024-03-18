@@ -5,7 +5,7 @@ class TransactionableProduct {
   String productName;
   int? warehouseId;
   String? warehouseName;
-  pm.Unit? unit;
+  pm.Brand? unit;
   num? discount;
   num? discountInPercent;
   bool? isPercentDiscount;
@@ -48,7 +48,7 @@ class TransactionableProduct {
     String? productName,
     int? warehouseId,
     String? warehouseName,
-    pm.Unit? unit,
+    pm.Brand? unit,
     num? discount,
     num? discountInPercent,
     bool? isPercentDiscount,
