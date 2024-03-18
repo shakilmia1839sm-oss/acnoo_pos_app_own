@@ -3,6 +3,7 @@ import '../sizes/sizes_model.dart' as sizeModel;
 import '../weight/weights_mode.dart' as weightModel;
 import '../capacity/capacities_model.dart' as capacityModel;
 import '../types/types_model.dart' as typeModel;
+import '../warehouse/warehouse_model.dart' as warehouseModel;
 
 import '../../../../core/helpers/extensions.dart';
 
@@ -489,6 +490,7 @@ class CustomVariation {
   capacityModel.Capacity? capacity;
   typeModel.Types? type;
   List<String>? serialNo;
+  warehouseModel.Warehouse? warehouse;
   num? quantity;
   num? purchasePrice;
   num? salePrice;
@@ -505,6 +507,7 @@ class CustomVariation {
     this.capacity,
     this.type,
     this.serialNo,
+    this.warehouse,
     this.quantity,
     this.purchasePrice,
     this.salePrice,
@@ -521,6 +524,7 @@ class CustomVariation {
       weight: weightModel.Weight.fromJson(json['weight']),
       capacity: capacityModel.Capacity.fromJson(json['capacity']),
       type: typeModel.Types.fromJson(json['type']),
+      warehouse: warehouseModel.Warehouse.fromJson(json['warehouse']),
       serialNo: json["serial_no"] == null
           ? []
           : List<String>.from(json["serial_no"]!.map((x) => x)),
@@ -543,7 +547,8 @@ class CustomVariation {
       'type': type?.toJson(),
       "serial_no":
           serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
-      'quantity': quantity,
+      "warehouse": warehouse?.toJson(),
+      "quantity": quantity,
       "purchase_price": purchasePrice,
       "sale_price": salePrice,
       "wholesale_price": wholesalePrice,
