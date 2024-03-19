@@ -139,14 +139,17 @@ class __AddVariationPageState extends State<__AddVariationPage> {
 
   @override
   void initState() {
-    _initRepos().then((value) => setState(() {}));
-    _isEditMode = widget.variation != null;
-    _checkIfEditMode(_isEditMode);
+    if (mounted) {
+      _initRepos().then((value) => setState(() {}));
+      _isEditMode = widget.variation != null;
+      _checkIfEditMode(_isEditMode);
+    }
     super.initState();
   }
 
   @override
   void dispose() {
+    if (!mounted) return;
     _qtyController.dispose();
     _purchasePriceController.dispose();
     _salesPriceController.dispose();
