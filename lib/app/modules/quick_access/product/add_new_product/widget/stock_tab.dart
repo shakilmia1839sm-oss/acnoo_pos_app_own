@@ -43,8 +43,12 @@ class StockTab extends StatelessWidget {
               FilteringTextInputFormatter.digitsOnly,
               AcnooInputNumberFormatter.commaSeparator,
             ],
-            onTap: () =>
-                AcnooUtils.clearIfZero(controller.productQtyController),
+            onTap: () {
+              if (controller.serialNumbers.isNotEmpty) {
+                _getSerialPopup(context, controller: controller);
+              }
+              AcnooUtils.clearIfZero(controller.productQtyController);
+            },
           ).marginOnly(bottom: 20),
 
           // Product Free Quantity
@@ -53,15 +57,39 @@ class StockTab extends StatelessWidget {
             child: TextFormField(
               controller: controller.freeQtyController,
               keyboardType: TextInputType.number,
+              readOnly: controller.serialNumbers.isNotEmpty,
               decoration: InputDecoration(
                 labelText: 'Free Quantity',
                 hintText: 'Enter Free Quantity',
+                // Add Serial No.
+                suffixIcon: Visibility(
+                  visible: controller.selectedProductType.value ==
+                          productModel.ProductType.Standard &&
+                      controller.drawerSettings["item_stock"]!["serial_no"]!,
+                  child: IconButton(
+                    onPressed: () => _getSerialPopup(
+                      context,
+                      controller: controller,
+                      isFree: true,
+                    ),
+                    icon: Icon(FeatherIcons.list),
+                  ),
+                ),
               ),
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
                 AcnooInputNumberFormatter.commaSeparator,
               ],
-              onTap: () => AcnooUtils.clearIfZero(controller.freeQtyController),
+              onTap: () {
+                if (controller.serialNumbers.isNotEmpty) {
+                  _getSerialPopup(
+                    context,
+                    controller: controller,
+                    isFree: true,
+                  );
+                }
+                AcnooUtils.clearIfZero(controller.freeQtyController);
+              },
             ).marginOnly(bottom: 20),
           ),
 
@@ -321,23 +349,34 @@ class StockTab extends StatelessWidget {
   Future<void> _getSerialPopup(
     BuildContext context, {
     required AddNewProductController controller,
+    bool isFree = false,
   }) async {
     var _slResult = await showDialog(
       context: context,
       builder: (popupContext) => PurchaseProductSerialNoPopup(
         productName: controller.productNameController.text,
-        previousSerialNumbers: controller.serialNumbers,
-        newlyAddedSerials: controller.serialNumbers,
+        previousSerialNumbers:
+            isFree ? controller.freeSerialNumbers : controller.serialNumbers,
+        newlyAddedSerials:
+            isFree ? controller.freeSerialNumbers : controller.serialNumbers,
         isEditMode: controller.isEditMode,
         onSave: (updatedSL) {
-          controller.serialNumbers = updatedSL;
+          if (isFree) {
+            controller.freeSerialNumbers = updatedSL;
+          } else {
+            controller.serialNumbers = updatedSL;
+          }
           controller.update();
         },
       ),
     );
 
     if (_slResult != null && _slResult is int) {
-      controller.productQtyController.text = _slResult.toString();
+      if (isFree) {
+        controller.freeQtyController.text = _slResult.addCommaSeparator;
+      } else {
+        controller.productQtyController.text = _slResult.addCommaSeparator;
+      }
     }
   }
 }
