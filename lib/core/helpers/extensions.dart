@@ -85,3 +85,13 @@ extension ResponsiveValues on num {
     return this * _heightFactor;
   }
 }
+
+extension AcnooListExt<T> on List<T> {
+  T? lastWhereOrNull(bool Function(T element) test) {
+    final _reversedList = [...this.reversed];
+    for (final element in _reversedList) {
+      if (test(element)) return element;
+    }
+    return null;
+  }
+}
