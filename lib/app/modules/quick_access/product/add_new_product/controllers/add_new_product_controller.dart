@@ -97,7 +97,7 @@ class AddNewProductController extends GetxController
 
   //----------UI Props---------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  late TabController tabController;
+  int currentTab = 0;
   //----------UI Props---------//
 
   //----------Product Image Picker----------//
@@ -157,9 +157,9 @@ class AddNewProductController extends GetxController
         unitRepo.getUnitList().then(
               (value) => selectedUnit(editProductValue?.unitId),
             );
-        warehouseRepo.getWarehouseList().then(
-              (value) => selectedWarehouse(editProductValue?.warehouseId),
-            );
+        // warehouseRepo.getWarehouseList().then(
+        //       (value) => selectedWarehouse(editProductValue?.warehouseId),
+        //     );
 
         if (editProductValue?.image != null) {
           for (var image in editProductValue!.image!) {
@@ -174,7 +174,7 @@ class AddNewProductController extends GetxController
             editProductValue?.freeQuantity?.addCommaSeparator ?? '';
         lowStockController.text =
             editProductValue?.lowQuantity?.addCommaSeparator ?? '';
-        serialNumbers = editProductValue?.serialNo ?? [];
+        // serialNumbers = editProductValue?.serialNo ?? [];
 
         if (editProductValue?.expireDate != null) {
           expireDateController.text =
@@ -226,21 +226,21 @@ class AddNewProductController extends GetxController
           );
         }
         //Product Pricing Info
-        purchasePriceController.text =
-            editProductValue?.purchasePrice?.addCommaSeparator ?? '';
-        salesPriceController.text =
-            editProductValue?.unitPrice?.addCommaSeparator ?? '';
+        // purchasePriceController.text =
+        //     editProductValue?.purchasePrice?.addCommaSeparator ?? '';
+        // salesPriceController.text =
+        //     editProductValue?.unitPrice?.addCommaSeparator ?? '';
 
-        selectedDiscountType(editProductValue?.discountType);
+        // selectedDiscountType(editProductValue?.discountType);
 
-        discountController.text = selectedDiscountType.value == "Fixed"
-            ? (editProductValue?.discount?.addCommaSeparator ?? "")
-            : (editProductValue?.discountPercent?.addCommaSeparator ?? "");
+        // discountController.text = selectedDiscountType.value == "Fixed"
+        //     ? (editProductValue?.discount?.addCommaSeparator ?? "")
+        //     : (editProductValue?.discountPercent?.addCommaSeparator ?? "");
 
-        dealerPriceController.text =
-            editProductValue?.dealerPrice?.addCommaSeparator ?? '';
-        wholeSalePriceController.text =
-            editProductValue?.wholesalePrice?.addCommaSeparator ?? '';
+        // dealerPriceController.text =
+        //     editProductValue?.dealerPrice?.addCommaSeparator ?? '';
+        // wholeSalePriceController.text =
+        //     editProductValue?.wholesalePrice?.addCommaSeparator ?? '';
       }
     }
   }
@@ -286,7 +286,8 @@ class AddNewProductController extends GetxController
   //------Selected Options-------//
   // Basic Info
   Rx<num?> selectedCategory = Rx<num?>(null);
-  Rx<String?> selectedProductType = Rx<String?>('Standard');
+  Rx<productsModel.ProductType?> selectedProductType =
+      Rx<productsModel.ProductType?>(productsModel.ProductType.Standard);
   Rx<num?> selectedBrand = Rx<num?>(null);
   Rx<num?> selectedBrandModel = Rx<num?>(null);
   Rx<num?> selectedWarranty = Rx<num?>(null);
@@ -388,7 +389,7 @@ class AddNewProductController extends GetxController
             productName: productNameController.text,
             productCategoryID: selectedCategory.value!.toString(),
             skuCode: articleCodeController.text,
-            productType: selectedProductType.value,
+            productType: selectedProductType.value?.name,
             brandID: selectedBrand.value?.toString(),
             pModelID: selectedBrandModel.value?.toString(),
             warrantyID: selectedWarranty.value?.toString(),
@@ -466,9 +467,6 @@ class AddNewProductController extends GetxController
 
   @override
   void onInit() async {
-    tabController = TabController(length: 2, vsync: this);
-    tabController.addListener(() => update());
-
     isEditMode = Get.arguments['isEditMode'] ?? false;
     checkIfEditMode(isEditMode).then((value) => update());
 
