@@ -7,18 +7,19 @@ import '../constants.dart';
 
 class AcnooSearchInputField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
+  final InputDecoration? decoration;
   final Duration? debounceTime;
 
   final void Function()? onFilterTap;
   final bool showFilterSuffix;
-
   AcnooSearchInputField({
-    Key? key,
+    super.key,
     this.onChanged,
+    this.decoration,
     this.debounceTime = const Duration(milliseconds: 350),
     this.onFilterTap,
     this.showFilterSuffix = true,
-  }) : super(key: key);
+  });
 
   @override
   _AcnooSearchInputFieldState createState() => _AcnooSearchInputFieldState();
@@ -41,7 +42,8 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      decoration: AcnooInputDecoration.kSearchTextField.copyWith(
+      decoration:
+          (widget.decoration ?? AcnooInputDecoration.kSearchTextField).copyWith(
         prefixIcon: Icon(FeatherIcons.search, size: 24),
         hintText: 'Search here...',
         suffixIcon: widget.showFilterSuffix
