@@ -490,8 +490,11 @@ class CustomVariation {
   capacityModel.Capacity? capacity;
   typeModel.Types? type;
   List<String>? serialNo;
+  List<String>? freeSerialNo;
   warehouseModel.Warehouse? warehouse;
   num? quantity;
+  num? freeQuantity;
+  num? lowQuantity;
   num? purchasePrice;
   num? salePrice;
   num? wholesalePrice;
@@ -507,8 +510,11 @@ class CustomVariation {
     this.capacity,
     this.type,
     this.serialNo,
+    this.freeSerialNo,
     this.warehouse,
     this.quantity,
+    this.freeQuantity,
+    this.lowQuantity,
     this.purchasePrice,
     this.salePrice,
     this.wholesalePrice,
@@ -528,7 +534,12 @@ class CustomVariation {
       serialNo: json["serial_no"] == null
           ? []
           : List<String>.from(json["serial_no"]!.map((x) => x)),
+      freeSerialNo: json["free_serial_no"] == null
+          ? []
+          : List<String>.from(json["free_serial_no"]!.map((x) => x)),
       quantity: json['quantity'],
+      freeQuantity: json['free_quantity'],
+      lowQuantity: json['low_quantity'],
       purchasePrice: json["purchase_price"],
       salePrice: json["sale_price"],
       wholesalePrice: json["wholesale_price"],
@@ -547,8 +558,13 @@ class CustomVariation {
       'type': type?.toJson(),
       "serial_no":
           serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
+      "free_serial_no": freeSerialNo == null
+          ? []
+          : List<dynamic>.from(freeSerialNo!.map((x) => x)),
       "warehouse": warehouse?.toJson(),
       "quantity": quantity,
+      "free_quantity": freeQuantity,
+      "low_quantity": lowQuantity,
       "purchase_price": purchasePrice,
       "sale_price": salePrice,
       "wholesale_price": wholesalePrice,
