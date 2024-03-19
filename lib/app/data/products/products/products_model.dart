@@ -159,7 +159,6 @@ class Product {
   ProductType? productType;
   int? quantity;
   int? freeQuantity;
-  int? lowQuantity;
   num? vat;
   String? skuCode;
   int? warrantyId;
@@ -189,7 +188,6 @@ class Product {
     this.productType,
     this.quantity,
     this.freeQuantity,
-    this.lowQuantity,
     this.vat,
     this.skuCode,
     this.warrantyId,
@@ -224,7 +222,6 @@ class Product {
                 : ProductType.Variation,
         quantity: json["quantity"],
         freeQuantity: json["free_quantity"],
-        lowQuantity: json["low_quantity"],
         vat: json["vat"],
         skuCode: json["sku_code"],
         warrantyId: json["warranty_id"],
@@ -273,7 +270,6 @@ class Product {
         "product_type": productType?.name.toTitleCase,
         "quantity": quantity,
         "free_quantity": freeQuantity,
-        "low_quantity": lowQuantity,
         "vat": vat,
         "sku_code": skuCode,
         "warranty_id": warrantyId,
@@ -346,13 +342,18 @@ class ProductStock {
   int? capacityId;
   int? weightId;
   int? quantity;
+  int? freeQuantity;
+  int? lowQuantity;
   List<String>? serialNo;
+  List<String>? freeSerialNo;
+  String? stockCode;
   num? purchasePrice;
   num? salePrice;
   num? wholesalePrice;
   num? dealerPrice;
   String? discountType;
   num? discount;
+  num? discountInPercent;
   Brand? color;
   Brand? size;
   Brand? type;
@@ -370,13 +371,18 @@ class ProductStock {
     this.capacityId,
     this.weightId,
     this.quantity,
+    this.freeQuantity,
+    this.lowQuantity,
     this.serialNo,
+    this.freeSerialNo,
+    this.stockCode,
     this.purchasePrice,
     this.salePrice,
     this.wholesalePrice,
     this.dealerPrice,
     this.discountType,
     this.discount,
+    this.discountInPercent,
     this.color,
     this.size,
     this.type,
@@ -395,15 +401,22 @@ class ProductStock {
         capacityId: json["capacity_id"],
         weightId: json["weight_id"],
         quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
+        lowQuantity: json["low_quantity"],
         serialNo: json["serial_no"] == null
             ? []
             : List<String>.from(json["serial_no"]!.map((x) => x)),
+        freeSerialNo: json["free_serial_no"] == null
+            ? []
+            : List<String>.from(json["free_serial_no"]!.map((x) => x)),
+        stockCode: json["stock_code"],
         purchasePrice: json["purchase_price"],
         salePrice: json["sale_price"],
         wholesalePrice: json["wholesale_price"],
         dealerPrice: json["dealer_price"],
         discountType: json["discount_type"],
         discount: json["discount"],
+        discountInPercent: json["discount_percent"],
         color: json["color"] == null ? null : Brand.fromJson(json["color"]),
         size: json["size"] == null ? null : Brand.fromJson(json["size"]),
         type: json["type"] == null ? null : Brand.fromJson(json["type"]),
@@ -425,14 +438,21 @@ class ProductStock {
         "capacity_id": capacityId,
         "weight_id": weightId,
         "quantity": quantity,
+        "free_quantity": freeQuantity,
+        "low_quantity": lowQuantity,
         "serial_no":
             serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
+        "free_serial_no": freeSerialNo == null
+            ? []
+            : List<dynamic>.from(freeSerialNo!.map((x) => x)),
+        "stock_code": stockCode,
         "purchase_price": purchasePrice,
         "sale_price": salePrice,
         "wholesale_price": wholesalePrice,
         "dealer_price": dealerPrice,
         "discount_type": discountType,
         "discount": discount,
+        "discount_percent": discountInPercent,
         "color": color?.toJson(),
         "size": size?.toJson(),
         "type": type?.toJson(),
