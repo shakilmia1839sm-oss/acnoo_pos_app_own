@@ -16,9 +16,9 @@ class StockTab extends StatelessWidget {
             controller: controller.productQtyController,
             keyboardType: TextInputType.number,
             enabled: controller.selectedProductType.value ==
-                    productModel.ProductType.Standard &&
+                productModel.ProductType.Standard,
+            readOnly: controller.serialNumbers.isNotEmpty ||
                 (controller.isEditMode && controller.isInhouse),
-            readOnly: controller.serialNumbers.isNotEmpty,
             decoration: InputDecoration(
               labelText: controller.selectedProductType.value ==
                       productModel.ProductType.Variation
@@ -32,10 +32,14 @@ class StockTab extends StatelessWidget {
                         productModel.ProductType.Standard &&
                     controller.drawerSettings["item_stock"]!["serial_no"]!,
                 child: IconButton(
-                  onPressed: () => _getSerialPopup(
-                    context,
-                    controller: controller,
-                  ),
+                  onPressed: () {
+                    if (controller.isEditMode && !controller.isInhouse) {
+                      return _showInhouseError(context);
+                    }
+
+                    _getSerialPopup(context, controller: controller);
+                    return;
+                  },
                   icon: Icon(FeatherIcons.list),
                 ),
               ),
@@ -45,10 +49,13 @@ class StockTab extends StatelessWidget {
               AcnooInputNumberFormatter.commaSeparator,
             ],
             onTap: () {
+              AcnooUtils.clearIfZero(controller.productQtyController);
+              if (controller.isEditMode && !controller.isInhouse) {
+                return _showInhouseError(context);
+              }
               if (controller.serialNumbers.isNotEmpty) {
                 _getSerialPopup(context, controller: controller);
               }
-              AcnooUtils.clearIfZero(controller.productQtyController);
             },
           ).marginOnly(bottom: 20),
 
@@ -61,9 +68,9 @@ class StockTab extends StatelessWidget {
               controller: controller.freeQtyController,
               keyboardType: TextInputType.number,
               enabled: controller.selectedProductType.value ==
-                      productModel.ProductType.Standard &&
+                  productModel.ProductType.Standard,
+              readOnly: controller.serialNumbers.isNotEmpty ||
                   (controller.isEditMode && controller.isInhouse),
-              readOnly: controller.serialNumbers.isNotEmpty,
               decoration: InputDecoration(
                 labelText: controller.selectedProductType.value ==
                         productModel.ProductType.Variation
@@ -74,13 +81,21 @@ class StockTab extends StatelessWidget {
                 suffixIcon: Visibility(
                   visible: controller.selectedProductType.value ==
                           productModel.ProductType.Standard &&
-                      controller.drawerSettings["item_stock"]!["serial_no"]!,
+                      (controller.drawerSettings["item_stock"]?["serial_no"] ??
+                          false),
                   child: IconButton(
-                    onPressed: () => _getSerialPopup(
-                      context,
-                      controller: controller,
-                      isFree: true,
-                    ),
+                    onPressed: () {
+                      if (controller.isEditMode && !controller.isInhouse) {
+                        return _showInhouseError(context);
+                      }
+
+                      _getSerialPopup(
+                        context,
+                        controller: controller,
+                        isFree: true,
+                      );
+                      return;
+                    },
                     icon: Icon(FeatherIcons.list),
                   ),
                 ),
@@ -90,6 +105,11 @@ class StockTab extends StatelessWidget {
                 AcnooInputNumberFormatter.commaSeparator,
               ],
               onTap: () {
+                AcnooUtils.clearIfZero(controller.freeQtyController);
+
+                if (controller.isEditMode && !controller.isInhouse) {
+                  return _showInhouseError(context);
+                }
                 if (controller.serialNumbers.isNotEmpty) {
                   _getSerialPopup(
                     context,
@@ -97,7 +117,6 @@ class StockTab extends StatelessWidget {
                     isFree: true,
                   );
                 }
-                AcnooUtils.clearIfZero(controller.freeQtyController);
               },
             ).marginOnly(bottom: 20),
           ),
@@ -388,5 +407,12 @@ class StockTab extends StatelessWidget {
         controller.productQtyController.text = _slResult.addCommaSeparator;
       }
     }
+  }
+
+  void _showInhouseError(BuildContext context) {
+    return showScaffoldToast(
+      context: context,
+      message: 'Cannot updated warehouse product stock',
+    );
   }
 }
