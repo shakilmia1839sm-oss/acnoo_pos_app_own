@@ -1,140 +1,164 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
-import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../controllers/product_color_list_controller.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 
 class ProductColorListView extends StatelessWidget {
   const ProductColorListView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ProductColorListController>(
       init: ProductColorListController(),
-      builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Color')),
-        body: AcnooScaffoldContainer(
-          topBar: Padding(
-            padding: REdgeInsets.all(24),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      prefixIcon: Icon(FeatherIcons.search),
-                      hintText: 'Search here...',
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
+
+          return GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: Scaffold(
+              appBar: AppBar(title: const Text('Product Color')),
+              body: AcnooScaffoldContainer(
+                topBar: Row(
+                  children: [
+                    // Color Search Field
+                    Expanded(
+                      child: AcnooSearchInputField(
+                        decoration: const InputDecoration(),
+                        showFilterSuffix: false,
+                        onChanged: (value) {
+                          controller.searchController.text = value;
+                          controller.handleSearch(query: value);
+                        },
+                      ).marginOnly(right: 8.fWidth(_size)),
                     ),
-                  ),
-                ),
-                RSizedBox(width: 16),
-                InkWell(
-                  onTap: () async => await Get.toNamed(
-                    '/add-new-product-color',
-                    arguments: {'isEditMode': false},
-                  )?.then((value) => controller.update()),
-                  child: Container(
-                    height: 50.h,
-                    width: 50.h,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      border: Border.all(
-                        color: AcnooAppColors.kPrimary,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.add,
-                      color: AcnooAppColors.kPrimary,
-                    ),
-                  ),
-                )
-              ],
-            ),
-          ),
-          child: Obx(
-            () => controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
-                : controller.productColorRepo.productColor.isEmpty
-                    ? AcnooEmptyScreen(
-                        yourMsg: 'No Brand Added Yet',
+
+                    // Add New Color Button
+                    InkWell(
+                      onTap: () async => await Get.toNamed(
+                        '/add-new-product-color',
+                        arguments: {'isEditMode': false},
                       )
-                    : ListView.builder(
-                        itemCount:
-                            controller.productColorRepo.productColor.length,
-                        itemBuilder: (context, index) => Container(
-                          padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: AcnooAppColors.kLine),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                controller.productColorRepo.productColor[index]
-                                        .name ??
-                                    'N/A',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 16.spMax,
-                                  color: AcnooAppColors.k02,
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () async => await Get.toNamed(
-                                      '/add-new-product-color',
-                                      arguments: {
-                                        'isEditMode': true,
-                                        'editValue': controller.productColorRepo
-                                            .productColor[index],
-                                      },
-                                    )!
-                                        .then(
-                                      (value) => controller.update(),
-                                    ),
-                                    child: Icon(
-                                      IconlyLight.edit,
-                                      size: 20.spMax,
-                                      color: AcnooAppColors.k09,
-                                    ),
-                                  ),
-                                  RSizedBox.horizontal(16),
-                                  InkWell(
-                                    onTap: () => Get.dialog(
-                                      ShowRemoveAlert(
-                                        msg:
-                                            'Are you sure you want to remove this brand?',
-                                        onCancel: () => Get.close(1),
-                                        onYes: () {
-                                          controller.deleteColor(
-                                            controller.productColorRepo
-                                                .productColor[index].id!,
-                                          );
-                                          Get.close(1);
-                                        },
-                                      ),
-                                    ),
-                                    child: Icon(
-                                      IconlyLight.delete,
-                                      size: 20.spMax,
-                                      color: AcnooAppColors.k06,
-                                    ),
-                                  )
-                                ],
-                              )
-                            ],
+                          ?.then((_) => controller.handleSearch(
+                              query: controller.searchController.text))
+                          .then((_) => controller.update()),
+                      child: Container(
+                        height: 48.fWidth(_size),
+                        width: 48.fWidth(_size),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5),
+                          border: Border.all(
+                            color: AcnooAppColors.kPrimary,
                           ),
                         ),
+                        child: Icon(
+                          Icons.add,
+                          color: AcnooAppColors.kPrimary,
+                        ),
                       ),
-          ),
-        ),
+                    )
+                  ],
+                ).marginOnly(
+                  left: 20,
+                  top: 20,
+                  right: 20,
+                ),
+                child: controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : controller.productColorList.isEmpty
+                        ? AcnooEmptyScreen(yourMsg: 'No Color Found')
+                        : ListView.builder(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            addAutomaticKeepAlives: false,
+                            shrinkWrap: true,
+                            itemCount: controller.productColorList.length,
+                            itemBuilder: (context, index) {
+                              final _pColor =
+                                  controller.productColorList[index];
+
+                              return InkWell(
+                                onTap: () => Get.arguments == null
+                                    ? null
+                                    : Get.back(result: _pColor.id),
+                                child: Container(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(24, 16, 22, 16),
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                          color: AcnooAppColors.kLine),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        _pColor.name ?? 'N/A',
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
+                                          fontSize: 16,
+                                          color: AcnooAppColors.k02,
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          InkWell(
+                                            onTap: () async =>
+                                                await Get.toNamed(
+                                              '/add-new-product-color',
+                                              arguments: {
+                                                'isEditMode': true,
+                                                'editValue': _pColor,
+                                              },
+                                            )?.then((value) {
+                                              controller.handleSearch();
+                                            }),
+                                            child: Icon(
+                                              IconlyLight.edit,
+                                              size: 20,
+                                              color: AcnooAppColors.k09,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 16),
+                                          InkWell(
+                                            onTap: () => Get.dialog(
+                                              ShowRemoveAlert(
+                                                msg:
+                                                    'Are you sure you want to remove this brand?',
+                                                onCancel: () => Get.close(1),
+                                                onYes: () {
+                                                  controller
+                                                      .deleteColor(_pColor.id!);
+                                                  Get.close(1);
+                                                },
+                                              ),
+                                            ),
+                                            child: Icon(
+                                              IconlyLight.delete,
+                                              size: 20,
+                                              color: AcnooAppColors.k06,
+                                            ),
+                                          )
+                                        ],
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
