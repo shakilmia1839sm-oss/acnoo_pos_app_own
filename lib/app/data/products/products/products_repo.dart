@@ -139,6 +139,7 @@ class _ProductRepository {
     String? unitID,
     String? warehouseID,
     List<String>? serialNo,
+    List<String>? freeSerialNo,
     String? skuCode,
     String? quantity,
     String? freeQuantity,
@@ -150,7 +151,7 @@ class _ProductRepository {
     String? discountType,
     String? discount,
     String? discountInPercent,
-    String? productType = "Standard",
+    ProductType? productType = ProductType.Standard,
     String? warrantyID,
     String? manufacturer,
     String? manufacturingDate,
@@ -168,7 +169,11 @@ class _ProductRepository {
       "unit_id": unitID,
       "warehouse_id": warehouseID,
       "name": productName,
-      if (serialNo != null) "serial_no[]": serialNo,
+      if (serialNo != null)
+        for (int i = 0; i < serialNo.length; i++) "serial_no[$i]": serialNo[i],
+      if (freeSerialNo != null)
+        for (int j = 0; j < freeSerialNo.length; j++)
+          "free_serial_no[$j]": freeSerialNo[j],
       "sku_code": skuCode,
       "quantity": quantity,
       "free_quantity": freeQuantity,
@@ -179,7 +184,7 @@ class _ProductRepository {
       "wholesale_price": wholesalePrice,
       "discount_type": discountType,
       "discount": discount,
-      "product_type": productType,
+      "product_type": productType?.name,
       "warranty_id": warrantyID,
       "manufacturer": manufacturer,
       "expire_date": expireDate,
@@ -199,8 +204,9 @@ class _ProductRepository {
         }
       }
     }
-
-    if (variations != null && variations.isNotEmpty) {
+    // Variation Fields
+    if (productType == ProductType.Variation &&
+        (variations != null && variations.isNotEmpty)) {
       List<MapEntry<String, String>> _variationEntries = [];
 
       for (int i = 0; i < variations.length; i++) {
@@ -208,19 +214,61 @@ class _ProductRepository {
 
         bool _hasSerialNumbers =
             _vari?.serialNo != null && _vari!.serialNo!.isNotEmpty;
+        bool _hasFreeSerial =
+            _vari?.freeSerialNo != null && _vari!.freeSerialNo!.isNotEmpty;
 
         _variationEntries.addAll([
-          MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
-          MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
-          MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
           MapEntry(
-              "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
-          MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
-          if (!_hasSerialNumbers) MapEntry('variation[$i][serial_no][]', ''),
-          if (_hasSerialNumbers)
-            ..._vari.serialNo!.asMap().entries.map((sl) =>
-                MapEntry('variation[$i][serial_no][${sl.key}]', sl.value)),
-          MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ''}"),
+            "variation[$i][warehouse_id]",
+            '${_vari?.warehouse?.id ?? ''}',
+          ),
+          MapEntry("variation[$i][color_id]", '${_vari?.color?.id ?? ''}'),
+          MapEntry("variation[$i][size_id]", '${_vari?.size?.id ?? ''}'),
+          MapEntry("variation[$i][weight_id]", '${_vari?.weight?.id ?? ''}'),
+          MapEntry(
+            "variation[$i][capacity_id]",
+            '${_vari?.capacity?.id ?? ''}',
+          ),
+          MapEntry("variation[$i][type_id]", '${_vari?.type?.id ?? ''}'),
+          MapEntry("variation[$i][quantity]", '${_vari?.quantity ?? ''}'),
+          MapEntry(
+            "variation[$i][free_quantity]",
+            "${_vari?.freeQuantity ?? ''}",
+          ),
+          MapEntry(
+            "variation[$i][low_quantity]",
+            "${_vari?.lowQuantity ?? ''}",
+          ),
+          if (!_hasSerialNumbers)
+            MapEntry('variation[$i][serial_no][]', '')
+          else
+            ..._vari.serialNo!.asMap().entries.map(
+                  (sl) =>
+                      MapEntry('variation[$i][serial_no][${sl.key}]', sl.value),
+                ),
+          if (!_hasFreeSerial)
+            MapEntry('variation[$i][free_serial_no][]', '')
+          else
+            ..._vari.freeSerialNo!.asMap().entries.map((fSl) => MapEntry(
+                  'variation[$i][free_serial_no][${fSl.key}]',
+                  fSl.value,
+                )),
+          MapEntry(
+              "variation[$i][purchase_price]", "${_vari?.purchasePrice ?? ''}"),
+          MapEntry("variation[$i][sale_price]", "${_vari?.salePrice ?? ''}"),
+          MapEntry(
+            "variation[$i][wholesale_price]",
+            "${_vari?.wholesalePrice ?? ''}",
+          ),
+          MapEntry(
+            "variation[$i][dealer_price]",
+            "${_vari?.dealerPrice ?? ''}",
+          ),
+          MapEntry(
+            "variation[$i][discount_type]",
+            "${_vari?.discountType ?? ''}",
+          ),
+          MapEntry("variation[$i][discount]", "${_vari?.discount ?? ''}"),
         ]);
       }
 
@@ -266,6 +314,7 @@ class _ProductRepository {
     String? unitID,
     String? warehouseID,
     List<String>? serialNo,
+    List<String>? freeSerialNo,
     String? skuCode,
     String? quantity,
     String? freeQuantity,
@@ -277,7 +326,7 @@ class _ProductRepository {
     String? discountType,
     String? discount,
     String? discountInPercent,
-    String? productType = "Standard",
+    ProductType? productType = ProductType.Standard,
     String? warrantyID,
     String? manufacturer,
     String? manufacturingDate,
@@ -296,7 +345,11 @@ class _ProductRepository {
       "unit_id": unitID,
       "warehouse_id": warehouseID,
       "name": productName,
-      if (serialNo != null) "serial_no[]": serialNo,
+      if (serialNo != null)
+        for (int i = 0; i < serialNo.length; i++) "serial_no[$i]": serialNo[i],
+      if (freeSerialNo != null)
+        for (int j = 0; j < freeSerialNo.length; j++)
+          "free_serial_no[$j]": freeSerialNo[j],
       "sku_code": skuCode,
       "quantity": quantity,
       "free_quantity": freeQuantity,
@@ -307,7 +360,7 @@ class _ProductRepository {
       "wholesale_price": wholesalePrice,
       "discount_type": discountType,
       "discount": discount,
-      "product_type": productType,
+      "product_type": productType?.name,
       "warranty_id": warrantyID,
       "manufacturer": manufacturer,
       "expire_date": expireDate,
@@ -327,7 +380,10 @@ class _ProductRepository {
         }
       }
     }
-    if (variations != null && variations.isNotEmpty) {
+
+    // Variation Fields
+    if (productType == ProductType.Variation &&
+        (variations != null && variations.isNotEmpty)) {
       List<MapEntry<String, String>> _variationEntries = [];
 
       for (int i = 0; i < variations.length; i++) {
@@ -335,18 +391,61 @@ class _ProductRepository {
 
         bool _hasSerialNumbers =
             _vari?.serialNo != null && _vari!.serialNo!.isNotEmpty;
+        bool _hasFreeSerial =
+            _vari?.freeSerialNo != null && _vari!.freeSerialNo!.isNotEmpty;
 
         _variationEntries.addAll([
-          MapEntry("variation[$i][color_id]", "${_vari?.color?.id ?? ''}"),
-          MapEntry("variation[$i][size_id]", "${_vari?.size?.id ?? ''}"),
-          MapEntry("variation[$i][weight_id]", "${_vari?.weight?.id ?? ''}"),
           MapEntry(
-              "variation[$i][capacity_id]", "${_vari?.capacity?.id ?? ''}"),
-          MapEntry("variation[$i][type_id]", "${_vari?.type?.id ?? ''}"),
-          if (_hasSerialNumbers)
-            ..._vari.serialNo!.asMap().entries.map((sl) =>
-                MapEntry('variation[$i][serial_no][${sl.key}]', sl.value)),
-          MapEntry("variation[$i][quantity]", "${_vari?.quantity ?? ''}"),
+            "variation[$i][warehouse_id]",
+            '${_vari?.warehouse?.id ?? ''}',
+          ),
+          MapEntry("variation[$i][color_id]", '${_vari?.color?.id ?? ''}'),
+          MapEntry("variation[$i][size_id]", '${_vari?.size?.id ?? ''}'),
+          MapEntry("variation[$i][weight_id]", '${_vari?.weight?.id ?? ''}'),
+          MapEntry(
+            "variation[$i][capacity_id]",
+            '${_vari?.capacity?.id ?? ''}',
+          ),
+          MapEntry("variation[$i][type_id]", '${_vari?.type?.id ?? ''}'),
+          MapEntry("variation[$i][quantity]", '${_vari?.quantity ?? ''}'),
+          MapEntry(
+            "variation[$i][free_quantity]",
+            "${_vari?.freeQuantity ?? ''}",
+          ),
+          MapEntry(
+            "variation[$i][low_quantity]",
+            "${_vari?.lowQuantity ?? ''}",
+          ),
+          if (!_hasSerialNumbers)
+            MapEntry('variation[$i][serial_no][]', '')
+          else
+            ..._vari.serialNo!.asMap().entries.map(
+                  (sl) =>
+                      MapEntry('variation[$i][serial_no][${sl.key}]', sl.value),
+                ),
+          if (!_hasFreeSerial)
+            MapEntry('variation[$i][free_serial_no][]', '')
+          else
+            ..._vari.freeSerialNo!.asMap().entries.map((fSl) => MapEntry(
+                  'variation[$i][free_serial_no][${fSl.key}]',
+                  fSl.value,
+                )),
+          MapEntry(
+              "variation[$i][purchase_price]", "${_vari?.purchasePrice ?? ''}"),
+          MapEntry("variation[$i][sale_price]", "${_vari?.salePrice ?? ''}"),
+          MapEntry(
+            "variation[$i][wholesale_price]",
+            "${_vari?.wholesalePrice ?? ''}",
+          ),
+          MapEntry(
+            "variation[$i][dealer_price]",
+            "${_vari?.dealerPrice ?? ''}",
+          ),
+          MapEntry(
+            "variation[$i][discount_type]",
+            "${_vari?.discountType ?? ''}",
+          ),
+          MapEntry("variation[$i][discount]", "${_vari?.discount ?? ''}"),
         ]);
       }
 

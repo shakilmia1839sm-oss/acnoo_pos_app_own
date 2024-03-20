@@ -348,6 +348,7 @@ class ProductStock {
   List<String>? freeSerialNo;
   String? stockCode;
   num? purchasePrice;
+  num? unitPrice;
   num? salePrice;
   num? wholesalePrice;
   num? dealerPrice;
@@ -377,6 +378,7 @@ class ProductStock {
     this.freeSerialNo,
     this.stockCode,
     this.purchasePrice,
+    this.unitPrice,
     this.salePrice,
     this.wholesalePrice,
     this.dealerPrice,
@@ -411,6 +413,7 @@ class ProductStock {
             : List<String>.from(json["free_serial_no"]!.map((x) => x)),
         stockCode: json["stock_code"],
         purchasePrice: json["purchase_price"],
+        unitPrice: json["unit_price"],
         salePrice: json["sale_price"],
         wholesalePrice: json["wholesale_price"],
         dealerPrice: json["dealer_price"],
@@ -447,6 +450,7 @@ class ProductStock {
             : List<dynamic>.from(freeSerialNo!.map((x) => x)),
         "stock_code": stockCode,
         "purchase_price": purchasePrice,
+        "unit_price": unitPrice,
         "sale_price": salePrice,
         "wholesale_price": wholesalePrice,
         "dealer_price": dealerPrice,
