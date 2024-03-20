@@ -55,7 +55,8 @@ class AddNewProductNewView extends StatelessWidget {
               actions: [
                 // Add Product Image Button
                 Visibility(
-                  visible: controller.drawerSettings["item_info"]!["image"]!,
+                  visible:
+                      controller.drawerSettings["item_info"]?["image"] ?? false,
                   child: Visibility(
                     visible: controller.isEditMode
                         ? controller.oldImages.isEmpty &&
@@ -119,7 +120,6 @@ class AddNewProductNewView extends StatelessWidget {
                             loadingWidget: AcnooLoadingWidget(),
                           );
                   }
-                  controller.update();
                 },
                 style: AcnooButtonStyle.kPrimaryTextButton,
                 child: Text('Save & Publish'),
@@ -142,8 +142,9 @@ class AddNewProductNewView extends StatelessWidget {
                             // Product Images
                             SliverToBoxAdapter(
                               child: Visibility(
-                                visible: controller
-                                    .drawerSettings["item_info"]!["image"]!,
+                                visible: controller.drawerSettings["item_info"]
+                                        ?["image"] ??
+                                    false,
                                 child: Visibility(
                                   visible: controller.isEditMode
                                       ? controller.oldImages.isNotEmpty ||
@@ -1075,8 +1076,13 @@ class AddNewProductNewView extends StatelessWidget {
               0,
               (p, eV) => p + (eV?.quantity ?? 0),
             );
+            num _totalFreeQty = controller.variationList.fold<num>(
+              0,
+              (p, eV) => p + (eV?.freeQuantity ?? 0),
+            );
 
             controller.productQtyController.text = _totalQty.addCommaSeparator;
+            controller.freeQtyController.text = _totalFreeQty.addCommaSeparator;
 
             controller.update();
           },

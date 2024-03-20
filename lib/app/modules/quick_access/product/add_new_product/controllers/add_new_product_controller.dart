@@ -28,8 +28,7 @@ import '../../../../../data/products/weight/weight_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
-class AddNewProductController extends GetxController
-    with GetTickerProviderStateMixin {
+class AddNewProductController extends GetxController {
   //----------API Data Providers---------//
   final productRepo = ProductRepoSingleton.instance;
   final categoryRepo = ProductCategoriesRepoSingleton.instance;
@@ -109,12 +108,6 @@ class AddNewProductController extends GetxController
         productImages.add(image);
       }
     } else {
-      // final List<File?>? images =
-      //     await imagePickerController.pickMultipleImages();
-
-      // if (images != null && images.isNotEmpty) {
-      //   productImages.addAll(images);
-      // }
       final File? image = await imagePickerController.galleryImage();
       if (image != null) {
         productImages.add(image);
@@ -126,123 +119,168 @@ class AddNewProductController extends GetxController
 
   //-------------Product Editing Functions-------------//
   bool isEditMode = false;
+  bool isInhouse = false;
   productsModel.Product? editProductValue;
   RxList<String> oldImages = <String>[].obs;
   Future<void> checkIfEditMode(bool mode) async {
-    if (mode) {
-      // If in edit mode, try to get the value associated with the key
-      var argumentValue = Get.arguments?["editProductValue"];
+    if (!mode) return;
 
-      // Check if the argumentValue is not null and is of type Product
-      if (argumentValue != null && argumentValue is productsModel.Product) {
-        editProductValue = argumentValue;
+    final _data = Get.arguments?['editProductValue'];
+    if (_data == null || _data is! productsModel.Product) return;
+    editProductValue = _data;
+    final _dateFormat = 'dd/MM/yyyy';
 
-        //Basic Product Info
-        productNameController.text = editProductValue?.name ?? '';
+    // Assign text field's data
+    productNameController.text = _data.name ?? '';
+    articleCodeController.text = _data.skuCode ?? '';
+    manufactureController.text = _data.manufacturer ?? '';
+    descriptionController.text = _data.description ?? '';
+    if (_data.expireDate != null) {
+      expireDateController.text =
+          DateFormat(_dateFormat).format(_data.expireDate!);
+    }
+    if (_data.manufacturerDate != null) {
+      manufacturingDateController.text =
+          DateFormat(_dateFormat).format(_data.manufacturerDate!);
+    }
+    oldImages.addAll(_data.image ?? []);
 
-        articleCodeController.text = editProductValue?.skuCode ?? '';
+    // Assign Product Type Related data
+    bool _isStandard = _data.productType == productsModel.ProductType.Standard;
+    selectedProductType(_data.productType);
+    final _pStock = _data.productStocks;
 
-        categoryRepo.getCategoryList().then(
-              (value) => selectedCategory(editProductValue?.productCategoryId),
-            );
-        brandRepo.getBrandList().then(
-              (value) => selectedBrand(editProductValue?.brandId),
-            );
-        brandModelRepo.getProductBrandModelList().then(
-              (value) => selectedBrandModel(editProductValue?.pModelId),
-            );
-        productWarrantyRepo.getWarrantyList().then(
-              (value) => selectedWarranty(editProductValue?.warrantyId),
-            );
-        unitRepo.getUnitList().then(
-              (value) => selectedUnit(editProductValue?.unitId),
-            );
-        // warehouseRepo.getWarehouseList().then(
-        //       (value) => selectedWarehouse(editProductValue?.warehouseId),
-        //     );
+    if (_pStock != null && _pStock.isNotEmpty) {
+      if (_isStandard) {
+        isInhouse = _pStock.any((element) => element.warehouseId == null);
 
-        if (editProductValue?.image != null) {
-          for (var image in editProductValue!.image!) {
-            oldImages.add(image);
-          }
+        final element = isInhouse
+            ? _pStock.firstWhereOrNull((_e) => _e.warehouseId == null)
+            : _pStock.lastOrNull;
+
+        if (!isInhouse && element != null) {
+          await warehouseRepo.getWarehouseList().then(
+                (_) => selectedWarehouse(element.warehouseId),
+              );
         }
 
-        //Product Stock Info
-        productQtyController.text =
-            editProductValue?.quantity?.addCommaSeparator ?? '';
-        freeQtyController.text =
-            editProductValue?.freeQuantity?.addCommaSeparator ?? '';
-        lowStockController.text =
-            editProductValue?.lowQuantity?.addCommaSeparator ?? '';
-        // serialNumbers = editProductValue?.serialNo ?? [];
+        final _isPercentDiscount =
+            element?.discountType?.trim().toLowerCase() != "fixed";
 
-        if (editProductValue?.expireDate != null) {
-          expireDateController.text =
-              DateFormat('dd/MM/yyyy').format(editProductValue!.expireDate!);
-        }
-        manufactureController.text = editProductValue?.manufacturer ?? '';
+        productQtyController.text = element?.quantity?.addCommaSeparator ?? '';
+        freeQtyController.text = element?.freeQuantity?.addCommaSeparator ?? '';
+        lowStockController.text = element?.lowQuantity?.addCommaSeparator ?? '';
 
-        if (editProductValue?.manufacturerDate != null) {
-          manufacturingDateController.text = DateFormat('dd/MM/yyyy')
-              .format(editProductValue!.manufacturerDate!);
-        }
-        descriptionController.text = editProductValue?.description ?? '';
-        selectedProductType(editProductValue?.productType);
+        serialNumbers = element?.serialNo ?? [];
+        freeSerialNumbers = element?.freeSerialNo ?? [];
 
-        if (editProductValue?.productStocks?.isNotEmpty ?? false) {
-          editProductValue?.productStocks?.forEach(
-            (pStock) {
-              var _color = productColorRepo.productColor.firstWhereOrNull(
-                (pColor) => pColor.id == pStock.color?.id,
-              );
-              var _size = productSizeRepo.productSizes.firstWhereOrNull(
-                (pSize) => pSize.id == pStock.size?.id,
-              );
-              var _weight = productWeightRepo.productWeights.firstWhereOrNull(
-                (pWeight) => pWeight.id == pStock.weight?.id,
-              );
-              var _capacity =
-                  productCapacityRepo.productCapacitys.firstWhereOrNull(
-                (pCapacity) => pCapacity.id == pStock.capacity?.id,
-              );
+        purchasePriceController.text =
+            element?.purchasePrice?.addCommaSeparator ?? '';
 
-              var _type = productTypeRepo.productTypes.firstWhereOrNull(
-                (pType) => pType.id == pStock.type?.id,
-              );
+        salesPriceController.text = element?.salePrice?.addCommaSeparator ?? '';
 
-              variationList.add(
-                productsModel.CustomVariation(
-                  id: variationList.length + 1,
-                  color: _color,
-                  size: _size,
-                  weight: _weight,
-                  capacity: _capacity,
-                  type: _type,
-                  serialNo: pStock.serialNo,
-                  quantity: pStock.quantity ?? 0,
-                ),
-              );
-            },
-          );
-        }
-        //Product Pricing Info
-        // purchasePriceController.text =
-        //     editProductValue?.purchasePrice?.addCommaSeparator ?? '';
-        // salesPriceController.text =
-        //     editProductValue?.unitPrice?.addCommaSeparator ?? '';
+        discountController.text = (_isPercentDiscount
+                ? element?.discountInPercent?.addCommaSeparator
+                : element?.discount?.addCommaSeparator) ??
+            '';
 
-        // selectedDiscountType(editProductValue?.discountType);
+        selectedDiscountType(element?.discountType);
 
-        // discountController.text = selectedDiscountType.value == "Fixed"
-        //     ? (editProductValue?.discount?.addCommaSeparator ?? "")
-        //     : (editProductValue?.discountPercent?.addCommaSeparator ?? "");
+        dealerPriceController.text =
+            element?.dealerPrice?.addCommaSeparator ?? '';
 
-        // dealerPriceController.text =
-        //     editProductValue?.dealerPrice?.addCommaSeparator ?? '';
-        // wholeSalePriceController.text =
-        //     editProductValue?.wholesalePrice?.addCommaSeparator ?? '';
+        wholeSalePriceController.text =
+            element?.wholesalePrice?.addCommaSeparator ?? '';
+      } else {
+        await Future.forEach(
+          _pStock,
+          (pStock) async {
+            final _color = await productColorRepo.getColorList().then(
+                  (_) => productColorRepo.productColor.firstWhereOrNull(
+                    (pColor) => pColor.id == pStock.colorId,
+                  ),
+                );
+            final _size = await productSizeRepo.getSizeList().then(
+                  (_) => productSizeRepo.productSizes.firstWhereOrNull(
+                    (pSize) => pSize.id == pStock.sizeId,
+                  ),
+                );
+            final _weight = await productWeightRepo.getWeightList().then(
+                  (_) => productWeightRepo.productWeights.firstWhereOrNull(
+                    (pWeight) => pWeight.id == pStock.weightId,
+                  ),
+                );
+            final _capacity = await productCapacityRepo.getCapacityList().then(
+                  (_) => productCapacityRepo.productCapacitys.firstWhereOrNull(
+                    (pCapacity) => pCapacity.id == pStock.capacityId,
+                  ),
+                );
+            final _type = await productTypeRepo.getTypeList().then(
+                  (_) => productTypeRepo.productTypes.firstWhereOrNull(
+                    (pType) => pType.id == pStock.typeId,
+                  ),
+                );
+            final _warehouse = await warehouseRepo.getWarehouseList().then(
+                  (_) => warehouseRepo.warehouseList.firstWhereOrNull(
+                    (pWarehouse) => pWarehouse.id == pStock.warehouseId,
+                  ),
+                );
+
+            bool _isPercentDiscount =
+                pStock.discountType?.trim().toLowerCase() != 'fixed';
+
+            variationList.add(
+              productsModel.CustomVariation(
+                id: variationList.length + 1,
+                color: _color,
+                size: _size,
+                weight: _weight,
+                capacity: _capacity,
+                type: _type,
+                warehouse: _warehouse,
+                serialNo: pStock.serialNo,
+                freeSerialNo: pStock.freeSerialNo,
+                quantity: pStock.quantity ?? 0,
+                freeQuantity: pStock.freeQuantity,
+                lowQuantity: pStock.lowQuantity,
+                purchasePrice: pStock.purchasePrice,
+                salePrice: pStock.unitPrice,
+                wholesalePrice: pStock.wholesalePrice,
+                dealerPrice: pStock.dealerPrice,
+                discount: _isPercentDiscount
+                    ? pStock.discountInPercent
+                    : pStock.discount,
+                discountType: pStock.discountType,
+              ),
+            );
+
+            productQtyController.text = variationList
+                .fold<num>(0, (p, eV) => p + (eV?.quantity ?? 0))
+                .addCommaSeparator;
+            freeQtyController.text = variationList
+                .fold<num>(0, (p, eV) => p + (eV?.freeQuantity ?? 0))
+                .addCommaSeparator;
+          },
+        );
       }
     }
+
+    // Assign Dropdown's data
+    await categoryRepo.getCategoryList().then(
+          (value) => selectedCategory(_data.productCategoryId),
+        );
+    await brandRepo.getBrandList().then(
+          (value) => selectedBrand(_data.brandId),
+        );
+    await brandModelRepo.getProductBrandModelList().then(
+          (value) => selectedBrandModel(_data.pModelId),
+        );
+    await productWarrantyRepo.getWarrantyList().then(
+          (value) => selectedWarranty(_data.warrantyId),
+        );
+    await unitRepo.getUnitList().then(
+          (value) => selectedUnit(_data.unitId),
+        );
   }
   //-------------Product Editing Functions-------------//
 
@@ -307,6 +345,7 @@ class AddNewProductController extends GetxController
   Rx<num?> selectedUnit = Rx<num?>(null);
   Rx<num?> selectedWarehouse = Rx<num?>(null);
   List<String> serialNumbers = <String>[];
+  List<String> freeSerialNumbers = <String>[];
   RxList<productsModel.CustomVariation?> variationList =
       RxList(<productsModel.CustomVariation?>[]);
   // Stock Info
@@ -339,6 +378,8 @@ class AddNewProductController extends GetxController
             // Stock Info
             quantity: productQtyController.text.removeComma,
             serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
+            freeSerialNo:
+                freeSerialNumbers.isNotEmpty ? freeSerialNumbers : null,
             freeQuantity: freeQtyController.text.removeComma,
             unitID: selectedUnit.value?.toString(),
             warehouseID: selectedWarehouse.value?.toString(),
@@ -389,7 +430,7 @@ class AddNewProductController extends GetxController
             productName: productNameController.text,
             productCategoryID: selectedCategory.value!.toString(),
             skuCode: articleCodeController.text,
-            productType: selectedProductType.value?.name,
+            productType: selectedProductType.value,
             brandID: selectedBrand.value?.toString(),
             pModelID: selectedBrandModel.value?.toString(),
             warrantyID: selectedWarranty.value?.toString(),
@@ -399,6 +440,8 @@ class AddNewProductController extends GetxController
             // Stock Info
             quantity: productQtyController.text.removeComma,
             serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
+            freeSerialNo:
+                freeSerialNumbers.isNotEmpty ? freeSerialNumbers : null,
             freeQuantity: freeQtyController.text.removeComma,
             unitID: selectedUnit.value?.toString(),
             warehouseID: selectedWarehouse.value?.toString(),
