@@ -16,7 +16,8 @@ class StockTab extends StatelessWidget {
             controller: controller.productQtyController,
             keyboardType: TextInputType.number,
             enabled: controller.selectedProductType.value ==
-                productModel.ProductType.Standard,
+                    productModel.ProductType.Standard &&
+                (controller.isEditMode && controller.isInhouse),
             readOnly: controller.serialNumbers.isNotEmpty,
             decoration: InputDecoration(
               labelText: controller.selectedProductType.value ==
@@ -53,12 +54,15 @@ class StockTab extends StatelessWidget {
 
           // Product Free Quantity
           Visibility(
-            visible: controller.drawerSettings["item_stock"]!["free_quantity"]!,
+            visible: controller.drawerSettings["item_stock"]
+                    ?["free_quantity"] ??
+                false,
             child: TextFormField(
               controller: controller.freeQtyController,
               keyboardType: TextInputType.number,
               enabled: controller.selectedProductType.value ==
-                  productModel.ProductType.Standard,
+                      productModel.ProductType.Standard &&
+                  (controller.isEditMode && controller.isInhouse),
               readOnly: controller.serialNumbers.isNotEmpty,
               decoration: InputDecoration(
                 labelText: controller.selectedProductType.value ==
@@ -153,6 +157,7 @@ class StockTab extends StatelessWidget {
           Visibility(
             visible: controller.drawerSettings["item_info"]!["warehouse"]! &&
                 controller.drawerSettings["item_info"]!["warehouse"]! &&
+                !controller.isEditMode &&
                 controller.selectedProductType.value ==
                     productModel.ProductType.Standard,
             child: ObxValue(
