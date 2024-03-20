@@ -90,10 +90,12 @@ class __AddVariationPageState extends State<__AddVariationPage> {
   }
 
   bool _isEditMode = false;
+  bool _isInHouse = false;
 
   void _checkIfEditMode(bool mode) {
     if (!mode) return;
 
+    _isInHouse = widget.variation?.warehouse == null;
     selectedColor = widget.variation?.color;
     selectedSize = widget.variation?.size;
     selectedWeight = widget.variation?.weight;
@@ -621,18 +623,25 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                 suffixIcon: !widget.hasSerialNo
                                     ? null
                                     : IconButton(
-                                        onPressed: () =>
-                                            _getSerialNoPopup(context),
+                                        onPressed: () {
+                                          if (_isEditMode && !_isInHouse) {
+                                            return _showInhouseError(context);
+                                          }
+
+                                          _getSerialNoPopup(context);
+                                          return;
+                                        },
                                         icon: Icon(FeatherIcons.list),
                                       ),
                               ),
                               onTap: () {
+                                AcnooUtils.clearIfZero(_qtyController);
+                                if (_isEditMode && !_isInHouse) {
+                                  return _showInhouseError(context);
+                                }
                                 if (mainQtySerial.isNotEmpty) {
                                   _getSerialNoPopup(context);
                                 }
-                                AcnooUtils.clearIfZero(
-                                  _qtyController,
-                                );
                               },
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
@@ -664,11 +673,19 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                       suffixIcon: !widget.hasSerialNo
                                           ? null
                                           : IconButton(
-                                              onPressed: () =>
-                                                  _getSerialNoPopup(
-                                                context,
-                                                isFree: true,
-                                              ),
+                                              onPressed: () {
+                                                if (_isEditMode &&
+                                                    !_isInHouse) {
+                                                  return _showInhouseError(
+                                                      context);
+                                                }
+                                                _getSerialNoPopup(
+                                                  context,
+                                                  isFree: true,
+                                                );
+
+                                                return;
+                                              },
                                               icon: Icon(FeatherIcons.list),
                                               visualDensity: VisualDensity(
                                                 horizontal: -4,
@@ -677,15 +694,18 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                             ),
                                     ),
                                     onTap: () {
+                                      AcnooUtils.clearIfZero(
+                                        _freeQtyController,
+                                      );
+                                      if (_isEditMode && !_isInHouse) {
+                                        return _showInhouseError(context);
+                                      }
                                       if (mainQtySerial.isNotEmpty) {
                                         _getSerialNoPopup(
                                           context,
                                           isFree: true,
                                         );
                                       }
-                                      AcnooUtils.clearIfZero(
-                                        _freeQtyController,
-                                      );
                                     },
                                     inputFormatters: [
                                       AcnooInputNumberFormatter.commaSeparator,
@@ -723,56 +743,63 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Warehouse
-                          DropdownButtonFormField2<warehouseModel.Warehouse?>(
-                            decoration: InputDecoration(labelText: 'Warehouse'),
-                            hint: Text('Select Warehouse'),
-                            style: AcnooDropdownStyle.textStyle,
-                            iconStyleData: AcnooDropdownStyle.iconStyle,
-                            buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                            dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                            menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                            value: selectedWarehouse,
-                            items: [
-                              // First Item
-                              AcnooDropdownStyle.firstItem(
-                                title: '#',
-                                actionTitle: '+ Add New',
-                                value: null,
-                                onTap: () async {
-                                  selectedWarehouse = null;
-                                  await Get.offNamed(
-                                    '/warehouse-list',
-                                    //Sending blank object to trigger !=null condition on CategoryListView
-                                    arguments: {},
-                                  )?.then((value) {
-                                    if (value != null && value is int?) {
-                                      var _warehouse = _controller
-                                          .warehouseRepo.warehouseList
-                                          .firstWhere(
-                                        (element) => element.id == value,
-                                      );
-                                      selectedWarehouse = _warehouse;
-                                    }
-                                    setState(() {});
-                                  });
-                                },
-                              ),
-
-                              // Warehouse List
-                              ..._controller.warehouseRepo.warehouseList.map(
-                                (pType) => DropdownMenuItem(
-                                  key: Key(pType.id.toString()),
-                                  child: Text(pType.name ?? 'N/A'),
-                                  value: pType,
+                          Visibility(
+                            visible: !_isEditMode,
+                            child: DropdownButtonFormField2<
+                                warehouseModel.Warehouse?>(
+                              decoration:
+                                  InputDecoration(labelText: 'Warehouse'),
+                              hint: Text('Select Warehouse'),
+                              style: AcnooDropdownStyle.textStyle,
+                              iconStyleData: AcnooDropdownStyle.iconStyle,
+                              buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                              dropdownStyleData:
+                                  AcnooDropdownStyle.dropdownStyle,
+                              menuItemStyleData:
+                                  AcnooDropdownStyle.menuItemStyle,
+                              value: selectedWarehouse,
+                              items: [
+                                // First Item
+                                AcnooDropdownStyle.firstItem(
+                                  title: '#',
+                                  actionTitle: '+ Add New',
+                                  value: null,
+                                  onTap: () async {
+                                    selectedWarehouse = null;
+                                    await Get.offNamed(
+                                      '/warehouse-list',
+                                      //Sending blank object to trigger !=null condition on CategoryListView
+                                      arguments: {},
+                                    )?.then((value) {
+                                      if (value != null && value is int?) {
+                                        var _warehouse = _controller
+                                            .warehouseRepo.warehouseList
+                                            .firstWhere(
+                                          (element) => element.id == value,
+                                        );
+                                        selectedWarehouse = _warehouse;
+                                      }
+                                      setState(() {});
+                                    });
+                                  },
                                 ),
-                              )
-                            ],
-                            onChanged: (value) => setState(
-                              () => selectedWarehouse = value,
+
+                                // Warehouse List
+                                ..._controller.warehouseRepo.warehouseList.map(
+                                  (pType) => DropdownMenuItem(
+                                    key: Key(pType.id.toString()),
+                                    child: Text(pType.name ?? 'N/A'),
+                                    value: pType,
+                                  ),
+                                )
+                              ],
+                              onChanged: (value) => setState(
+                                () => selectedWarehouse = value,
+                              ),
+                            ).marginOnly(
+                              right: _size.width * 0.034,
+                              bottom: _size.height * 0.024,
                             ),
-                          ).marginOnly(
-                            right: _size.width * 0.034,
-                            bottom: _size.height * 0.024,
                           )
                         ],
                       ),
@@ -988,5 +1015,12 @@ class __AddVariationPageState extends State<__AddVariationPage> {
         _qtyController.text = _slResult.addCommaSeparator;
       }
     }
+  }
+
+  void _showInhouseError(BuildContext context) {
+    return showScaffoldToast(
+      context: context,
+      message: 'Cannot updated warehouse product stock',
+    );
   }
 }
