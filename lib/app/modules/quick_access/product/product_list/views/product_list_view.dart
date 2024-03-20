@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widgets/common_widgets.dart';
@@ -42,7 +41,7 @@ class ProductListView extends StatelessWidget {
 
           //Action Button
           bottomNavigationBar: Container(
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
             color: AcnooAppColors.kWhite,
             child: TextButton(
               onPressed: () async => await Get.toNamed(
@@ -106,14 +105,38 @@ class ProductListView extends StatelessWidget {
                             itemBuilder: (context, index) {
                               final _product = productList[index];
 
+                              num _highestPurchasePrice = 0;
+                              num _highestSalePrice = 0;
+                              num _lowStockQty = 0;
+
+                              if (_product.productStocks != null &&
+                                  _product.productStocks!.isNotEmpty) {
+                                _product.productStocks!.forEach(
+                                  (stock) {
+                                    if (stock.purchasePrice != null &&
+                                        stock.purchasePrice! >
+                                            _highestPurchasePrice) {
+                                      _highestPurchasePrice =
+                                          stock.purchasePrice!;
+                                      _lowStockQty = stock.lowQuantity ?? 0;
+                                    }
+
+                                    if (stock.salePrice != null &&
+                                        stock.salePrice! > _highestSalePrice) {
+                                      _highestSalePrice = stock.salePrice!;
+                                      _lowStockQty = stock.lowQuantity ?? 0;
+                                    }
+                                  },
+                                );
+                              }
                               return ProductCard(
                                 productName: _product.name ?? '',
                                 articleCode: _product.skuCode,
                                 freeQty: _product.freeQuantity ?? 0,
-                                purchasePrice: _product.purchasePrice ?? 0,
-                                salesPrice: _product.salePrice ?? 0,
+                                purchasePrice: _highestPurchasePrice,
+                                salesPrice: _highestSalePrice,
                                 stockQty: _product.quantity ?? 0,
-                                lowStockQty: _product.lowQuantity,
+                                lowStockQty: _lowStockQty,
 
                                 // Action
                                 onTap: () async => await Get.toNamed(
