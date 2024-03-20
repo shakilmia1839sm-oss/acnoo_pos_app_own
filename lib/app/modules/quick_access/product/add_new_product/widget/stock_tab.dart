@@ -57,9 +57,14 @@ class StockTab extends StatelessWidget {
             child: TextFormField(
               controller: controller.freeQtyController,
               keyboardType: TextInputType.number,
+              enabled: controller.selectedProductType.value ==
+                  productModel.ProductType.Standard,
               readOnly: controller.serialNumbers.isNotEmpty,
               decoration: InputDecoration(
-                labelText: 'Free Quantity',
+                labelText: controller.selectedProductType.value ==
+                        productModel.ProductType.Variation
+                    ? 'Total Free Qty'
+                    : 'Free Quantity',
                 hintText: 'Enter Free Quantity',
                 // Add Serial No.
                 suffixIcon: Visibility(
@@ -146,7 +151,10 @@ class StockTab extends StatelessWidget {
 
           // Warehouse Dropdown
           Visibility(
-            visible: controller.drawerSettings["item_info"]!["warehouse"]!,
+            visible: controller.drawerSettings["item_info"]!["warehouse"]! &&
+                controller.drawerSettings["item_info"]!["warehouse"]! &&
+                controller.selectedProductType.value ==
+                    productModel.ProductType.Standard,
             child: ObxValue(
               (selectedWarehourse) => DropdownButtonFormField2(
                 buttonStyleData: AcnooDropdownStyle.buttonStyle,
@@ -207,8 +215,11 @@ class StockTab extends StatelessWidget {
               children: [
                 // Low Stock Quantity
                 Visibility(
-                  visible:
-                      controller.drawerSettings["item_stock"]!["low_quantity"]!,
+                  visible: controller
+                          .drawerSettings["item_stock"]!["low_quantity"]! &&
+                      controller.drawerSettings["item_info"]!["warehouse"]! &&
+                      controller.selectedProductType.value ==
+                          productModel.ProductType.Standard,
                   child: Expanded(
                     child: TextFormField(
                       controller: controller.lowStockController,
@@ -223,16 +234,13 @@ class StockTab extends StatelessWidget {
                       ],
                       onTap: () =>
                           AcnooUtils.clearIfZero(controller.lowStockController),
-                    ),
+                    ).marginOnly(
+                        right: (controller.drawerSettings["item_stock"]
+                                    ?["expire_date"] ??
+                                false)
+                            ? 16
+                            : 0),
                   ),
-                ),
-
-                // Middle Gap
-                Visibility(
-                  visible: controller
-                          .drawerSettings["item_stock"]!["low_quantity"]! &&
-                      controller.drawerSettings["item_stock"]!["expire_date"]!,
-                  child: const Gap(16),
                 ),
 
                 // Expiry Date
@@ -285,17 +293,14 @@ class StockTab extends StatelessWidget {
                         labelText: 'Manufacturer',
                         hintText: 'Enter manufacture',
                       ),
+                    ).marginOnly(
+                      right: (controller.drawerSettings["item_stock"]
+                                  ?["manufacturer_date"] ??
+                              false)
+                          ? 16
+                          : 0,
                     ),
                   ),
-                ),
-
-                // Middle Gap
-                Visibility(
-                  visible: controller
-                          .drawerSettings["item_stock"]!["manufacturer"]! &&
-                      controller
-                          .drawerSettings["item_stock"]!["manufacturer_date"]!,
-                  child: const Gap(16),
                 ),
 
                 // Manufacturing Date
