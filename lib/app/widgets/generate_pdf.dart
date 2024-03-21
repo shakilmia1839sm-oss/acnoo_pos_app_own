@@ -1952,7 +1952,7 @@ FutureOr<String> generateStockReportPdf({
         );
       },
     ),
-    build: (context) => <pw.Widget>[__StockReportItems(stockList: products)],
+    build: (context) => <pw.Widget>[__StockReportItems(productList: products)],
     footer: (context) => __ReportFooter(),
   );
 
@@ -3682,8 +3682,9 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
 }
 
 class __StockReportItems extends pw.StatelessWidget {
-  __StockReportItems({required this.stockList});
-  final List<productsModel.Product> stockList;
+  __StockReportItems({required this.productList});
+  final List<productsModel.Product> productList;
+
   @override
   pw.Widget build(pw.Context context) {
     return pw.LayoutBuilder(
@@ -3740,25 +3741,31 @@ class __StockReportItems extends pw.StatelessWidget {
             ),
 
             // Info Row
-            ...List.generate(stockList.length, (index) {
-              final _stockItem = stockList[index];
+            ...List.generate(_generateStockList(productList).length, (index) {
+              final _stockItem = _generateStockList(productList)[index];
 
               return pw.TableRow(
                 children: [
                   pw.Text("${index + 1}", style: _cellStyle),
-                  pw.Text("${_stockItem.name ?? 'N/A'}", style: _cellStyle),
-                  pw.Text("${_stockItem.productCategory?.name ?? 'N/A'}",
-                      style: _cellStyle),
                   pw.Text(
-                    "\$${_stockItem.purchasePrice?.addCommaSeparator ?? 0}",
+                    "${_stockItem['item_name'] ?? 'N/A'}",
                     style: _cellStyle,
                   ),
-                  pw.Text("\$${_stockItem.salePrice?.addCommaSeparator ?? 0}",
-                      style: _cellStyle),
-                  pw.Text("${_stockItem.quantity?.addCommaSeparator ?? 0}",
+                  pw.Text("${_stockItem["item_category"] ?? 'N/A'}",
                       style: _cellStyle),
                   pw.Text(
-                    "\$${((_stockItem.quantity ?? 0) * (_stockItem.purchasePrice ?? 0)).addCommaSeparator}",
+                    "\$${(_stockItem["purchase_price"] as num?)?.addCommaSeparator ?? 0}",
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                    "\$${(_stockItem["sale_price"] as num?)?.addCommaSeparator ?? 0}",
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                      "${(_stockItem["stock_quantity"] as num?)?.addCommaSeparator ?? 0}",
+                      style: _cellStyle),
+                  pw.Text(
+                    "\$${(((_stockItem["stock_quantity"] as num?) ?? 0) * ((_stockItem["purchase_price"] as num?) ?? 0)).addCommaSeparator}",
                     textAlign: pw.TextAlign.end,
                     style: _cellStyle.copyWith(
                       fontWeight: pw.FontWeight.bold,
@@ -3792,7 +3799,7 @@ class __StockReportItems extends pw.StatelessWidget {
                       ),
                 ),
                 pw.Text(
-                  "\$${stockList.fold<num>(0, (p, e) => p + ((e.quantity ?? 0) * (e.purchasePrice ?? 0))).addCommaSeparator}",
+                  "\$${_generateStockList(productList).fold<num>(0, (p, e) => p + (((e["stock_quantity"] as num?) ?? 0) * ((e["purchase_price"] as num?) ?? 0))).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -3816,6 +3823,33 @@ class __StockReportItems extends pw.StatelessWidget {
         );
       },
     );
+  }
+
+  List<Map<String, dynamic>> _generateStockList(
+    List<productsModel.Product> productList,
+  ) {
+    if (productList.isEmpty) return [];
+    List<Map<String, dynamic>> _stockList = [];
+
+    for (final _product in productList) {
+      if (_product.productType != productsModel.ProductType.Standard ||
+          _product.productStocks == null ||
+          _product.productStocks!.isEmpty) {
+        continue;
+      }
+      for (final _stock in _product.productStocks!) {
+        final _newStock = {
+          "item_name": _product.name,
+          "item_category": _product.productCategory?.name,
+          "purchase_price": _stock.purchasePrice,
+          "sale_price": _stock.unitPrice,
+          "stock_quantity": _stock.quantity,
+        };
+        _stockList.add(_newStock);
+      }
+    }
+
+    return _stockList;
   }
 }
 
