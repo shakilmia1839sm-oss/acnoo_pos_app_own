@@ -7,6 +7,7 @@ import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/generate_pdf.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class StockListController extends GetxController {
   final productsRepo = ProductRepoSingleton.instance;
@@ -91,11 +92,9 @@ class StockListController extends GetxController {
   @override
   void onInit() async {
     await getProductData().then((_) {
-      itemQty(
-        productsRepo.productsModel?.data?.productInfo?.first.totalQuantity,
-      );
+      itemQty(productsRepo.productsModel?.data?.productInfo?.totalQuantity);
       stockValue(
-        productsRepo.productsModel?.data?.productInfo?.first.totalSalePrice,
+        productsRepo.productsModel?.data?.productInfo?.totalPurchasePrice,
       );
       lowStock(productsRepo.productsModel?.data?.lowStockItem);
       handleSearch();
@@ -103,38 +102,10 @@ class StockListController extends GetxController {
     super.onInit();
   }
 
-  Future<String?> getPdfStockReport() async {
-    List<List<String>> stockReport = [
-      [
-        'S.L',
-        'Name',
-        'Category',
-        'Sale Price',
-        'Purchase Price',
-        'Stock Value',
-        'Stock',
-        'Status'
-      ]
-    ];
-
-    for (int i = 0; i < productList.length; i++) {
-      {
-        stockReport.add([
-          (i + 1).toString(),
-          productList[i].name!,
-          productList[i].productCategory!.name!,
-          productList[i].salePrice.toString(),
-          productList[i].purchasePrice.toString(),
-          (productList[i].quantity! * productList[i].purchasePrice!).toString(),
-          productList[i].quantity!.toInt().toString(),
-          productList[i].quantity!.toInt() == 0 ? "Out Of Stock" : "In Stock"
-        ]);
-      }
-    }
-    var _data = await generateStockReportPdf(
-      products: productList,
-    );
-
-    return _data;
-  }
+  Future<String?> getPdfStockReport() async => Get.showOverlay(
+        asyncFunction: () async => await generateStockReportPdf(
+          products: productList,
+        ),
+        loadingWidget: AcnooLoadingWidget(),
+      );
 }

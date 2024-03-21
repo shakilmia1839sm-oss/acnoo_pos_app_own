@@ -20,7 +20,7 @@ class StockListView extends StatelessWidget {
     return GetX<StockListController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text('Stock List'),
+          title: const Text('Stock List'),
           actions: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -110,32 +110,32 @@ class StockListView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           topBar: Column(
             children: [
-              // // Category Filter
-              // DropdownButtonFormField2(
-              //   style: AcnooDropdownStyle.textStyle,
-              //   iconStyleData: AcnooDropdownStyle.iconStyle,
-              //   buttonStyleData: AcnooDropdownStyle.buttonStyle,
-              //   dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-              //   menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-              //   decoration: InputDecoration(labelText: 'Category'),
-              //   items: [
-              //     DropdownMenuItem(
-              //       child: Text('All Category'),
-              //       value: null,
-              //     ),
-              //     ...controller.categoryRepo.categories.map(
-              //       (category) => DropdownMenuItem(
-              //         child: Text(category.name),
-              //         value: category.id,
-              //       ),
-              //     )
-              //   ],
-              //   onChanged: (value) {
-              //     controller.filterProducts(categoryID: value);
-              //     controller.update();
-              //   },
-              // ),
-              // SizedBox(height: 10),
+              // Category Filter
+              /*  DropdownButtonFormField2(
+                style: AcnooDropdownStyle.textStyle,
+                iconStyleData: AcnooDropdownStyle.iconStyle,
+                buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                decoration: InputDecoration(labelText: 'Category'),
+                items: [
+                  DropdownMenuItem(
+                    child: Text('All Category'),
+                    value: null,
+                  ),
+                  ...controller.categoryRepo.categories.map(
+                    (category) => DropdownMenuItem(
+                      child: Text(category.name),
+                      value: category.id,
+                    ),
+                  )
+                ],
+                onChanged: (value) {
+                  controller.filterProducts(categoryID: value);
+                  controller.update();
+                },
+              ),
+              SizedBox(height: 10),*/
 
               // Overview
               Row(
@@ -167,7 +167,7 @@ class StockListView extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
 
               AcnooSearchInputField(
                 onFilterTap: () => showModalBottomSheet(
@@ -217,14 +217,37 @@ class StockListView extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final _product = productList[index];
 
+                      num _highestPurchasePrice = 0;
+                      num _highestSalePrice = 0;
+                      num _lowStockQty = 0;
+
+                      if (_product.productStocks != null &&
+                          _product.productStocks!.isNotEmpty) {
+                        _product.productStocks?.forEach(
+                          (stock) {
+                            if (stock.purchasePrice != null &&
+                                stock.purchasePrice! > _highestPurchasePrice) {
+                              _highestPurchasePrice = stock.purchasePrice!;
+                              _lowStockQty = stock.lowQuantity ?? 0;
+                            }
+
+                            if (stock.unitPrice != null &&
+                                stock.unitPrice! > _highestSalePrice) {
+                              _highestSalePrice = stock.unitPrice!;
+                              _lowStockQty = stock.lowQuantity ?? 0;
+                            }
+                          },
+                        );
+                      }
+
                       return ProductCard(
                         productName: _product.name ?? '',
                         articleCode: _product.skuCode,
                         freeQty: _product.freeQuantity ?? 0,
-                        purchasePrice: _product.purchasePrice ?? 0,
-                        salesPrice: _product.salePrice ?? 0,
+                        purchasePrice: _highestPurchasePrice,
+                        salesPrice: _highestSalePrice,
                         stockQty: _product.quantity ?? 0,
-                        lowStockQty: _product.lowQuantity,
+                        lowStockQty: _lowStockQty,
 
                         // Action
                         onTap: () async => await Get.toNamed(
