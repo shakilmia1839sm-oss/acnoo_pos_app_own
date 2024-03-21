@@ -89,14 +89,7 @@ class GenerateExcelReport {
     return file.path;
   }
 
-  FutureOr<String> generateStockReport(List<p.Product> products) async {
-    // Replace this with your actual JSON data
-    String jsonData =
-        '[{"name": "John", "age": 25}, {"name": "Alice", "age": 30}]';
-
-    // Parse the JSON data
-    List<dynamic> data = jsonDecode(jsonData);
-
+  FutureOr<String> generateStockReport(List<p.Product> productList) async {
     // Create an Excel workbook
     var excel = Excel.createExcel();
 
@@ -108,25 +101,53 @@ class GenerateExcelReport {
       'S.L',
       'Name',
       'Category',
-      'Sale Price',
       'Purchase Price',
-      'Stock Value',
+      'Sale Price',
       'Stock',
-      'Status'
+      'Status',
+      'Stock Value',
     ]);
 
-    // Add data
-    for (int i = 0; i < products.length; i++) {
-      sheet.appendRow([
-        i + 1,
-        products[i].name,
-        products[i].productCategory?.name ?? 'N/A',
-        products[i].salePrice,
-        products[i].purchasePrice,
-        (products[i].quantity ?? 0) * (products[i].purchasePrice ?? 0),
-        (products[i].quantity ?? 0),
-        (products[i].quantity ?? 0) <= 0 ? "Out Of Stock" : "In Stock"
-      ]);
+    if (productList.isNotEmpty) {
+      List<Map<String, dynamic>> _stockList = [];
+      for (final _product in productList) {
+        if (_product.productType != p.ProductType.Standard ||
+            _product.productStocks == null ||
+            _product.productStocks!.isEmpty) {
+          continue;
+        }
+        for (final _stock in _product.productStocks!) {
+          final _newStock = {
+            "item_name": _product.name,
+            "item_category": _product.productCategory?.name,
+            "purchase_price": _stock.purchasePrice,
+            "sale_price": _stock.unitPrice,
+            "stock_quantity": _stock.quantity,
+          };
+          _stockList.add(_newStock);
+        }
+      }
+
+      // Add data
+      if (_stockList.isNotEmpty) {
+        for (final _stock in _stockList) {
+          sheet.appendRow(
+            [
+              _stockList.indexOf(_stock) + 1,
+              _stock["item_name"] ?? "N/A",
+              _stock["item_category"] ?? "N/A",
+              _stock["purchase_price"] ?? 0,
+              _stock["sale_price"] ?? 0,
+              _stock["stock_quantity"] ?? 0,
+              (_stock["stock_quantity"] ?? 0) <= 0
+                  ? "Out Of Stock"
+                  : "In Stock",
+              ((_stock["stock_quantity"] ?? 0) *
+                  (_stock["purchase_price"] ?? 0))
+            ],
+          );
+        }
+      }
     }
 
     // Save the Excel file
