@@ -111,7 +111,7 @@ class ProductListView extends StatelessWidget {
 
                               if (_product.productStocks != null &&
                                   _product.productStocks!.isNotEmpty) {
-                                _product.productStocks!.forEach(
+                                _product.productStocks?.forEach(
                                   (stock) {
                                     if (stock.purchasePrice != null &&
                                         stock.purchasePrice! >
@@ -121,14 +121,15 @@ class ProductListView extends StatelessWidget {
                                       _lowStockQty = stock.lowQuantity ?? 0;
                                     }
 
-                                    if (stock.salePrice != null &&
-                                        stock.salePrice! > _highestSalePrice) {
-                                      _highestSalePrice = stock.salePrice!;
+                                    if (stock.unitPrice != null &&
+                                        stock.unitPrice! > _highestSalePrice) {
+                                      _highestSalePrice = stock.unitPrice!;
                                       _lowStockQty = stock.lowQuantity ?? 0;
                                     }
                                   },
                                 );
                               }
+
                               return ProductCard(
                                 productName: _product.name ?? '',
                                 articleCode: _product.skuCode,
