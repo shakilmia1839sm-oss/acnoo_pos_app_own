@@ -1,5 +1,7 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
@@ -7,33 +9,40 @@ import '../../../../../data/products/products/products_repo.dart';
 import '../../product_list/controllers/product_list_controller.dart';
 
 class ProductDetailsController extends GetxController {
-  final TextEditingController dateController = TextEditingController();
-  final TextEditingController quantityController = TextEditingController();
-  final TextEditingController purchasePriceController = TextEditingController();
-  final TextEditingController salesPriceController = TextEditingController();
-
   late productsModel.Product product;
-  Map<String, String?> demoProductDetails = {};
+  Map<String, String?> productDetails = {};
 
   final productsRepo = ProductRepoSingleton.instance;
 
-  void assignProductInfo(productsModel.Product newProduct) {
-    num stockValue =
-        ((newProduct.quantity ?? 0) * (newProduct.purchasePrice ?? 0));
-    demoProductDetails = {
-      "Category": newProduct.productCategory?.name,
-      "Brand": newProduct.brand?.name,
-      // "Sizes": "30, 31, 32, 35, 38, 40",
-      // "Colors": "Black, White, Red",
-      "Unit": newProduct.unit?.name,
-      "Purchase Price": "\$${newProduct.purchasePrice}",
-      "Retail Price": "\$${newProduct.salePrice}",
-      "Wholesale Price": "\$${newProduct.wholesalePrice}",
-      "Dealer Price": "\$${newProduct.dealerPrice}",
-      "Stock Qty": "${newProduct.quantity}",
-      "Free Qty": "${newProduct.freeQuantity}",
-      "Stock value": "\$${stockValue}",
+  void assignProductInfo(productsModel.Product product) {
+    // final _isStandard =
+    //     product.productType == productsModel.ProductType.Standard;
+    num _totalQty = 0;
+    num _freeQty = 0;
+    num _totalStockValue = 0;
+
+    if (product.productStocks != null && product.productStocks!.isNotEmpty) {
+      product.productStocks?.forEach((_pStock) {
+        _totalQty = _totalQty + (_pStock.quantity ?? 0);
+        _freeQty = _freeQty + (_pStock.freeQuantity ?? 0);
+        _totalStockValue = _totalStockValue +
+            ((_pStock.purchasePrice ?? 0) * (_pStock.quantity ?? 0));
+      });
+    }
+
+    final _newData = {
+      "Product Type": product.productType?.name,
+      "Brand": product.brand?.name,
+      "Model": product.pModel?.name,
+      "Product Units": product.unit?.name,
+      if (product.expireDate != null)
+        "Expire Date": DateFormat('dd/MM/yyyy').format(product.expireDate!),
+      "Total Qty": _totalQty.addCommaSeparator,
+      "Total Free Qty": _freeQty.addCommaSeparator,
+      "Total Stock value": "\$${_totalStockValue.addCommaSeparator}",
     };
+
+    productDetails = _newData;
   }
 
   Future<void> deleteProduct(num productID) async {
