@@ -81,7 +81,7 @@ class AddProductStockDialog extends StatelessWidget {
 
                     //Quantity
                     TextFormField(
-                      controller: controller.quantityController,
+                      // controller: controller.quantityController,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: 'Quantity',
