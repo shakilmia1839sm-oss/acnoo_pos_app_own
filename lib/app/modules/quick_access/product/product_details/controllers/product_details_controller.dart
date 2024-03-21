@@ -39,7 +39,7 @@ class ProductDetailsController extends GetxController {
         "Expire Date": DateFormat('dd/MM/yyyy').format(product.expireDate!),
       "Total Qty": _totalQty.addCommaSeparator,
       "Total Free Qty": _freeQty.addCommaSeparator,
-      "Total Stock value": "\$${_totalStockValue.addCommaSeparator}",
+      "Total Stock Value": "\$${_totalStockValue.addCommaSeparator}",
     };
 
     productDetails = _newData;

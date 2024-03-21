@@ -140,8 +140,22 @@ class ProductDetailsView extends StatelessWidget {
                                     color: AcnooAppColors.kParagraphColor,
                                   ),
                               value: _pdetails.value,
-                              valueTextStyle:
-                                  Theme.of(context).textTheme.bodyMedium,
+                              valueTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: switch (
+                                        _pdetails.key.trim().toLowerCase()) {
+                                      'total stock value' =>
+                                        AcnooAppColors.kPrimary,
+                                      _ => null,
+                                    },
+                                    fontWeight: switch (
+                                        _pdetails.key.trim().toLowerCase()) {
+                                      'total stock value' => FontWeight.w500,
+                                      _ => null,
+                                    },
+                                  ),
                             ),
                     ),
 
@@ -237,12 +251,12 @@ class ProductDetailsView extends StatelessWidget {
     };
     Map<String, String?> _priceData = {
       "Purchase": "\$${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales": "\$${(variation.salePrice ?? 0).addCommaSeparator}",
+      "Sales": "\$${(variation.unitPrice ?? 0).addCommaSeparator}",
       "Wholesale": "\$${(variation.wholesalePrice ?? 0).addCommaSeparator}",
       "Dealer": "\$${(variation.dealerPrice ?? 0).addCommaSeparator}",
-      "Discount": variation.discountType == 'Fixed'
+      "Discount": variation.discountType?.trim().toLowerCase() == 'fixed'
           ? "\$${(variation.discount ?? 0).addCommaSeparator}"
-          : "${(variation.discount ?? 0).addCommaSeparator}%",
+          : "${(variation.discountInPercent ?? 0).addCommaSeparator}%",
     };
 
     return LayoutBuilder(
