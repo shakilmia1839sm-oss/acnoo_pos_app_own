@@ -177,7 +177,7 @@ class AddNewProductController extends GetxController {
         purchasePriceController.text =
             element?.purchasePrice?.addCommaSeparator ?? '';
 
-        salesPriceController.text = element?.salePrice?.addCommaSeparator ?? '';
+        salesPriceController.text = element?.unitPrice?.addCommaSeparator ?? '';
 
         discountController.text = (_isPercentDiscount
                 ? element?.discountInPercent?.addCommaSeparator
