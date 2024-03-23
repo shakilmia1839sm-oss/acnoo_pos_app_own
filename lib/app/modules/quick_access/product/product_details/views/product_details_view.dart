@@ -167,7 +167,7 @@ class ProductDetailsView extends StatelessWidget {
                           ),
                     ),
                     ReadMoreText(
-                      "Veniam corrupti aliquid dolore distinctio maxime explicabo quia nemo. Consequatur impedit dicta impedit incidunt quo. Eos ut earum deserunt facilis nihil odio. Ea consequuntur consequuntur sit libero maiores autem aut nostrum. Blanditiis eum sapiente. Soluta dolor autem perspiciatis laudantium aspernatur sapiente nam beatae aperiam.",
+                      controller.product.description ?? '',
                       trimLines: 3,
                       trimMode: TrimMode.Line,
                       trimExpandedText: ' Show Less',
@@ -194,6 +194,7 @@ class ProductDetailsView extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                     ).marginOnly(bottom: 8.fHeight(_size)),
+
                     // Stock List
                     if (controller.product.productStocks != null)
                       Container(
