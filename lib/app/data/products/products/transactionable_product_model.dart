@@ -19,6 +19,9 @@ class TransactionableProduct {
   TransactionableProductType? productType;
   List<String>? serialNo;
   List<String>? selectedSerialNo;
+  List<String>? freeSerialNo;
+  List<String>? selectedfreeSerialNo;
+  int? variationId;
   List<pm.CustomVariation>? variation;
 
   TransactionableProduct({
@@ -40,6 +43,9 @@ class TransactionableProduct {
     this.productType,
     required this.serialNo,
     this.selectedSerialNo,
+    this.freeSerialNo,
+    this.selectedfreeSerialNo,
+    this.variationId,
     this.variation,
   });
 
@@ -62,6 +68,9 @@ class TransactionableProduct {
     TransactionableProductType? productType,
     List<String>? serialNo,
     List<String>? selectedSerialNo,
+    List<String>? freeSerialNo,
+    List<String>? selectedfreeSerialNo,
+    int? variationId,
     List<pm.CustomVariation>? variation,
   }) =>
       TransactionableProduct(
@@ -83,6 +92,9 @@ class TransactionableProduct {
         productType: productType ?? this.productType,
         serialNo: serialNo ?? this.serialNo,
         selectedSerialNo: selectedSerialNo ?? this.selectedSerialNo,
+        freeSerialNo: freeSerialNo ?? this.freeSerialNo,
+        selectedfreeSerialNo: selectedfreeSerialNo ?? this.freeSerialNo,
+        variationId: variationId ?? this.variationId,
         variation: variation ?? this.variation,
       );
 }

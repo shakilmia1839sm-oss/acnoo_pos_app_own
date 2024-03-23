@@ -35,6 +35,9 @@ class AddItemsController extends GetxController {
     if (mode) {
       availableSerial.clear();
       selectedSerial.clear();
+      availableFreeSerial.clear();
+      selectedFreeSerial.clear();
+
       // If in edit mode, try to get the value associated with the key
       editItem = Get.arguments?["item"];
       if (editItem != null && editItem is TransactionableProduct) {
@@ -94,6 +97,8 @@ class AddItemsController extends GetxController {
       Rx<TransactionableProduct?>(null);
   RxList<String> availableSerial = RxList(<String>[]);
   RxList<String> selectedSerial = RxList(<String>[]);
+  RxList<String> availableFreeSerial = RxList(<String>[]);
+  RxList<String> selectedFreeSerial = RxList(<String>[]);
   String? selectedDiscountType;
   int? selectedWarehouse;
   //--------Selected Options---------//
@@ -102,34 +107,47 @@ class AddItemsController extends GetxController {
   TransactionableProduct? _handleConvertingItem(pslm.Product? product) {
     if (product == null) return null;
 
-    final isStandardProduct =
+    final _isStandardProduct =
         product.productType?.trim().toLowerCase() == 'standard';
-    final _variation = isStandardProduct
-        ? null
-        : pdm.CustomVariation(
-            color: pdc.ProductColor(id: product.colorId),
-            size: pds.ProductSize(id: product.sizeId),
-            weight: pdw.Weight(id: product.weightId),
-            capacity: pdcp.Capacity(id: product.capacityId),
-            type: pdT.Types(id: product.typeId),
-            serialNo: product.serialNo,
-            quantity: product.quantity,
-          );
+
+    final _stock = pdm.CustomVariation(
+      color: pdc.ProductColor(id: product.colorId),
+      size: pds.ProductSize(id: product.sizeId),
+      weight: pdw.Weight(id: product.weightId),
+      capacity: pdcp.Capacity(id: product.capacityId),
+      type: pdT.Types(id: product.typeId),
+      serialNo: product.serialNo,
+      freeSerialNo: product.freeSerialNo,
+      quantity: product.quantity,
+      freeQuantity: product.freeQuantity,
+      lowQuantity: product.lowQuantity,
+      purchasePrice: product.purchasePrice,
+      salePrice: product.salePrice,
+      dealerPrice: product.dealerPrice,
+      wholesalePrice: product.wholesalePrice,
+      discountType: product.discountType,
+      discount: product.discount,
+    );
 
     return TransactionableProduct(
       productId: product.id.toString(),
+      variationId: product.variationId,
       productName: product.name ?? '',
-      quantity: isStandardProduct ? 0 : product.quantity ?? 0,
-      freeQuantity: isStandardProduct ? 0 : product.freeQuantity ?? 0,
+      quantity: product.quantity ?? 0,
+      freeQuantity: product.freeQuantity ?? 0,
       purchasePrice: product.purchasePrice ?? 0,
       salePrice: product.salePrice ?? 0,
       wholesalePrice: product.wholesalePrice ?? 0,
       dealerPrice: product.dealerPrice ?? 0,
-      productType: isStandardProduct
+      productType: _isStandardProduct
           ? TransactionableProductType.STANDARD
           : TransactionableProductType.VARIATION,
-      serialNo: isStandardProduct ? [] : product.serialNo ?? [],
-      variation: isStandardProduct ? [] : [_variation!],
+      serialNo: product.serialNo ?? [],
+      freeSerialNo: product.freeSerialNo ?? [],
+      variation: [_stock],
+      discount: product.discount,
+      discountInPercent: product.discountPercent,
+      isPercentDiscount: product.discountType?.trim().toLowerCase() == 'fixed',
       warehouseId: isEditMode ? product.warehouseId : null,
     );
   }
@@ -138,23 +156,31 @@ class AddItemsController extends GetxController {
     if (product == null) return;
     availableSerial.clear();
     selectedSerial.clear();
+    availableFreeSerial.clear();
+    selectedFreeSerial.clear();
     quantityController.clear();
     freeQuantityController.clear();
 
     itemNameController.text = product.name ?? '';
     purchasePriceController.text =
-        "${product.purchasePrice?.addCommaSeparator ?? ""}";
-    salesPriceController.text = "${product.salePrice?.addCommaSeparator ?? ""}";
-    dealerPriceController.text =
-        "${product.dealerPrice?.addCommaSeparator ?? ""}";
+        product.purchasePrice?.addCommaSeparator ?? "";
+    salesPriceController.text = product.salePrice?.addCommaSeparator ?? "";
+    dealerPriceController.text = product.dealerPrice?.addCommaSeparator ?? "";
     wholesalePriceController.text =
-        "${product.wholesalePrice?.addCommaSeparator ?? ""}";
-    discountSalesPriceController.text =
-        "${product.discount?.addCommaSeparator ?? ""}";
-    selectedDiscountType = product.discountType?.trim() ?? 'Percentage';
+        product.wholesalePrice?.addCommaSeparator ?? "";
+
+    if (product.discountType != null) {
+      final _isPercent = product.discountType?.trim().toLowerCase() != 'fixed';
+
+      discountSalesPriceController.text =
+          (_isPercent ? product.discountPercent : product.discount)
+                  ?.addCommaSeparator ??
+              '';
+      selectedDiscountType = product.discountType?.trim();
+    }
 
     availableSerial.addAll(product.serialNo ?? []);
-
+    availableFreeSerial.addAll(product.freeSerialNo ?? []);
     selectedProduct(_handleConvertingItem(product));
   }
 
@@ -203,6 +229,7 @@ class AddItemsController extends GetxController {
       );
       return;
     }
+
     bool _isPercentage = selectedDiscountType == 'Percentage';
 
     num _discountAmount = _calculateDiscount(
@@ -246,20 +273,30 @@ class AddItemsController extends GetxController {
 
     // Check if the item is already added
     final bool _alreadyAdded = _addedItemList.any(
-      (element) => element.productId == _currentItem.productId,
+      (element) {
+        bool _matched = false;
+        final _isVariationProduct =
+            element.productType == TransactionableProductType.VARIATION;
+        if (_isVariationProduct) {
+          _matched = element.variationId == selectedItem.variationId;
+        } else {
+          _matched = element.productId == selectedItem.productId;
+        }
+        return _matched;
+      },
     );
 
-    if (_currentItem.serialNo?.isNotEmpty ?? false) {
-      final num _totalQTY = _currentItem.quantity + _currentItem.freeQuantity;
+    // if (_currentItem.serialNo?.isNotEmpty ?? false) {
+    //   final num _totalQTY = _currentItem.quantity + _currentItem.freeQuantity;
 
-      if (_totalQTY > (_currentItem.selectedSerialNo ?? []).length) {
-        showScaffoldToast(
-          context: Get.context!,
-          message: 'Please select ${_totalQTY} product serial numbers',
-        );
-        return;
-      }
-    }
+    //   if (_totalQTY > (_currentItem.selectedSerialNo ?? []).length) {
+    //     showScaffoldToast(
+    //       context: Get.context!,
+    //       message: 'Please select ${_totalQTY} product serial numbers',
+    //     );
+    //     return;
+    //   }
+    // }
 
     // Return if the item is already added
     if (!isEditMode) {
@@ -272,9 +309,6 @@ class AddItemsController extends GetxController {
         return;
       }
     }
-
-    // Check if serial numbers are selected
-    // if(!fromPurchase && selecte)
 
     if (isEditMode) {
       int itemIndex = _addedItemList.indexOf(editItem!);
