@@ -28,51 +28,47 @@ class AddItemsController extends GetxController {
   final warehouseRepo = WarehouseRepoSingleton.instance;
 
   bool isEditMode = false;
-  TransactionableProduct? editItem;
   bool fromPurchase = true;
 
   Future<void> checkIfEditMode(bool mode) async {
-    if (mode) {
-      availableSerial.clear();
-      selectedSerial.clear();
-      availableFreeSerial.clear();
-      selectedFreeSerial.clear();
+    if (!mode) return;
+    availableSerial.clear();
+    availableFreeSerial.clear();
+    selectedSerial.clear();
+    selectedFreeSerial.clear();
 
-      // If in edit mode, try to get the value associated with the key
-      editItem = Get.arguments?["item"];
-      if (editItem != null && editItem is TransactionableProduct) {
-        bool? _isPercent = editItem?.isPercentDiscount;
-        selectedProduct(editItem);
+    final _data = Get.arguments?["item"];
+    if (_data == null || _data is! TransactionableProduct) return;
+    bool _isPercent = _data.isPercentDiscount ?? false;
 
-        if (editItem?.productType == TransactionableProductType.VARIATION) {
-          selectedSerial.addAll(editItem?.selectedSerialNo ?? []);
-          availableSerial.addAll(editItem?.serialNo ?? []);
-        } else {
-          selectedSerial.addAll(editItem?.selectedSerialNo ?? []);
-          availableSerial.addAll(editItem?.serialNo ?? []);
-        }
-
-        availableSerial.addAll(selectedProduct.value?.serialNo ?? []);
-        itemNameController.text = editItem?.productName ?? '';
-        quantityController.text = editItem?.quantity.addCommaSeparator ?? "";
-        freeQuantityController.text =
-            editItem?.freeQuantity.addCommaSeparator ?? "";
-        purchasePriceController.text =
-            editItem?.purchasePrice.addCommaSeparator ?? "";
-        salesPriceController.text = editItem?.salePrice.addCommaSeparator ?? "";
-        dealerPriceController.text =
-            editItem?.dealerPrice.addCommaSeparator ?? "";
-        wholesalePriceController.text =
-            editItem?.wholesalePrice.addCommaSeparator ?? "";
-
-        discountSalesPriceController.text = (_isPercent ?? false)
-            ? editItem?.discountInPercent?.toString() ?? ''
-            : editItem?.discount?.addCommaSeparator ?? '';
-        selectedDiscountType =
-            (editItem?.isPercentDiscount ?? false) ? 'Percentage' : 'Fixed';
-        selectedWarehouse = editItem?.warehouseId;
-      }
+    if (_data.productType == TransactionableProductType.VARIATION) {
+      availableSerial.addAll(_data.variation?.firstOrNull?.serialNo ?? []);
+      availableFreeSerial.addAll(
+        _data.variation?.firstOrNull?.freeSerialNo ?? [],
+      );
+    } else {
+      availableSerial.addAll(_data.serialNo ?? []);
+      availableFreeSerial.addAll(_data.freeSerialNo ?? []);
     }
+    selectedSerial.addAll(_data.selectedSerialNo ?? []);
+    selectedFreeSerial.addAll(_data.selectedfreeSerialNo ?? []);
+
+    // Assign Text Field's data
+    itemNameController.text = _data.productName;
+    quantityController.text = _data.quantity.addCommaSeparator;
+    freeQuantityController.text = _data.freeQuantity.addCommaSeparator;
+    purchasePriceController.text = _data.purchasePrice.addCommaSeparator;
+    salesPriceController.text = _data.salePrice.addCommaSeparator;
+    dealerPriceController.text = _data.dealerPrice.addCommaSeparator;
+    wholesalePriceController.text = _data.wholesalePrice.addCommaSeparator;
+    discountSalesPriceController.text =
+        (_isPercent ? _data.discountInPercent : _data.discount)
+                ?.addCommaSeparator ??
+            '';
+    selectedDiscountType = _isPercent ? 'Percentage' : 'Fixed';
+    selectedWarehouse = _data.warehouseId;
+
+    selectedProduct(_data);
   }
 
   //--------Form Field Props---------//
@@ -256,6 +252,7 @@ class AddItemsController extends GetxController {
       dealerPrice: num.tryParse(dealerPriceController.text.removeComma) ?? 0,
       unit: selectedItem.unit,
       selectedSerialNo: selectedSerial,
+      selectedfreeSerialNo: selectedFreeSerial,
       discount: _isPercentage
           ? _discountAmount
           : (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0),
@@ -311,7 +308,7 @@ class AddItemsController extends GetxController {
     }
 
     if (isEditMode) {
-      int itemIndex = _addedItemList.indexOf(editItem!);
+      int itemIndex = _addedItemList.indexOf(selectedProduct.value!);
       _addedItemList[itemIndex] = _currentItem;
     } else {
       _addedItemList.add(_currentItem);
