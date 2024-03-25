@@ -41,15 +41,8 @@ class AddItemsController extends GetxController {
     if (_data == null || _data is! TransactionableProduct) return;
     bool _isPercent = _data.isPercentDiscount ?? false;
 
-    if (_data.productType == TransactionableProductType.VARIATION) {
-      availableSerial.addAll(_data.variation?.firstOrNull?.serialNo ?? []);
-      availableFreeSerial.addAll(
-        _data.variation?.firstOrNull?.freeSerialNo ?? [],
-      );
-    } else {
-      availableSerial.addAll(_data.serialNo ?? []);
-      availableFreeSerial.addAll(_data.freeSerialNo ?? []);
-    }
+    availableSerial.addAll(_data.serialNo ?? []);
+    availableFreeSerial.addAll(_data.freeSerialNo ?? []);
     selectedSerial.addAll(_data.selectedSerialNo ?? []);
     selectedFreeSerial.addAll(_data.selectedfreeSerialNo ?? []);
 
