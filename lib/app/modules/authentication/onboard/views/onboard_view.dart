@@ -86,7 +86,7 @@ class OnboardView extends StatelessWidget {
 
                     // Scroll Indicator
                     Positioned(
-                      bottom: (300 - 25).h,
+                      bottom: (300).h,
                       left: 0,
                       right: 0,
                       child: ObxValue(
