@@ -365,10 +365,10 @@ class AddItemsView extends StatelessWidget {
                         ),
 
                         //Free Quantity
-                        Expanded(
-                          child: Visibility(
-                            visible: controller.drawerSettings["item_stock"]![
-                                "free_quantity"]!,
+                        Visibility(
+                          visible: controller
+                              .drawerSettings["item_stock"]!["free_quantity"]!,
+                          child: Expanded(
                             child: TextFormField(
                               controller: controller.freeQuantityController,
                               keyboardType: TextInputType.number,
