@@ -107,143 +107,147 @@ class AddPurchaseController extends GetxController {
   pLm.PurchaseData? editPurchaseValue;
 
   Future<void> checkIfEditMode(bool mode) async {
-    if (mode) {
-      // If in edit mode, try to get the value associated with the key
-      var argumentValue = Get.arguments?["editPurchaseValue"];
+    if (!mode) return;
+    final _data = Get.arguments?["editPurchaseValue"];
+    if (_data == null || _data is! pLm.PurchaseData) return;
 
-      // Check if the argumentValue is not null and is of type Product
-      if (argumentValue != null && argumentValue is pLm.PurchaseData) {
-        editPurchaseValue = argumentValue;
+    // Assign Text Field's value
+    invoiceNoController.text = _data.invoice ?? '';
+    if (_data.purchaseDate != null) {
+      final _formattedDate =
+          DateFormat('dd/MM/yyyy').format(_data.purchaseDate!);
+      final _formattedTime = DateFormat('hh:mm a').format(_data.purchaseDate!);
+      dateController.text = _formattedDate;
+      timeController.text = _formattedTime;
+    }
 
-        //Change Party Data based
+    partiesRepo.getPartiesList().then(
+      (_) {
         selectedParty(
           partiesRepo.partiesList.firstWhereOrNull(
-            (element) => element?.id == editPurchaseValue?.partyId,
+            (e) => e?.id == _data.partyId,
           ),
         );
-        partyListController.text = editPurchaseValue?.party?.name ?? '';
+        partyListController.text = selectedParty.value?.name ?? '';
+      },
+    );
 
-        // Set Basic Info
-        invoiceNoController.text = editPurchaseValue?.invoice ?? '';
+    // Get Purchase Items
+    if (_data.purchaseDetails != null && _data.purchaseDetails!.isNotEmpty) {
+      for (final _purchaseItem in _data.purchaseDetails!) {
+        final bool _isVariation = (_purchaseItem.variation != null &&
+            _purchaseItem.variation!.isNotEmpty);
 
-        dateController.text = editPurchaseValue?.purchaseDate != null
-            ? DateFormat("dd/MM/yyyy").format(editPurchaseValue!.purchaseDate!)
-            : '';
-
-        //purchase Amounts
-        totalAmount = editPurchaseValue?.totalAmount ?? 0;
-        paidAmount = editPurchaseValue?.paidAmount ?? 0;
-        receivedAmountController.text =
-            (editPurchaseValue?.paidAmount ?? 0).toString();
-        dueAmount = editPurchaseValue?.dueAmount ?? 0;
-        isReceived(
-          editPurchaseValue?.paidAmount == editPurchaseValue?.totalAmount,
-        );
-
-        //Retrive Added Items
-        for (final purchase in editPurchaseValue!.purchaseDetails!) {
-          final bool _isVariation =
-              (purchase.variation != null && purchase.variation!.isNotEmpty);
-
-          List<pdm.CustomVariation> _variationList = [];
-          if (_isVariation) {
-            for (final _v in purchase.variation!) {
-              final _variation = pdm.CustomVariation(
-                id: _v.id,
-                color: pdc.ProductColor(id: _v.colorId),
-                size: pds.ProductSize(id: _v.sizeId),
-                weight: pdw.Weight(id: _v.weightId),
-                capacity: pdcp.Capacity(id: _v.capacityId),
-                type: pdT.Types(id: _v.typeId),
-                quantity: _v.quantity ?? 0,
-                serialNo: _v.serialNo,
-              );
-              _variationList.add(_variation);
-            }
-          }
-
-          List<String>? _prevSerial = [];
-          List<String>? _selectedSerial = [];
-
-          if (!_isVariation) {
-            _prevSerial = purchase.product?.serialNo;
-            _selectedSerial = purchase.serialNo;
-          } else {
-            final _pVS = purchase.product?.productStocks?.firstWhereOrNull(
-              (prevData) => _variationList.any(
-                (currData) {
-                  return prevData.colorId == currData.color?.id &&
-                      prevData.sizeId == currData.size?.id &&
-                      prevData.weightId == currData.weight?.id &&
-                      prevData.capacityId == currData.capacity?.id &&
-                      prevData.typeId == currData.type?.id;
-                },
-              ),
+        List<pdm.CustomVariation> _variationList = [];
+        if (_isVariation) {
+          for (final _v in _purchaseItem.variation!) {
+            final _variation = pdm.CustomVariation(
+              color: pdc.ProductColor(id: _v.colorId),
+              size: pds.ProductSize(id: _v.sizeId),
+              weight: pdw.Weight(id: _v.weightId),
+              capacity: pdcp.Capacity(id: _v.capacityId),
+              type: pdT.Types(id: _v.typeId),
+              // quantity: _v.quantity,
+              // serialNo: _v.serialNo,
+              // freeQuantity: _v.freeQuantity,
+              // freeSerialNo: _v.freeSerialNo,
             );
-            _prevSerial.addAll(_pVS?.serialNo ?? []);
-            final _sVS = purchase.variation?.firstWhereOrNull(
-              (prevData) => _variationList.any((currData) {
+            _variationList.add(_variation);
+          }
+        }
+
+        List<String>? _prevSerial = [];
+        List<String>? _selectedSerial = [];
+        List<String>? _prevFreeSerial = [];
+        List<String>? _selectedFreeSerial = [];
+
+        if (!_isVariation) {
+          _prevSerial.addAll(
+            _purchaseItem.product?.productStocks?.firstOrNull?.serialNo ?? [],
+          );
+          _prevFreeSerial.addAll(
+            _purchaseItem.product?.productStocks?.firstOrNull?.freeSerialNo ??
+                [],
+          );
+        } else {
+          final _pVS = _purchaseItem.product?.productStocks?.firstWhereOrNull(
+            (prevData) => _variationList.any(
+              (currData) {
                 return prevData.colorId == currData.color?.id &&
                     prevData.sizeId == currData.size?.id &&
                     prevData.weightId == currData.weight?.id &&
                     prevData.capacityId == currData.capacity?.id &&
                     prevData.typeId == currData.type?.id;
-              }),
-            );
-
-            _selectedSerial.addAll(_sVS?.serialNo ?? []);
-          }
-
-          final _nP = TransactionableProduct(
-            productId: "${purchase.product?.id ?? 0}",
-            productName: purchase.product?.name ?? '',
-            quantity: purchase.quantity ?? 0,
-            freeQuantity: purchase.freeQuantity ?? 0,
-            purchasePrice: purchase.purchasePrice ?? 0,
-            salePrice: purchase.salePrice ?? 0,
-            wholesalePrice: purchase.wholesalePrice ?? 0,
-            dealerPrice: purchase.dealerPrice ?? 0,
-            productType: !_isVariation
-                ? TransactionableProductType.STANDARD
-                : TransactionableProductType.VARIATION,
-            serialNo: _prevSerial,
-            selectedSerialNo: _selectedSerial,
-            discountInPercent: purchase.product?.discountPercent,
-            unit: null,
-            warehouseId: purchase.warehouseId,
-            warehouseName: purchase.warehouse?.name,
-            variation: _variationList,
+              },
+            ),
           );
-          purchaseRepo.items.add(_nP);
+          _prevSerial.addAll(_pVS?.serialNo ?? []);
+          _prevFreeSerial.addAll(_pVS?.freeSerialNo ?? []);
         }
+        _selectedSerial = _purchaseItem.serialNo;
+        _selectedFreeSerial = _purchaseItem.freeSerialNo;
 
-        //Discount & VAT
-        discountInPercentController.text =
-            (editPurchaseValue?.discountPercent ?? 0).toString();
-        discountInCashController.text =
-            (editPurchaseValue?.discount ?? 0).toString();
+        final _retrivedItem = TransactionableProduct(
+          productId: _purchaseItem.productId?.toString() ?? '0',
+          productName: _purchaseItem.product?.name ?? '',
+          purchasePrice: _purchaseItem.purchasePrice ?? 0,
+          salePrice: _purchaseItem.salePrice ?? 0,
+          wholesalePrice: _purchaseItem.wholesalePrice ?? 0,
+          dealerPrice: _purchaseItem.dealerPrice ?? 0,
+          productType: _isVariation
+              ? TransactionableProductType.VARIATION
+              : TransactionableProductType.STANDARD,
+          quantity: _purchaseItem.quantity ?? 0,
+          serialNo: _prevSerial,
+          selectedSerialNo: _selectedSerial,
+          freeQuantity: _purchaseItem.freeQuantity ?? 0,
+          freeSerialNo: _prevFreeSerial,
+          selectedfreeSerialNo: _selectedFreeSerial,
+          discount: _purchaseItem.discount,
+          discountInPercent: _purchaseItem.discountPercent,
 
-        vatInPercentController.text =
-            (editPurchaseValue?.vatPercent ?? 0).toString();
-        vatInCashController.text = (editPurchaseValue?.vat ?? 0).toString();
-        handleUpdatingValues(
-          receivedAmount: editPurchaseValue?.paidAmount?.toString() ?? "0",
-          isPercentDiscount: true,
-          isPercentTax: true,
+          isPercentDiscount:
+              _purchaseItem.discountType?.trim().toLowerCase() != 'fixed',
+          unit: null,
+          warehouseId: _purchaseItem.warehouseId,
+          warehouseName: _purchaseItem.warehouse?.name,
+          // TODO : Add Variation ID later
+          // variationId: _purchaseItem,
+          variation: _variationList,
         );
+        purchaseRepo.items.add(_retrivedItem);
+      }
+    }
 
-        //Payment Type Fields
-        selectedPaymentType(
-          paymentTypeRepo.paymentTypes.firstWhere(
-            (element) => element.id == editPurchaseValue?.paymentTypeId,
+    receivedAmountController.text = _data.paidAmount?.addCommaSeparator ?? '';
+    discountInCashController.text = _data.discount?.addCommaSeparator ?? '';
+    discountInPercentController.text =
+        _data.discountPercent?.addCommaSeparator ?? '';
+
+    vatInCashController.text = _data.vat?.addCommaSeparator ?? '';
+    vatInPercentController.text = _data.vatPercent?.addCommaSeparator ?? '';
+
+    // Assign Calculation Amounts
+    totalAmount = _data.totalAmount ?? 0;
+    paidAmount = _data.paidAmount ?? 0;
+    grandTotal = _data.grandTotal ?? 0;
+    isReceived(grandTotal == paidAmount);
+
+    handleUpdatingValues(
+      receivedAmount: paidAmount.toString(),
+      isPercentDiscount: true,
+      isPercentTax: true,
+    );
+
+    paymentTypeRepo.getPaymentTypes().then(
+          (_) => selectedPaymentType(
+            paymentTypeRepo.paymentTypes.firstWhereOrNull(
+              (e) => e.id == _data.paymentTypeId,
+            ),
           ),
         );
 
-        /* switch (selectedPaymentType) {
-          //Loan Sale
-        } */
-      }
-    }
+    editPurchaseValue = _data;
   }
   //-----------Purchase Editing Functions----------//
 
@@ -251,6 +255,7 @@ class AddPurchaseController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   //------Basic Info------//
+  Rx<String?> invoicePrefix = Rx<String?>(null);
   final TextEditingController invoiceNoController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
@@ -519,7 +524,6 @@ class AddPurchaseController extends GetxController {
           invoiceNumber: invoiceNoController.text,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
-          warehouseID: selectedWarehouse.value?.id,
           purchaseDate:
               dateController.text.addTimeWithDate(timeController.text),
           dueDate: dueDateController.text,
@@ -569,7 +573,6 @@ class AddPurchaseController extends GetxController {
   //---------Add Purchase Function----------//
 
   //---------Edit Purchase Function----------//
-
   void handleEditPurchase({Widget? loadingWidget}) {
     Get.showOverlay(
       asyncFunction: () async {
@@ -578,7 +581,6 @@ class AddPurchaseController extends GetxController {
           invoiceNumber: invoiceNoController.text,
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
-          warehouseID: selectedWarehouse.value?.id,
           purchaseDate:
               dateController.text.addTimeWithDate(timeController.text),
           dueDate: dueDateController.text,
@@ -658,9 +660,14 @@ class AddPurchaseController extends GetxController {
       update();
     });
 
+    // Get Invoice Prefix Text
+    await userInfoRepo.getNextInvoice().then(
+          (__) => invoicePrefix(__?.purchasePrefix),
+        );
+
     //Get The added item list
     selectedProducts(purchaseRepo.items);
-    checkIfEditMode(isEditMode).then((value) => update());
+    await checkIfEditMode(isEditMode).then((value) => update());
 
     super.onInit();
   }

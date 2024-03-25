@@ -47,13 +47,12 @@ class _PurchaseRepository {
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  dio.Dio dioClient = dio.Dio();
+  dio.Dio _dioClient = dio.Dio();
 
   Future<Map<String, dynamic>?> addPurchase({
     required String invoiceNumber,
     required int partyID,
     required int userID,
-    int? warehouseID,
     required String purchaseDate,
     String? dueDate,
     required List<TransactionableProduct> items,
@@ -82,6 +81,8 @@ class _PurchaseRepository {
     List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
       final item = items[index];
       List<Map<String, dynamic>> _newVariation = [];
+      final bool _isStandard =
+          item.productType == TransactionableProductType.STANDARD;
       if (item.variation != null && item.variation!.isNotEmpty) {
         for (var _v in item.variation!) {
           _newVariation.add({
@@ -90,30 +91,27 @@ class _PurchaseRepository {
             'weight_id': _v.weight?.id,
             'capacity_id': _v.capacity?.id,
             'type_id': _v.type?.id,
-            'serial_no':
-                item.productType == TransactionableProductType.VARIATION
-                    ? item.selectedSerialNo
-                    : [],
-            "quantity": item.productType == TransactionableProductType.VARIATION
-                ? item.quantity
-                : null,
           });
         }
       }
 
       return {
         "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
         "quantity": item.quantity,
         "free_quantity": item.freeQuantity,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
         "wholesale_price": item.wholesalePrice,
         "dealer_price": item.dealerPrice,
-        "warehouse_id": item.warehouseId,
-        "serial_no": item.productType == TransactionableProductType.VARIATION
-            ? []
-            : (item.selectedSerialNo ?? []),
-        "variation": _newVariation,
+        "serial_no": item.selectedSerialNo,
+        "free_serial_no": item.selectedfreeSerialNo,
+        "discount_type":
+            (item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
+        "discount": (item.isPercentDiscount ?? false)
+            ? item.discountInPercent
+            : item.discount,
+        "variation": _isStandard ? [] : _newVariation,
       };
     });
 
@@ -121,7 +119,6 @@ class _PurchaseRepository {
       "invoice": invoiceNumber,
       "party_id": partyID,
       "user_id": userID,
-      "warehouse_id": warehouseID,
       "payment_type_id": paymentTypeID,
       "purchase_date": purchaseDate,
       "due_date": dueDate,
@@ -129,7 +126,6 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
-      // "vat_amount": vatAmount,
       "vat": vatAmount,
       "vat_percent": vatInPercent,
       "grand_total": grandTotalAmount,
@@ -142,7 +138,7 @@ class _PurchaseRepository {
 
     log(jsonEncode(newPurchase));
     try {
-      dio.Response response = await dioClient.post(
+      dio.Response response = await _dioClient.post(
         _apiConf.baseUrl + _apiConf.purchase,
         options: dio.Options(
           headers: {
@@ -169,7 +165,6 @@ class _PurchaseRepository {
     required String invoiceNumber,
     required int partyID,
     required int userID,
-    int? warehouseID,
     required String purchaseDate,
     String? dueDate,
     required List<TransactionableProduct> items,
@@ -195,52 +190,50 @@ class _PurchaseRepository {
     String? _imageBase64 = image != null ? await _imageToBase64(image) : null;
 
     //Item Conversion
-    List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
-      final item = items[index];
-
-      bool _isVaritation =
-          item.productType == TransactionableProductType.VARIATION;
-      List<Map<String, dynamic>> _newVariation = [];
-      if (_isVaritation) {
-        for (var _v in item.variation!) {
-          _newVariation.add({
-            'color_id': _v.color?.id,
-            'size_id': _v.size?.id,
-            'weight_id': _v.weight?.id,
-            'capacity_id': _v.capacity?.id,
-            'type_id': _v.type?.id,
-            'serial_no':
-                item.productType == TransactionableProductType.VARIATION
-                    ? item.selectedSerialNo
-                    : [],
-            "quantity": item.productType == TransactionableProductType.VARIATION
-                ? item.quantity
-                : null,
-          });
+    List<Map<String, dynamic>> _newItems = List.generate(
+      items.length,
+      (index) {
+        final item = items[index];
+        List<Map<String, dynamic>> _newVariation = [];
+        final bool _isStandard =
+            item.productType == TransactionableProductType.STANDARD;
+        if (item.variation != null && item.variation!.isNotEmpty) {
+          for (var _v in item.variation!) {
+            _newVariation.add({
+              'color_id': _v.color?.id,
+              'size_id': _v.size?.id,
+              'weight_id': _v.weight?.id,
+              'capacity_id': _v.capacity?.id,
+              'type_id': _v.type?.id,
+            });
+          }
         }
-      }
 
-      return {
-        "product_id": item.productId,
-        "quantity": item.quantity,
-        "free_quantity": item.freeQuantity,
-        "purchase_price": item.purchasePrice,
-        "sale_price": item.salePrice,
-        "wholesale_price": item.wholesalePrice,
-        "dealer_price": item.dealerPrice,
-        "warehouse_id": item.warehouseId,
-        "serial_no": item.productType == TransactionableProductType.VARIATION
-            ? []
-            : (item.selectedSerialNo ?? []),
-        "variation": _newVariation,
-      };
-    });
+        return {
+          "product_id": item.productId,
+          "warehouse_id": item.warehouseId,
+          "quantity": item.quantity,
+          "free_quantity": item.freeQuantity,
+          "purchase_price": item.purchasePrice,
+          "sale_price": item.salePrice,
+          "wholesale_price": item.wholesalePrice,
+          "dealer_price": item.dealerPrice,
+          "serial_no": item.selectedSerialNo,
+          "free_serial_no": item.selectedfreeSerialNo,
+          "discount_type":
+              (item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
+          "discount": (item.isPercentDiscount ?? false)
+              ? item.discountInPercent
+              : item.discount,
+          "variation": _isStandard ? [] : _newVariation,
+        };
+      },
+    );
 
     final newPurchase = {
       "invoice": invoiceNumber,
       "party_id": partyID,
       "user_id": userID,
-      "warehouse_id": warehouseID,
       "payment_type_id": paymentTypeID,
       "purchase_date": purchaseDate,
       "due_date": dueDate,
@@ -248,7 +241,6 @@ class _PurchaseRepository {
       "total_amount": totalAmount,
       "discount": discountAmount,
       "discount_percent": discountInPercent,
-      // "vat_amount": vatAmount,
       "vat": vatAmount,
       "vat_percent": vatInPercent,
       "grand_total": grandTotalAmount,
@@ -261,7 +253,7 @@ class _PurchaseRepository {
 
     log(jsonEncode(newPurchase));
     try {
-      dio.Response response = await dioClient.patch(
+      dio.Response response = await _dioClient.patch(
         _apiConf.baseUrl + _apiConf.purchase + '/$purchaseID',
         options: dio.Options(
           headers: {
@@ -355,7 +347,7 @@ class _PurchaseRepository {
   Future<void> deletePurchase(int purchaseID) async {
     String token = await _getJWT();
     try {
-      dio.Response response = await dioClient.delete(
+      dio.Response response = await _dioClient.delete(
         _apiConf.baseUrl + _apiConf.purchase + '/$purchaseID',
         options: dio.Options(
           headers: {
