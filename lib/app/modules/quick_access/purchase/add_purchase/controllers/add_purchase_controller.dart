@@ -23,7 +23,6 @@ import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
 
 import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/colors/colors_model.dart' as pdc;
@@ -113,6 +112,7 @@ class AddPurchaseController extends GetxController {
 
     // Assign Text Field's value
     invoiceNoController.text = _data.invoice ?? '';
+    invoicePrefix(_data.prefix);
     if (_data.purchaseDate != null) {
       final _formattedDate =
           DateFormat('dd/MM/yyyy').format(_data.purchaseDate!);
@@ -651,19 +651,16 @@ class AddPurchaseController extends GetxController {
 
     await getAPIData().then((value) {
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
-      var invoiceNumber = purchaseRepo.purchaseLists.isNotEmpty
-          ? (purchaseRepo.purchaseLists.first.invoice ?? "")
-          : '';
-      invoiceNoController.text = AcnooUtils.getNextInvoice(invoiceNumber) ?? '';
+
+      if (!isEditMode) {
+        userInfoRepo.getNextInvoice().then(
+              (__) => invoicePrefix(__?.purchasePrefix),
+            );
+      }
 
       updateSupplierList();
       update();
     });
-
-    // Get Invoice Prefix Text
-    await userInfoRepo.getNextInvoice().then(
-          (__) => invoicePrefix(__?.purchasePrefix),
-        );
 
     //Get The added item list
     selectedProducts(purchaseRepo.items);
