@@ -675,6 +675,9 @@ class AddPurchaseView extends StatelessWidget {
                                                           : 4,
                                                     ),
                                                     child: Slidable(
+                                                      key: ValueKey(
+                                                        product.hashCode,
+                                                      ),
                                                       child: AddedItemWidget(
                                                         onTap: () async =>
                                                             await Get.toNamed(
