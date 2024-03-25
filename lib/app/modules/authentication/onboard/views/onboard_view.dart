@@ -120,7 +120,7 @@ class OnboardView extends StatelessWidget {
 
                     // Action Buttons
                     Positioned(
-                      bottom: 40.h,
+                      bottom: 24.h,
                       right: 0,
                       left: 0,
                       child: Column(
