@@ -76,17 +76,14 @@ class OwnerLoginController extends GetxController {
         _box.writeData(storageKeys.profileUpdated, _profileUpdated);
         await _handleSavePassword();
 
-        if (!Get.isRegistered<BusinessSettingsRepository>()) {
-          final _businessSettings = await Get.putAsync(
-            () => BusinessSettingsRepository().init(),
-          );
-          _businessSettings.token = _bearerToken;
+        final _businessSettings =
+            !Get.isRegistered<BusinessSettingsRepository>()
+                ? await Get.putAsync(() => BusinessSettingsRepository().init())
+                : Get.find<BusinessSettingsRepository>();
 
-          await _businessSettings.getBusinessSettings(reloadSettings: true);
-          Get.offAllNamed(_profileUpdated ? '/home' : '/profile-setup');
-        } else {
-          Get.offAllNamed(_profileUpdated ? '/home' : '/profile-setup');
-        }
+        _businessSettings.token = _bearerToken;
+        await _businessSettings.getBusinessSettings(reloadSettings: true);
+        Get.offAllNamed(_profileUpdated ? '/home' : '/profile-setup');
       }
     }
   }
