@@ -152,23 +152,117 @@ class AddPurchaseView extends StatelessWidget {
                                       children: [
                                         //Invoice Field
                                         Expanded(
-                                          child: TextFormField(
-                                            controller:
-                                                controller.invoiceNoController,
+                                          child: FormField(
                                             enabled: !controller.isEditMode,
-                                            decoration: InputDecoration(
-                                              // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
-                                              labelText: 'Invoice No',
-                                              hintText: 'Enter Invoice',
-                                            ),
                                             validator: (value) {
-                                              if (value == null ||
-                                                  value.isEmpty) {
+                                              if (controller.invoiceNoController
+                                                  .text.isEmpty) {
                                                 return "Please Enter Invoice";
                                               }
                                               return null;
                                             },
-                                          ).marginOnly(right: 10),
+                                            builder: (field) {
+                                              return Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  ObxValue(
+                                                    (prefix) => InputDecorator(
+                                                      decoration:
+                                                          InputDecoration(
+                                                        label: Text(
+                                                          "Invoice No*",
+                                                          style: field.hasError
+                                                              ? Theme.of(
+                                                                      context)
+                                                                  .inputDecorationTheme
+                                                                  .floatingLabelStyle
+                                                                  ?.copyWith(
+                                                                    color:
+                                                                        AcnooAppColors
+                                                                            .k06,
+                                                                  )
+                                                              : null,
+                                                        ),
+                                                        enabledBorder: field
+                                                                .hasError
+                                                            ? OutlineInputBorder(
+                                                                borderSide:
+                                                                    BorderSide(
+                                                                  color: Colors
+                                                                      .red,
+                                                                ),
+                                                              )
+                                                            : null,
+                                                      ),
+                                                      child: Row(
+                                                        children: [
+                                                          prefix.value == null
+                                                              ? SizedBox
+                                                                  .shrink()
+                                                              : Text(
+                                                                  prefix.value!,
+                                                                  style: Theme.of(
+                                                                          context)
+                                                                      .textTheme
+                                                                      .titleMedium,
+                                                                ),
+                                                          Flexible(
+                                                            child: TextField(
+                                                              controller: controller
+                                                                  .invoiceNoController,
+                                                              decoration:
+                                                                  AcnooInputDecoration
+                                                                      .kUnstyledTextField
+                                                                      .copyWith(
+                                                                enabledBorder:
+                                                                    InputBorder
+                                                                        .none,
+                                                                focusedBorder:
+                                                                    InputBorder
+                                                                        .none,
+                                                                errorBorder:
+                                                                    InputBorder
+                                                                        .none,
+                                                                disabledBorder:
+                                                                    InputBorder
+                                                                        .none,
+                                                                focusedErrorBorder:
+                                                                    InputBorder
+                                                                        .none,
+                                                              ),
+                                                              onChanged: (_) =>
+                                                                  field.reset(),
+                                                            ).marginSymmetric(
+                                                              vertical: 2.h,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ).marginOnly(right: 10),
+                                                    controller.invoicePrefix,
+                                                  ),
+
+                                                  // Error Text
+                                                  if (field.errorText != null)
+                                                    Text(
+                                                      field.errorText!,
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color:
+                                                                AcnooAppColors
+                                                                    .k06,
+                                                          ),
+                                                    ).marginOnly(
+                                                      top: 4.h,
+                                                      left: 10.w,
+                                                    )
+                                                ],
+                                              );
+                                            },
+                                          ),
                                         ),
 
                                         //Date Field
