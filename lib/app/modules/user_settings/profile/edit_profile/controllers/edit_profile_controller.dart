@@ -83,7 +83,7 @@ class EditProfileController extends GetxController {
     businessPhoneNumberController.text = userInfo?.phone ?? '';
     businessEmailController.text = userInfo?.email ?? '';
     businessAddressController.text = userInfo?.business?.businessAddress ?? '';
-    selectedLanguage = userInfo?.language?.alias ?? '';
+    selectedLanguage = userInfo?.language?.alias;
     if (userInfo?.dob != null) {
       dateOfBirthController.text =
           DateFormat('dd/MM/yyyy').format(userInfo!.dob!);
@@ -130,11 +130,9 @@ class EditProfileController extends GetxController {
 
   @override
   void onInit() async {
-    await _fetchRepoData().then(
-      (value) => setEditValue().then(
-        (value) => update(),
-      ),
-    );
+    await _fetchRepoData()
+        .then((value) => setEditValue())
+        .then((value) => update());
     super.onInit();
   }
 }

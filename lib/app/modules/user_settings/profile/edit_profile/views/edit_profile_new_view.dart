@@ -206,8 +206,8 @@ class EditProfileNewView extends StatelessWidget {
                               hint: Text('Select Language'),
                               value: controller.selectedLanguage,
                               items: controller.localeRepo.languages
-                                  .map(
-                                    (language) => DropdownMenuItem(
+                                  .map<DropdownMenuItem<String?>>(
+                                    (language) => DropdownMenuItem<String?>(
                                       child: Text(language.name ?? ''),
                                       value: language.alias,
                                     ),
