@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:readmore/readmore.dart';
@@ -61,7 +62,7 @@ class ProductDetailsView extends StatelessWidget {
               child: SingleChildScrollView(
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.all(20.fHeight(_size)),
+                padding: REdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -75,7 +76,7 @@ class ProductDetailsView extends StatelessWidget {
                         ),
                       ),
                       child: ListTile(
-                        contentPadding: const EdgeInsets.fromLTRB(0, 0, 0, 8),
+                        contentPadding: REdgeInsets.fromLTRB(0, 0, 0, 8),
                         visualDensity: VisualDensity(
                           horizontal: -4,
                           vertical: -4,
@@ -90,12 +91,33 @@ class ProductDetailsView extends StatelessWidget {
                             if (controller.product.productCategory?.name !=
                                 null)
                               Flexible(
-                                child: Text(
-                                  controller.product.productCategory?.name ??
-                                      'N/A',
-                                  style: Theme.of(context).textTheme.bodyMedium,
+                                  child: Text.rich(
+                                TextSpan(
+                                  text: 'Category: ',
+                                  children: [
+                                    TextSpan(
+                                      text: controller
+                                          .product.productCategory?.name,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium,
+                                    )
+                                  ],
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: AcnooAppColors.kParagraphColor,
+                                      ),
                                 ),
-                              ),
+                                textAlign: TextAlign.end,
+                              )
+                                  // Text(
+                                  //   controller.product.productCategory?.name ??
+                                  //       'N/A',
+                                  //   style: Theme.of(context).textTheme.bodyMedium,
+                                  // ),
+                                  ),
 
                             // Item Code [showing if avaiablable]
                             if (controller.product.skuCode != null)
@@ -124,38 +146,16 @@ class ProductDetailsView extends StatelessWidget {
                           ],
                         ),
                       ),
-                    ).marginOnly(bottom: 8.fHeight(_size)),
+                    ).marginOnly(bottom: 8.h),
 
                     // Product Details
                     ...controller.productDetails.entries.map(
                       (_pdetails) => _pdetails.value == null
                           ? SizedBox.shrink()
-                          : AcnooInfoRow(
-                              width: _size.width * 0.340,
-                              title: _pdetails.key,
-                              titleTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: AcnooAppColors.kParagraphColor,
-                                  ),
+                          : __buildInfoRow(
+                              context,
+                              key: _pdetails.key,
                               value: _pdetails.value,
-                              valueTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: switch (
-                                        _pdetails.key.trim().toLowerCase()) {
-                                      'total stock value' =>
-                                        AcnooAppColors.kPrimary,
-                                      _ => null,
-                                    },
-                                    fontWeight: switch (
-                                        _pdetails.key.trim().toLowerCase()) {
-                                      'total stock value' => FontWeight.w500,
-                                      _ => null,
-                                    },
-                                  ),
                             ),
                     ),
 
@@ -193,7 +193,7 @@ class ProductDetailsView extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),
-                    ).marginOnly(bottom: 8.fHeight(_size)),
+                    ).marginOnly(bottom: 8.h),
 
                     // Stock List
                     if (controller.product.productStocks != null)
@@ -206,7 +206,7 @@ class ProductDetailsView extends StatelessWidget {
                         child: Column(
                           children: [
                             ...controller.product.productStocks!.map(
-                              (_pStock) => __buildVariationTile(
+                              (_pStock) => __buildStockTile(
                                 context,
                                 variation: _pStock,
                               ),
@@ -224,7 +224,7 @@ class ProductDetailsView extends StatelessWidget {
     );
   }
 
-  Widget __buildVariationTile(
+  Widget __buildStockTile(
     BuildContext context, {
     productModel.ProductStock? variation,
 
@@ -262,21 +262,19 @@ class ProductDetailsView extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final _size = constraints.biggest;
+        // final _size = constraints.biggest;
 
         final _keyStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AcnooAppColors.kParagraphColor,
+              fontSize: 14.sp,
             );
         final _valueStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AcnooAppColors.k02,
+              fontSize: 14.sp,
             );
 
         return Container(
-          width: _size.width,
-          padding: EdgeInsets.symmetric(
-            horizontal: _size.width * 0.024,
-            vertical: 8,
-          ),
+          padding: REdgeInsets.all(8),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
@@ -284,83 +282,78 @@ class ProductDetailsView extends StatelessWidget {
               ),
             ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Variation Data
-                  Expanded(
-                    child: Column(
-                      children: _variationData.entries
-                          .map(
-                            (_varData) => _varData.value == null
-                                ? SizedBox.shrink()
-                                : Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      SizedBox(
-                                        width: 105.fWidth(_size),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(_varData.key,
-                                                style: _keyStyle),
-                                            Text(':  ', style: _keyStyle)
-                                          ],
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Text(
-                                          _varData.value ?? 'N/A',
-                                          style: _valueStyle,
-                                          textAlign: TextAlign.left,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                          )
-                          .toList(),
-                    ),
-                  ),
-
-                  // Pricing Data
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: _priceData.entries
-                          .map(
-                            (_price) => Row(
+              // Variation Info
+              Expanded(
+                flex: 12,
+                child: Column(
+                  children: [
+                    ..._variationData.entries.map(
+                      (e) => e.value == null
+                          ? SizedBox.shrink()
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                SizedBox(
-                                  width: 95.fWidth(_size),
+                                Expanded(
+                                  flex: 4,
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(_price.key, style: _keyStyle),
-                                      Text(
-                                        ':  ',
-                                        style: _keyStyle,
-                                        textAlign: TextAlign.end,
-                                      )
+                                      Text(e.key, style: _keyStyle),
+                                      Text(" : ", style: _keyStyle),
                                     ],
                                   ),
                                 ),
-                                Expanded(
+                                const RSizedBox(width: 2),
+                                Flexible(
+                                  flex: 3,
+                                  child: Text(e.value!, style: _valueStyle),
+                                ),
+                              ],
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(flex: 2),
+
+              // Pricing Info
+              Expanded(
+                flex: 12,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    ..._priceData.entries.map(
+                      (e) => e.value == null
+                          ? SizedBox.shrink()
+                          : Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Flexible(
+                                  flex: 4,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(e.key, style: _keyStyle),
+                                      Text(' : ', style: _keyStyle),
+                                    ],
+                                  ),
+                                ),
+                                Flexible(
+                                  flex: 3,
                                   child: Text(
-                                    _price.value ?? 'N/A',
+                                    e.value!,
                                     textAlign: TextAlign.end,
                                     style: _valueStyle?.copyWith(
-                                      color: switch (_price.key) {
-                                        'Discount' => AcnooAppColors.k05,
+                                      color: switch (e.key.toLowerCase()) {
+                                        'discount' => AcnooAppColors.k05,
                                         _ => null,
                                       },
                                     ),
@@ -368,16 +361,58 @@ class ProductDetailsView extends StatelessWidget {
                                 )
                               ],
                             ),
-                          )
-                          .toList(),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
         );
       },
     );
+  }
+
+  Widget __buildInfoRow(BuildContext context, {String? key, String? value}) {
+    final _textStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: AcnooAppColors.kParagraphColor,
+        );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          flex: 6,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(key ?? '', style: _textStyle),
+                  Text(': ', style: _textStyle)
+                ],
+              )
+            ],
+          ),
+        ),
+        Expanded(
+          flex: 10,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                value ?? 'N/A',
+                style: _textStyle?.copyWith(
+                  color: key == 'Total Stock Value'
+                      ? AcnooAppColors.kPrimary
+                      : AcnooAppColors.k02,
+                  fontWeight:
+                      key == 'Total Stock Value' ? FontWeight.w500 : null,
+                ),
+              )
+            ],
+          ),
+        )
+      ],
+    ).marginSymmetric(vertical: 3.h);
   }
 }
