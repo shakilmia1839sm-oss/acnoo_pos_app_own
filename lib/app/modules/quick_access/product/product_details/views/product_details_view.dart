@@ -156,6 +156,16 @@ class ProductDetailsView extends StatelessWidget {
                               context,
                               key: _pdetails.key,
                               value: _pdetails.value,
+                              valueStyle:
+                                  _pdetails.key.toLowerCase() != "total value"
+                                      ? null
+                                      : Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: AcnooAppColors.kPrimary,
+                                            fontWeight: FontWeight.w500,
+                                          ),
                             ),
                     ),
 
@@ -372,46 +382,33 @@ class ProductDetailsView extends StatelessWidget {
     );
   }
 
-  Widget __buildInfoRow(BuildContext context, {String? key, String? value}) {
+  Widget __buildInfoRow(
+    BuildContext context, {
+    required String key,
+    String? value,
+    TextStyle? valueStyle,
+  }) {
     final _textStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: AcnooAppColors.kParagraphColor,
         );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          flex: 6,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        Flexible(
+          flex: 5,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(key ?? '', style: _textStyle),
-                  Text(': ', style: _textStyle)
-                ],
-              )
+              Text(key, style: _textStyle),
+              Text(' : ', style: _textStyle),
             ],
           ),
         ),
         Expanded(
-          flex: 10,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value ?? 'N/A',
-                style: _textStyle?.copyWith(
-                  color: key == 'Total Stock Value'
-                      ? AcnooAppColors.kPrimary
-                      : AcnooAppColors.k02,
-                  fontWeight:
-                      key == 'Total Stock Value' ? FontWeight.w500 : null,
-                ),
-              )
-            ],
-          ),
-        )
+          flex: 12,
+          child: Text(value ?? 'N/A', style: valueStyle ?? _textStyle),
+        ),
       ],
     ).marginSymmetric(vertical: 3.h);
   }
