@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
-import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_new_product_color_controller.dart';
 
 class AddNewProductColorView extends StatelessWidget {
@@ -30,10 +29,14 @@ class AddNewProductColorView extends StatelessWidget {
                       labelText: 'Color Name',
                       hintText: 'Enter Color Name',
                     ),
-                    validator: (value) =>
-                        controller.handleColorNameValidation(value),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter color name";
+                      }
+                      return null;
+                    },
                   ),
-                  RSizedBox.vertical(20),
+                  const RSizedBox.vertical(20),
                   TextFormField(
                     controller: controller.hexCodeController,
                     decoration: InputDecoration(
@@ -43,28 +46,14 @@ class AddNewProductColorView extends StatelessWidget {
                   ),
                   RSizedBox(height: 30),
                   TextButton(
-                    // onPressed: () => controller.isEditMode
-                    // ? controller.handleUpdateBrand(
-                    //     oldValue: controller.editValue,
-                    //     newValue: controller.brandNameController.text,
-                    //   )
-                    // : controller.handleBrandAdding(),
-
                     onPressed: () {
                       if (controller.formKey.currentState!.validate()) {
                         FocusScope.of(context).unfocus();
                         !controller.isEditMode
-                            ? controller.addColor(
-                                loadingWidget: AcnooLoadingWidget(),
-                              )
-                            : controller.editColor(
-                                newColor: controller.colorNameController.text,
-                                newHexCode: controller.hexCodeController.text,
-                                loadingWidget: AcnooLoadingWidget(),
-                              );
+                            ? controller.addColor()
+                            : controller.editColor();
                       }
                     },
-
                     style: AcnooButtonStyle.kPrimaryTextButton,
                     child: Text(controller.isEditMode ? 'Update' : 'Save'),
                   ),

@@ -1,115 +1,93 @@
-import 'package:electronics_pos/app/data/products/colors/colors_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../../../data/products/colors/colors_repo.dart';
+import '../../../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
 class AddNewProductColorController extends GetxController {
-  final productColorRepo = ProductColorRepoSingleton.instance;
-  late RxList<ProductColor> colorList = RxList<ProductColor>();
+  final productColorRepo = ProductColorRepoSingleton.getInstance();
   bool isEditMode = false;
-  ProductColor? editValue = null;
+  int? _colorId;
+  Future<void> _checkIfEdit(bool mode) async {
+    if (!mode) return;
+
+    final _data = Get.arguments?['editValue'];
+    if (_data == null || _data is! pCm.ProductColor) return;
+
+    colorNameController.text = _data.name ?? '';
+    hexCodeController.text = _data.hexCode ?? '';
+    _colorId = _data.id;
+  }
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final TextEditingController colorNameController = TextEditingController();
-  final TextEditingController hexCodeController = TextEditingController();
+  late final colorNameController = TextEditingController();
+  late final hexCodeController = TextEditingController();
 
-  Future<void> addColor({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          bool result = await productColorRepo.createColor(
-              colorName: colorNameController.text,
-              hexCode: hexCodeController.text);
+  Future<void> addColor() async {
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productColorRepo.createColor(
+        colorName: colorNameController.text,
+        hexCode: hexCodeController.text.isEmpty ? null : hexCodeController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
-          if (result) {
-            await productColorRepo.updateColorList();
-            // var addProductController = Get.find<AddNewProductController>();
-            // addProductController.update();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
-    }
-  }
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
 
-  Future<void> editColor(
-      {Widget? loadingWidget,
-      required String newColor,
-      String? newHexCode}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-
-    //Get the brand id
-    int colorID = editValue!.id!;
-
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          bool result = await productColorRepo.editColor(
-              colorID: colorID, newColor: newColor, newHexCode: newHexCode);
-
-          if (result) {
-            await productColorRepo.updateColorList();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
-    }
-  }
-
-  String? handleColorNameValidation(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Color name cannot be empty';
-    }
-
-    String trimmedValue = value.trim();
-    for (var color in colorList) {
-      if (color.name?.toLowerCase() == trimmedValue.toLowerCase()) {
-        return 'Color name already exists';
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await productColorRepo.getColorList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
       }
     }
-    return null;
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
+  }
+
+  Future<void> editColor() async {
+    if (_colorId == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productColorRepo.updateColor(
+        colorId: _colorId!,
+        colorName: colorNameController.text,
+        hexCode: hexCodeController.text.isEmpty ? null : hexCodeController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
+
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await productColorRepo.getColorList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
+    }
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
   }
 
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    colorList(await productColorRepo.productColor);
-
+    await _checkIfEdit(isEditMode).then((value) => update());
     super.onInit();
-  }
-
-  @override
-  void onReady() {
-    editValue = isEditMode ? Get.arguments['editValue'] : null;
-    colorNameController.text = isEditMode ? (editValue?.name ?? '') : '';
-    hexCodeController.text = isEditMode ? editValue?.hexCode ?? "" : '';
-
-    super.onReady();
   }
 }

@@ -62,10 +62,15 @@ class ProductColorRepoSingleton {
     required String colorName,
     String? hexCode,
   }) async {
+    dio.FormData _formData = dio.FormData.fromMap({
+      'name': colorName,
+      'hex_code': hexCode,
+    });
     try {
       dio.Response _response = await _dioClient.post(
         _apiConf.productColor,
         options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: _formData,
       );
 
       return {
@@ -80,6 +85,35 @@ class ProductColorRepoSingleton {
     }
   }
   //----------Create New Color---------//
+
+  //----------Update New Color---------//
+  Future<Map<String, dynamic>?> updateColor({
+    required int colorId,
+    required String colorName,
+    String? hexCode,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.patch(
+        _apiConf.productColor + "/$colorId",
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: {
+          'name': colorName,
+          'hex_code': hexCode,
+        },
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+  //----------Update New Color---------//
 
   //----------Get Color List---------//
   Future<void> getColorList({bool reload = false}) async {
