@@ -67,6 +67,8 @@ dependencies:
   # Local Package
   invoice_generator:
     path: packages/invoice_generator
+  flex_color_picker: ^3.3.1
+  colornames: ^0.1.0
 
   
   
