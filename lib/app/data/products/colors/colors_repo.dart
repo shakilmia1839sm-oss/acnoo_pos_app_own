@@ -1,143 +1,58 @@
-import 'dart:convert';
-
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import 'colors_model.dart';
-
-class _ProductColorsRepository {
-  final GetStorage _box = GetStorage();
-  final _apiConf = AcnooAppApi();
-  final _storageKeys = AcnooLocalStorageKeys();
-
-  var productColor = <ProductColor>[].obs;
-
-  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
-
-  Future<bool> getColorList() async {
-    bool loadingComplete = true;
-    if (productColor.isEmpty) {
-      loadingComplete = false;
-      productColor.value = await fetchColors();
-      loadingComplete = true;
-    }
-    return loadingComplete;
-  }
-
-  Future<void> updateColorList() async {
-    fetchColors().then((value) {
-      productColor.clear();
-      productColor.value = value;
-    });
-  }
-
-  Future<List<ProductColor>> fetchColors() async {
-    try {
-      String token = await _getJWT();
-      http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productColor),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
-
-        ColorsModel colorModel = ColorsModel.fromJson(responseData);
-        return colorModel.data?.colors ?? [];
-      } else {
-        return [];
-      }
-    } catch (e) {
-      throw Exception("Error fetching brands: $e");
-    }
-  }
-
-  Future<void> deleteColor(int colorID) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.delete(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productColor + '/$colorID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      updateColorList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  Future<bool> createColor({
-    required String colorName,
-    String? hexCode,
-  }) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.post(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productColor),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": colorName,
-          "hex_code": hexCode,
-        },
-      );
-      if (response.statusCode == 201) {
-        return true;
-      } else {
-        return false;
-      }
-    } on http.ClientException catch (e) {
-      print(e.message);
-      return false;
-    }
-  }
-
-  Future<bool> editColor(
-      {required int colorID,
-      required String newColor,
-      String? newHexCode}) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.patch(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productColor + '/$colorID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": newColor,
-          "hex_code": newHexCode,
-        },
-      );
-      print(response.body);
-      if (response.statusCode == 200) {
-        return true;
-      } else {
-        return false;
-      }
-    } catch (e) {}
-    return false;
-  }
-}
+import './colors_model.dart' as pCm;
 
 class ProductColorRepoSingleton {
-  static _ProductColorsRepository? _instance;
+  //----------------Singleton Instance----------------//
+  ProductColorRepoSingleton._();
+  static ProductColorRepoSingleton? _instance;
 
-  static _ProductColorsRepository get instance =>
-      _instance ??= _ProductColorsRepository();
+  factory ProductColorRepoSingleton.getInstance() =>
+      _instance ??= ProductColorRepoSingleton._();
+  static void dispose() => _instance = null;
+  //----------------Singleton Instance----------------//
 
-  static void clearInstance() => _instance = null;
+  final _apiConf = AcnooAppApi();
+  final _box = Get.find<AcnooLocalStorageService>();
+  final _storageKeys = AcnooLocalStorageKeys();
+  String _getJWT() => _box.readData<String>(_storageKeys.bearerToken) ?? '';
+
+  //-----------Request Header-------------//
+  Map<String, String?> _getHeaders({String? token}) {
+    Map<String, String?> headers = {
+      'Accept': 'application/json',
+    };
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
+    }
+
+    return headers;
+  }
+  //-----------Request Header-------------//
+
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
+  //----------Http Client---------//
+
+  List<pCm.ProductColor> productColor = [];
+
+  Future<void> getColorList() async {}
 }

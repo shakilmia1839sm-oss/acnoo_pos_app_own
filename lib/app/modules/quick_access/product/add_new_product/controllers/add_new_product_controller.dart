@@ -36,7 +36,7 @@ class AddNewProductController extends GetxController {
   final brandModelRepo = ProductBrandModelRepositorySingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
-  final productColorRepo = ProductColorRepoSingleton.instance;
+  final productColorRepo = ProductColorRepoSingleton.getInstance();
   final productSizeRepo = ProductSizesRepoSingleton.instance;
   final productWeightRepo = ProductWeightRepoSingleton.instance;
   final productCapacityRepo = ProductCapacityRepoSingleton.instance;

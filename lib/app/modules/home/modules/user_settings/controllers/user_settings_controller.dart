@@ -51,7 +51,7 @@ class UserSettingsController extends GetxController {
     Get.delete<BusinessSettingsRepository>(force: true);
 
     // Product Related Repo
-    ProductColorRepoSingleton.clearInstance();
+    ProductColorRepoSingleton.dispose();
     ProductSizesRepoSingleton.clearInstance();
     ProductTypeRepoSingleton.clearInstance();
     ProductRepoSingleton.clearInstance();
