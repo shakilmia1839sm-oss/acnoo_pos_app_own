@@ -117,7 +117,6 @@ class AddItemsController extends GetxController {
       discountType: product.discountType,
       discount: product.discount,
     );
-
     return TransactionableProduct(
       productId: product.id.toString(),
       variationId: product.variationId,
@@ -131,6 +130,7 @@ class AddItemsController extends GetxController {
       productType: _isStandardProduct
           ? TransactionableProductType.STANDARD
           : TransactionableProductType.VARIATION,
+      stockCode: product.stockCode,
       serialNo: product.serialNo ?? [],
       freeSerialNo: product.freeSerialNo ?? [],
       variation: [_stock],
@@ -263,30 +263,8 @@ class AddItemsController extends GetxController {
 
     // Check if the item is already added
     final bool _alreadyAdded = _addedItemList.any(
-      (element) {
-        bool _matched = false;
-        final _isVariationProduct =
-            element.productType == TransactionableProductType.VARIATION;
-        if (_isVariationProduct) {
-          _matched = element.variationId == selectedItem.variationId;
-        } else {
-          _matched = element.productId == selectedItem.productId;
-        }
-        return _matched;
-      },
+      (element) => element.stockCode == selectedProduct.value?.stockCode,
     );
-
-    // if (_currentItem.serialNo?.isNotEmpty ?? false) {
-    //   final num _totalQTY = _currentItem.quantity + _currentItem.freeQuantity;
-
-    //   if (_totalQTY > (_currentItem.selectedSerialNo ?? []).length) {
-    //     showScaffoldToast(
-    //       context: Get.context!,
-    //       message: 'Please select ${_totalQTY} product serial numbers',
-    //     );
-    //     return;
-    //   }
-    // }
 
     // Return if the item is already added
     if (!isEditMode) {

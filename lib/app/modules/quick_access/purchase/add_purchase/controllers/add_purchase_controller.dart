@@ -197,6 +197,7 @@ class AddPurchaseController extends GetxController {
           productType: _isVariation
               ? TransactionableProductType.VARIATION
               : TransactionableProductType.STANDARD,
+          stockCode: _purchaseItem.stockCode,
           quantity: _purchaseItem.quantity ?? 0,
           serialNo: _prevSerial,
           selectedSerialNo: _selectedSerial,
