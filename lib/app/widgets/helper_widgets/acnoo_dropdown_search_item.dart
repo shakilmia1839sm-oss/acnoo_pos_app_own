@@ -179,7 +179,28 @@ class AcnooDropdownSearchItem<T> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [productName, stockQuantity ?? SizedBox.shrink()],
                 ),
-                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: {
+                    'Purchase': "\$$purchasePrice",
+                    'Sale': "\$$salePrice",
+                  }
+                      .entries
+                      .map(
+                        (e) => Text.rich(
+                          TextSpan(
+                            text: e.key + " : ",
+                            children: [TextSpan(text: e.value)],
+                          ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontSize: 13,
+                                    color: AcnooAppColors.k02,
+                                  ),
+                        ),
+                      )
+                      .toList(),
+                ),
                 Expanded(
                   child: Wrap(
                     children: [
@@ -189,38 +210,40 @@ class AcnooDropdownSearchItem<T> {
                         'Weight': weight,
                         'Capacity': capacity,
                         'Type': productType,
-                        'Purchase': "\$$purchasePrice",
-                        'Sale': "\$$salePrice",
                       }.entries.map(
-                            (v) => SizedBox(
-                              width: (_size.width / 3) - (_size.width * 0.024),
-                              child: Text.rich(
-                                TextSpan(
-                                  text: '${v.key} : ',
-                                  children: [
-                                    TextSpan(
-                                      text: v.value ?? 'N/A',
+                            (v) => v.value == null
+                                ? SizedBox.shrink()
+                                : SizedBox(
+                                    width: (_size.width / 3) -
+                                        (_size.width * 0.024),
+                                    child: Text.rich(
+                                      TextSpan(
+                                        text: '${v.key} : ',
+                                        children: [
+                                          TextSpan(
+                                            text: v.value ?? 'N/A',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                  fontSize: 13,
+                                                  color: AcnooAppColors.k02,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      maxLines: 1,
+                                      textAlign: TextAlign.start,
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodyMedium
                                           ?.copyWith(
                                             fontSize: 13,
-                                            color: AcnooAppColors.k02,
+                                            color:
+                                                AcnooAppColors.kParagraphColor,
                                           ),
                                     ),
-                                  ],
-                                ),
-                                maxLines: 1,
-                                textAlign: TextAlign.start,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      fontSize: 13,
-                                      color: AcnooAppColors.kParagraphColor,
-                                    ),
-                              ),
-                            ),
+                                  ),
                           ),
                     ],
                   ),
