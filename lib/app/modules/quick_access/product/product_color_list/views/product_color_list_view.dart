@@ -86,6 +86,11 @@ class ProductColorListView extends StatelessWidget {
                               final _pColor = controller
                                   .productColorRepo.productColor[index];
 
+                              final _hex = int.tryParse(
+                                _pColor.hexCode ?? '',
+                                radix: 16,
+                              );
+                              final _color = Color(0xff000000 + (_hex ?? 0));
                               return Visibility(
                                 visible: controller.foundColor.value,
                                 child: InkWell(
@@ -105,13 +110,24 @@ class ProductColorListView extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          _pColor.name ?? 'N/A',
-                                          style: AcnooTextStyle.kSubtitleText
-                                              .copyWith(
-                                            fontSize: 16.spMax,
-                                            color: AcnooAppColors.k02,
-                                          ),
+                                        Row(
+                                          children: [
+                                            if (_hex != null)
+                                              Container(
+                                                height: 18.h,
+                                                width: 18.h,
+                                                color: _color,
+                                              ).marginOnly(right: 6.w),
+                                            Text(
+                                              _pColor.name ?? 'N/A',
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 16.spMax,
+                                                color: AcnooAppColors.k02,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                         Row(
                                           children: [
