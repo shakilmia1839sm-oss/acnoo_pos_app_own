@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import './colors_model.dart' as pCm;
@@ -52,7 +53,92 @@ class ProductColorRepoSingleton {
     );
   //----------Http Client---------//
 
+  //----------Color List Cache---------//
   List<pCm.ProductColor> productColor = [];
+  //----------Color List Cache---------//
 
-  Future<void> getColorList() async {}
+  //----------Create New Color---------//
+  Future<Map<String, dynamic>?> createColor({
+    required String colorName,
+    String? hexCode,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.productColor,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+  //----------Create New Color---------//
+
+  //----------Get Color List---------//
+  Future<void> getColorList({bool reload = false}) async {
+    if (!reload && productColor.isNotEmpty) return;
+
+    try {
+      dio.Response _response = await _dioClient
+          .get(
+        _apiConf.productColor,
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      if (_response.statusCode == 200) {
+        final _data = pCm.ColorsModel.fromJson(_response.data);
+        productColor = _data.data?.colors ?? [];
+      }
+    } on dio.DioException catch (e) {
+      print(e.message);
+    }
+  }
+  //----------Get Color List---------//
+
+  //----------Delete Color---------//
+  Future<Map<String, dynamic>?> deleteColor(int colorId) async {
+    try {
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.productColor + "/$colorId",
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      if (_response.statusCode == 204) {
+        await getColorList(reload: true);
+      }
+
+      return {
+        'statusCode': _response.statusCode,
+        // 'message': _response.data?['message'],
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data?['message'],
+      };
+    }
+  }
+  //----------Delete Color---------//
 }

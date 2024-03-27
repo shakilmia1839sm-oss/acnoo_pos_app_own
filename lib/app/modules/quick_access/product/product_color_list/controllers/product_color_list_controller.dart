@@ -2,68 +2,46 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/colors/colors_repo.dart';
-import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../widgets/common_widgets.dart';
 
 class ProductColorListController extends GetxController {
-  final productColorRepo = ProductColorRepoSingleton.instance;
+  final productColorRepo = ProductColorRepoSingleton.getInstance();
   RxBool isLoading = false.obs;
 
   Future<void> getColors() async {
     isLoading(true);
-    bool complete = await productColorRepo.getColorList();
-    complete ? isLoading(false) : isLoading(true);
+    await productColorRepo.getColorList().then(
+          (value) => isLoading(false),
+        );
+
+    print(productColorRepo.productColor.length);
   }
 
-  Future<void> deleteColor(int colorID) async {
-    await Get.showOverlay(
-      asyncFunction: () async {
-        try {
-          await productColorRepo.deleteColor(colorID);
-          productColorRepo.productColor
-              .removeWhere((brand) => brand.id == colorID);
-        } catch (e) {
-          print("Error deleting brand: $e");
-        }
-      },
-      loadingWidget: Center(
-        child: CircularProgressIndicator(),
-      ),
-    ).then(
-      (value) => update(),
+  Future<void> deleteColor(int? colorID) async {
+    if (colorID == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productColorRepo.deleteColor(colorID),
+      loadingWidget: AcnooLoadingWidget(),
     );
-  }
 
-  List<pCm.ProductColor> productColorList = <pCm.ProductColor>[];
-  late final searchController = TextEditingController();
-  void handleSearch({String? query}) {
-    productColorList.clear();
-
-    if (query == null || query.isEmpty) {
-      // If no query is provided, add all colors
-      productColorList.addAll(productColorRepo.productColor);
-      return update();
+    if (_result != null) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ??
+            'Something went wrong, please try again',
+      );
     }
-
-    String _trimmedQuery = query.trim().toLowerCase();
-
-    var _foundList = productColorRepo.productColor.where((element) {
-      var _nameFilter =
-          element.name?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
-
-      var _hexCodeFilter =
-          element.hexCode?.trim().toLowerCase().contains(_trimmedQuery) ??
-              false;
-
-      return (_nameFilter || _hexCodeFilter);
-    }).toList();
-
-    productColorList.addAll(_foundList);
-    return update();
+    update();
   }
+
+  late final searchController = TextEditingController();
+  RxBool foundColor = RxBool(false);
 
   @override
   void onInit() async {
-    await getColors().then((_) => handleSearch()).then((_) => update());
+    await getColors().then((_) => update());
     super.onInit();
   }
 }
