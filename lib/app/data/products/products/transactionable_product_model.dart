@@ -17,6 +17,7 @@ class TransactionableProduct {
   num wholesalePrice;
   num dealerPrice;
   TransactionableProductType? productType;
+  String? stockCode;
   List<String>? serialNo;
   List<String>? selectedSerialNo;
   List<String>? freeSerialNo;
@@ -41,6 +42,7 @@ class TransactionableProduct {
     required this.wholesalePrice,
     required this.dealerPrice,
     this.productType,
+    this.stockCode,
     required this.serialNo,
     this.selectedSerialNo,
     this.freeSerialNo,
@@ -66,6 +68,7 @@ class TransactionableProduct {
     num? wholesalePrice,
     num? dealerPrice,
     TransactionableProductType? productType,
+    String? stockCode,
     List<String>? serialNo,
     List<String>? selectedSerialNo,
     List<String>? freeSerialNo,
@@ -90,6 +93,7 @@ class TransactionableProduct {
         wholesalePrice: wholesalePrice ?? this.wholesalePrice,
         dealerPrice: dealerPrice ?? this.dealerPrice,
         productType: productType ?? this.productType,
+        stockCode: stockCode ?? this.stockCode,
         serialNo: serialNo ?? this.serialNo,
         selectedSerialNo: selectedSerialNo ?? this.selectedSerialNo,
         freeSerialNo: freeSerialNo ?? this.freeSerialNo,
