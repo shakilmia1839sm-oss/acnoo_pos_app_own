@@ -269,6 +269,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration:
                                         InputDecoration(labelText: 'Color'),
                                     hint: Text('Select Color'),
+                                    isExpanded: true,
                                     style: AcnooDropdownStyle.textStyle,
                                     iconStyleData: AcnooDropdownStyle.iconStyle,
                                     buttonStyleData:
@@ -342,6 +343,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration:
                                         InputDecoration(labelText: 'Size'),
                                     hint: Text('Select Size'),
+                                    isExpanded: true,
                                     style: AcnooDropdownStyle.textStyle,
                                     iconStyleData: AcnooDropdownStyle.iconStyle,
                                     buttonStyleData:
@@ -414,6 +416,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration:
                                         InputDecoration(labelText: 'Weight'),
                                     hint: Text('Select Weight'),
+                                    isExpanded: true,
                                     style: AcnooDropdownStyle.textStyle,
                                     iconStyleData: AcnooDropdownStyle.iconStyle,
                                     buttonStyleData:
@@ -483,6 +486,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration:
                                         InputDecoration(labelText: 'Capacity'),
                                     hint: Text('Select Capacity'),
+                                    isExpanded: true,
                                     style: AcnooDropdownStyle.textStyle,
                                     iconStyleData: AcnooDropdownStyle.iconStyle,
                                     buttonStyleData:
@@ -552,6 +556,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration:
                                         InputDecoration(labelText: 'Type'),
                                     hint: Text('Select Type'),
+                                    isExpanded: true,
                                     style: AcnooDropdownStyle.textStyle,
                                     iconStyleData: AcnooDropdownStyle.iconStyle,
                                     buttonStyleData:
@@ -619,7 +624,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               keyboardType: TextInputType.number,
                               decoration: InputDecoration(
                                 labelText: 'Qty',
-                                hintText: 'Enter Qty',
+                                hintText: 'EX: 5',
                                 suffixIcon: !widget.hasSerialNo
                                     ? null
                                     : IconButton(
@@ -669,7 +674,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     keyboardType: TextInputType.number,
                                     decoration: InputDecoration(
                                       labelText: 'Free Qty',
-                                      hintText: 'Ex. 10',
+                                      hintText: 'Ex: 10',
                                       suffixIcon: !widget.hasSerialNo
                                           ? null
                                           : IconButton(
@@ -727,7 +732,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     keyboardType: TextInputType.number,
                                     decoration: InputDecoration(
                                       labelText: 'Low Qty',
-                                      hintText: 'Ex. 5',
+                                      hintText: 'Ex: 5',
                                     ),
                                     inputFormatters: [
                                       AcnooInputNumberFormatter.commaSeparator,
