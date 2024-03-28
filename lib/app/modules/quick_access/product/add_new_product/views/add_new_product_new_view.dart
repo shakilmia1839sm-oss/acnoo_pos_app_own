@@ -3,6 +3,7 @@ import 'package:expansion_widget/expansion_widget.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -313,6 +314,8 @@ class AddNewProductNewView extends StatelessWidget {
                                       dropdownStyleData:
                                           AcnooDropdownStyle.dropdownStyle,
                                       style: AcnooDropdownStyle.textStyle,
+                                      menuItemStyleData:
+                                          AcnooDropdownStyle.menuItemStyle,
                                       decoration: InputDecoration(
                                         labelText: 'Product category*',
                                       ),
@@ -469,9 +472,14 @@ class AddNewProductNewView extends StatelessWidget {
                                         // Disabling dropdown if Variation is turned off
                                         onChanged: (value) {
                                           controller.variationList.clear();
-                                          controller.currentTab = value ==
+                                          controller.serialNumbers.clear();
+                                          controller.freeSerialNumbers.clear();
+                                          controller.productQtyController
+                                              .clear();
+                                          controller.freeQtyController.clear();
+                                          controller.currentTab = (value ==
                                                   productModel
-                                                      .ProductType.Variation
+                                                      .ProductType.Variation)
                                               ? 0
                                               : controller.currentTab;
                                           selectedProductType.value = value;
@@ -726,6 +734,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                         .dropdownStyle,
                                                 style: AcnooDropdownStyle
                                                     .textStyle,
+                                                menuItemStyleData:
+                                                    AcnooDropdownStyle
+                                                        .menuItemStyle,
                                                 decoration: InputDecoration(
                                                   labelText: 'Brand',
                                                 ),
@@ -815,6 +826,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                         .dropdownStyle,
                                                 style: AcnooDropdownStyle
                                                     .textStyle,
+                                                menuItemStyleData:
+                                                    AcnooDropdownStyle
+                                                        .menuItemStyle,
                                                 decoration: InputDecoration(
                                                   labelText: 'Model',
                                                 ),
@@ -927,6 +941,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                         .dropdownStyle,
                                                 style: AcnooDropdownStyle
                                                     .textStyle,
+                                                menuItemStyleData:
+                                                    AcnooDropdownStyle
+                                                        .menuItemStyle,
                                                 decoration: InputDecoration(
                                                   labelText: 'Product Warranty',
                                                 ),
@@ -1147,79 +1164,78 @@ class AddNewProductNewView extends StatelessWidget {
             border: Border.all(color: AcnooAppColors.kLine),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Variation Data
-                  Expanded(
-                    child: Column(
-                      children: _variationData.entries
-                          .map(
-                            (_varData) => Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // Variation Info
+              Expanded(
+                flex: 12,
+                child: Column(
+                  children: [
+                    ..._variationData.entries.map(
+                      (e) => e.value == null
+                          ? SizedBox.shrink()
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                  width: 105.fWidth(_size),
+                                Expanded(
+                                  flex: 4,
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(_varData.key, style: _keyStyle),
-                                      Text(':  ', style: _keyStyle)
+                                      Text(e.key, style: _keyStyle),
+                                      Text(" : ", style: _keyStyle),
                                     ],
                                   ),
                                 ),
-                                Expanded(
-                                  child: Text(
-                                    _varData.value ?? 'N/A',
-                                    style: _valueStyle,
-                                    textAlign: TextAlign.left,
-                                  ),
-                                )
+                                const RSizedBox(width: 2),
+                                Flexible(
+                                  flex: 3,
+                                  child: Text(e.value!, style: _valueStyle),
+                                ),
                               ],
                             ),
-                          )
-                          .toList(),
                     ),
-                  ),
-                  SizedBox(width: _size.width * 0.024),
+                  ],
+                ),
+              ),
+              const Spacer(flex: 2),
 
-                  // Pricing Data
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: _priceData.entries
-                          .map(
-                            (_price) => Row(
+              // Pricing Info
+              Expanded(
+                flex: 12,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    ..._priceData.entries.map(
+                      (e) => e.value == null
+                          ? SizedBox.shrink()
+                          : Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.end,
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                  width: 95.fWidth(_size),
+                                Flexible(
+                                  flex: 4,
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(_price.key, style: _keyStyle),
-                                      Text(
-                                        ':  ',
-                                        style: _keyStyle,
-                                        textAlign: TextAlign.end,
-                                      )
+                                      Text(e.key, style: _keyStyle),
+                                      Text(' : ', style: _keyStyle),
                                     ],
                                   ),
                                 ),
-                                Expanded(
+                                Flexible(
+                                  flex: 3,
                                   child: Text(
-                                    _price.value ?? 'N/A',
-                                    textAlign: TextAlign.end,
+                                    e.value!,
+                                    textAlign: TextAlign.start,
                                     style: _valueStyle?.copyWith(
-                                      color: switch (_price.key) {
-                                        'Discount' => AcnooAppColors.k05,
+                                      color: switch (e.key.toLowerCase()) {
+                                        'discount' => AcnooAppColors.k05,
                                         _ => null,
                                       },
                                     ),
@@ -1227,37 +1243,10 @@ class AddNewProductNewView extends StatelessWidget {
                                 )
                               ],
                             ),
-                          )
-                          .toList(),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-
-              // Warehouse
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 105.fWidth(_size),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text("Warehouse", style: _keyStyle),
-                        Text(':  ', style: _keyStyle)
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      variation.warehouse?.name ?? 'N/A',
-                      style: _valueStyle,
-                      textAlign: TextAlign.left,
-                    ),
-                  )
-                ],
-              )
             ],
           ),
         );

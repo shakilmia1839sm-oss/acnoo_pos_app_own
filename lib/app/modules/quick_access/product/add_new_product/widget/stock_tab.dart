@@ -130,6 +130,7 @@ class StockTab extends StatelessWidget {
                 iconStyleData: AcnooDropdownStyle.iconStyle,
                 dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
                 style: AcnooDropdownStyle.textStyle,
+                menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                 decoration: InputDecoration(
                   labelText: 'Product Units',
                 ),
@@ -184,6 +185,7 @@ class StockTab extends StatelessWidget {
                 buttonStyleData: AcnooDropdownStyle.buttonStyle,
                 iconStyleData: AcnooDropdownStyle.iconStyle,
                 dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                 style: AcnooDropdownStyle.textStyle,
                 decoration: InputDecoration(
                   labelText: 'Warehouse',
