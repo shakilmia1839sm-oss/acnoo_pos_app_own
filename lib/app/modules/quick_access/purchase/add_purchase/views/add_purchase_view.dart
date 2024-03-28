@@ -376,7 +376,7 @@ class AddPurchaseView extends StatelessWidget {
                                       ),
                                     ),
 
-                                    RSizedBox(height: 6),
+                                    const RSizedBox(height: 6),
 
                                     //Party List
                                     ObxValue(
@@ -395,7 +395,12 @@ class AddPurchaseView extends StatelessWidget {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
                                               '/parties-list',
-                                            )?.then((value) async {});
+                                            )
+                                                ?.then((_) => controller
+                                                    .updateSupplierList())
+                                                .then(
+                                                  (_) => controller.update(),
+                                                );
                                           },
                                         ),
                                         inputType: TextInputType.name,
@@ -411,9 +416,12 @@ class AddPurchaseView extends StatelessWidget {
                                               FocusScope.of(context).unfocus();
                                               await Get.toNamed(
                                                 '/parties-list',
-                                              )?.then((value) async {
-                                                controller.update();
-                                              });
+                                              )
+                                                  ?.then((_) => controller
+                                                      .updateSupplierList())
+                                                  .then(
+                                                    (_) => controller.update(),
+                                                  );
                                             },
                                           ),
 
