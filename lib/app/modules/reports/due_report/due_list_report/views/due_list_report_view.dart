@@ -70,6 +70,8 @@ class DueListReportView extends StatelessWidget {
                           'assets/images/acnoo_assets/pdf_icon.png'),
                     ),
                   ),
+
+                  /*
                   RSizedBox.horizontal(16),
                   InkWell(
                     child: Container(
@@ -88,7 +90,7 @@ class DueListReportView extends StatelessWidget {
                       child: Image.asset(
                           'assets/images/acnoo_assets/printer_icon.png'),
                     ),
-                  ),
+                  */
                 ],
               ),
             )

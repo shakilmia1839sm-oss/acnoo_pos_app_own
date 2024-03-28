@@ -73,6 +73,8 @@ class ExpenseReportView extends StatelessWidget {
                               'assets/images/acnoo_assets/pdf_icon.png'),
                         ),
                       ),
+
+                      /*
                       SizedBox(width: 16.fWidth(_size)),
                       InkWell(
                         child: Container(
@@ -92,6 +94,7 @@ class ExpenseReportView extends StatelessWidget {
                               'assets/images/acnoo_assets/printer_icon.png'),
                         ),
                       ),
+                      */
                     ],
                   ),
                 )

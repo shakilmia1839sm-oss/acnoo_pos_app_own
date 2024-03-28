@@ -14,7 +14,7 @@ import '../../../quick_access/parties/party_details/widgets/transaction_info.dar
 import '../controllers/return_sales_report_controller.dart';
 
 class ReturnSalesReportView extends GetView<ReturnSalesReportController> {
-  const ReturnSalesReportView({Key? key}) : super(key: key);
+  const ReturnSalesReportView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,6 +61,7 @@ class ReturnSalesReportView extends GetView<ReturnSalesReportController> {
                         Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
                   ),
                 ),
+                /*
                 RSizedBox.horizontal(16),
                 InkWell(
                   child: Container(
@@ -79,7 +80,7 @@ class ReturnSalesReportView extends GetView<ReturnSalesReportController> {
                     child: Image.asset(
                         'assets/images/acnoo_assets/printer_icon.png'),
                   ),
-                ),
+                )*/
               ],
             ),
           )

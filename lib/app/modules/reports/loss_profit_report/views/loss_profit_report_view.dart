@@ -69,6 +69,8 @@ class LossProfitReportView extends StatelessWidget {
                           ),
                         ),
                       ),
+
+                      /*
                       SizedBox(width: 16),
                       InkWell(
                         child: Container(
@@ -89,6 +91,7 @@ class LossProfitReportView extends StatelessWidget {
                           ),
                         ),
                       ),
+                      */
                     ],
                   ),
                 )

@@ -72,7 +72,9 @@ class IncomeReportView extends StatelessWidget {
                               'assets/images/acnoo_assets/pdf_icon.png'),
                         ),
                       ),
-                      SizedBox(width: 16.fWidth(_size)),
+
+                      /*
+                     SizedBox(width: 16.fWidth(_size)),
                       InkWell(
                         child: Container(
                           height: 30.fHeight(_size),
@@ -91,6 +93,7 @@ class IncomeReportView extends StatelessWidget {
                               'assets/images/acnoo_assets/printer_icon.png'),
                         ),
                       ),
+                      */
                     ],
                   ),
                 )
