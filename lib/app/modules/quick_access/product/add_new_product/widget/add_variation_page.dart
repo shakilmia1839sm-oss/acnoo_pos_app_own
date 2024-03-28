@@ -73,6 +73,15 @@ class __AddVariationPageState extends State<__AddVariationPage> {
   String? _handleVariationValidation(
     productModel.CustomVariation currentVariation,
   ) {
+    bool _isValid = currentVariation.color != null ||
+        currentVariation.size != null ||
+        currentVariation.weight != null ||
+        currentVariation.capacity != null ||
+        currentVariation.type != null;
+    if (!_isValid) {
+      return "Variation should have at least 1 field";
+    }
+
     bool _alreadyAdded = widget.previousList.any((element) {
       return (element?.color?.id == currentVariation.color?.id &&
               element?.size?.id == currentVariation.size?.id &&
@@ -219,17 +228,9 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                   var _status = _handleVariationValidation(_newVariation);
 
                   if (_status != null) {
-                    Get.rawSnackbar(
-                      messageText: Text(
-                        _status,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AcnooAppColors.kWhite,
-                              fontWeight: FontWeight.w500,
-                            ),
-                      ),
-                      animationDuration: const Duration(milliseconds: 350),
-                      duration: const Duration(milliseconds: 2500),
-                      backgroundColor: AcnooAppColors.kPrimary,
+                    showScaffoldToast(
+                      context: context,
+                      message: _status,
                     );
                     return;
                   }
