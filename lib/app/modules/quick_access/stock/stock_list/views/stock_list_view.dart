@@ -50,7 +50,7 @@ class StockListView extends StatelessWidget {
                           'assets/images/acnoo_assets/sheet_icon.png'),
                     ),
                   ),
-                  SizedBox(width: 16),
+                  const SizedBox(width: 16),
                   InkWell(
                     onTap: () async {
                       var _pdfPath = await controller.getPdfStockReport();
@@ -83,7 +83,8 @@ class StockListView extends StatelessWidget {
                           'assets/images/acnoo_assets/pdf_icon.png'),
                     ),
                   ),
-                  SizedBox(width: 16),
+                  /*
+                  const SizedBox(width: 16),
                   InkWell(
                     child: Container(
                       height: 30,
@@ -102,6 +103,7 @@ class StockListView extends StatelessWidget {
                           'assets/images/acnoo_assets/printer_icon.png'),
                     ),
                   ),
+                  */
                 ],
               ),
             )
