@@ -256,7 +256,14 @@ class AcnooDropdownStyle {
   );
 
   // Menu Style
-  static final MenuItemStyleData menuItemStyle = MenuItemStyleData();
+  static final MenuItemStyleData menuItemStyle = MenuItemStyleData(
+    selectedMenuItemBuilder: (context, child) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: AcnooAppColors.kPrimary.withOpacity(0.125),
+      ),
+      child: child,
+    ),
+  );
 
   // Text Style
   static final textStyle = AcnooTextStyle.kSubtitleText.copyWith(
