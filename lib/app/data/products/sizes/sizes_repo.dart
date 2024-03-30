@@ -1,133 +1,170 @@
-import 'dart:convert';
-
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import 'sizes_model.dart';
+import 'sizes_model.dart' as pSm;
 
-class _ProductSizesRepository {
-  final GetStorage _box = GetStorage();
+class ProductSizeRepoSingleton {
+  //----------------Singleton Instance----------------//
+  ProductSizeRepoSingleton._();
+  static ProductSizeRepoSingleton? _instance;
+
+  factory ProductSizeRepoSingleton.getInstance() =>
+      _instance ??= ProductSizeRepoSingleton._();
+  static void dispose() => _instance = null;
+  //----------------Singleton Instance----------------//
+
   final _apiConf = AcnooAppApi();
+  final _box = Get.find<AcnooLocalStorageService>();
   final _storageKeys = AcnooLocalStorageKeys();
-  var productSizes = <ProductSize>[].obs;
+  String _getJWT() => _box.readData<String>(_storageKeys.bearerToken) ?? '';
 
-  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
-
-  Future<bool> getSizeList() async {
-    bool loadingComplete = true;
-    if (productSizes.isEmpty) {
-      loadingComplete = false;
-      productSizes.value = await fetchSizes();
-      loadingComplete = true;
+  //-----------Request Header-------------//
+  Map<String, String?> _getHeaders({String? token}) {
+    Map<String, String?> headers = {
+      'Accept': 'application/json',
+    };
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
     }
-    return loadingComplete;
-  }
 
-  Future<void> updateSizeList() async {
-    productSizes.value = await fetchSizes();
+    return headers;
   }
+  //-----------Request Header-------------//
 
-  Future<List<ProductSize>> fetchSizes() async {
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
+  //----------Http Client---------//
+
+  //----------Size List Cache---------//
+  List<pSm.ProductSize> productSize = [];
+  //----------Size List Cache---------//
+
+  //----------Create New Size---------//
+  Future<Map<String, dynamic>?> createSize({
+    required String sizeName,
+  }) async {
+    dio.FormData _formData = dio.FormData.fromMap({'name': sizeName});
     try {
-      String token = await _getJWT();
-      http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+      dio.Response _response = await _dioClient.post(
+        _apiConf.productSize,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: _formData,
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+  //----------Create New Size---------//
+
+  //----------Update New Size---------//
+  Future<Map<String, dynamic>?> updateSize({
+    required int sizeId,
+    required String sizeName,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.patch(
+        _apiConf.productSize + "/$sizeId",
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: {'name': sizeName},
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+  //----------Update New Size---------//
+
+  //----------Get Size List---------//
+  Future<void> getSizeList({bool reload = false}) async {
+    if (!reload && productSize.isNotEmpty) return;
+
+    try {
+      dio.Response _response = await _dioClient
+          .get(
+        _apiConf.productSize,
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
         },
       );
 
-      print(response.body);
-
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
-
-        SizesModel sizesModel = SizesModel.fromJson(responseData);
-        return sizesModel.data?.sizes ?? [];
-      } else {
-        return [];
+      if (_response.statusCode == 200) {
+        final _data = pSm.SizesModel.fromJson(_response.data);
+        productSize = _data.data?.sizes ?? [];
       }
-    } catch (e) {
-      throw Exception("Error fetching brands: $e");
-    }
-  }
-
-  Future<void> deleteSize(int sizeID) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.delete(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize + '/$sizeID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      updateSizeList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  Future<bool> createSize({required String sizeName}) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.post(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": sizeName,
-        },
-      );
-      if (response.statusCode == 201) {
-        return true;
-      } else {
-        return false;
-      }
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       print(e.message);
-      return false;
     }
   }
+  //----------Get Size List---------//
 
-  Future<bool> editSize({required int sizeID, required String newSize}) async {
-    String token = await _getJWT();
+  //----------Delete Size---------//
+  Future<Map<String, dynamic>?> deleteSize(int sizeId) async {
     try {
-      http.Response response = await http.patch(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productSize + '/$sizeID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": newSize,
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.productSize + "/$sizeId",
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
         },
       );
-      print(response.body);
-      if (response.statusCode == 200) {
-        return true;
-      } else {
-        return false;
+
+      if (_response.statusCode == 204) {
+        await getSizeList(reload: true);
       }
-    } catch (e) {}
-    return false;
+
+      return {
+        'statusCode': _response.statusCode,
+        // 'message': _response.data?['message'],
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data?['message'],
+      };
+    }
   }
-}
-
-class ProductSizesRepoSingleton {
-  static _ProductSizesRepository? _instance;
-
-  static _ProductSizesRepository get instance =>
-      _instance ??= _ProductSizesRepository();
-
-  static void clearInstance() => _instance = null;
+  //----------Delete Size---------//
 }

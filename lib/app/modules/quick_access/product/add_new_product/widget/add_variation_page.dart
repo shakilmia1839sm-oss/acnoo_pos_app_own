@@ -370,7 +370,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                             if (value != null &&
                                                 value is int?) {
                                               var _pSize = _controller
-                                                  .productSizeRepo.productSizes
+                                                  .productSizeRepo.productSize
                                                   .firstWhere(
                                                 (element) =>
                                                     element.id == value,
@@ -383,8 +383,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                       ),
 
                                       // Size List
-                                      ..._controller
-                                          .productSizeRepo.productSizes
+                                      ..._controller.productSizeRepo.productSize
                                           .map(
                                         (pSize) => DropdownMenuItem(
                                           key: Key(pSize.id.toString()),

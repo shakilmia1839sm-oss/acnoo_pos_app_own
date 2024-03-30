@@ -37,7 +37,7 @@ class AddNewProductController extends GetxController {
   final unitRepo = UnitRepositorySingleton.instance;
   final warehouseRepo = WarehouseRepoSingleton.instance;
   final productColorRepo = ProductColorRepoSingleton.getInstance();
-  final productSizeRepo = ProductSizesRepoSingleton.instance;
+  final productSizeRepo = ProductSizeRepoSingleton.getInstance();
   final productWeightRepo = ProductWeightRepoSingleton.instance;
   final productCapacityRepo = ProductCapacityRepoSingleton.instance;
   final productTypeRepo = ProductTypeRepoSingleton.instance;
@@ -201,7 +201,7 @@ class AddNewProductController extends GetxController {
                   ),
                 );
             final _size = await productSizeRepo.getSizeList().then(
-                  (_) => productSizeRepo.productSizes.firstWhereOrNull(
+                  (_) => productSizeRepo.productSize.firstWhereOrNull(
                     (pSize) => pSize.id == pStock.sizeId,
                   ),
                 );

@@ -52,7 +52,7 @@ class UserSettingsController extends GetxController {
 
     // Product Related Repo
     ProductColorRepoSingleton.dispose();
-    ProductSizesRepoSingleton.clearInstance();
+    ProductSizeRepoSingleton.dispose();
     ProductTypeRepoSingleton.clearInstance();
     ProductRepoSingleton.clearInstance();
     UnitRepositorySingleton.clearInstance();

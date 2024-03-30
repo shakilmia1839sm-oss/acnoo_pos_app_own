@@ -11,133 +11,160 @@ import '../../../../../widgets/empty_view.dart';
 import '../controllers/product_size_list_controller.dart';
 
 class ProductSizeListView extends StatelessWidget {
-  const ProductSizeListView({Key? key}) : super(key: key);
+  const ProductSizeListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ProductSizeListController>(
       init: ProductSizeListController(),
-      builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Size')),
-        body: AcnooScaffoldContainer(
-          topBar: Padding(
-            padding: REdgeInsets.all(24),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      prefixIcon: Icon(FeatherIcons.search),
-                      hintText: 'Search here...',
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          // final _size = constraints.biggest;
+
+          return GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: Scaffold(
+              appBar: AppBar(title: Text('Size List')),
+              body: AcnooScaffoldContainer(
+                topBar: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Size SearchField
+                    Expanded(
+                      child: TextFormField(
+                        controller: controller.searchController,
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(FeatherIcons.search),
+                          hintText: 'Search here...',
+                        ),
+                        onChanged: (value) => controller.update(),
+                      ).marginOnly(right: 16.w),
                     ),
-                  ),
-                ),
-                RSizedBox(width: 16),
-                InkWell(
-                  onTap: () async => await Get.toNamed(
-                    '/add-new-product-size',
-                    arguments: {'isEditMode': false},
-                  )!
-                      .then(
-                    (value) => controller.update(),
-                  ),
-                  child: Container(
-                    height: 50.h,
-                    width: 50.h,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      border: Border.all(
-                        color: AcnooAppColors.kPrimary,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.add,
-                      color: AcnooAppColors.kPrimary,
-                    ),
-                  ),
-                )
-              ],
-            ),
-          ),
-          child: Obx(
-            () => controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
-                : controller.productSizeRepo.productSizes.isEmpty
-                    ? AcnooEmptyScreen(
-                        yourMsg: 'No Size Added Yet',
-                      )
-                    : ListView.builder(
-                        itemCount:
-                            controller.productSizeRepo.productSizes.length,
-                        itemBuilder: (context, index) => Container(
-                          padding: REdgeInsets.fromLTRB(24, 16, 22, 16),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: AcnooAppColors.kLine),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                controller.productSizeRepo.productSizes[index]
-                                        .name ??
-                                    'N/A',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 16.spMax,
-                                  color: AcnooAppColors.k02,
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () async => await Get.toNamed(
-                                      '/add-new-product-size',
-                                      arguments: {
-                                        'isEditMode': true,
-                                        'editValue': controller.productSizeRepo
-                                            .productSizes[index],
-                                      },
-                                    )!
-                                        .then(
-                                      (value) => controller.update(),
-                                    ),
-                                    child: Icon(
-                                      IconlyLight.edit,
-                                      size: 20.spMax,
-                                      color: AcnooAppColors.k09,
-                                    ),
-                                  ),
-                                  RSizedBox.horizontal(16),
-                                  InkWell(
-                                    onTap: () => Get.dialog(
-                                      ShowRemoveAlert(
-                                        msg:
-                                            'Are you sure you want to remove this brand?',
-                                        onCancel: () => Get.close(1),
-                                        onYes: () {
-                                          controller.deleteBrand(
-                                            controller.productSizeRepo
-                                                .productSizes[index].id!,
-                                          );
-                                          Get.close(1);
-                                        },
-                                      ),
-                                    ),
-                                    child: Icon(
-                                      IconlyLight.delete,
-                                      size: 20.spMax,
-                                      color: AcnooAppColors.k06,
-                                    ),
-                                  )
-                                ],
-                              )
-                            ],
+
+                    // Add Size Button
+                    InkWell(
+                      onTap: () async => await Get.toNamed(
+                        '/add-new-product-size',
+                        arguments: {'isEditMode': false},
+                      )?.then((value) => controller.update()),
+                      child: Container(
+                        height: 48,
+                        width: 48,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5),
+                          border: Border.all(
+                            color: AcnooAppColors.kPrimary,
                           ),
                         ),
+                        child: Icon(
+                          Icons.add,
+                          color: AcnooAppColors.kPrimary,
+                        ),
                       ),
-          ),
-        ),
+                    )
+                  ],
+                ).marginAll(20.h),
+                child: controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : controller.productSizeRepo.productSize.isEmpty
+                        ? AcnooEmptyScreen(yourMsg: 'No Size Added Yet')
+                        : ListView.builder(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            itemCount:
+                                controller.productSizeRepo.productSize.length,
+                            itemBuilder: (context, index) {
+                              controller.foundSize(
+                                controller
+                                    .productSizeRepo.productSize[index].name
+                                    ?.toLowerCase()
+                                    .contains(
+                                      controller.searchController.text
+                                          .toLowerCase(),
+                                    ),
+                              );
+                              final _pSize =
+                                  controller.productSizeRepo.productSize[index];
+
+                              return Visibility(
+                                visible: controller.foundSize.value,
+                                child: InkWell(
+                                  onTap: () => Get.arguments == null
+                                      ? null
+                                      : Get.back(result: _pSize.id),
+                                  child: Container(
+                                    padding:
+                                        REdgeInsets.fromLTRB(24, 16, 22, 16),
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        bottom: BorderSide(
+                                            color: AcnooAppColors.kLine),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          _pSize.name ?? 'N/A',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 16.spMax,
+                                            color: AcnooAppColors.k02,
+                                          ),
+                                        ),
+                                        Row(
+                                          children: [
+                                            InkWell(
+                                              onTap: () async =>
+                                                  await Get.toNamed(
+                                                '/add-new-product-size',
+                                                arguments: {
+                                                  'isEditMode': true,
+                                                  'editValue': _pSize,
+                                                },
+                                              )?.then(
+                                                (_) => controller.update(),
+                                              ),
+                                              child: Icon(
+                                                IconlyLight.edit,
+                                                size: 20.spMax,
+                                                color: AcnooAppColors.k09,
+                                              ),
+                                            ),
+                                            RSizedBox.horizontal(16),
+                                            InkWell(
+                                              onTap: () => Get.dialog(
+                                                ShowRemoveAlert(
+                                                  msg:
+                                                      'Are you sure you want to remove this size?',
+                                                  onCancel: () => Get.close(1),
+                                                  onYes: () {
+                                                    controller
+                                                        .deleteSize(_pSize.id!);
+                                                    Get.close(1);
+                                                  },
+                                                ),
+                                              ),
+                                              child: Icon(
+                                                IconlyLight.delete,
+                                                size: 20.spMax,
+                                                color: AcnooAppColors.k06,
+                                              ),
+                                            )
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

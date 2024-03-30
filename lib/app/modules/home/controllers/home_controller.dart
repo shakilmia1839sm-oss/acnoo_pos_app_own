@@ -22,7 +22,7 @@ class HomeController extends GetxController {
     ProductCategoriesRepoSingleton.instance.getCategoryList();
     ProductColorRepoSingleton.getInstance().getColorList();
     ProductRepoSingleton.instance.getProductList();
-    ProductSizesRepoSingleton.instance.getSizeList();
+    ProductSizeRepoSingleton.getInstance().getSizeList();
     UnitRepositorySingleton.instance.getUnitList();
     WarehouseRepoSingleton.instance.getWarehouseList();
 
