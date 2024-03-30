@@ -100,11 +100,11 @@ class AddItemsController extends GetxController {
         product.productType?.trim().toLowerCase() == 'standard';
 
     final _stock = pdm.CustomVariation(
-      color: pdc.ProductColor(id: product.colorId),
-      size: pds.ProductSize(id: product.sizeId),
-      weight: pdw.Weight(id: product.weightId),
-      capacity: pdcp.Capacity(id: product.capacityId),
-      type: pdT.Types(id: product.typeId),
+      color: pdc.ProductColor(id: product.colorId, name: product.color),
+      size: pds.ProductSize(id: product.sizeId, name: product.size),
+      weight: pdw.Weight(id: product.weightId, name: product.weight),
+      capacity: pdcp.Capacity(id: product.capacityId, name: product.capacity),
+      type: pdT.Types(id: product.typeId, name: product.type),
       serialNo: product.serialNo,
       freeSerialNo: product.freeSerialNo,
       quantity: product.quantity,
