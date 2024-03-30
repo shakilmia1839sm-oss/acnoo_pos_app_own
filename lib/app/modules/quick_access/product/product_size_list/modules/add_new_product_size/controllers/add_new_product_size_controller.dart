@@ -1,115 +1,90 @@
-import 'package:electronics_pos/app/data/products/sizes/sizes_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
-import '../../../../../../../data/products/sizes/sizes_model.dart';
+import '../../../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../../../data/products/sizes/sizes_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class AddNewProductSizeController extends GetxController {
-  final productSizeRepo = ProductSizesRepoSingleton.instance;
-  late RxList<ProductSize?> sizeList = RxList<ProductSize?>();
+  final productSizeRepo = ProductSizeRepoSingleton.getInstance();
   bool isEditMode = false;
-  ProductSize? editValue = null;
+  int? _colorId;
+  Future<void> _checkIfEdit(bool mode) async {
+    if (!mode) return;
+
+    final _data = Get.arguments?['editValue'];
+    if (_data == null || _data is! pSm.ProductSize) return;
+
+    sizeNameController.text = _data.name ?? '';
+
+    _colorId = _data.id;
+  }
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final TextEditingController sizeNameController = TextEditingController();
+  late final sizeNameController = TextEditingController();
 
-  Future<void> addSize({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          bool result = await productSizeRepo.createSize(
-            sizeName: sizeNameController.text,
-          );
+  Future<void> addSize() async {
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productSizeRepo.createSize(
+        sizeName: sizeNameController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
-          if (result) {
-            await productSizeRepo.updateSizeList();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
+
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await productSizeRepo.getSizeList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
     }
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
   }
 
-  Future<void> editSize(
-      {Widget? loadingWidget, required String newSize}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+  Future<void> editSize() async {
+    if (_colorId == null) return;
 
-    //Get the brand id
-    int sizeID = editValue!.id!;
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productSizeRepo.updateSize(
+        sizeId: _colorId!,
+        sizeName: sizeNameController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          bool result = await productSizeRepo.editSize(
-            sizeID: sizeID,
-            newSize: newSize,
-          );
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
 
-          if (result) {
-            await productSizeRepo.updateSizeList();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
-    }
-  }
-
-  String? handleSizeNameValidation(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Color name cannot be empty';
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await productSizeRepo.getSizeList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
     }
 
-    String _trimmedValue = value.trim();
-    try {
-      bool _alreadyExists = sizeList.any(
-        (element) =>
-            element?.name
-                ?.toLowerCase()
-                .contains(_trimmedValue.toLowerCase()) ??
-            false,
-      );
-    } catch (e) {}
-    return null;
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
   }
 
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    sizeList(await productSizeRepo.productSizes);
-
+    await _checkIfEdit(isEditMode).then((value) => update());
     super.onInit();
-  }
-
-  @override
-  void onReady() {
-    editValue = isEditMode ? Get.arguments['editValue'] : null;
-    sizeNameController.text = isEditMode ? editValue?.name ?? '' : '';
-
-    super.onReady();
   }
 }
