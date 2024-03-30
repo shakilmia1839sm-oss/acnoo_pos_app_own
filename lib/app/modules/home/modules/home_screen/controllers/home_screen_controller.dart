@@ -1,21 +1,24 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../../services/storage_service/local_storage_service.dart';
 
 class HomeScreenController extends GetxController {
   final apiConfig = AcnooAppApi();
   final userInfoRepo = UserInfoRepoSingleton.instance;
 
-  final GetStorage box = GetStorage();
+  final box = Get.find<AcnooLocalStorageService>();
+  final storageKeys = AcnooLocalStorageKeys();
 
   //Dashboard Menu Items
   void onReorder(int oldIndex, int newIndex) {
     final item = menuItems.removeAt(oldIndex);
     menuItems.insert(newIndex, item);
+
+    handleSavingGridOrder(menuItems);
   }
 
   RxList<Map<String, dynamic>> menuItems = <Map<String, dynamic>>[].obs;
@@ -26,35 +29,38 @@ class HomeScreenController extends GetxController {
     'assets/images/banner_images/banner_image02.png'
   ];
 
-  RxBool showDashboardOverview = false.obs;
-
   @override
   void onInit() async {
-    super.onInit();
     getUserInfo();
-    await box.writeIfNull('quickAccess', jsonEncode(defaultOrder));
-    var _data = await box.read('quickAccess');
-
-    if (_data != null) {
-      var _decodedData = jsonDecode(_data);
-      print(_decodedData.runtimeType);
-      if (_decodedData is List<Map<String, dynamic>>) {
-        menuItems(_decodedData);
-
-        print("object");
-      }
-    } else {}
-
-    menuItems(defaultOrder);
+    await handleRetriveGridOrder().then((_) => update());
 
     //For Subscription Popup
     // WidgetsBinding.instance
     //     .addPostFrameCallback((timeStamp) => Get.dialog(AcnooSubsPopup()));
+    super.onInit();
   }
 
-  //TODO:Fix Saving OrderList
+  void handleSavingGridOrder(List<Map<String, dynamic>> newOrder) {
+    final _encodedData = jsonEncode(newOrder);
+    box.writeData(storageKeys.quickGridOrder, _encodedData);
+  }
 
-  List<Map<String, dynamic>> defaultOrder = [
+  Future<void> handleRetriveGridOrder() async {
+    menuItems.clear();
+    final _data = box.readData<String?>(storageKeys.quickGridOrder);
+    if (_data != null || _data is String) {
+      final _decodedData = jsonDecode(_data) as List;
+      final _newList =
+          _decodedData.map((_) => _ as Map<String, dynamic>).toList();
+      menuItems(_newList);
+      return;
+    }
+
+    menuItems.addAll(_defaultOrder);
+    return;
+  }
+
+  List<Map<String, dynamic>> _defaultOrder = [
     {
       "title": "Sales",
       "color": 0xffEDFAFF,
@@ -167,10 +173,16 @@ class HomeScreenController extends GetxController {
       "navigation": "/topup",
       "image": "assets/images/grid_menu/light_theme/grid_item16.png"
     },*/
+
+    {
+      "title": "Warehouse",
+      "color": 0xffEDFAFF,
+      "navigation": "/warehouse-list",
+      "image": "assets/images/grid_menu/light_theme/grid_item19.png"
+    },
   ];
 
-  void getUserInfo() async {
-    await userInfoRepo.updateUserInfo();
-    update();
-  }
+  void getUserInfo() async => await userInfoRepo.updateUserInfo().then(
+        (_) => update(),
+      );
 }

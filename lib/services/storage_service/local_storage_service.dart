@@ -8,6 +8,7 @@ class AcnooLocalStorageKeys {
   final String savedEmail = 'saved-email';
   final String savedPassword = 'saved-password';
   final String invoiceSettings = 'invoice-settings';
+  final String quickGridOrder = 'quick-grid-order';
 }
 
 class AcnooLocalStorageService extends GetxService {
