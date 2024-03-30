@@ -101,24 +101,38 @@ class ProductListController extends GetxController
 
     String _trimmedQuery = query?.trim().toLowerCase() ?? '';
 
-    var _foundList = productsRepo.productList.where((element) {
-      var _categoryFilter = _filtering
+    final _foundList = productsRepo.productList.where((element) {
+      final _categoryFilter = _filtering
           ? element.productCategoryId == selectedCategoryFilter.value
           : true;
 
-      var _nameFilter =
+      final _nameFilter =
           element.name?.trim().toLowerCase().contains(_trimmedQuery) ?? false;
 
-      var _skuCodeFilter =
+      final _pCategorynameFilter = element.productCategory?.name
+              ?.trim()
+              .toLowerCase()
+              .contains(_trimmedQuery) ??
+          false;
+
+      final _skuCodeFilter =
           element.skuCode?.trim().toLowerCase().contains(_trimmedQuery) ??
               false;
 
-      var _pModelFilter =
+      final _pBrandFilter =
+          element.brand?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
+              false;
+
+      final _pModelFilter =
           element.pModel?.name?.trim().toLowerCase().contains(_trimmedQuery) ??
               false;
 
       return _categoryFilter &&
-          (_nameFilter || _skuCodeFilter || _pModelFilter);
+          (_nameFilter ||
+              _skuCodeFilter ||
+              _pModelFilter ||
+              _pBrandFilter ||
+              _pCategorynameFilter);
     }).toList();
 
     productList.addAll(_foundList);
