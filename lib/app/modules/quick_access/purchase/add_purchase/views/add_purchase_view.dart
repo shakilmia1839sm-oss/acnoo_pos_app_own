@@ -233,8 +233,6 @@ class AddPurchaseView extends StatelessWidget {
                                                               ),
                                                               onChanged: (_) =>
                                                                   field.reset(),
-                                                            ).marginSymmetric(
-                                                              vertical: 2.h,
                                                             ),
                                                           ),
                                                         ],
