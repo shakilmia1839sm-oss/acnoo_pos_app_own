@@ -308,7 +308,7 @@ class AddItemsView extends StatelessWidget {
                                 true,
                             decoration: InputDecoration(
                               labelText: 'Quantity*',
-                              hintText: 'Enter quantity',
+                              hintText: 'EX: 5',
                               suffixIcon: Visibility(
                                 visible: controller.selectedProduct.value
                                         ?.serialNo?.isNotEmpty ??
@@ -377,7 +377,7 @@ class AddItemsView extends StatelessWidget {
                                   true,
                               decoration: InputDecoration(
                                 labelText: 'Free Quantity',
-                                hintText: 'Enter free quantity',
+                                hintText: 'EX: 2',
                                 suffixIcon: Visibility(
                                   visible: controller.selectedProduct.value
                                           ?.serialNo?.isNotEmpty ??
