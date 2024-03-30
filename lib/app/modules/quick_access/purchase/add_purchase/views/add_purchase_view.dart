@@ -49,7 +49,7 @@ class AddPurchaseView extends StatelessWidget {
                     //     controller.update();
                     //   },
                     // ),
-                    RSizedBox(width: 16),
+                    const RSizedBox(width: 16),
                     InkResponse(
                       onTap: () =>
                           controller.scaffoldKey.currentState?.openEndDrawer(),
@@ -82,7 +82,7 @@ class AddPurchaseView extends StatelessWidget {
                       child: Text('Cancel'),
                     ),
                   ),
-                  RSizedBox(width: 20),
+                  const RSizedBox(width: 20),
                   Expanded(
                     child: TextButton(
                       onPressed: () {
@@ -326,7 +326,7 @@ class AddPurchaseView extends StatelessWidget {
                                         )
                                       ],
                                     ),
-                                    RSizedBox(height: 16),
+                                    const RSizedBox(height: 16),
                                   ],
                                 ),
 
@@ -698,7 +698,6 @@ class AddPurchaseView extends StatelessWidget {
                                 Column(
                                   children: [
                                     Container(
-                                      // padding: REdgeInsets.symmetric(
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(4),
                                         border: Border.all(
@@ -731,7 +730,6 @@ class AddPurchaseView extends StatelessWidget {
                                                 Icon(isExpanded
                                                     ? UniconsLine.angle_up
                                                     : UniconsLine.angle_down),
-                                                SizedBox(width: 16.w),
                                                 Text(
                                                   'Item Added',
                                                   style: AcnooTextStyle
@@ -763,6 +761,34 @@ class AddPurchaseView extends StatelessWidget {
                                                 itemBuilder: (context, index) {
                                                   final product = controller
                                                       .selectedProducts[index];
+
+                                                  final _variation = [
+                                                    product
+                                                        .variation
+                                                        ?.firstOrNull
+                                                        ?.color
+                                                        ?.name,
+                                                    product
+                                                        .variation
+                                                        ?.firstOrNull
+                                                        ?.size
+                                                        ?.name,
+                                                    product
+                                                        .variation
+                                                        ?.firstOrNull
+                                                        ?.weight
+                                                        ?.name,
+                                                    product
+                                                        .variation
+                                                        ?.firstOrNull
+                                                        ?.capacity
+                                                        ?.name,
+                                                    product
+                                                        .variation
+                                                        ?.firstOrNull
+                                                        ?.type
+                                                        ?.name,
+                                                  ];
 
                                                   return Padding(
                                                     padding: REdgeInsets.only(
@@ -802,6 +828,7 @@ class AddPurchaseView extends StatelessWidget {
                                                         ),
                                                         warehouseName: product
                                                             .warehouseName,
+                                                        variation: _variation,
                                                         serialNo: index + 1,
                                                         productName:
                                                             product.productName,
@@ -870,7 +897,6 @@ class AddPurchaseView extends StatelessWidget {
                                               ),
                                       ),
                                     ),
-                                    RSizedBox(height: 12),
 
                                     //Subtotal Amount
                                     Row(
@@ -913,7 +939,7 @@ class AddPurchaseView extends StatelessWidget {
                                         // ),
                                       ],
                                     ),
-                                    RSizedBox(height: 12),
+                                    const RSizedBox(height: 12),
 
                                     Visibility(
                                       visible: controller
@@ -979,7 +1005,7 @@ class AddPurchaseView extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    RSizedBox(height: 16),
+                                    const RSizedBox(height: 16),
 
                                     //Add New Item Button
                                     GestureDetector(
@@ -1021,7 +1047,7 @@ class AddPurchaseView extends StatelessWidget {
                                               color: AcnooAppColors.kPrimary,
                                               size: 20.sp,
                                             ),
-                                            RSizedBox(width: 4),
+                                            const RSizedBox(width: 4),
                                             Text(
                                               'Add New',
                                               style: AcnooTextStyle
@@ -1036,7 +1062,7 @@ class AddPurchaseView extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    RSizedBox(height: 24),
+                                    const RSizedBox(height: 24),
                                   ],
                                 ),
 
@@ -1153,7 +1179,7 @@ class AddPurchaseView extends StatelessWidget {
                                                                       controller
                                                                           .vatInPercentController),
                                                             ),
-                                                            RSizedBox(
+                                                            const RSizedBox(
                                                                 width: 10),
 
                                                             //Tax In Cash
@@ -1257,7 +1283,7 @@ class AddPurchaseView extends StatelessWidget {
                                                                     .update();
                                                               },
                                                             ),
-                                                            RSizedBox(
+                                                            const RSizedBox(
                                                                 width: 10),
 
                                                             //Discount In Cash
@@ -1348,7 +1374,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 )
                                               ],
                                             ),
-                                            RSizedBox(height: 16),
+                                            const RSizedBox(height: 16),
                                             Row(
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
@@ -1403,7 +1429,7 @@ class AddPurchaseView extends StatelessWidget {
                                                             },
                                                           )),
                                                     ),
-                                                    RSizedBox(width: 12),
+                                                    const RSizedBox(width: 12),
                                                     Text(
                                                       'Received',
                                                       style: AcnooTextStyle
@@ -1472,7 +1498,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 )
                                               ],
                                             ),
-                                            RSizedBox(height: 16),
+                                            const RSizedBox(height: 16),
                                             Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
@@ -1538,7 +1564,7 @@ class AddPurchaseView extends StatelessWidget {
                                       color: AcnooAppColors.k03,
                                     ),
                                   ),
-                                  RSizedBox(width: 6),
+                                  const RSizedBox(width: 6),
                                   Icon(
                                     IconlyBold.wallet,
                                     size: 20.sp,
@@ -1565,7 +1591,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 ?.name ??
                                             '',
                                       ),
-                                      RSizedBox(width: 6),
+                                      const RSizedBox(width: 6),
                                       Icon(
                                         UniconsLine.angle_down,
                                         size: 16.sp,
@@ -1601,7 +1627,7 @@ class AddPurchaseView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        RSizedBox(height: 12),
+                        const RSizedBox(height: 12),
 
                         //Loan Facilities
                         Visibility(
@@ -2214,7 +2240,7 @@ class AddPurchaseView extends StatelessWidget {
                                       'transaction_header']!['image']!,
                                   child: Row(
                                     children: [
-                                      RSizedBox(width: 10),
+                                      const RSizedBox(width: 10),
                                       Container(
                                         padding: REdgeInsets.all(22),
                                         decoration: BoxDecoration(
