@@ -11,7 +11,7 @@ import 'package:iconly/iconly.dart';
 import '../controllers/category_list_controller.dart';
 
 class CategoryListView extends StatelessWidget {
-  const CategoryListView({Key? key}) : super(key: key);
+  const CategoryListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CategoryListController>(
@@ -21,46 +21,45 @@ class CategoryListView extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(title: Text('Category List')),
           body: AcnooScaffoldContainer(
-            topBar: Padding(
-              padding: REdgeInsets.all(20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      controller: controller.searchController,
-                      decoration: InputDecoration(
-                        prefixIcon: Icon(FeatherIcons.search),
-                        hintText: 'Search here...',
-                      ),
-                      onChanged: (value) => controller.update(),
+            topBar: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Warehouse SearchField
+                Expanded(
+                  child: TextFormField(
+                    controller: controller.searchController,
+                    decoration: InputDecoration(
+                      prefixIcon: Icon(FeatherIcons.search),
+                      hintText: 'Search here...',
                     ),
-                  ),
-                  RSizedBox(width: 16),
-                  InkWell(
-                    onTap: () async => await Get.toNamed(
-                      '/add-category',
-                      arguments: {'isEditMode': false},
-                    )!
-                        .then((value) => controller.update()),
-                    child: Container(
-                      height: 50.h,
-                      width: 50.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(
-                          color: AcnooAppColors.kPrimary,
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.add,
+                    onChanged: (value) => controller.update(),
+                  ).marginOnly(right: 16.w),
+                ),
+
+                // Add Warehouse Button
+                InkWell(
+                  onTap: () async => await Get.toNamed(
+                    '/add-category',
+                    arguments: {'isEditMode': false},
+                  )?.then((value) => controller.update()),
+                  child: Container(
+                    height: 48.w,
+                    width: 48.w,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
                         color: AcnooAppColors.kPrimary,
                       ),
                     ),
-                  )
-                ],
-              ),
-            ),
+                    child: Icon(
+                      Icons.add,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                  ),
+                )
+              ],
+            ).marginAll(20.h),
             child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
                 : controller.categoryRepo.categories.isEmpty

@@ -11,7 +11,7 @@ import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 
 class UnitListView extends StatelessWidget {
-  const UnitListView({Key? key}) : super(key: key);
+  const UnitListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<UnitListController>(
@@ -21,48 +21,45 @@ class UnitListView extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(title: Text('Unit List')),
           body: AcnooScaffoldContainer(
-            topBar: Padding(
-              padding: REdgeInsets.all(24),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      controller: controller.searchController,
-                      decoration: InputDecoration(
-                        prefixIcon: Icon(FeatherIcons.search),
-                        hintText: 'Search here...',
-                      ),
-                      onChanged: (value) => controller.update(),
+            topBar: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Warehouse SearchField
+                Expanded(
+                  child: TextFormField(
+                    controller: controller.searchController,
+                    decoration: InputDecoration(
+                      prefixIcon: Icon(FeatherIcons.search),
+                      hintText: 'Search here...',
                     ),
-                  ),
-                  RSizedBox(width: 16),
-                  InkWell(
-                    onTap: () async => await Get.toNamed(
-                      '/add-unit',
-                      arguments: {'isEditMode': false},
-                    )!
-                        .then(
-                      (value) => controller.update(),
-                    ),
-                    child: Container(
-                      height: 50.h,
-                      width: 50.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(
-                          color: AcnooAppColors.kPrimary,
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.add,
+                    onChanged: (value) => controller.update(),
+                  ).marginOnly(right: 16.w),
+                ),
+
+                // Add Warehouse Button
+                InkWell(
+                  onTap: () async => await Get.toNamed(
+                    '/add-unit',
+                    arguments: {'isEditMode': false},
+                  )?.then((value) => controller.update()),
+                  child: Container(
+                    height: 48.w,
+                    width: 48.w,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
                         color: AcnooAppColors.kPrimary,
                       ),
                     ),
-                  )
-                ],
-              ),
-            ),
+                    child: Icon(
+                      Icons.add,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                  ),
+                )
+              ],
+            ).marginAll(20.h),
             child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
                 : controller.unitsRepo.units.isEmpty
