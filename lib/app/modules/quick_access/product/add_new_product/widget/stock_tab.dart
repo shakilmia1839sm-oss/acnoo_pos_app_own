@@ -30,13 +30,6 @@ class StockTab extends StatelessWidget {
                         ? 'Total Qty'
                         : 'Quantity*',
                     hintText: 'EX: 10',
-                    labelStyle: Theme.of(context)
-                        .inputDecorationTheme
-                        .floatingLabelStyle,
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
-                    floatingLabelStyle: Theme.of(context)
-                        .inputDecorationTheme
-                        .floatingLabelStyle,
 
                     // Add Serial No.
                     suffixIcon: Visibility(
@@ -97,13 +90,6 @@ class StockTab extends StatelessWidget {
                           ? 'Total Free Qty'
                           : 'Free Quantity',
                       hintText: 'EX: 5',
-                      labelStyle: Theme.of(context)
-                          .inputDecorationTheme
-                          .floatingLabelStyle,
-                      floatingLabelBehavior: FloatingLabelBehavior.always,
-                      floatingLabelStyle: Theme.of(context)
-                          .inputDecorationTheme
-                          .floatingLabelStyle,
 
                       // Add Serial No.
                       suffixIcon: Visibility(
@@ -175,13 +161,6 @@ class StockTab extends StatelessWidget {
                       decoration: InputDecoration(
                         labelText: 'Low Stock Qty',
                         hintText: 'EX: 3',
-                        labelStyle: Theme.of(context)
-                            .inputDecorationTheme
-                            .floatingLabelStyle,
-                        floatingLabelBehavior: FloatingLabelBehavior.always,
-                        floatingLabelStyle: Theme.of(context)
-                            .inputDecorationTheme
-                            .floatingLabelStyle,
                       ),
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
