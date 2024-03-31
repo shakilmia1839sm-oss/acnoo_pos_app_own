@@ -320,7 +320,12 @@ class AddNewProductNewView extends StatelessWidget {
                                       decoration: InputDecoration(
                                         labelText: 'Product category*',
                                       ),
-                                      hint: Text('Select Product Category'),
+                                      hint: Text(
+                                        'Select Product Category',
+                                        style: Theme.of(context)
+                                            .inputDecorationTheme
+                                            .hintStyle,
+                                      ),
                                       value: selectedCategory.value,
                                       items: [
                                         // First Item
@@ -741,7 +746,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                 decoration: InputDecoration(
                                                   labelText: 'Brand',
                                                 ),
-                                                hint: Text('Select Brand'),
+                                                hint: Text(
+                                                  'Select Brand',
+                                                  style: Theme.of(context)
+                                                      .inputDecorationTheme
+                                                      .hintStyle,
+                                                ),
                                                 isExpanded: true,
                                                 value: selectedBrand.value,
                                                 items: [
@@ -834,7 +844,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                   labelText: 'Model',
                                                 ),
                                                 isExpanded: true,
-                                                hint: Text('Select Model'),
+                                                hint: Text(
+                                                  'Select Model',
+                                                  style: Theme.of(context)
+                                                      .inputDecorationTheme
+                                                      .hintStyle,
+                                                ),
                                                 value: selectedModel.value,
                                                 items: [
                                                   // First Item
@@ -948,7 +963,12 @@ class AddNewProductNewView extends StatelessWidget {
                                                 decoration: InputDecoration(
                                                   labelText: 'Product Warranty',
                                                 ),
-                                                hint: Text('Select Warranty'),
+                                                hint: Text(
+                                                  'Select Warranty',
+                                                  style: Theme.of(context)
+                                                      .inputDecorationTheme
+                                                      .hintStyle,
+                                                ),
                                                 value: selectedWarranty.value,
                                                 items: [
                                                   // First Item
