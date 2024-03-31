@@ -487,7 +487,7 @@ class AddNewProductNewView extends StatelessWidget {
                                         },
                                       ),
                                       controller.selectedProductType,
-                                    ).marginOnly(bottom: 16),
+                                    ).marginOnly(bottom: 20),
                                   ),
                                 ],
                               ),
@@ -696,7 +696,7 @@ class AddNewProductNewView extends StatelessWidget {
                                               );
                                             },
                                           ),
-                                  ),
+                                  ).marginOnly(bottom: 16),
                                 ),
                                 controller.selectedProductType,
                               ),
@@ -704,7 +704,7 @@ class AddNewProductNewView extends StatelessWidget {
 
                             // Other Product Info
                             SliverPadding(
-                              padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+                              padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
                               sliver: SliverList.list(
                                 children: [
                                   // Brand & Model
