@@ -7,8 +7,13 @@ class StockTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenHP = 12.0;
+    final _screenVP = 20.0;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      padding: EdgeInsets.symmetric(
+        horizontal: _screenHP,
+        vertical: _screenVP,
+      ),
       child: Column(
         children: [
           // Product Main & Free Quantity

@@ -43,6 +43,8 @@ class AddNewProductNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenHP = 12.0;
+    final _screenVP = 16.0;
     return GetBuilder<AddNewProductController>(
       init: AddNewProductController(),
       builder: (controller) {
@@ -110,7 +112,7 @@ class AddNewProductNewView extends StatelessWidget {
             // Action Button
             bottomNavigationBar: Container(
               color: Colors.white,
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: EdgeInsets.fromLTRB(_screenHP, 12, _screenHP, 16),
               child: TextButton(
                 onPressed: () {
                   if (controller.formKey.currentState!.validate()) {
@@ -155,8 +157,12 @@ class AddNewProductNewView extends StatelessWidget {
                                   child: Align(
                                     alignment: Alignment.centerLeft,
                                     child: SingleChildScrollView(
-                                      padding: const EdgeInsets.fromLTRB(
-                                          20, 20, 20, 0),
+                                      padding: EdgeInsets.fromLTRB(
+                                        _screenHP,
+                                        _screenVP,
+                                        _screenHP,
+                                        0,
+                                      ),
                                       reverse: true,
                                       scrollDirection: Axis.horizontal,
                                       child: Row(
@@ -284,7 +290,12 @@ class AddNewProductNewView extends StatelessWidget {
 
                             // Basic Product Info
                             SliverPadding(
-                              padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+                              padding: EdgeInsets.fromLTRB(
+                                _screenHP,
+                                20,
+                                _screenHP,
+                                0,
+                              ),
                               sliver: SliverList.list(
                                 children: [
                                   // Product Name
@@ -710,7 +721,12 @@ class AddNewProductNewView extends StatelessWidget {
 
                             // Other Product Info
                             SliverPadding(
-                              padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                              padding: EdgeInsets.fromLTRB(
+                                _screenHP,
+                                0,
+                                _screenHP,
+                                0,
+                              ),
                               sliver: SliverList.list(
                                 children: [
                                   // Brand & Model
