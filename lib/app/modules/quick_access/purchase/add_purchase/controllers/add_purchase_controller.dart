@@ -254,6 +254,7 @@ class AddPurchaseController extends GetxController {
 
   //-------------Add Purchase Form Field Controlelrs--------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final itemState = GlobalKey<FormFieldState<List<TransactionableProduct>>>();
 
   //------Basic Info------//
   Rx<String?> invoicePrefix = Rx<String?>(null);

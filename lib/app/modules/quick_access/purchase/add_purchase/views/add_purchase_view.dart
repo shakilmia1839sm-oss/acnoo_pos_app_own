@@ -1,6 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,6 +13,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
@@ -26,6 +26,7 @@ import '../widgets/add_purchase_drawer_settings.dart';
 
 class AddPurchaseView extends StatelessWidget {
   const AddPurchaseView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AddPurchaseController>(
@@ -87,6 +88,7 @@ class AddPurchaseView extends StatelessWidget {
                     child: TextButton(
                       onPressed: () {
                         if (controller.formKey.currentState!.validate()) {
+                          if (controller.itemState.currentState!.validate())
                           // if (controller.purchaseRepo.items.isEmpty) {
                           //   showScaffoldToast(
                           //     context: context,
@@ -102,11 +104,6 @@ class AddPurchaseView extends StatelessWidget {
                               loadingWidget: AcnooLoadingWidget(),
                             );
                           }
-                        } else {
-                          showScaffoldToast(
-                            context: context,
-                            message: "Please Enter Purchase Invoice Number",
-                          );
                         }
                         // }
                       },
@@ -697,205 +694,276 @@ class AddPurchaseView extends StatelessWidget {
                                 //Item Added
                                 Column(
                                   children: [
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(4),
-                                        border: Border.all(
-                                          color: AcnooAppColors.kLine,
-                                        ),
-                                      ),
-                                      child: ExpansionWidget(
-                                        initiallyExpanded: true,
-                                        titleBuilder: (animationValue,
-                                                easeInValue,
-                                                isExpanded,
-                                                toggleFunction) =>
-                                            //Tittle Widget
-                                            InkWell(
-                                          onTap: () =>
-                                              toggleFunction(animated: true),
-                                          child: Container(
-                                            padding: REdgeInsets.symmetric(
-                                                horizontal: 12, vertical: 10),
-                                            margin: REdgeInsets.all(6),
-                                            decoration: ShapeDecoration(
-                                              color: Color(0xffEEF3FF),
-                                              shape: RoundedRectangleBorder(
+                                    FormField<List<TransactionableProduct>>(
+                                      key: controller.itemState,
+                                      initialValue: controller.selectedProducts,
+                                      autovalidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Item cannot be empty';
+                                        }
+                                        return null;
+                                      },
+                                      builder: (field) {
+                                        return Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              decoration: BoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(4),
+                                                border: Border.all(
+                                                  color: field.hasError
+                                                      ? AcnooAppColors.k06
+                                                      : AcnooAppColors.kLine,
+                                                ),
                                               ),
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Icon(isExpanded
-                                                    ? UniconsLine.angle_up
-                                                    : UniconsLine.angle_down),
-                                                Text(
-                                                  'Item Added',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 15.sp,
-                                                    fontWeight: FontWeight.w500,
+                                              child: ExpansionWidget(
+                                                initiallyExpanded: true,
+                                                titleBuilder: (animationValue,
+                                                        easeInValue,
+                                                        isExpanded,
+                                                        toggleFunction) =>
+                                                    //Tittle Widget
+                                                    InkWell(
+                                                  onTap: () => toggleFunction(
+                                                      animated: true),
+                                                  child: Container(
+                                                    padding:
+                                                        REdgeInsets.symmetric(
+                                                            horizontal: 12,
+                                                            vertical: 10),
+                                                    margin: REdgeInsets.all(6),
+                                                    decoration: ShapeDecoration(
+                                                      color: Color(0xffEEF3FF),
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(4),
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(isExpanded
+                                                            ? UniconsLine
+                                                                .angle_up
+                                                            : UniconsLine
+                                                                .angle_down),
+                                                        Text(
+                                                          'Item Added',
+                                                          style: AcnooTextStyle
+                                                              .kSubtitleText
+                                                              .copyWith(
+                                                            fontSize: 15.sp,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
                                                 ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        content: controller
-                                                .selectedProducts.isEmpty
-                                            ? Container(
-                                                height: 100.h,
-                                                alignment: Alignment.center,
-                                                child:
-                                                    Text('No item added yet!'),
-                                              )
-                                            : ListView.builder(
-                                                physics:
-                                                    NeverScrollableScrollPhysics(),
-                                                shrinkWrap: true,
-                                                addAutomaticKeepAlives: false,
-                                                itemCount: controller
-                                                    .selectedProducts.length,
-                                                itemBuilder: (context, index) {
-                                                  final product = controller
-                                                      .selectedProducts[index];
-
-                                                  final _variation = [
-                                                    product
-                                                        .variation
-                                                        ?.firstOrNull
-                                                        ?.color
-                                                        ?.name,
-                                                    product
-                                                        .variation
-                                                        ?.firstOrNull
-                                                        ?.size
-                                                        ?.name,
-                                                    product
-                                                        .variation
-                                                        ?.firstOrNull
-                                                        ?.weight
-                                                        ?.name,
-                                                    product
-                                                        .variation
-                                                        ?.firstOrNull
-                                                        ?.capacity
-                                                        ?.name,
-                                                    product
-                                                        .variation
-                                                        ?.firstOrNull
-                                                        ?.type
-                                                        ?.name,
-                                                  ];
-
-                                                  return Padding(
-                                                    padding: REdgeInsets.only(
-                                                      top: index == 0 ? 12 : 0,
-                                                      bottom: index + 1 ==
-                                                              controller
-                                                                  .selectedProducts
-                                                                  .length
-                                                          ? 0
-                                                          : 4,
-                                                    ),
-                                                    child: Slidable(
-                                                      key: ValueKey(
-                                                        product.hashCode,
-                                                      ),
-                                                      child: AddedItemWidget(
-                                                        onTap: () async =>
-                                                            await Get.toNamed(
-                                                          '/add-items',
-                                                          arguments: {
-                                                            "fromPurchase":
-                                                                true,
-                                                            "isEditMode": true,
-                                                            "item": product,
-                                                          },
-                                                        )?.then(
-                                                          (value) {
-                                                            controller
-                                                                .handleUpdatingValues(
-                                                              receivedAmount:
-                                                                  controller
-                                                                      .receivedAmountController
-                                                                      .text,
-                                                            );
-                                                            controller.update();
-                                                          },
-                                                        ),
-                                                        warehouseName: product
-                                                            .warehouseName,
-                                                        variation: _variation,
-                                                        serialNo: index + 1,
-                                                        productName:
-                                                            product.productName,
-                                                        freeQty: product
-                                                            .freeQuantity
-                                                            .toInt(),
-                                                        productUnit:
-                                                            product.unit?.name,
-                                                        salePrice: product
-                                                            .purchasePrice,
-                                                        selectedQty: product
-                                                            .quantity
-                                                            .toInt(),
-                                                        discount:
-                                                            product.discount ??
-                                                                0,
-                                                        discountInPercent: product
-                                                                .discountInPercent ??
-                                                            0,
-                                                        showItemName: true,
-                                                        showItemQty: true,
-                                                        showItemPrice: controller
-                                                                    .drawerSettings[
-                                                                'item_info']![
-                                                            'sale_price']!,
-                                                        showFreeQty: controller
-                                                                    .drawerSettings[
-                                                                'item_info']![
-                                                            'free_quantity']!,
-                                                        showItemDiscount:
-                                                            controller.drawerSettings[
-                                                                    'item_info']![
-                                                                'discount']!,
-                                                        showItemTax: controller
-                                                                .drawerSettings[
-                                                            'item_info']!['tax']!,
-                                                      ),
-                                                      direction:
-                                                          Axis.horizontal,
-                                                      endActionPane: ActionPane(
-                                                        motion: ScrollMotion(),
-                                                        extentRatio: 0.18.w,
-                                                        children: [
-                                                          IconButton(
-                                                            onPressed: () {
-                                                              controller
-                                                                  .purchaseRepo
-                                                                  .items
-                                                                  .remove(
-                                                                      product);
-                                                              controller
-                                                                  .update();
-                                                            },
-                                                            icon: Icon(
-                                                              IconlyBold.delete,
-                                                              color:
-                                                                  AcnooAppColors
-                                                                      .k06,
-                                                            ),
+                                                content:
+                                                    controller.selectedProducts
+                                                            .isEmpty
+                                                        ? Container(
+                                                            height: 100.h,
+                                                            alignment: Alignment
+                                                                .center,
+                                                            child: Text(
+                                                                'No item added yet!'),
                                                           )
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  );
-                                                },
+                                                        : ListView.builder(
+                                                            physics:
+                                                                const NeverScrollableScrollPhysics(),
+                                                            shrinkWrap: true,
+                                                            addAutomaticKeepAlives:
+                                                                false,
+                                                            itemCount: controller
+                                                                .selectedProducts
+                                                                .length,
+                                                            itemBuilder:
+                                                                (context,
+                                                                    index) {
+                                                              final product =
+                                                                  controller
+                                                                          .selectedProducts[
+                                                                      index];
+
+                                                              final _variation =
+                                                                  [
+                                                                product
+                                                                    .variation
+                                                                    ?.firstOrNull
+                                                                    ?.color
+                                                                    ?.name,
+                                                                product
+                                                                    .variation
+                                                                    ?.firstOrNull
+                                                                    ?.size
+                                                                    ?.name,
+                                                                product
+                                                                    .variation
+                                                                    ?.firstOrNull
+                                                                    ?.weight
+                                                                    ?.name,
+                                                                product
+                                                                    .variation
+                                                                    ?.firstOrNull
+                                                                    ?.capacity
+                                                                    ?.name,
+                                                                product
+                                                                    .variation
+                                                                    ?.firstOrNull
+                                                                    ?.type
+                                                                    ?.name,
+                                                              ];
+
+                                                              return Padding(
+                                                                padding:
+                                                                    REdgeInsets
+                                                                        .only(
+                                                                  top:
+                                                                      index == 0
+                                                                          ? 12
+                                                                          : 0,
+                                                                  bottom: index +
+                                                                              1 ==
+                                                                          controller
+                                                                              .selectedProducts
+                                                                              .length
+                                                                      ? 0
+                                                                      : 4,
+                                                                ),
+                                                                child: Slidable(
+                                                                  key: ValueKey(
+                                                                    product
+                                                                        .hashCode,
+                                                                  ),
+                                                                  child:
+                                                                      AddedItemWidget(
+                                                                    onTap: () async =>
+                                                                        await Get
+                                                                            .toNamed(
+                                                                      '/add-items',
+                                                                      arguments: {
+                                                                        "fromPurchase":
+                                                                            true,
+                                                                        "isEditMode":
+                                                                            true,
+                                                                        "item":
+                                                                            product,
+                                                                      },
+                                                                    )?.then(
+                                                                      (value) {
+                                                                        controller
+                                                                            .handleUpdatingValues(
+                                                                          receivedAmount: controller
+                                                                              .receivedAmountController
+                                                                              .text,
+                                                                        );
+                                                                        controller
+                                                                            .update();
+                                                                      },
+                                                                    ),
+                                                                    warehouseName:
+                                                                        product
+                                                                            .warehouseName,
+                                                                    variation:
+                                                                        _variation,
+                                                                    serialNo:
+                                                                        index +
+                                                                            1,
+                                                                    productName:
+                                                                        product
+                                                                            .productName,
+                                                                    freeQty: product
+                                                                        .freeQuantity
+                                                                        .toInt(),
+                                                                    productUnit:
+                                                                        product
+                                                                            .unit
+                                                                            ?.name,
+                                                                    salePrice:
+                                                                        product
+                                                                            .purchasePrice,
+                                                                    selectedQty: product
+                                                                        .quantity
+                                                                        .toInt(),
+                                                                    discount:
+                                                                        product.discount ??
+                                                                            0,
+                                                                    discountInPercent:
+                                                                        product.discountInPercent ??
+                                                                            0,
+                                                                    showItemName:
+                                                                        true,
+                                                                    showItemQty:
+                                                                        true,
+                                                                    showItemPrice:
+                                                                        controller
+                                                                            .drawerSettings['item_info']!['sale_price']!,
+                                                                    showFreeQty:
+                                                                        controller
+                                                                            .drawerSettings['item_info']!['free_quantity']!,
+                                                                    showItemDiscount:
+                                                                        controller
+                                                                            .drawerSettings['item_info']!['discount']!,
+                                                                    showItemTax:
+                                                                        controller
+                                                                            .drawerSettings['item_info']!['tax']!,
+                                                                  ),
+                                                                  direction: Axis
+                                                                      .horizontal,
+                                                                  endActionPane:
+                                                                      ActionPane(
+                                                                    motion:
+                                                                        ScrollMotion(),
+                                                                    extentRatio:
+                                                                        0.18.w,
+                                                                    children: [
+                                                                      IconButton(
+                                                                        onPressed:
+                                                                            () {
+                                                                          controller
+                                                                              .purchaseRepo
+                                                                              .items
+                                                                              .remove(product);
+                                                                          controller
+                                                                              .update();
+                                                                        },
+                                                                        icon:
+                                                                            Icon(
+                                                                          IconlyBold
+                                                                              .delete,
+                                                                          color:
+                                                                              AcnooAppColors.k06,
+                                                                        ),
+                                                                      )
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                          ),
                                               ),
-                                      ),
+                                            ),
+                                            if (field.hasError)
+                                              Text(
+                                                field.errorText!,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                      color: AcnooAppColors.k06,
+                                                    ),
+                                              )
+                                          ],
+                                        );
+                                      },
                                     ),
 
                                     //Subtotal Amount
