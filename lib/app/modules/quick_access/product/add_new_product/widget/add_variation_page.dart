@@ -7,10 +7,11 @@ class __AddVariationPage extends StatefulWidget {
     //------------------Fields Repos------------------//
     required this.controller,
     //------------------Fields Repos------------------//
-
+    this.isEditProduct = false,
     this.variation,
     required this.onSave,
   });
+  final bool isEditProduct;
 
   //------------------Fields Repos------------------//
   final AddNewProductController controller;
@@ -29,28 +30,41 @@ class __AddVariationPage extends StatefulWidget {
 
 class __AddVariationPageState extends State<__AddVariationPage> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
-//------------------Visibility Props------------------//
-  bool hasColor = false;
-  bool hasSize = false;
-  bool hasWeight = false;
-  bool hasCapacity = false;
-  bool hasType = false;
-  bool hasSerialNo = false;
-  bool hasFreeQty = false;
-  bool hasLowQty = false;
+  //------------------Visibility Props------------------//
+  bool _hasColor = false;
+  bool _hasSize = false;
+  bool _hasWeight = false;
+  bool _hasCapacity = false;
+  bool _hasType = false;
+  bool _hasSerialNo = false;
+  bool _hasFreeQty = false;
+  bool _hasLowQty = false;
+  bool _hasWarehouse = false;
+  bool _hasDealerPrice = false;
+  bool _hasWholePrice = false;
+  bool _hasDiscount = false;
 
   void _handleUpdatingVisibility() {
-    hasColor = _controller.drawerSettings['variation']?['color'] ?? false;
-    hasSize = _controller.drawerSettings['variation']?['size'] ?? false;
-    hasWeight = _controller.drawerSettings['variation']?['weight'] ?? false;
-    hasCapacity = _controller.drawerSettings['variation']?['capacity'] ?? false;
-    hasType = _controller.drawerSettings['variation']?['type'] ?? false;
-    hasSerialNo =
+    _hasColor = _controller.drawerSettings['variation']?['color'] ?? false;
+    _hasSize = _controller.drawerSettings['variation']?['size'] ?? false;
+    _hasWeight = _controller.drawerSettings['variation']?['weight'] ?? false;
+    _hasCapacity =
+        _controller.drawerSettings['variation']?['capacity'] ?? false;
+    _hasType = _controller.drawerSettings['variation']?['type'] ?? false;
+    _hasSerialNo =
         _controller.drawerSettings['variation']?['serial_no'] ?? false;
-    hasFreeQty =
+    _hasFreeQty =
         _controller.drawerSettings['item_stock']?['free_quantity'] ?? false;
-    hasLowQty =
+    _hasLowQty =
         _controller.drawerSettings['item_stock']?['low_quantity'] ?? false;
+    _hasWarehouse =
+        _controller.drawerSettings['item_info']?['warehouse'] ?? false;
+    _hasDealerPrice =
+        _controller.drawerSettings['price']?['dealer_price'] ?? false;
+    _hasWholePrice =
+        _controller.drawerSettings['price']?['wholesale_price'] ?? false;
+    _hasDiscount =
+        _controller.drawerSettings['price']?['product_discount'] ?? false;
   }
   //------------------Visibility Props------------------//
 
@@ -193,10 +207,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                 // Settings Drawer Button
                 IconButton(
                   onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
-                  icon: Icon(
-                    IconlyLight.setting,
-                    size: 24,
-                  ),
+                  icon: Icon(IconlyLight.setting, size: 24),
                 )
               ],
             ),
@@ -204,8 +215,8 @@ class __AddVariationPageState extends State<__AddVariationPage> {
             endDrawer: SafeArea(
               child: _buildDrawer(
                 context,
-                onChanged: (key, value) => setState(() {
-                  _controller.drawerSettings["variation"]?[key] = value;
+                onChanged: (entry, value) => setState(() {
+                  _controller.drawerSettings[entry.key]?[entry.value] = value;
                   _controller.update();
                   _handleUpdatingVisibility();
                 }),
@@ -300,7 +311,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                         crossAxisAlignment: WrapCrossAlignment.start,
                         children: [
                           // Color Dropdown
-                          hasColor
+                          _hasColor
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -363,10 +374,10 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     ),
                                   ),
                                 ).marginOnly(
-                                  right: hasSize ||
-                                          hasWeight ||
-                                          hasCapacity ||
-                                          hasType
+                                  right: _hasSize ||
+                                          _hasWeight ||
+                                          _hasCapacity ||
+                                          _hasType
                                       ? _size.width * 0.024
                                       : 0,
                                   bottom: _size.height * 0.020,
@@ -374,7 +385,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Size Dropodown
-                          hasSize
+                          _hasSize
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -436,7 +447,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     ),
                                   ),
                                 ).marginOnly(
-                                  right: hasWeight || hasCapacity || hasType
+                                  right: _hasWeight || _hasCapacity || _hasType
                                       ? _size.width * 0.024
                                       : 0,
                                   bottom: _size.height * 0.020,
@@ -444,7 +455,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Weight Dropdown
-                          hasWeight
+                          _hasWeight
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -514,7 +525,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Capacity Dropdown
-                          hasCapacity
+                          _hasCapacity
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -584,7 +595,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Types Dropdown
-                          hasType
+                          _hasType
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -662,7 +673,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               decoration: InputDecoration(
                                 labelText: 'Qty',
                                 hintText: 'EX: 5',
-                                suffixIcon: !hasSerialNo
+                                suffixIcon: !_hasSerialNo
                                     ? null
                                     : IconButton(
                                         onPressed: () {
@@ -675,6 +686,10 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                         },
                                         icon: Icon(FeatherIcons.list),
                                       ),
+                                suffixIconConstraints: BoxConstraints.tightFor(
+                                  height: 56 / 1.5,
+                                  width: 24 * 2,
+                                ),
                               ),
                               onTap: () {
                                 AcnooUtils.clearIfZero(_qtyController);
@@ -701,7 +716,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                           ),
 
                           // Free Quantity
-                          hasFreeQty
+                          _hasFreeQty
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -712,7 +727,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration: InputDecoration(
                                       labelText: 'Free Qty',
                                       hintText: 'Ex: 10',
-                                      suffixIcon: !hasSerialNo
+                                      suffixIcon: !_hasSerialNo
                                           ? null
                                           : IconButton(
                                               onPressed: () {
@@ -734,6 +749,11 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                                 vertical: -4,
                                               ),
                                             ),
+                                      suffixIconConstraints:
+                                          BoxConstraints.tightFor(
+                                        height: 56 / 1.5,
+                                        width: 24 * 2,
+                                      ),
                                     ),
                                     onTap: () {
                                       AcnooUtils.clearIfZero(
@@ -760,7 +780,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Low Stock Quantity
-                          hasLowQty
+                          _hasLowQty
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -786,7 +806,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
 
                           // Warehouse
                           Visibility(
-                            visible: !_isEditMode,
+                            visible: _hasWarehouse && !widget.isEditProduct,
                             child: DropdownButtonFormField2<
                                 warehouseModel.Warehouse?>(
                               decoration:
@@ -902,67 +922,68 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                 ),
                               )
                             ],
-                          ).marginOnly(bottom: 16.fHeight(_size)),
+                          ).marginOnly(bottom: 20.fHeight(_size)),
 
                           // Dealer & Wholesale Price
-                          Row(
-                            children: [
-                              // Wholesale price
-                              Visibility(
-                                visible: _controller.drawerSettings['price']
-                                        ?['wholesale_price'] ??
-                                    false,
-                                child: Expanded(
-                                  child: TextFormField(
-                                    controller: _wholeSalePriceController,
-                                    keyboardType: TextInputType.number,
-                                    decoration: InputDecoration(
-                                      labelText: 'Wholesale Price',
-                                      hintText: 'EX: 130',
+                          Visibility(
+                            visible: _hasDealerPrice || _hasWholePrice,
+                            child: Row(
+                              children: [
+                                // Wholesale price
+                                Visibility(
+                                  visible: _hasWholePrice,
+                                  child: Expanded(
+                                    child: TextFormField(
+                                      controller: _wholeSalePriceController,
+                                      keyboardType: TextInputType.number,
+                                      decoration: InputDecoration(
+                                        labelText: 'Wholesale Price',
+                                        hintText: 'EX: 130',
+                                      ),
+                                      inputFormatters: [
+                                        AcnooInputNumberFormatter
+                                            .commaSeparator,
+                                      ],
+                                      onTap: () => AcnooUtils.clearIfZero(
+                                          _wholeSalePriceController),
+                                    ).marginOnly(
+                                      right:
+                                          (_controller.drawerSettings['price']
+                                                      ?['dealer_price'] ??
+                                                  false)
+                                              ? 12.fWidth(_size)
+                                              : 0,
                                     ),
-                                    inputFormatters: [
-                                      AcnooInputNumberFormatter.commaSeparator,
-                                    ],
-                                    onTap: () => AcnooUtils.clearIfZero(
-                                        _wholeSalePriceController),
-                                  ).marginOnly(
-                                    right: (_controller.drawerSettings['price']
-                                                ?['dealer_price'] ??
-                                            false)
-                                        ? 12.fWidth(_size)
-                                        : 0,
                                   ),
                                 ),
-                              ),
 
-                              // Dealer Price
-                              Visibility(
-                                visible: _controller.drawerSettings['price']
-                                        ?['dealer_price'] ??
-                                    false,
-                                child: Expanded(
-                                  child: TextFormField(
-                                    controller: _dealerPriceController,
-                                    keyboardType: TextInputType.number,
-                                    decoration: InputDecoration(
-                                      labelText: 'Dealer Price',
-                                      hintText: 'EX: 140',
+                                // Dealer Price
+                                Visibility(
+                                  visible: _hasDealerPrice,
+                                  child: Expanded(
+                                    child: TextFormField(
+                                      controller: _dealerPriceController,
+                                      keyboardType: TextInputType.number,
+                                      decoration: InputDecoration(
+                                        labelText: 'Dealer Price',
+                                        hintText: 'EX: 140',
+                                      ),
+                                      inputFormatters: [
+                                        AcnooInputNumberFormatter
+                                            .commaSeparator,
+                                      ],
+                                      onTap: () => AcnooUtils.clearIfZero(
+                                          _dealerPriceController),
                                     ),
-                                    inputFormatters: [
-                                      AcnooInputNumberFormatter.commaSeparator,
-                                    ],
-                                    onTap: () => AcnooUtils.clearIfZero(
-                                        _dealerPriceController),
                                   ),
-                                ),
-                              )
-                            ],
-                          ).marginOnly(bottom: 16.fHeight(_size)),
+                                )
+                              ],
+                            ).marginOnly(bottom: 20.fHeight(_size)),
+                          ),
 
                           // Discount Dropdown
                           Visibility(
-                            visible: _controller
-                                .drawerSettings["price"]!["product_discount"]!,
+                            visible: _hasDiscount,
                             child: TextFormField(
                               controller: _discountController,
                               keyboardType: TextInputType.number,
@@ -1032,7 +1053,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
 
   Widget _buildDrawer(
     BuildContext context, {
-    required void Function(String key, bool value) onChanged,
+    required void Function(MapEntry data, bool value) onChanged,
   }) {
     return Drawer(
       shape: RoundedRectangleBorder(
@@ -1076,33 +1097,132 @@ class __AddVariationPageState extends State<__AddVariationPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    color: Color(0xffDFE7FF),
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Text(
-                      'Product Items Variation',
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontWeight: FontWeight.w500,
+                  // Variation Fields
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        color: Color(0xffDFE7FF),
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          'Product Items Variation',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 4),
+                      if (_controller.drawerSettings["variation"] != null)
+                        ..._controller.drawerSettings["variation"]!.entries.map(
+                          (entry) => entry.key.toLowerCase().contains('menu')
+                              ? SizedBox.shrink()
+                              : BuildToggleRow(
+                                  title: _controller.businessSettings.titleDict
+                                          .getSettingsTitle(
+                                        ABSettingsType.PRODUCT.titlePrefix +
+                                            entry.key,
+                                      ) ??
+                                      '',
+                                  value: entry.value,
+                                  onChanged: (value) => onChanged.call(
+                                    MapEntry('variation', entry.key),
+                                    value,
+                                  ),
+                                ),
+                        ),
+
+                      // Variation Stock
+                      if (_controller.drawerSettings["item_stock"] != null)
+                        ..._controller.drawerSettings["item_stock"]!.entries
+                            .map(
+                          (entry) {
+                            final _requiredList = [
+                              'free_quantity',
+                              'low_quantity',
+                            ];
+
+                            if (_requiredList.contains(entry.key)) {
+                              return BuildToggleRow(
+                                title: _controller.businessSettings.titleDict
+                                        .getSettingsTitle(
+                                      ABSettingsType.PRODUCT.titlePrefix +
+                                          entry.key,
+                                    ) ??
+                                    '',
+                                value: entry.value,
+                                onChanged: (value) => onChanged.call(
+                                  MapEntry("item_stock", entry.key),
+                                  value,
+                                ),
+                              );
+                            }
+                            return SizedBox.shrink();
+                          },
+                        ),
+
+                      // Item Info
+                      if (_controller.drawerSettings["item_info"] != null)
+                        ..._controller.drawerSettings["item_info"]!.entries.map(
+                          (entry) {
+                            final _requiredList = ['warehouse'];
+
+                            if (_requiredList.contains(entry.key)) {
+                              return BuildToggleRow(
+                                title: _controller.businessSettings.titleDict
+                                        .getSettingsTitle(
+                                      ABSettingsType.PRODUCT.titlePrefix +
+                                          entry.key,
+                                    ) ??
+                                    '',
+                                value: entry.value,
+                                onChanged: (value) => onChanged.call(
+                                  MapEntry("item_info", entry.key),
+                                  value,
+                                ),
+                              );
+                            }
+                            return SizedBox.shrink();
+                          },
+                        ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  if (_controller.drawerSettings["variation"] != null)
-                    ..._controller.drawerSettings["variation"]!.entries.map(
-                      (entry) => entry.key.toLowerCase().contains('menu')
-                          ? SizedBox.shrink()
-                          : BuildToggleRow(
-                              title: _controller.businessSettings.titleDict
-                                      .getSettingsTitle(
-                                    ABSettingsType.PRODUCT.titlePrefix +
-                                        entry.key,
-                                  ) ??
-                                  '',
-                              value: entry.value,
-                              onChanged: (value) =>
-                                  onChanged.call(entry.key, value),
+                  const RSizedBox(height: 20),
+
+                  // Variation Pricing
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        color: Color(0xffDFE7FF),
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          'Pricing',
+                          style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      if (_controller.drawerSettings["price"] != null)
+                        ..._controller.drawerSettings["price"]!.entries.map(
+                          (entry) => BuildToggleRow(
+                            title: _controller.businessSettings.titleDict
+                                    .getSettingsTitle(
+                                  ABSettingsType.PRODUCT.titlePrefix +
+                                      entry.key,
+                                ) ??
+                                '',
+                            value: entry.value,
+                            onChanged: (value) => onChanged.call(
+                              MapEntry("price", entry.key),
+                              value,
                             ),
-                    )
+                          ),
+                        ),
+                    ],
+                  ),
                 ],
               ),
             ),

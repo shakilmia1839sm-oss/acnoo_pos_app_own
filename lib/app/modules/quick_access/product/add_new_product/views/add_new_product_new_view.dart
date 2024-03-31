@@ -559,7 +559,7 @@ class AddNewProductNewView extends StatelessWidget {
                                               ),
                                               IconButton(
                                                 onPressed: () async =>
-                                                    await _handleVariationModal(
+                                                    await _handleVariationPage(
                                                   context,
                                                   controller,
                                                 ),
@@ -659,7 +659,7 @@ class AddNewProductNewView extends StatelessWidget {
                                                       SlidableAction(
                                                         onPressed:
                                                             (context) async {
-                                                          await _handleVariationModal(
+                                                          await _handleVariationPage(
                                                             context,
                                                             controller,
                                                             variation:
@@ -1093,7 +1093,7 @@ class AddNewProductNewView extends StatelessWidget {
     );
   }
 
-  Future<void> _handleVariationModal(
+  Future<void> _handleVariationPage(
     BuildContext context,
     AddNewProductController controller, {
     productModel.CustomVariation? variation,
@@ -1105,6 +1105,7 @@ class AddNewProductNewView extends StatelessWidget {
           previousList: controller.variationList,
           controller: controller,
           variation: variation,
+          isEditProduct: controller.isEditMode,
           onSave: (newVariation) {
             if (variation == null) {
               controller.variationList.add(newVariation);
