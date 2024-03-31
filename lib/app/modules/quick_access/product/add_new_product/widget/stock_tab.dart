@@ -11,166 +11,257 @@ class StockTab extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: Column(
         children: [
-          // Product Quantity Field
-          TextFormField(
-            controller: controller.productQtyController,
-            keyboardType: TextInputType.number,
-            enabled: controller.selectedProductType.value ==
-                productModel.ProductType.Standard,
-            readOnly: controller.serialNumbers.isNotEmpty ||
-                (controller.isEditMode && controller.isInhouse),
-            decoration: InputDecoration(
-              labelText: controller.selectedProductType.value ==
-                      productModel.ProductType.Variation
-                  ? 'Total Qty'
-                  : 'Quantity*',
-              hintText: 'Enter Quantity',
+          // Product Main & Free Quantity
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Product Quantity Field
+              Expanded(
+                child: TextFormField(
+                  controller: controller.productQtyController,
+                  keyboardType: TextInputType.number,
+                  enabled: controller.selectedProductType.value ==
+                      productModel.ProductType.Standard,
+                  readOnly: controller.serialNumbers.isNotEmpty ||
+                      (controller.isEditMode && controller.isInhouse),
+                  decoration: InputDecoration(
+                    labelText: controller.selectedProductType.value ==
+                            productModel.ProductType.Variation
+                        ? 'Total Qty'
+                        : 'Quantity*',
+                    hintText: 'EX: 10',
+                    labelStyle: Theme.of(context)
+                        .inputDecorationTheme
+                        .floatingLabelStyle,
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                    floatingLabelStyle: Theme.of(context)
+                        .inputDecorationTheme
+                        .floatingLabelStyle,
 
-              // Add Serial No.
-              suffixIcon: Visibility(
-                visible: controller.selectedProductType.value ==
-                        productModel.ProductType.Standard &&
-                    controller.drawerSettings["item_stock"]!["serial_no"]!,
-                child: IconButton(
-                  onPressed: () {
+                    // Add Serial No.
+                    suffixIcon: Visibility(
+                      visible: controller.selectedProductType.value ==
+                              productModel.ProductType.Standard &&
+                          controller
+                              .drawerSettings["item_stock"]!["serial_no"]!,
+                      child: IconButton(
+                        onPressed: () {
+                          if (controller.isEditMode && !controller.isInhouse) {
+                            return _showInhouseError(context);
+                          }
+
+                          _getSerialPopup(context, controller: controller);
+                          return;
+                        },
+                        icon: Icon(FeatherIcons.list),
+                      ),
+                    ),
+                  ),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    AcnooInputNumberFormatter.commaSeparator,
+                  ],
+                  onTap: () {
+                    AcnooUtils.clearIfZero(controller.productQtyController);
                     if (controller.isEditMode && !controller.isInhouse) {
                       return _showInhouseError(context);
                     }
-
-                    _getSerialPopup(context, controller: controller);
-                    return;
+                    if (controller.serialNumbers.isNotEmpty) {
+                      _getSerialPopup(context, controller: controller);
+                    }
                   },
-                  icon: Icon(FeatherIcons.list),
-                ),
+                ).marginOnly(
+                    right: (controller.drawerSettings["item_stock"]
+                                ?["free_quantity"] ??
+                            false)
+                        ? 12
+                        : 0),
               ),
-            ),
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              AcnooInputNumberFormatter.commaSeparator,
-            ],
-            onTap: () {
-              AcnooUtils.clearIfZero(controller.productQtyController);
-              if (controller.isEditMode && !controller.isInhouse) {
-                return _showInhouseError(context);
-              }
-              if (controller.serialNumbers.isNotEmpty) {
-                _getSerialPopup(context, controller: controller);
-              }
-            },
-          ).marginOnly(bottom: 20),
 
-          // Product Free Quantity
-          Visibility(
-            visible: controller.drawerSettings["item_stock"]
-                    ?["free_quantity"] ??
-                false,
-            child: TextFormField(
-              controller: controller.freeQtyController,
-              keyboardType: TextInputType.number,
-              enabled: controller.selectedProductType.value ==
-                  productModel.ProductType.Standard,
-              readOnly: controller.serialNumbers.isNotEmpty ||
-                  (controller.isEditMode && controller.isInhouse),
-              decoration: InputDecoration(
-                labelText: controller.selectedProductType.value ==
-                        productModel.ProductType.Variation
-                    ? 'Total Free Qty'
-                    : 'Free Quantity',
-                hintText: 'Enter Free Quantity',
-                // Add Serial No.
-                suffixIcon: Visibility(
-                  visible: controller.selectedProductType.value ==
-                          productModel.ProductType.Standard &&
-                      (controller.drawerSettings["item_stock"]?["serial_no"] ??
-                          false),
-                  child: IconButton(
-                    onPressed: () {
+              // Product Free Quantity
+              Visibility(
+                visible: controller.drawerSettings["item_stock"]
+                        ?["free_quantity"] ??
+                    false,
+                child: Expanded(
+                  child: TextFormField(
+                    controller: controller.freeQtyController,
+                    keyboardType: TextInputType.number,
+                    enabled: controller.selectedProductType.value ==
+                        productModel.ProductType.Standard,
+                    readOnly: controller.serialNumbers.isNotEmpty ||
+                        (controller.isEditMode && controller.isInhouse),
+                    decoration: InputDecoration(
+                      labelText: controller.selectedProductType.value ==
+                              productModel.ProductType.Variation
+                          ? 'Total Free Qty'
+                          : 'Free Quantity',
+                      hintText: 'EX: 5',
+                      labelStyle: Theme.of(context)
+                          .inputDecorationTheme
+                          .floatingLabelStyle,
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      floatingLabelStyle: Theme.of(context)
+                          .inputDecorationTheme
+                          .floatingLabelStyle,
+
+                      // Add Serial No.
+                      suffixIcon: Visibility(
+                        visible: controller.selectedProductType.value ==
+                                productModel.ProductType.Standard &&
+                            (controller.drawerSettings["item_stock"]
+                                    ?["serial_no"] ??
+                                false),
+                        child: IconButton(
+                          onPressed: () {
+                            if (controller.isEditMode &&
+                                !controller.isInhouse) {
+                              return _showInhouseError(context);
+                            }
+
+                            _getSerialPopup(
+                              context,
+                              controller: controller,
+                              isFree: true,
+                            );
+                            return;
+                          },
+                          icon: Icon(FeatherIcons.list),
+                        ),
+                      ),
+                    ),
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      AcnooInputNumberFormatter.commaSeparator,
+                    ],
+                    onTap: () {
+                      AcnooUtils.clearIfZero(controller.freeQtyController);
+
                       if (controller.isEditMode && !controller.isInhouse) {
                         return _showInhouseError(context);
                       }
-
-                      _getSerialPopup(
-                        context,
-                        controller: controller,
-                        isFree: true,
-                      );
-                      return;
+                      if (controller.serialNumbers.isNotEmpty) {
+                        _getSerialPopup(
+                          context,
+                          controller: controller,
+                          isFree: true,
+                        );
+                      }
                     },
-                    icon: Icon(FeatherIcons.list),
                   ),
                 ),
               ),
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                AcnooInputNumberFormatter.commaSeparator,
-              ],
-              onTap: () {
-                AcnooUtils.clearIfZero(controller.freeQtyController);
+            ],
+          ).marginOnly(bottom: 20),
 
-                if (controller.isEditMode && !controller.isInhouse) {
-                  return _showInhouseError(context);
-                }
-                if (controller.serialNumbers.isNotEmpty) {
-                  _getSerialPopup(
-                    context,
-                    controller: controller,
-                    isFree: true,
-                  );
-                }
-              },
-            ).marginOnly(bottom: 20),
-          ),
-
-          // Product Unit
+          // Low Stock & Product Unit
           Visibility(
-            visible: controller.drawerSettings["item_stock"]!["unit"]!,
-            child: ObxValue(
-              (selectedUnit) => DropdownButtonFormField2(
-                buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                iconStyleData: AcnooDropdownStyle.iconStyle,
-                dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                style: AcnooDropdownStyle.textStyle,
-                menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                decoration: InputDecoration(
-                  labelText: 'Product Units',
-                ),
-                hint: Text('Select Unit'),
-                isExpanded: true,
-                value: selectedUnit.value,
-                items: [
-                  // First Item
-                  AcnooDropdownStyle.firstItem(
-                    title: 'Select Unit',
-                    actionTitle: '+Add New',
-                    onTap: () async {
-                      controller.selectedUnit.value = null;
-
-                      await Get.offNamed(
-                        '/unit-list',
-                        //Sending blank object to trigger !=null condition on UnitListView
-                        arguments: {},
-                      )?.then(
-                        (value) {
-                          value != null ? selectedUnit(value) : null;
-                          controller.update();
-                        },
-                      );
-                    },
+            visible:
+                controller.drawerSettings["item_stock"]!["low_quantity"]! ||
+                    controller.drawerSettings["item_stock"]!["unit"]!,
+            child: Row(
+              children: [
+                // Low Stock Quantity
+                Visibility(
+                  visible: controller
+                          .drawerSettings["item_stock"]!["low_quantity"]! &&
+                      controller.drawerSettings["item_info"]!["warehouse"]! &&
+                      controller.selectedProductType.value ==
+                          productModel.ProductType.Standard,
+                  child: Expanded(
+                    child: TextFormField(
+                      controller: controller.lowStockController,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: 'Low Stock Qty',
+                        hintText: 'EX: 3',
+                        labelStyle: Theme.of(context)
+                            .inputDecorationTheme
+                            .floatingLabelStyle,
+                        floatingLabelBehavior: FloatingLabelBehavior.always,
+                        floatingLabelStyle: Theme.of(context)
+                            .inputDecorationTheme
+                            .floatingLabelStyle,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        AcnooInputNumberFormatter.commaSeparator,
+                      ],
+                      onTap: () =>
+                          AcnooUtils.clearIfZero(controller.lowStockController),
+                    ).marginOnly(
+                        right: (controller.drawerSettings["item_stock"]
+                                    ?["unit"] ??
+                                false)
+                            ? 12
+                            : 0),
                   ),
+                ),
 
-                  // Unit List
-                  ...List.generate(controller.unitRepo.units.length, (index) {
-                    final unit = controller.unitRepo.units[index];
-                    return DropdownMenuItem(
-                      child: Text(unit.name ?? 'N/A'),
-                      value: unit.id,
-                    );
-                  })
-                ],
-                onChanged: (value) => controller.selectedUnit(value),
-              ).marginOnly(bottom: 20),
-              controller.selectedUnit,
-            ),
+                // Product Unit
+                Visibility(
+                  visible: controller.drawerSettings["item_stock"]!["unit"]!,
+                  child: Expanded(
+                    child: ObxValue(
+                      (selectedUnit) => DropdownButtonFormField2(
+                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                        iconStyleData: AcnooDropdownStyle.iconStyle,
+                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                        style: AcnooDropdownStyle.textStyle,
+                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                        decoration: InputDecoration(
+                          labelText: 'Product Units',
+                        ),
+                        hint: Text(
+                          'Select Unit',
+                          style:
+                              Theme.of(context).inputDecorationTheme.hintStyle,
+                        ),
+                        isExpanded: true,
+                        value: selectedUnit.value,
+                        items: [
+                          // First Item
+                          AcnooDropdownStyle.firstItem(
+                            title: (controller.drawerSettings["item_stock"]
+                                        ?["low_quantity"] ??
+                                    false)
+                                ? '#'
+                                : 'Select Unit',
+                            actionTitle: '+Add New',
+                            onTap: () async {
+                              controller.selectedUnit.value = null;
+
+                              await Get.offNamed(
+                                '/unit-list',
+                                //Sending blank object to trigger !=null condition on UnitListView
+                                arguments: {},
+                              )?.then(
+                                (value) {
+                                  value != null ? selectedUnit(value) : null;
+                                  controller.update();
+                                },
+                              );
+                            },
+                          ),
+
+                          // Unit List
+                          ...List.generate(controller.unitRepo.units.length,
+                              (index) {
+                            final unit = controller.unitRepo.units[index];
+                            return DropdownMenuItem(
+                              child: Text(unit.name ?? 'N/A'),
+                              value: unit.id,
+                            );
+                          })
+                        ],
+                        onChanged: (value) => controller.selectedUnit(value),
+                      ),
+                      controller.selectedUnit,
+                    ),
+                  ),
+                )
+              ],
+            ).marginOnly(bottom: 20),
           ),
 
           // Warehouse Dropdown
@@ -190,7 +281,10 @@ class StockTab extends StatelessWidget {
                 decoration: InputDecoration(
                   labelText: 'Warehouse',
                 ),
-                hint: Text('Select Warehouse'),
+                hint: Text(
+                  'Select Warehouse',
+                  style: Theme.of(context).inputDecorationTheme.hintStyle,
+                ),
                 isExpanded: true,
                 value: selectedWarehourse.value,
                 items: [
@@ -232,39 +326,46 @@ class StockTab extends StatelessWidget {
             ),
           ),
 
-          // Low Stock QTY & Expiry Date
+          // Manufacturing Date & Expiry Date
           Visibility(
-            visible:
-                controller.drawerSettings["item_stock"]!["low_quantity"]! ||
-                    controller.drawerSettings["item_stock"]!["expire_date"]!,
+            visible: controller
+                    .drawerSettings["item_stock"]!["manufacturer_date"]! ||
+                controller.drawerSettings["item_stock"]!["expire_date"]!,
             child: Row(
               children: [
-                // Low Stock Quantity
+                // Manufacturing Date
                 Visibility(
                   visible: controller
-                          .drawerSettings["item_stock"]!["low_quantity"]! &&
-                      controller.drawerSettings["item_info"]!["warehouse"]! &&
-                      controller.selectedProductType.value ==
-                          productModel.ProductType.Standard,
+                      .drawerSettings["item_stock"]!["manufacturer_date"]!,
                   child: Expanded(
                     child: TextFormField(
-                      controller: controller.lowStockController,
-                      keyboardType: TextInputType.number,
+                      readOnly: true,
+                      controller: controller.manufacturingDateController,
                       decoration: InputDecoration(
-                        labelText: 'Low Stock Qty',
-                        hintText: 'Enter Qty',
+                        labelText: 'Manufacturing Date',
+                        hintText: 'Select Date',
+                        suffixIcon: Icon(IconlyLight.calendar),
+                        suffixIconConstraints: BoxConstraints.tightFor(
+                          height: 56 / 2,
+                          width: 24 * 1.5,
+                        ),
                       ),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        AcnooInputNumberFormatter.commaSeparator,
-                      ],
-                      onTap: () =>
-                          AcnooUtils.clearIfZero(controller.lowStockController),
+                      onTap: () async => await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now().subtract(Duration(days: 365)),
+                        lastDate: DateTime(2030),
+                      ).then(
+                        (value) => value != null
+                            ? controller.manufacturingDateController.text =
+                                DateFormat('dd/MM/yyyy').format(value)
+                            : null,
+                      ),
                     ).marginOnly(
-                        right: (controller.drawerSettings["item_stock"]
-                                    ?["expire_date"] ??
+                        right: (controller.drawerSettings["item_stock"]![
+                                    "expire_date"] ??
                                 false)
-                            ? 16
+                            ? 12
                             : 0),
                   ),
                 ),
@@ -280,7 +381,11 @@ class StockTab extends StatelessWidget {
                       decoration: InputDecoration(
                         labelText: 'Expire Date',
                         hintText: 'Select Date',
-                        // suffixIcon: Icon(IconlyLight.calendar),
+                        suffixIcon: Icon(IconlyLight.calendar),
+                        suffixIconConstraints: BoxConstraints.tightFor(
+                          height: 56 / 2,
+                          width: 24 * 1.5,
+                        ),
                       ),
                       onTap: () async => await showDatePicker(
                         context: context,
@@ -300,63 +405,16 @@ class StockTab extends StatelessWidget {
             ).marginOnly(bottom: 20),
           ),
 
-          // Manufacturer & Manufacturing Date
+          // Manufacturer
           Visibility(
-            visible: controller
-                    .drawerSettings["item_stock"]!["manufacturer"]! ||
-                controller.drawerSettings["item_stock"]!["manufacturer_date"]!,
-            child: Row(
-              children: [
-                // Manufacture Field
-                Visibility(
-                  visible:
-                      controller.drawerSettings["item_stock"]!["manufacturer"]!,
-                  child: Expanded(
-                    child: TextFormField(
-                      controller: controller.manufactureController,
-                      keyboardType: TextInputType.name,
-                      decoration: InputDecoration(
-                        labelText: 'Manufacturer',
-                        hintText: 'Enter manufacture',
-                      ),
-                    ).marginOnly(
-                      right: (controller.drawerSettings["item_stock"]
-                                  ?["manufacturer_date"] ??
-                              false)
-                          ? 16
-                          : 0,
-                    ),
-                  ),
-                ),
-
-                // Manufacturing Date
-                Visibility(
-                  visible: controller
-                      .drawerSettings["item_stock"]!["manufacturer_date"]!,
-                  child: Expanded(
-                    child: TextFormField(
-                      readOnly: true,
-                      controller: controller.manufacturingDateController,
-                      decoration: InputDecoration(
-                        labelText: 'Manufacturing Date',
-                        hintText: 'Select Date',
-                        // suffixIcon: Icon(IconlyLight.calendar),
-                      ),
-                      onTap: () async => await showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime.now().subtract(Duration(days: 365)),
-                        lastDate: DateTime(2030),
-                      ).then(
-                        (value) => value != null
-                            ? controller.manufacturingDateController.text =
-                                DateFormat('dd/MM/yyyy').format(value)
-                            : null,
-                      ),
-                    ),
-                  ),
-                )
-              ],
+            visible: controller.drawerSettings["item_stock"]!["manufacturer"]!,
+            child: TextFormField(
+              controller: controller.manufactureController,
+              keyboardType: TextInputType.name,
+              decoration: InputDecoration(
+                labelText: 'Manufacturer',
+                hintText: 'Enter manufacture',
+              ),
             ).marginOnly(bottom: 20),
           ),
 
