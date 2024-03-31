@@ -268,7 +268,7 @@ class _ProductRepository {
             "variation[$i][discount_type]",
             "${_vari?.discountType ?? ''}",
           ),
-          MapEntry("variation[$i][discount]", "${_vari?.discount ?? ''}"),
+          MapEntry("variation[$i][discount]", "${_vari?.discount ?? '0'}"),
         ]);
       }
 
