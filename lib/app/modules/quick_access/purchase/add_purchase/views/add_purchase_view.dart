@@ -87,25 +87,37 @@ class AddPurchaseView extends StatelessWidget {
                   Expanded(
                     child: TextButton(
                       onPressed: () {
-                        if (controller.formKey.currentState!.validate()) {
-                          if (controller.itemState.currentState!.validate())
-                          // if (controller.purchaseRepo.items.isEmpty) {
-                          //   showScaffoldToast(
-                          //     context: context,
-                          //     message: "Please add an item",
-                          //   );
-                          // } else {
-                          if (controller.isEditMode) {
-                            controller.handleEditPurchase(
-                              loadingWidget: AcnooLoadingWidget(),
-                            );
-                          } else {
-                            controller.handleAddPurchase(
-                              loadingWidget: AcnooLoadingWidget(),
-                            );
-                          }
+                        final primaryValid =
+                            (controller.itemState.currentState?.validate() ??
+                                    false) &&
+                                (controller.formKey.currentState?.validate() ??
+                                    false);
+
+                        final walletValidation =
+                            controller.selectedPaymentType.value?.id != 7 ||
+                                controller.paidAmount <=
+                                    (controller.selectedParty.value?.balance ??
+                                        0);
+
+                        if (!primaryValid) return;
+
+                        if (!walletValidation) {
+                          showScaffoldToast(
+                            context: context,
+                            message: 'Insufficient wallet amount',
+                          );
+                          return;
                         }
-                        // }
+
+                        if (controller.isEditMode) {
+                          controller.handleEditPurchase(
+                            loadingWidget: AcnooLoadingWidget(),
+                          );
+                        } else {
+                          controller.handleAddPurchase(
+                            loadingWidget: AcnooLoadingWidget(),
+                          );
+                        }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
                       child: Text('Save'),
