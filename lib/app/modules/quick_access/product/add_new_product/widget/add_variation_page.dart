@@ -4,16 +4,6 @@ class __AddVariationPage extends StatefulWidget {
   const __AddVariationPage({
     super.key,
     required this.previousList,
-    //------------------Visibility Props------------------//
-    this.hasColor = true,
-    this.hasSize = true,
-    this.hasWeight = true,
-    this.hasCapacity = true,
-    this.hasType = true,
-    this.hasSerialNo = true,
-    this.hasFreeQty = true,
-    this.hasLowQty = true,
-    //------------------Visibility Props------------------//
     //------------------Fields Repos------------------//
     required this.controller,
     //------------------Fields Repos------------------//
@@ -21,16 +11,7 @@ class __AddVariationPage extends StatefulWidget {
     this.variation,
     required this.onSave,
   });
-  //------------------Visibility Props------------------//
-  final bool hasColor;
-  final bool hasSize;
-  final bool hasWeight;
-  final bool hasCapacity;
-  final bool hasType;
-  final bool hasSerialNo;
-  final bool hasFreeQty;
-  final bool hasLowQty;
-  //------------------Visibility Props------------------//
+
   //------------------Fields Repos------------------//
   final AddNewProductController controller;
   //------------------Fields Repos------------------//
@@ -47,6 +28,32 @@ class __AddVariationPage extends StatefulWidget {
 }
 
 class __AddVariationPageState extends State<__AddVariationPage> {
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+//------------------Visibility Props------------------//
+  bool hasColor = false;
+  bool hasSize = false;
+  bool hasWeight = false;
+  bool hasCapacity = false;
+  bool hasType = false;
+  bool hasSerialNo = false;
+  bool hasFreeQty = false;
+  bool hasLowQty = false;
+
+  void _handleUpdatingVisibility() {
+    hasColor = _controller.drawerSettings['variation']?['color'] ?? false;
+    hasSize = _controller.drawerSettings['variation']?['size'] ?? false;
+    hasWeight = _controller.drawerSettings['variation']?['weight'] ?? false;
+    hasCapacity = _controller.drawerSettings['variation']?['capacity'] ?? false;
+    hasType = _controller.drawerSettings['variation']?['type'] ?? false;
+    hasSerialNo =
+        _controller.drawerSettings['variation']?['serial_no'] ?? false;
+    hasFreeQty =
+        _controller.drawerSettings['item_stock']?['free_quantity'] ?? false;
+    hasLowQty =
+        _controller.drawerSettings['item_stock']?['low_quantity'] ?? false;
+  }
+  //------------------Visibility Props------------------//
+
   colorModel.ProductColor? selectedColor;
   sizeModel.ProductSize? selectedSize;
   weightModel.Weight? selectedWeight;
@@ -151,6 +158,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
   @override
   void initState() {
     if (mounted) {
+      _handleUpdatingVisibility();
       _initRepos().then((value) => setState(() {}));
       _isEditMode = widget.variation != null;
       _checkIfEditMode(_isEditMode);
@@ -178,9 +186,40 @@ class __AddVariationPageState extends State<__AddVariationPage> {
         return GestureDetector(
           onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
           child: Scaffold(
+            key: _scaffoldKey,
             appBar: AppBar(
               title: Text(_isEditMode ? 'Edit Variation' : 'Add Variation'),
+              actions: [
+                // Settings Drawer Button
+                IconButton(
+                  onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
+                  icon: Icon(
+                    IconlyLight.setting,
+                    size: 24,
+                  ),
+                )
+              ],
             ),
+
+            endDrawer: SafeArea(
+              child: _buildDrawer(
+                context,
+                onChanged: (key, value) => setState(() {
+                  _controller.drawerSettings["variation"]?[key] = value;
+                  _controller.update();
+                  _handleUpdatingVisibility();
+                }),
+              ),
+            ),
+            onEndDrawerChanged: (isOpened) {
+              _controller.handleSavingSettings(
+                isOpened: isOpened,
+                onError: (error) => showScaffoldToast(
+                  context: context,
+                  message: error,
+                ),
+              );
+            },
 
             // Action Button
             bottomNavigationBar: Container(
@@ -261,7 +300,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                         crossAxisAlignment: WrapCrossAlignment.start,
                         children: [
                           // Color Dropdown
-                          widget.hasColor
+                          hasColor
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -324,10 +363,10 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     ),
                                   ),
                                 ).marginOnly(
-                                  right: widget.hasSize ||
-                                          widget.hasWeight ||
-                                          widget.hasCapacity ||
-                                          widget.hasType
+                                  right: hasSize ||
+                                          hasWeight ||
+                                          hasCapacity ||
+                                          hasType
                                       ? _size.width * 0.024
                                       : 0,
                                   bottom: _size.height * 0.020,
@@ -335,7 +374,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Size Dropodown
-                          widget.hasSize
+                          hasSize
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -397,9 +436,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     ),
                                   ),
                                 ).marginOnly(
-                                  right: widget.hasWeight ||
-                                          widget.hasCapacity ||
-                                          widget.hasType
+                                  right: hasWeight || hasCapacity || hasType
                                       ? _size.width * 0.024
                                       : 0,
                                   bottom: _size.height * 0.020,
@@ -407,7 +444,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Weight Dropdown
-                          widget.hasWeight
+                          hasWeight
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -477,7 +514,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Capacity Dropdown
-                          widget.hasCapacity
+                          hasCapacity
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -547,7 +584,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Types Dropdown
-                          widget.hasType
+                          hasType
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -625,7 +662,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               decoration: InputDecoration(
                                 labelText: 'Qty',
                                 hintText: 'EX: 5',
-                                suffixIcon: !widget.hasSerialNo
+                                suffixIcon: !hasSerialNo
                                     ? null
                                     : IconButton(
                                         onPressed: () {
@@ -664,7 +701,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                           ),
 
                           // Free Quantity
-                          widget.hasFreeQty
+                          hasFreeQty
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -675,7 +712,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     decoration: InputDecoration(
                                       labelText: 'Free Qty',
                                       hintText: 'Ex: 10',
-                                      suffixIcon: !widget.hasSerialNo
+                                      suffixIcon: !hasSerialNo
                                           ? null
                                           : IconButton(
                                               onPressed: () {
@@ -723,7 +760,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               : SizedBox.shrink(),
 
                           // Low Stock Quantity
-                          widget.hasLowQty
+                          hasLowQty
                               ? SizedBox(
                                   width:
                                       (_size.width / 2) - (_size.width * 0.056),
@@ -990,6 +1027,88 @@ class __AddVariationPageState extends State<__AddVariationPage> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildDrawer(
+    BuildContext context, {
+    required void Function(String key, bool value) onChanged,
+  }) {
+    return Drawer(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.horizontal(
+          left: Radius.circular(24),
+        ),
+      ),
+      child: Column(
+        children: [
+          // Header
+          Container(
+            padding: EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: AcnooAppColors.kLine,
+                ),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  'Variation Settings',
+                  style: AcnooTextStyle.kSubtitleText
+                      .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                InkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: Icon(Icons.close),
+                ),
+              ],
+            ),
+          ),
+
+          // Items
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    color: Color(0xffDFE7FF),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Text(
+                      'Product Items Variation',
+                      style: AcnooTextStyle.kSubtitleText.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  if (_controller.drawerSettings["variation"] != null)
+                    ..._controller.drawerSettings["variation"]!.entries.map(
+                      (entry) => entry.key.toLowerCase().contains('menu')
+                          ? SizedBox.shrink()
+                          : BuildToggleRow(
+                              title: _controller.businessSettings.titleDict
+                                      .getSettingsTitle(
+                                    ABSettingsType.PRODUCT.titlePrefix +
+                                        entry.key,
+                                  ) ??
+                                  '',
+                              value: entry.value,
+                              onChanged: (value) =>
+                                  onChanged.call(entry.key, value),
+                            ),
+                    )
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 

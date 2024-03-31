@@ -11,6 +11,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
@@ -1061,20 +1062,11 @@ class AddNewProductNewView extends StatelessWidget {
     AddNewProductController controller, {
     productModel.CustomVariation? variation,
   }) async {
-    final _drawerSettings = controller.drawerSettings;
     await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => __AddVariationPage(
           previousList: controller.variationList,
-          hasColor: _drawerSettings['variation']?['color'] ?? false,
-          hasSize: _drawerSettings['variation']?['size'] ?? false,
-          hasWeight: _drawerSettings['variation']?['weight'] ?? false,
-          hasCapacity: _drawerSettings['variation']?['capacity'] ?? false,
-          hasType: _drawerSettings['variation']?['type'] ?? false,
-          hasSerialNo: _drawerSettings['variation']?['serial_no'] ?? false,
-          hasFreeQty: _drawerSettings['item_stock']?['free_quantity'] ?? false,
-          hasLowQty: _drawerSettings['item_stock']?['low_quantity'] ?? false,
           controller: controller,
           variation: variation,
           onSave: (newVariation) {
