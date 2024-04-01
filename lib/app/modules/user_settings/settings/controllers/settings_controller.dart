@@ -10,19 +10,21 @@ class SettingsController extends GetxController {
   Future<void> handleSavingSettings({
     Function(String error)? onError,
   }) async {
-    try {
-      String? _savedSettings = await businessSettings.updateBusinessSettings(
-        settingsType: ABSettingsType.PRODUCT,
-        settings: drawerSettings,
-      );
-      if (_savedSettings != null) {
-        await onError?.call(_savedSettings);
-      }
-    } catch (error) {
-      await onError?.call(
-        'An unexpected error occurred while saving settings.',
-      );
-    }
+    print(drawerSettings['application']);
+
+    // try {
+    //   String? _savedSettings = await businessSettings.updateBusinessSettings(
+    //     settingsType: ABSettingsType.PRODUCT,
+    //     settings: drawerSettings,
+    //   );
+    //   if (_savedSettings != null) {
+    //     await onError?.call(_savedSettings);
+    //   }
+    // } catch (error) {
+    //   await onError?.call(
+    //     'An unexpected error occurred while saving settings.',
+    //   );
+    // }
   }
 
   List<cur.Currencies> currencies = <cur.Currencies>[];

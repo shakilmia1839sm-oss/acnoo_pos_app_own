@@ -113,10 +113,8 @@ class SettingsView extends StatelessWidget {
 
           return Scaffold(
             appBar: AppBar(title: Text('Settings')),
-            floatingActionButton: FloatingActionButton(onPressed: (){
-              print(controller.drawerSettings[
-
-              'application']);
+            floatingActionButton: FloatingActionButton(onPressed: () {
+              print(controller.drawerSettings['application']);
             }),
             body: AcnooScaffoldContainer(
               child: SingleChildScrollView(
@@ -163,11 +161,11 @@ class SettingsView extends StatelessWidget {
                                               items: List.generate(
                                                 controller.currencies.length,
                                                 (index) {
-                                                  return DropdownMenuItem(
+                                                  return DropdownMenuItem<String?>(
                                                     child: SizedBox(
                                                       width: 100,
                                                       child: Text(
-                                                        controller.currencies[index].name ?? '',
+                                                        '${controller.currencies[index].isoCode ?? ''} ${controller.currencies[index].symbol ?? ''}',
                                                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                                               fontWeight: FontWeight.w500,
                                                               overflow: TextOverflow.ellipsis,
@@ -175,12 +173,13 @@ class SettingsView extends StatelessWidget {
                                                         overflow: TextOverflow.ellipsis,
                                                       ),
                                                     ),
-                                                    value: controller.currencies[index].isoCode,
+                                                    value: controller.currencies[index].id?.toString(),
                                                   );
                                                 },
                                               ),
                                               onChanged: (value) {
                                                 selectedCurrency(value);
+                                                controller.handleSavingSettings();
                                               },
                                             ),
                                             controller.selectedCurrency,

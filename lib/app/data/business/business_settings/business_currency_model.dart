@@ -55,6 +55,7 @@ class Data {
 
 class Currencies {
   Currencies({
+    this.id,
     this.name,
     this.isoCode,
     this.symbol,
@@ -63,6 +64,7 @@ class Currencies {
   });
 
   Currencies.fromJson(dynamic json) {
+    id = json['id'];
     name = json['name'];
     isoCode = json['iso_code'];
     symbol = json['symbol'];
@@ -70,6 +72,7 @@ class Currencies {
     status = json['status'];
   }
 
+  int? id;
   String? name;
   String? isoCode;
   String? symbol;
@@ -78,6 +81,7 @@ class Currencies {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
+    map['id'] = id;
     map['name'] = name;
     map['iso_code'] = isoCode;
     map['symbol'] = symbol;
