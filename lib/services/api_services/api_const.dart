@@ -15,6 +15,7 @@ class AcnooAppApi {
   final String languages = '/language';
   final String countries = '/countries';
   final String businessSettings = '/business-setting';
+  final String currency = '/currencies';
 
   // Overviews
   final String itemOverview = "/item-overview";

@@ -34,8 +34,8 @@ class LanguagesView extends GetView<LanguagesController> {
                 onTap: () {
                   controller.selectedLanguage.value =
                       controller.supportedLanguage.entries.toList()[index];
-                  Get.find<SettingsController>().selectedLanguage.value =
-                      controller.supportedLanguage.keys.toList()[index];
+                  // Get.find<SettingsController>().selectedLanguage.value =
+                  //     controller.supportedLanguage.keys.toList()[index];
                   Get.find<SettingsController>().update();
                 },
                 leading: CountryFlag.fromCountryCode(
@@ -59,8 +59,8 @@ class LanguagesView extends GetView<LanguagesController> {
                           .supportedLanguage.entries
                           .firstWhere((entry) => entry.key == value);
 
-                      Get.find<SettingsController>().selectedLanguage.value =
-                          value!;
+                      // Get.find<SettingsController>().selectedLanguage.value =
+                      //     value!;
                       Get.find<SettingsController>().update();
                     },
                   ),
