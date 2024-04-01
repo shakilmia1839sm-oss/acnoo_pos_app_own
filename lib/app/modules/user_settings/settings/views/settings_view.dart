@@ -198,6 +198,7 @@ class SettingsView extends StatelessWidget {
     required List<DropdownMenuItem<T>> items,
   }) {
     return DropdownButton2<T>(
+      key: ValueKey('business_currency'),
       hint: Text('Select one'),
       underline: SizedBox.shrink(),
       style: AcnooDropdownStyle.textStyle,
