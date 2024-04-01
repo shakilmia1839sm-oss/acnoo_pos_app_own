@@ -5,8 +5,8 @@
         "alert-type": "success"
     },
     "data": {
-        "id": 36,
-        "business_id": 48,
+        "id": 1,
+        "business_id": 1,
         "key": "business settings",
         "value": {
             "product": {
@@ -54,7 +54,7 @@
                 },
                 "application": {
                     "online_sale": false,
-                    "currency": "USD",
+                    "currency_id": "1",
                     "backup": true,
                     "backup_duration": "7 Days",
                     "tin_number": false
@@ -84,6 +84,10 @@
                     "image": true,
                     "due_date": false
                 },
+                "taxes_discount_total": {
+                    "discount": true,
+                    "vat": true
+                },
                 "item_info": {
                     "sale_price": false,
                     "wholesale_price": false,
@@ -94,9 +98,12 @@
                     "discount": true,
                     "tax": true
                 },
-                "taxes_discount_total": {
-                    "discount": true,
-                    "vat": true
+                "loan": {
+                    "interest": true,
+                    "Number_of_installment": true,
+                    "amount_of_installment": true,
+                    "collect": true,
+                    "installment_start_date": true
                 },
                 "variation": {
                     "size": false,
@@ -104,13 +111,6 @@
                     "weight": false,
                     "type": false,
                     "capacity": false
-                },
-                "loan": {
-                    "interest": true,
-                    "Number_of_installment": true,
-                    "amount_of_installment": true,
-                    "collect": true,
-                    "installment_start_date": true
                 },
                 "sms": {
                     "sale_sms": false,
@@ -230,7 +230,7 @@
                 "in_stock": false
             }
         },
-        "created_at": "2024-02-18T07:22:01.000000Z",
-        "updated_at": "2024-03-05T03:55:34.000000Z"
+        "created_at": "2024-03-25T14:58:49.000000Z",
+        "updated_at": "2024-04-01T08:35:35.000000Z"
     }
 }
