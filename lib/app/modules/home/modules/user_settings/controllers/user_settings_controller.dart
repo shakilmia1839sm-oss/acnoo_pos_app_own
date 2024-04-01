@@ -26,6 +26,7 @@ import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/types/types_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/warranty/warranty_repo.dart';
 import '../../../../../data/products/weight/weight_repo.dart';
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/locale/locale_repo.dart';
@@ -61,6 +62,7 @@ class UserSettingsController extends GetxController {
     ProductWeightRepoSingleton.clearInstance();
     ProductCategoriesRepoSingleton.clearInstance();
     WarehouseRepoSingleton.clearInstance();
+    ProductWarrantyRepoSingleton.clearInstance();
     ProductCapacityRepoSingleton.clearInstance();
     BrandRepositorySingleton.clearInstance();
 
