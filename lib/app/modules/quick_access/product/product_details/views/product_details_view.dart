@@ -395,10 +395,9 @@ class ProductDetailsView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Flexible(
-          flex: 5,
+          flex: 7,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            // mainAxisSize: MainAxisSize.min,
             children: [
               Text(key, style: _textStyle),
               Text(' : ', style: _textStyle),
@@ -406,7 +405,7 @@ class ProductDetailsView extends StatelessWidget {
           ),
         ),
         Expanded(
-          flex: 12,
+          flex: 14,
           child: Text(value ?? 'N/A', style: valueStyle ?? _textStyle),
         ),
       ],

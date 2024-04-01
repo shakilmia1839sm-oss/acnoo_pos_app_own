@@ -164,11 +164,7 @@ class Action {
   bool? posPrint;
   bool? share;
 
-  Action({
-    this.print,
-    this.posPrint,
-    this.share,
-  });
+  Action({this.print, this.posPrint, this.share});
 
   factory Action.fromJson(Map<String, dynamic> json) => Action(
         print: json["print"],
@@ -297,10 +293,7 @@ class NormalPrinter {
   String? paperSize;
   String? textSize;
 
-  NormalPrinter({
-    this.paperSize,
-    this.textSize,
-  });
+  NormalPrinter({this.paperSize, this.textSize});
 
   factory NormalPrinter.fromJson(Map<String, dynamic> json) => NormalPrinter(
         paperSize: json["paper_size"],
@@ -316,9 +309,7 @@ class NormalPrinter {
 class ThermalPrinter {
   String? paperSize;
 
-  ThermalPrinter({
-    this.paperSize,
-  });
+  ThermalPrinter({this.paperSize});
 
   factory ThermalPrinter.fromJson(Map<String, dynamic> json) => ThermalPrinter(
         paperSize: json["paper_size"],
@@ -367,11 +358,7 @@ class PartySettings {
   Address? address;
   Reference? reference;
 
-  PartySettings({
-    this.balance,
-    this.address,
-    this.reference,
-  });
+  PartySettings({this.balance, this.address, this.reference});
 
   factory PartySettings.fromJson(Map<String, dynamic> json) => PartySettings(
         balance:
@@ -395,11 +382,7 @@ class Address {
   bool? email;
   bool? nidPassport;
 
-  Address({
-    this.address,
-    this.email,
-    this.nidPassport,
-  });
+  Address({this.address, this.email, this.nidPassport});
 
   factory Address.fromJson(Map<String, dynamic> json) => Address(
         address: json["address"],
@@ -418,10 +401,7 @@ class Balance {
   bool? creditLimit;
   bool? date;
 
-  Balance({
-    this.creditLimit,
-    this.date,
-  });
+  Balance({this.creditLimit, this.date});
 
   factory Balance.fromJson(Map<String, dynamic> json) => Balance(
         creditLimit: json["credit_limit"],
@@ -437,9 +417,7 @@ class Balance {
 class Reference {
   bool? reference;
 
-  Reference({
-    this.reference,
-  });
+  Reference({this.reference});
 
   factory Reference.fromJson(Map<String, dynamic> json) => Reference(
         reference: json["reference"],
@@ -562,14 +540,14 @@ class Product {
 
 class Application {
   bool? onlineSale;
-  String? currency;
+  String? currencyId;
   bool? backup;
   String? backupDuration;
   bool? tinNumber;
 
   Application({
     this.onlineSale,
-    this.currency,
+    this.currencyId,
     this.backup,
     this.backupDuration,
     this.tinNumber,
@@ -577,7 +555,7 @@ class Application {
 
   factory Application.fromJson(Map<String, dynamic> json) => Application(
         onlineSale: json["online_sale"],
-        currency: json["currency"],
+        currencyId: json["currency_id"],
         backup: json["backup"],
         backupDuration: json["backup_duration"],
         tinNumber: json["tin_number"],
@@ -585,7 +563,7 @@ class Application {
 
   Map<String, dynamic> toJson() => {
         "online_sale": onlineSale,
-        "currency": currency,
+        "currency_id": currencyId,
         "backup": backup,
         "backup_duration": backupDuration,
         "tin_number": tinNumber,
@@ -596,10 +574,7 @@ class BulkProduct {
   bool? downloadForm;
   bool? uploadForm;
 
-  BulkProduct({
-    this.downloadForm,
-    this.uploadForm,
-  });
+  BulkProduct({this.downloadForm, this.uploadForm});
 
   factory BulkProduct.fromJson(Map<String, dynamic> json) => BulkProduct(
         downloadForm: json["download_form"],
@@ -747,11 +722,7 @@ class TaxesDiscount {
   bool? purchasePriceTax;
   bool? salePriceTax;
 
-  TaxesDiscount({
-    this.vatInvoice,
-    this.purchasePriceTax,
-    this.salePriceTax,
-  });
+  TaxesDiscount({this.vatInvoice, this.purchasePriceTax, this.salePriceTax});
 
   factory TaxesDiscount.fromJson(Map<String, dynamic> json) => TaxesDiscount(
         vatInvoice: json["vat_invoice"],
@@ -899,10 +870,7 @@ class PurchaseSettingsSms {
   bool? purchaseSms;
   bool? purchaseDueSms;
 
-  PurchaseSettingsSms({
-    this.purchaseSms,
-    this.purchaseDueSms,
-  });
+  PurchaseSettingsSms({this.purchaseSms, this.purchaseDueSms});
 
   factory PurchaseSettingsSms.fromJson(Map<String, dynamic> json) =>
       PurchaseSettingsSms(
@@ -920,10 +888,7 @@ class TaxesDiscountTotal {
   bool? discount;
   bool? vat;
 
-  TaxesDiscountTotal({
-    this.discount,
-    this.vat,
-  });
+  TaxesDiscountTotal({this.discount, this.vat});
 
   factory TaxesDiscountTotal.fromJson(Map<String, dynamic> json) =>
       TaxesDiscountTotal(
@@ -1005,18 +970,18 @@ class PurchaseSettingsVariation {
 
 class SaleSettings {
   TransactionHeader? transactionHeader;
-  PurchaseSettingsItemInfo? itemInfo;
   TaxesDiscountTotal? taxesDiscountTotal;
-  PurchaseSettingsVariation? variation;
+  PurchaseSettingsItemInfo? itemInfo;
   Loan? loan;
+  PurchaseSettingsVariation? variation;
   SaleSettingsSms? sms;
 
   SaleSettings({
     this.transactionHeader,
-    this.itemInfo,
     this.taxesDiscountTotal,
-    this.variation,
+    this.itemInfo,
     this.loan,
+    this.variation,
     this.sms,
   });
 
@@ -1024,25 +989,25 @@ class SaleSettings {
         transactionHeader: json["transaction_header"] == null
             ? null
             : TransactionHeader.fromJson(json["transaction_header"]),
-        itemInfo: json["item_info"] == null
-            ? null
-            : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
         taxesDiscountTotal: json["taxes_discount_total"] == null
             ? null
             : TaxesDiscountTotal.fromJson(json["taxes_discount_total"]),
+        itemInfo: json["item_info"] == null
+            ? null
+            : PurchaseSettingsItemInfo.fromJson(json["item_info"]),
+        loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         variation: json["variation"] == null
             ? null
             : PurchaseSettingsVariation.fromJson(json["variation"]),
-        loan: json["loan"] == null ? null : Loan.fromJson(json["loan"]),
         sms: json["sms"] == null ? null : SaleSettingsSms.fromJson(json["sms"]),
       );
 
   Map<String, dynamic> toJson() => {
         "transaction_header": transactionHeader?.toJson(),
-        "item_info": itemInfo?.toJson(),
         "taxes_discount_total": taxesDiscountTotal?.toJson(),
-        "variation": variation?.toJson(),
+        "item_info": itemInfo?.toJson(),
         "loan": loan?.toJson(),
+        "variation": variation?.toJson(),
         "sms": sms?.toJson(),
       };
 }
@@ -1109,11 +1074,7 @@ class SmsSettings {
   Menu? menu;
   InputContent? inputContent;
 
-  SmsSettings({
-    this.useSmsSystems,
-    this.menu,
-    this.inputContent,
-  });
+  SmsSettings({this.useSmsSystems, this.menu, this.inputContent});
 
   factory SmsSettings.fromJson(Map<String, dynamic> json) => SmsSettings(
         useSmsSystems: json["use_sms_systems"] == null
@@ -1205,11 +1166,7 @@ class UseSmsSystems {
   bool? personalUse;
   bool? otherBusiness;
 
-  UseSmsSystems({
-    this.posSystem,
-    this.personalUse,
-    this.otherBusiness,
-  });
+  UseSmsSystems({this.posSystem, this.personalUse, this.otherBusiness});
 
   factory UseSmsSystems.fromJson(Map<String, dynamic> json) => UseSmsSystems(
         posSystem: json["pos_system"],
@@ -1228,10 +1185,7 @@ class Message {
   String? message;
   String? alertType;
 
-  Message({
-    this.message,
-    this.alertType,
-  });
+  Message({this.message, this.alertType});
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],
