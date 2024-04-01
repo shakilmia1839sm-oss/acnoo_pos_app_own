@@ -25,8 +25,7 @@ class BrandListController extends GetxController {
           if (_statusCode != 204) {
             showScaffoldToast(
               context: Get.context!,
-              message: _result['message']?['message']?['message']?.toString() ??
-                  'Unknown error occured!',
+              message: _result['message']?['message']?['message']?.toString() ?? 'Unknown error occured!',
             );
             return;
           }
