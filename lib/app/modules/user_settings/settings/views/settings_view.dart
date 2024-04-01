@@ -1,9 +1,7 @@
 import 'package:atlas_icons/atlas_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -112,10 +110,7 @@ class SettingsView extends StatelessWidget {
           final _size = constraints.biggest;
 
           return Scaffold(
-            appBar: AppBar(title: Text('Settings')),
-            floatingActionButton: FloatingActionButton(onPressed: () {
-              print(controller.drawerSettings['application']);
-            }),
+            appBar: AppBar(title: const Text('Settings')),
             body: AcnooScaffoldContainer(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.only(top: 8),
@@ -133,7 +128,8 @@ class SettingsView extends StatelessWidget {
                                   ),
                                 ),
                                 child: ListTile(
-                                  onTap: () => switch (navItem.value['tileType'] as _TileType) {
+                                  onTap: () => switch (
+                                      navItem.value['tileType'] as _TileType) {
                                     _TileType.util => null,
                                     _ => Get.toNamed(
                                         navItem.value['navigation'],
@@ -141,53 +137,62 @@ class SettingsView extends StatelessWidget {
                                   },
                                   leading: CircleAvatar(
                                     foregroundColor: navItem.value['color'],
-                                    backgroundColor: navItem.value['color']?.withOpacity(0.15),
+                                    backgroundColor: navItem.value['color']
+                                        ?.withOpacity(0.15),
                                     child: Icon(navItem.value['icon']),
                                   ),
                                   title: Text(navItem.key),
-                                  titleTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
+                                  titleTextStyle: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w500),
                                   trailing: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      switch (navItem.key.trim().toLowerCase()) {
+                                      switch (
+                                          navItem.key.trim().toLowerCase()) {
                                         'date format' => Text('dd/MM/yyyy'),
                                         'business currency' =>
 
                                           // TODO: [Alif Vaai] Add API data to this dropdown
                                           ObxValue(
-                                            (selectedCurrency) => _buildCurrencyDropdown<String?>(
+                                            (selectedCurrency) =>
+                                                _buildCurrencyDropdown<String?>(
                                               context,
                                               value: selectedCurrency.value,
-                                              items: List.generate(
-                                                controller.currencies.length,
-                                                (index) {
-                                                  return DropdownMenuItem<String?>(
-                                                    child: SizedBox(
-                                                      width: 100,
+                                              items: controller.currencies
+                                                  .map(
+                                                    (currency) =>
+                                                        DropdownMenuItem<
+                                                            String?>(
                                                       child: Text(
-                                                        '${controller.currencies[index].isoCode ?? ''} ${controller.currencies[index].symbol ?? ''}',
-                                                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                                              fontWeight: FontWeight.w500,
-                                                              overflow: TextOverflow.ellipsis,
-                                                            ),
-                                                        overflow: TextOverflow.ellipsis,
+                                                        '${currency.isoCode ?? 'N/A'} ${currency.symbol ?? 'N/A'}',
                                                       ),
+                                                      value: currency.id
+                                                          ?.toString(),
                                                     ),
-                                                    value: controller.currencies[index].id?.toString(),
-                                                  );
-                                                },
-                                              ),
+                                                  )
+                                                  .toList(),
                                               onChanged: (value) {
                                                 selectedCurrency(value);
-                                                controller.handleSavingSettings();
+                                                controller.handleSavingSettings(
+                                                  onError: (error) =>
+                                                      showScaffoldToast(
+                                                    context: context,
+                                                    message: error,
+                                                  ),
+                                                );
                                               },
                                             ),
                                             controller.selectedCurrency,
                                           ),
                                         _ => SizedBox.shrink(),
                                       },
-                                      switch (navItem.key.trim().toLowerCase()) {
-                                        ("business currency" || "date format") => SizedBox.shrink(),
+                                      switch (
+                                          navItem.key.trim().toLowerCase()) {
+                                        ("business currency" ||
+                                              "date format") =>
+                                          SizedBox.shrink(),
                                         _ => Icon(FeatherIcons.chevronRight),
                                       }
                                     ],
@@ -220,6 +225,7 @@ class SettingsView extends StatelessWidget {
       iconStyleData: AcnooDropdownStyle.iconStyle,
       dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
       menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+      isDense: true,
       value: value,
       items: items,
       onChanged: onChanged,
