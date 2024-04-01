@@ -1,4 +1,5 @@
 import 'package:atlas_icons/atlas_icons.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -20,71 +21,85 @@ class SettingsView extends StatelessWidget {
         "icon": IconlyLight.wallet,
         "color": AcnooAppColors.k06,
         "navigation": "/bank-accounts",
+        "tileType": _TileType.route,
       },
       "Notification": {
         "icon": FeatherIcons.bell,
         "color": const Color(0xff1251F5),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Country": {
         "icon": Icons.flag_outlined,
         "color": const Color(0xff9D31FF),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Language": {
         "icon": Icons.translate_outlined,
         "color": const Color(0xffFC5D00),
         "navigation": "/languages",
+        "tileType": _TileType.route,
       },
       "Business Currency": {
         "icon": Icons.attach_money_outlined,
         "color": const Color(0xff00C84A),
-        "navigation": null,
+        "navigation": '',
+        "tileType": _TileType.util,
       },
       "Date Format": {
         "icon": Icons.calendar_month,
         "color": const Color(0xff00B0D8),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Transaction": {
         "icon": Atlas.dollar_sign_circle,
         "color": const Color(0xffF60000),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Invoice Print": {
         "icon": Icons.print_outlined,
         "color": const Color(0xff1251F5),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Payment Reminder": {
         "icon": MdiIcons.bellRingOutline,
         "color": const Color(0xff9D31FF),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "User Role": {
         "icon": LineAwesomeIcons.user_cog,
         "color": const Color(0xffFC5D00),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Sales": {
         "icon": FeatherIcons.shoppingCart,
         "color": Color(0xff1251F5),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Party": {
         "icon": IconlyLight.user,
         "color": const Color(0xff00C84A),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Item": {
         "icon": FeatherIcons.package,
         "color": const Color(0xff00B0D8),
         "navigation": null,
+        "tileType": _TileType.route,
       },
       "Taxes": {
         "icon": IconlyLight.document,
         "color": const Color(0xffFC5D00),
         "navigation": null,
+        "tileType": _TileType.route,
       },
     };
     return GetBuilder<SettingsController>(
@@ -112,9 +127,13 @@ class SettingsView extends StatelessWidget {
                                   ),
                                 ),
                                 child: ListTile(
-                                  onTap: () => Get.toNamed(
-                                    navItem.value['navigation'],
-                                  ),
+                                  onTap: () => switch (
+                                      navItem.value['tileType'] as _TileType) {
+                                    _TileType.util => null,
+                                    _ => Get.toNamed(
+                                        navItem.value['navigation'],
+                                      ),
+                                  },
                                   leading: CircleAvatar(
                                     foregroundColor: navItem.value['color'],
                                     backgroundColor: navItem.value['color']
@@ -132,11 +151,29 @@ class SettingsView extends StatelessWidget {
                                       switch (
                                           navItem.key.trim().toLowerCase()) {
                                         'date format' => Text('dd/MM/yyyy'),
+                                        'business currency' =>
+
+                                          // TODO: [Alif Vaai] Add API data to this dropdown
+                                          _buildCurrencyDropdown<int>(
+                                            context,
+                                            items: List.generate(
+                                              10,
+                                              (index) => DropdownMenuItem(
+                                                child: Text(
+                                                  'Currency ${index + 1}',
+                                                ),
+                                                value: index + 1,
+                                              ),
+                                            ),
+                                            onChanged: (value) {},
+                                          ),
                                         _ => SizedBox.shrink(),
                                       },
                                       switch (
                                           navItem.key.trim().toLowerCase()) {
-                                        // 'date format' => SizedBox.shrink(),
+                                        ("business currency" ||
+                                              "date format") =>
+                                          SizedBox.shrink(),
                                         _ => Icon(FeatherIcons.chevronRight),
                                       }
                                     ],
@@ -153,4 +190,26 @@ class SettingsView extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildCurrencyDropdown<T>(
+    BuildContext context, {
+    T? value,
+    void Function(T? value)? onChanged,
+    required List<DropdownMenuItem<T>> items,
+  }) {
+    return DropdownButton2<T>(
+      key: ValueKey('business_currency'),
+      hint: Text('Select one'),
+      underline: SizedBox.shrink(),
+      style: AcnooDropdownStyle.textStyle,
+      iconStyleData: AcnooDropdownStyle.iconStyle,
+      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+      value: value,
+      items: items,
+      onChanged: onChanged,
+    );
+  }
 }
+
+enum _TileType { route, util }
