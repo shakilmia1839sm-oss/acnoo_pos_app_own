@@ -98,7 +98,11 @@ class UserSettingsController extends GetxController {
     }
 
     if (_result >= 200 && _result <= 299) {
-      await _eraseSavedValues().then((value) => Get.offAllNamed('/welcome'));
+      await _eraseSavedValues();
+      await Get.putAsync(() => BusinessSettingsRepository().init()).then(
+        (value) => Get.offAllNamed('/welcome'),
+      );
+
       return;
     }
   }
