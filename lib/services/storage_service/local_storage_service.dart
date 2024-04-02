@@ -9,6 +9,7 @@ class AcnooLocalStorageKeys {
   final String savedPassword = 'saved-password';
   final String invoiceSettings = 'invoice-settings';
   final String quickGridOrder = 'quick-grid-order';
+  final String businessCurrency = 'business-currency';
 }
 
 class AcnooLocalStorageService extends GetxService {
@@ -23,11 +24,11 @@ class AcnooLocalStorageService extends GetxService {
 
   T? readData<T>(String key) => _box.read<T>(key);
 
-  Future<void> writeData(String key, dynamic value) async {
+  Future<void> writeData<T>(String key, T value) async {
     await _box.write(key, value);
   }
 
-  Future<void> writeDataIfNull(String key, dynamic value) async {
+  Future<void> writeDataIfNull<T>(String key, T value) async {
     await _box.writeIfNull(key, value);
   }
 
