@@ -5,7 +5,7 @@ import '../../../../../widgets/constants.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
-    Key? key,
+    super.key,
     this.onTap,
     required this.productName,
     required this.freeQty,
@@ -15,7 +15,7 @@ class ProductCard extends StatelessWidget {
     this.discountPrice,
     required this.stockQty,
     this.lowStockQty,
-  }) : super(key: key);
+  });
   final Function()? onTap;
   final String productName;
   final num freeQty;
@@ -101,7 +101,7 @@ class ProductCard extends StatelessWidget {
                       ),
               ],
             ),
-            RSizedBox(height: 14),
+            const RSizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -116,7 +116,7 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${AcnooUtils.numberFormatter(inputNumber: purchasePrice)}',
+                      '${AcnooUtils.businessCurrency}${AcnooUtils.numberFormatter(inputNumber: purchasePrice)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -137,9 +137,11 @@ class ProductCard extends StatelessWidget {
                     ),
                     Text.rich(
                       TextSpan(
-                        text: '\$${(AcnooUtils.numberFormatter(
-                          inputNumber: discountPrice ?? salesPrice,
-                        ))} ',
+                        text: '${AcnooUtils.businessCurrency}${(
+                          AcnooUtils.numberFormatter(
+                            inputNumber: discountPrice ?? salesPrice,
+                          ),
+                        )} ',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -149,7 +151,7 @@ class ProductCard extends StatelessWidget {
                           TextSpan(
                             text: discountPrice == null
                                 ? null
-                                : "\$${salesPrice.toStringAsFixed(2)}",
+                                : "${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(2)}",
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 12.spMax,
                               color: AcnooAppColors.kParagraphColor,
