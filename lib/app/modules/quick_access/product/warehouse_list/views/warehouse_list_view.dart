@@ -194,7 +194,7 @@ class WarehouseListView extends StatelessWidget {
             ),
             Text(
               // TODO:Add This value from api later
-              "\$${5000000.addCommaSeparator}",
+              "${AcnooUtils.businessCurrency}${5000000.addCommaSeparator}",
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
             )
           ],

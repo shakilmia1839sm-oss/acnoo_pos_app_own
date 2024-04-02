@@ -58,7 +58,7 @@ class StoreProductCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '\$500',
+                        '${AcnooUtils.businessCurrency}500',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -72,7 +72,7 @@ class StoreProductCard extends StatelessWidget {
                         child: Row(
                           children: [
                             Text(
-                              '\$550',
+                              '${AcnooUtils.businessCurrency}550',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 12.spMax,
                                 color: AcnooAppColors.kParagraphColor,

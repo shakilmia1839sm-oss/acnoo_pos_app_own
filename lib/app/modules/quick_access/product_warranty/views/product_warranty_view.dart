@@ -156,7 +156,7 @@ class ProductWarrantyCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${salesPrice.toStringAsFixed(0)}',
+                      '${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(0)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,

@@ -145,7 +145,7 @@ class ReturnView extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
+                              '${AcnooUtils.businessCurrency}${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 color: switch (controller.selectedParty.value
                                     ?.balanceInfo?.openingBalanceType) {
@@ -337,7 +337,7 @@ class ReturnView extends StatelessWidget {
                                     children: [
                                       TextSpan(
                                         text:
-                                            '\$${controller.calculcateSubtotal().addCommaSeparator}',
+                                            '${AcnooUtils.businessCurrency}${controller.calculcateSubtotal().addCommaSeparator}',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           color: AcnooAppColors.k02,

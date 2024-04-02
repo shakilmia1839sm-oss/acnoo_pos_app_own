@@ -22,6 +22,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../data/user_info/user_info_model.dart';
 import '../data/user_info/user_info_repo.dart';
+import 'constants.dart';
 
 ///___________Sales_PDF_Formats____________________________________________________________________________________________________________________________
 FutureOr<String> generateSaleDocument(
@@ -2362,7 +2363,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                       width: __columnWidths[__columnWidths.length - 1]
                           .pdfWidth(_size),
                       child: pw.Text(
-                        "\$${saleData.fold<num>(
+                        "${AcnooUtils.businessCurrency}${saleData.fold<num>(
                               0,
                               (p, n) => p + (n.payableDueAmount ?? 0),
                             ).addCommaSeparator}",
@@ -2394,7 +2395,7 @@ class __SaleReportItems extends pw.StatelessWidget {
       saleData[index].invoice ?? 'N/A',
       saleData[index].party?.name ?? 'N/A',
       saleData[index].party?.phone ?? 'N/A',
-      "\$${saleData[index].grandTotal?.addCommaSeparator ?? '0'}",
+      "${AcnooUtils.businessCurrency}${saleData[index].grandTotal?.addCommaSeparator ?? '0'}",
       switch (saleData[index].paymentTypeId) {
         1 => "Cash",
         2 => "Bank",
@@ -2404,7 +2405,7 @@ class __SaleReportItems extends pw.StatelessWidget {
         6 => "Due",
         _ => "N/A",
       },
-      "\$${saleData[index].paidAmount?.toString() ?? '0'}",
+      "${AcnooUtils.businessCurrency}${saleData[index].paidAmount?.toString() ?? '0'}",
     ];
 
     final PdfColor _borderColor = PdfColor.fromHex('97979F');
@@ -2679,7 +2680,7 @@ class __SaleReportItems extends pw.StatelessWidget {
                 width: 85.pdfWidth(_size),
                 padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
-                  "\$${saleData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
+                  "${AcnooUtils.businessCurrency}${saleData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -2793,7 +2794,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                       width: __columnWidths[__columnWidths.length - 1]
                           .pdfWidth(_size),
                       child: pw.Text(
-                        "\$${purchaseData.fold<num>(
+                        "${AcnooUtils.businessCurrency}${purchaseData.fold<num>(
                               0,
                               (p, n) => p + (n.payableDueAmount ?? 0),
                             ).addCommaSeparator}",
@@ -2825,7 +2826,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
       purchaseData[index].invoice ?? 'N/A',
       purchaseData[index].party?.name ?? 'N/A',
       purchaseData[index].party?.phone ?? 'N/A',
-      "\$${purchaseData[index].grandTotal?.addCommaSeparator ?? '0'}",
+      "${AcnooUtils.businessCurrency}${purchaseData[index].grandTotal?.addCommaSeparator ?? '0'}",
       switch (purchaseData[index].paymentTypeId) {
         1 => "Cash",
         2 => "Bank",
@@ -2835,7 +2836,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
         6 => "Due",
         _ => "N/A",
       },
-      "\$${purchaseData[index].paidAmount?.toString() ?? '0'}",
+      "${AcnooUtils.businessCurrency}${purchaseData[index].paidAmount?.toString() ?? '0'}",
     ];
 
     final PdfColor _borderColor = PdfColor.fromHex('97979F');
@@ -3109,7 +3110,7 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                 width: 85.pdfWidth(_size),
                 padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
-                  "\$${purchaseData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
+                  "${AcnooUtils.businessCurrency}${purchaseData[index].payableDueAmount?.addCommaSeparator ?? '0'}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -3194,17 +3195,17 @@ class __DueListReportItems extends pw.StatelessWidget {
                   pw.Text("${_dueParty.name ?? 'N/A'}", style: _cellStyle),
                   pw.Text("${_dueParty.phone ?? 'N/A'}", style: _cellStyle),
                   pw.Text(
-                    "\$${_dueParty.partyTotalTransaction?.addCommaSeparator ?? 0}",
+                    "${AcnooUtils.businessCurrency}${_dueParty.partyTotalTransaction?.addCommaSeparator ?? 0}",
                     style: _cellStyle,
                   ),
                   pw.Text(
-                      "\$${_dueParty.partyTotalPaid?.addCommaSeparator ?? 0}",
+                      "${AcnooUtils.businessCurrency}${_dueParty.partyTotalPaid?.addCommaSeparator ?? 0}",
                       style: _cellStyle),
                   pw.Text(
-                      "\$${_dueParty.partyTotalDue?.addCommaSeparator ?? 0}",
+                      "${AcnooUtils.businessCurrency}${_dueParty.partyTotalDue?.addCommaSeparator ?? 0}",
                       style: _cellStyle),
                   pw.Text(
-                    "\$${_dueParty.partyTotalDue?.addCommaSeparator ?? 0}",
+                    "${AcnooUtils.businessCurrency}${_dueParty.partyTotalDue?.addCommaSeparator ?? 0}",
                     textAlign: pw.TextAlign.end,
                     style: _cellStyle.copyWith(
                       fontWeight: pw.FontWeight.bold,
@@ -3238,7 +3239,7 @@ class __DueListReportItems extends pw.StatelessWidget {
                       ),
                 ),
                 pw.Text(
-                  "\$${duePartyList.fold<num>(0, (p, e) => p + (e.partyTotalDue ?? 0)).addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${duePartyList.fold<num>(0, (p, e) => p + (e.partyTotalDue ?? 0)).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -3384,7 +3385,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                       width: __columnWidths[__columnWidths.length - 1]
                           .pdfWidth(_size),
                       child: pw.Text(
-                        "\$${dueCollectionList.fold<num>(
+                        "${AcnooUtils.businessCurrency}${dueCollectionList.fold<num>(
                               0,
                               (p, n) => p + (n.payableDueAmount ?? 0),
                             ).addCommaSeparator}",
@@ -3421,9 +3422,9 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
       dueCollectionList[index].invoice ?? 'N/A',
       dueCollectionList[index].party?.name ?? 'N/A',
       dueCollectionList[index].party?.phone ?? 'N/A',
-      "\$${dueCollectionList[index].grandTotal?.addCommaSeparator ?? '0'}",
-      "\$${dueCollectionList[index].paidAmount?.addCommaSeparator}",
-      "\$${dueCollectionList[index].dueAmount?.addCommaSeparator ?? '0'}",
+      "${AcnooUtils.businessCurrency}${dueCollectionList[index].grandTotal?.addCommaSeparator ?? '0'}",
+      "${AcnooUtils.businessCurrency}${dueCollectionList[index].paidAmount?.addCommaSeparator}",
+      "${AcnooUtils.businessCurrency}${dueCollectionList[index].dueAmount?.addCommaSeparator ?? '0'}",
     ];
 
     final PdfColor _borderColor = PdfColor.fromHex('DEDEDE');
@@ -3588,7 +3589,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
 
                                   // Payment Amounts
                                   pw.Text(
-                                    "\$${collection.value.amount?.addCommaSeparator ?? '0'}",
+                                    "${AcnooUtils.businessCurrency}${collection.value.amount?.addCommaSeparator ?? '0'}",
                                     style: pw.Theme.of(context)
                                         .paragraphStyle
                                         .copyWith(
@@ -3621,7 +3622,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                           "Total Amount",
                           "",
                           "",
-                          "\$${<dclm.DueCollection>[
+                          "${AcnooUtils.businessCurrency}${<dclm.DueCollection>[
                             ...?dueCollectionList[index].dueCollects,
                             ...?dueCollectionList[index].duePayments
                           ].fold<num>(0, (pV, eV) => pV + (eV.amount ?? 0))}"
@@ -3665,7 +3666,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
                 width: 90.pdfWidth(_size),
                 padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
-                  "\$${dueCollectionList[index].payableDueAmount?.addCommaSeparator ?? '0'}",
+                  "${AcnooUtils.businessCurrency}${dueCollectionList[index].payableDueAmount?.addCommaSeparator ?? '0'}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -3754,18 +3755,18 @@ class __StockReportItems extends pw.StatelessWidget {
                   pw.Text("${_stockItem["item_category"] ?? 'N/A'}",
                       style: _cellStyle),
                   pw.Text(
-                    "\$${(_stockItem["purchase_price"] as num?)?.addCommaSeparator ?? 0}",
+                    "${AcnooUtils.businessCurrency}${(_stockItem["purchase_price"] as num?)?.addCommaSeparator ?? 0}",
                     style: _cellStyle,
                   ),
                   pw.Text(
-                    "\$${(_stockItem["sale_price"] as num?)?.addCommaSeparator ?? 0}",
+                    "${AcnooUtils.businessCurrency}${(_stockItem["sale_price"] as num?)?.addCommaSeparator ?? 0}",
                     style: _cellStyle,
                   ),
                   pw.Text(
                       "${(_stockItem["stock_quantity"] as num?)?.addCommaSeparator ?? 0}",
                       style: _cellStyle),
                   pw.Text(
-                    "\$${(((_stockItem["stock_quantity"] as num?) ?? 0) * ((_stockItem["purchase_price"] as num?) ?? 0)).addCommaSeparator}",
+                    "${AcnooUtils.businessCurrency}${(((_stockItem["stock_quantity"] as num?) ?? 0) * ((_stockItem["purchase_price"] as num?) ?? 0)).addCommaSeparator}",
                     textAlign: pw.TextAlign.end,
                     style: _cellStyle.copyWith(
                       fontWeight: pw.FontWeight.bold,
@@ -3799,7 +3800,7 @@ class __StockReportItems extends pw.StatelessWidget {
                       ),
                 ),
                 pw.Text(
-                  "\$${_generateStockList(productList).fold<num>(0, (p, e) => p + (((e["stock_quantity"] as num?) ?? 0) * ((e["purchase_price"] as num?) ?? 0))).addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${_generateStockList(productList).fold<num>(0, (p, e) => p + (((e["stock_quantity"] as num?) ?? 0) * ((e["purchase_price"] as num?) ?? 0))).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -3962,7 +3963,7 @@ class __LossProfitReportItems extends pw.StatelessWidget {
                       width: __columnWidths[__columnWidths.length - 1]
                           .pdfWidth(_size),
                       child: pw.Text(
-                        '\$${(totalProfit > 0 ? (totalProfit - totalLoss) : totalLoss).addCommaSeparator}',
+                        '${AcnooUtils.businessCurrency}${(totalProfit > 0 ? (totalProfit - totalLoss) : totalLoss).addCommaSeparator}',
                         textAlign: pw.TextAlign.end,
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
                               fontSize: 12.pdfWidth(_size),
@@ -4002,9 +4003,9 @@ class __LossProfitReportItems extends pw.StatelessWidget {
       lossProfitData[index].invoice ?? 'N/A',
       lossProfitData[index].party?.name ?? 'N/A',
       lossProfitData[index].party?.phone ?? 'N/A',
-      "\$${__totalCost.addCommaSeparator}",
-      "\$${__totalSalePrice.addCommaSeparator}",
-      "\$${(__totalSalePrice - __totalCost).addCommaSeparator}",
+      "${AcnooUtils.businessCurrency}${__totalCost.addCommaSeparator}",
+      "${AcnooUtils.businessCurrency}${__totalSalePrice.addCommaSeparator}",
+      "${AcnooUtils.businessCurrency}${(__totalSalePrice - __totalCost).addCommaSeparator}",
     ];
 
     final PdfColor _borderColor = PdfColor.fromHex('97979F');
@@ -4178,7 +4179,7 @@ class __LossProfitReportItems extends pw.StatelessWidget {
                               width: (__innerColumnWidths[columnIndex] - 20)
                                   .pdfWidth(_size),
                               child: pw.Text(
-                                "\$${((__itemInfo?.purchasePrice ?? 0) * (__itemInfo?.quantity ?? 0)).addCommaSeparator}",
+                                "${AcnooUtils.businessCurrency}${((__itemInfo?.purchasePrice ?? 0) * (__itemInfo?.quantity ?? 0)).addCommaSeparator}",
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
@@ -4193,7 +4194,7 @@ class __LossProfitReportItems extends pw.StatelessWidget {
                               width: (__innerColumnWidths[columnIndex] - 20)
                                   .pdfWidth(_size),
                               child: pw.Text(
-                                "\$${__itemInfo?.totalPrice?.addCommaSeparator ?? '0'}",
+                                "${AcnooUtils.businessCurrency}${__itemInfo?.totalPrice?.addCommaSeparator ?? '0'}",
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
@@ -4208,7 +4209,7 @@ class __LossProfitReportItems extends pw.StatelessWidget {
                               width: (__innerColumnWidths[columnIndex] - 20)
                                   .pdfWidth(_size),
                               child: pw.Text(
-                                "\$${__itemInfo?.lossProfit?.addCommaSeparator ?? '0'}",
+                                "${AcnooUtils.businessCurrency}${__itemInfo?.lossProfit?.addCommaSeparator ?? '0'}",
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(
@@ -4242,7 +4243,7 @@ class __LossProfitReportItems extends pw.StatelessWidget {
                             '0',
                         "",
                         "",
-                        "\$${lossProfitData[index].saleDetails?.fold<num>(0, (p, n) => p + (n.lossProfit ?? 0)).addCommaSeparator ?? '0'}"
+                        "${AcnooUtils.businessCurrency}${lossProfitData[index].saleDetails?.fold<num>(0, (p, n) => p + (n.lossProfit ?? 0)).addCommaSeparator ?? '0'}"
                       ]
                           .map(
                             (titles) => pw.Padding(
@@ -4271,7 +4272,7 @@ class __LossProfitReportItems extends pw.StatelessWidget {
                 width: 85.pdfWidth(_size),
                 padding: pw.EdgeInsets.only(right: 10.pdfWidth(_size)),
                 child: pw.Text(
-                  "\$${(__totalSalePrice - __totalCost).addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${(__totalSalePrice - __totalCost).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).paragraphStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -4353,7 +4354,7 @@ class __IncomeReportItems extends pw.StatelessWidget {
                         style: _cellStyle,
                       ),
                       pw.Text(
-                        "\$${eV.value.amount?.addCommaSeparator ?? 0}",
+                        "${AcnooUtils.businessCurrency}${eV.value.amount?.addCommaSeparator ?? 0}",
                         textAlign: pw.TextAlign.end,
                         style: pw.Theme.of(context).defaultTextStyle.copyWith(
                               fontSize: 12.pdfWidth(_size),
@@ -4389,7 +4390,7 @@ class __IncomeReportItems extends pw.StatelessWidget {
                       ),
                 ),
                 pw.Text(
-                  "\$${incomeList.fold<num>(0, (p, e) => p + (e.amount ?? 0)).addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${incomeList.fold<num>(0, (p, e) => p + (e.amount ?? 0)).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -4482,7 +4483,7 @@ class __ExpenseReportItems extends pw.StatelessWidget {
                         style: _cellStyle,
                       ),
                       pw.Text(
-                        "\$${eV.value.amount?.addCommaSeparator ?? 0}",
+                        "${AcnooUtils.businessCurrency}${eV.value.amount?.addCommaSeparator ?? 0}",
                         textAlign: pw.TextAlign.end,
                         style: pw.Theme.of(context).defaultTextStyle.copyWith(
                               fontSize: 12.pdfWidth(_size),
@@ -4518,7 +4519,7 @@ class __ExpenseReportItems extends pw.StatelessWidget {
                       ),
                 ),
                 pw.Text(
-                  "\$${expenseList.fold<num>(0, (p, e) => p + (e.amount ?? 0)).addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${expenseList.fold<num>(0, (p, e) => p + (e.amount ?? 0)).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),

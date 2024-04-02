@@ -16,6 +16,7 @@ class ProductCard extends StatelessWidget {
     required this.stockQty,
     this.lowStockQty,
   });
+
   final Function()? onTap;
   final String productName;
   final num freeQty;
@@ -137,11 +138,9 @@ class ProductCard extends StatelessWidget {
                     ),
                     Text.rich(
                       TextSpan(
-                        text: '${AcnooUtils.businessCurrency}${(
-                          AcnooUtils.numberFormatter(
-                            inputNumber: discountPrice ?? salesPrice,
-                          ),
-                        )} ',
+                        text: '${AcnooUtils.businessCurrency}${(AcnooUtils.numberFormatter(
+                          inputNumber: discountPrice ?? salesPrice,
+                        ))} ',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -149,9 +148,7 @@ class ProductCard extends StatelessWidget {
                         ),
                         children: [
                           TextSpan(
-                            text: discountPrice == null
-                                ? null
-                                : "${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(2)}",
+                            text: discountPrice == null ? null : "${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(2)}",
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 12.spMax,
                               color: AcnooAppColors.kParagraphColor,
@@ -181,9 +178,7 @@ class ProductCard extends StatelessWidget {
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
-                        color: stockQty <= (lowStockQty ?? 0)
-                            ? AcnooAppColors.k05
-                            : AcnooAppColors.k09,
+                        color: stockQty <= (lowStockQty ?? 0) ? AcnooAppColors.k05 : AcnooAppColors.k09,
                       ),
                     )
                   ],

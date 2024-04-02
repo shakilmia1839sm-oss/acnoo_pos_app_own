@@ -332,7 +332,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                                     ),
                                     DataCell(
                                       Text(
-                                        '\$${(_history?.amount ?? 0).toStringAsFixed(2)}',
+                                        '${AcnooUtils.businessCurrency}${(_history?.amount ?? 0).toStringAsFixed(2)}',
                                       ),
                                     ),
                                   ],

@@ -78,21 +78,21 @@ class _SalePurchaseInvoice extends StatelessWidget {
               children: [
                 //Subtotal Amount
                 Text(
-                  '\$${(controller.saleInvoice?.totalAmount ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
+                  '${AcnooUtils.businessCurrency}${(controller.saleInvoice?.totalAmount ?? controller.purchaseInvoice?.totalAmount)?.toStringAsFixed(2) ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
                 Text(
-                  '\$${controller.saleInvoice?.discount ?? controller.purchaseInvoice?.discount ?? 0}',
+                  '${AcnooUtils.businessCurrency}${controller.saleInvoice?.discount ?? controller.purchaseInvoice?.discount ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
                 Text(
-                  '\$${controller.saleInvoice?.vatAmount ?? controller.purchaseInvoice?.vat ?? 0}',
+                  '${AcnooUtils.businessCurrency}${controller.saleInvoice?.vatAmount ?? controller.purchaseInvoice?.vat ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
 
                 //Delivery Charge
                 Text(
-                  '\$${0}',
+                  '${AcnooUtils.businessCurrency}${0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ),
               ],
@@ -140,7 +140,7 @@ class _SalePurchaseInvoice extends StatelessWidget {
               children: [
                 //Total Payble Amount
                 Text(
-                  '\$${(controller.saleInvoice?.grandTotal ?? controller.purchaseInvoice?.grandTotal)?.toStringAsFixed(2) ?? 0}',
+                  '${AcnooUtils.businessCurrency}${(controller.saleInvoice?.grandTotal ?? controller.purchaseInvoice?.grandTotal)?.toStringAsFixed(2) ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -149,13 +149,13 @@ class _SalePurchaseInvoice extends StatelessWidget {
 
                 //Paid Amount
                 Text(
-                  '\$${(controller.saleInvoice?.paidAmount ?? controller.purchaseInvoice?.paidAmount)?.toStringAsFixed(2) ?? 0}',
+                  '${AcnooUtils.businessCurrency}${(controller.saleInvoice?.paidAmount ?? controller.purchaseInvoice?.paidAmount)?.toStringAsFixed(2) ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
 
                 //Due Amount
                 Text(
-                  '\$${(controller.saleInvoice?.dueAmount ?? controller.purchaseInvoice?.dueAmount)?.toStringAsFixed(2) ?? 0}',
+                  '${AcnooUtils.businessCurrency}${(controller.saleInvoice?.dueAmount ?? controller.purchaseInvoice?.dueAmount)?.toStringAsFixed(2) ?? 0}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 12),
                 ).marginOnly(bottom: 4),
               ],
@@ -233,7 +233,7 @@ class _DueInvoice extends StatelessWidget {
               children: List.generate(
                 (amounts?.length ?? 0),
                 (index) => Text(
-                  '\$${AcnooUtils.numberFormatter(inputNumber: amounts?[index] ?? 0)}',
+                  '${AcnooUtils.businessCurrency}${AcnooUtils.numberFormatter(inputNumber: amounts?[index] ?? 0)}',
                 ),
               ),
             )
@@ -300,7 +300,7 @@ class _DueInvoice extends StatelessWidget {
                 ),
               ),
               Text(
-                '\$${amounts?.fold<num>(0, (previousValue, element) => previousValue + element)}',
+                '${AcnooUtils.businessCurrency}${amounts?.fold<num>(0, (previousValue, element) => previousValue + element)}',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,

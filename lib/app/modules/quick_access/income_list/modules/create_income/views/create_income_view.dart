@@ -173,7 +173,7 @@ class CreateIncomeView extends StatelessWidget {
                           controller: controller.amountController,
                           decoration: InputDecoration(
                             labelText: 'Amount',
-                            hintText: 'Ex. \$150',
+                            hintText: 'Ex. ${AcnooUtils.businessCurrency}150',
                           ),
                           // keyboardType: TextInputType.number,
                           autovalidateMode: AutovalidateMode.onUserInteraction,

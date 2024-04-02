@@ -224,7 +224,7 @@ class DueCollectionView extends StatelessWidget {
                                             children: [
                                               TextSpan(
                                                 text:
-                                                    '\$${(controller.selectedParty.value?.balance?.abs() ?? 0).addCommaSeparator}',
+                                                    '${AcnooUtils.businessCurrency}${(controller.selectedParty.value?.balance?.abs() ?? 0).addCommaSeparator}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -362,7 +362,7 @@ class DueCollectionView extends StatelessWidget {
                                                     'Balance',
                                                   ),
                                                   tralingSubtitle: Text(
-                                                    "\$${(dueParty.balance ?? 0).abs()}",
+                                                    "${AcnooUtils.businessCurrency}${(dueParty.balance ?? 0).abs()}",
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -414,7 +414,7 @@ class DueCollectionView extends StatelessWidget {
                                                     'Balance',
                                                   ),
                                                   tralingSubtitle: Text(
-                                                    "\$${(party.balance ?? 0).abs()}",
+                                                    "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs()}",
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -491,7 +491,7 @@ class DueCollectionView extends StatelessWidget {
                                             ),
                                           ),
                                           Obx(() => Text(
-                                                '\$${AcnooUtils.numberFormatter(inputNumber: controller.invoiceDueAmount.value)}',
+                                                '${AcnooUtils.businessCurrency}${AcnooUtils.numberFormatter(inputNumber: controller.invoiceDueAmount.value)}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -571,7 +571,7 @@ class DueCollectionView extends StatelessWidget {
                                             ),
                                           ),
                                           Obx(() => Text(
-                                                '\$${AcnooUtils.numberFormatter(inputNumber: controller.dueAmount.value)}',
+                                                '${AcnooUtils.businessCurrency}${AcnooUtils.numberFormatter(inputNumber: controller.dueAmount.value)}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(

@@ -1163,12 +1163,12 @@ class AddNewProductNewView extends StatelessWidget {
       if (hasLowQty) "Low Qty": variation.lowQuantity?.addCommaSeparator,
     };
     Map<String, String?> _priceData = {
-      "Purchase": "\$${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales": "\$${(variation.salePrice ?? 0).addCommaSeparator}",
-      "Wholesale": "\$${(variation.wholesalePrice ?? 0).addCommaSeparator}",
-      "Dealer": "\$${(variation.dealerPrice ?? 0).addCommaSeparator}",
+      "Purchase": "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
+      "Sales": "${AcnooUtils.businessCurrency}${(variation.salePrice ?? 0).addCommaSeparator}",
+      "Wholesale": "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
+      "Dealer": "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
       "Discount": variation.discountType == 'Fixed'
-          ? "\$${(variation.discount ?? 0).addCommaSeparator}"
+          ? "${AcnooUtils.businessCurrency}${(variation.discount ?? 0).addCommaSeparator}"
           : "${(variation.discount ?? 0).addCommaSeparator}%",
     };
 

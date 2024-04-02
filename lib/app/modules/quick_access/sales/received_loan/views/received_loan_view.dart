@@ -98,7 +98,7 @@ class ReceivedLoanView extends GetView<ReceivedLoanController> {
 
                         //TODO: Add Subtraction functionality
                         Text(
-                          '\$500',
+                          '${AcnooUtils.businessCurrency}500',
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             color: AcnooAppColors.k05,
                             fontSize: 13,
@@ -296,7 +296,7 @@ class ReceivedLoanView extends GetView<ReceivedLoanController> {
                                       ),
                                     ),
                                     Text(
-                                      '\$2000',
+                                      '${AcnooUtils.businessCurrency}2000',
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
                                         fontSize: 16.spMax,

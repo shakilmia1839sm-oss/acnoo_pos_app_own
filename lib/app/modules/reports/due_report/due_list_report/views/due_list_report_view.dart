@@ -203,7 +203,7 @@ class DueListReportView extends StatelessWidget {
                     ),
               ),
               Text(
-                "\$${totalDue?.addCommaSeparator ?? '0'}",
+                "${AcnooUtils.businessCurrency}${totalDue?.addCommaSeparator ?? '0'}",
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AcnooAppColors.k02,
                     ),

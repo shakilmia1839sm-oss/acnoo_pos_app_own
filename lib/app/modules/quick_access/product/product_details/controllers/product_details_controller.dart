@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../widgets/constants.dart';
 import '../../product_list/controllers/product_list_controller.dart';
 
 class ProductDetailsController extends GetxController {
@@ -39,7 +40,7 @@ class ProductDetailsController extends GetxController {
         "Expire Date": DateFormat('dd/MM/yyyy').format(product.expireDate!),
       "Total Qty": _totalQty.addCommaSeparator,
       "Free Qty": _freeQty.addCommaSeparator,
-      "Total Value": "\$${_totalStockValue.addCommaSeparator}",
+      "Total Value": "${AcnooUtils.businessCurrency}${_totalStockValue.addCommaSeparator}",
     };
 
     productDetails = _newData;

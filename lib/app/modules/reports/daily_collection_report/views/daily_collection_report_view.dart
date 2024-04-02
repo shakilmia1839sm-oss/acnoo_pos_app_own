@@ -183,7 +183,7 @@ class DailyCollectionReportView extends StatelessWidget {
                           ),
                     ),
                     Text(
-                      '\$5000.00',
+                      '${AcnooUtils.businessCurrency}5000.00',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),

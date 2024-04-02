@@ -182,8 +182,8 @@ class AcnooDropdownSearchItem<T> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: {
-                    'Purchase': "\$$purchasePrice",
-                    'Sale': "\$$salePrice",
+                    'Purchase': "${AcnooUtils.businessCurrency}$purchasePrice",
+                    'Sale': "${AcnooUtils.businessCurrency}$salePrice",
                   }
                       .entries
                       .map(

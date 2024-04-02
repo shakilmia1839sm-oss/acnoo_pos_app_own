@@ -23,8 +23,8 @@ class BankAccountsView extends StatelessWidget {
               Text('Bank Account'),
               Text(
                 controller.isLoading.value
-                    ? "\$0"
-                    : "\$${AcnooUtils.numberFormatter(inputNumber: controller.totalBalance.value)}",
+                    ? "${AcnooUtils.businessCurrency}0"
+                    : "${AcnooUtils.businessCurrency}${AcnooUtils.numberFormatter(inputNumber: controller.totalBalance.value)}",
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 16.sp,
                 ),

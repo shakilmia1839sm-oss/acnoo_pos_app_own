@@ -170,7 +170,7 @@ class OrderCard extends StatelessWidget {
                     ),
                     children: [
                       TextSpan(
-                        text: '\$76.00',
+                        text: '${AcnooUtils.businessCurrency}76.00',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: AcnooAppColors.k02,

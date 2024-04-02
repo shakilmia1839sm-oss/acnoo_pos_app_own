@@ -131,7 +131,7 @@ class LedgerListView extends StatelessWidget {
                     ),
               ),
               Text(
-                "\$${closingBalance.abs().addCommaSeparator}",
+                "${AcnooUtils.businessCurrency}${closingBalance.abs().addCommaSeparator}",
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AcnooAppColors.k02,
                     ),

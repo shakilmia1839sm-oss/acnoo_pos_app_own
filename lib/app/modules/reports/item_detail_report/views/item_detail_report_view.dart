@@ -362,7 +362,7 @@ class ItemDetailCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '\$${purchasePrice.toStringAsFixed(0)}',
+                      '${AcnooUtils.businessCurrency}${purchasePrice.toStringAsFixed(0)}',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
@@ -384,7 +384,7 @@ class ItemDetailCard extends StatelessWidget {
                     Text.rich(
                       TextSpan(
                         text:
-                            '\$${(discountPrice ?? salesPrice).toStringAsFixed(0)}  ',
+                            '${AcnooUtils.businessCurrency}${(discountPrice ?? salesPrice).toStringAsFixed(0)}  ',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           fontWeight: FontWeight.w500,
@@ -394,7 +394,7 @@ class ItemDetailCard extends StatelessWidget {
                           TextSpan(
                             text: discountPrice == null
                                 ? null
-                                : "\$${salesPrice.toStringAsFixed(0)}",
+                                : "${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(0)}",
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 12.spMax,
                               color: AcnooAppColors.kParagraphColor,

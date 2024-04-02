@@ -112,7 +112,7 @@ class IncomeReportView extends StatelessWidget {
                   ObxValue(
                     (totalIncome) => __OverviewContainer2(
                       title: 'Total Income',
-                      value: "\$${totalIncome.value.addCommaSeparator}",
+                      value: "${AcnooUtils.businessCurrency}${totalIncome.value.addCommaSeparator}",
                     ),
                     controller.totalIncome,
                   ),
@@ -176,7 +176,7 @@ class IncomeReportView extends StatelessWidget {
                       ),
                 ),
                 Text(
-                  "\$${item.amount?.addCommaSeparator ?? 'N/A'}",
+                  "${AcnooUtils.businessCurrency}${item.amount?.addCommaSeparator ?? 'N/A'}",
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontSize: 16,
                       ),

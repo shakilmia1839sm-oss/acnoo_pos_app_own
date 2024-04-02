@@ -39,7 +39,7 @@ class OverviewContainer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              showDollaSign ? "\$${formatAmount(amount)}" : "$amount",
+              showDollaSign ? "${AcnooUtils.businessCurrency}${formatAmount(amount)}" : "$amount",
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

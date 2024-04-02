@@ -191,7 +191,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                   ),
                             ),
                             Text(
-                              '${(widget.fromReturn ? widget.selectedQty - _returnqty : widget.selectedQty).addCommaSeparator}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${(widget.salePrice).addCommaSeparator} = \$${num.tryParse(((widget.fromReturn ? (widget.selectedQty - _returnqty) : widget.selectedQty) * widget.salePrice).toStringAsFixed(2))?.addCommaSeparator ?? 0}',
+                              '${(widget.fromReturn ? widget.selectedQty - _returnqty : widget.selectedQty).addCommaSeparator}${widget.productUnit != null ? " ${widget.productUnit}" : ''} x ${(widget.salePrice).addCommaSeparator} = ${AcnooUtils.businessCurrency}${num.tryParse(((widget.fromReturn ? (widget.selectedQty - _returnqty) : widget.selectedQty) * widget.salePrice).toStringAsFixed(2))?.addCommaSeparator ?? 0}',
                               textAlign: TextAlign.end,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 14.sp,
@@ -372,7 +372,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                             ),
                           ),
                           Text(
-                            '\$${widget.discount.addCommaSeparator}',
+                            '${AcnooUtils.businessCurrency}${widget.discount.addCommaSeparator}',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.sp,
                               color: AcnooAppColors.k05,
@@ -398,7 +398,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                         ),
                       ),
                       Text(
-                        '\$${widget.tax.addCommaSeparator}',
+                        '${AcnooUtils.businessCurrency}${widget.tax.addCommaSeparator}',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.sp,
                           color: AcnooAppColors.k03,

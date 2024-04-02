@@ -261,12 +261,12 @@ class ProductDetailsView extends StatelessWidget {
       if (variation.warehouseId != null) "Warehouse": variation.warehouse?.name,
     };
     Map<String, String?> _priceData = {
-      "Purchase": "\$${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales": "\$${(variation.unitPrice ?? 0).addCommaSeparator}",
-      "Wholesale": "\$${(variation.wholesalePrice ?? 0).addCommaSeparator}",
-      "Dealer": "\$${(variation.dealerPrice ?? 0).addCommaSeparator}",
+      "Purchase": "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
+      "Sales": "${AcnooUtils.businessCurrency}${(variation.unitPrice ?? 0).addCommaSeparator}",
+      "Wholesale": "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
+      "Dealer": "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
       "Discount": variation.discountType?.trim().toLowerCase() == 'fixed'
-          ? "\$${(variation.discount ?? 0).addCommaSeparator}"
+          ? "${AcnooUtils.businessCurrency}${(variation.discount ?? 0).addCommaSeparator}"
           : "${(variation.discountInPercent ?? 0).addCommaSeparator}%",
     };
 

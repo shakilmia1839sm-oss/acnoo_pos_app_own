@@ -128,7 +128,7 @@ class EmployeeListTab extends StatelessWidget {
                       ),
                       //Salary
                       Text(
-                        '\$20,000',
+                        '${AcnooUtils.businessCurrency}20,000',
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(fontSize: 16.spMax),
                       ),

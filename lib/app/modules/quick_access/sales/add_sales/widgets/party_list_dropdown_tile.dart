@@ -57,7 +57,7 @@ class PartiesListDropdownTile extends StatelessWidget {
               ),
               RSizedBox(height: 4),
               Text(
-                "\$${balance}",
+                "${AcnooUtils.businessCurrency}${balance}",
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 13.sp,
                   color:

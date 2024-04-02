@@ -291,7 +291,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
                                         children: [
                                           TextSpan(
                                             text:
-                                                '\$${controller.packages.values.toList()[index]['discountPrice']} ',
+                                                '${AcnooUtils.businessCurrency}${controller.packages.values.toList()[index]['discountPrice']} ',
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               fontSize: 18.spMax,
@@ -309,7 +309,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
                                           ),
                                           TextSpan(
                                             text:
-                                                '\$${controller.packages.values.toList()[index]['price']} ',
+                                                '${AcnooUtils.businessCurrency}${controller.packages.values.toList()[index]['price']} ',
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               fontSize: 14.spMax,

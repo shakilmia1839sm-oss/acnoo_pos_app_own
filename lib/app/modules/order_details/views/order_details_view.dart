@@ -240,7 +240,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                                   ),
                                 ),
                                 Text(
-                                  '\$70.00',
+                                  '${AcnooUtils.businessCurrency}70.00',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.k03,
@@ -262,7 +262,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                                   ),
                                 ),
                                 Text(
-                                  '- \$6.00',
+                                  '- ${AcnooUtils.businessCurrency}6.00',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.k03,
@@ -284,7 +284,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                                   ),
                                 ),
                                 Text(
-                                  '\$0.00',
+                                  '${AcnooUtils.businessCurrency}0.00',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.k03,
@@ -306,7 +306,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                                   ),
                                 ),
                                 Text(
-                                  '\$76.00',
+                                  '${AcnooUtils.businessCurrency}76.00',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     fontWeight: FontWeight.w500,
@@ -464,7 +464,7 @@ class OrderedItemCard extends StatelessWidget {
                   ),
                   children: [
                     TextSpan(
-                      text: '\$50.00',
+                      text: '${AcnooUtils.businessCurrency}50.00',
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         color: AcnooAppColors.k02,

@@ -260,9 +260,9 @@ class LossProfitInfoView extends StatelessWidget {
                           children: {
                             e.product?.name ?? 'N/A': TextAlign.start,
                             "${e.quantity ?? 'N/A'}": TextAlign.center,
-                            "\$${(((e.lossProfit ?? 0) <= 0) ? 0 : e.lossProfit)?.abs().addCommaSeparator}":
+                            "${AcnooUtils.businessCurrency}${(((e.lossProfit ?? 0) <= 0) ? 0 : e.lossProfit)?.abs().addCommaSeparator}":
                                 TextAlign.center,
-                            "\$${(((e.lossProfit ?? 0) >= 0) ? 0 : e.lossProfit)?.abs().addCommaSeparator}":
+                            "${AcnooUtils.businessCurrency}${(((e.lossProfit ?? 0) >= 0) ? 0 : e.lossProfit)?.abs().addCommaSeparator}":
                                 TextAlign.center,
                           }
                               .entries

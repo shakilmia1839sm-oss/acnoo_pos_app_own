@@ -255,7 +255,7 @@ class AddSalesView extends StatelessWidget {
                                             children: [
                                               TextSpan(
                                                 text:
-                                                    '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
+                                                    '${AcnooUtils.businessCurrency}${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -371,7 +371,7 @@ class AddSalesView extends StatelessWidget {
                                                   ),
                                                 ),
                                                 tralingSubtitle: Text(
-                                                  "\$${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
+                                                  "${AcnooUtils.businessCurrency}${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -467,7 +467,7 @@ class AddSalesView extends StatelessWidget {
                                                     ),
                                                   ),
                                                   tralingSubtitle: Text(
-                                                    "\$${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
+                                                    "${AcnooUtils.businessCurrency}${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -732,7 +732,7 @@ class AddSalesView extends StatelessWidget {
                                         children: [
                                           TextSpan(
                                             text:
-                                                '\$${controller.discountAmount.addCommaSeparator}',
+                                                '${AcnooUtils.businessCurrency}${controller.discountAmount.addCommaSeparator}',
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               color: AcnooAppColors.k02,
@@ -797,7 +797,7 @@ class AddSalesView extends StatelessWidget {
                                           children: [
                                             TextSpan(
                                               text:
-                                                  '\$${controller.calculateSubtotalAmount().addCommaSeparator}',
+                                                  '${AcnooUtils.businessCurrency}${controller.calculateSubtotalAmount().addCommaSeparator}',
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
@@ -1123,7 +1123,7 @@ class AddSalesView extends StatelessWidget {
                                               decoration: AcnooInputDecoration
                                                   .kUnstyledTextField,
                                               child: Text(
-                                                "\$${num.tryParse(controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount).toStringAsFixed(2))?.addCommaSeparator ?? 0}",
+                                                "${AcnooUtils.businessCurrency}${num.tryParse(controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount).toStringAsFixed(2))?.addCommaSeparator ?? 0}",
                                                 textAlign: TextAlign.end,
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
@@ -1218,7 +1218,7 @@ class AddSalesView extends StatelessWidget {
                                               decoration: AcnooInputDecoration
                                                   .kUnstyledTextField
                                                   .copyWith(
-                                                hintText: '\$0',
+                                                hintText: '${AcnooUtils.businessCurrency}0',
                                               ),
                                               onChanged: (value) {
                                                 final num _received =
@@ -1271,7 +1271,7 @@ class AddSalesView extends StatelessWidget {
                                           ),
                                           Expanded(
                                             child: Text(
-                                              '\$${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount)) : controller.dueAmount).toStringAsFixed(2)}',
+                                              '${AcnooUtils.businessCurrency}${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount)) : controller.dueAmount).toStringAsFixed(2)}',
                                               textAlign: TextAlign.end,
                                               style: AcnooTextStyle
                                                   .kSubtitleText
@@ -1412,7 +1412,7 @@ class AddSalesView extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    '\$${controller.dueAmount.toStringAsFixed(2)}',
+                                    '${AcnooUtils.businessCurrency}${controller.dueAmount.toStringAsFixed(2)}',
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14.sp,
@@ -1505,7 +1505,7 @@ class AddSalesView extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          '\$${controller.totalLoanAmount.toStringAsFixed(2)}',
+                                          '${AcnooUtils.businessCurrency}${controller.totalLoanAmount.toStringAsFixed(2)}',
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 20.sp,

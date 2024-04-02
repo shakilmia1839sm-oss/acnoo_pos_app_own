@@ -125,7 +125,7 @@ class TransactionInfoWidget extends StatelessWidget {
 
                 //Total Amount
                 Text(
-                  'Total  : \$' +
+                  'Total  : ${AcnooUtils.businessCurrency}' +
                       (salesType.contains('Loan')
                           ? '${totalAmount?.toStringAsFixed(2)}, $totalInstallment Installment'
                           : '${totalAmount?.toStringAsFixed(2)}'),
@@ -139,7 +139,7 @@ class TransactionInfoWidget extends StatelessWidget {
 
                 //Paid Amount
                 Text(
-                  'Paid : \$' +
+                  'Paid : ${AcnooUtils.businessCurrency}' +
                       (salesType.contains('Loan')
                           ? '${paidAmount?.toStringAsFixed(2)}, $paidInstallment Installment'
                           : '${paidAmount?.toStringAsFixed(2)}'),
@@ -154,8 +154,8 @@ class TransactionInfoWidget extends StatelessWidget {
                 //Due / Return Amount
                 Text(
                   status == 'Return'
-                      ? 'Return: \$${returnAmount?.toStringAsFixed(2) ?? ''}'
-                      : 'Due: \$${dueAmount?.toStringAsFixed(2) ?? ''}',
+                      ? 'Return: ${AcnooUtils.businessCurrency}${returnAmount?.toStringAsFixed(2) ?? ''}'
+                      : 'Due: ${AcnooUtils.businessCurrency}${dueAmount?.toStringAsFixed(2) ?? ''}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 13.spMax,
                     fontWeight: FontWeight.w500,
@@ -380,7 +380,7 @@ class LossProfitInfoWidget extends StatelessWidget {
 
                 //Total Amount
                 Text(
-                  'Sale  : \$' +
+                  'Sale  : ${AcnooUtils.businessCurrency}' +
                       (salesType.contains('Loan')
                           ? '${totalAmount?.toStringAsFixed(2)}, $totalInstallment Installment'
                           : '${totalAmount?.toStringAsFixed(2)}'),
@@ -394,7 +394,7 @@ class LossProfitInfoWidget extends StatelessWidget {
 
                 //Paid Amount
                 Text(
-                  'Profit : \$' +
+                  'Profit : ${AcnooUtils.businessCurrency}' +
                       (salesType.contains('Loan')
                           ? '${profitAmount?.toStringAsFixed(2)}, $paidInstallment Installment'
                           : '${profitAmount?.toStringAsFixed(2)}'),
@@ -409,8 +409,8 @@ class LossProfitInfoWidget extends StatelessWidget {
                 //Due / Return Amount
                 Text(
                   status == 'Return'
-                      ? 'Return: \$${returnAmount?.toStringAsFixed(2) ?? ''}'
-                      : 'Loss: \$${lossAmount?.toStringAsFixed(2) ?? ''}',
+                      ? 'Return: ${AcnooUtils.businessCurrency}${returnAmount?.toStringAsFixed(2) ?? ''}'
+                      : 'Loss: ${AcnooUtils.businessCurrency}${lossAmount?.toStringAsFixed(2) ?? ''}',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,

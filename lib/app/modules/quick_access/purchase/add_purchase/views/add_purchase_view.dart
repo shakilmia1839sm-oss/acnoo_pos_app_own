@@ -352,7 +352,7 @@ class AddPurchaseView extends StatelessWidget {
                                             children: [
                                               TextSpan(
                                                 text:
-                                                    '\$${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
+                                                    '${AcnooUtils.businessCurrency}${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -474,7 +474,7 @@ class AddPurchaseView extends StatelessWidget {
                                                   ),
                                                 ),
                                                 tralingSubtitle: Text(
-                                                  "\$${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
+                                                  "${AcnooUtils.businessCurrency}${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -570,7 +570,7 @@ class AddPurchaseView extends StatelessWidget {
                                                     ),
                                                   ),
                                                   tralingSubtitle: Text(
-                                                    "\$${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
+                                                    "${AcnooUtils.businessCurrency}${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -992,7 +992,7 @@ class AddPurchaseView extends StatelessWidget {
                                               children: [
                                                 TextSpan(
                                                   text:
-                                                      '\$${controller.discountAmount.addCommaSeparator}',
+                                                      '${AcnooUtils.businessCurrency}${controller.discountAmount.addCommaSeparator}',
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -1063,7 +1063,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 children: [
                                                   TextSpan(
                                                     text:
-                                                        '\$${controller.subtotalAmount.addCommaSeparator}',
+                                                        '${AcnooUtils.businessCurrency}${controller.subtotalAmount.addCommaSeparator}',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -1440,7 +1440,7 @@ class AddPurchaseView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField,
                                                     child: Text(
-                                                      "\$${controller.grandTotal.addCommaSeparator}",
+                                                      "${AcnooUtils.businessCurrency}${controller.grandTotal.addCommaSeparator}",
                                                       textAlign: TextAlign.end,
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
@@ -1542,7 +1542,7 @@ class AddPurchaseView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField
                                                             .copyWith(
-                                                      hintText: '\$0',
+                                                      hintText: '${AcnooUtils.businessCurrency}0',
                                                     ),
                                                     onChanged: (value) {
                                                       final num _received =
@@ -1598,7 +1598,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '\$${num.tryParse(controller.dueAmount.toStringAsFixed(2))?.addCommaSeparator ?? 0}',
+                                                    '${AcnooUtils.businessCurrency}${num.tryParse(controller.dueAmount.toStringAsFixed(2))?.addCommaSeparator ?? 0}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
@@ -1741,7 +1741,7 @@ class AddPurchaseView extends StatelessWidget {
                                         ),
                                       ),
                                       Text(
-                                        '\$4000.00',
+                                        '${AcnooUtils.businessCurrency}4000.00',
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           fontSize: 14.sp,

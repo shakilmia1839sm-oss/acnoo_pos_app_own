@@ -203,7 +203,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
                   Column(
                     children: [
                       Text(
-                        '\$400,000.00',
+                        '${AcnooUtils.businessCurrency}400,000.00',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.spMax,
                           fontWeight: FontWeight.w600,
@@ -229,7 +229,7 @@ class PartyStatementReportView extends GetView<PartyStatementReportController> {
                   Column(
                     children: [
                       Text(
-                        '\$50,000.00',
+                        '${AcnooUtils.businessCurrency}50,000.00',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.spMax,
                           fontWeight: FontWeight.w600,

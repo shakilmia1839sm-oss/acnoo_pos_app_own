@@ -74,7 +74,7 @@ class __LoanTile extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Total Installment : \$50,000/10',
+                        'Total Installment : ${AcnooUtils.businessCurrency}50,000/10',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: AcnooAppColors.kParagraphColor,
                             ),

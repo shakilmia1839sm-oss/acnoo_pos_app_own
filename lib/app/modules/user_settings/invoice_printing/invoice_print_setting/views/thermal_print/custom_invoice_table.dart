@@ -113,7 +113,7 @@ class CustomTable extends StatelessWidget {
             ...List.generate(
               itemCount,
               (index) => Text(
-                '\$${unitPrices?[index].toStringAsFixed(2) ?? "0"}',
+                '${AcnooUtils.businessCurrency}${unitPrices?[index].toStringAsFixed(2) ?? "0"}',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 12,
                   color: AcnooAppColors.kParagraphColor,
@@ -140,7 +140,7 @@ class CustomTable extends StatelessWidget {
             ...List.generate(
               itemCount,
               (index) => Text(
-                '\$${((unitPrices?[index] ?? 0) * (quantities?[index] ?? 0)).toStringAsFixed(2)}',
+                '${AcnooUtils.businessCurrency}${((unitPrices?[index] ?? 0) * (quantities?[index] ?? 0)).toStringAsFixed(2)}',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
