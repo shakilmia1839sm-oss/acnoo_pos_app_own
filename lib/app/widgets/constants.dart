@@ -245,7 +245,7 @@ class AcnooUtils {
     final _data = _box.readData(_storageKeys.businessCurrency);
     if (_data != null && _data is String) {
       final _currency = jsonDecode(_data);
-      return _currency['symbol'];
+      return (_currency?['symbol'] as String?) ?? '';
     }
     return '';
   }

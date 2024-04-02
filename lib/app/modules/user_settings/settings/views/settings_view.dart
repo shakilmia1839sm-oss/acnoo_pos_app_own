@@ -2,6 +2,7 @@ import 'package:atlas_icons/atlas_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -143,7 +144,11 @@ class SettingsView extends StatelessWidget {
                                         ?.withOpacity(0.15),
                                     child: Icon(navItem.value['icon']),
                                   ),
-                                  title: Text(navItem.key),
+                                  title: Text(
+                                    navItem.key,
+                                    style:
+                                        Theme.of(context).textTheme.bodyLarge,
+                                  ),
                                   titleTextStyle: Theme.of(context)
                                       .textTheme
                                       .titleSmall
@@ -160,18 +165,7 @@ class SettingsView extends StatelessWidget {
                                                     cur.Currencies?>(
                                               context,
                                               value: selectedCurrency.value,
-                                              items: controller.currencies
-                                                  .map(
-                                                    (currency) =>
-                                                        DropdownMenuItem<
-                                                            cur.Currencies?>(
-                                                      child: Text(
-                                                        '${currency.isoCode ?? 'N/A'} ${currency.symbol ?? 'N/A'}',
-                                                      ),
-                                                      value: currency,
-                                                    ),
-                                                  )
-                                                  .toList(),
+                                              items: controller.currencies,
                                               onChanged: (value) {
                                                 selectedCurrency(value);
                                                 controller.handleSavingSettings(
@@ -210,22 +204,41 @@ class SettingsView extends StatelessWidget {
 
   Widget _buildCurrencyDropdown<T>(
     BuildContext context, {
-    T? value,
-    void Function(T? value)? onChanged,
-    required List<DropdownMenuItem<T>> items,
+    cur.Currencies? value,
+    void Function(cur.Currencies? value)? onChanged,
+    required List<cur.Currencies?> items,
   }) {
-    return DropdownButton2<T>(
+    final _textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontWeight: FontWeight.w400,
+        );
+    return DropdownButton2<cur.Currencies?>(
       key: ValueKey('business_currency'),
-      hint: Text('Select one'),
+      hint: Text('Select one', style: _textStyle),
       underline: SizedBox.shrink(),
       alignment: AlignmentDirectional.centerEnd,
       style: AcnooDropdownStyle.textStyle,
       iconStyleData: AcnooDropdownStyle.iconStyle,
-      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+      dropdownStyleData: DropdownStyleData(
+        maxHeight: 300,
+        width: MediaQuery.of(context).size.width * 0.325,
+        offset: const Offset(-10, -10),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
+      ),
       menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
       isDense: true,
       value: value,
-      items: items,
+      items: <DropdownMenuItem<cur.Currencies?>>[
+        ...items.map(
+          (currency) => DropdownMenuItem<cur.Currencies?>(
+            key: ValueKey(currency.hashCode.toString()),
+            child: Text(
+              '${currency?.isoCode ?? 'N/A'} ${currency?.symbol ?? 'N/A'}',
+              style: _textStyle,
+            ),
+            value: currency,
+          ),
+        )
+      ],
       onChanged: onChanged,
     );
   }

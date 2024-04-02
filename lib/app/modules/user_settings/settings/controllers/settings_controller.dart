@@ -9,9 +9,9 @@ import '../../../../../services/storage_service/local_storage_service.dart';
 
 class SettingsController extends GetxController {
   //----------------------Dependencies----------------------//
-  final box = Get.find<AcnooLocalStorageService>();
+  final _box = Get.find<AcnooLocalStorageService>();
   final businessSettings = Get.find<BusinessSettingsRepository>();
-  final storageKeys = AcnooLocalStorageKeys();
+  final _storageKeys = AcnooLocalStorageKeys();
   //----------------------Dependencies----------------------//
 
   //----------------------Business Settings----------------------//
@@ -24,8 +24,8 @@ class SettingsController extends GetxController {
     drawerSettings['application']?['currency_id'] =
         selectedCurrency.value?.id?.toString();
     businessSettings.setBusinessCurrency = selectedCurrency.value?.symbol ?? '';
-    box.writeData<String?>(
-      storageKeys.businessCurrency,
+    _box.writeData<String?>(
+      _storageKeys.businessCurrency,
       jsonEncode(selectedCurrency.value?.toJson()),
     );
     /*Set Business Currency*/
@@ -47,8 +47,10 @@ class SettingsController extends GetxController {
   }
   //----------------------Business Settings----------------------//
 
+  //----------------------Business Currency----------------------//
   List<cur.Currencies> currencies = <cur.Currencies>[];
   Rx<cur.Currencies?> selectedCurrency = Rx<cur.Currencies?>(null);
+  //----------------------Business Currency----------------------//
 
   @override
   void onInit() async {
@@ -60,9 +62,16 @@ class SettingsController extends GetxController {
       );
       drawerSettings.addAll(_temp);
     });
-
+    final _noCurrency = cur.Currencies(
+      id: 0,
+      name: 'No Currency',
+      isoCode: 'No currency',
+      symbol: '',
+      defaults: 0,
+      status: 0,
+    );
     await businessSettings.fetchCurrency().then((cList) {
-      currencies = cList ?? [];
+      currencies = (cList ?? [])..insert(0, _noCurrency);
       final _bCurrency = drawerSettings['application']?['currency_id'];
       if (_bCurrency != null && _bCurrency is String?) {
         final _rCur = currencies.firstWhereOrNull(
