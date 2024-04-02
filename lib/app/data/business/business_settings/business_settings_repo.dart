@@ -3,13 +3,11 @@ import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
-import '../../../../services/storage_service/local_storage_service.dart';
 import 'business_currency_model.dart';
 import 'business_settings_model.dart' as bsm;
 
@@ -19,13 +17,14 @@ class BusinessSettingsRepository extends GetxService {
   final _apiConf = AcnooAppApi();
 
   Future<BusinessSettingsRepository> init() async {
-    _dioClient = dio.Dio(dio.BaseOptions(
-      sendTimeout: Duration(seconds: 20),
-      connectTimeout: Duration(seconds: 20),
-      receiveTimeout: Duration(seconds: 20),
-      baseUrl: AcnooAppApi().baseUrl,
-    ))
-      ..interceptors.add(
+    _dioClient = dio.Dio(
+      dio.BaseOptions(
+        sendTimeout: Duration(seconds: 20),
+        connectTimeout: Duration(seconds: 20),
+        receiveTimeout: Duration(seconds: 20),
+        baseUrl: AcnooAppApi().baseUrl,
+      ),
+    )..interceptors.add(
         PrettyDioLogger(
           requestHeader: true,
           requestBody: true,
@@ -39,7 +38,6 @@ class BusinessSettingsRepository extends GetxService {
 
   //-----------Request Header-------------//
   late String _token;
-
   set token(String value) => _token = value;
 
   Map<String, String?> _getHeaders({String? token}) {
@@ -53,7 +51,6 @@ class BusinessSettingsRepository extends GetxService {
 
     return headers;
   }
-
   //-----------Request Header-------------//
 
   //----------Http Client----------//
@@ -76,9 +73,13 @@ class BusinessSettingsRepository extends GetxService {
         ),
       );
 
-      final _model = response.statusCode == 200 ? bsm.BusinessSettingsModel.fromJson(response.data) : await _getModelFromLocal();
+      final _model = response.statusCode == 200
+          ? bsm.BusinessSettingsModel.fromJson(response.data)
+          : await _getModelFromLocal();
 
-      cloudSettings = reloadSettings ? _model.data?.baseSettings : cloudSettings ?? _model.data?.baseSettings;
+      cloudSettings = reloadSettings
+          ? _model.data?.baseSettings
+          : cloudSettings ?? _model.data?.baseSettings;
     } on dio.DioException catch (e) {
       print(e);
     }
@@ -144,7 +145,9 @@ class BusinessSettingsRepository extends GetxService {
     } on dio.DioException catch (e) {
       String? _errorMessage;
       switch (e.type) {
-        case dio.DioExceptionType.sendTimeout || dio.DioExceptionType.receiveTimeout || dio.DioExceptionType.connectionTimeout:
+        case dio.DioExceptionType.sendTimeout ||
+              dio.DioExceptionType.receiveTimeout ||
+              dio.DioExceptionType.connectionTimeout:
           _errorMessage = 'Could not save settings, please try again';
           break;
 
@@ -191,7 +194,9 @@ class BusinessSettingsRepository extends GetxService {
     } on dio.DioException catch (e) {
       String? _errorMessage;
       switch (e.type) {
-        case dio.DioExceptionType.sendTimeout || dio.DioExceptionType.receiveTimeout || dio.DioExceptionType.connectionTimeout:
+        case dio.DioExceptionType.sendTimeout ||
+              dio.DioExceptionType.receiveTimeout ||
+              dio.DioExceptionType.connectionTimeout:
           _errorMessage = 'Could not save settings, please try again';
           break;
 
@@ -204,54 +209,70 @@ class BusinessSettingsRepository extends GetxService {
       return _errorMessage;
     }
   }
-
   //-----------Update Settings-------------//
 
   InvoicePrintSettingsModel invoicePrintSettingsModel() {
     return InvoicePrintSettingsModel(
       companyInfo: PrintCompanyInfo(
-        showLogo: cloudSettings?.invoicePrintSettings?.companyInfo?.logo ?? false,
-        showAddress: cloudSettings?.invoicePrintSettings?.companyInfo?.address ?? false,
-        showEmail: cloudSettings?.invoicePrintSettings?.companyInfo?.email ?? false,
-        showMobile: cloudSettings?.invoicePrintSettings?.companyInfo?.mobile ?? false,
+        showLogo:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.logo ?? false,
+        showAddress:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.address ?? false,
+        showEmail:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.email ?? false,
+        showMobile:
+            cloudSettings?.invoicePrintSettings?.companyInfo?.mobile ?? false,
       ),
       printerSettings: PrinterSettings(
         normalPrinter: NormalPrinter(
-            paperSize: cloudSettings?.invoicePrintSettings?.printerSettings?.normalPrinter?.paperSize ?? 'A4',
+            paperSize: cloudSettings?.invoicePrintSettings?.printerSettings
+                    ?.normalPrinter?.paperSize ??
+                'A4',
             printFooterSettings: PrintFooterSettings(
-              showCustomMessage: cloudSettings?.invoicePrintSettings?.printFooterSettings?.showCustomMessage ?? false,
-              showMessageTitle: cloudSettings?.invoicePrintSettings?.printFooterSettings?.showMessageTitle ?? false,
+              showCustomMessage: cloudSettings?.invoicePrintSettings
+                      ?.printFooterSettings?.showCustomMessage ??
+                  false,
+              showMessageTitle: cloudSettings?.invoicePrintSettings
+                      ?.printFooterSettings?.showMessageTitle ??
+                  false,
               customMessagePDFModel: CustomMessagePDFModel(
-                messageTitle: cloudSettings?.invoicePrintSettings?.printFooterSettings?.messageTitle,
-                customMessage: cloudSettings?.invoicePrintSettings?.printFooterSettings?.messageBody,
+                messageTitle: cloudSettings
+                    ?.invoicePrintSettings?.printFooterSettings?.messageTitle,
+                customMessage: cloudSettings
+                    ?.invoicePrintSettings?.printFooterSettings?.messageBody,
               ),
             ),
-            textSize: switch (cloudSettings?.invoicePrintSettings?.printerSettings?.normalPrinter?.textSize) {
+            textSize: switch (cloudSettings?.invoicePrintSettings
+                ?.printerSettings?.normalPrinter?.textSize) {
               "SMALL" => PDFTextSizes.SMALL,
               "MEDIUM" => PDFTextSizes.MEDIUM,
               "LARGE" => PDFTextSizes.LARGE,
               _ => PDFTextSizes.MEDIUM,
             }),
         thermalPrinter: ThermalPrinter(
-          paperSize: cloudSettings?.invoicePrintSettings?.printerSettings?.thermalPrinter?.paperSize ?? '2 INCH',
+          paperSize: cloudSettings?.invoicePrintSettings?.printerSettings
+                  ?.thermalPrinter?.paperSize ??
+              '2 INCH',
         ),
       ),
       invoiceItem: PrintInvoiceItem(
-        showItemDiscount: cloudSettings?.invoicePrintSettings?.invoiceItem?.discount ?? false,
-        showItemWarranty: cloudSettings?.invoicePrintSettings?.invoiceItem?.warranty ?? false,
+        showItemDiscount:
+            cloudSettings?.invoicePrintSettings?.invoiceItem?.discount ?? false,
+        showItemWarranty:
+            cloudSettings?.invoicePrintSettings?.invoiceItem?.warranty ?? false,
       ),
       action: PrintAction(
-        invoiceShare: cloudSettings?.invoicePrintSettings?.action?.share ?? false,
-        normalPrint: cloudSettings?.invoicePrintSettings?.action?.print ?? false,
-        thermalPrinter: cloudSettings?.invoicePrintSettings?.action?.posPrint ?? false,
+        invoiceShare:
+            cloudSettings?.invoicePrintSettings?.action?.share ?? false,
+        normalPrint:
+            cloudSettings?.invoicePrintSettings?.action?.print ?? false,
+        thermalPrinter:
+            cloudSettings?.invoicePrintSettings?.action?.posPrint ?? false,
       ),
     );
   }
 
-  //___________currency setting_____________//
-
-  final Duration _defaultTimeOut = Duration(seconds: 20);
-
+  //-----------Currency Settings-------------//
   Future<List<Currencies>?> fetchCurrency() async {
     try {
       dio.Response _response = await _dioClient
@@ -262,7 +283,7 @@ class BusinessSettingsRepository extends GetxService {
         ),
       )
           .timeout(
-        _defaultTimeOut,
+        const Duration(seconds: 20),
         onTimeout: () {
           throw CustomTimeoutException(requestOptions: dio.RequestOptions());
         },
@@ -279,4 +300,8 @@ class BusinessSettingsRepository extends GetxService {
     }
     return null;
   }
+
+  String getBusinessCurrency = '';
+  set setBusinessCurrency(String value) => getBusinessCurrency = value;
+  //-----------Currency Settings-------------//
 }

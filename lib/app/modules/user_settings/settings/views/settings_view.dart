@@ -11,6 +11,8 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/settings_controller.dart';
+import '../../../../data/business/business_settings/business_currency_model.dart'
+    as cur;
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
@@ -42,7 +44,7 @@ class SettingsView extends StatelessWidget {
         "navigation": "/languages",
         "tileType": _TileType.route,
       },
-      "Business Currency": {
+      "Currency": {
         "icon": Icons.attach_money_outlined,
         "color": const Color(0xff00C84A),
         "navigation": '',
@@ -152,24 +154,21 @@ class SettingsView extends StatelessWidget {
                                       switch (
                                           navItem.key.trim().toLowerCase()) {
                                         'date format' => Text('dd/MM/yyyy'),
-                                        'business currency' =>
-
-                                          // TODO: [Alif Vaai] Add API data to this dropdown
-                                          ObxValue(
+                                        'currency' => ObxValue(
                                             (selectedCurrency) =>
-                                                _buildCurrencyDropdown<String?>(
+                                                _buildCurrencyDropdown<
+                                                    cur.Currencies?>(
                                               context,
                                               value: selectedCurrency.value,
                                               items: controller.currencies
                                                   .map(
                                                     (currency) =>
                                                         DropdownMenuItem<
-                                                            String?>(
+                                                            cur.Currencies?>(
                                                       child: Text(
                                                         '${currency.isoCode ?? 'N/A'} ${currency.symbol ?? 'N/A'}',
                                                       ),
-                                                      value: currency.id
-                                                          ?.toString(),
+                                                      value: currency,
                                                     ),
                                                   )
                                                   .toList(),
@@ -190,8 +189,7 @@ class SettingsView extends StatelessWidget {
                                       },
                                       switch (
                                           navItem.key.trim().toLowerCase()) {
-                                        ("business currency" ||
-                                              "date format") =>
+                                        ("currency" || "date format") =>
                                           SizedBox.shrink(),
                                         _ => Icon(FeatherIcons.chevronRight),
                                       }

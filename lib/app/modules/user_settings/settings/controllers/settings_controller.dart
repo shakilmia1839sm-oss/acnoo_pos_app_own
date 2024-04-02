@@ -1,18 +1,33 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
 
 import '../../../../data/business/business_settings/business_currency_model.dart'
     as cur;
 import '../../../../data/business/business_settings/business_settings_repo.dart';
+import '../../../../../services/storage_service/local_storage_service.dart';
 
 class SettingsController extends GetxController {
+  //----------------------Dependencies----------------------//
+  final box = Get.find<AcnooLocalStorageService>();
   final businessSettings = Get.find<BusinessSettingsRepository>();
+  final storageKeys = AcnooLocalStorageKeys();
+  //----------------------Dependencies----------------------//
+
+  //----------------------Business Settings----------------------//
   Map<String, Map<String, dynamic>> drawerSettings = {};
 
   Future<void> handleSavingSettings({
     Function(String error)? onError,
   }) async {
     /*Set Business Currency*/
-    drawerSettings['application']?['currency_id'] = selectedCurrency.value;
+    drawerSettings['application']?['currency_id'] =
+        selectedCurrency.value?.id?.toString();
+    businessSettings.setBusinessCurrency = selectedCurrency.value?.symbol ?? '';
+    box.writeData<String?>(
+      storageKeys.businessCurrency,
+      jsonEncode(selectedCurrency.value?.toJson()),
+    );
     /*Set Business Currency*/
 
     try {
@@ -24,15 +39,16 @@ class SettingsController extends GetxController {
         await onError?.call(_savedSettings);
       }
     } catch (error) {
+      print(error.toString());
       await onError?.call(
         'An unexpected error occurred while saving settings.',
       );
     }
   }
+  //----------------------Business Settings----------------------//
 
   List<cur.Currencies> currencies = <cur.Currencies>[];
-
-  Rx<String?> selectedCurrency = Rx<String?>(null);
+  Rx<cur.Currencies?> selectedCurrency = Rx<cur.Currencies?>(null);
 
   @override
   void onInit() async {
@@ -49,7 +65,10 @@ class SettingsController extends GetxController {
       currencies = cList ?? [];
       final _bCurrency = drawerSettings['application']?['currency_id'];
       if (_bCurrency != null && _bCurrency is String?) {
-        selectedCurrency(_bCurrency);
+        final _rCur = currencies.firstWhereOrNull(
+          (nCur) => nCur.id.toString() == _bCurrency,
+        );
+        selectedCurrency(_rCur);
       }
       update();
     });
