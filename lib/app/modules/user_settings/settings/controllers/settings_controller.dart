@@ -23,7 +23,6 @@ class SettingsController extends GetxController {
     /*Set Business Currency*/
     drawerSettings['application']?['currency_id'] =
         selectedCurrency.value?.id?.toString();
-    businessSettings.setBusinessCurrency = selectedCurrency.value?.symbol ?? '';
     _box.writeData<String?>(
       _storageKeys.businessCurrency,
       jsonEncode(selectedCurrency.value?.toJson()),
@@ -62,16 +61,9 @@ class SettingsController extends GetxController {
       );
       drawerSettings.addAll(_temp);
     });
-    final _noCurrency = cur.Currencies(
-      id: 0,
-      name: 'No Currency',
-      isoCode: 'No currency',
-      symbol: '',
-      defaults: 0,
-      status: 0,
-    );
+
     await businessSettings.fetchCurrency().then((cList) {
-      currencies = (cList ?? [])..insert(0, _noCurrency);
+      currencies = (cList ?? []);
       final _bCurrency = drawerSettings['application']?['currency_id'];
       if (_bCurrency != null && _bCurrency is String?) {
         final _rCur = currencies.firstWhereOrNull(

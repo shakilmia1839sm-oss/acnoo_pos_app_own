@@ -8,13 +8,18 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
-import 'business_currency_model.dart';
+import '../../../../services/storage_service/local_storage_service.dart';
+import 'business_currency_model.dart' as cur;
 import 'business_settings_model.dart' as bsm;
 
 part 'business_settings_title_dict.dart';
 
 class BusinessSettingsRepository extends GetxService {
+  //----------------------Dependencies----------------------//
+  final _box = Get.find<AcnooLocalStorageService>();
+  final _storageKeys = AcnooLocalStorageKeys();
   final _apiConf = AcnooAppApi();
+  //----------------------Dependencies----------------------//
 
   Future<BusinessSettingsRepository> init() async {
     _dioClient = dio.Dio(
@@ -55,7 +60,6 @@ class BusinessSettingsRepository extends GetxService {
 
   //----------Http Client----------//
   late dio.Dio _dioClient;
-
   //----------Http Client---------//
 
   bsm.BaseSettings? cloudSettings;
@@ -80,6 +84,22 @@ class BusinessSettingsRepository extends GetxService {
       cloudSettings = reloadSettings
           ? _model.data?.baseSettings
           : cloudSettings ?? _model.data?.baseSettings;
+
+      await fetchCurrency().then(
+        (cList) {
+          final _bCurrency =
+              cloudSettings?.product?.application?.toJson()['currency_id'];
+          if (_bCurrency != null && _bCurrency is String?) {
+            final _rCur = cList?.firstWhereOrNull(
+              (nCur) => nCur.id.toString() == _bCurrency,
+            );
+            _box.writeDataIfNull<String?>(
+              _storageKeys.businessCurrency,
+              jsonEncode(_rCur?.toJson()),
+            );
+          }
+        },
+      );
     } on dio.DioException catch (e) {
       print(e);
     }
@@ -91,7 +111,6 @@ class BusinessSettingsRepository extends GetxService {
     );
     return bsm.BusinessSettingsModel.fromJson(jsonDecode(_localJSON));
   }
-
   //-----------Get Settings-------------//
 
   //-----------Update Settings-------------//
@@ -273,7 +292,7 @@ class BusinessSettingsRepository extends GetxService {
   }
 
   //-----------Currency Settings-------------//
-  Future<List<Currencies>?> fetchCurrency() async {
+  Future<List<cur.Currencies>?> fetchCurrency() async {
     try {
       dio.Response _response = await _dioClient
           .get(
@@ -291,17 +310,25 @@ class BusinessSettingsRepository extends GetxService {
       ;
 
       if (_response.statusCode == 200) {
-        CurrencyModel _currencyModel = CurrencyModel.fromJson(_response.data);
+        cur.CurrencyModel _currencyModel =
+            cur.CurrencyModel.fromJson(_response.data);
 
-        return _currencyModel.data?.currencies;
+        return (_currencyModel.data?.currencies ?? [])
+          ..insert(
+            0,
+            cur.Currencies(
+                id: 0,
+                name: 'No Currency',
+                isoCode: 'No currency',
+                symbol: '',
+                defaults: 0,
+                status: 0),
+          );
       }
     } on dio.DioException catch (e) {
       throw Exception(e.message);
     }
     return null;
   }
-
-  String getBusinessCurrency = '';
-  set setBusinessCurrency(String value) => getBusinessCurrency = value;
   //-----------Currency Settings-------------//
 }
