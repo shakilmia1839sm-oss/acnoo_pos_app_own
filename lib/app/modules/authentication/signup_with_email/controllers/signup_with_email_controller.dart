@@ -5,12 +5,14 @@ import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/auth/user_authentication_provider.dart';
 import '../../../../shared_controller/form_validation_controller.dart';
 import '../../../../widgets/common_widgets.dart';
+import '../../../../data/business/business_settings/business_settings_repo.dart';
 
 class SignupWithEmailController extends GetxController {
   //-------------Other Dependency--------------//
   final formController = Get.put<AcnooFormController>(AcnooFormController());
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
+  final _businessSettings = Get.find<BusinessSettingsRepository>();
   //-------------Other Dependency--------------//
 
   //--------Providers--------//
@@ -87,9 +89,12 @@ class SignupWithEmailController extends GetxController {
                 'Unknown error occured, please try again';
           } else {
             final _token = result['data']['data']['token'];
+            _businessSettings.token = _token;
             _box.writeData(storageKeys.bearerToken, _token);
-            Get.close(1);
-            Get.offAndToNamed('/profile-setup');
+            await _businessSettings.getBusinessSettings().then((_) {
+              Get.close(1);
+              Get.offAndToNamed('/profile-setup');
+            });
           }
         }
         return null;

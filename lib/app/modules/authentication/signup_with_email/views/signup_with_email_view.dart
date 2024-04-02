@@ -12,7 +12,7 @@ import '../../../../widgets/constants.dart';
 import '../controllers/signup_with_email_controller.dart';
 
 class SignupWithEmailView extends StatelessWidget {
-  const SignupWithEmailView({Key? key}) : super(key: key);
+  const SignupWithEmailView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetX<SignupWithEmailController>(
