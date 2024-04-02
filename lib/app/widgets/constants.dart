@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/storage_service/local_storage_service.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
@@ -172,6 +173,8 @@ class AcnooLogo {
 }
 
 class AcnooUtils {
+  static final _box = Get.find<AcnooLocalStorageService>();
+  static final _storageKeys = AcnooLocalStorageKeys();
   static String numberFormatter({
     String locale = "en_US",
     required num inputNumber,
@@ -236,6 +239,15 @@ class AcnooUtils {
       }
     }
     return;
+  }
+
+  static String get businessCurrency {
+    final _data = _box.readData(_storageKeys.businessCurrency);
+    if (_data != null && _data is String) {
+      final _currency = jsonDecode(_data);
+      return _currency['symbol'];
+    }
+    return '';
   }
 }
 
