@@ -2,7 +2,6 @@ import 'package:atlas_icons/atlas_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -211,15 +210,16 @@ class SettingsView extends StatelessWidget {
     final _textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w400,
         );
+
     return DropdownButton2<cur.Currencies?>(
       key: ValueKey('business_currency'),
-      hint: Text('Select one', style: _textStyle),
+      // hint: Text('Select one', style: _textStyle),
       underline: SizedBox.shrink(),
       alignment: AlignmentDirectional.centerEnd,
       style: AcnooDropdownStyle.textStyle,
       iconStyleData: AcnooDropdownStyle.iconStyle,
       dropdownStyleData: DropdownStyleData(
-        maxHeight: 300,
+        maxHeight: 50 * 10,
         width: MediaQuery.of(context).size.width * 0.325,
         offset: const Offset(-10, -10),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
