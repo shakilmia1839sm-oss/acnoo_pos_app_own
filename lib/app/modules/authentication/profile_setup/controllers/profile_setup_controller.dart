@@ -4,6 +4,7 @@ import "package:flutter/material.dart";
 import "package:get/get.dart";
 
 import "../../../../../services/storage_service/local_storage_service.dart";
+import "../../../../data/business/business_settings/business_settings_repo.dart";
 import "../../../../data/user_info/user_info_repo.dart";
 import "../../../../shared_controller/image_picker_controller.dart";
 import "../../../../widgets/common_widgets.dart";
@@ -16,6 +17,7 @@ class ProfileSetupController extends GetxController {
   final storageKeys = AcnooLocalStorageKeys();
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final imagePickerController = Get.put(AcnooImagePickerController());
+  final _businessSettings = Get.find<BusinessSettingsRepository>();
   //--------Providers--------//
 
   //--------Get API Data---------//
@@ -58,11 +60,11 @@ class ProfileSetupController extends GetxController {
       <businessCategory.BusinessCategory>[].obs;
   Rx<int?> selectedCategoryId = Rx<int?>(null);
 
-  String bearer_token = '';
+  String _bearerToken = '';
   void handleSubmit({Widget? loadingWidget}) => Get.showOverlay(
         asyncFunction: () async {
           Map<String, dynamic>? _result = await userInfoRepo.editProfile(
-              token: bearer_token,
+              token: _bearerToken,
               // fullName: fullNameController.text,
               businessCategoryID: selectedCategoryId.value!,
               businessName: businessNameController.text,
@@ -85,7 +87,13 @@ class ProfileSetupController extends GetxController {
               );
             } else {
               await _box.writeData(storageKeys.profileUpdated, true);
-              Get.offAllNamed('/congratulation');
+              _businessSettings.token = _bearerToken;
+              await _businessSettings
+                  .getBusinessSettings(reloadSettings: true)
+                  .then((_) {
+                Get.close(1);
+                Get.offAllNamed('/congratulation');
+              });
             }
           }
         },
@@ -95,7 +103,7 @@ class ProfileSetupController extends GetxController {
   @override
   void onInit() async {
     getAPIData().then((value) async {
-      bearer_token = await _box.readData(storageKeys.bearerToken);
+      _bearerToken = await _box.readData(storageKeys.bearerToken);
       categoryList(userInfoRepo.businessCategory);
     });
 
