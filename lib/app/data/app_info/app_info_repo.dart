@@ -78,9 +78,13 @@ class AppInfoRepository {
         options: dio.Options(headers: _getHeaders()),
       );
 
-      final _model = faqModel.FaqListModel.fromJson(_response.data);
+      if (_response.statusCode == 200) {
+        final _model = faqModel.FaqListModel.fromJson(_response.data);
 
-      return _model;
+        return _model;
+      }
+
+      return null;
     } on dio.DioException catch (e) {
       return null;
     }
