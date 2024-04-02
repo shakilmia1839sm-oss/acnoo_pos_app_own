@@ -93,7 +93,7 @@ class BusinessSettingsRepository extends GetxService {
             final _rCur = cList?.firstWhereOrNull(
               (nCur) => nCur.id.toString() == _bCurrency,
             );
-            _box.writeDataIfNull<String?>(
+            _box.writeData<String?>(
               _storageKeys.businessCurrency,
               jsonEncode(_rCur?.toJson()),
             );
