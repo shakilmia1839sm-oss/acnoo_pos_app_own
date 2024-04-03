@@ -705,7 +705,7 @@ class AddItemsView extends StatelessWidget {
     bool isFree = false,
   }) async {
     if (controller.selectedProduct.value == null) {
-      showScaffoldToast(
+      return showScaffoldToast(
         context: context,
         message: "Please select a product first",
       );
@@ -732,11 +732,21 @@ class AddItemsView extends StatelessWidget {
             : SaleProductSerialNoPopup(
                 productName: controller.itemNameController.text,
                 availableSerials: isFree
-                    ? controller.availableFreeSerial
+                    ? [
+                        ...controller.availableFreeSerial.where(
+                          (p0) => !controller.selectedSerial.contains(p0),
+                        )
+                      ]
                     : controller.availableSerial,
                 selectedSerials: isFree
                     ? controller.selectedFreeSerial
                     : controller.selectedSerial,
+                freeSerials: [
+                  ...controller.availableFreeSerial.where(
+                    (p0) => !controller.selectedFreeSerial.contains(p0),
+                  )
+                ],
+                showFreeSL: !isFree,
                 isEditMode: controller.isEditMode,
                 onSave: (updatedSL) {
                   isFree

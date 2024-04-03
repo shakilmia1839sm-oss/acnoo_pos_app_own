@@ -279,8 +279,8 @@ class AddItemsController extends GetxController {
     }
 
     if (isEditMode) {
-      int itemIndex = _addedItemList.indexOf(selectedProduct.value!);
-      _addedItemList[itemIndex] = _currentItem;
+      int _itemIndex = Get.arguments['index'];
+      _addedItemList[_itemIndex] = _currentItem;
     } else {
       _addedItemList.add(_currentItem);
     }
