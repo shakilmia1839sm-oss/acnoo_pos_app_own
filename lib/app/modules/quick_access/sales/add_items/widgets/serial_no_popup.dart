@@ -10,6 +10,8 @@ class SaleProductSerialNoPopup extends StatefulWidget {
     required this.productName,
     required this.availableSerials,
     required this.selectedSerials,
+    this.freeSerials,
+    this.showFreeSL = true,
     this.isEditMode = false,
     required this.onSave,
   });
@@ -17,6 +19,8 @@ class SaleProductSerialNoPopup extends StatefulWidget {
   final String productName;
   final List<String> availableSerials;
   final List<String> selectedSerials;
+  final List<String>? freeSerials;
+  final bool showFreeSL;
   final bool isEditMode;
   final void Function(List<String> updatedSL)? onSave;
 
@@ -43,7 +47,17 @@ class _SaleProductSerialNoPopupState extends State<SaleProductSerialNoPopup> {
 
   @override
   void initState() {
-    _availableSL.addAll(widget.availableSerials);
+    _availableSL = [
+      if (widget.showFreeSL) ...[
+        'Main_widget_Serial',
+        ...widget.availableSerials,
+        'Free_widget_Serial',
+        ...(widget.freeSerials ?? [])
+      ] else ...[
+        ...widget.availableSerials
+      ]
+    ];
+
     _selectedSL.addAll(widget.selectedSerials);
 
     super.initState();
@@ -124,7 +138,8 @@ class _SaleProductSerialNoPopupState extends State<SaleProductSerialNoPopup> {
                   Flexible(
                     child: Text.rich(
                       TextSpan(
-                        text: "${_selectedSL.length} / ${_availableSL.length}",
+                        text:
+                            "${_selectedSL.length} / ${_availableSL.length - (widget.showFreeSL ? 2 : 0)}",
                         children: [
                           TextSpan(
                             text: 'Selected',
@@ -218,27 +233,36 @@ class _SaleProductSerialNoPopupState extends State<SaleProductSerialNoPopup> {
                               _availableSL.length,
                               (index) {
                                 final _serialNo = _availableSL[index];
-                                _foundSerial =
-                                    _serialNo.trim().toLowerCase().contains(
-                                          _serialController.text
-                                              .trim()
-                                              .toLowerCase(),
-                                        );
-                                return Visibility(
-                                  visible: _foundSerial,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 18),
-                                    child: _buildSerialNoWidget(
-                                      serialNo: _serialNo,
-                                      fromPurchase: false,
+                                final _serialNoLower =
+                                    _serialNo.trim().toLowerCase();
+                                final _searchTextLower =
+                                    _serialController.text.trim().toLowerCase();
+                                final _foundSerial =
+                                    _serialNoLower.contains(_searchTextLower);
+                                final _separator =
+                                    _serialNoLower.contains('_widget_');
 
-                                      // For Sales
-                                      isChecked: _selectedSL.contains(
-                                        _availableSL[index],
-                                      ),
-                                      onCheck: (value) =>
-                                          _selectSerial(_serialNo),
-                                    ),
+                                if (!_foundSerial) return SizedBox.shrink();
+
+                                if (_separator) {
+                                  return Text(
+                                    _serialNo.split('_widget_').join(' '),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.copyWith(
+                                          decoration: TextDecoration.underline,
+                                        ),
+                                  );
+                                }
+
+                                return Padding(
+                                  padding: const EdgeInsets.only(left: 18),
+                                  child: _buildSerialNoWidget(
+                                    serialNo: _serialNo,
+                                    isChecked: _selectedSL.contains(_serialNo),
+                                    onCheck: (value) =>
+                                        _selectSerial(_serialNo),
                                   ),
                                 );
                               },
@@ -280,12 +304,11 @@ class _SaleProductSerialNoPopupState extends State<SaleProductSerialNoPopup> {
 
   Widget _buildSerialNoWidget({
     required String serialNo,
-    required bool fromPurchase,
-    void Function()? onDelete,
     bool? isChecked = false,
     void Function(bool? value)? onCheck,
   }) {
     return ListTile(
+      onTap: () => onCheck?.call(isChecked),
       contentPadding: EdgeInsets.zero,
       visualDensity: VisualDensity(horizontal: -4, vertical: -4),
       title: Text(
@@ -294,20 +317,14 @@ class _SaleProductSerialNoPopupState extends State<SaleProductSerialNoPopup> {
           fontSize: 14,
         ),
       ),
-      trailing: fromPurchase
-          ? IconButton(
-              onPressed: onDelete,
-              icon: Icon(Icons.close),
-              iconSize: 16,
-            )
-          : Checkbox(
-              value: isChecked,
-              onChanged: onCheck,
-              visualDensity: VisualDensity(
-                horizontal: 4,
-                vertical: 4,
-              ),
-            ),
+      trailing: Checkbox(
+        value: isChecked,
+        onChanged: onCheck,
+        visualDensity: const VisualDensity(
+          horizontal: 4,
+          vertical: 4,
+        ),
+      ),
     );
   }
 }
