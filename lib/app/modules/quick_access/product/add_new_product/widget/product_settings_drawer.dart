@@ -25,7 +25,7 @@ class ProductSettingsDrawer extends StatelessWidget {
           children: [
             //Title
             Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
@@ -56,7 +56,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -66,7 +66,9 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
                                 child: Text(
                                   'Add Product/Item',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -74,24 +76,32 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              ...controller.drawerSettings["item_info"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.PRODUCT.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings["item_info"]![
-                                        entry.key] = value;
-                                    controller.update();
-                                  },
+                              const SizedBox(height: 4),
+                              if (controller.drawerSettings["item_info"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["item_info"]!.entries
+                                    .map(
+                                  (entry) => (entry.value is! bool)
+                                      ? SizedBox.shrink()
+                                      : BuildToggleRow(
+                                          title: controller
+                                                  .businessSettings.titleDict
+                                                  .getSettingsTitle(
+                                                ABSettingsType
+                                                        .PRODUCT.titlePrefix +
+                                                    entry.key,
+                                              ) ??
+                                              '',
+                                          value: entry.value,
+                                          onChanged: (value) {
+                                            controller.drawerSettings[
+                                                    "item_info"]![entry.key] =
+                                                value;
+                                            controller.update();
+                                          },
+                                        ),
                                 ),
-                              ),
                               /*
                                 //Barcode Scanner Type
                               Visibility(
@@ -164,7 +174,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                             */
                             ],
                           ),
-                          SizedBox(height: 24),
+                          const SizedBox(height: 24),
 
                           //Items Stock
                           Column(
@@ -172,7 +182,9 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
                                 child: Text(
                                   'Product Items Stock',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -180,28 +192,35 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              ...controller
-                                  .drawerSettings["item_stock"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.PRODUCT.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings["item_stock"]![
-                                        entry.key] = value;
-                                    controller.update();
-                                  },
+                              const SizedBox(height: 4),
+                              if (controller.drawerSettings["item_stock"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["item_stock"]!.entries
+                                    .map(
+                                  (entry) => (entry.value is! bool)
+                                      ? SizedBox.shrink()
+                                      : BuildToggleRow(
+                                          title: controller
+                                                  .businessSettings.titleDict
+                                                  .getSettingsTitle(
+                                                ABSettingsType
+                                                        .PRODUCT.titlePrefix +
+                                                    entry.key,
+                                              ) ??
+                                              '',
+                                          value: entry.value,
+                                          onChanged: (value) {
+                                            controller.drawerSettings[
+                                                    "item_stock"]![entry.key] =
+                                                value;
+                                            controller.update();
+                                          },
+                                        ),
                                 ),
-                              ),
                             ],
                           ),
-                          SizedBox(height: 24),
+                          const SizedBox(height: 24),
 
                           //Items Variation
                           Column(
@@ -209,7 +228,9 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
                                 child: Text(
                                   'Product Items Variation',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -217,27 +238,35 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              ...controller.drawerSettings["variation"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.PRODUCT.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings["variation"]![
-                                        entry.key] = value;
-                                    controller.update();
-                                  },
+                              const SizedBox(height: 4),
+                              if (controller.drawerSettings["variation"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["variation"]!.entries
+                                    .map(
+                                  (entry) => (entry.value is! bool)
+                                      ? SizedBox.shrink()
+                                      : BuildToggleRow(
+                                          title: controller
+                                                  .businessSettings.titleDict
+                                                  .getSettingsTitle(
+                                                ABSettingsType
+                                                        .PRODUCT.titlePrefix +
+                                                    entry.key,
+                                              ) ??
+                                              '',
+                                          value: entry.value,
+                                          onChanged: (value) {
+                                            controller.drawerSettings[
+                                                    "variation"]![entry.key] =
+                                                value;
+                                            controller.update();
+                                          },
+                                        ),
                                 ),
-                              ),
                             ],
                           ),
-                          SizedBox(height: 24),
+                          const SizedBox(height: 24),
 
                           //Items Price
                           Column(
@@ -245,7 +274,9 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
                                 child: Text(
                                   'Product Items Price',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -253,33 +284,40 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              ...controller.drawerSettings["price"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.PRODUCT.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.key == 'sale_price' ||
-                                          entry.key == 'purchase_price'
-                                      ? true
-                                      : entry.value,
-                                  onChanged: entry.key == 'sale_price' ||
-                                          entry.key == 'purchase_price'
-                                      ? null
-                                      : (value) {
-                                          controller.drawerSettings["price"]![
-                                              entry.key] = value;
-                                          controller.update();
-                                        },
+                              const SizedBox(height: 4),
+                              if (controller.drawerSettings["price"] != null)
+                                ...controller.drawerSettings["price"]!.entries
+                                    .map(
+                                  (entry) => (entry.value is! bool)
+                                      ? SizedBox.shrink()
+                                      : BuildToggleRow(
+                                          title: controller
+                                                  .businessSettings.titleDict
+                                                  .getSettingsTitle(
+                                                ABSettingsType
+                                                        .PRODUCT.titlePrefix +
+                                                    entry.key,
+                                              ) ??
+                                              '',
+                                          value: entry.key == 'sale_price' ||
+                                                  entry.key == 'purchase_price'
+                                              ? true
+                                              : entry.value,
+                                          onChanged: entry.key ==
+                                                      'sale_price' ||
+                                                  entry.key == 'purchase_price'
+                                              ? null
+                                              : (value) {
+                                                  controller.drawerSettings[
+                                                          "price"]![entry.key] =
+                                                      value;
+                                                  controller.update();
+                                                },
+                                        ),
                                 ),
-                              ),
                             ],
                           ),
-                          SizedBox(height: 24),
+                          const SizedBox(height: 24),
 
                           //Taxes & Discount
                           Column(
@@ -287,7 +325,9 @@ class ProductSettingsDrawer extends StatelessWidget {
                             children: [
                               Container(
                                 color: Color(0xffDFE7FF),
-                                padding: EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
                                 child: Text(
                                   'Vat, Taxes & Discount',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -295,25 +335,32 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              ...controller
-                                  .drawerSettings["taxes_discount"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.PRODUCT.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings[
-                                        "taxes_discount"]![entry.key] = value;
-                                    controller.update();
-                                  },
+                              const SizedBox(height: 4),
+                              if (controller.drawerSettings["taxes_discount"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["taxes_discount"]!.entries
+                                    .map(
+                                  (entry) => (entry.value is! bool)
+                                      ? SizedBox.shrink()
+                                      : BuildToggleRow(
+                                          title: controller
+                                                  .businessSettings.titleDict
+                                                  .getSettingsTitle(
+                                                ABSettingsType
+                                                        .PRODUCT.titlePrefix +
+                                                    entry.key,
+                                              ) ??
+                                              '',
+                                          value: entry.value,
+                                          onChanged: (value) {
+                                            controller.drawerSettings[
+                                                    "taxes_discount"]![
+                                                entry.key] = value;
+                                            controller.update();
+                                          },
+                                        ),
                                 ),
-                              ),
                             ],
                           ),
                         ],

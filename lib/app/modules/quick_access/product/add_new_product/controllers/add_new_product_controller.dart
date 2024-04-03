@@ -361,7 +361,7 @@ class AddNewProductController extends GetxController {
   //-------------Form Fields Props-------------//
 
   //Drawer Settings
-  Map<String, Map<String, bool>> drawerSettings = {};
+  Map<String, Map<String, dynamic>> drawerSettings = {};
 
   //-------------Add Product Function--------------//
   void handleAddProduct({Widget? loadingWidget}) => Get.showOverlay(
@@ -514,12 +514,10 @@ class AddNewProductController extends GetxController {
     checkIfEditMode(isEditMode).then((value) => update());
 
     businessSettings.cloudSettings?.product?.toJson().forEach((key, value) {
-      Map<String, Map<String, bool>> _temp = {};
+      Map<String, Map<String, dynamic>> _temp = {};
       _temp[key] = {};
       value.forEach((innerKey, innerValue) {
-        if (innerValue is bool) {
-          _temp[key]![innerKey] = innerValue;
-        }
+        _temp[key]![innerKey] = innerValue;
       });
       drawerSettings.addAll(_temp);
     });
