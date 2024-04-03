@@ -664,6 +664,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                             controller,
                                                             variation:
                                                                 _variation,
+                                                            isEditMode:
+                                                                controller
+                                                                    .isEditMode,
                                                           );
                                                         },
                                                         borderRadius:
@@ -1097,6 +1100,7 @@ class AddNewProductNewView extends StatelessWidget {
     BuildContext context,
     AddNewProductController controller, {
     productModel.CustomVariation? variation,
+    bool isEditMode = false,
   }) async {
     await Navigator.push(
       context,
@@ -1105,7 +1109,7 @@ class AddNewProductNewView extends StatelessWidget {
           previousList: controller.variationList,
           controller: controller,
           variation: variation,
-          isEditProduct: controller.isEditMode,
+          isEditProduct: isEditMode,
           onSave: (newVariation) {
             if (variation == null) {
               controller.variationList.add(newVariation);
@@ -1163,10 +1167,14 @@ class AddNewProductNewView extends StatelessWidget {
       if (hasLowQty) "Low Qty": variation.lowQuantity?.addCommaSeparator,
     };
     Map<String, String?> _priceData = {
-      "Purchase": "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales": "${AcnooUtils.businessCurrency}${(variation.salePrice ?? 0).addCommaSeparator}",
-      "Wholesale": "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
-      "Dealer": "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
+      "Purchase":
+          "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
+      "Sales":
+          "${AcnooUtils.businessCurrency}${(variation.salePrice ?? 0).addCommaSeparator}",
+      "Wholesale":
+          "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
+      "Dealer":
+          "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
       "Discount": variation.discountType == 'Fixed'
           ? "${AcnooUtils.businessCurrency}${(variation.discount ?? 0).addCommaSeparator}"
           : "${(variation.discount ?? 0).addCommaSeparator}%",
