@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
@@ -17,18 +16,21 @@ class _PartiesRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-  ))
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      responseHeader: false,
-      compact: false,
-    ));
+  final dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        compact: false,
+      ),
+    );
   final Duration _defaultTimeOut = Duration(seconds: 20);
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
@@ -144,41 +146,39 @@ class _PartiesRepository {
     List<AddPartyReferenceModel?>? reference,
   }) async {
     String token = await _getJWT();
-    dio.Dio dioClient = dio.Dio();
-
-    List<Reference> _convertedRef = [];
+    List<Map<String, dynamic>> _convertedRef = [];
 
     if (reference != null) {
       for (var ref in reference) {
         String? _refNID = ref?.imageFile != null
             ? await AcnooUtils.imageToBase64(ref?.imageFile)
             : null;
-        Reference _newRef = Reference(
-          name: ref?.name,
-          phone: ref?.phone,
-          email: ref?.email,
-          address: ref?.address,
-          nidPassImage: _refNID,
-        );
+        final _newRef = {
+          "name": ref?.name,
+          "phone": ref?.phone,
+          "email": ref?.email,
+          "address": ref?.address,
+          if (_refNID != null) "nid_pass_image": _refNID,
+        };
         if (!_convertedRef.contains(_newRef)) _convertedRef.add(_newRef);
       }
     }
 
-    PartiesPostModel newParty = PartiesPostModel(
-      name: partyName,
-      partyType: partyType,
-      phone: partyPhone,
-      openingBalance: openingBalance.isEmpty ? '0' : openingBalance,
-      openingBalanceType: openingBalanceType,
-      creditLimit: creditLimit ?? '',
-      date: asOfDate ?? DateTime.now(),
-      address: partyAddress ?? '',
-      email: partyEmail ?? '',
-      nidPassportImage: nidPassportImage ?? '',
-      reference: _convertedRef,
-    );
+    final _newParty = {
+      "name": partyName,
+      "party_type": partyType,
+      "phone": partyPhone,
+      "email": partyEmail,
+      "address": partyAddress,
+      "opening_balance": openingBalance.isEmpty ? '0' : openingBalance,
+      "opening_balance_type": openingBalanceType,
+      "credit_limit": creditLimit ?? '',
+      "date": DateFormat('dd/MM/yyyy').format(asOfDate ?? DateTime.now()),
+      if (nidPassportImage != null) "nid_passport_image": nidPassportImage,
+      "reference": _convertedRef,
+    };
     try {
-      dio.Response response = await dioClient.post(
+      dio.Response response = await _dioClient.post(
         _apiConf.baseUrl + _apiConf.partiesList,
         options: dio.Options(
           headers: {
@@ -186,7 +186,7 @@ class _PartiesRepository {
             "Accept": "application/json",
           },
         ),
-        data: jsonEncode(newParty),
+        data: _newParty,
       );
       return {
         "statusCode": response.statusCode,
@@ -215,41 +215,41 @@ class _PartiesRepository {
     List<AddPartyReferenceModel?>? reference,
   }) async {
     String token = await _getJWT();
-    dio.Dio dioClient = dio.Dio();
 
-    List<Reference> _convertedRef = [];
+    List<Map<String, dynamic>> _convertedRef = [];
 
     if (reference != null) {
       for (var ref in reference) {
         String? _refNID = ref?.imageFile != null
             ? await AcnooUtils.imageToBase64(ref?.imageFile)
             : null;
-        Reference _newRef = Reference(
-          name: ref?.name,
-          phone: ref?.phone,
-          email: ref?.email,
-          address: ref?.address,
-          nidPassImage: _refNID,
-        );
+        final _newRef = {
+          "name": ref?.name,
+          "phone": ref?.phone,
+          "email": ref?.email,
+          "address": ref?.address,
+          if (_refNID != null) "nid_pass_image": _refNID,
+        };
         if (!_convertedRef.contains(_newRef)) _convertedRef.add(_newRef);
       }
     }
 
-    PartiesPostModel newParty = PartiesPostModel(
-      name: partyName,
-      partyType: partyType,
-      phone: partyPhone,
-      openingBalance: openingBalance.isEmpty ? '0' : openingBalance,
-      openingBalanceType: openingBalanceType,
-      creditLimit: creditLimit ?? '',
-      date: asOfDate ?? DateTime.now(),
-      address: partyAddress ?? '',
-      email: partyEmail ?? '',
-      nidPassportImage: nidPassportImage ?? '',
-      reference: _convertedRef,
-    );
+    final _newParty = {
+      "name": partyName,
+      "party_type": partyType,
+      "phone": partyPhone,
+      "email": partyEmail,
+      "address": partyAddress,
+      "opening_balance": openingBalance.isEmpty ? '0' : openingBalance,
+      "opening_balance_type": openingBalanceType,
+      "credit_limit": creditLimit ?? '',
+      "date": DateFormat('dd/MM/yyyy').format(asOfDate ?? DateTime.now()),
+      if (nidPassportImage != null) "nid_passport_image": nidPassportImage,
+      "reference": _convertedRef,
+    };
+
     try {
-      dio.Response response = await dioClient.put(
+      dio.Response response = await _dioClient.put(
         _apiConf.baseUrl + _apiConf.partiesList + "/$partyId",
         options: dio.Options(
           headers: {
@@ -257,7 +257,7 @@ class _PartiesRepository {
             "Accept": "application/json",
           },
         ),
-        data: jsonEncode(newParty),
+        data: _newParty,
       );
       return {
         "statusCode": response.statusCode,

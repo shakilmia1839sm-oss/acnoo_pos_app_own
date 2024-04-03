@@ -54,8 +54,8 @@ class AddPartiesController extends GetxController
   Future<void> handleEditMode(bool mode) async {
     if (!mode) return;
 
-    var _data = Get.arguments?['editPartyValue'];
-    if (_data == null || _data is! pm.Party) return;
+    var _data = Get.arguments?['editPartyValue'] as pm.Party?;
+    if (_data == null) return;
 
     partyNameController.text = _data.name ?? '';
     selectedPartyType = int.tryParse(_data.partyType ?? '');
@@ -68,21 +68,23 @@ class AddPartiesController extends GetxController
 
     partyAddressController.text = _data.address ?? '';
     partyEmailController.text = _data.email ?? '';
-    partyReferences = _data.reference
-            ?.map((ref) => AddPartyReferenceModel(
-                  id: partyReferences.length,
-                  editing: false,
-                  name: ref.name ?? '',
-                  phone: ref.phone ?? '',
-                  address: ref.address,
-                  email: ref.email,
-                  nidPassImage: ref.nidPassImage,
-                ))
-            .toList() ??
-        [];
+
+    partyReferences.addAll(
+      _data.reference?.map((ref) => AddPartyReferenceModel(
+                id: partyReferences.length + 1,
+                editing: false,
+                name: ref.name ?? '',
+                phone: ref.phone ?? '',
+                address: ref.address,
+                email: ref.email,
+                nidPassImage: ref.nidPassImage,
+              )) ??
+          [],
+    );
 
     editPartyValue = _data;
   }
+
   //--------------------Set Edit Mode--------------------//
 
   //--------------------Form Field Props--------------------//
@@ -164,24 +166,23 @@ class AddPartiesController extends GetxController
 
   void setRefEditFields(int? refID) {
     if (refID == null) return;
+
+    partyReferences.forEach(
+      (element) => element?.editing = element.id == refID,
+    );
+
     referenceEditModel = partyReferences.firstWhereOrNull(
       (element) => element?.id == refID,
     );
+
     if (referenceEditModel == null) return;
 
-    referenceEditModel?.editing = false;
-
-    try {
-      referenceFullNameController.text = referenceEditModel?.name ?? '';
-      referencePhoneNumberController.text = referenceEditModel?.phone ?? '';
-      referenceEmailAddressController.text = referenceEditModel?.email ?? '';
-      referenceAddressController.text = referenceEditModel?.address ?? '';
-      referenceNidImage = referenceEditModel?.imageFile;
-      referenceEditModel?.editing = true;
-    } catch (e) {
-      print(e);
-    }
-
+    referenceFullNameController.text = referenceEditModel?.name ?? '';
+    referencePhoneNumberController.text = referenceEditModel?.phone ?? '';
+    referenceEmailAddressController.text = referenceEditModel?.email ?? '';
+    referenceAddressController.text = referenceEditModel?.address ?? '';
+    referenceNidImage = referenceEditModel?.imageFile;
+    referenceEditModel?.editing = true;
     update();
   }
 
@@ -197,7 +198,7 @@ class AddPartiesController extends GetxController
       phone: refPhone,
       email: refEmail,
       address: refAddress,
-      imageFile: referenceEditModel?.imageFile,
+      imageFile: refNidImage ?? referenceEditModel?.imageFile,
       nidPassImage: referenceEditModel?.nidPassImage,
       editing: false,
     );
@@ -276,10 +277,11 @@ class AddPartiesController extends GetxController
 
   @override
   void onInit() async {
-    asOfDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
-
     isEditMode = Get.arguments?['isEditMode'];
     await handleEditMode(isEditMode).then((_) => update());
+    if (!isEditMode) {
+      asOfDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    }
 
     businessSettings.cloudSettings?.partySettings
         ?.toJson()

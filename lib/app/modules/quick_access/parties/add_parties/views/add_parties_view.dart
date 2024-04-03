@@ -593,9 +593,7 @@ class __ReferenceTab extends StatelessWidget {
                   isEditing: _reference?.editing,
                   refName: _reference?.name ?? '',
                   refMobileNumber: _reference?.phone ?? '',
-                  onEdit: () {
-                    controller.setRefEditFields(_reference?.id);
-                  },
+                  onEdit: () => controller.setRefEditFields(_reference?.id),
                   onDelete: () {
                     controller.partyReferences.removeWhere(
                       (element) => element?.id == _reference?.id,
@@ -839,7 +837,7 @@ class __ReferenceTab extends StatelessWidget {
             ),
           ),
           (isEditing ?? false)
-              ? SizedBox()
+              ? const SizedBox.shrink()
               : Row(
                   children: [
                     IconButton(
