@@ -142,7 +142,7 @@ class _SaleProductSerialNoPopupState extends State<SaleProductSerialNoPopup> {
                             "${_selectedSL.length} / ${_availableSL.length - (widget.showFreeSL ? 2 : 0)}",
                         children: [
                           TextSpan(
-                            text: 'Selected',
+                            text: ' Selected',
                           ),
                         ],
                       ),
