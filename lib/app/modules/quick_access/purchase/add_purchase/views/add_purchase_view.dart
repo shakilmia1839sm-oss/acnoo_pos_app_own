@@ -868,6 +868,8 @@ class AddPurchaseView extends StatelessWidget {
                                                                             true,
                                                                         "item":
                                                                             product,
+                                                                        "index":
+                                                                            index,
                                                                       },
                                                                     )?.then(
                                                                       (value) {
@@ -1542,7 +1544,8 @@ class AddPurchaseView extends StatelessWidget {
                                                         AcnooInputDecoration
                                                             .kUnstyledTextField
                                                             .copyWith(
-                                                      hintText: '${AcnooUtils.businessCurrency}0',
+                                                      hintText:
+                                                          '${AcnooUtils.businessCurrency}0',
                                                     ),
                                                     onChanged: (value) {
                                                       final num _received =
