@@ -86,57 +86,65 @@ class WarehouseListView extends StatelessWidget {
                                           .toLowerCase(),
                                     ),
                               );
-                              final warehouse =
+                              final _warehouse =
                                   controller.warehouseRepo.warehouseList[index];
                               return Visibility(
                                 visible: controller.foundWarehouse.value,
                                 child: __buildWarehouseTile(
                                   context,
-                                  warehouse,
-                                  onTap: () => showModalBottomSheet(
-                                    context: context,
-                                    builder: (modalContext) =>
-                                        __buildBottomModal(
-                                      modalContext,
-                                      warehouse,
-                                      onDelete: () => showDialog(
-                                        context: context,
-                                        builder: (popupContext) =>
-                                            ShowRemoveAlert(
-                                          msg:
-                                              'Are you sure you want to remove this brand?',
-                                          onCancel: () =>
-                                              Navigator.pop(popupContext),
-                                          onYes: () async {
-                                            await controller
-                                                .deleteWarehouse(
-                                                  warehouse.id,
-                                                )
-                                                .then(
-                                                  (value) => Navigator.pop(
-                                                      popupContext),
-                                                );
-                                          },
+                                  _warehouse,
+                                  onTap: () => Get.arguments != null
+                                      ? Get.back(
+                                          result: _warehouse.id,
+                                          closeOverlays: true,
+                                        )
+                                      : showModalBottomSheet(
+                                          context: context,
+                                          builder: (modalContext) =>
+                                              __buildBottomModal(
+                                            modalContext,
+                                            _warehouse,
+                                            onDelete: () => showDialog(
+                                              context: context,
+                                              builder: (popupContext) =>
+                                                  ShowRemoveAlert(
+                                                msg:
+                                                    'Are you sure you want to remove this brand?',
+                                                onCancel: () =>
+                                                    Navigator.pop(popupContext),
+                                                onYes: () async {
+                                                  await controller
+                                                      .deleteWarehouse(
+                                                        _warehouse.id,
+                                                      )
+                                                      .then(
+                                                        (value) =>
+                                                            Navigator.pop(
+                                                                popupContext),
+                                                      );
+                                                },
+                                              ),
+                                            ),
+                                            onEdit: () async {
+                                              Navigator.pop(modalContext);
+                                              await Get.toNamed(
+                                                '/add-warehouse',
+                                                arguments: {
+                                                  'isEditMode': true,
+                                                  'editWarehouseValue':
+                                                      _warehouse,
+                                                },
+                                              )?.then((value) =>
+                                                  controller.update());
+                                            },
+                                          ),
+                                          isScrollControlled: true,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.vertical(
+                                              top: Radius.circular(30),
+                                            ),
+                                          ),
                                         ),
-                                      ),
-                                      onEdit: () async {
-                                        Navigator.pop(modalContext);
-                                        await Get.toNamed(
-                                          '/add-warehouse',
-                                          arguments: {
-                                            'isEditMode': true,
-                                            'editWarehouseValue': warehouse,
-                                          },
-                                        )?.then((value) => controller.update());
-                                      },
-                                    ),
-                                    isScrollControlled: true,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(30),
-                                      ),
-                                    ),
-                                  ),
                                 ),
                               );
                             },
