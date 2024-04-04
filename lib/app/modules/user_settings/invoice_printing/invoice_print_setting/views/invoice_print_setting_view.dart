@@ -39,12 +39,12 @@ class InvoicePrintSettingView extends StatelessWidget {
                 icon: Icon(MdiIcons.storefrontOutline),
               ),
              ), */
-            IconButton(
-              onPressed: () =>
-                  controller.scaffoldKey.currentState?.openEndDrawer(),
-              icon: Icon(
-                IconlyLight.setting,
-                size: 24,
+            Visibility(
+              visible: !controller.fromTransaction,
+              child: IconButton(
+                onPressed: () =>
+                    controller.scaffoldKey.currentState?.openEndDrawer(),
+                icon: Icon(IconlyLight.setting, size: 24),
               ),
             ),
           ],
@@ -217,12 +217,19 @@ class InvoicePrintSettingView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           child: switch (controller
               .drawerSettings['printer_settings']!['default_preview']) {
-            "A4" => AcnooA4PrintPreview(controller: controller),
+            "A4" => _getA4Preview(controller, controller.fromTransaction),
             "THERMAL" => AcnooThermalPrintPreview(controller: controller),
             _ => AcnooThermalPrintPreview(controller: controller),
           },
         ),
       ),
     );
+  }
+
+  Widget _getA4Preview(
+    InvoicePrintSettingController controller,
+    bool isPreview,
+  ) {
+    return AcnooA4PrintPreview(controller: controller);
   }
 }
