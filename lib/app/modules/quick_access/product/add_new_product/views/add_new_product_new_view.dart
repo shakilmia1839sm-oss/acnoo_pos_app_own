@@ -116,6 +116,18 @@ class AddNewProductNewView extends StatelessWidget {
               child: TextButton(
                 onPressed: () {
                   if (controller.formKey.currentState!.validate()) {
+                    if (controller.selectedProductType.value?.name ==
+                        'Variation') {
+                      if (controller.variationList.isEmpty) {
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Variation List cannot be empty',
+                        );
+
+                        return;
+                      }
+                    }
+
                     controller.isEditMode
                         ? controller.handleEditing(
                             loadingWidget: AcnooLoadingWidget(),
