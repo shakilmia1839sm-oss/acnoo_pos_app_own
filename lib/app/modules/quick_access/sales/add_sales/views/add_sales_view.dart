@@ -13,6 +13,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
@@ -74,7 +75,7 @@ class AddSalesView extends StatelessWidget {
                     child: Text('Cancel'),
                   ),
                 ),
-                RSizedBox(width: 20),
+                const RSizedBox(width: 20),
                 Expanded(
                   child: TextButton(
                     onPressed: () {
@@ -173,7 +174,8 @@ class AddSalesView extends StatelessWidget {
                                   //Time Field
                                   Visibility(
                                     visible: controller.drawerSettings[
-                                        'transaction_header']!['time']!,
+                                            'transaction_header']?['time'] ??
+                                        false,
                                     child: Expanded(
                                       child: TextFormField(
                                         controller: controller.timeController,
@@ -201,7 +203,7 @@ class AddSalesView extends StatelessWidget {
                                   )
                                 ],
                               ),
-                              RSizedBox(height: 16),
+                              const RSizedBox(height: 16),
                             ],
                           ),
 
@@ -224,7 +226,7 @@ class AddSalesView extends StatelessWidget {
                                       //   return null;
                                       // },
                                     ),
-                                    RSizedBox.vertical(20),
+                                    const RSizedBox.vertical(20),
                                     TextFormField(
                                       controller:
                                           controller.buyerPhoneController,
@@ -286,7 +288,7 @@ class AddSalesView extends StatelessWidget {
                                       ),
                                     ),
 
-                                    RSizedBox(height: 6),
+                                    const RSizedBox(height: 6),
 
                                     //Party List
                                     ObxValue(
@@ -502,7 +504,7 @@ class AddSalesView extends StatelessWidget {
                                       ),
                                       controller.customerList,
                                     ).marginOnly(bottom: 20),
-                                    RSizedBox(height: 20),
+                                    const RSizedBox(height: 20),
                                   ],
                                 ),
 
@@ -512,8 +514,9 @@ class AddSalesView extends StatelessWidget {
                             decoration: InputDecoration(labelText: 'Warehouse'),
                             style: AcnooDropdownStyle.textStyle,
                             iconStyleData: AcnooDropdownStyle.iconStyle,
-                            dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
                             buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                            dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                            menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                             items: [
                               //First Item
                               AcnooDropdownStyle.firstItem(
@@ -556,169 +559,252 @@ class AddSalesView extends StatelessWidget {
                           //Item Added
                           Column(
                             children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(
-                                    color: AcnooAppColors.kLine,
-                                  ),
-                                ),
-                                child: ExpansionWidget(
-                                  initiallyExpanded: true,
-                                  titleBuilder: (animationValue, easeInValue,
-                                          isExpanded, toggleFunction) =>
-                                      //Tittle Widget
-                                      InkWell(
-                                    onTap: () => toggleFunction(animated: true),
-                                    child: Container(
-                                      padding: REdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 10),
-                                      margin: REdgeInsets.all(6),
-                                      decoration: ShapeDecoration(
-                                        color: Color(0xffEEF3FF),
-                                        shape: RoundedRectangleBorder(
+                              FormField<List<TransactionableProduct>>(
+                                key: controller.itemState,
+                                initialValue: controller.selectedProducts,
+                                autovalidateMode:
+                                    AutovalidateMode.onUserInteraction,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Item cannot be empty';
+                                  }
+                                  return null;
+                                },
+                                builder: (field) {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(4),
+                                          border: Border.all(
+                                            color: field.hasError
+                                                ? AcnooAppColors.k06
+                                                : AcnooAppColors.kLine,
+                                          ),
                                         ),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Icon(isExpanded
-                                              ? UniconsLine.angle_up
-                                              : UniconsLine.angle_down),
-                                          SizedBox(width: 16.w),
-                                          Text(
-                                            'Item Added',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 15.sp,
-                                              fontWeight: FontWeight.w500,
+                                        child: ExpansionWidget(
+                                          initiallyExpanded: true,
+                                          titleBuilder: (animationValue,
+                                                  easeInValue,
+                                                  isExpanded,
+                                                  toggleFunction) =>
+                                              //Tittle Widget
+                                              InkWell(
+                                            onTap: () =>
+                                                toggleFunction(animated: true),
+                                            child: Container(
+                                              padding: REdgeInsets.symmetric(
+                                                horizontal: 12,
+                                                vertical: 10,
+                                              ),
+                                              margin: REdgeInsets.all(6),
+                                              decoration: ShapeDecoration(
+                                                color: Color(0xffEEF3FF),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(4),
+                                                ),
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  Icon(isExpanded
+                                                      ? UniconsLine.angle_up
+                                                      : UniconsLine.angle_down),
+                                                  Text(
+                                                    'Item Added',
+                                                    style: AcnooTextStyle
+                                                        .kSubtitleText
+                                                        .copyWith(
+                                                      fontSize: 15.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  content: controller.selectedProducts.isEmpty
-                                      ? Container(
-                                          height: 100.h,
-                                          alignment: Alignment.center,
-                                          child: Text('No item added yet!'),
-                                        )
-                                      : ListView.builder(
-                                          physics:
-                                              NeverScrollableScrollPhysics(),
-                                          shrinkWrap: true,
-                                          itemCount: controller
-                                              .selectedProducts.length,
-                                          itemBuilder: (context, index) {
-                                            final product = controller
-                                                .selectedProducts[index];
+                                          content: controller
+                                                  .selectedProducts.isEmpty
+                                              ? Container(
+                                                  height: 100.h,
+                                                  alignment: Alignment.center,
+                                                  child: Text(
+                                                      'No item added yet!'),
+                                                )
+                                              : ListView.builder(
+                                                  physics:
+                                                      const NeverScrollableScrollPhysics(),
+                                                  shrinkWrap: true,
+                                                  addAutomaticKeepAlives: false,
+                                                  itemCount: controller
+                                                      .selectedProducts.length,
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    final product = controller
+                                                            .selectedProducts[
+                                                        index];
 
-                                            return Obx(() => Padding(
-                                                  padding: REdgeInsets.only(
-                                                    top: index == 0 ? 12 : 0,
-                                                    bottom: index + 1 ==
-                                                            controller
-                                                                .selectedProducts
-                                                                .length
-                                                        ? 0
-                                                        : 4,
-                                                  ),
-                                                  child: Slidable(
-                                                    child: AddedItemWidget(
-                                                      onTap: () async =>
-                                                          await Get.toNamed(
-                                                        '/add-items',
-                                                        arguments: {
-                                                          "fromPurchase": false,
-                                                          "isEditMode": true,
-                                                          "item": product,
-                                                        },
-                                                      )?.then(
-                                                        (value) {
-                                                          controller
-                                                              .handleUpdatingValues(
-                                                            receivedAmount:
+                                                    final _variation = [
+                                                      product
+                                                          .variation
+                                                          ?.firstOrNull
+                                                          ?.color
+                                                          ?.name,
+                                                      product
+                                                          .variation
+                                                          ?.firstOrNull
+                                                          ?.size
+                                                          ?.name,
+                                                      product
+                                                          .variation
+                                                          ?.firstOrNull
+                                                          ?.weight
+                                                          ?.name,
+                                                      product
+                                                          .variation
+                                                          ?.firstOrNull
+                                                          ?.capacity
+                                                          ?.name,
+                                                      product
+                                                          .variation
+                                                          ?.firstOrNull
+                                                          ?.type
+                                                          ?.name,
+                                                    ];
+
+                                                    return Padding(
+                                                      padding: REdgeInsets.only(
+                                                        top:
+                                                            index == 0 ? 12 : 0,
+                                                        bottom: index + 1 ==
                                                                 controller
-                                                                    .receivedAmountController
-                                                                    .text,
-                                                          );
-                                                          controller.update();
-                                                        },
+                                                                    .selectedProducts
+                                                                    .length
+                                                            ? 0
+                                                            : 4,
                                                       ),
-                                                      serialNo: index + 1,
-                                                      productName:
-                                                          product.productName,
-                                                      freeQty: product
-                                                          .freeQuantity
-                                                          .toInt(),
-                                                      productUnit:
-                                                          product.unit?.name,
-                                                      salePrice: controller
-                                                          .getPriceBasedOnPartyType(
-                                                              product),
-                                                      selectedQty: product
-                                                          .quantity
-                                                          .toInt(),
-                                                      discount: product
-                                                              .discountInPercent ??
-                                                          0,
-                                                      showItemName: true,
-                                                      showItemQty: true,
-                                                      showItemPrice: controller
-                                                                  .drawerSettings[
-                                                              'item_info']![
-                                                          'sale_price']!,
-                                                      showFreeQty: controller
-                                                                  .drawerSettings[
-                                                              'item_info']![
-                                                          'free_quantity']!,
-                                                      showItemDiscount:
-                                                          controller.drawerSettings[
-                                                                  'item_info']![
-                                                              'discount']!,
-                                                      showItemTax: controller
-                                                              .drawerSettings[
-                                                          'item_info']!['tax']!,
-                                                    ),
-                                                    direction: Axis.horizontal,
-                                                    endActionPane: ActionPane(
-                                                      motion: ScrollMotion(),
-                                                      extentRatio: 0.18.w,
-                                                      children: [
-                                                        IconButton(
-                                                          onPressed: () {
-                                                            controller
-                                                                .salesRepo.items
-                                                                .remove(
-                                                              product,
-                                                            );
-                                                            controller
-                                                                .handleUpdatingValues(
-                                                              receivedAmount:
-                                                                  controller
-                                                                      .receivedAmountController
-                                                                      .text,
-                                                            );
-                                                            controller.update();
-                                                          },
-                                                          icon: Icon(
-                                                            IconlyBold.delete,
-                                                            color:
-                                                                AcnooAppColors
-                                                                    .k06,
+                                                      child: Slidable(
+                                                        key: ValueKey(
+                                                          product.hashCode,
+                                                        ),
+                                                        child: AddedItemWidget(
+                                                          onTap: () async =>
+                                                              await Get.toNamed(
+                                                            '/add-items',
+                                                            arguments: {
+                                                              "fromPurchase":
+                                                                  false,
+                                                              "isEditMode":
+                                                                  true,
+                                                              "item": product,
+                                                              "index": index,
+                                                            },
+                                                          )?.then(
+                                                            (value) {
+                                                              controller
+                                                                  .handleUpdatingValues(
+                                                                receivedAmount:
+                                                                    controller
+                                                                        .receivedAmountController
+                                                                        .text,
+                                                              );
+                                                              controller
+                                                                  .update();
+                                                            },
                                                           ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ));
-                                          },
+                                                          warehouseName: product
+                                                              .warehouseName,
+                                                          variation: _variation,
+                                                          serialNo: index + 1,
+                                                          productName: product
+                                                              .productName,
+                                                          freeQty: product
+                                                              .freeQuantity
+                                                              .toInt(),
+                                                          productUnit: product
+                                                              .unit?.name,
+                                                          salePrice: product
+                                                              .purchasePrice,
+                                                          selectedQty: product
+                                                              .quantity
+                                                              .toInt(),
+                                                          discount: product
+                                                                  .discount ??
+                                                              0,
+                                                          discountInPercent:
+                                                              product.discountInPercent ??
+                                                                  0,
+                                                          showItemName: true,
+                                                          showItemQty: true,
+                                                          showItemPrice: controller
+                                                                      .drawerSettings[
+                                                                  'item_info']![
+                                                              'sale_price']!,
+                                                          showFreeQty: controller
+                                                                      .drawerSettings[
+                                                                  'item_info']![
+                                                              'free_quantity']!,
+                                                          showItemDiscount:
+                                                              controller.drawerSettings[
+                                                                      'item_info']![
+                                                                  'discount']!,
+                                                          showItemTax: controller
+                                                                  .drawerSettings[
+                                                              'item_info']!['tax']!,
+                                                        ),
+                                                        direction:
+                                                            Axis.horizontal,
+                                                        endActionPane:
+                                                            ActionPane(
+                                                          motion:
+                                                              ScrollMotion(),
+                                                          extentRatio: 0.18.w,
+                                                          children: [
+                                                            IconButton(
+                                                              onPressed: () {
+                                                                controller
+                                                                    .salesRepo
+                                                                    .items
+                                                                    .remove(
+                                                                        product);
+                                                                controller
+                                                                    .update();
+                                                              },
+                                                              icon: Icon(
+                                                                IconlyBold
+                                                                    .delete,
+                                                                color:
+                                                                    AcnooAppColors
+                                                                        .k06,
+                                                              ),
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
                                         ),
-                                ),
+                                      ),
+                                      if (field.hasError)
+                                        Text(
+                                          field.errorText!,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                color: AcnooAppColors.k06,
+                                              ),
+                                        )
+                                    ],
+                                  );
+                                },
                               ),
-                              RSizedBox(height: 12),
+
                               //Subtotal Amount
                               Row(
                                 mainAxisAlignment:
@@ -757,7 +843,7 @@ class AddSalesView extends StatelessWidget {
                                   // ),
                                 ],
                               ),
-                              RSizedBox(height: 12),
+                              const RSizedBox(height: 12),
 
                               Visibility(
                                 visible: controller.salesRepo.items.isNotEmpty,
@@ -817,7 +903,7 @@ class AddSalesView extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              RSizedBox(height: 16),
+                              const RSizedBox(height: 16),
 
                               //Add New Item Button
                               GestureDetector(
@@ -852,7 +938,7 @@ class AddSalesView extends StatelessWidget {
                                         color: AcnooAppColors.kPrimary,
                                         size: 20.sp,
                                       ),
-                                      RSizedBox(width: 4),
+                                      const RSizedBox(width: 4),
                                       Text(
                                         'Add New',
                                         style: AcnooTextStyle.kSubtitleText
@@ -866,7 +952,7 @@ class AddSalesView extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 24),
+                              const RSizedBox(height: 24),
                             ],
                           ),
 
@@ -971,7 +1057,8 @@ class AddSalesView extends StatelessWidget {
                                                             .clearIfZero(controller
                                                                 .vatInPercentController),
                                                       ),
-                                                      RSizedBox(width: 10),
+                                                      const RSizedBox(
+                                                          width: 10),
 
                                                       //Tax In Cash
                                                       AcnooDiscountChip(
@@ -1060,7 +1147,8 @@ class AddSalesView extends StatelessWidget {
                                                           controller.update();
                                                         },
                                                       ),
-                                                      RSizedBox(width: 10),
+                                                      const RSizedBox(
+                                                          width: 10),
 
                                                       //Discount In Cash
                                                       AcnooDiscountChip(
@@ -1136,7 +1224,7 @@ class AddSalesView extends StatelessWidget {
                                           )
                                         ],
                                       ),
-                                      RSizedBox(height: 16),
+                                      const RSizedBox(height: 16),
                                       Row(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -1187,7 +1275,7 @@ class AddSalesView extends StatelessWidget {
                                                   ),
                                                 ),
                                               ),
-                                              RSizedBox(width: 12),
+                                              const RSizedBox(width: 12),
                                               Text(
                                                 'Received',
                                                 style: AcnooTextStyle
@@ -1218,7 +1306,8 @@ class AddSalesView extends StatelessWidget {
                                               decoration: AcnooInputDecoration
                                                   .kUnstyledTextField
                                                   .copyWith(
-                                                hintText: '${AcnooUtils.businessCurrency}0',
+                                                hintText:
+                                                    '${AcnooUtils.businessCurrency}0',
                                               ),
                                               onChanged: (value) {
                                                 final num _received =
@@ -1252,7 +1341,7 @@ class AddSalesView extends StatelessWidget {
                                           )
                                         ],
                                       ),
-                                      RSizedBox(height: 16),
+                                      const RSizedBox(height: 16),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
@@ -1313,7 +1402,7 @@ class AddSalesView extends StatelessWidget {
                                   color: AcnooAppColors.k03,
                                 ),
                               ),
-                              RSizedBox(width: 6),
+                              const RSizedBox(width: 6),
                               Icon(
                                 IconlyBold.wallet,
                                 size: 20.sp,
@@ -1343,7 +1432,7 @@ class AddSalesView extends StatelessWidget {
                                             ?.name ??
                                         '',
                                   ),
-                                  RSizedBox(width: 6),
+                                  const RSizedBox(width: 6),
                                   Icon(
                                     UniconsLine.angle_down,
                                     size: 16.sp,
@@ -1379,7 +1468,7 @@ class AddSalesView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    RSizedBox(height: 12),
+                    const RSizedBox(height: 12),
 
                     //Loan Facilities
                     Visibility(
@@ -1461,7 +1550,7 @@ class AddSalesView extends StatelessWidget {
                                                   .clearIfZero(controller
                                                       .interestInPercentController),
                                             ),
-                                            RSizedBox(width: 12),
+                                            const RSizedBox(width: 12),
 
                                             //Interest In Cash
                                             AcnooDiscountChip(
@@ -1559,7 +1648,7 @@ class AddSalesView extends StatelessWidget {
                                                   color: AcnooAppColors.k03,
                                                 ),
                                               ),
-                                              RSizedBox(height: 8),
+                                              const RSizedBox(height: 8),
 
                                               //Installment Count
                                               AcnooDiscountChip(
@@ -1582,7 +1671,7 @@ class AddSalesView extends StatelessWidget {
                                               ),
                                             ],
                                           ),
-                                          RSizedBox(width: 10)
+                                          const RSizedBox(width: 10)
                                         ],
                                       ),
                                     ),
@@ -1604,7 +1693,7 @@ class AddSalesView extends StatelessWidget {
                                               color: AcnooAppColors.k03,
                                             ),
                                           ),
-                                          RSizedBox(height: 8),
+                                          const RSizedBox(height: 8),
 
                                           //Installment Amount
                                           AcnooDiscountChip(
@@ -1727,7 +1816,7 @@ class AddSalesView extends StatelessWidget {
                                         ),
                                       ],
                                     ),
-                                    RSizedBox(height: 16),
+                                    const RSizedBox(height: 16),
                                     if (controller.selectedinstallmentType ==
                                             1 ||
                                         controller.selectedinstallmentType == 2)
@@ -2062,7 +2151,7 @@ class AddSalesView extends StatelessWidget {
                                   'transaction_header']!['image']!,
                               child: Row(
                                 children: [
-                                  RSizedBox(width: 10),
+                                  const RSizedBox(width: 10),
                                   InkWell(
                                     onTap: () => showDialog(
                                       context: context,

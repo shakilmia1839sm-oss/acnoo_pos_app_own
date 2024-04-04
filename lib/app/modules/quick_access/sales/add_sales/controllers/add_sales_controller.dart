@@ -263,6 +263,7 @@ class AddSalesController extends GetxController {
   //-----------Sales Editing Functions----------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
+  final itemState = GlobalKey<FormFieldState<List<TransactionableProduct>>>();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   //------Basic Info------//
