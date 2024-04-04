@@ -416,9 +416,13 @@ class AddItemsView extends StatelessWidget {
                                     if (value != null && value.isNotEmpty) {
                                       final freeQty = num.tryParse(value);
                                       if (freeQty != null) {
-                                        if (_product.freeQuantity > 0) {
-                                          if (_product.freeQuantity < freeQty) {
-                                            return "Insufficient free quantity";
+                                        if ((_product.productFreeQuantity ??
+                                                0) >
+                                            0) {
+                                          if ((_product.productFreeQuantity ??
+                                                  0) <
+                                              freeQty) {
+                                            return "Invalid free qty";
                                           }
                                         }
                                       }
