@@ -121,8 +121,10 @@ class AddItemsController extends GetxController {
       productId: product.id.toString(),
       variationId: product.variationId,
       productName: product.name ?? '',
-      quantity: product.quantity ?? 0,
-      freeQuantity: product.freeQuantity ?? 0,
+      productQuantity: product.quantity ?? 0,
+      productFreeQuantity: (product.freeQuantity ?? 0).toInt(),
+      quantity: 0,
+      freeQuantity: 0,
       purchasePrice: product.purchasePrice ?? 0,
       salePrice: product.salePrice ?? 0,
       wholesalePrice: product.wholesalePrice ?? 0,
@@ -236,7 +238,7 @@ class AddItemsController extends GetxController {
       quantity: num.tryParse(quantityController.text.removeComma) ?? 0,
       freeQuantity: freeQuantityController.text.isEmpty
           ? 0
-          : num.tryParse(freeQuantityController.text) ?? 0,
+          : num.tryParse(freeQuantityController.text.removeComma) ?? 0,
       purchasePrice:
           num.tryParse(purchasePriceController.text.removeComma) ?? 0,
       salePrice: num.tryParse(salesPriceController.text.removeComma) ?? 0,

@@ -10,6 +10,8 @@ class TransactionableProduct {
   num? discountInPercent;
   bool? isPercentDiscount;
   double? tax;
+  int? productQuantity;
+  int? productFreeQuantity;
   num quantity;
   num freeQuantity;
   num purchasePrice;
@@ -37,6 +39,8 @@ class TransactionableProduct {
     this.tax,
     required this.quantity,
     required this.freeQuantity,
+    this.productQuantity,
+    this.productFreeQuantity,
     required this.purchasePrice,
     required this.salePrice,
     required this.wholesalePrice,
@@ -61,6 +65,8 @@ class TransactionableProduct {
     num? discountInPercent,
     bool? isPercentDiscount,
     double? tax,
+    int? productQuantity,
+    int? productFreeQuantity,
     num? quantity,
     num? freeQuantity,
     num? purchasePrice,
@@ -88,6 +94,8 @@ class TransactionableProduct {
         tax: tax ?? this.tax,
         quantity: quantity ?? this.quantity,
         freeQuantity: freeQuantity ?? this.freeQuantity,
+        productQuantity: this.productQuantity,
+        productFreeQuantity: this.productFreeQuantity,
         purchasePrice: purchasePrice ?? this.purchasePrice,
         salePrice: salePrice ?? this.salePrice,
         wholesalePrice: wholesalePrice ?? this.wholesalePrice,
