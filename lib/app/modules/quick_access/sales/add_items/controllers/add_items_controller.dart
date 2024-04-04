@@ -98,6 +98,7 @@ class AddItemsController extends GetxController {
 
     final _isStandardProduct =
         product.productType?.trim().toLowerCase() == 'standard';
+    print('warehouse:${product.warehouseId}');
 
     final _stock = pdm.CustomVariation(
       color: pdc.ProductColor(id: product.colorId, name: product.color),
@@ -139,7 +140,9 @@ class AddItemsController extends GetxController {
       discount: product.discount,
       discountInPercent: product.discountPercent,
       isPercentDiscount: product.discountType?.trim().toLowerCase() == 'fixed',
-      warehouseId: isEditMode ? product.warehouseId : null,
+      warehouseId: fromPurchase
+          ? (isEditMode ? product.warehouseId : null)
+          : product.warehouseId,
     );
   }
 
@@ -255,8 +258,9 @@ class AddItemsController extends GetxController {
           ? (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0)
           : _discountAmount,
       isPercentDiscount: _isPercentage,
-      warehouseId: selectedWarehouse,
-      warehouseName: _warehouse?.name,
+      warehouseId: fromPurchase ? selectedWarehouse : selectedItem.warehouseId,
+      warehouseName:
+          fromPurchase ? _warehouse?.name : selectedItem.warehouseName,
     );
 
     // Get the list of items
