@@ -684,6 +684,22 @@ class AddItemsView extends StatelessWidget {
                             onTap: () => AcnooUtils.clearIfZero(
                               controller.discountSalesPriceController,
                             ),
+                            validator: (value) {
+                              final _discountType = controller
+                                  .selectedDiscountType
+                                  ?.trim()
+                                  .toLowerCase();
+                              if (_discountType != "fixed" &&
+                                  value != null &&
+                                  value.trim().isNotEmpty) {
+                                final _input = num.tryParse(value);
+                                if (_input != null &&
+                                    (_input < 0 || _input > 100)) {
+                                  return 'Invalid discount amount';
+                                }
+                              }
+                              return null;
+                            },
                             inputFormatters: [
                               AcnooInputNumberFormatter.commaSeparator,
                             ],
