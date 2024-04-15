@@ -140,11 +140,13 @@ class SalesListView extends StatelessWidget {
                         ((item.grandTotal ?? 0) + (item.interestAmount ?? 0)),
                     paidAmount: item.paidAllAmount,
                     dueAmount: item.payableDueAmount,
-                    transactionID: item.invoice,
+                    transactionID: "${item.prefix ?? ''}-${item.invoice ?? ''}",
                     dateTime: item.saleDate,
                     status: (item.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                    onPrintTap: () => Get.toNamed('invoice-print-setting',
-                        arguments: {'invoiceData': item}),
+                    onPrintTap: () => Get.toNamed(
+                      'invoice-print-setting',
+                      arguments: {'invoiceData': item},
+                    ),
                     onShareTap: () async {
                       final String? _path =
                           await controller.handleGeneratingInvoice(item);

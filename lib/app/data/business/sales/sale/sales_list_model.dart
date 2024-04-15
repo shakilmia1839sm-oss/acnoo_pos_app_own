@@ -755,6 +755,11 @@ class ProductStock {
   num? discount;
   num? discountPercent;
   Product? product;
+  PaymentType? color;
+  PaymentType? size;
+  PaymentType? type;
+  PaymentType? weight;
+  PaymentType? capacity;
 
   ProductStock({
     this.id,
@@ -778,6 +783,11 @@ class ProductStock {
     this.discount,
     this.discountPercent,
     this.product,
+    this.color,
+    this.size,
+    this.type,
+    this.weight,
+    this.capacity,
   });
 
   factory ProductStock.fromJson(Map<String, dynamic> json) => ProductStock(
@@ -807,6 +817,16 @@ class ProductStock {
         discountPercent: json["discount_percent"],
         product:
             json["product"] == null ? null : Product.fromJson(json["product"]),
+        color:
+            json["color"] == null ? null : PaymentType.fromJson(json["color"]),
+        size: json["size"] == null ? null : PaymentType.fromJson(json["size"]),
+        type: json["type"] == null ? null : PaymentType.fromJson(json["type"]),
+        weight: json["weight"] == null
+            ? null
+            : PaymentType.fromJson(json["weight"]),
+        capacity: json["capacity"] == null
+            ? null
+            : PaymentType.fromJson(json["capacity"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -834,6 +854,11 @@ class ProductStock {
         "discount": discount,
         "discount_percent": discountPercent,
         "product": product?.toJson(),
+        "color": color?.toJson(),
+        "size": size?.toJson(),
+        "type": type?.toJson(),
+        "weight": weight?.toJson(),
+        "capacity": capacity?.toJson(),
       };
 }
 
