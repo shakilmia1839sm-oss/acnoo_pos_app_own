@@ -90,38 +90,41 @@ class ProductDetailsView extends StatelessWidget {
                             // Product Category [showing if avaiablable]
                             if (controller.product.productCategory?.name !=
                                 null)
-                              Flexible(
-                                  child: Text.rich(
-                                TextSpan(
-                                  text: 'Category: ',
+                              Expanded(
+                                flex: 8,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    TextSpan(
-                                      text: controller
-                                          .product.productCategory?.name,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium,
-                                    )
-                                  ],
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                        color: AcnooAppColors.kParagraphColor,
+                                    Flexible(
+                                      child: Text(
+                                        'Category: ',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: AcnooAppColors
+                                                  .kParagraphColor,
+                                            ),
                                       ),
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        controller.product.productCategory
+                                                ?.name ??
+                                            'N/A',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                textAlign: TextAlign.end,
-                              )
-                                  // Text(
-                                  //   controller.product.productCategory?.name ??
-                                  //       'N/A',
-                                  //   style: Theme.of(context).textTheme.bodyMedium,
-                                  // ),
-                                  ),
+                              ),
 
                             // Item Code [showing if avaiablable]
                             if (controller.product.skuCode != null)
                               Flexible(
+                                flex: 7,
                                 child: Text.rich(
                                   TextSpan(
                                     text: 'Item Code: ',
@@ -261,10 +264,14 @@ class ProductDetailsView extends StatelessWidget {
       if (variation.warehouseId != null) "Warehouse": variation.warehouse?.name,
     };
     Map<String, String?> _priceData = {
-      "Purchase": "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales": "${AcnooUtils.businessCurrency}${(variation.unitPrice ?? 0).addCommaSeparator}",
-      "Wholesale": "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
-      "Dealer": "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
+      "Purchase":
+          "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
+      "Sales":
+          "${AcnooUtils.businessCurrency}${(variation.unitPrice ?? 0).addCommaSeparator}",
+      "Wholesale":
+          "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
+      "Dealer":
+          "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
       "Discount": variation.discountType?.trim().toLowerCase() == 'fixed'
           ? "${AcnooUtils.businessCurrency}${(variation.discount ?? 0).addCommaSeparator}"
           : "${(variation.discountInPercent ?? 0).addCommaSeparator}%",
