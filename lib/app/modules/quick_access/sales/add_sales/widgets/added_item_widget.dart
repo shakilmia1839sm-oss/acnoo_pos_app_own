@@ -155,16 +155,20 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                       widget.showFreeQty,
                               child: Text.rich(
                                 TextSpan(
-                                  text:
-                                      "(${widget.variation?.where((_v) => _v != null).join(', ')})",
-                                  children: !widget.showFreeQty
-                                      ? null
-                                      : [
-                                          TextSpan(
-                                            text:
-                                                ' Free : ${widget.freeQty.addCommaSeparator}',
-                                          )
-                                        ],
+                                  children: [
+                                    if (widget.variation
+                                            ?.any((_) => _ != null) ??
+                                        false)
+                                      TextSpan(
+                                        text:
+                                            "(${widget.variation?.where((_v) => _v != null).join(', ')}) ",
+                                      ),
+                                    if (widget.showFreeQty)
+                                      TextSpan(
+                                        text:
+                                            'Free : ${widget.freeQty.addCommaSeparator}',
+                                      )
+                                  ],
                                 ),
                                 style: Theme.of(context)
                                     .textTheme
