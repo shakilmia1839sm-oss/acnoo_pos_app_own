@@ -15,7 +15,7 @@ class _SalePurchaseInvoice extends StatelessWidget {
         //Item Overview
         CustomTable(
           productNames: controller.saleInvoice?.saleDetails
-                  ?.map((sale) => sale.product?.name)
+                  ?.map((sale) => sale.productStock?.product?.name)
                   .toList() ??
               controller.purchaseInvoice?.purchaseDetails
                   ?.map((purchase) => purchase.product?.name)

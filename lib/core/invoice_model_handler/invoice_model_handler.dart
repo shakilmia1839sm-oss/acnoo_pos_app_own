@@ -39,7 +39,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
       items: saleData?.saleDetails
               ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.product?.name,
+                    itemName: item.productStock?.product?.name,
                     quantity: item.quantity,
                     unitPrice: item.salePrice,
                     subtotalAmount: item.totalPrice,

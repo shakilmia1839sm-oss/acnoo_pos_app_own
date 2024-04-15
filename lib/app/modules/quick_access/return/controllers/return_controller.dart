@@ -128,8 +128,8 @@ class ReturnController extends GetxController {
         //Adding Product to list
         addedItems.add(
           TransactionableProduct(
-            productId: "${_item.product?.id ?? 0}",
-            productName: _item.product?.name ?? '',
+            productId: "${_item.productStock?.product?.id ?? 0}",
+            productName: _item.productStock?.product?.name ?? '',
             quantity: 0, //"${_item.quantity}",
             freeQuantity: _item.freeQuantity?.toInt() ?? 0,
             purchasePrice: _item.purchasePrice ?? 0,
@@ -145,8 +145,8 @@ class ReturnController extends GetxController {
         );
         refItems.add(
           TransactionableProduct(
-            productId: "${_item.product?.id ?? 0}",
-            productName: _item.product?.name ?? '',
+            productId: "${_item.productStock?.product?.id ?? 0}",
+            productName: _item.productStock?.product?.name ?? '',
             quantity: _item.quantity ?? 0,
             freeQuantity: _item.freeQuantity ?? 0,
             purchasePrice: _item.purchasePrice ?? 0,

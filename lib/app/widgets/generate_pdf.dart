@@ -516,7 +516,11 @@ FutureOr<String> generateSaleDocument(
                   for (int i = 0; i < saleInvoice.saleDetails!.length; i++)
                     <String>[
                       ('${i + 1}'),
-                      (saleInvoice.saleDetails!.elementAt(i).product?.name ??
+                      (saleInvoice.saleDetails!
+                              .elementAt(i)
+                              .productStock
+                              ?.product
+                              ?.name ??
                           'Not Found'),
                       ('Not Found'),
                       (saleInvoice.saleDetails!
@@ -2549,7 +2553,8 @@ class __SaleReportItems extends pw.StatelessWidget {
                               width: (__innerColumnWidths[columnIndex] - 20)
                                   .pdfWidth(_size),
                               child: pw.Text(
-                                __itemInfo?.product?.name ?? 'N/A',
+                                __itemInfo?.productStock?.product?.name ??
+                                    'N/A',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(

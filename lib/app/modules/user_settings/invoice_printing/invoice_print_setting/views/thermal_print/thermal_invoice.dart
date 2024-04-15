@@ -92,7 +92,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                 AcnooInvoiceType.PURCHASE =>
                   __THInvoiceItems(
                     itemNames: controller.saleInvoice?.saleDetails
-                            ?.map((sale) => sale.product?.name)
+                            ?.map((sale) => sale.productStock?.product?.name)
                             .toList() ??
                         controller.purchaseInvoice?.purchaseDetails
                             ?.map((purchase) => purchase.product?.name)
