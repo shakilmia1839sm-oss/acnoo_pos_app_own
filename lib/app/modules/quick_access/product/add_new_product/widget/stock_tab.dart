@@ -28,7 +28,7 @@ class StockTab extends StatelessWidget {
                   enabled: controller.selectedProductType.value ==
                       productModel.ProductType.Standard,
                   readOnly: controller.serialNumbers.isNotEmpty ||
-                      (controller.isEditMode && controller.isInhouse),
+                      (controller.isEditMode && !controller.isInhouse),
                   decoration: InputDecoration(
                     labelText: controller.selectedProductType.value ==
                             productModel.ProductType.Variation
@@ -88,7 +88,7 @@ class StockTab extends StatelessWidget {
                     enabled: controller.selectedProductType.value ==
                         productModel.ProductType.Standard,
                     readOnly: controller.serialNumbers.isNotEmpty ||
-                        (controller.isEditMode && controller.isInhouse),
+                        (controller.isEditMode && !controller.isInhouse),
                     decoration: InputDecoration(
                       labelText: controller.selectedProductType.value ==
                               productModel.ProductType.Variation
