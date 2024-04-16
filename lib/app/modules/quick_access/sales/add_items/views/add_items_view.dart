@@ -621,12 +621,14 @@ class AddItemsView extends StatelessWidget {
 
                     //Discount Sales Price
                     Visibility(
-                      visible: controller
-                          .drawerSettings["price"]!["product_discount"]!,
+                      visible: controller.drawerSettings["price"]
+                              ?["product_discount"] ??
+                          false,
                       child: Column(
                         children: [
                           TextFormField(
                             controller: controller.discountSalesPriceController,
+                            keyboardType: TextInputType.number,
                             decoration: InputDecoration(
                               labelText: 'Discount Sales Price',
                               hintText: 'Ex 30',
@@ -685,19 +687,48 @@ class AddItemsView extends StatelessWidget {
                               controller.discountSalesPriceController,
                             ),
                             validator: (value) {
-                              final _discountType = controller
-                                  .selectedDiscountType
-                                  ?.trim()
-                                  .toLowerCase();
-                              if (_discountType != "fixed" &&
-                                  value != null &&
-                                  value.trim().isNotEmpty) {
-                                final _input = num.tryParse(value);
-                                if (_input != null &&
-                                    (_input < 0 || _input > 100)) {
-                                  return 'Invalid discount amount';
+                              if (value == null || value.isEmpty) return null;
+
+                              final _isPercent = controller.selectedDiscountType
+                                      ?.trim()
+                                      .toLowerCase() !=
+                                  'fixed';
+                              final _discount =
+                                  num.tryParse(value.removeComma) ?? 0;
+
+                              if (_isPercent &&
+                                  (_discount < 0 || _discount > 100)) {
+                                return 'Percent discount should be between 0 and 100';
+                              }
+
+                              if (!_isPercent) {
+                                final _salesPrice = num.tryParse(controller
+                                        .salesPriceController
+                                        .text
+                                        .removeComma) ??
+                                    0;
+                                final _dealerPrice = num.tryParse(controller
+                                        .dealerPriceController
+                                        .text
+                                        .removeComma) ??
+                                    0;
+                                final _wholesalePrice = num.tryParse(controller
+                                        .wholesalePriceController
+                                        .text
+                                        .removeComma) ??
+                                    0;
+
+                                final _isMoreThanPrice = [
+                                  _salesPrice,
+                                  _dealerPrice,
+                                  _wholesalePrice
+                                ].any((price) => price < _discount);
+
+                                if (_isMoreThanPrice) {
+                                  return "Invalid discount amount";
                                 }
                               }
+
                               return null;
                             },
                             inputFormatters: [
