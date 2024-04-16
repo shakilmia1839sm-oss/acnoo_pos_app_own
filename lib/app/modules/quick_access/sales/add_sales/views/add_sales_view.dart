@@ -727,8 +727,20 @@ class AddSalesView extends StatelessWidget {
                                                               .toInt(),
                                                           productUnit: product
                                                               .unit?.name,
-                                                          salePrice: product
-                                                              .purchasePrice,
+                                                          salePrice: switch (
+                                                              controller
+                                                                  .selectedParty
+                                                                  .value
+                                                                  ?.partyType) {
+                                                            "2" => product
+                                                                .dealerPrice,
+                                                            "3" =>
+                                                              product.salePrice,
+                                                            "4" => product
+                                                                .wholesalePrice,
+                                                            _ =>
+                                                              product.salePrice,
+                                                          },
                                                           selectedQty: product
                                                               .quantity
                                                               .toInt(),

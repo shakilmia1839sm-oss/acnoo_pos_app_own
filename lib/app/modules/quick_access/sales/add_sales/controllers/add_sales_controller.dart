@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/data/products/warehouse/warehouse_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -88,177 +89,246 @@ class AddSalesController extends GetxController {
 
   //-----------Sales Editing Functions----------//
   bool isEditMode = false;
-  SaleData? editSaleValue;
+  int? _saleId;
   Future<void> checkIfEditMode(bool mode) async {
-    if (mode) {
-      // If in edit mode, try to get the value associated with the key
-      var argumentValue = Get.arguments?["editSalesValue"];
+    if (!mode) return;
 
-      // Check if the argumentValue is not null and is of type Product
-      if (argumentValue != null && argumentValue is SaleData) {
-        editSaleValue = argumentValue;
-        print(editSaleValue?.toJson());
+    // Get Sale Data
+    final _data = Get.arguments?["editSalesValue"];
+    if (_data == null || _data is! SaleData) return;
+    _saleId = _data.id;
+    // Get Sale Data
 
-        //Change Party Data based on Sale Mode
-        switch (editSaleValue?.creditCash) {
-          case "Cash":
-            {
-              buyerNameController.text = editSaleValue?.party?.name ?? '';
-              buyerPhoneController.text = editSaleValue?.party?.phone ?? '';
-            }
-            break;
-          case "Credit":
-            {
-              try {
-                selectedParty(
-                  partiesRepo.partiesList.firstWhere(
-                    (element) => element?.id == editSaleValue?.partyId,
+    // Get Party Data
+    if (_data.creditCash?.trim().toLowerCase() == 'cash') {
+      buyerNameController.text = _data.party?.name ?? '';
+      buyerPhoneController.text = _data.party?.phone ?? '';
+    } else {
+      selectedParty.value = partiesRepo.partiesList.firstWhere(
+        (_p) => _p?.id == _data.partyId,
+        orElse: () => partiesModel.Party(
+          id: _data.partyId,
+          name: _data.party?.name,
+        ),
+      );
+      partyListController.text = selectedParty.value?.name ?? '';
+    }
+    // Get Party Data
+
+    // Get Sale Details
+    invoiceNoController.text = "${_data.prefix ?? ''}-${_data.invoice ?? ''}";
+    if (_data.saleDate != null) {
+      dateController.text = DateFormat("dd/MM/yyyy").format(_data.saleDate!);
+      timeController.text = DateFormat("hh:mm a").format(_data.saleDate!);
+    }
+
+    if (_data.warehouseId != null) {
+      warehouseRepo.getWarehouseList().then(
+            (_) => selectedWarehouse = _data.warehouseId,
+          );
+    }
+
+    if (_data.saleDetails != null && _data.saleDetails!.isNotEmpty) {
+      for (final _saleItem in _data.saleDetails!) {
+        final bool _isVariation =
+            (_saleItem.variation != null && _saleItem.variation!.isNotEmpty);
+
+        List<pm.CustomVariation> _variationList = [];
+        if (_isVariation) {
+          Warehouse? _warehouse;
+          if (_saleItem.productStock?.warehouseId != null) {
+            await warehouseRepo.getWarehouseList().then(
+                  (_) =>
+                      _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+                    (element) =>
+                        element.id == _saleItem.productStock?.warehouseId,
                   ),
                 );
-              } catch (e) {
-                selectedParty(partiesModel.Party(
-                  id: editSaleValue?.partyId,
-                  name: editSaleValue?.party?.name,
-                ));
-              }
-              partyListController.text = editSaleValue?.party?.name ?? '';
-            }
-            break;
-
-          default:
-        }
-
-        // Set Basic Info
-        invoiceNoController.text = editSaleValue?.invoice ?? '';
-        var saleDate = editSaleValue?.saleDate;
-        dateController.text = DateFormat("dd/MM/yyyy").format(saleDate!);
-        selectedWarehouse = editSaleValue?.warehouseId?.toInt();
-
-        //Sale Amounts
-        totalAmount = editSaleValue?.totalAmount ?? 0;
-        paidAmount = editSaleValue?.paidAmount ?? 0;
-        receivedAmountController.text =
-            (editSaleValue?.paidAmount ?? 0).toString();
-        dueAmount = editSaleValue?.dueAmount ?? 0;
-        isReceived(editSaleValue?.grandTotal == editSaleValue?.paidAmount);
-
-        //Retrive Added Items
-        for (var sale in editSaleValue!.saleDetails!) {
-          //Adding Product to list
-          List<pm.CustomVariation> _variList = [];
-          if (sale.variation != null && sale.variation!.isNotEmpty) {
-            for (final _v in sale.variation!) {
-              final _nV = pm.CustomVariation(
-                id: _variList.length + 1,
-                color: pCm.ProductColor(id: _v.colorId),
-                size: pSm.ProductSize(id: _v.sizeId),
-                weight: pWm.Weight(id: _v.weightId),
-                capacity: pCpm.Capacity(id: _v.capacityId),
-                type: pTm.Types(id: _v.typeId),
-                serialNo: _v.serialNo,
-                quantity: _v.quantity,
-              );
-              _variList.add(_nV);
-            }
           }
-
-          final _ep = TransactionableProduct(
-            productId: "${sale.product?.id ?? 0}",
-            productName: sale.product?.name ?? '',
-            quantity: sale.quantity ?? 0,
-            freeQuantity: sale.freeQuantity ?? 0,
-            purchasePrice: sale.purchasePrice ?? 0,
-            salePrice: sale.salePrice ?? 0,
-            wholesalePrice: sale.product?.wholesalePrice ?? 0,
-            dealerPrice: sale.product?.dealerPrice ?? 0,
-            serialNo: (sale.product?.serialNo ?? []) + (sale.serialNo ?? []),
-            selectedSerialNo: sale.serialNo,
-            discountInPercent: null,
-            unit: null,
-            variation: _variList,
+          final _variation = pm.CustomVariation(
+            id: _variationList.length + 1,
+            color: pCm.ProductColor(
+              id: _saleItem.productStock?.color?.id,
+              name: _saleItem.productStock?.color?.name,
+            ),
+            size: pSm.ProductSize(
+              id: _saleItem.productStock?.size?.id,
+              name: _saleItem.productStock?.size?.name,
+            ),
+            weight: pWm.Weight(
+              id: _saleItem.productStock?.weight?.id,
+              name: _saleItem.productStock?.weight?.name,
+            ),
+            capacity: pCpm.Capacity(
+              id: _saleItem.productStock?.capacity?.id,
+              name: _saleItem.productStock?.capacity?.name,
+            ),
+            type: pTm.Types(
+              id: _saleItem.productStock?.type?.id,
+              name: _saleItem.productStock?.type?.name,
+            ),
+            purchasePrice: _saleItem.purchasePrice,
+            salePrice: _saleItem.salePrice,
+            dealerPrice: _saleItem.productStock?.dealerPrice,
+            wholesalePrice: _saleItem.productStock?.wholesalePrice,
+            discountType: _saleItem.productStock?.discountType,
+            discount: _saleItem.productStock?.discount,
+            quantity: _saleItem.productStock?.quantity,
+            freeQuantity: _saleItem.productStock?.freeQuantity,
+            serialNo: _saleItem.productStock?.serialNo,
+            freeSerialNo: _saleItem.productStock?.freeSerialNo,
+            warehouse: _warehouse,
           );
-          getPriceBasedOnPartyType(_ep);
-          salesRepo.items.add(_ep);
+          _variationList.add(_variation);
         }
 
-        //Discount & VAT
-        discountInPercentController.text =
-            (editSaleValue?.discountPercent ?? 0).toString();
-        discountInCashController.text =
-            (editSaleValue?.discount ?? 0).toString();
+        List<String>? _prevSerial = [];
+        List<String>? _selectedSerial = [];
+        List<String>? _prevFreeSerial = [];
+        List<String>? _selectedFreeSerial = [];
 
-        vatInPercentController.text =
-            (editSaleValue?.vatPercent ?? 0).toString();
-        vatInCashController.text = (editSaleValue?.vatAmount ?? 0).toString();
-        handleUpdatingValues(
-          receivedAmount: editSaleValue?.paidAmount?.toString() ?? "0",
-          isPercentDiscount: true,
-          isPercentTax: true,
+        _prevSerial.addAll((_saleItem.productStock?.serialNo ?? []) +
+            (_saleItem.serialNo ?? []));
+        _prevFreeSerial.addAll((_saleItem.productStock?.freeSerialNo ?? []) +
+            (_saleItem.freeSerialNo ?? []));
+
+        _selectedSerial = _saleItem.serialNo;
+        _selectedFreeSerial = _saleItem.freeSerialNo;
+
+        String? _warehouseName;
+        if (_saleItem.warehouseId != null) {
+          await warehouseRepo.getWarehouseList().then(
+                (_) => _warehouseName = warehouseRepo.warehouseList
+                    .firstWhereOrNull(
+                        (element) => element.id == _saleItem.warehouseId)
+                    ?.name,
+              );
+        }
+
+        final _retrivedItem = TransactionableProduct(
+          productId: _saleItem.productId?.toString() ?? '0',
+          productName: _saleItem.productStock?.product?.name ?? '',
+          purchasePrice: _saleItem.purchasePrice ?? 0,
+          salePrice: _saleItem.salePrice ?? 0,
+          wholesalePrice: _saleItem.productStock?.wholesalePrice ?? 0,
+          dealerPrice: _saleItem.productStock?.dealerPrice ?? 0,
+          productType: _isVariation
+              ? TransactionableProductType.VARIATION
+              : TransactionableProductType.STANDARD,
+          stockCode: _saleItem.stockCode,
+          quantity: _saleItem.quantity ?? 0,
+          serialNo: _prevSerial,
+          selectedSerialNo: _selectedSerial,
+          freeQuantity: _saleItem.freeQuantity ?? 0,
+          freeSerialNo: _prevFreeSerial,
+          selectedfreeSerialNo: _selectedFreeSerial,
+          productQuantity: (_saleItem.productStock?.quantity ?? 0) +
+              (_saleItem.quantity ?? 0),
+          productFreeQuantity: (_saleItem.productStock?.freeQuantity ?? 0) +
+              (_saleItem.freeQuantity ?? 0),
+          discount: _saleItem.discount,
+          discountInPercent: _saleItem.productStock?.discountPercent,
+          isPercentDiscount:
+              _saleItem.discountType?.trim().toLowerCase() != 'fixed',
+          unit: pm.Brand(
+            id: _saleItem.productStock?.product?.unit?.id,
+            name: _saleItem.productStock?.product?.unit?.name,
+          ),
+          warehouseId: _saleItem.productStock?.warehouseId,
+          warehouseName: _warehouseName,
+          variation: _variationList,
         );
-
-        //Payment Type Fields
-        selectedPaymentType = editSaleValue?.paymentTypeId?.toInt();
-
-        switch (selectedPaymentType) {
-          // Bank  Sale
-          case 2:
-            {
-              selectedBank = editSaleValue?.bankId;
-              bankTransactionIDController.text =
-                  editSaleValue?.transactionid ?? '';
-            }
-
-          // Mobile Banking Sale
-          case 4:
-            {
-              selectedMobileBank = editSaleValue?.bankId;
-              mobileBankTransactionIDController.text =
-                  editSaleValue?.transactionid ?? '';
-            }
-
-          //Loan Sale
-          case 5:
-            {
-              interestInPercentController.text =
-                  (editSaleValue?.interestRate ?? 0).toStringAsFixed(2);
-              interestInCashController.text =
-                  (editSaleValue?.interestAmount ?? 0).toStringAsFixed(2);
-
-              totalLoanAmount = editSaleValue?.dueInstallmentAmount ?? 0;
-
-              numberOfInstallmentController.text =
-                  (editSaleValue?.numInstallment ?? 0).toString();
-              installmentAmountController.text =
-                  (editSaleValue?.installmentAmount ?? 0).toString();
-
-              //Retrive selected days
-              if (editSaleValue?.installmentTypeId == 1 ||
-                  editSaleValue?.installmentTypeId == 2) {
-                for (var _installment in editSaleValue!.dueInstallments!) {
-                  selectedDay.addIf(
-                    !selectedDay.contains(installmentDaysRepo.installmentDays
-                        .firstWhere(
-                            (element) => element.id == _installment.dayId)),
-                    installmentDaysRepo.installmentDays.firstWhere(
-                        (element) => element.id == _installment.dayId),
-                  );
-                }
-              }
-              selectedinstallmentType =
-                  editSaleValue?.installmentTypeId?.toInt();
-
-              print(selectedinstallmentType);
-
-              var _installmentStartDate = editSaleValue?.dueInstallmentDate;
-              if (_installmentStartDate is DateTime) {
-                installmentStartDate.text =
-                    DateFormat("dd MMM yyyy").format(_installmentStartDate);
-              }
-              break;
-            }
-        }
+        salesRepo.items.add(_retrivedItem);
       }
     }
+
+    totalAmount = _data.totalAmount ?? 0;
+    paidAmount = _data.paidAmount ?? 0;
+    receivedAmountController.text = (_data.paidAmount ?? 0).addCommaSeparator;
+    dueAmount = _data.dueAmount ?? 0;
+    isReceived(_data.grandTotal == _data.paidAmount);
+
+    /*------------------Discount Amount------------------*/
+    discountAmount = _data.discount ?? 0;
+    discountInCashController.text = (_data.discount ?? 0).addCommaSeparator;
+    discountInPercentController.text =
+        (_data.discountPercent ?? 0).addCommaSeparator;
+    /*------------------Discount Amount------------------*/
+
+    /*------------------VAT Amount------------------*/
+    vatAmount = _data.vatAmount ?? 0;
+    vatInCashController.text = (_data.vatAmount ?? 0).addCommaSeparator;
+    vatInPercentController.text = (_data.vatPercent ?? 0).addCommaSeparator;
+    /*------------------VAT Amount------------------*/
+
+    handleUpdatingValues(
+      receivedAmount: _data.paidAmount?.toString() ?? "0",
+      isPercentDiscount: true,
+      isPercentTax: true,
+    );
+
+    // Get Sale Details
+
+    //Payment Details
+    selectedPaymentType = _data.paymentTypeId;
+    switch (selectedPaymentType) {
+      // Bank  Sale
+      case 2:
+        {
+          selectedBank = _data.bankId;
+          bankTransactionIDController.text = _data.transactionid ?? '';
+        }
+        break;
+
+      // Mobile Banking Sale
+      case 4:
+        {
+          selectedMobileBank = _data.bankId;
+          mobileBankTransactionIDController.text = _data.transactionid ?? '';
+        }
+        break;
+
+      //Loan Sale
+      case 5:
+        {
+          interestInPercentController.text =
+              (_data.interestRate ?? 0).toStringAsFixed(2);
+          interestInCashController.text =
+              (_data.interestAmount ?? 0).toStringAsFixed(2);
+
+          totalLoanAmount = _data.dueInstallmentAmount ?? 0;
+
+          numberOfInstallmentController.text =
+              (_data.numInstallment ?? 0).toString();
+          installmentAmountController.text =
+              (_data.installmentAmount ?? 0).toString();
+
+          //Retrive selected days
+          if (_data.installmentTypeId == 1 || _data.installmentTypeId == 2) {
+            for (var _installment in _data.dueInstallments!) {
+              selectedDay.addIf(
+                !selectedDay.contains(installmentDaysRepo.installmentDays
+                    .firstWhere((element) => element.id == _installment.dayId)),
+                installmentDaysRepo.installmentDays
+                    .firstWhere((element) => element.id == _installment.dayId),
+              );
+            }
+          }
+          selectedinstallmentType = _data.installmentTypeId?.toInt();
+
+          print(selectedinstallmentType);
+
+          var _installmentStartDate = _data.dueInstallmentDate;
+          if (_installmentStartDate is DateTime) {
+            installmentStartDate.text =
+                DateFormat("dd MMM yyyy").format(_installmentStartDate);
+          }
+        }
+        break;
+      default:
+        break;
+    }
+    //Payment Details
   }
   //-----------Sales Editing Functions----------//
 
@@ -267,61 +337,43 @@ class AddSalesController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   //------Basic Info------//
-  late final TextEditingController invoiceNoController =
-      TextEditingController();
-  late final TextEditingController dateController = TextEditingController();
-  late final TextEditingController timeController = TextEditingController();
-  late final TextEditingController partyListController =
-      TextEditingController();
-  late final TextEditingController buyerNameController =
-      TextEditingController();
-  late final TextEditingController buyerPhoneController =
-      TextEditingController();
+  late final invoiceNoController = TextEditingController();
+  late final dateController = TextEditingController();
+  late final timeController = TextEditingController();
+  late final partyListController = TextEditingController();
+  late final buyerNameController = TextEditingController();
+  late final buyerPhoneController = TextEditingController();
   //------Basic Info------//
 
   //------Sale Amounts------//
-  late final TextEditingController discountInPercentController =
-      TextEditingController();
-  late final TextEditingController discountInCashController =
-      TextEditingController();
+  late final discountInPercentController = TextEditingController();
+  late final discountInCashController = TextEditingController();
 
-  late final TextEditingController vatInPercentController =
-      TextEditingController();
-  late final TextEditingController vatInCashController =
-      TextEditingController();
+  late final vatInPercentController = TextEditingController();
+  late final vatInCashController = TextEditingController();
 
-  late final TextEditingController receivedAmountController =
-      TextEditingController();
+  late final receivedAmountController = TextEditingController();
   //------Sale Amounts------//
 
   //------Bank & Mobile banking Payment Info------//
-  late final TextEditingController bankTransactionIDController =
-      TextEditingController();
+  late final bankTransactionIDController = TextEditingController();
 
-  late final TextEditingController mobileBankTransactionIDController =
-      TextEditingController();
+  late final mobileBankTransactionIDController = TextEditingController();
   //------Bank & Mobile banking Payment Info------//
 
   //------Cheque Payment Info------//
-  late final TextEditingController chequeNumberController =
-      TextEditingController();
-  late final TextEditingController descriptionController =
-      TextEditingController();
+  late final chequeNumberController = TextEditingController();
+  late final descriptionController = TextEditingController();
   //------Cheque Payment Info------//
 
   //------Loan Payment Info------//
-  late final TextEditingController interestInPercentController =
-      TextEditingController();
-  late final TextEditingController interestInCashController =
-      TextEditingController();
+  late final interestInPercentController = TextEditingController();
+  late final interestInCashController = TextEditingController();
 
-  late final TextEditingController numberOfInstallmentController =
-      TextEditingController();
-  late final TextEditingController installmentAmountController =
-      TextEditingController();
+  late final numberOfInstallmentController = TextEditingController();
+  late final installmentAmountController = TextEditingController();
 
-  late final TextEditingController installmentStartDate =
-      TextEditingController();
+  late final installmentStartDate = TextEditingController();
   //------Loan Payment Info------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
@@ -391,6 +443,10 @@ class AddSalesController extends GetxController {
     partyListController.clear();
     buyerNameController.clear();
     buyerPhoneController.clear();
+    handleUpdatingValues(
+      receivedAmount: receivedAmountController.text,
+    );
+
     update();
   }
 
@@ -439,11 +495,15 @@ class AddSalesController extends GetxController {
       isPercent: isPercentTax,
     );
 
-    num _grandTotal =
-        calculateGrandTotalAmount(discount: _discountAmount, vat: _vatAmount);
+    num _grandTotal = calculateGrandTotalAmount(
+      discount: _discountAmount,
+      vat: _vatAmount,
+    );
 
     num _dueAmount = calculateDueAmount(
-        receivedAmount: _receivedAmount, grandTtl: _grandTotal);
+      receivedAmount: _receivedAmount,
+      grandTtl: _grandTotal,
+    );
 
     num _totalLoanAmount = (handleInterestAmount(
           loanAmount: _dueAmount,
@@ -482,23 +542,15 @@ class AddSalesController extends GetxController {
   }
   //-----Calculate Item Qty-----//
 
-  double getPriceBasedOnPartyType(TransactionableProduct product) {
-    if (selectedParty.value != null) {
-      switch (selectedParty.value!.partyType) {
-        case '3':
-          return product.salePrice.toDouble();
-        case '1':
-          return product.purchasePrice.toDouble();
-        case '2':
-          return product.dealerPrice.toDouble();
-        case '4':
-          return product.wholesalePrice.toDouble();
-        default:
-          return product.salePrice.toDouble();
-      }
-    } else {
-      return product.salePrice.toDouble();
-    }
+  num getPriceBasedOnPartyType(TransactionableProduct product) {
+    if (selectedParty.value == null) return product.salePrice;
+
+    return switch (selectedParty.value?.partyType) {
+      "2" => product.dealerPrice,
+      "3" => product.salePrice,
+      "4" => product.wholesalePrice,
+      _ => product.salePrice,
+    };
   }
 
   //-----Calculate Discount Amount-----//
@@ -1015,7 +1067,7 @@ class AddSalesController extends GetxController {
         }
 
         Map<String, dynamic>? result = await salesRepo.updateSale(
-          saleID: editSaleValue!.id!.toInt(),
+          saleID: _saleId!,
           saleMode: selectedSalesMode.value,
           partyID: selectedParty.value!.id,
           buyerName: buyerNameController.text,
@@ -1102,8 +1154,7 @@ class AddSalesController extends GetxController {
 
   @override
   void onInit() async {
-    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
-    timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+    isEditMode = Get.arguments['isEditMode'] ?? false;
     selectedSalesMode.value = salesMode.first;
     selectedProducts(salesRepo.items);
     updateCustomerList();
@@ -1123,19 +1174,22 @@ class AddSalesController extends GetxController {
     });
     //--------Sale Drawer Settings--------//
 
-    isEditMode = Get.arguments['isEditMode'] ?? false;
-
     await getAPIData().then((value) {
       selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
       checkIfEditMode(isEditMode);
       update();
     });
-    await userInfoRepo.getNextInvoice().then((value) {
-      if (value != null && !isEditMode) {
-        invoiceNoController.text = value.saleInvoice ?? '';
-      }
-    });
+
+    if (!isEditMode) {
+      dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+      timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+      await userInfoRepo.getNextInvoice().then((value) {
+        if (value != null) {
+          invoiceNoController.text = value.saleInvoice ?? '';
+        }
+      });
+    }
 
     super.onInit();
   }
