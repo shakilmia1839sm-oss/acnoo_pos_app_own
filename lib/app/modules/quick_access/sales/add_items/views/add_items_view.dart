@@ -328,7 +328,6 @@ class AddItemsView extends StatelessWidget {
                               if (value == null || value.isEmpty) {
                                 return 'Quantity cannot be empty';
                               }
-
                               final _enteredQty =
                                   num.tryParse(value.removeComma) ?? 0;
 
@@ -350,7 +349,6 @@ class AddItemsView extends StatelessWidget {
                                   ((_product.productQuantity ?? 0) +
                                           (_product.productFreeQuantity ?? 0)) -
                                       _enteredFreeQty;
-                              print(_product.freeQuantity);
                               if (_enteredQty > _availableQuantity) {
                                 return 'Insufficient quantity';
                               }
@@ -378,8 +376,9 @@ class AddItemsView extends StatelessWidget {
 
                         //Free Quantity
                         Visibility(
-                          visible: controller
-                              .drawerSettings["item_stock"]!["free_quantity"]!,
+                          visible: controller.drawerSettings["item_stock"]
+                                  ?["free_quantity"] ??
+                              false,
                           child: Expanded(
                             child: TextFormField(
                               controller: controller.freeQuantityController,
@@ -409,24 +408,17 @@ class AddItemsView extends StatelessWidget {
                                 AcnooInputNumberFormatter.commaSeparator,
                               ],
                               validator: (value) {
+                                if (value == null || value.isEmpty) return null;
+                                final _fq =
+                                    num.tryParse(value.removeComma) ?? 0;
+                                if (controller.fromPurchase && (_fq < 0)) {
+                                  return 'Invalid free quantity';
+                                }
+
                                 if (!controller.fromPurchase) {
-                                  final _product =
-                                      controller.selectedProduct.value;
-                                  if (_product != null) {
-                                    if (value != null && value.isNotEmpty) {
-                                      final freeQty = num.tryParse(value);
-                                      if (freeQty != null) {
-                                        if ((_product.productFreeQuantity ??
-                                                0) >
-                                            0) {
-                                          if ((_product.productFreeQuantity ??
-                                                  0) <
-                                              freeQty) {
-                                            return "Invalid free qty";
-                                          }
-                                        }
-                                      }
-                                    }
+                                  final _p = controller.selectedProduct.value;
+                                  if (_p != null && _p.freeQuantity < _fq) {
+                                    return "Insufficient free quantity";
                                   }
                                 }
                                 return null;
