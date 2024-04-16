@@ -60,7 +60,9 @@ class AddPartiesController extends GetxController
     partyNameController.text = _data.name ?? '';
     selectedPartyType = int.tryParse(_data.partyType ?? '');
     partyPhoneController.text = _data.phone ?? '';
-    openingBalanceController.text = _data.balanceInfo?.openingBalance ?? '';
+    openingBalanceController.text =
+        (num.tryParse(_data.balanceInfo?.openingBalance?.trim() ?? '0') ?? 0)
+            .addCommaSeparator;
     selectedBalanceType = _data.balanceInfo?.openingBalanceType ?? 'Advance';
     creditLimitController.text = _data.creditLimit?.addCommaSeparator ?? '';
     asOfDateController.text =
