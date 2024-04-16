@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/helpers/number_formatter.dart';
+import '../../core/helpers/extensions.dart';
 import '../data/business/parties/parties_model.dart';
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';
@@ -700,8 +701,11 @@ class BuildToggleRow extends StatelessWidget {
 
 //Customer Tile
 class CustomerTile extends StatelessWidget {
-  const CustomerTile({Key? key, required this.party, this.onTap})
-      : super(key: key);
+  const CustomerTile({
+    super.key,
+    required this.party,
+    this.onTap,
+  });
 
   final Party party;
   final VoidCallback? onTap;
@@ -722,7 +726,7 @@ class CustomerTile extends StatelessWidget {
             ),
           ),
           Text(
-            (party.balance ?? 0).abs().toString(),
+            "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs().addCommaSeparator}",
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 16.sp,
               color: Color(0xff22215B),
