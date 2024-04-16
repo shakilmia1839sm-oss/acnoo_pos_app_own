@@ -1589,7 +1589,9 @@ class AddPurchaseView extends StatelessWidget {
                                               children: [
                                                 Expanded(
                                                   child: Text(
-                                                    'Due Amount',
+                                                    controller.dueAmount < 0
+                                                        ? 'Change Amount'
+                                                        : 'Due Amount',
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -1601,7 +1603,7 @@ class AddPurchaseView extends StatelessWidget {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    '${AcnooUtils.businessCurrency}${num.tryParse(controller.dueAmount.toStringAsFixed(2))?.addCommaSeparator ?? 0}',
+                                                    '${AcnooUtils.businessCurrency}${num.tryParse(controller.dueAmount.abs().toStringAsFixed(2))?.addCommaSeparator ?? 0}',
                                                     textAlign: TextAlign.end,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
