@@ -446,14 +446,48 @@ class AddPurchaseView extends StatelessWidget {
                                                     _sCustomer?.email ??
                                                     _sCustomer?.phone ??
                                                     '',
-                                                leadingTitle: Text(
-                                                  _sCustomer?.name ?? '',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.w500,
+                                                leadingTitle: Text.rich(
+                                                  TextSpan(
+                                                    text: _sCustomer?.name ??
+                                                        'N/A',
+                                                    children: [
+                                                      TextSpan(
+                                                        text:
+                                                            " (${switch (_sCustomer?.partyType) {
+                                                          "1" => "Supplier",
+                                                          "2" => "Dealer",
+                                                          "3" => "Retailer",
+                                                          "4" => "Wholesaler",
+                                                          _ => '',
+                                                        }})",
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .bodySmall
+                                                            ?.copyWith(
+                                                              color: switch (
+                                                                  _sCustomer
+                                                                      ?.partyType) {
+                                                                "1" =>
+                                                                  AcnooAppColors
+                                                                      .k09,
+                                                                "2" =>
+                                                                  AcnooAppColors
+                                                                      .k06,
+                                                                "3" =>
+                                                                  AcnooAppColors
+                                                                      .kPrimary,
+                                                                "4" =>
+                                                                  AcnooAppColors
+                                                                      .k07,
+                                                                _ => null,
+                                                              },
+                                                            ),
+                                                      ),
+                                                    ],
                                                   ),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodyLarge,
                                                 ),
                                                 leadingSubtitle: Text(
                                                   _sCustomer?.phone ?? '',
@@ -541,15 +575,49 @@ class AddPurchaseView extends StatelessWidget {
                                                       _sCustomer?.email ??
                                                       _sCustomer?.phone ??
                                                       '',
-                                                  leadingTitle: Text(
-                                                    _sCustomer?.name ?? '',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                  leadingTitle: Text.rich(
+                                                    TextSpan(
+                                                      text: _sCustomer?.name ??
+                                                          'N/A',
+                                                      children: [
+                                                        TextSpan(
+                                                          text:
+                                                              " (${switch (_sCustomer?.partyType) {
+                                                            "1" => "Supplier",
+                                                            "2" => "Dealer",
+                                                            "3" => "Retailer",
+                                                            "4" => "Wholesaler",
+                                                            _ => '',
+                                                          }})",
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .bodySmall
+                                                                  ?.copyWith(
+                                                                    color: switch (
+                                                                        _sCustomer
+                                                                            ?.partyType) {
+                                                                      "1" =>
+                                                                        AcnooAppColors
+                                                                            .k09,
+                                                                      "2" =>
+                                                                        AcnooAppColors
+                                                                            .k06,
+                                                                      "3" =>
+                                                                        AcnooAppColors
+                                                                            .kPrimary,
+                                                                      "4" =>
+                                                                        AcnooAppColors
+                                                                            .k07,
+                                                                      _ => null,
+                                                                    },
+                                                                  ),
+                                                        ),
+                                                      ],
                                                     ),
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyLarge,
                                                   ),
                                                   leadingSubtitle: Text(
                                                     _sCustomer?.phone ?? '',
