@@ -668,7 +668,10 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                             width: (_size.width / 2) - (_size.width * 0.056),
                             child: TextFormField(
                               controller: _qtyController,
-                              readOnly: mainQtySerial.isNotEmpty || !_isInHouse,
+                              readOnly: (widget.isEditProduct
+                                      ? !_isInHouse
+                                      : false) ||
+                                  mainQtySerial.isNotEmpty,
                               keyboardType: TextInputType.number,
                               decoration: InputDecoration(
                                 labelText: 'Qty',
@@ -722,8 +725,10 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                       (_size.width / 2) - (_size.width * 0.056),
                                   child: TextFormField(
                                     controller: _freeQtyController,
-                                    readOnly:
-                                        mainQtySerial.isNotEmpty || !_isInHouse,
+                                    readOnly: (widget.isEditProduct
+                                            ? !_isInHouse
+                                            : false) ||
+                                        mainQtySerial.isNotEmpty,
                                     keyboardType: TextInputType.number,
                                     decoration: InputDecoration(
                                       labelText: 'Free Qty',
