@@ -17,18 +17,21 @@ class _ProductRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-  ))
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      responseHeader: false,
-      compact: false,
-    ));
+  final dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        compact: false,
+      ),
+    );
   final Duration _defaultTimeOut = Duration(seconds: 20);
 
   List<Product> productList = <Product>[];
@@ -169,9 +172,15 @@ class _ProductRepository {
       "unit_id": unitID,
       "warehouse_id": warehouseID,
       "name": productName,
-      if (serialNo != null)
-        for (int i = 0; i < serialNo.length; i++) "serial_no[$i]": serialNo[i],
-      if (freeSerialNo != null)
+      if (productType == ProductType.Standard)
+        if (serialNo == null || serialNo.isEmpty)
+          "serial_no[]": []
+        else
+          for (int i = 0; i < serialNo.length; i++)
+            "serial_no[$i]": serialNo[i],
+      if (freeSerialNo == null || freeSerialNo.isEmpty)
+        "free_serial_no[]": []
+      else
         for (int j = 0; j < freeSerialNo.length; j++)
           "free_serial_no[$j]": freeSerialNo[j],
       "sku_code": skuCode,
@@ -345,9 +354,15 @@ class _ProductRepository {
       "unit_id": unitID,
       "warehouse_id": warehouseID,
       "name": productName,
-      if (serialNo != null)
-        for (int i = 0; i < serialNo.length; i++) "serial_no[$i]": serialNo[i],
-      if (freeSerialNo != null)
+      if (productType == ProductType.Standard)
+        if (serialNo == null || serialNo.isEmpty)
+          "serial_no[]": []
+        else
+          for (int i = 0; i < serialNo.length; i++)
+            "serial_no[$i]": serialNo[i],
+      if (freeSerialNo == null || freeSerialNo.isEmpty)
+        "free_serial_no[]": []
+      else
         for (int j = 0; j < freeSerialNo.length; j++)
           "free_serial_no[$j]": freeSerialNo[j],
       "sku_code": skuCode,
