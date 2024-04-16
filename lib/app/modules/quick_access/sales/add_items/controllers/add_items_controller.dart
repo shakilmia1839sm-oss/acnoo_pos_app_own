@@ -206,7 +206,7 @@ class AddItemsController extends GetxController {
       }
     } else {
       // If the discount is a fixed value
-      if (value >= 0) {
+      if (value > 0) {
         num _discountInPercent = (value / basePrice) * 100;
         return _discountInPercent;
       }
