@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -96,7 +97,7 @@ class PartyDetailsView extends StatelessWidget {
                           size: 100.spMax,
                         ),
                       ),
-                      RSizedBox(height: 12),
+                      const RSizedBox(height: 12),
 
                       //Name & Phone number
                       Align(
@@ -118,7 +119,7 @@ class PartyDetailsView extends StatelessWidget {
                           ],
                         ),
                       ),
-                      RSizedBox(height: 12 * 2),
+                      const RSizedBox(height: 12 * 2),
 
                       //CTA Button
                       SizedBox(
@@ -252,7 +253,7 @@ class PartyDetailsView extends StatelessWidget {
                           ],
                         ),
                       ),
-                      RSizedBox(height: 12 * 2),
+                      const RSizedBox(height: 12 * 2),
 
                       //Details
                       Text(
@@ -260,7 +261,7 @@ class PartyDetailsView extends StatelessWidget {
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(fontWeight: FontWeight.w600),
                       ),
-                      RSizedBox(height: 8),
+                      const RSizedBox(height: 8),
                       AcnooInfoRow(
                           title: 'Name', value: controller.party?.name ?? ''),
                       AcnooInfoRow(
@@ -278,7 +279,7 @@ class PartyDetailsView extends StatelessWidget {
                       AcnooInfoRow(
                         title: 'Opening Balance',
                         value:
-                            controller.party?.balanceInfo?.openingBalance ?? '',
+                            "${AcnooUtils.businessCurrency}${(num.tryParse(controller.party?.balanceInfo?.openingBalance ?? '0') ?? 0).addCommaSeparator}",
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: AcnooAppColors.k05,
@@ -289,12 +290,12 @@ class PartyDetailsView extends StatelessWidget {
                         child: AcnooInfoRow(
                           title: 'Credit Limit',
                           value:
-                              (controller.party?.creditLimit ?? 0).toString(),
+                              "${AcnooUtils.businessCurrency}${(controller.party?.creditLimit ?? 0).addCommaSeparator}",
                           valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.spMax, color: AcnooAppColors.k05),
                         ),
                       ),
-                      RSizedBox(height: 6),
+                      const RSizedBox(height: 6),
 
                       //Recent Transaction
                       // Text(
