@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -14,6 +13,7 @@ import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/products/products_model.dart' as pm;
 
 import '../../../../../data/products/colors/colors_model.dart' as pCm;
@@ -135,7 +135,7 @@ class AddSalesController extends GetxController {
 
         List<pm.CustomVariation> _variationList = [];
         if (_isVariation) {
-          Warehouse? _warehouse;
+          wm.Warehouse? _warehouse;
           if (_saleItem.productStock?.warehouseId != null) {
             await warehouseRepo.getWarehouseList().then(
                   (_) =>
@@ -541,6 +541,27 @@ class AddSalesController extends GetxController {
     );
   }
   //-----Calculate Item Qty-----//
+
+  void handleChangingParty(partiesModel.Party? party) {
+    if (party == null) return;
+
+    if (selectedParty.value == null) {
+      selectedParty.value = party;
+      return;
+    }
+
+    if (selectedParty.value?.partyType != party.partyType) {
+      selectedProducts.clear();
+      salesRepo.items.clear();
+      receivedAmountController.clear();
+      discountInCashController.clear();
+      discountInPercentController.clear();
+      vatInCashController.clear();
+      vatInPercentController.clear();
+      selectedParty.value = party;
+      return;
+    }
+  }
 
   num getPriceBasedOnPartyType(TransactionableProduct product) {
     if (selectedParty.value == null) return product.salePrice;
