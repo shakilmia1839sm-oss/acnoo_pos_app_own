@@ -51,7 +51,7 @@ class Warehouse {
   int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
-  List<ProductStock>? productStocks;
+  // List<ProductStock>? productStocks;
 
   Warehouse({
     this.id,
@@ -65,7 +65,7 @@ class Warehouse {
     this.status,
     this.createdAt,
     this.updatedAt,
-    this.productStocks,
+    // this.productStocks,
   });
 
   factory Warehouse.fromJson(Map<String, dynamic> json) => Warehouse(
@@ -84,10 +84,12 @@ class Warehouse {
         updatedAt: json["updated_at"] == null
             ? null
             : DateTime.parse(json["updated_at"]),
+        /*
         productStocks: json["product_stocks"] == null
             ? []
             : List<ProductStock>.from(
                 json["product_stocks"]!.map((x) => ProductStock.fromJson(x))),
+        */
       );
 
   Map<String, dynamic> toJson() => {
@@ -102,12 +104,15 @@ class Warehouse {
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
+        /*
         "product_stocks": productStocks == null
             ? []
             : List<dynamic>.from(productStocks!.map((x) => x.toJson())),
+        */
       };
 }
 
+/*
 class ProductStock {
   int? id;
   int? productId;
@@ -131,6 +136,7 @@ class ProductStock {
         "product": product?.toJson(),
       };
 }
+*/
 
 class Product {
   int? id;
