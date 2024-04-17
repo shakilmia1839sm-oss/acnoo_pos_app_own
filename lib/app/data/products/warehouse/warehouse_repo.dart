@@ -1,156 +1,89 @@
-import 'dart:convert';
+import 'package:get/get.dart';
+import 'package:dio/dio.dart' as dio;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import 'warehouse_model.dart';
 
-class _WarehouseRepository {
-  final GetStorage _box = GetStorage();
+import 'warehouse_model.dart' as wm;
+
+class WarehouseRepository {
+  //----------------Singleton Instance----------------//
+  WarehouseRepository._();
+  static WarehouseRepository? _instance;
+
+  factory WarehouseRepository.getInstance() =>
+      _instance ??= WarehouseRepository._();
+  static void dispose() => _instance = null;
+  //----------------Singleton Instance----------------//
+
   final _apiConf = AcnooAppApi();
+  final _box = Get.find<AcnooLocalStorageService>();
   final _storageKeys = AcnooLocalStorageKeys();
+  String _getJWT() => _box.readData<String>(_storageKeys.bearerToken) ?? '';
 
-  List<Warehouse> warehouseList = <Warehouse>[];
-
-  String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
-
-  Future<void> updateWarehouseList() async {
-    warehouseList = await fetchWarehouse();
-  }
-
-  Future<bool> getWarehouseList() async {
-    bool loadingComplete = true;
-    if (warehouseList.isEmpty) {
-      loadingComplete = false;
-      warehouseList = await fetchWarehouse();
-      loadingComplete = true;
+  //-----------Request Header-------------//
+  Map<String, String?> _getHeaders({String? token}) {
+    Map<String, String?> headers = {
+      'Accept': 'application/json',
+    };
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
     }
-    return loadingComplete;
-  }
 
-  Future<List<Warehouse>> fetchWarehouse() async {
+    return headers;
+  }
+  //-----------Request Header-------------//
+
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
+  //----------Http Client---------//
+
+  //----------Warehouse List Cache---------//
+  List<wm.Warehouse> warehouseList = <wm.Warehouse>[];
+  //----------Warehouse List Cache---------//
+
+  //----------Get Warehouse List---------//
+  Future<void> getWarehouseList({bool reload = false}) async {
+    if (!reload && warehouseList.isNotEmpty) return;
+
     try {
-      String token = await _getJWT();
-      http.Response response = await http.get(
-        Uri.parse(_apiConf.baseUrl + _apiConf.warehouseList),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+      dio.Response _response = await _dioClient
+          .get(
+        _apiConf.warehouseList,
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
         },
       );
-      print(response.body);
 
-      if (response.statusCode == 200) {
-        var responseData = jsonDecode(response.body);
-
-        WarehouseModel warehouseModel = WarehouseModel.fromJson(responseData);
-        return warehouseModel.data?.warehouse ?? [];
-      } else {
-        return [];
+      if (_response.statusCode == 200) {
+        final _data = wm.WarehouseListModel.fromJson(_response.data);
+        warehouseList = _data.data?.warehouse ?? [];
       }
-    } catch (e) {
-      throw Exception("Error fetching warehouse: $e");
-    }
-  }
-
-  Future<void> deleteWarehouse(int warehouseID) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.delete(
-        Uri.parse(_apiConf.baseUrl + _apiConf.warehouseList + '/$warehouseID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      updateWarehouseList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  Future<bool> createWarehouse({
-    required String warehouseName,
-    String? phoneNumber,
-    String? email,
-    String? address,
-    String? city,
-    String? zipCode,
-  }) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.post(
-        Uri.parse(_apiConf.baseUrl + _apiConf.warehouseList),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": warehouseName,
-          "phone": phoneNumber,
-          "email": email,
-          "address": address,
-          "city": city,
-          "zip_code": zipCode,
-        },
-      );
-
-      print(response.body);
-      if (response.statusCode == 201) {
-        return true;
-      } else {
-        return false;
-      }
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       print(e.message);
-      return false;
     }
   }
-
-  Future<bool> editWarehouse({
-    required int warehouseID,
-    required String warehouseName,
-    String? phoneNumber,
-    String? email,
-    String? address,
-    String? city,
-    String? zipCode,
-  }) async {
-    String token = await _getJWT();
-    try {
-      http.Response response = await http.patch(
-        Uri.parse(_apiConf.baseUrl + _apiConf.warehouseList + '/$warehouseID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: {
-          "name": warehouseName,
-          "phone": phoneNumber,
-          "email": email,
-          "address": address,
-          "city": city,
-          "zip_code": zipCode,
-        },
-      );
-      print(response.body);
-      if (response.statusCode == 200) {
-        return true;
-      } else {
-        return false;
-      }
-    } catch (e) {}
-    return false;
-  }
-}
-
-class WarehouseRepoSingleton {
-  static _WarehouseRepository? _instance;
-  static _WarehouseRepository get instance =>
-      _instance ??= _WarehouseRepository();
-  static void clearInstance() => _instance = null;
+  //----------Get Warehouse List---------//
 }

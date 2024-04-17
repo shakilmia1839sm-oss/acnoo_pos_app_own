@@ -25,7 +25,7 @@ class AddItemsController extends GetxController {
   final productsRepo = ProductRepoSingleton.instance;
   final purchaseRepo = PurchaseRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
-  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepository.getInstance();
 
   bool isEditMode = false;
   bool fromPurchase = true;

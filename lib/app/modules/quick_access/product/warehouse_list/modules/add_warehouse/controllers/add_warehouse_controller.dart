@@ -1,5 +1,5 @@
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_model.dart';
-import 'package:electronics_pos/app/data/products/warehouse/warehouse_repo.dart';
+import '../../../../../../../data/products/warehouse/warehouse_model.dart';
+import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -7,7 +7,7 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
 class AddWarehouseController extends GetxController {
-  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepository.getInstance();
 
   Warehouse? editWarehouseValue;
   late bool isEditMode;
@@ -26,24 +26,24 @@ class AddWarehouseController extends GetxController {
     if (hasConnection) {
       Get.showOverlay(
         asyncFunction: () async {
-          bool result = await warehouseRepo.createWarehouse(
-            warehouseName: nameController.text,
-            phoneNumber: phoneController.text,
-            email: emailController.text,
-            address: addressController.text,
-            city: cityController.text,
-            zipCode: zipCodeController.text,
-          );
+          // bool result = await warehouseRepo.createWarehouse(
+          //   warehouseName: nameController.text,
+          //   phoneNumber: phoneController.text,
+          //   email: emailController.text,
+          //   address: addressController.text,
+          //   city: cityController.text,
+          //   zipCode: zipCodeController.text,
+          // );
 
-          if (result) {
-            await warehouseRepo.updateWarehouseList();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
+          // if (result) {
+          //   await warehouseRepo.updateWarehouseList();
+          //   Get.back();
+          // } else {
+          //   showScaffoldToast(
+          //     context: Get.context!,
+          //     message: 'Something went wrong.',
+          //   );
+          // }
         },
         loadingWidget: loadingWidget,
       );
@@ -64,25 +64,25 @@ class AddWarehouseController extends GetxController {
     if (hasConnection) {
       Get.showOverlay(
         asyncFunction: () async {
-          bool result = await warehouseRepo.editWarehouse(
-            warehouseID: warehouseID,
-            warehouseName: nameController.text,
-            phoneNumber: phoneController.text,
-            email: emailController.text,
-            address: addressController.text,
-            city: cityController.text,
-            zipCode: zipCodeController.text,
-          );
+          // bool result = await warehouseRepo.editWarehouse(
+          //   warehouseID: warehouseID,
+          //   warehouseName: nameController.text,
+          //   phoneNumber: phoneController.text,
+          //   email: emailController.text,
+          //   address: addressController.text,
+          //   city: cityController.text,
+          //   zipCode: zipCodeController.text,
+          // );
 
-          if (result) {
-            await warehouseRepo.updateWarehouseList();
-            Get.back();
-          } else {
-            showScaffoldToast(
-              context: Get.context!,
-              message: 'Something went wrong.',
-            );
-          }
+          // if (result) {
+          //   await warehouseRepo.updateWarehouseList();
+          //   Get.back();
+          // } else {
+          //   showScaffoldToast(
+          //     context: Get.context!,
+          //     message: 'Something went wrong.',
+          //   );
+          // }
         },
         loadingWidget: loadingWidget,
       );

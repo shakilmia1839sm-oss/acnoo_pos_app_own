@@ -48,7 +48,7 @@ class AddSalesController extends GetxController {
   final installmentTypeRepo = InstallmentTypeRepoSingleton.instance;
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
   final bankRepo = BanksRepoSingleton.instance;
-  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepository.getInstance();
   final salesRepo = SalesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final dueListRepo = DueListRepoSingleton.instance;

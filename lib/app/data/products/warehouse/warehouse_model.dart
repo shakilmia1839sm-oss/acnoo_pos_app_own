@@ -1,15 +1,12 @@
-class WarehouseModel {
+class WarehouseListModel {
   bool? success;
   Message? message;
   Data? data;
 
-  WarehouseModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+  WarehouseListModel({this.success, this.message, this.data});
 
-  factory WarehouseModel.fromJson(Map<String, dynamic> json) => WarehouseModel(
+  factory WarehouseListModel.fromJson(Map<String, dynamic> json) =>
+      WarehouseListModel(
         success: json["success"],
         message:
             json["message"] == null ? null : Message.fromJson(json["message"]),
@@ -26,9 +23,7 @@ class WarehouseModel {
 class Data {
   List<Warehouse>? warehouse;
 
-  Data({
-    this.warehouse,
-  });
+  Data({this.warehouse});
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         warehouse: json["warehouse"] == null
@@ -56,6 +51,7 @@ class Warehouse {
   int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
+  List<ProductStock>? productStocks;
 
   Warehouse({
     this.id,
@@ -69,6 +65,7 @@ class Warehouse {
     this.status,
     this.createdAt,
     this.updatedAt,
+    this.productStocks,
   });
 
   factory Warehouse.fromJson(Map<String, dynamic> json) => Warehouse(
@@ -87,6 +84,10 @@ class Warehouse {
         updatedAt: json["updated_at"] == null
             ? null
             : DateTime.parse(json["updated_at"]),
+        productStocks: json["product_stocks"] == null
+            ? []
+            : List<ProductStock>.from(
+                json["product_stocks"]!.map((x) => ProductStock.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -101,6 +102,50 @@ class Warehouse {
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
+        "product_stocks": productStocks == null
+            ? []
+            : List<dynamic>.from(productStocks!.map((x) => x.toJson())),
+      };
+}
+
+class ProductStock {
+  int? id;
+  int? productId;
+  int? warehouseId;
+  Product? product;
+
+  ProductStock({this.id, this.productId, this.warehouseId, this.product});
+
+  factory ProductStock.fromJson(Map<String, dynamic> json) => ProductStock(
+        id: json["id"],
+        productId: json["product_id"],
+        warehouseId: json["warehouse_id"],
+        product:
+            json["product"] == null ? null : Product.fromJson(json["product"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "product_id": productId,
+        "warehouse_id": warehouseId,
+        "product": product?.toJson(),
+      };
+}
+
+class Product {
+  int? id;
+  String? name;
+
+  Product({this.id, this.name});
+
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+        id: json["id"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
       };
 }
 
@@ -108,10 +153,7 @@ class Message {
   String? message;
   String? alertType;
 
-  Message({
-    this.message,
-    this.alertType,
-  });
+  Message({this.message, this.alertType});
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],

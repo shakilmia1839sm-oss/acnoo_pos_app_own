@@ -24,7 +24,7 @@ class HomeController extends GetxController {
     ProductRepoSingleton.instance.getProductList();
     ProductSizeRepoSingleton.getInstance().getSizeList();
     UnitRepositorySingleton.instance.getUnitList();
-    WarehouseRepoSingleton.instance.getWarehouseList();
+    WarehouseRepository.getInstance().getWarehouseList();
 
     //----------Parties Related Repos----------//
     PartiesRepoSingleton.instance.getPartiesList();

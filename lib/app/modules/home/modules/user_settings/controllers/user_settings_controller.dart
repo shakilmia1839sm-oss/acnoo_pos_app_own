@@ -57,11 +57,10 @@ class UserSettingsController extends GetxController {
     ProductTypeRepoSingleton.clearInstance();
     ProductRepoSingleton.clearInstance();
     UnitRepositorySingleton.clearInstance();
-    WarehouseRepoSingleton.clearInstance();
+    WarehouseRepository.dispose();
     ProductBrandModelRepositorySingleton.clearInstance();
     ProductWeightRepoSingleton.clearInstance();
     ProductCategoriesRepoSingleton.clearInstance();
-    WarehouseRepoSingleton.clearInstance();
     ProductWarrantyRepoSingleton.clearInstance();
     ProductCapacityRepoSingleton.clearInstance();
     BrandRepositorySingleton.clearInstance();

@@ -36,7 +36,7 @@ class ProductListController extends GetxController
   final brandRepo = BrandRepositorySingleton.instance;
   final brandModelRepo = ProductBrandModelRepositorySingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
-  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepository.getInstance();
   final productColorRepo = ProductColorRepoSingleton.getInstance();
   final productSizeRepo = ProductSizeRepoSingleton.getInstance();
   final productWeightRepo = ProductWeightRepoSingleton.instance;

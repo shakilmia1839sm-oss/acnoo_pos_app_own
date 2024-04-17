@@ -71,7 +71,7 @@ class AddPurchaseController extends GetxController {
   final bankRepo = BanksRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final unitRepo = UnitRepositorySingleton.instance;
-  final warehouseRepo = WarehouseRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepository.getInstance();
   //-----------Api Repos------------//
 
   //--------Get API Data---------//
