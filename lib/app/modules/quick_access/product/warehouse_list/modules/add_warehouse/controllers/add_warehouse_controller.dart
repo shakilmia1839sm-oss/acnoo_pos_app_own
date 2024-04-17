@@ -1,16 +1,32 @@
-import '../../../../../../../data/products/warehouse/warehouse_model.dart';
-import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../data/products/warehouse/warehouse_model.dart'
+    as wm;
+import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class AddWarehouseController extends GetxController {
   final warehouseRepo = WarehouseRepository.getInstance();
 
-  Warehouse? editWarehouseValue;
-  late bool isEditMode;
+  wm.Warehouse? editWarehouseValue;
+  bool isEditMode = false;
+  int? _warehouseId;
+  Future<void> _checkIfEdit(bool mode) async {
+    if (!mode) return;
+    final _data = Get.arguments?['editWarehouseValue'];
+    if (_data == null || _data is! wm.Warehouse) return;
+    print('called');
+
+    nameController.text = _data.name ?? '';
+    phoneController.text = _data.phone ?? '';
+    emailController.text = _data.email ?? '';
+    addressController.text = _data.address ?? '';
+    cityController.text = _data.city ?? '';
+    zipCodeController.text = _data.zipCode ?? '';
+    _warehouseId = _data.id;
+  }
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   //---------Text Editing Controller---------//
@@ -21,98 +37,77 @@ class AddWarehouseController extends GetxController {
   final TextEditingController cityController = TextEditingController();
   final TextEditingController zipCodeController = TextEditingController();
 
-  Future<void> addWarehouse({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          // bool result = await warehouseRepo.createWarehouse(
-          //   warehouseName: nameController.text,
-          //   phoneNumber: phoneController.text,
-          //   email: emailController.text,
-          //   address: addressController.text,
-          //   city: cityController.text,
-          //   zipCode: zipCodeController.text,
-          // );
+  Future<void> addWarehouse() async {
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await warehouseRepo.createWarehouse(
+        warehouseName: nameController.text,
+        phoneNumber: phoneController.text,
+        email: emailController.text,
+        address: addressController.text,
+        city: cityController.text,
+        zipCode: zipCodeController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
-          // if (result) {
-          //   await warehouseRepo.updateWarehouseList();
-          //   Get.back();
-          // } else {
-          //   showScaffoldToast(
-          //     context: Get.context!,
-          //     message: 'Something went wrong.',
-          //   );
-          // }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
+
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await warehouseRepo.getWarehouseList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
     }
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
   }
 
-  Future<void> editWarehouse({Widget? loadingWidget}) async {
-    bool hasConnection = await InternetConnectionChecker().hasConnection;
+  Future<void> editWarehouse() async {
+    if (_warehouseId == null) return;
 
-    //Get the warehouse id
-    int warehouseID = editWarehouseValue!.id!;
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await warehouseRepo.updateWarehouse(
+        warehouseId: _warehouseId!,
+        warehouseName: nameController.text,
+        phoneNumber: phoneController.text,
+        email: emailController.text,
+        address: addressController.text,
+        city: cityController.text,
+        zipCode: zipCodeController.text,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
-    if (hasConnection) {
-      Get.showOverlay(
-        asyncFunction: () async {
-          // bool result = await warehouseRepo.editWarehouse(
-          //   warehouseID: warehouseID,
-          //   warehouseName: nameController.text,
-          //   phoneNumber: phoneController.text,
-          //   email: emailController.text,
-          //   address: addressController.text,
-          //   city: cityController.text,
-          //   zipCode: zipCodeController.text,
-          // );
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
 
-          // if (result) {
-          //   await warehouseRepo.updateWarehouseList();
-          //   Get.back();
-          // } else {
-          //   showScaffoldToast(
-          //     context: Get.context!,
-          //     message: 'Something went wrong.',
-          //   );
-          // }
-        },
-        loadingWidget: loadingWidget,
-      );
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No internet connection',
-      );
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await warehouseRepo.getWarehouseList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
     }
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
   }
 
   @override
-  void onInit() {
+  void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
+    await _checkIfEdit(isEditMode).then((value) => update());
     super.onInit();
-  }
-
-  @override
-  void onReady() async {
-    editWarehouseValue =
-        isEditMode ? Get.arguments['editWarehouseValue'] : null;
-
-    if (isEditMode && editWarehouseValue != null) {
-      nameController.text = editWarehouseValue?.name ?? '';
-      phoneController.text = editWarehouseValue?.phone ?? '';
-      emailController.text = editWarehouseValue?.email ?? '';
-      addressController.text = editWarehouseValue?.address ?? '';
-      cityController.text = editWarehouseValue?.city ?? '';
-      zipCodeController.text = editWarehouseValue?.zipCode ?? '';
-    }
-    super.onReady();
   }
 }

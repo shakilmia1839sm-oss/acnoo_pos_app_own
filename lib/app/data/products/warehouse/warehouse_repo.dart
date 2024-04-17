@@ -87,6 +87,83 @@ class WarehouseRepository {
   }
   //----------Get Warehouse List---------//
 
+  //----------Create New Warehouse---------//
+  Future<Map<String, dynamic>?> createWarehouse({
+    required String warehouseName,
+    String? phoneNumber,
+    String? email,
+    String? address,
+    String? city,
+    String? zipCode,
+  }) async {
+    dio.FormData _formData = dio.FormData.fromMap({
+      "name": warehouseName,
+      "phone": phoneNumber,
+      "email": email,
+      "address": address,
+      "city": city,
+      "zip_code": zipCode,
+    });
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.warehouseList,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: _formData,
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+  //----------Create New Warehouse---------//
+
+  //----------Update Warehouse Size---------//
+  Future<Map<String, dynamic>?> updateWarehouse({
+    required int warehouseId,
+    required String warehouseName,
+    String? phoneNumber,
+    String? email,
+    String? address,
+    String? city,
+    String? zipCode,
+  }) async {
+    final _formData = {
+      "name": warehouseName,
+      "phone": phoneNumber,
+      "email": email,
+      "address": address,
+      "city": city,
+      "zip_code": zipCode,
+    };
+    try {
+      dio.Response _response = await _dioClient.patch(
+        _apiConf.warehouseList + "/$warehouseId",
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+        data: _formData,
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+  //----------Update Warehouse Size---------//
+
   //----------Delete Warehouse---------//
   Future<Map<String, dynamic>?> deleteWarehouse(int warehouseId) async {
     try {

@@ -4,11 +4,10 @@ import 'package:get/get.dart';
 
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
-import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_warehouse_controller.dart';
 
 class AddWarehouseView extends StatelessWidget {
-  const AddWarehouseView({Key? key}) : super(key: key);
+  const AddWarehouseView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AddWarehouseController>(
@@ -28,12 +27,8 @@ class AddWarehouseView extends StatelessWidget {
                 if (controller.formKey.currentState!.validate()) {
                   FocusScope.of(context).unfocus();
                   !controller.isEditMode
-                      ? controller.addWarehouse(
-                          loadingWidget: AcnooLoadingWidget(),
-                        )
-                      : controller.editWarehouse(
-                          loadingWidget: AcnooLoadingWidget(),
-                        );
+                      ? controller.addWarehouse()
+                      : controller.editWarehouse();
                 }
               },
               style: AcnooButtonStyle.kPrimaryTextButton,
