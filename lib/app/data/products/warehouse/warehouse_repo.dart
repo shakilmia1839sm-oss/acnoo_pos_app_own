@@ -7,6 +7,9 @@ import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 
 import 'warehouse_model.dart' as wm;
+import 'warehouse_product_model.dart' as wpm;
+import 'warehouse_sales_model.dart' as wsm;
+import 'warehouse_purchase_model.dart' as wprm;
 
 class WarehouseRepository {
   //----------------Singleton Instance----------------//
@@ -46,12 +49,13 @@ class WarehouseRepository {
     ),
   )..interceptors.add(
       PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseBody: true,
+        requestHeader: false,
+        requestBody: false,
+        responseBody: false,
         compact: false,
       ),
     );
+  final dio.CancelToken _cancelToken = dio.CancelToken();
   //----------Http Client---------//
 
   //----------Warehouse List Cache---------//
@@ -195,4 +199,55 @@ class WarehouseRepository {
     }
   }
   //----------Delete Warehouse---------//
+
+  //----------Get Warehouse Details---------//
+  Future<Map<String, dynamic>?> getWarehouseDetails(
+    int warehouseId, {
+    WarehouseDetailsType filter = WarehouseDetailsType.product,
+    String? searchQuery,
+    String? nextPage,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.warehouseList + '/$warehouseId',
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        cancelToken: _cancelToken,
+        queryParameters: {
+          "filter": filter.name,
+          "search": searchQuery,
+          "per_page": 20,
+        },
+      ).timeout(const Duration(seconds: 20), onTimeout: () {
+        final _reason =
+            CustomTimeoutException(requestOptions: dio.RequestOptions());
+        _cancelToken.cancel(_reason);
+        throw _reason;
+      });
+
+      if (_response.statusCode == 200) {
+        final _data = filter == WarehouseDetailsType.product
+            ? wpm.WarehouseProductModel.fromJson(_response.data)
+            : filter == WarehouseDetailsType.purchase
+                ? wprm.WarehousePurchaseModel.fromJson(_response.data)
+                : wsm.WarehouseSalesModel.fromJson(_response.data);
+
+        return {'data': _data};
+      }
+
+      return null;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
+    }
+  }
+  //----------Get Warehouse Details---------//
+}
+
+enum WarehouseDetailsType {
+  product(label: 'Product List'),
+  sale(label: 'Sale History'),
+  purchase(label: 'Purchase History');
+
+  final String label;
+  const WarehouseDetailsType({required this.label});
 }
