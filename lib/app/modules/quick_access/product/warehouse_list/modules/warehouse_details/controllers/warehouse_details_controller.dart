@@ -15,6 +15,7 @@ class WarehouseDetailsController extends GetxController
     with GetTickerProviderStateMixin {
   final warehouseRepo = WarehouseRepository.getInstance();
   int? _warehouseId;
+  String warehouseName = Get.parameters['name'] ?? 'N/A';
 
   List<String> tabs = [...WarehouseDetailsType.values.map((e) => e.label)];
   late TabController tabController;
