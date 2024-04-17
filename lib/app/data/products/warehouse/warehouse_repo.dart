@@ -86,4 +86,36 @@ class WarehouseRepository {
     }
   }
   //----------Get Warehouse List---------//
+
+  //----------Delete Warehouse---------//
+  Future<Map<String, dynamic>?> deleteWarehouse(int warehouseId) async {
+    try {
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.warehouseList + "/$warehouseId",
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+        },
+      );
+
+      if (_response.statusCode == 204) {
+        await getWarehouseList(reload: true);
+      }
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': 'Warehouse deleted sucessfully',
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data?['message'],
+      };
+    }
+  }
+  //----------Delete Warehouse---------//
 }

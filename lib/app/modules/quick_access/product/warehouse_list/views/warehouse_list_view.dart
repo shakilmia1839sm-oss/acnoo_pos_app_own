@@ -118,9 +118,7 @@ class WarehouseListView extends StatelessWidget {
                                                         _warehouse.id,
                                                       )
                                                       .then(
-                                                        (value) =>
-                                                            Navigator.pop(
-                                                                popupContext),
+                                                        (_) => Get.close(2),
                                                       );
                                                 },
                                               ),

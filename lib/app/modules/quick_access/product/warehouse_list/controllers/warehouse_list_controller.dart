@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class WarehouseListController extends GetxController {
   final warehouseRepo = WarehouseRepository.getInstance();
@@ -10,25 +12,25 @@ class WarehouseListController extends GetxController {
   Future<void> getWarehouse() async {
     isLoading(true);
     await warehouseRepo.getWarehouseList();
-    isLoading(false);
   }
 
-  Future<void> deleteWarehouse(int? warehouseID) async {
-    // if (warehouseID == null) return;
-    // await Get.showOverlay(
-    //   asyncFunction: () async {
-    //     try {
-    //       await warehouseRepo.deleteWarehouse(warehouseID);
-    //       warehouseRepo.warehouseList
-    //           .removeWhere((category) => category.id == warehouseID);
-    //     } catch (e) {
-    //       print("Error deleting category: $e");
-    //     }
-    //   },
-    //   loadingWidget: Center(
-    //     child: CircularProgressIndicator(),
-    //   ),
-    // ).then((value) => update());
+  Future<void> deleteWarehouse(int? warehouseId) async {
+    if (warehouseId == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async =>
+          await warehouseRepo.deleteWarehouse(warehouseId),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result != null) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ??
+            'Something went wrong, please try again',
+      );
+    }
+    update();
   }
 
   RxBool foundWarehouse = RxBool(false);
@@ -36,7 +38,7 @@ class WarehouseListController extends GetxController {
 
   @override
   void onInit() async {
-    await getWarehouse().then((value) => update());
+    await getWarehouse().then((_) => isLoading(false)).then((_) => update());
     super.onInit();
   }
 }
