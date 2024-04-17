@@ -1,4 +1,3 @@
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -8,6 +7,7 @@ import '../../../../../data/products/products/products_model.dart'
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../widgets/constants.dart';
 import '../../product_list/controllers/product_list_controller.dart';
+import '../../../../../../core/helpers/extensions.dart';
 
 class ProductDetailsController extends GetxController {
   late productsModel.Product product;
@@ -40,7 +40,8 @@ class ProductDetailsController extends GetxController {
         "Expire Date": DateFormat('dd/MM/yyyy').format(product.expireDate!),
       "Total Qty": _totalQty.addCommaSeparator,
       "Free Qty": _freeQty.addCommaSeparator,
-      "Total Value": "${AcnooUtils.businessCurrency}${_totalStockValue.addCommaSeparator}",
+      "Total Value":
+          "${AcnooUtils.businessCurrency}${_totalStockValue.addCommaSeparator}",
     };
 
     productDetails = _newData;
@@ -64,6 +65,14 @@ class ProductDetailsController extends GetxController {
     ).then((value) => _updateDependency());
   }
 
+  Future<void> _getProductById(int? productId) async {
+    if (productId == null) return;
+
+    product = productsRepo.productList.firstWhere(
+      (element) => element.id == productId,
+    );
+  }
+
   //-------Update Dependency--------//
   ProductListController? _productListController;
   void _findDepency() {
@@ -84,8 +93,13 @@ class ProductDetailsController extends GetxController {
 
   //-------Update Dependency--------//
   @override
-  void onInit() {
-    var _data = Get.arguments?['product'];
+  void onInit() async {
+    final _id = Get.arguments?['id'];
+    if (_id != null && _id is int) {
+      await _getProductById(Get.arguments?['id']);
+    }
+
+    final _data = Get.arguments?['product'];
     if (_data != null && _data is productsModel.Product) {
       product = _data;
     }
