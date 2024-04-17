@@ -253,7 +253,8 @@ class WarehouseListView extends StatelessWidget {
               "State": warehouse.city,
               "Zip Code": warehouse.zipCode,
               "Product": null,
-              "Stock value": 50000,
+              "Stock value":
+                  "${AcnooUtils.businessCurrency}${50000.addCommaSeparator}",
               "Status": warehouse.status == 1 ? 'Active' : 'Inactive',
               "Note": null,
             }
@@ -262,7 +263,7 @@ class WarehouseListView extends StatelessWidget {
                   (e) => AcnooInfoRow(
                     key: ValueKey(e.key),
                     title: e.key,
-                    value: e.value != null ? e.value.toString() : "N/A",
+                    value: e.value != null ? e.value : "N/A",
                     valueTextStyle:
                         Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: switch (e.key.trim().toLowerCase()) {
@@ -280,7 +281,7 @@ class WarehouseListView extends StatelessWidget {
                             '/warehouse-details',
                             parameters: {
                               'id': warehouse.id.toString(),
-                              'name': warehouse.name.toString(),
+                              'name': warehouse.name ?? 'N/A',
                             },
                           );
                         },
