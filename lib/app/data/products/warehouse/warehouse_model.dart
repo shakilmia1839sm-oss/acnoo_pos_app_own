@@ -52,7 +52,10 @@ class Warehouse {
   DateTime? createdAt;
   DateTime? updatedAt;
   // List<ProductStock>? productStocks;
-
+  num? totalProduct;
+  num? totalFreeProduct;
+  num? purchaseProductValue;
+  num? saleProductValue;
   Warehouse({
     this.id,
     this.businessId,
@@ -66,6 +69,10 @@ class Warehouse {
     this.createdAt,
     this.updatedAt,
     // this.productStocks,
+    this.totalProduct,
+    this.totalFreeProduct,
+    this.purchaseProductValue,
+    this.saleProductValue,
   });
 
   factory Warehouse.fromJson(Map<String, dynamic> json) => Warehouse(
@@ -90,6 +97,10 @@ class Warehouse {
             : List<ProductStock>.from(
                 json["product_stocks"]!.map((x) => ProductStock.fromJson(x))),
         */
+        totalProduct: json["total_product"],
+        totalFreeProduct: json["total_free_product"],
+        purchaseProductValue: json["purchase_product_value"],
+        saleProductValue: json["sale_product_value"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -109,6 +120,10 @@ class Warehouse {
             ? []
             : List<dynamic>.from(productStocks!.map((x) => x.toJson())),
         */
+        "total_product": totalProduct,
+        "total_free_product": totalFreeProduct,
+        "purchase_product_value": purchaseProductValue,
+        "sale_product_value": saleProductValue,
       };
 }
 

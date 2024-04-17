@@ -192,15 +192,13 @@ class WarehouseListView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              // TODO:Add This value from api later
-              'Product: ${0}',
+              'Product: ${(warehouse.totalProduct ?? 0).addCommaSeparator}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AcnooAppColors.kParagraphColor,
                   ),
             ),
             Text(
-              // TODO:Add This value from api later
-              "${AcnooUtils.businessCurrency}${5000000.addCommaSeparator}",
+              "${AcnooUtils.businessCurrency}${(warehouse.purchaseProductValue ?? 0).addCommaSeparator}",
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
             )
           ],
@@ -252,9 +250,9 @@ class WarehouseListView extends StatelessWidget {
               "Address": warehouse.address,
               "State": warehouse.city,
               "Zip Code": warehouse.zipCode,
-              "Product": null,
+              "Product": (warehouse.totalProduct ?? 0).addCommaSeparator,
               "Stock value":
-                  "${AcnooUtils.businessCurrency}${50000.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${(warehouse.purchaseProductValue ?? 0).addCommaSeparator}",
               "Status": warehouse.status == 1 ? 'Active' : 'Inactive',
               "Note": null,
             }
