@@ -215,8 +215,6 @@ class _SalesRepository {
     required num paidAmount,
     required num dueAmount,
     required int paymentTypeID,
-    num? payableDueAmount,
-    int? duePaymentStatus,
     String? dueInstallmentDate,
 
     //Loan Payment
@@ -239,44 +237,63 @@ class _SalesRepository {
     String? imageBase64 = image != null ? await imageToBase64(image) : null;
 
     //Item Conversion
-    List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
-      final _item = items[index];
-
+    List<Map<String, dynamic>> _newItems = items.map((item) {
       List<Map<String, dynamic>> _newVariation = [];
-      final bool _isStandard =
-          _item.productType == TransactionableProductType.STANDARD;
-      if (_item.variation != null && _item.variation!.isNotEmpty) {
-        for (var _v in _item.variation!) {
-          _newVariation.add({
-            'color_id': _v.color?.id,
-            'size_id': _v.size?.id,
-            'weight_id': _v.weight?.id,
-            'capacity_id': _v.capacity?.id,
-            'type_id': _v.type?.id,
-          });
-        }
+      bool _isStandard =
+          item.productType == TransactionableProductType.STANDARD;
+
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        _newVariation = item.variation!.map((v) {
+          return {
+            'color_id': v.color?.id,
+            'size_id': v.size?.id,
+            'weight_id': v.weight?.id,
+            'capacity_id': v.capacity?.id,
+            'type_id': v.type?.id,
+          };
+        }).toList();
       }
-      num? _totalPrice = _item.salePrice * _item.quantity;
+
+      num totalPrice = item.salePrice * item.quantity;
+      List<String> _mainSerial = [];
+      List<String> _saleFreeSerial = [];
+      num _saleFreeQuantity = 0;
+
+      item.selectedSerialNo?.forEach((element) {
+        if (item.freeSerialNo?.contains(element) ?? false) {
+          _saleFreeSerial.add(element);
+        } else {
+          _mainSerial.add(element);
+        }
+      });
+
+      if (_saleFreeSerial.isNotEmpty) {
+        _saleFreeQuantity = _saleFreeSerial.length;
+      } else {
+        _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+      }
 
       return {
-        "product_id": _item.productId,
-        "warehouse_id": _item.warehouseId,
-        "stock_code": _item.stockCode,
-        "quantity": _item.quantity,
-        "free_quantity": _item.freeQuantity,
-        "purchase_price": _item.purchasePrice,
-        "sale_price": _item.salePrice,
-        "total_price": _totalPrice,
-        "serial_no": _item.selectedSerialNo,
-        "free_serial_no": _item.selectedfreeSerialNo,
+        "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
+        "stock_code": item.stockCode,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "sale_free_quantity": _saleFreeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": totalPrice,
+        "serial_no": _mainSerial,
+        "free_serial_no": item.selectedfreeSerialNo,
+        "sale_free_serial_no": _saleFreeSerial,
         "discount_type":
-            (_item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
-        "discount": (_item.isPercentDiscount ?? false)
-            ? _item.discountInPercent
-            : _item.discount,
+            (item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
+        "discount": (item.isPercentDiscount ?? false)
+            ? item.discountInPercent
+            : item.discount,
         "variation": _isStandard ? [] : _newVariation,
       };
-    });
+    }).toList();
 
     //Selected Loan Installment Days
     List<String>? _daysID = List.generate(
@@ -291,7 +308,7 @@ class _SalesRepository {
       "phone": buyerPhoneNumber,
       "user_id": "$userID",
       "sale_date": "$saleDate",
-      "items": newItems,
+      "items": _newItems,
       "total_amount": "$subtotalAmount",
       "discount": "$discountAmount",
       "discount_percent": "$discountInPercent",
@@ -365,12 +382,11 @@ class _SalesRepository {
     num? discountInPercent,
     num? vatAmount,
     num? vatInPercent,
+    num? serviceCharge,
     required num grandTotal,
     required num paidAmount,
     required num dueAmount,
     required int paymentTypeID,
-    num? payableDueAmount,
-    int? duePaymentStatus,
     String? dueInstallmentDate,
 
     //Loan Payment
@@ -393,42 +409,63 @@ class _SalesRepository {
     String? imageBase64 = image != null ? await imageToBase64(image) : null;
 
     //Item Conversion
-    List<Map<String, dynamic>> newItems = List.generate(items.length, (index) {
-      final item = items[index];
-
+    List<Map<String, dynamic>> _newItems = items.map((item) {
       List<Map<String, dynamic>> _newVariation = [];
+      bool _isStandard =
+          item.productType == TransactionableProductType.STANDARD;
+
       if (item.variation != null && item.variation!.isNotEmpty) {
-        for (var _v in item.variation!) {
-          _newVariation.add({
-            'color_id': _v.color?.id,
-            'size_id': _v.size?.id,
-            'weight_id': _v.weight?.id,
-            'capacity_id': _v.capacity?.id,
-            'type_id': _v.type?.id,
-            'serial_no':
-                item.productType == TransactionableProductType.VARIATION
-                    ? item.selectedSerialNo
-                    : [],
-            "quantity": item.productType == TransactionableProductType.VARIATION
-                ? item.quantity
-                : null,
-          });
-        }
+        _newVariation = item.variation!.map((v) {
+          return {
+            'color_id': v.color?.id,
+            'size_id': v.size?.id,
+            'weight_id': v.weight?.id,
+            'capacity_id': v.capacity?.id,
+            'type_id': v.type?.id,
+          };
+        }).toList();
       }
 
-      num? _totalPrice = item.salePrice * item.quantity;
+      num totalPrice = item.salePrice * item.quantity;
+      List<String> _mainSerial = [];
+      List<String> _saleFreeSerial = [];
+      num _saleFreeQuantity = 0;
+
+      item.selectedSerialNo?.forEach((element) {
+        if (item.freeSerialNo?.contains(element) ?? false) {
+          _saleFreeSerial.add(element);
+        } else {
+          _mainSerial.add(element);
+        }
+      });
+
+      if (_saleFreeSerial.isNotEmpty) {
+        _saleFreeQuantity = _saleFreeSerial.length;
+      } else {
+        _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+      }
+
       return {
         "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
+        "stock_code": item.stockCode,
         "quantity": item.quantity,
         "free_quantity": item.freeQuantity,
+        "sale_free_quantity": _saleFreeQuantity,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
-        "total_price": "$_totalPrice",
-        "warehouse_id": item.warehouseId,
-        "serial_no": item.selectedSerialNo ?? [],
-        "variation": _newVariation,
+        "total_price": totalPrice,
+        "serial_no": _mainSerial,
+        "free_serial_no": item.selectedfreeSerialNo,
+        "sale_free_serial_no": _saleFreeSerial,
+        "discount_type":
+            (item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
+        "discount": (item.isPercentDiscount ?? false)
+            ? item.discountInPercent
+            : item.discount,
+        "variation": _isStandard ? [] : _newVariation,
       };
-    });
+    }).toList();
 
     //Selected Loan Installment Days
     List<String>? _daysID = List.generate(
@@ -436,20 +473,20 @@ class _SalesRepository {
       (index) => daysID![index].id.toString(),
     );
 
-    final Map<String, dynamic> newSale = {
+    final Map<String, dynamic> _newSale = {
       "credit_cash": saleMode,
       "party_id": "$partyID",
       "name": buyerName,
       "phone": buyerPhoneNumber,
       "user_id": "$userID",
       "sale_date": "$saleDate",
-      "items": newItems,
+      "items": _newItems,
       "total_amount": "$subtotalAmount",
       "discount": "$discountAmount",
       "discount_percent": "$discountInPercent",
-      // "vat_amount": "$vatAmount",
       "vat": "$vatAmount",
       "vat_percent": "$vatInPercent",
+      if (serviceCharge != null) "service_charge": serviceCharge,
       "grand_total": "$grandTotal",
       "paid_amount": "$paidAmount",
       "due_amount": "$dueAmount",
@@ -475,30 +512,31 @@ class _SalesRepository {
       "image": imageBase64
     };
 
-    log(jsonEncode(newSale));
-    // try {
-    //   dio.Response response = await dioClient.put(
-    //     _apiConf.baseUrl + _apiConf.sale + '/$saleID',
-    //     options: dio.Options(
-    //       headers: {
-    //         "Authorization": "Bearer ${_getJWT()}",
-    //         "Accept": "application/json",
-    //       },
-    //     ),
-    //     data: newSale,
-    //   );
-    //   return {
-    //     "statusCode": response.statusCode,
-    //     "message": response.data,
-    //   };
-    // } on dio.DioException catch (e) {
-    //   print(e.response?.data);
-    //   return {
-    //     "statusCode": -1,
-    //     "message": e.response?.data,
-    //   };
-    // }
+    log(jsonEncode(_newSale));
+    try {
+      dio.Response response = await dioClient.put(
+        _apiConf.baseUrl + _apiConf.sale + '/$saleID',
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        data: _newSale,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
+    }
   }
+
   //------Edit Sale-------//
 
   //------Return Sale-------//

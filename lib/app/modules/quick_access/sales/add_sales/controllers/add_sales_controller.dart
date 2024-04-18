@@ -36,6 +36,8 @@ import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+
 class AddSalesController extends GetxController {
   //-----------Add Sales Drawer Key----------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
@@ -186,14 +188,35 @@ class AddSalesController extends GetxController {
         List<String>? _selectedSerial = [];
         List<String>? _prevFreeSerial = [];
         List<String>? _selectedFreeSerial = [];
+        int _pQty = 0;
+        int _pFQty = 0;
+        if ((_saleItem.saleFreeQuantity ?? 0) > 0) {
+          _selectedSerial = [
+            ...(_saleItem.serialNo ?? []),
+            ...(_saleItem.saleFreeSerialNo ?? [])
+          ];
 
-        _prevSerial.addAll((_saleItem.productStock?.serialNo ?? []) +
-            (_saleItem.serialNo ?? []));
-        _prevFreeSerial.addAll((_saleItem.productStock?.freeSerialNo ?? []) +
-            (_saleItem.freeSerialNo ?? []));
+          _pFQty = (_saleItem.saleFreeQuantity ?? 0) +
+              (_saleItem.freeQuantity ?? 0) +
+              (_saleItem.productStock?.freeQuantity ?? 0);
+        } else {
+          _selectedSerial = _saleItem.serialNo;
+          _pFQty = (_saleItem.freeQuantity ?? 0) +
+              (_saleItem.productStock?.freeQuantity ?? 0);
+        }
+        _prevSerial.addAll([
+          ...(_saleItem.productStock?.serialNo ?? []),
+          ...(_saleItem.serialNo ?? [])
+        ]);
+        _prevFreeSerial.addAll([
+          ...(_saleItem.productStock?.freeSerialNo ?? []),
+          ...(_saleItem.freeSerialNo ?? []),
+          ...(_saleItem.saleFreeSerialNo ?? []),
+        ]);
 
-        _selectedSerial = _saleItem.serialNo;
         _selectedFreeSerial = _saleItem.freeSerialNo;
+        _pQty =
+            (_saleItem.quantity ?? 0) + (_saleItem.productStock?.quantity ?? 0);
 
         String? _warehouseName;
         if (_saleItem.warehouseId != null) {
@@ -206,7 +229,7 @@ class AddSalesController extends GetxController {
         }
 
         final _retrivedItem = TransactionableProduct(
-          productId: _saleItem.productId?.toString() ?? '0',
+          productId: _saleItem.productId!.toString(),
           productName: _saleItem.productStock?.product?.name ?? '',
           purchasePrice: _saleItem.purchasePrice ?? 0,
           salePrice: _saleItem.salePrice ?? 0,
@@ -222,10 +245,8 @@ class AddSalesController extends GetxController {
           freeQuantity: _saleItem.freeQuantity ?? 0,
           freeSerialNo: _prevFreeSerial,
           selectedfreeSerialNo: _selectedFreeSerial,
-          productQuantity: (_saleItem.productStock?.quantity ?? 0) +
-              (_saleItem.quantity ?? 0),
-          productFreeQuantity: (_saleItem.productStock?.freeQuantity ?? 0) +
-              (_saleItem.freeQuantity ?? 0),
+          productQuantity: _pQty,
+          productFreeQuantity: _pFQty,
           discount: _saleItem.discount,
           discountInPercent: _saleItem.productStock?.discountPercent,
           isPercentDiscount:
@@ -793,7 +814,8 @@ class AddSalesController extends GetxController {
   }
 
   //--------Add Sales Function--------//
-  Future<void> handleAddingSales({Widget? loadingWidget}) async {
+  Future<void> handleAddingSales() async {
+    // Check if item card it empty
     if (salesRepo.items.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
@@ -899,86 +921,84 @@ class AddSalesController extends GetxController {
           }
           break;
         }
-
       default:
     }
 
-    Get.showOverlay(
-      asyncFunction: () async {
-        Map<String, dynamic>? result = await salesRepo.addSale(
-          saleMode: selectedSalesMode.value,
-          partyID: selectedParty.value?.id,
-          buyerName: buyerNameController.text,
-          buyerPhoneNumber: buyerPhoneController.text,
-          userID: userInfoRepo.userInfo!.id!,
-          warehouseID: selectedWarehouse,
-          saleDate: dateController.text.addTimeWithDate(timeController.text),
-          items: salesRepo.items,
-          subtotalAmount: subtotalAmount,
-          discountInPercent:
-              num.tryParse(discountInPercentController.text) ?? 0,
-          discountAmount: discountAmount,
-          vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
-          vatAmount: vatAmount,
-          grandTotal: grandTotal,
-          paidAmount: dueAmount < 0 ? grandTotal : paidAmount,
-          dueAmount: dueAmount < 0 ? 0 : dueAmount,
-          paymentTypeID: selectedPaymentType!,
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await salesRepo.addSale(
+        saleMode: selectedSalesMode.value,
+        partyID: selectedParty.value?.id,
+        buyerName: buyerNameController.text,
+        buyerPhoneNumber: buyerPhoneController.text,
+        userID: userInfoRepo.userInfo!.id!,
+        warehouseID: selectedWarehouse,
+        saleDate: dateController.text.addTimeWithDate(timeController.text),
+        items: salesRepo.items,
+        subtotalAmount: subtotalAmount,
+        discountInPercent: num.tryParse(discountInPercentController.text) ?? 0,
+        discountAmount: discountAmount,
+        vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
+        vatAmount: vatAmount,
+        grandTotal: grandTotal,
+        paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
+        dueAmount: dueAmount <= 0 ? 0 : dueAmount,
+        paymentTypeID: selectedPaymentType!,
 
-          //Loan Fields
-          interestRate: _interestRate,
-          interestAmount: _interestAmount,
-          installmentTypeID: _installmentTypeID,
-          numberOfInstallment: _numberOfInstallment,
-          installmentAmount: _installmentAmount,
-          dueInstallmentDate: _formatedDate,
-          daysID: _daysID,
+        //Loan Fields
+        interestRate: _interestRate,
+        interestAmount: _interestAmount,
+        installmentTypeID: _installmentTypeID,
+        numberOfInstallment: _numberOfInstallment,
+        installmentAmount: _installmentAmount,
+        dueInstallmentDate: _formatedDate,
+        daysID: _daysID,
 
-          // Bank & Mobile Banking
-          bankID: _bankID,
-          transactionID: _tranctionID,
+        // Bank & Mobile Banking
+        bankID: _bankID,
+        transactionID: _tranctionID,
+        chequeNo: chequeNumberController.text,
 
-          note: descriptionController.text,
-          image: image.value,
-        );
-
-        if (result != null) {
-          if (result["statusCode"] != 201) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: result["message"]?.toString() ?? 'Unknown error',
-            );
-          } else {
-            salesRepo.items.clear();
-            salesRepo.updateSalesList();
-            productRepo.updateProductList();
-            partiesRepo.updatePartiesList();
-            dueListRepo.updateDueList();
-            _updateDependencies();
-
-            var _saleInvoiceJson = result['message']['data']['sale'];
-            SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
-
-            //TODO:Fix argument passing later
-            Get.offNamed(
-              'invoice-print-setting',
-              arguments: {'invoiceData': saleInvoiceModel},
-            );
-
-            /* Get.dialog(
-              statusWidget,
-              barrierDismissible: false,
-            ); */
-          }
-        }
-      },
-      loadingWidget: loadingWidget,
+        note: descriptionController.text,
+        image: image.value,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
     );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      salesRepo.items.clear();
+      salesRepo.updateSalesList();
+      productRepo.updateProductList();
+      partiesRepo.updatePartiesList();
+      dueListRepo.updateDueList();
+      _updateDependencies();
+
+      final _saleInvoiceJson = _result['message']['data']['sale'];
+      SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
+      Get.offNamed(
+        'invoice-print-setting',
+        arguments: {'invoiceData': saleInvoiceModel},
+      );
+    } else {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?.toString() ?? 'Unknown error',
+      );
+    }
   }
   //--------Add Sales Function--------//
 
   //--------Edit Sales Function--------//
-  Future<void> handleEditingSales({Widget? loadingWidget}) async {
+  Future<void> handleEditingSales() async {
+    // Check if item card it empty
     if (salesRepo.items.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
@@ -998,6 +1018,14 @@ class AddSalesController extends GetxController {
     // Bank ID
     int? _bankID;
     String? _tranctionID;
+
+    //Format Installment Start Date
+    String _formatedDate = "";
+    if (installmentStartDate.text.isNotEmpty) {
+      DateTime _installmentStartDateRaw =
+          DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
+      _formatedDate = DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+    }
 
     //Check Payment id
     switch (selectedPaymentType) {
@@ -1030,20 +1058,6 @@ class AddSalesController extends GetxController {
 
           //Check if installment days are selected
           if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
-            if (selectedDay.isEmpty) {
-              showScaffoldToast(
-                context: Get.context!,
-                message: "Please select installment days",
-              );
-              return;
-            } else {
-              // ignore: invalid_use_of_protected_member
-              _daysID = selectedDay.value;
-            }
-          }
-
-          //Check if installment amount is entered
-          if (selectedinstallmentType == 1 || selectedinstallmentType == 2) {
             String? _collectionError;
 
             if (selectedDay.isEmpty) {
@@ -1064,6 +1078,22 @@ class AddSalesController extends GetxController {
             }
           }
 
+          //Check if installment amount is entered
+          if (installmentAmountController.text.isEmpty) {
+            num _installmentAmount =
+                num.tryParse(installmentAmountController.text) ?? 0;
+
+            String? _installmentError;
+            if (_installmentAmount <= 0) {
+              _installmentError = "Please enter installment amount";
+            }
+            showScaffoldToast(
+              context: Get.context!,
+              message: _installmentError ?? '',
+            );
+            return;
+          }
+
           //Check if installment start date is selected
           if (installmentStartDate.text.isEmpty) {
             showScaffoldToast(
@@ -1072,91 +1102,83 @@ class AddSalesController extends GetxController {
             );
             return;
           }
+          break;
         }
       default:
     }
 
-    Get.showOverlay(
-      asyncFunction: () async {
-        //Format Installment Start Date
-        String _formatedDate = "";
-        if (installmentStartDate.text.isNotEmpty) {
-          DateTime _installmentStartDateRaw =
-              DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
-          _formatedDate =
-              DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
-        }
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await salesRepo.updateSale(
+        saleID: _saleId!,
+        saleMode: selectedSalesMode.value,
+        partyID: selectedParty.value?.id,
+        buyerName: buyerNameController.text,
+        buyerPhoneNumber: buyerPhoneController.text,
+        userID: userInfoRepo.userInfo!.id!,
+        warehouseID: selectedWarehouse,
+        saleDate: dateController.text.addTimeWithDate(timeController.text),
+        items: salesRepo.items,
+        subtotalAmount: subtotalAmount,
+        discountInPercent: num.tryParse(discountInPercentController.text) ?? 0,
+        discountAmount: discountAmount,
+        vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
+        vatAmount: vatAmount,
+        grandTotal: grandTotal,
+        paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
+        dueAmount: dueAmount <= 0 ? 0 : dueAmount,
+        paymentTypeID: selectedPaymentType!,
 
-        Map<String, dynamic>? result = await salesRepo.updateSale(
-          saleID: _saleId!,
-          saleMode: selectedSalesMode.value,
-          partyID: selectedParty.value!.id,
-          buyerName: buyerNameController.text,
-          buyerPhoneNumber: buyerPhoneController.text,
-          userID: userInfoRepo.userInfo!.id!,
-          warehouseID: selectedWarehouse,
-          saleDate: dateController.text.addTimeWithDate(timeController.text),
-          items: salesRepo.items,
-          subtotalAmount: subtotalAmount,
-          discountInPercent:
-              num.tryParse(discountInPercentController.text) ?? 0,
-          discountAmount: discountAmount,
-          vatInPercent: num.tryParse(vatInPercentController.text) ?? 0,
-          vatAmount: vatAmount,
-          grandTotal: grandTotal,
-          paidAmount: paidAmount,
-          dueAmount: dueAmount,
-          paymentTypeID: selectedPaymentType!,
+        //Loan Fields
+        interestRate: _interestRate,
+        interestAmount: _interestAmount,
+        installmentTypeID: _installmentTypeID,
+        numberOfInstallment: _numberOfInstallment,
+        installmentAmount: _installmentAmount,
+        dueInstallmentDate: _formatedDate,
+        daysID: _daysID,
 
-          //Loan Fields
-          interestRate: _interestRate,
-          interestAmount: _interestAmount,
-          installmentTypeID: _installmentTypeID,
-          numberOfInstallment: _numberOfInstallment,
-          installmentAmount: _installmentAmount,
-          dueInstallmentDate: _formatedDate,
-          daysID: _daysID,
+        // Bank & Mobile Banking
+        bankID: _bankID,
+        transactionID: _tranctionID,
+        chequeNo: chequeNumberController.text,
 
-          bankID: _bankID,
-          transactionID: _tranctionID,
-
-          note: descriptionController.text,
-          image: image.value,
-        );
-
-        if (result != null) {
-          if (result["statusCode"] != 200) {
-            print(result["message"]);
-            showScaffoldToast(
-                context: Get.context!, message: '' // result["message"],
-                );
-          } else {
-            salesRepo.items.clear();
-            salesRepo.updateSalesList();
-            productRepo.updateProductList();
-            partiesRepo.updatePartiesList();
-            dueListRepo.updateDueList();
-            _updateDependencies();
-
-            var _saleInvoiceJson = result['message']['data']['sale'];
-            SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
-
-            //TODO:Fix argument passing later
-            Get.offNamed(
-              'invoice-print-setting',
-              arguments: {'invoiceData': saleInvoiceModel},
-            );
-
-            // Get.dialog(
-            //   statusWidget,
-            //   barrierDismissible: false,
-            // );
-          }
-        }
-      },
-      loadingWidget: loadingWidget,
+        note: descriptionController.text,
+        image: image.value,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
     );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      salesRepo.items.clear();
+      salesRepo.updateSalesList();
+      productRepo.updateProductList();
+      partiesRepo.updatePartiesList();
+      dueListRepo.updateDueList();
+      _updateDependencies();
+
+      final _saleInvoiceJson = _result['message']['data']['sale'];
+      SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
+      Get.offNamed(
+        'invoice-print-setting',
+        arguments: {'invoiceData': saleInvoiceModel},
+      );
+    } else {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?.toString() ?? 'Unknown error',
+      );
+    }
   }
+
   //--------Edit Sales Function--------//
 
   //--------Update Dependencies--------//

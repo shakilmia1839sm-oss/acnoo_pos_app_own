@@ -621,6 +621,8 @@ class SaleDetail {
   String? stockCode;
   List<String>? serialNo;
   List<String>? freeSerialNo;
+  List<String>? saleFreeSerialNo;
+  int? saleFreeQuantity;
   int? quantity;
   int? freeQuantity;
   num? purchasePrice;
@@ -645,6 +647,8 @@ class SaleDetail {
     this.stockCode,
     this.serialNo,
     this.freeSerialNo,
+    this.saleFreeSerialNo,
+    this.saleFreeQuantity,
     this.quantity,
     this.freeQuantity,
     this.purchasePrice,
@@ -674,6 +678,10 @@ class SaleDetail {
         freeSerialNo: json["free_serial_no"] == null
             ? []
             : List<String>.from(json["free_serial_no"]!.map((x) => x)),
+        saleFreeSerialNo: json["sale_free_serial_no"] == null
+            ? []
+            : List<String>.from(json["sale_free_serial_no"]!.map((x) => x)),
+        saleFreeQuantity: json["sale_free_quantity"],
         quantity: json["quantity"],
         freeQuantity: json["free_quantity"],
         purchasePrice: json["purchase_price"],

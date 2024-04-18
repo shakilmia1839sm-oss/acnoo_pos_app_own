@@ -17,7 +17,6 @@ import '../../../../../data/products/products/transactionable_product_model.dart
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../controllers/add_sales_controller.dart';
@@ -81,16 +80,8 @@ class AddSalesView extends StatelessWidget {
                     onPressed: () {
                       if (controller.formKey.currentState!.validate()) {
                         controller.isEditMode
-                            ? controller.handleEditingSales(
-                                loadingWidget: Center(
-                                  child: AcnooLoadingWidget(),
-                                ),
-                              )
-                            : controller.handleAddingSales(
-                                loadingWidget: Center(
-                                  child: AcnooLoadingWidget(),
-                                ),
-                              );
+                            ? controller.handleEditingSales()
+                            : controller.handleAddingSales();
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
