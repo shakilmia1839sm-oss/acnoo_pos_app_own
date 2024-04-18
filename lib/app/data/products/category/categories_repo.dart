@@ -56,22 +56,30 @@ class _CategoriesRepo {
     }
   }
 
-  Future<void> deleteCategory(int categoryID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteCategory(int categoryID) async {
     try {
-      http.Response response = await http.delete(
+      http.Response _response = await http.delete(
         Uri.parse(_apiConf.baseUrl + _apiConf.categorylist + '/$categoryID'),
         headers: {
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          'Authorization': 'Bearer ${_getJWT()}',
         },
       );
-
-      updateCategoryList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
+      if (_response.statusCode >= 200 && _response.statusCode <= 299) {
+        return {
+          "statusCode": _response.statusCode,
+          // "message": jsonDecode(_response.body)?['message']?['message'],
+        };
+      }
+      return {
+        "statusCode": _response.statusCode,
+        "message": jsonDecode(_response.body)?['message']?['message'],
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
     }
   }
 

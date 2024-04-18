@@ -1,6 +1,3 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../controllers/category_list_controller.dart';
 
 class CategoryListView extends StatelessWidget {
@@ -117,131 +117,7 @@ class CategoryListView extends StatelessWidget {
                                                 fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                            RSizedBox.vertical(4),
-
-                                            //Category Varients
-                                            // Text.rich(
-                                            //   TextSpan(
-                                            //     // text: controller.categoryRepo.categories[index].hasSize
-                                            //     //     ? 'Size'
-                                            //     //     : null,
-                                            //     text: '',
-                                            //     children: [
-                                            //       if (controller
-                                            //           .categoryList[index].hasColor) ...[
-                                            //         if (controller
-                                            //             .categoryList[index].hasSize)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Color'),
-                                            //       ],
-                                            //       if (controller
-                                            //           .categoryList[index].hasWeight) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Weight'),
-                                            //       ],
-                                            //       if (controller
-                                            //           .categoryList[index].hasCapacity) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor ||
-                                            //             controller
-                                            //                 .categoryList[index].hasWeight)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Capacity'),
-                                            //       ],
-                                            //       if (controller
-                                            //           .categoryList[index].hasType) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWeight ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasCapacity)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Type'),
-                                            //       ],
-                                            //       if (controller
-                                            //           .categoryList[index].hasWarranty) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWeight ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasCapacity ||
-                                            //             controller
-                                            //                 .categoryList[index].hasType)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Warranty'),
-                                            //       ],
-                                            //       if (controller
-                                            //           .categoryList[index].hasModel) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWeight ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasCapacity ||
-                                            //             controller
-                                            //                 .categoryList[index].hasType ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWarranty)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Model'),
-                                            //       ],
-                                            //       if (controller
-                                            //           .categoryList[index].hasLowStock) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWeight ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasCapacity ||
-                                            //             controller
-                                            //                 .categoryList[index].hasType ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWarranty ||
-                                            //             controller
-                                            //                 .categoryList[index].hasModel)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Low Stock'),
-                                            //       ],
-                                            //       if (controller.categoryList[index]
-                                            //           .hasExpireDate) ...[
-                                            //         if (controller
-                                            //                 .categoryList[index].hasSize ||
-                                            //             controller
-                                            //                 .categoryList[index].hasColor ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWeight ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasCapacity ||
-                                            //             controller
-                                            //                 .categoryList[index].hasType ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasWarranty ||
-                                            //             controller
-                                            //                 .categoryList[index].hasModel ||
-                                            //             controller.categoryList[index]
-                                            //                 .hasLowStock)
-                                            //           TextSpan(text: ', '),
-                                            //         TextSpan(text: 'Expire Date'),
-                                            //       ],
-                                            //     ],
-                                            //   ),
-                                            // )
+                                            const RSizedBox.vertical(4),
                                           ],
                                         ),
                                       ),
@@ -267,19 +143,21 @@ class CategoryListView extends StatelessWidget {
                                               color: AcnooAppColors.k09,
                                             ),
                                           ),
-                                          RSizedBox.horizontal(16),
+                                          const RSizedBox.horizontal(16),
                                           InkWell(
                                             onTap: () => Get.dialog(
                                               ShowRemoveAlert(
                                                 msg:
                                                     'Are you sure you want to remove this brand?',
                                                 onCancel: () => Get.close(1),
-                                                onYes: () {
-                                                  controller.deleteCategory(
-                                                    controller.categoryRepo
-                                                        .categories[index].id,
-                                                  );
-                                                  Get.close(1);
+                                                onYes: () async {
+                                                  await controller
+                                                      .deleteCategory(controller
+                                                          .categoryRepo
+                                                          .categories[index]
+                                                          .id)
+                                                      .then((_) =>
+                                                          controller.update());
                                                 },
                                               ),
                                             ),
