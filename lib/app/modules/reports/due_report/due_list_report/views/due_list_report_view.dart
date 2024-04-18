@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -160,19 +161,21 @@ class DueListReportView extends StatelessWidget {
           ).paddingOnly(top: 20, left: 20, right: 20),
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  itemCount: controller.duePartyList.length,
-                  itemBuilder: (context, index) {
-                    final _dueParty = controller.duePartyList[index];
+              : controller.duePartyList.isEmpty
+                  ? AcnooEmptyScreen(yourMsg: 'No data found!')
+                  : ListView.builder(
+                      itemCount: controller.duePartyList.length,
+                      itemBuilder: (context, index) {
+                        final _dueParty = controller.duePartyList[index];
 
-                    return __buildDuePartyTile(
-                      context,
-                      partyName: _dueParty.name,
-                      partyType: int.tryParse(_dueParty.partyType ?? '0'),
-                      totalDue: _dueParty.partyTotalDue,
-                    );
-                  },
-                ),
+                        return __buildDuePartyTile(
+                          context,
+                          partyName: _dueParty.name,
+                          partyType: int.tryParse(_dueParty.partyType ?? '0'),
+                          totalDue: _dueParty.partyTotalDue,
+                        );
+                      },
+                    ),
         ),
       ),
     );
