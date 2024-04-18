@@ -148,7 +148,9 @@ class StockTab extends StatelessWidget {
           // Low Stock & Product Unit
           Visibility(
             visible:
-                controller.drawerSettings["item_stock"]!["low_quantity"]! ||
+                (controller.drawerSettings["item_stock"]!["low_quantity"]! &&
+                        controller.selectedProductType.value ==
+                            productModel.ProductType.Standard) ||
                     controller.drawerSettings["item_stock"]!["unit"]!,
             child: Row(
               children: [
@@ -174,11 +176,12 @@ class StockTab extends StatelessWidget {
                       onTap: () =>
                           AcnooUtils.clearIfZero(controller.lowStockController),
                     ).marginOnly(
-                        right: (controller.drawerSettings["item_stock"]
-                                    ?["unit"] ??
-                                false)
-                            ? 12
-                            : 0),
+                      right: (controller.drawerSettings["item_stock"]
+                                  ?["unit"] ??
+                              false)
+                          ? 12
+                          : 0,
+                    ),
                   ),
                 ),
 
