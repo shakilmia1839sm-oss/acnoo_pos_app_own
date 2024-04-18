@@ -24,9 +24,7 @@ class _UnitRepository {
     return loadingComplete;
   }
 
-  Future<void> updateUnitList() async {
-    units = await fetchUnits();
-  }
+  Future<void> updateUnitList() async => units = await fetchUnits();
 
   Future<List<Unit>> fetchUnits() async {
     try {
@@ -52,22 +50,30 @@ class _UnitRepository {
     }
   }
 
-  Future<void> deleteUnit(int unitID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteUnit(int unitID) async {
     try {
-      http.Response response = await http.delete(
+      http.Response _response = await http.delete(
         Uri.parse(apiConf.baseUrl + apiConf.unitList + '/$unitID'),
         headers: {
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          'Authorization': 'Bearer ${_getJWT()}',
         },
       );
-
-      updateUnitList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
+      if (_response.statusCode >= 200 && _response.statusCode <= 299) {
+        return {
+          "statusCode": _response.statusCode,
+          // "message": jsonDecode(_response.body)?['message']?['message'],
+        };
+      }
+      return {
+        "statusCode": _response.statusCode,
+        "message": jsonDecode(_response.body)?['message']?['message'],
+      };
+    } on http.ClientException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.message,
+      };
     }
   }
 

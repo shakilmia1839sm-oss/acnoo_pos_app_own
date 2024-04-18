@@ -1,6 +1,9 @@
-import 'package:electronics_pos/app/data/products/units/units_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../data/products/units/units_repo.dart';
 
 class UnitListController extends GetxController {
   final unitsRepo = UnitRepositorySingleton.instance;
@@ -13,22 +16,32 @@ class UnitListController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
-  Future<void> deleteUnit(int unitID) async {
-    await Get.showOverlay(
-      asyncFunction: () async {
-        try {
-          await UnitRepositorySingleton.instance.deleteUnit(unitID);
-          unitsRepo.units.removeWhere((brand) => brand.id == unitID);
-        } catch (e) {
-          print("Error deleting brand: $e");
-        }
-      },
-      loadingWidget: Center(
-        child: CircularProgressIndicator(),
-      ),
-    ).then(
-      (value) => update(),
+  Future<void> deleteUnit(int? unitID) async {
+    if (unitID == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await unitsRepo.deleteUnit(unitID),
+      loadingWidget: AcnooLoadingWidget(),
     );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await unitsRepo.updateUnitList();
+      return Get.close(1);
+    } else {
+      Get.close(1);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
   }
 
   RxBool foundUnit = RxBool(false);

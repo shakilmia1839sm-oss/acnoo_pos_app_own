@@ -133,9 +133,11 @@ class UnitListView extends StatelessWidget {
                                               msg:
                                                   'Are you sure you want to remove this brand?',
                                               onCancel: () => Get.close(1),
-                                              onYes: () {
-                                                controller.deleteUnit(unit.id!);
-                                                Get.close(1);
+                                              onYes: () async {
+                                                await controller
+                                                    .deleteUnit(unit.id)
+                                                    .then((_) =>
+                                                        controller.update());
                                               },
                                             ),
                                           ),
