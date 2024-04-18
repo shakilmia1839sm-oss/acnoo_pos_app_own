@@ -1,6 +1,7 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
@@ -93,56 +94,30 @@ class WarehouseListView extends StatelessWidget {
                                 child: __buildWarehouseTile(
                                   context,
                                   _warehouse,
-                                  onTap: () => Get.arguments != null
-                                      ? Get.back(
-                                          result: _warehouse.id,
-                                          closeOverlays: true,
-                                        )
-                                      : showModalBottomSheet(
-                                          context: context,
-                                          builder: (modalContext) =>
-                                              __buildBottomModal(
-                                            modalContext,
-                                            _warehouse,
-                                            onDelete: () => showDialog(
-                                              context: context,
-                                              builder: (popupContext) =>
-                                                  ShowRemoveAlert(
-                                                msg:
-                                                    'Are you sure you want to remove this brand?',
-                                                onCancel: () =>
-                                                    Navigator.pop(popupContext),
-                                                onYes: () async {
-                                                  await controller
-                                                      .deleteWarehouse(
-                                                        _warehouse.id,
-                                                      )
-                                                      .then(
-                                                        (_) => Get.close(2),
-                                                      );
-                                                },
-                                              ),
-                                            ),
-                                            onEdit: () async {
-                                              Navigator.pop(modalContext);
-                                              await Get.toNamed(
-                                                '/add-warehouse',
-                                                arguments: {
-                                                  'isEditMode': true,
-                                                  'editWarehouseValue':
-                                                      _warehouse,
-                                                },
-                                              )?.then((value) =>
-                                                  controller.update());
-                                            },
-                                          ),
-                                          isScrollControlled: true,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.vertical(
-                                              top: Radius.circular(30),
-                                            ),
-                                          ),
-                                        ),
+                                  actions: {
+                                    "transfer": "Items Transfer",
+                                    "reports": "Reports",
+                                    "details": "View Details",
+                                    "edit": "Edit",
+                                    "delete": "Delete",
+                                  },
+                                  onSelected: (value) => switch (value) {
+                                    "details" => __showDetails(
+                                        context,
+                                        _warehouse,
+                                        controller,
+                                      ),
+                                    "edit" => __handleEdit(
+                                        controller,
+                                        _warehouse,
+                                      ),
+                                    "delete" => __showDeletePopup(
+                                        context,
+                                        controller,
+                                        _warehouse.id!,
+                                      ),
+                                    _ => null,
+                                  },
                                 ),
                               );
                             },
@@ -158,7 +133,8 @@ class WarehouseListView extends StatelessWidget {
   Widget __buildWarehouseTile(
     BuildContext context,
     wm.Warehouse warehouse, {
-    void Function()? onTap,
+    required Map<String, String> actions,
+    void Function(String value)? onSelected,
   }) {
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -167,7 +143,6 @@ class WarehouseListView extends StatelessWidget {
         ),
       ),
       child: ListTile(
-        onTap: onTap,
         contentPadding: EdgeInsets.zero,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -203,9 +178,87 @@ class WarehouseListView extends StatelessWidget {
             )
           ],
         ),
+        trailing: PopupMenuButton(
+          child: Icon(
+            MdiIcons.dotsVertical,
+            color: AcnooAppColors.k03,
+            size: 24,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(4),
+          ),
+          itemBuilder: (context) => actions.entries
+              .map((e) => PopupMenuItem(
+                    child: Text(e.value),
+                    value: e.key,
+                    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.normal,
+                        ),
+                  ))
+              .toList(),
+          onSelected: onSelected,
+        ),
       ),
     );
   }
+
+  void __showDetails(
+    BuildContext context,
+    wm.Warehouse warehouse,
+    WarehouseListController controller,
+  ) =>
+      showModalBottomSheet(
+        context: context,
+        builder: (modalContext) => __buildBottomModal(
+          modalContext,
+          warehouse,
+          onDelete: () => __showDeletePopup(
+            context,
+            controller,
+            warehouse.id!,
+            close: 2,
+          ),
+          onEdit: () {
+            Navigator.pop(modalContext);
+            __handleEdit(controller, warehouse);
+          },
+        ),
+        isScrollControlled: true,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(30),
+          ),
+        ),
+      );
+
+  Future<void> __handleEdit(
+    WarehouseListController controller,
+    wm.Warehouse warehouse,
+  ) async =>
+      await Get.toNamed(
+        '/add-warehouse',
+        arguments: {
+          'isEditMode': true,
+          'editWarehouseValue': warehouse,
+        },
+      )?.then((value) => controller.update());
+
+  void __showDeletePopup(
+    BuildContext context,
+    WarehouseListController controller,
+    int warehouseId, {
+    int close = 1,
+  }) =>
+      showDialog(
+        context: context,
+        builder: (popupContext) => ShowRemoveAlert(
+          msg: 'Are you sure you want to remove this brand?',
+          onCancel: () => Navigator.pop(popupContext),
+          onYes: () async => await controller.deleteWarehouse(warehouseId).then(
+                (_) => Get.close(close),
+              ),
+        ),
+      );
 
   Widget __buildBottomModal(
     BuildContext context,
