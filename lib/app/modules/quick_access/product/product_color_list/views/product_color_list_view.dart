@@ -156,11 +156,11 @@ class ProductColorListView extends StatelessWidget {
                                                   msg:
                                                       'Are you sure you want to remove this brand?',
                                                   onCancel: () => Get.close(1),
-                                                  onYes: () {
-                                                    controller.deleteColor(
-                                                      _pColor.id!,
-                                                    );
-                                                    Get.close(1);
+                                                  onYes: () async {
+                                                    await controller
+                                                        .deleteColor(_pColor.id)
+                                                        .then((_) => controller
+                                                            .update());
                                                   },
                                                 ),
                                               ),

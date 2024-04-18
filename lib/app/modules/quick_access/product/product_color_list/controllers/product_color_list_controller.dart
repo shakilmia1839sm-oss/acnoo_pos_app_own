@@ -18,22 +18,32 @@ class ProductColorListController extends GetxController {
     print(productColorRepo.productColor.length);
   }
 
-  Future<void> deleteColor(int? colorID) async {
-    if (colorID == null) return;
+  Future<void> deleteColor(int? brandID) async {
+    if (brandID == null) return;
 
     final _result = await Get.showOverlay(
-      asyncFunction: () async => await productColorRepo.deleteColor(colorID),
+      asyncFunction: () async => await productColorRepo.deleteColor(brandID),
       loadingWidget: AcnooLoadingWidget(),
     );
 
-    if (_result != null) {
-      showScaffoldToast(
+    if (_result == null) {
+      return showScaffoldToast(
         context: Get.context!,
-        message: _result['message']?.toString() ??
-            'Something went wrong, please try again',
+        message: 'Something went wrong!, please try again.',
       );
     }
-    update();
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await productColorRepo.getColorList(reload: true);
+      return Get.close(1);
+    } else {
+      Get.close(1);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
   }
 
   late final searchController = TextEditingController();

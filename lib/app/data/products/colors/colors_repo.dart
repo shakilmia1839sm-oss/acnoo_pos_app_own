@@ -38,11 +38,10 @@ class ProductColorRepoSingleton {
   //----------Http Client----------//
   dio.Dio _dioClient = dio.Dio(
     dio.BaseOptions(
-      sendTimeout: Duration(seconds: 20),
-      connectTimeout: Duration(seconds: 20),
-      receiveTimeout: Duration(seconds: 20),
-      baseUrl: AcnooAppApi().baseUrl,
-    ),
+        sendTimeout: Duration(seconds: 20),
+        connectTimeout: Duration(seconds: 20),
+        receiveTimeout: Duration(seconds: 20),
+        baseUrl: AcnooAppApi().baseUrl),
   )..interceptors.add(
       PrettyDioLogger(
         requestHeader: true,
@@ -51,6 +50,7 @@ class ProductColorRepoSingleton {
         compact: false,
       ),
     );
+  final _cancelToken = dio.CancelToken();
   //----------Http Client---------//
 
   //----------Color List Cache---------//
@@ -145,32 +145,36 @@ class ProductColorRepoSingleton {
   //----------Get Color List---------//
 
   //----------Delete Color---------//
-  Future<Map<String, dynamic>?> deleteColor(int colorId) async {
+  Future<Map<String, dynamic>?> deleteColor(int colorID) async {
     try {
       dio.Response _response = await _dioClient
           .delete(
-        _apiConf.productColor + "/$colorId",
-        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        _apiConf.baseUrl + _apiConf.productColor + '/$colorID',
+        options: dio.Options(headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${_getJWT()}',
+        }),
+        cancelToken: _cancelToken,
       )
           .timeout(
         const Duration(seconds: 20),
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
-      if (_response.statusCode == 204) {
-        await getColorList(reload: true);
-      }
-
       return {
-        'statusCode': _response.statusCode,
-        // 'message': _response.data?['message'],
+        "statusCode": _response.statusCode,
+        // "message": _response.data?['message'],
       };
     } on dio.DioException catch (e) {
       return {
-        'statusCode': e.response?.statusCode,
-        'message': e.response?.data?['message'],
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data?['message']?['message'],
       };
     }
   }
