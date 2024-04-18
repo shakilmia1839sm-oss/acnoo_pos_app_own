@@ -42,8 +42,11 @@ class DashboardView extends StatelessWidget {
                           alignment: Alignment.topRight,
                           children: [
                             SfCartesianChart(
-                              legend: const Legend(isVisible: false, opacity: 0.7),
-                              title: ChartTitle(text: 'Sales Overview',alignment: ChartAlignment.near),
+                              legend:
+                                  const Legend(isVisible: false, opacity: 0.7),
+                              title: ChartTitle(
+                                  text: 'Sales Overview',
+                                  alignment: ChartAlignment.near),
                               plotAreaBorderWidth: 0,
                               primaryXAxis: CategoryAxis(
                                   majorGridLines: MajorGridLines(width: 0),
@@ -55,11 +58,15 @@ class DashboardView extends StatelessWidget {
                               series: <CartesianSeries<SplineAreaData, String>>[
                                 SplineAreaSeries<SplineAreaData, String>(
                                   dataSource: controller.splineAreaData.value,
-                                  color: const Color.fromRGBO(75, 135, 185, 0.6),
-                                  borderColor: const Color.fromRGBO(75, 135, 185, 1),
+                                  color:
+                                      const Color.fromRGBO(75, 135, 185, 0.6),
+                                  borderColor:
+                                      const Color.fromRGBO(75, 135, 185, 1),
                                   name: 'Month',
-                                  xValueMapper: (SplineAreaData sales, _) => sales.year,
-                                  yValueMapper: (SplineAreaData sales, _) => sales.y1.toDouble(),
+                                  xValueMapper: (SplineAreaData sales, _) =>
+                                      sales.year,
+                                  yValueMapper: (SplineAreaData sales, _) =>
+                                      sales.y1.toDouble(),
                                 )
                               ],
                               tooltipBehavior: TooltipBehavior(
@@ -77,7 +84,8 @@ class DashboardView extends StatelessWidget {
                                   ),
                                 ),
                                 customButton: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 16),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 16),
                                   width: 122,
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
@@ -85,8 +93,8 @@ class DashboardView extends StatelessWidget {
                                       Text(
                                         controller.selectedSalesGraphFilter,
                                         textAlign: TextAlign.end,
-                                        style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -103,10 +111,10 @@ class DashboardView extends StatelessWidget {
                                 items: controller.graphFilters
                                     .map(
                                       (e) => DropdownMenuItem(
-                                    child: Text(e),
-                                    value: e,
-                                  ),
-                                )
+                                        child: Text(e),
+                                        value: e,
+                                      ),
+                                    )
                                     .toList(),
                                 onChanged: (value) async {
                                   controller.selectedSalesGraphFilter = value!;
@@ -117,13 +125,18 @@ class DashboardView extends StatelessWidget {
                             )
                           ],
                         ),
-                        SizedBox(width: 10.w,),
+                        SizedBox(
+                          width: 10.w,
+                        ),
                         Stack(
                           alignment: Alignment.topRight,
                           children: [
                             SfCartesianChart(
-                              legend: const Legend(isVisible: false, opacity: 0.7),
-                              title: ChartTitle(text: 'Purchase Overview',alignment: ChartAlignment.near),
+                              legend:
+                                  const Legend(isVisible: false, opacity: 0.7),
+                              title: ChartTitle(
+                                  text: 'Purchase Overview',
+                                  alignment: ChartAlignment.near),
                               plotAreaBorderWidth: 0,
                               primaryXAxis: CategoryAxis(
                                   majorGridLines: MajorGridLines(width: 0),
@@ -134,12 +147,17 @@ class DashboardView extends StatelessWidget {
                                   majorTickLines: MajorTickLines(size: 0)),
                               series: <CartesianSeries<SplineAreaData, String>>[
                                 SplineAreaSeries<SplineAreaData, String>(
-                                  dataSource: controller.splineAreaPurchaseData.value,
-                                  color: const Color.fromRGBO(75, 135, 185, 0.6),
-                                  borderColor: const Color.fromRGBO(75, 135, 185, 1),
+                                  dataSource:
+                                      controller.splineAreaPurchaseData.value,
+                                  color:
+                                      const Color.fromRGBO(75, 135, 185, 0.6),
+                                  borderColor:
+                                      const Color.fromRGBO(75, 135, 185, 1),
                                   name: 'Month',
-                                  xValueMapper: (SplineAreaData sales, _) => sales.year,
-                                  yValueMapper: (SplineAreaData sales, _) => sales.y1.toDouble(),
+                                  xValueMapper: (SplineAreaData sales, _) =>
+                                      sales.year,
+                                  yValueMapper: (SplineAreaData sales, _) =>
+                                      sales.y1.toDouble(),
                                 )
                               ],
                               tooltipBehavior: TooltipBehavior(
@@ -157,7 +175,8 @@ class DashboardView extends StatelessWidget {
                                   ),
                                 ),
                                 customButton: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 16),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 16),
                                   width: 122,
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
@@ -165,8 +184,8 @@ class DashboardView extends StatelessWidget {
                                       Text(
                                         controller.selectedPurchaseGraphFilter,
                                         textAlign: TextAlign.end,
-                                        style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                        style: AcnooTextStyle.kSubtitleText
+                                            .copyWith(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -183,13 +202,14 @@ class DashboardView extends StatelessWidget {
                                 items: controller.graphFilters
                                     .map(
                                       (e) => DropdownMenuItem(
-                                    child: Text(e),
-                                    value: e,
-                                  ),
-                                )
+                                        child: Text(e),
+                                        value: e,
+                                      ),
+                                    )
                                     .toList(),
                                 onChanged: (value) async {
-                                  controller.selectedPurchaseGraphFilter = value!;
+                                  controller.selectedPurchaseGraphFilter =
+                                      value!;
                                   await controller.purchaseGraphData(value);
                                   controller.update();
                                 },
@@ -259,9 +279,10 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffB9FDEC),
-                            amount: controller.itemOverviewModel.data
-                                    ?.productInfo?.first.totalSalePrice ??
-                                0,
+                            // amount: controller.itemOverviewModel.data
+                            //         ?.productInfo?.first.totalSalePrice ??
+                            //     0,
+                            amount: 0,
                             title: 'Stock value',
                           ),
                         ),
@@ -269,9 +290,10 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFD6E2),
-                            amount: int.parse(controller.itemOverviewModel.data
-                                    ?.productInfo?.first.totalQuantity ??
-                                "0"),
+                            // amount: int.parse(controller.itemOverviewModel.data
+                            //         ?.productInfo?.first.totalQuantity ??
+                            //     "0"),
+                            amount: 0,
                             showDollaSign: false,
                             title: 'Low stock',
                           ),
