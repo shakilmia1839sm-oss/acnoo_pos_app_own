@@ -417,7 +417,8 @@ class AddItemsView extends StatelessWidget {
 
                                 if (!controller.fromPurchase) {
                                   final _p = controller.selectedProduct.value;
-                                  if (_p != null && _p.freeQuantity < _fq) {
+                                  if (_p != null &&
+                                      (_p.productFreeQuantity ?? 0) < _fq) {
                                     return "Insufficient free quantity";
                                   }
                                 }
