@@ -51,6 +51,7 @@ class ProductSizeRepoSingleton {
         compact: false,
       ),
     );
+  final _cancelToken = dio.CancelToken();
   //----------Http Client---------//
 
   //----------Size List Cache---------//
@@ -142,27 +143,31 @@ class ProductSizeRepoSingleton {
       dio.Response _response = await _dioClient
           .delete(
         _apiConf.productSize + "/$sizeId",
-        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        options: dio.Options(headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${_getJWT()}',
+        }),
+        cancelToken: _cancelToken,
       )
           .timeout(
         const Duration(seconds: 20),
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
-      if (_response.statusCode == 204) {
-        await getSizeList(reload: true);
-      }
-
       return {
-        'statusCode': _response.statusCode,
-        // 'message': _response.data?['message'],
+        "statusCode": _response.statusCode,
+        // "message": _response.data?['message'],
       };
     } on dio.DioException catch (e) {
       return {
-        'statusCode': e.response?.statusCode,
-        'message': e.response?.data?['message'],
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data?['message']?['message'],
       };
     }
   }

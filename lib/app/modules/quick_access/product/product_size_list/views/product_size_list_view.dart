@@ -139,10 +139,11 @@ class ProductSizeListView extends StatelessWidget {
                                                   msg:
                                                       'Are you sure you want to remove this size?',
                                                   onCancel: () => Get.close(1),
-                                                  onYes: () {
-                                                    controller
-                                                        .deleteSize(_pSize.id!);
-                                                    Get.close(1);
+                                                  onYes: () async {
+                                                    await controller
+                                                        .deleteSize(_pSize.id)
+                                                        .then((_) => controller
+                                                            .update());
                                                   },
                                                 ),
                                               ),

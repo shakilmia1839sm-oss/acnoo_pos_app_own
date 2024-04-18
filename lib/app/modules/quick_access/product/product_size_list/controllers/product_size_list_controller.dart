@@ -27,14 +27,24 @@ class ProductSizeListController extends GetxController {
       loadingWidget: AcnooLoadingWidget(),
     );
 
-    if (_result != null) {
-      showScaffoldToast(
+    if (_result == null) {
+      return showScaffoldToast(
         context: Get.context!,
-        message: _result['message']?.toString() ??
-            'Something went wrong, please try again',
+        message: 'Something went wrong!, please try again.',
       );
     }
-    update();
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await productSizeRepo.getSizeList(reload: true);
+      return Get.close(1);
+    } else {
+      Get.close(1);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
   }
 
   late final searchController = TextEditingController();
