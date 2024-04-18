@@ -9,7 +9,6 @@ import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/generate_excel_report.dart';
-import '../../../../widgets/generate_pdf.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -198,16 +197,21 @@ class PurchaseReportView extends StatelessWidget {
                     dateTime: purchaseData.purchaseDate,
                     status: (purchaseData.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
                     onShareTap: () async {
-                      var paths = await generatePurchaseDocument(
-                        saleInvoice: purchaseData,
-                        userInfo: controller.userInfo!,
-                        settings: controller.invoiceSettings,
-                      );
-                      final result = await Share.shareXFiles([XFile(paths)],
-                          text: 'Invoice');
+                      final String? _path = await controller
+                          .handleGeneratingInvoice(purchaseData);
 
-                      if (result.status == ShareResultStatus.success) {
-                        print('Thank you for sharing the invoice!');
+                      if (_path != null) {
+                        final result = await Share.shareXFiles([XFile(_path)],
+                            text: 'Invoice');
+
+                        if (result.status == ShareResultStatus.success) {
+                          print('Thank you for sharing the invoice!');
+                        }
+                      } else {
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Something went wrong, please try again',
+                        );
                       }
                     },
                     showOptions: false,

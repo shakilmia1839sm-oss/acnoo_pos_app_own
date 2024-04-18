@@ -5,12 +5,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../data/user_info/user_info_repo.dart';
+
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PurchaseReportController extends GetxController {
   final GetStorage _box = GetStorage();
@@ -18,6 +24,7 @@ class PurchaseReportController extends GetxController {
   final _storageKeys = AcnooLocalStorageKeys();
   //-------------Api Repo-------------//
   final purchaseRepo = PurchaseRepoSingleton.instance;
+  final businessSettings = Get.find<BusinessSettingsRepository>();
   //-------------Api Repo-------------//
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   String? fromDate;
@@ -71,24 +78,6 @@ class PurchaseReportController extends GetxController {
   }
 
   getPdfPurchaseReport() async {
-    /* List<List<String>> purchaseReport = [
-      ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
-    ];
-    // List<String> tableHeader = [
-    //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
-    // ];
-    for (int i = 0; i < purchaseLists.length; i++) {
-      purchaseReport.add([
-        i.toString(),
-        purchaseLists[i].purchaseDate!.toString(),
-        purchaseLists[i].invoice!,
-        purchaseLists[i].party?.name ?? "N/A",
-        purchaseLists[i].grandTotal.toString(),
-        purchaseLists[i].paidAmount.toString(),
-        purchaseLists[i].dueAmount.toString(),
-        purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
-      ]);
-    } */
     var data = await generatePurchaseReportPdf(
         purchaseReport: pagingController.itemList ?? [],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
@@ -113,7 +102,22 @@ class PurchaseReportController extends GetxController {
   }
   //------------Purchases List Pagination Properties------------//
 
-  late final TextEditingController searchController = TextEditingController();
+  Future<String?> handleGeneratingInvoice(PurchaseData purchaseData) async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async => await InvoicePDFGenerator.generateInvoicePDF(
+        invoiceModel: imh.convertToInvoiceModel(
+          userInfo!,
+          purchaseData: purchaseData,
+        ),
+        settingsModel: businessSettings.invoicePrintSettingsModel(),
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
+  }
+
+  late final searchController = TextEditingController();
 
   @override
   void onInit() {
