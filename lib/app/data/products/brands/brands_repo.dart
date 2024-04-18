@@ -24,9 +24,7 @@ class _BrandRepository {
     return loadingComplete;
   }
 
-  Future<void> updateBrandList() async {
-    brands = await fetchBrands();
-  }
+  Future<void> updateBrandList() async => brands = await fetchBrands();
 
   Future<List<Brand>> fetchBrands() async {
     try {
@@ -53,22 +51,25 @@ class _BrandRepository {
   }
 
   Future<Map<String, dynamic>?> deleteBrand(int brandID) async {
-    String token = await _getJWT();
     try {
-      http.Response response = await http.delete(
+      http.Response _response = await http.delete(
         Uri.parse(apiConf.baseUrl + apiConf.brandList + '/$brandID'),
         headers: {
           'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          'Authorization': 'Bearer ${_getJWT()}',
         },
       );
-
+      if (_response.statusCode >= 200 && _response.statusCode <= 299) {
+        return {
+          "statusCode": _response.statusCode,
+          // "message": jsonDecode(_response.body)?['message']?['message'],
+        };
+      }
       return {
-        "statusCode": response.statusCode,
-        "message": response.body.isNotEmpty ? jsonDecode(response.body) : null,
+        "statusCode": _response.statusCode,
+        "message": jsonDecode(_response.body)?['message']?['message'],
       };
     } on http.ClientException catch (e) {
-      print(e);
       return {
         "statusCode": -1,
         "message": e.message,

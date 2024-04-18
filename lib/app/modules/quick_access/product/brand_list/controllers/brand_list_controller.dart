@@ -1,7 +1,9 @@
-import 'package:electronics_pos/app/data/products/brands/brands_repo.dart';
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../../../../data/products/brands/brands_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class BrandListController extends GetxController {
   final brandsRepo = BrandRepositorySingleton.instance;
@@ -14,30 +16,33 @@ class BrandListController extends GetxController {
     complete ? isLoading(false) : isLoading(true);
   }
 
-  void deleteBrand(int brandID) => Get.showOverlay(
-        asyncFunction: () async {
-          var _result = await brandsRepo.deleteBrand(brandID);
+  Future<void> deleteBrand(int? brandID) async {
+    if (brandID == null) return;
 
-          if (_result == null) return;
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await brandsRepo.deleteBrand(brandID),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
-          int _statusCode = _result['statusCode']!;
-
-          if (_statusCode != 204) {
-            showScaffoldToast(
-              context: Get.context!,
-              message: _result['message']?['message']?['message']?.toString() ?? 'Unknown error occured!',
-            );
-            return;
-          }
-
-          brandsRepo.brands.removeWhere((brand) => brand.id == brandID);
-          update();
-          return;
-        },
-        loadingWidget: Center(
-          child: CircularProgressIndicator(),
-        ),
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
       );
+    }
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await brandsRepo.updateBrandList();
+      return Get.close(1);
+    } else {
+      Get.close(1);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
+  }
 
   RxBool foundBrand = RxBool(false);
   final TextEditingController searchController = TextEditingController();

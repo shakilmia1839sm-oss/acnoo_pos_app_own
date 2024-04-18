@@ -1,5 +1,3 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/empty_view.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../controllers/brand_list_controller.dart';
 
 class BrandListView extends StatelessWidget {
@@ -133,11 +133,11 @@ class BrandListView extends StatelessWidget {
                                               msg:
                                                   'Are you sure you want to remove this brand?',
                                               onCancel: () => Get.close(1),
-                                              onYes: () {
-                                                controller.deleteBrand(
-                                                  brand.id!,
-                                                );
-                                                Get.close(1);
+                                              onYes: () async {
+                                                await controller
+                                                    .deleteBrand(brand.id)
+                                                    .then((_) =>
+                                                        controller.update());
                                               },
                                             ),
                                           ),
