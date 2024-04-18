@@ -17,7 +17,6 @@ class AddWarehouseController extends GetxController {
     if (!mode) return;
     final _data = Get.arguments?['editWarehouseValue'];
     if (_data == null || _data is! wm.Warehouse) return;
-    print('called');
 
     nameController.text = _data.name ?? '';
     phoneController.text = _data.phone ?? '';
