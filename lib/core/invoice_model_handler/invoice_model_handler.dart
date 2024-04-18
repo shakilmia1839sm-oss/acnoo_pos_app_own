@@ -22,7 +22,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       companyMobile: userInfo.phone,
       companyAddress: userInfo.business?.businessAddress,
       companyEmail: userInfo.email,
-      companyLogoUrl: (userInfo.image != null || userInfo.image!.isNotEmpty)
+      companyLogoUrl: (userInfo.image != null && userInfo.image!.isNotEmpty)
           ? AcnooAppApi().imageBaseUrl + userInfo.image!
           : null,
     ),
@@ -84,14 +84,13 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
     'Due receipt data cannot be null or empty',
   );
 
-  print(dueInvoice?.sale?.party?.address);
   return DueCollectionReceiptPDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
       companyMobile: userInfo.phone,
       companyAddress: userInfo.business?.businessAddress,
       companyEmail: userInfo.email,
-      companyLogoUrl: (userInfo.image != null || userInfo.image!.isNotEmpty)
+      companyLogoUrl: (userInfo.image != null && userInfo.image!.isNotEmpty)
           ? AcnooAppApi().imageBaseUrl + userInfo.image!
           : null,
     ),
