@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/constants.dart';
 import '../../product_list/controllers/product_list_controller.dart';
 import '../../../../../../core/helpers/extensions.dart';
@@ -47,22 +48,34 @@ class ProductDetailsController extends GetxController {
     productDetails = _newData;
   }
 
-  Future<void> deleteProduct(num productID) async {
-    await Get.showOverlay(
-      asyncFunction: () async {
-        try {
-          await productsRepo.deleteProduct(productID);
-          productsRepo.productList
-              .removeWhere((product) => product.id == productID);
-          await productsRepo.updateProductList();
-        } catch (e) {
-          print("Error deleting brand: $e");
-        }
-      },
-      loadingWidget: Center(
-        child: CircularProgressIndicator(),
+  Future<void> deleteProduct(num? productID) async {
+    if (productID == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productsRepo.deleteProduct(
+        productID.toInt(),
       ),
-    ).then((value) => _updateDependency());
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await productsRepo.updateProductList().then((_) => _updateDependency());
+      return Get.back(closeOverlays: true);
+    } else {
+      Get.close(1);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
   }
 
   Future<void> _getProductById(int? productId) async {

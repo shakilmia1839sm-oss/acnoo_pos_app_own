@@ -497,22 +497,27 @@ class _ProductRepository {
     }
   }
 
-  Future<void> deleteProduct(num productID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteProduct(int productID) async {
     try {
-      http.Response response = await http.delete(
-        Uri.parse(_apiConf.baseUrl + _apiConf.productList + '/$productID'),
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
+      dio.Response _response = await _dioClient.delete(
+        _apiConf.baseUrl + _apiConf.productList + '/$productID',
+        options: dio.Options(
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ${_getJWT()}',
+          },
+        ),
       );
 
-      updateProductList();
-
-      print(response.body);
-    } catch (e) {
-      print(e);
+      return {
+        "statusCode": _response.statusCode,
+        // "message": _response.data?['message'],
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data?['message']?['message'],
+      };
     }
   }
 }
