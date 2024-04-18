@@ -20,7 +20,7 @@ import '../../due_list/controllers/due_list_controller.dart';
 import '../../model/due_model.dart' as dd;
 
 class DueCollectionController extends GetxController {
-  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final formKey = GlobalKey<FormState>();
 
   //---------Api Repos----------//
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
@@ -57,20 +57,15 @@ class DueCollectionController extends GetxController {
   //-----------Image Picker Functions----------//
 
   //------------TextFormField Controller------------//
-  late final TextEditingController dateController = TextEditingController();
-  late final TextEditingController timeController = TextEditingController();
-  late final TextEditingController partyListController =
-      TextEditingController();
-  late final TextEditingController paidAmountController =
-      TextEditingController();
+  late final dateController = TextEditingController();
+  late final timeController = TextEditingController();
+  late final partyListController = TextEditingController();
+  late final paidAmountController = TextEditingController();
 
-  late final TextEditingController bankTransactionIDController =
-      TextEditingController();
-  late final TextEditingController mobileBankTransactionIDController =
-      TextEditingController();
+  late final bankTransactionIDController = TextEditingController();
+  late final mobileBankTransactionIDController = TextEditingController();
 
-  late final TextEditingController descriptionController =
-      TextEditingController();
+  late final descriptionController = TextEditingController();
   //------------TextFormField Controller------------//
 
   //-----------Selected Data-----------//
@@ -153,6 +148,7 @@ class DueCollectionController extends GetxController {
 
     if (party.partyType == "1") {
       for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
+        print(dueInv.purchaseInvoice);
         partyDueData.add(dd.DueData(
           party: party,
           invoiceID: dueInv.id,

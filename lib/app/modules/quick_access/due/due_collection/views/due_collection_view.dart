@@ -1,8 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
-import 'package:electronics_pos/core/helpers/number_formatter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -17,11 +14,13 @@ import '../../model/due_model.dart' as dd;
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../controllers/due_collection_controller.dart';
 
 class DueCollectionView extends StatelessWidget {
-  const DueCollectionView({Key? key}) : super(key: key);
+  const DueCollectionView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<DueCollectionController>(

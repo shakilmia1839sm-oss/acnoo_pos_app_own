@@ -204,7 +204,7 @@ class Purchase {
 
   factory Purchase.fromJson(Map<String, dynamic> json) => Purchase(
         id: json["id"],
-        purchaseInvoice: json["purchase_invoice"],
+        purchaseInvoice: json["invoice"],
         businessId: json["business_id"],
         userId: json["user_id"],
         partyId: json["party_id"],
