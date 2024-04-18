@@ -181,10 +181,12 @@ class PurchaseListView extends StatelessWidget {
                     )?.then(
                       (value) => controller.pagingController.refresh(),
                     ),
-                    onPrintTap: () =>
-                        Get.toNamed('/invoice-print-setting', arguments: {
-                      'invoiceData': item,
-                    }),
+                    onPrintTap: () async {
+                      var _path = await controller.handleGeneratingInvoice(item);
+                      Get.toNamed(
+                        'invoice-print-setting',
+                        arguments: {'invoiceData': item,'pdfPath': _path},
+                      );},
                   ),
                 ),
               ),

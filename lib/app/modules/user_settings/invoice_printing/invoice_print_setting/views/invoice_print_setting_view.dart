@@ -1,5 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -214,15 +215,36 @@ class InvoicePrintSettingView extends StatelessWidget {
             ],
           ),
         ),
-
-        body: AcnooScaffoldContainer(
-          child: switch (controller
-              .drawerSettings['printer_settings']!['default_preview']) {
-            "A4" => _getA4Preview(controller, !controller.fromTransaction),
-            "THERMAL" => AcnooThermalPrintPreview(controller: controller),
-            _ => AcnooThermalPrintPreview(controller: controller),
+        body: AcnooScaffoldContainer(child: PDFView(
+          filePath: controller.pdfPath,
+          enableSwipe: true,
+          swipeHorizontal: true,
+          autoSpacing: false,
+          pageFling: false,
+          onRender: (_pages) {
+            
           },
-        ),
+          onError: (error) {
+            print(error.toString());
+          },
+          onPageError: (page, error) {
+            print('$page: ${error.toString()}');
+          },
+          onViewCreated: (PDFViewController pdfViewController) {
+            //_controller.complete(pdfViewController);
+          },
+          onPageChanged: (int? page, int? total) {
+            print('page change: $page/$total');
+          },
+        ),),
+        // body: AcnooScaffoldContainer(
+        //   child: switch (controller
+        //       .drawerSettings['printer_settings']!['default_preview']) {
+        //     "A4" => _getA4Preview(controller, !controller.fromTransaction),
+        //     "THERMAL" => AcnooThermalPrintPreview(controller: controller),
+        //     _ => AcnooThermalPrintPreview(controller: controller),
+        //   },
+        // ),
       ),
     );
   }

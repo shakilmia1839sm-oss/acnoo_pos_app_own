@@ -26,6 +26,8 @@ class InvoicePrintSettingController extends GetxController {
     return _tempString;
   }
 
+  var pdfPath = Get.arguments['pdfPath'];
+
   //--------------API Repos--------------//
   final apiConf = AcnooAppApi();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
@@ -146,7 +148,7 @@ class InvoicePrintSettingController extends GetxController {
   @override
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;
-
+    print(pdfPath);
     businessSettings.cloudSettings?.invoicePrintSettings
         ?.toJson()
         .forEach((key, value) {
