@@ -6,6 +6,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/common_widgets.dart';
@@ -217,7 +218,7 @@ class InvoicePrintSettingView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           child: switch (controller
               .drawerSettings['printer_settings']!['default_preview']) {
-            "A4" => _getA4Preview(controller, controller.fromTransaction),
+            "A4" => _getA4Preview(controller, !controller.fromTransaction),
             "THERMAL" => AcnooThermalPrintPreview(controller: controller),
             _ => AcnooThermalPrintPreview(controller: controller),
           },
@@ -230,6 +231,10 @@ class InvoicePrintSettingView extends StatelessWidget {
     InvoicePrintSettingController controller,
     bool isPreview,
   ) {
-    return AcnooA4PrintPreview(controller: controller);
+    if (isPreview) return AcnooA4PrintPreview(controller: controller);
+
+    // if(!isPreview) return TODO: [@devprinxe] add pdf preview if navigating from any kind of transaction
+
+    return SizedBox.shrink();
   }
 }
