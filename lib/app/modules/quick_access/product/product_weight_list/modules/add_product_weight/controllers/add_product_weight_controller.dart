@@ -56,7 +56,7 @@ class AddProductWeightController extends GetxController {
           );
 
           if (status) {
-            await productWeightRepo.updateWeightList();
+            await productWeightRepo.getWeightList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(
@@ -76,7 +76,7 @@ class AddProductWeightController extends GetxController {
           );
 
           if (status) {
-            await productWeightRepo.updateWeightList();
+            await productWeightRepo.getWeightList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(

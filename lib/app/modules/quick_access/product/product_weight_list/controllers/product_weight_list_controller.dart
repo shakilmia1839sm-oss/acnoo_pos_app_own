@@ -12,10 +12,12 @@ class ProductWeightListController extends GetxController {
 
   //----------API Request Functions---------//
   RxBool isLoading = false.obs;
-  Future<void> getWeight() async {
+
+  Future<void> getSizes() async {
     isLoading(true);
-    bool complete = await productWeightRepo.getWeightList();
-    complete ? isLoading(false) : isLoading(true);
+    await productWeightRepo.getWeightList().then(
+          (value) => isLoading(false),
+        );
   }
 
   Future<void> deleteWeight(int? weightID) async {
@@ -35,7 +37,7 @@ class ProductWeightListController extends GetxController {
 
     int _statusCode = _result['statusCode'];
     if (_statusCode >= 200 && _statusCode <= 299) {
-      await productWeightRepo.getWeightList();
+      await productWeightRepo.getWeightList(reload: true);
       return Get.close(1);
     } else {
       Get.close(1);
@@ -45,14 +47,13 @@ class ProductWeightListController extends GetxController {
       );
     }
   }
-  //----------API Request Functions---------//
 
+  late final searchController = TextEditingController();
   RxBool foundWeight = RxBool(false);
-  final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
-    await getWeight().then((value) => update());
+    await getSizes().then((_) => update());
     super.onInit();
   }
 }

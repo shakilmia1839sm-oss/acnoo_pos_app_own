@@ -37,48 +37,37 @@ class _ProductWeightRepository {
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  Future<bool> getWeightList() async {
-    bool loadingComplete = true;
-    if (productWeights.isEmpty) {
-      loadingComplete = false;
-      productWeights = await _fetchWeight();
-      loadingComplete = true;
-    }
-    return loadingComplete;
-  }
+  Future<void> getWeightList({bool reload = false}) async {
+    if (!reload && productWeights.isNotEmpty) return;
 
-  Future<void> updateWeightList() async {
-    productWeights = await _fetchWeight();
-  }
-
-  Future<List<Weight>> _fetchWeight() async {
     try {
-      String _token = await _getJWT();
-      dio.Response response = await _dioClient
+      dio.Response _response = await _dioClient
           .get(
-        _apiConf.baseUrl + _apiConf.productWeight,
+        _apiConf.productWeight,
         options: dio.Options(
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'Bearer $_token',
+            'Authorization': 'Bearer ${_getJWT()}',
           },
         ),
       )
           .timeout(
         _defaultTimeOut,
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
-      if (response.statusCode == 200) {
-        WeightsModel _weightsModel = WeightsModel.fromJson(response.data);
-        return _weightsModel.data?.weight ?? [];
-      } else {
-        return [];
+      if (_response.statusCode == 200) {
+        final _data = WeightsModel.fromJson(_response.data);
+        productWeights = _data.data?.weight ?? [];
       }
     } on dio.DioException catch (e) {
-      throw Exception("Error fetching brands: $e");
+      print(e.message);
     }
   }
 
