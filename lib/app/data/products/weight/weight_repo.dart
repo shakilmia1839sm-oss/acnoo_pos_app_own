@@ -13,20 +13,25 @@ class _ProductWeightRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  // Dio Client
-  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-  ))
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      responseHeader: false,
-      compact: false,
-    ));
-  final Duration _defaultTimeOut = Duration(seconds: 20);
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
+  final _cancelToken = dio.CancelToken();
+  final Duration _defaultTimeOut = const Duration(seconds: 20);
+  //----------Http Client---------//
 
   List<Weight> productWeights = <Weight>[];
 
@@ -77,23 +82,37 @@ class _ProductWeightRepository {
     }
   }
 
-  Future<bool> deleteWeight(int weightID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteWeight(int weightID) async {
     try {
-      dio.Response _response = await _dioClient.delete(
-        _apiConf.baseUrl + _apiConf.productWeight + '/$weightID',
-        options: dio.Options(
-          headers: {
-            'Accept': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-        ),
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.productWeight + "/$weightID",
+        options: dio.Options(headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${_getJWT()}',
+        }),
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
-      updateWeightList();
-      return _response.statusCode == 204;
+
+      return {
+        "statusCode": _response.statusCode,
+        // "message": _response.data?['message'],
+      };
     } on dio.DioException catch (e) {
-      print(e);
-      return e.response?.statusCode == 204;
+      return {
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data?['message']?['message'],
+      };
     }
   }
 

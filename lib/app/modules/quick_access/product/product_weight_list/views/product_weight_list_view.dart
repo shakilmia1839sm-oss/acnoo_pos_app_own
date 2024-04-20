@@ -11,14 +11,12 @@ import '../../../../../widgets/empty_view.dart';
 import '../controllers/product_weight_list_controller.dart';
 
 class ProductWeightListView extends StatelessWidget {
-  const ProductWeightListView({Key? key}) : super(key: key);
+  const ProductWeightListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ProductWeightListController>(
       builder: (controller) => Scaffold(
-        appBar: AppBar(
-          title: const Text('Weight'),
-        ),
+        appBar: AppBar(title: const Text('Weight')),
         body: AcnooScaffoldContainer(
           topBar: Padding(
             padding: const EdgeInsets.all(20),
@@ -64,9 +62,7 @@ class ProductWeightListView extends StatelessWidget {
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.productWeightRepo.productWeights.isEmpty
-                  ? AcnooEmptyScreen(
-                      yourMsg: 'No Weight Added Yet',
-                    )
+                  ? AcnooEmptyScreen(yourMsg: 'No Weight Added Yet')
                   : ListView.builder(
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
@@ -81,7 +77,7 @@ class ProductWeightListView extends StatelessWidget {
                                 controller.searchController.text.toLowerCase(),
                               ),
                         );
-                        final weight =
+                        final _pWeight =
                             controller.productWeightRepo.productWeights[index];
 
                         return Visibility(
@@ -89,7 +85,7 @@ class ProductWeightListView extends StatelessWidget {
                           child: InkWell(
                             onTap: () => Get.arguments == null
                                 ? null
-                                : Get.back(result: weight.id),
+                                : Get.back(result: _pWeight.id),
                             child: Container(
                               padding:
                                   const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -104,7 +100,7 @@ class ProductWeightListView extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    weight.name ?? '',
+                                    _pWeight.name ?? '',
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 16,
@@ -118,7 +114,7 @@ class ProductWeightListView extends StatelessWidget {
                                           '/add-product-weight',
                                           arguments: {
                                             'isEditMode': true,
-                                            'editValue': weight,
+                                            'editValue': _pWeight,
                                           },
                                         )?.then(
                                           (value) => controller.update(),
@@ -136,10 +132,12 @@ class ProductWeightListView extends StatelessWidget {
                                             msg:
                                                 'Are you sure you want to remove this Weight?',
                                             onCancel: () => Get.close(1),
-                                            onYes: () {
-                                              controller
-                                                  .deleteWeight(weight.id!);
-                                              Get.close(1);
+                                            onYes: () async {
+                                              await controller
+                                                  .deleteWeight(_pWeight.id)
+                                                  .then(
+                                                    (_) => controller.update(),
+                                                  );
                                             },
                                           ),
                                         ),
