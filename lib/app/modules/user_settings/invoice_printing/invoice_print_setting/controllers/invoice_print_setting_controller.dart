@@ -26,8 +26,6 @@ class InvoicePrintSettingController extends GetxController {
     return _tempString;
   }
 
-  var pdfPath = Get.arguments['pdfPath'];
-
   //--------------API Repos--------------//
   final apiConf = AcnooAppApi();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
@@ -69,12 +67,14 @@ class InvoicePrintSettingController extends GetxController {
   DueInvoice? dueInvoice;
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
 
-  void getData(bool fromTransaction) {
+  String? pdfPath;
+  void _getData(bool fromTransaction) {
     if (!fromTransaction) return;
 
     var _data = Get.arguments?['invoiceData'];
 
     if (_data != null) {
+      pdfPath = Get.arguments?['pdfPath'];
       if (_data is SaleData) {
         saleInvoice = _data;
         invoiceType = AcnooInvoiceType.SALE;
@@ -148,7 +148,6 @@ class InvoicePrintSettingController extends GetxController {
   @override
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;
-    print(pdfPath);
     businessSettings.cloudSettings?.invoicePrintSettings
         ?.toJson()
         .forEach((key, value) {
@@ -157,7 +156,7 @@ class InvoicePrintSettingController extends GetxController {
       }
     });
 
-    getData(fromTransaction);
+    _getData(fromTransaction);
     qrString = _generateQRString(userInfo);
     super.onInit();
   }
