@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/types/types_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class ProductTypeListController extends GetxController {
   //----------API Data Providers---------//
@@ -10,41 +12,47 @@ class ProductTypeListController extends GetxController {
 
   //----------API Request Functions---------//
   RxBool isLoading = false.obs;
-  Future<void> getType() async {
+  Future<void> getProductType() async {
     isLoading(true);
-    bool complete = await productTypeRepo.getTypeList();
-    complete ? isLoading(false) : isLoading(true);
+    await productTypeRepo.getTypeList().then(
+          (value) => isLoading(false),
+        );
   }
 
-  Future<void> deleteType(int typeID) async {
-    try {
-      await Get.showOverlay(
-        asyncFunction: () async {
-          await productTypeRepo.deleteType(typeID).then(
-                (value) => value
-                    ? productTypeRepo.productTypes.removeWhere(
-                        (element) => element.id == typeID,
-                      )
-                    : null,
-              );
-        },
-        loadingWidget: Center(
-          child: CircularProgressIndicator(),
-        ),
+  Future<void> deleteType(int? sizeID) async {
+    if (sizeID == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await productTypeRepo.deleteType(sizeID),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
       );
-      update();
-    } catch (e) {
-      print("Error deleting Type: $e");
+    }
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await productTypeRepo.getTypeList(reload: true);
+      return Get.close(1);
+    } else {
+      Get.close(1);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
     }
   }
-  //----------API Request Functions---------//
 
+  late final searchController = TextEditingController();
   RxBool foundType = RxBool(false);
-  final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
-    await getType().then((value) => update());
+    await getProductType().then((_) => update());
     super.onInit();
   }
 }

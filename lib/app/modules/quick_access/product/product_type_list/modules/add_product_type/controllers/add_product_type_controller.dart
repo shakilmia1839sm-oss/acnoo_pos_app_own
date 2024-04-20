@@ -55,7 +55,7 @@ class AddProductTypeController extends GetxController {
           );
 
           if (status) {
-            await productTypeRepo.updateTypeList();
+            await productTypeRepo.getTypeList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(
@@ -75,7 +75,7 @@ class AddProductTypeController extends GetxController {
           );
 
           if (status) {
-            await productTypeRepo.updateTypeList();
+            await productTypeRepo.getTypeList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(

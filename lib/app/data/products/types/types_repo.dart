@@ -12,49 +12,41 @@ class _ProductTypeRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  // Dio Client
-  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-  ))
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      responseHeader: false,
-      compact: false,
-    ));
-  final Duration _defaultTimeOut = Duration(seconds: 20);
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
+  final _cancelToken = dio.CancelToken();
+  final Duration _defaultTimeOut = const Duration(seconds: 20);
+  //----------Http Client---------//
 
   List<Types> productTypes = <Types>[];
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  Future<bool> getTypeList() async {
-    bool loadingComplete = true;
-    if (productTypes.isEmpty) {
-      loadingComplete = false;
-      productTypes = await _fetchType();
-      loadingComplete = true;
-    }
-    return loadingComplete;
-  }
+  Future<void> getTypeList({bool reload = false}) async {
+    if (!reload && productTypes.isNotEmpty) return;
 
-  Future<void> updateTypeList() async {
-    productTypes = await _fetchType();
-  }
-
-  Future<List<Types>> _fetchType() async {
     try {
-      String _token = await _getJWT();
-      dio.Response response = await _dioClient
+      dio.Response _response = await _dioClient
           .get(
-        _apiConf.baseUrl + _apiConf.productType,
+        _apiConf.productType,
         options: dio.Options(
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'Bearer $_token',
+            'Authorization': 'Bearer ${_getJWT()}',
           },
         ),
       )
@@ -65,34 +57,46 @@ class _ProductTypeRepository {
         },
       );
 
-      if (response.statusCode == 200) {
-        TypesModel _typesModel = TypesModel.fromJson(response.data);
-        return _typesModel.data?.type ?? [];
-      } else {
-        return [];
+      if (_response.statusCode == 200) {
+        final _data = TypesModel.fromJson(_response.data);
+        productTypes = _data.data?.type ?? [];
       }
     } on dio.DioException catch (e) {
-      throw Exception("Error fetching brands: $e");
+      print(e.message);
     }
   }
 
-  Future<bool> deleteType(int typeID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteType(int typeID) async {
     try {
-      dio.Response _response = await _dioClient.delete(
-        _apiConf.baseUrl + _apiConf.productType + '/$typeID',
-        options: dio.Options(
-          headers: {
-            'Accept': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-        ),
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.productType + "/$typeID",
+        options: dio.Options(headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${_getJWT()}',
+        }),
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
-      updateTypeList();
-      return _response.statusCode == 204;
+
+      return {
+        "statusCode": _response.statusCode,
+        // "message": _response.data?['message'],
+      };
     } on dio.DioException catch (e) {
-      print(e);
-      return e.response?.statusCode == 204;
+      return {
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data?['message']?['message'],
+      };
     }
   }
 
