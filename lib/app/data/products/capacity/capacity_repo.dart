@@ -36,49 +36,37 @@ class _ProductCapacityRepository {
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  Future<bool> getCapacityList() async {
-    bool loadingComplete = true;
-    if (productCapacitys.isEmpty) {
-      loadingComplete = false;
-      productCapacitys = await _fetchCapacity();
-      loadingComplete = true;
-    }
-    return loadingComplete;
-  }
+  Future<void> getCapacityList({bool reload = false}) async {
+    if (!reload && productCapacitys.isNotEmpty) return;
 
-  Future<void> updateCapacityList() async {
-    productCapacitys = await _fetchCapacity();
-  }
-
-  Future<List<Capacity>> _fetchCapacity() async {
     try {
-      String _token = await _getJWT();
-      dio.Response response = await _dioClient
+      dio.Response _response = await _dioClient
           .get(
-        _apiConf.baseUrl + _apiConf.productCapacity,
+        _apiConf.productCapacity,
         options: dio.Options(
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'Bearer $_token',
+            'Authorization': 'Bearer ${_getJWT()}',
           },
         ),
       )
           .timeout(
         _defaultTimeOut,
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
-      if (response.statusCode == 200) {
-        CapacitiesModel _capacitiesModel =
-            CapacitiesModel.fromJson(response.data);
-        return _capacitiesModel.data?.capacity ?? [];
-      } else {
-        return [];
+      if (_response.statusCode == 200) {
+        final _data = CapacitiesModel.fromJson(_response.data);
+        productCapacitys = _data.data?.capacity ?? [];
       }
     } on dio.DioException catch (e) {
-      throw Exception("Error fetching brands: $e");
+      print(e.message);
     }
   }
 

@@ -10,12 +10,13 @@ class ProductCapacityListController extends GetxController {
   final productCapacityRepo = ProductCapacityRepoSingleton.instance;
   //----------API Data Providers---------//
 
-  //----------API Request Functions---------//
   RxBool isLoading = false.obs;
+
   Future<void> getCapacity() async {
     isLoading(true);
-    bool complete = await productCapacityRepo.getCapacityList();
-    complete ? isLoading(false) : isLoading(true);
+    await productCapacityRepo.getCapacityList().then(
+          (value) => isLoading(false),
+        );
   }
 
   Future<void> deleteCapacity(int? capacityID) async {
@@ -36,7 +37,7 @@ class ProductCapacityListController extends GetxController {
 
     int _statusCode = _result['statusCode'];
     if (_statusCode >= 200 && _statusCode <= 299) {
-      await productCapacityRepo.getCapacityList();
+      await productCapacityRepo.getCapacityList(reload: true);
       return Get.close(1);
     } else {
       Get.close(1);
@@ -46,14 +47,13 @@ class ProductCapacityListController extends GetxController {
       );
     }
   }
-  //----------API Request Functions---------//
 
+  late final searchController = TextEditingController();
   RxBool foundCapacity = RxBool(false);
-  final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
-    await getCapacity().then((value) => update());
+    await getCapacity().then((_) => update());
     super.onInit();
   }
 }

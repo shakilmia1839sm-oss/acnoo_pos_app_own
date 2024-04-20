@@ -56,7 +56,7 @@ class AddProductCapacityController extends GetxController {
           );
 
           if (status) {
-            await productCapacityRepo.updateCapacityList();
+            await productCapacityRepo.getCapacityList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(
@@ -76,7 +76,7 @@ class AddProductCapacityController extends GetxController {
           );
 
           if (status) {
-            await productCapacityRepo.updateCapacityList();
+            await productCapacityRepo.getCapacityList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(
