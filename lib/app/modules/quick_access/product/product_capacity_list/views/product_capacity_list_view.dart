@@ -80,7 +80,7 @@ class ProductCapacityListView extends StatelessWidget {
                                 controller.searchController.text.toLowerCase(),
                               ),
                         );
-                        final capacity = controller
+                        final _pCapacity = controller
                             .productCapacityRepo.productCapacitys[index];
 
                         return Visibility(
@@ -88,7 +88,7 @@ class ProductCapacityListView extends StatelessWidget {
                           child: InkWell(
                             onTap: () => Get.arguments == null
                                 ? null
-                                : Get.back(result: capacity.id),
+                                : Get.back(result: _pCapacity.id),
                             child: Container(
                               padding:
                                   const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -103,7 +103,7 @@ class ProductCapacityListView extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    capacity.name ?? '',
+                                    _pCapacity.name ?? '',
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 16,
@@ -117,7 +117,7 @@ class ProductCapacityListView extends StatelessWidget {
                                           '/add-product-capacity',
                                           arguments: {
                                             'isEditMode': true,
-                                            'editValue': capacity,
+                                            'editValue': _pCapacity,
                                           },
                                         )?.then(
                                           (value) => controller.update(),
@@ -135,10 +135,12 @@ class ProductCapacityListView extends StatelessWidget {
                                             msg:
                                                 'Are you sure you want to remove this capacity?',
                                             onCancel: () => Get.close(1),
-                                            onYes: () {
-                                              controller
-                                                  .deleteCapacity(capacity.id!);
-                                              Get.close(1);
+                                            onYes: () async {
+                                              await controller
+                                                  .deleteCapacity(_pCapacity.id)
+                                                  .then(
+                                                    (_) => controller.update(),
+                                                  );
                                             },
                                           ),
                                         ),
