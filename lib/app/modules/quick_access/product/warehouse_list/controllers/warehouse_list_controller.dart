@@ -14,23 +14,34 @@ class WarehouseListController extends GetxController {
     await warehouseRepo.getWarehouseList();
   }
 
-  Future<void> deleteWarehouse(int? warehouseId) async {
+  Future<void> deleteWarehouse(int? warehouseId, {int close = 1}) async {
     if (warehouseId == null) return;
 
     final _result = await Get.showOverlay(
-      asyncFunction: () async =>
-          await warehouseRepo.deleteWarehouse(warehouseId),
+      asyncFunction: () async => await warehouseRepo.deleteWarehouse(
+        warehouseId,
+      ),
       loadingWidget: AcnooLoadingWidget(),
     );
 
-    if (_result != null) {
-      showScaffoldToast(
+    if (_result == null) {
+      return showScaffoldToast(
         context: Get.context!,
-        message: _result['message']?.toString() ??
-            'Something went wrong, please try again',
+        message: 'Something went wrong!, please try again.',
       );
     }
-    update();
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await warehouseRepo.getWarehouseList(reload: true);
+      return Get.close(close);
+    } else {
+      Get.close(close);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
   }
 
   RxBool foundWarehouse = RxBool(false);

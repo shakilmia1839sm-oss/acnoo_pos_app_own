@@ -189,12 +189,12 @@ class WarehouseRepository {
 
       return {
         'statusCode': _response.statusCode,
-        'message': 'Warehouse deleted sucessfully',
+        // 'message': 'Warehouse deleted sucessfully',
       };
     } on dio.DioException catch (e) {
       return {
         'statusCode': e.response?.statusCode,
-        'message': e.response?.data?['message'],
+        'message': e.response?.data?['message']?['message'],
       };
     }
   }

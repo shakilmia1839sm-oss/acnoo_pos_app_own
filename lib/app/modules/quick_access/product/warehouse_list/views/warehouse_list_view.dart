@@ -254,9 +254,11 @@ class WarehouseListView extends StatelessWidget {
         builder: (popupContext) => ShowRemoveAlert(
           msg: 'Are you sure you want to remove this brand?',
           onCancel: () => Navigator.pop(popupContext),
-          onYes: () async => await controller.deleteWarehouse(warehouseId).then(
-                (_) => Get.close(close),
-              ),
+          onYes: () async {
+            await controller.deleteWarehouse(warehouseId, close: close).then(
+                  (_) => controller.update(),
+                );
+          },
         ),
       );
 
