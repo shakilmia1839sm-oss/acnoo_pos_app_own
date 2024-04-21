@@ -144,11 +144,13 @@ class SalesListView extends StatelessWidget {
                     dateTime: item.saleDate,
                     status: (item.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
                     onPrintTap: () async {
-                      var _path = await controller.handleGeneratingInvoice(item);
+                      var _path =
+                          await controller.handleGeneratingInvoice(item);
                       Get.toNamed(
-                      'invoice-print-setting',
-                      arguments: {'invoiceData': item,'pdfPath': _path},
-                    );},
+                        'invoice-print-setting',
+                        arguments: {'invoiceData': item, 'pdfPath': _path},
+                      );
+                    },
                     onShareTap: () async {
                       final String? _path =
                           await controller.handleGeneratingInvoice(item);
@@ -172,22 +174,12 @@ class SalesListView extends StatelessWidget {
                       if ((item.discount ?? 0) == 0) {
                         await Get.toNamed('/return', arguments: {
                           'returnData': item,
-                        })?.then(
-                          (value) => controller.update(),
-                        );
+                        })?.then((value) => controller.update());
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text("Discounted sale can't be returned."),
-                            backgroundColor: Colors.red,
-                            duration: const Duration(seconds: 3),
-                            action: SnackBarAction(
-                              label: 'Ok',
-                              backgroundColor: Colors.white,
-                              onPressed: () {
-                                ScaffoldMessenger.of(context)
-                                    .hideCurrentSnackBar();
-                              },
-                            )));
+                        return showScaffoldToast(
+                          context: context,
+                          message: "Discounted sale can't be returned.",
+                        );
                       }
                     },
                     onEdit: () async => await Get.toNamed(

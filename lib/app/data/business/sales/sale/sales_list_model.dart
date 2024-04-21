@@ -549,6 +549,7 @@ class DueInstallment {
 
 class Party {
   int? id;
+  String? partyType;
   String? name;
   String? phone;
   String? email;
@@ -559,6 +560,7 @@ class Party {
 
   Party({
     this.id,
+    this.partyType,
     this.name,
     this.phone,
     this.email,
@@ -570,6 +572,7 @@ class Party {
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
+        partyType: json["party_type"],
         name: json["name"],
         phone: json["phone"],
         email: json["email"],
@@ -583,6 +586,7 @@ class Party {
 
   Map<String, dynamic> toJson() => {
         "id": id,
+        "party_type": partyType,
         "name": name,
         "phone": phone,
         "email": email,
