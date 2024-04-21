@@ -56,7 +56,7 @@ class AddProductWarrantyController extends GetxController {
           );
 
           if (status) {
-            await productWarrantyRepo.updateWarrantyList();
+            await productWarrantyRepo.getWarrantyList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(
@@ -76,7 +76,7 @@ class AddProductWarrantyController extends GetxController {
           );
 
           if (status) {
-            await productWarrantyRepo.updateWarrantyList();
+            await productWarrantyRepo.getWarrantyList(reload: true);
             Get.back(closeOverlays: true);
           } else {
             showScaffoldToast(

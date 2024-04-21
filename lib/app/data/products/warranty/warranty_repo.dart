@@ -13,88 +13,95 @@ class _ProductWarrantyRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  // Dio Client
-  final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
-  ))
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      responseHeader: false,
-      compact: false,
-    ));
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
+  final _cancelToken = dio.CancelToken();
   final Duration _defaultTimeOut = Duration(seconds: 20);
+  //----------Http Client---------//
 
   List<Warranty> productWarrantys = <Warranty>[];
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  Future<bool> getWarrantyList() async {
-    bool loadingComplete = true;
-    if (productWarrantys.isEmpty) {
-      loadingComplete = false;
-      productWarrantys = await _fetchWarranty();
-      loadingComplete = true;
-    }
-    return loadingComplete;
-  }
+  Future<void> getWarrantyList({bool reload = false}) async {
+    if (!reload && productWarrantys.isNotEmpty) return;
 
-  Future<void> updateWarrantyList() async {
-    productWarrantys = await _fetchWarranty();
-  }
-
-  Future<List<Warranty>> _fetchWarranty() async {
     try {
-      String _token = await _getJWT();
-      dio.Response response = await _dioClient
+      dio.Response _response = await _dioClient
           .get(
-        _apiConf.baseUrl + _apiConf.productWarranty,
+        _apiConf.productWarranty,
         options: dio.Options(
           headers: {
             'Accept': 'application/json',
-            'Authorization': 'Bearer $_token',
+            'Authorization': 'Bearer ${_getJWT()}',
           },
         ),
       )
           .timeout(
         _defaultTimeOut,
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
-      if (response.statusCode == 200) {
-        WarrantiesModel _warrantysModel =
-            WarrantiesModel.fromJson(response.data);
-        return _warrantysModel.data?.warranty ?? [];
-      } else {
-        return [];
+      if (_response.statusCode == 200) {
+        final _data = WarrantiesModel.fromJson(_response.data);
+        productWarrantys = _data.data?.warranty ?? [];
       }
     } on dio.DioException catch (e) {
-      throw Exception("Error fetching warranty: $e");
+      print(e.message);
     }
   }
 
-  Future<bool> deleteWarranty(int warrantyID) async {
-    String token = await _getJWT();
+  Future<Map<String, dynamic>?> deleteWarranty(int warrantyID) async {
     try {
-      dio.Response _response = await _dioClient.delete(
-        _apiConf.baseUrl + _apiConf.productWarranty + '/$warrantyID',
-        options: dio.Options(
-          headers: {
-            'Accept': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-        ),
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.productWarranty + "/$warrantyID",
+        options: dio.Options(headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${_getJWT()}',
+        }),
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
-      updateWarrantyList();
-      return _response.statusCode == 204;
+
+      return {
+        "statusCode": _response.statusCode,
+        // "message": _response.data?['message'],
+      };
     } on dio.DioException catch (e) {
-      print(e);
-      return e.response?.statusCode == 204;
+      return {
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.data?['message']?['message'],
+      };
     }
   }
 
