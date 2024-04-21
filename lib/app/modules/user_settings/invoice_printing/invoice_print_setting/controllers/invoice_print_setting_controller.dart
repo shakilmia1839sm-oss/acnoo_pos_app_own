@@ -68,7 +68,8 @@ class InvoicePrintSettingController extends GetxController {
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
 
   String? pdfPath;
-  void _getData(bool fromTransaction) {
+  Future<void> _getData(bool fromTransaction) async {
+    isLoading(true);
     if (!fromTransaction) return;
 
     var _data = Get.arguments?['invoiceData'];
@@ -90,31 +91,16 @@ class InvoicePrintSettingController extends GetxController {
     }
   }
 
-  isPurchase() {
-    var _data = Get.arguments?['invoiceData'];
-    if (_data != null) {
-      if (_data is SaleData) {
-        return false;
-      } else if (_data is PurchaseData) {
-        return true;
-      } else {
-        return;
-      }
-    }
-  }
+  RxBool isLoading = false.obs;
 
   Future<String?> handleGeneratingInvoice() async {
-    // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
-    // if (!_hasStoragePermission) return null;
-
     if (saleInvoice == null && purchaseInvoice == null && dueInvoice == null) {
       return null;
     }
 
-    String? _path;
-    await Get.showOverlay(
+    final _path = await Get.showOverlay(
       asyncFunction: () async {
-        _path = invoiceType == AcnooInvoiceType.DUE
+        return invoiceType == AcnooInvoiceType.DUE
             ? await InvoicePDFGenerator.generateReceiptPDF(
                 receiptPDFModel: imh.convertToReceiptModel(
                   userInfo!,
@@ -137,6 +123,7 @@ class InvoicePrintSettingController extends GetxController {
       },
       loadingWidget: AcnooLoadingWidget(),
     );
+    isLoading(false);
 
     return _path;
   }
@@ -156,7 +143,9 @@ class InvoicePrintSettingController extends GetxController {
       }
     });
 
-    _getData(fromTransaction);
+    _getData(fromTransaction).then((_) async {
+      pdfPath = await handleGeneratingInvoice();
+    }).then((_) => update());
     qrString = _generateQRString(userInfo);
     super.onInit();
   }

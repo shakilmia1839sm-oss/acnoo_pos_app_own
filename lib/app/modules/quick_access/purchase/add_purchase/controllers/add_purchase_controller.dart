@@ -563,7 +563,7 @@ class AddPurchaseController extends GetxController {
             pLm.PurchaseData? _purchaseInvoiceData = pLm.PurchaseData.fromJson(
                 result['message']?['data']?['purchase']);
             Get.offNamed(
-              'invoice-print-setting',
+              '/invoice-print-setting',
               arguments: {'invoiceData': _purchaseInvoiceData},
             );
           }
@@ -620,7 +620,7 @@ class AddPurchaseController extends GetxController {
             pLm.PurchaseData? _purchaseInvoiceData = pLm.PurchaseData.fromJson(
                 result['message']?['data']?['purchase']);
             Get.offNamed(
-              'invoice-print-setting',
+              '/invoice-print-setting',
               arguments: {'invoiceData': _purchaseInvoiceData},
             );
           }

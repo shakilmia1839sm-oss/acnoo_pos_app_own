@@ -15,7 +15,7 @@ import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/purchase_list_controller.dart';
 
 class PurchaseListView extends StatelessWidget {
-  const PurchaseListView({Key? key}) : super(key: key);
+  const PurchaseListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PurchaseListController>(
@@ -139,19 +139,10 @@ class PurchaseListView extends StatelessWidget {
                           (value) => controller.update(),
                         );
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content:
-                                Text("Discounted purchase can't be returned."),
-                            backgroundColor: Colors.red,
-                            duration: const Duration(seconds: 3),
-                            action: SnackBarAction(
-                              label: 'Ok',
-                              backgroundColor: Colors.white,
-                              onPressed: () {
-                                ScaffoldMessenger.of(context)
-                                    .hideCurrentSnackBar();
-                              },
-                            )));
+                        return showScaffoldToast(
+                          context: context,
+                          message: "Discounted purchase can't be returned.",
+                        );
                       }
                     },
                     onShareTap: () async {
@@ -181,12 +172,10 @@ class PurchaseListView extends StatelessWidget {
                     )?.then(
                       (value) => controller.pagingController.refresh(),
                     ),
-                    onPrintTap: () async {
-                      var _path = await controller.handleGeneratingInvoice(item);
-                      Get.toNamed(
-                        'invoice-print-setting',
-                        arguments: {'invoiceData': item,'pdfPath': _path},
-                      );},
+                    onPrintTap: () => Get.toNamed(
+                      '/invoice-print-setting',
+                      arguments: {'invoiceData': item},
+                    ),
                   ),
                 ),
               ),

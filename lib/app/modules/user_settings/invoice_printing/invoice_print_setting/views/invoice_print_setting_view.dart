@@ -158,33 +158,6 @@ class InvoicePrintSettingView extends StatelessWidget {
                         [XFile(_path)],
                         text: 'Invoice',
                       );
-                      // if (purchase) {
-                      //   var paths = await generatePurchaseDocument(
-                      //     saleInvoice: controller.purchaseInvoice!,
-                      //     userInfo: controller.userInfo!,
-                      //     settings: controller.invoiceSettings,
-                      //   );
-                      //   final result = await Share.shareXFiles([XFile(paths)],
-                      //       text: 'Invoice');
-
-                      //   if (result.status == ShareResultStatus.success) {
-                      //     print('Thank you for sharing the picture!');
-                      //   }
-                      //   print(paths);
-                      // } else {
-                      //   var paths = await generateSaleDocument(
-                      //     saleInvoice: controller.saleInvoice!,
-                      //     userInfo: controller.userInfo!,
-                      //     settings: controller.invoiceSettings,
-                      //   );
-                      //   final result = await Share.shareXFiles([XFile(paths)],
-                      //       text: 'Invoice');
-
-                      //   if (result.status == ShareResultStatus.success) {
-                      //     print('Thank you for sharing the picture!');
-                      //   }
-                      //   print(paths);
-                      // }
                     },
                     child: Container(
                       height: 87,
@@ -216,12 +189,15 @@ class InvoicePrintSettingView extends StatelessWidget {
         ),
 
         body: AcnooScaffoldContainer(
-          child: switch (controller
-              .drawerSettings['printer_settings']!['default_preview']) {
-            "A4" => _getA4Preview(controller, !controller.fromTransaction),
-            "THERMAL" => AcnooThermalPrintPreview(controller: controller),
-            _ => AcnooThermalPrintPreview(controller: controller),
-          },
+          child: controller.isLoading.value
+              ? SizedBox.shrink()
+              : switch (controller
+                  .drawerSettings['printer_settings']!['default_preview']) {
+                  "A4" =>
+                    _getA4Preview(controller, !controller.fromTransaction),
+                  "THERMAL" => AcnooThermalPrintPreview(controller: controller),
+                  _ => AcnooThermalPrintPreview(controller: controller),
+                },
         ),
       ),
     );

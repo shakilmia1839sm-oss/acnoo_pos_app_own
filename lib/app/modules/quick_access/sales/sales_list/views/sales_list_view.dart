@@ -15,7 +15,7 @@ import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_list_controller.dart';
 
 class SalesListView extends StatelessWidget {
-  const SalesListView({Key? key}) : super(key: key);
+  const SalesListView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SalesListController>(
@@ -143,14 +143,12 @@ class SalesListView extends StatelessWidget {
                     transactionID: "${item.prefix ?? ''}-${item.invoice ?? ''}",
                     dateTime: item.saleDate,
                     status: (item.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                    onPrintTap: () async {
-                      var _path =
-                          await controller.handleGeneratingInvoice(item);
-                      Get.toNamed(
-                        'invoice-print-setting',
-                        arguments: {'invoiceData': item, 'pdfPath': _path},
-                      );
-                    },
+                    onPrintTap: () => Get.toNamed(
+                      '/invoice-print-setting',
+                      arguments: {
+                        'invoiceData': item,
+                      },
+                    ),
                     onShareTap: () async {
                       final String? _path =
                           await controller.handleGeneratingInvoice(item);
