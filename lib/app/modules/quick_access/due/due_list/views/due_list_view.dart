@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -156,10 +157,47 @@ class DueListView extends StatelessWidget {
                               default:
                             }
                           },
-                          onShareTap: () =>
-                              controller.getPdfDueCollectionReport(
-                            dueData: transactionInfo,
-                          ),
+                          onShareTap: () async {
+                            final String? _path =
+                                await controller.getPdfDueCollectionReport(
+                              dueData: transactionInfo,
+                            );
+
+                            if (_path != null) {
+                              final result = await Share.shareXFiles(
+                                  [XFile(_path)],
+                                  text: 'Invoice');
+
+                              if (result.status == ShareResultStatus.success) {
+                                print('Thank you for sharing the invoice!');
+                              }
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message:
+                                    'Something went wrong, please try again',
+                              );
+                            }
+                          },
+                          onPrintTap: () async {
+                            final String? _path =
+                                await controller.getPdfDueCollectionReport(
+                              dueData: transactionInfo,
+                            );
+
+                            if (_path != null) {
+                              Get.toNamed(
+                                '/invoice-print-setting',
+                                arguments: {"pdfPath": _path},
+                              );
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message:
+                                    'Something went wrong, please try again',
+                              );
+                            }
+                          },
                         ).marginOnly(
                           bottom: index + 1 == controller.dueList.length
                               ? MediaQuery.of(context).size.height * 0.095

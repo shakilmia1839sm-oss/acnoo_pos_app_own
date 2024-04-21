@@ -75,7 +75,6 @@ class InvoicePrintSettingController extends GetxController {
     var _data = Get.arguments?['invoiceData'];
 
     if (_data != null) {
-      pdfPath = Get.arguments?['pdfPath'];
       if (_data is SaleData) {
         saleInvoice = _data;
         invoiceType = AcnooInvoiceType.SALE;
@@ -143,9 +142,14 @@ class InvoicePrintSettingController extends GetxController {
       }
     });
 
-    _getData(fromTransaction).then((_) async {
-      pdfPath = await handleGeneratingInvoice();
-    }).then((_) => update());
+    final _pdfPath = Get.arguments?['pdfPath'];
+    if (_pdfPath != null && _pdfPath is String && _pdfPath.isNotEmpty) {
+      pdfPath = _pdfPath;
+    } else {
+      _getData(fromTransaction).then((_) async {
+        pdfPath = await handleGeneratingInvoice();
+      }).then((_) => update());
+    }
     qrString = _generateQRString(userInfo);
     super.onInit();
   }

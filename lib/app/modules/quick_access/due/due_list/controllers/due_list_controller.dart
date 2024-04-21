@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_invoice_model.dart'
@@ -9,6 +8,7 @@ import '../../../../../data/business/due_list/due_invoice_model.dart'
 import '../../../../../data/business/due_list/due_collection_list_model.dart'
     as dclm;
 import '../../../../../data/business/due_list/due_list_repo.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../model/due_model.dart';
 
@@ -183,7 +183,7 @@ class DueListController extends GetxController {
     return _invData;
   }
 
-  void getPdfDueCollectionReport({
+  Future<String?> getPdfDueCollectionReport({
     bool generateDetails = true,
     required DueData dueData,
   }) async {
@@ -255,11 +255,16 @@ class DueListController extends GetxController {
       duePayments: dueData.dueType == DueType.PURCHASE ? _duePayments : [],
     );
 
-    final _filePath = await generateDueCollectionReportPdf(
+    final _filePath = Get.showOverlay(
+      asyncFunction: () async => await generateDueCollectionReportPdf(
         dueCollectionList: [_data],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
-        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
-    await Share.shareXFiles([XFile(_filePath)], text: 'Due Collection Report');
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _filePath;
   }
 
   @override
