@@ -199,6 +199,7 @@ class _SalesRepository {
   Future<Map<String, dynamic>?> addSale({
     required String saleMode,
     int? partyID,
+    String? partyType,
     String? buyerName,
     String? buyerPhoneNumber,
     required int userID,
@@ -254,7 +255,13 @@ class _SalesRepository {
         }).toList();
       }
 
-      num totalPrice = item.salePrice * item.quantity;
+      num _totalPrice = switch (partyType) {
+            "2" => item.dealerPrice,
+            "3" => item.salePrice,
+            "4" => item.wholesalePrice,
+            _ => item.salePrice,
+          } *
+          item.quantity;
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
@@ -281,8 +288,13 @@ class _SalesRepository {
         "free_quantity": item.freeQuantity,
         "sale_free_quantity": _saleFreeQuantity,
         "purchase_price": item.purchasePrice,
-        "sale_price": item.salePrice,
-        "total_price": totalPrice,
+        "sale_price": switch (partyType) {
+          "2" => item.dealerPrice,
+          "3" => item.salePrice,
+          "4" => item.wholesalePrice,
+          _ => item.salePrice,
+        },
+        "total_price": _totalPrice,
         "serial_no": _mainSerial,
         "free_serial_no": item.selectedfreeSerialNo,
         "sale_free_serial_no": _saleFreeSerial,
@@ -371,6 +383,7 @@ class _SalesRepository {
     required int saleID,
     required String saleMode,
     int? partyID,
+    String? partyType,
     String? buyerName,
     String? buyerPhoneNumber,
     required int userID,
@@ -426,7 +439,13 @@ class _SalesRepository {
         }).toList();
       }
 
-      num totalPrice = item.salePrice * item.quantity;
+      num _totalPrice = switch (partyType) {
+            "2" => item.dealerPrice,
+            "3" => item.salePrice,
+            "4" => item.wholesalePrice,
+            _ => item.salePrice,
+          } *
+          item.quantity;
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
@@ -453,8 +472,13 @@ class _SalesRepository {
         "free_quantity": item.freeQuantity,
         "sale_free_quantity": _saleFreeQuantity,
         "purchase_price": item.purchasePrice,
-        "sale_price": item.salePrice,
-        "total_price": totalPrice,
+        "sale_price": switch (partyType) {
+          "2" => item.dealerPrice,
+          "3" => item.salePrice,
+          "4" => item.wholesalePrice,
+          _ => item.salePrice,
+        },
+        "total_price": _totalPrice,
         "serial_no": _mainSerial,
         "free_serial_no": item.selectedfreeSerialNo,
         "sale_free_serial_no": _saleFreeSerial,
@@ -540,7 +564,6 @@ class _SalesRepository {
   //------Edit Sale-------//
 
   //------Return Sale-------//
-
   Future<Map<String, dynamic>?> returnSale({
     required int saleID,
     required int partyID,

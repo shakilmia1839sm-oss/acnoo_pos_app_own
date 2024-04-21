@@ -170,9 +170,15 @@ class AddSalesController extends GetxController {
               name: _saleItem.productStock?.type?.name,
             ),
             purchasePrice: _saleItem.purchasePrice,
-            salePrice: _saleItem.salePrice,
-            dealerPrice: _saleItem.productStock?.dealerPrice,
-            wholesalePrice: _saleItem.productStock?.wholesalePrice,
+            salePrice: _data.party?.partyType == "3"
+                ? _saleItem.salePrice
+                : _saleItem.productStock?.salePrice,
+            dealerPrice: _data.party?.partyType == "2"
+                ? _saleItem.salePrice
+                : _saleItem.productStock?.dealerPrice,
+            wholesalePrice: _data.party?.partyType == "4"
+                ? _saleItem.salePrice
+                : _saleItem.productStock?.wholesalePrice,
             discountType: _saleItem.productStock?.discountType,
             discount: _saleItem.productStock?.discount,
             quantity: _saleItem.productStock?.quantity,
@@ -232,9 +238,18 @@ class AddSalesController extends GetxController {
           productId: _saleItem.productId!.toString(),
           productName: _saleItem.productStock?.product?.name ?? '',
           purchasePrice: _saleItem.purchasePrice ?? 0,
-          salePrice: _saleItem.salePrice ?? 0,
-          wholesalePrice: _saleItem.productStock?.wholesalePrice ?? 0,
-          dealerPrice: _saleItem.productStock?.dealerPrice ?? 0,
+          salePrice: (_data.party?.partyType == "3"
+                  ? _saleItem.salePrice
+                  : _saleItem.productStock?.salePrice) ??
+              0,
+          wholesalePrice: (_data.party?.partyType == "4"
+                  ? _saleItem.salePrice
+                  : _saleItem.productStock?.wholesalePrice) ??
+              0,
+          dealerPrice: (_data.party?.partyType == "2"
+                  ? _saleItem.salePrice
+                  : _saleItem.productStock?.dealerPrice) ??
+              0,
           productType: _isVariation
               ? TransactionableProductType.VARIATION
               : TransactionableProductType.STANDARD,
@@ -563,6 +578,7 @@ class AddSalesController extends GetxController {
   }
   //-----Calculate Item Qty-----//
 
+  /*
   void handleChangingParty(partiesModel.Party? party) {
     if (party == null) return;
 
@@ -583,6 +599,7 @@ class AddSalesController extends GetxController {
       return;
     }
   }
+  */
 
   num getPriceBasedOnPartyType(TransactionableProduct product) {
     if (selectedParty.value == null) return product.salePrice;
@@ -928,6 +945,7 @@ class AddSalesController extends GetxController {
       asyncFunction: () async => await salesRepo.addSale(
         saleMode: selectedSalesMode.value,
         partyID: selectedParty.value?.id,
+        partyType: selectedParty.value?.partyType,
         buyerName: buyerNameController.text,
         buyerPhoneNumber: buyerPhoneController.text,
         userID: userInfoRepo.userInfo!.id!,
@@ -1112,6 +1130,7 @@ class AddSalesController extends GetxController {
         saleID: _saleId!,
         saleMode: selectedSalesMode.value,
         partyID: selectedParty.value?.id,
+        partyType: selectedParty.value?.partyType,
         buyerName: buyerNameController.text,
         buyerPhoneNumber: buyerPhoneController.text,
         userID: userInfoRepo.userInfo!.id!,

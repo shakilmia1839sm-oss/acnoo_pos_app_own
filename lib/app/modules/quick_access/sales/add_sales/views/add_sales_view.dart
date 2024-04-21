@@ -552,7 +552,12 @@ class AddSalesView extends StatelessWidget {
                                         },
                                         onSuggestionTap: (selected) {
                                           FocusScope.of(context).unfocus();
+                                          /*
                                           controller.handleChangingParty(
+                                            selected.item,
+                                          );
+                                          */
+                                          controller.selectedParty(
                                             selected.item,
                                           );
                                           controller.handleUpdatingValues(
