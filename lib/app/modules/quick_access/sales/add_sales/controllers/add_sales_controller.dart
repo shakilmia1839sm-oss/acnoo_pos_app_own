@@ -1002,7 +1002,7 @@ class AddSalesController extends GetxController {
       final _saleInvoiceJson = _result['message']['data']['sale'];
       SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
       Get.offNamed(
-        'invoice-print-setting',
+        '/invoice-print-setting',
         arguments: {'invoiceData': saleInvoiceModel},
       );
     } else {
@@ -1187,7 +1187,7 @@ class AddSalesController extends GetxController {
       final _saleInvoiceJson = _result['message']['data']['sale'];
       SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
       Get.offNamed(
-        'invoice-print-setting',
+        '/invoice-print-setting',
         arguments: {'invoiceData': saleInvoiceModel},
       );
     } else {
