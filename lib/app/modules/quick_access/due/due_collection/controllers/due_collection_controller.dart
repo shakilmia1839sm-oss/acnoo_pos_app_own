@@ -233,7 +233,7 @@ class DueCollectionController extends GetxController {
               _invoiceData as Map<String, dynamic>,
             );
             Get.offNamed(
-              'invoice-print-setting',
+              '/invoice-print-setting',
               arguments: {'invoiceData': _invoiceModel.data},
             );
           }

@@ -365,7 +365,7 @@ class SalesReportView extends StatelessWidget {
                   status:
                       (salesData.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
                   onPrintTap: () => Get.toNamed(
-                    'invoice-print-setting',
+                    '/invoice-print-setting',
                     arguments: {'invoiceData': salesData},
                   ),
                   onShareTap: () async {
