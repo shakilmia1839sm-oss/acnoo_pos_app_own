@@ -65,6 +65,8 @@ class _ProductWeightRepository {
       if (_response.statusCode == 200) {
         final _data = WeightsModel.fromJson(_response.data);
         productWeights = _data.data?.weight ?? [];
+      } else if (_response.statusCode == 204) {
+        productWeights = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);

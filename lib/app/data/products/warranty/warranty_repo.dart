@@ -65,6 +65,8 @@ class _ProductWarrantyRepository {
       if (_response.statusCode == 200) {
         final _data = WarrantiesModel.fromJson(_response.data);
         productWarrantys = _data.data?.warranty ?? [];
+      } else if (_response.statusCode == 204) {
+        productWarrantys = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);

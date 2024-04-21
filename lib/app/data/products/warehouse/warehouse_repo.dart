@@ -84,6 +84,8 @@ class WarehouseRepository {
       if (_response.statusCode == 200) {
         final _data = wm.WarehouseListModel.fromJson(_response.data);
         warehouseList = _data.data?.warehouse ?? [];
+      } else if (_response.statusCode == 204) {
+        warehouseList = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);

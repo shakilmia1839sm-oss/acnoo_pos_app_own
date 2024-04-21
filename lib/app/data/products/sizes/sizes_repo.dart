@@ -130,6 +130,8 @@ class ProductSizeRepoSingleton {
       if (_response.statusCode == 200) {
         final _data = pSm.SizesModel.fromJson(_response.data);
         productSize = _data.data?.sizes ?? [];
+      } else if (_response.statusCode == 204) {
+        productSize = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);

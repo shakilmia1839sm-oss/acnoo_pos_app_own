@@ -60,6 +60,8 @@ class _ProductTypeRepository {
       if (_response.statusCode == 200) {
         final _data = TypesModel.fromJson(_response.data);
         productTypes = _data.data?.type ?? [];
+      } else if (_response.statusCode == 204) {
+        productTypes = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);

@@ -137,6 +137,8 @@ class ProductColorRepoSingleton {
       if (_response.statusCode == 200) {
         final _data = pCm.ColorsModel.fromJson(_response.data);
         productColor = _data.data?.colors ?? [];
+      } else if (_response.statusCode == 204) {
+        productColor = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);

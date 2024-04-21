@@ -64,6 +64,8 @@ class _ProductCapacityRepository {
       if (_response.statusCode == 200) {
         final _data = CapacitiesModel.fromJson(_response.data);
         productCapacitys = _data.data?.capacity ?? [];
+      } else if (_response.statusCode == 204) {
+        productCapacitys = [];
       }
     } on dio.DioException catch (e) {
       print(e.message);
