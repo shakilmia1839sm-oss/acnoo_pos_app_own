@@ -67,6 +67,7 @@ class DueParty {
   int? id;
   String? name;
   String? email;
+  String? address;
   String? phone;
   String? partyType;
   num? balance;
@@ -81,6 +82,7 @@ class DueParty {
     this.id,
     this.name,
     this.email,
+    this.address,
     this.phone,
     this.partyType,
     this.balance,
@@ -101,6 +103,7 @@ class DueParty {
         id: json["id"],
         name: json["name"],
         email: json["email"],
+        address: json["address"],
         phone: json["phone"],
         partyType: json["party_type"],
         balance: json["balance"],
@@ -123,6 +126,7 @@ class DueParty {
         "id": id,
         "name": name,
         "email": email,
+        "address": address,
         "phone": phone,
         "party_type": partyType,
         "balance": balance,

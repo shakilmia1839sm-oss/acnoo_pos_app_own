@@ -20,21 +20,7 @@ class DueListView extends StatelessWidget {
     return GetX<DueListController>(
       init: DueListController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(
-          title: Text('Due List'),
-          // actions: [
-          //   Padding(
-          //     padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-          //     child: AcnooDateFilterDropdown(
-          //       onChanged: ({fromDate, toDate}) {
-          //         controller.fromDate = fromDate;
-          //         controller.toDate = toDate;
-          //         controller.pagingController.refresh();
-          //       },
-          //     ),
-          //   )
-          // ],
-        ),
+        appBar: AppBar(title: const Text('Due List')),
 
         //Action Button
         floatingActionButton: FloatingActionButton.extended(
@@ -170,6 +156,10 @@ class DueListView extends StatelessWidget {
                               default:
                             }
                           },
+                          onShareTap: () =>
+                              controller.getPdfDueCollectionReport(
+                            dueData: transactionInfo,
+                          ),
                         ).marginOnly(
                           bottom: index + 1 == controller.dueList.length
                               ? MediaQuery.of(context).size.height * 0.095

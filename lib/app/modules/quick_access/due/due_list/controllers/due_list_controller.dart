@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_invoice_model.dart'
     as dueInvModel;
+import '../../../../../data/business/due_list/due_collection_list_model.dart'
+    as dclm;
 import '../../../../../data/business/due_list/due_list_repo.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../model/due_model.dart';
 
 class DueListController extends GetxController {
   final dueListRepo = DueListRepoSingleton.instance;
 
-  //------------Sales List Filter Properties------------//
+  //------------Due List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
@@ -24,12 +28,9 @@ class DueListController extends GetxController {
     "Retailer": "3",
     "Wholesaler": "4",
   };
-  //------------Sales List Filter Properties------------//
+  //------------Due List Filter Properties------------//
 
-  //------------Sales List Pagination Properties------------//
-  // final PagingController<int, DueData> pagingController =
-  //     PagingController(firstPageKey: 1);
-  // bool _isLastPage = false;
+  //------------Due List Pagination Properties------------//
   RxBool isLoading = false.obs;
   List<DueData> dueList = [];
   Future<void> getDueList() async {
@@ -40,18 +41,13 @@ class DueListController extends GetxController {
       isLoading(true);
       dueList.clear();
       final result = await dueListRepo.searchDueList(
-        // nextPage: pageKey.toString(),
         searchQuery: searchController.text,
-        // fromDate: fromDate,
-        // toDate: toDate,
         filter: selectedFilter,
       );
 
       if (result != null) {
         _data = result['data'] as DueListModel;
 
-        // _isLastPage =
-        //     _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
         var _dueList = _makeDueList(_data.data?.dueList ?? []);
 
         purchaseDue = _data.data?.purchaseDue ?? 0;
@@ -82,7 +78,7 @@ class DueListController extends GetxController {
     //   pagingController.error = error;
     // }
   } */
-  //------------Sales List Pagination Properties------------//
+  //------------Due List Pagination Properties------------//
 
   List<DueData> _makeDueList(List<DueParty> dp) {
     if (dp.isEmpty) return [];
@@ -187,12 +183,88 @@ class DueListController extends GetxController {
     return _invData;
   }
 
+  void getPdfDueCollectionReport({
+    bool generateDetails = true,
+    required DueData dueData,
+  }) async {
+    final _dueCollects = dueData.history?.map<dclm.DueCollection>((_) {
+      return dclm.DueCollection(
+        id: _.id,
+        saleId: _.saleId,
+        userId: _.userId,
+        invoice: _.invoice,
+        paymentTypeId: _.paymentTypeId,
+        amount: _.amount,
+        remainingDueAmount: _.remainingDueAmount,
+        collectDate: _.collectDate,
+        note: _.note,
+        bankId: _.bankId,
+        transactionid: _.transactionid,
+        image: _.image,
+        status: _.status,
+        createdAt: _.createdAt,
+        updatedAt: _.updatedAt,
+        deletedAt: _.deletedAt,
+        purchaseId: _.purchaseId,
+      );
+    }).toList();
+
+    final _duePayments = dueData.history?.map<dclm.DueCollection>((_) {
+      return dclm.DueCollection(
+        id: _.id,
+        saleId: _.saleId,
+        userId: _.userId,
+        invoice: _.invoice,
+        paymentTypeId: _.paymentTypeId,
+        amount: _.amount,
+        remainingDueAmount: _.remainingDueAmount,
+        collectDate: _.collectDate,
+        note: _.note,
+        bankId: _.bankId,
+        transactionid: _.transactionid,
+        image: _.image,
+        status: _.status,
+        createdAt: _.createdAt,
+        updatedAt: _.updatedAt,
+        deletedAt: _.deletedAt,
+        purchaseId: _.purchaseId,
+      );
+    }).toList();
+    final dclm.TransactionInvoice _data = dclm.TransactionInvoice(
+      partyId: dueData.party?.id,
+      party: dclm.Party(
+        id: dueData.party?.id,
+        name: dueData.party?.name,
+        email: dueData.party?.email,
+        address: dueData.party?.address,
+        balance: dueData.party?.balance,
+        balanceInfo: dclm.BalanceInfo(
+          openingBalance: dueData.party?.balanceInfo?.openingBalance,
+          openingBalanceType: dueData.party?.balanceInfo?.openingBalanceType,
+        ),
+      ),
+      invoice: dueData.invoiceNumber,
+      grandTotal: dueData.invoiceGrandTotal,
+      paidAmount: dueData.invoicePaidAmount,
+      dueAmount: dueData.totalDuePaidAmount,
+      payableDueAmount: dueData.currentDueAmount,
+      saleDate: dueData.dueType == DueType.SALES ? dueData.invoiceDate : null,
+      purchaseDate:
+          dueData.dueType == DueType.PURCHASE ? dueData.invoiceDate : null,
+      dueCollects: dueData.dueType == DueType.SALES ? _dueCollects : [],
+      duePayments: dueData.dueType == DueType.PURCHASE ? _duePayments : [],
+    );
+
+    final _filePath = await generateDueCollectionReportPdf(
+        dueCollectionList: [_data],
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+    await Share.shareXFiles([XFile(_filePath)], text: 'Due Collection Report');
+  }
+
   @override
   void onInit() async {
     await getDueList();
-    // pagingController.addPageRequestListener(
-    //   (pageKey) => pagination(pageKey: pageKey),
-    // );
     super.onInit();
   }
 }
