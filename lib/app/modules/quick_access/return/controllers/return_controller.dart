@@ -4,280 +4,301 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../data/business/parties/parties_model.dart' as partiesModel;
-import '../../../../data/business/parties/parties_repo.dart';
-import '../../../../data/business/sales/payment_type/payment_type_repo.dart';
-import '../../../../data/business/sales/sale/sales_list_model.dart';
+import '../../../../data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/products/products/products_repo.dart';
 import '../../../../data/products/products/transactionable_product_model.dart';
-import '../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../data/products/purchase/purchase_list_model.dart' as plm;
 import '../../../../data/user_info/user_info_repo.dart';
+import '../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../shared_controller/image_picker_controller.dart';
-import '../../../../widgets/helper_widgets/loading_widget.dart';
+
+import '../../../../data/products/warehouse/warehouse_model.dart' as wm;
+import '../../../../data/products/products/products_model.dart' as pm;
+import '../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../data/products/weight/weights_mode.dart' as pWm;
+import '../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../data/products/types/types_model.dart' as pTm;
 
 class ReturnController extends GetxController {
   //--------API Repos---------//
   final userInfoRepo = UserInfoRepoSingleton.instance;
-  final partiesRepo = PartiesRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
-  final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
+  final warehouseRepo = WarehouseRepository.getInstance();
   //--------API Repos---------//
 
-  SaleData? saleInvoice;
-  PurchaseData? purchaseInvoice;
-  int? selectedPaymentType;
+  //-------------------------Form Field Props-------------------------//
+  final GlobalKey<FormState> formkey = GlobalKey<FormState>();
+  late final invoiceNumberController = TextEditingController();
+  late final dateController = TextEditingController();
+  late final partyNameController = TextEditingController();
+  late final returnByController = TextEditingController();
+  late final descriptionController = TextEditingController();
+  //-------------------------Form Field Props-------------------------//
 
-  Future<void> getInvData() async {
-    var _data = Get.arguments?['returnData'];
-    print(_data.toJson());
-    if (_data != null) {
-      if (_data is SaleData) {
-        saleInvoice = _data;
-        retriveAddedItems(saleData: _data);
-      } else {
-        purchaseInvoice = _data;
-        retriveAddedItems(purchaseData: _data);
-      }
-    }
-  }
-
-  void setInvoiceData() {
-    //Return Invoice
-    invoiceNoController.text =
-        saleInvoice?.invoice ?? purchaseInvoice?.invoice ?? '';
-
-    //Return Date
-    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
-
-    //Selected Party
-    partyListController.text =
-        saleInvoice?.party?.name ?? purchaseInvoice?.party?.name ?? '';
-    selectedParty(
-      partiesRepo.partiesList.firstWhere(
-        (element) =>
-            element?.id == (saleInvoice?.partyId ?? purchaseInvoice?.partyId),
-      ),
-    );
-    invoiceTotalAmount =
-        saleInvoice?.grandTotal ?? purchaseInvoice?.grandTotal ?? 0;
-    invoicePaidAmount =
-        saleInvoice?.paidAmount ?? purchaseInvoice?.paidAmount ?? 0;
-    invoiceDueAmount =
-        saleInvoice?.dueAmount ?? purchaseInvoice?.dueAmount ?? 0;
-  }
-
-  //--------Form Controller---------//
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  late final TextEditingController invoiceNoController =
-      TextEditingController();
-  late final TextEditingController dateController = TextEditingController();
-  late final TextEditingController partyListController =
-      TextEditingController();
-  late final TextEditingController descriptionController =
-      TextEditingController();
-  //--------Form Controller---------//
-
-  //-------Selected Options--------//
-  List<partiesModel.Party?> customerList = <partiesModel.Party?>[];
-  Rx<partiesModel.Party?> selectedParty = Rx<partiesModel.Party?>(null);
-
-  void getCustomerList() {
-    customerList = partiesRepo.partiesList
-        .where((element) => element?.partyType != "1")
-        .toList();
-  }
-
+  //-------------------------Invoice Data Retrival-------------------------//
   RxList<TransactionableProduct> addedItems = <TransactionableProduct>[].obs;
   List<TransactionableProduct> refItems = <TransactionableProduct>[];
   List<TransactionableProduct> returnItems = <TransactionableProduct>[];
 
-  int calculateTotalQty() {
-    int currQTY = addedItems.fold(
-      0,
-      (previousValue, element) => previousValue + element.quantity.toInt(),
-    );
-    return currQTY;
-  }
+  slm.SaleData? saleInvoice;
+  plm.PurchaseData? purchaseInvoice;
+  plm.Party? invoiceParty;
+  int? _invoicePaymentType;
 
-  num calculcateSubtotal() {
-    num total = addedItems.fold(0, (previousValue, element) {
-      int _qty = element.quantity.toInt();
-      num _salePrice = element.salePrice;
-      num _itemPrice = _qty * _salePrice;
+  Future<void> _getInvoiceData() async {
+    final _data = Get.arguments?['returnData'];
+    if (_data == null) return;
 
-      return previousValue + _itemPrice;
-    });
-
-    return total;
-  }
-
-  void retriveAddedItems({
-    SaleData? saleData,
-    PurchaseData? purchaseData,
-  }) {
-    addedItems.clear();
-    refItems.clear();
-    var _selectedData = saleData ?? purchaseData;
-    if (_selectedData is SaleData) {
-      for (var _item in _selectedData.saleDetails!) {
-        var _d = productRepo.productList
-            .firstWhere((element) => element.id == _item.productId);
-        //Adding Product to list
-        addedItems.add(
-          TransactionableProduct(
-            productId: "${_item.productStock?.product?.id ?? 0}",
-            productName: _item.productStock?.product?.name ?? '',
-            quantity: 0, //"${_item.quantity}",
-            freeQuantity: _item.freeQuantity?.toInt() ?? 0,
-            purchasePrice: _item.purchasePrice ?? 0,
-            salePrice: _item.salePrice ?? 0,
-
-            //TODO:Need to fix this after api update
-            wholesalePrice: 0, //"${sale}",
-            dealerPrice: 0, //"${sale.dealerPrice}",
-            serialNo: <String>[],
-            discountInPercent: null,
-            unit: _d.unit,
-          ),
-        );
-        refItems.add(
-          TransactionableProduct(
-            productId: "${_item.productStock?.product?.id ?? 0}",
-            productName: _item.productStock?.product?.name ?? '',
-            quantity: _item.quantity ?? 0,
-            freeQuantity: _item.freeQuantity ?? 0,
-            purchasePrice: _item.purchasePrice ?? 0,
-            salePrice: _item.salePrice ?? 0,
-
-            //TODO:Need to fix this after api update
-            wholesalePrice: 0, //"${sale}",
-            dealerPrice: 0, //"${sale.dealerPrice}",
-            serialNo: _item.serialNo,
-            discountInPercent: null,
-            unit: _d.unit,
-          ),
-        );
-      }
-    } else if (_selectedData is PurchaseData) {
-      for (var _item in _selectedData.purchaseDetails!) {
-        var _d = productRepo.productList
-            .firstWhere((element) => element.id == _item.productId);
-        //Adding Product to list
-        addedItems.add(
-          TransactionableProduct(
-            productId: "${_item.product?.id ?? 0}",
-            productName: _item.product?.name ?? '',
-            quantity: 0, //"${_item.quantity}",
-            freeQuantity: _item.freeQuantity?.toInt() ?? 0,
-            purchasePrice: _item.purchasePrice ?? 0,
-            salePrice: _item.salePrice ?? 0,
-
-            //TODO:Need to fix this after api update
-            wholesalePrice: 0, //"${sale}",
-            dealerPrice: 0, //"${sale.dealerPrice}",
-            serialNo: <String>[],
-            discountInPercent: null,
-            unit: _d.unit,
-          ),
-        );
-        refItems.add(
-          TransactionableProduct(
-            productId: "${_item.product?.id ?? 0}",
-            productName: _item.product?.name ?? '',
-            quantity: _item.quantity ?? 0,
-            freeQuantity: _item.freeQuantity ?? 0,
-            purchasePrice: _item.purchasePrice ?? 0,
-            salePrice: _item.salePrice ?? 0,
-
-            //TODO:Need to fix this after api update
-            wholesalePrice: 0, //"${sale}",
-            dealerPrice: 0, //"${sale.dealerPrice}",
-            serialNo: _item.serialNo,
-            discountInPercent: null,
-            unit: _d.unit,
-          ),
-        );
-      }
+    if (_data is slm.SaleData) {
+      saleInvoice = _data;
+    } else if (_data is plm.PurchaseData) {
+      purchaseInvoice = _data;
     }
   }
 
-  bool makeReturnItems(List<TransactionableProduct> addedItemList) {
-    returnItems = addedItemList.where((item) => item.quantity > 0).toList();
-    return returnItems.isEmpty;
+  Future<void> _setInvoiceData() async {
+    String? _invoiceNumber;
+    if (saleInvoice != null) {
+      invoiceParty = plm.Party.fromJson(saleInvoice!.party!.toJson());
+
+      await _retriveAddedItems(saleData: saleInvoice);
+
+      if ((saleInvoice?.prefix != null && saleInvoice!.prefix!.isNotEmpty) &&
+          (saleInvoice?.invoice != null && saleInvoice!.invoice!.isNotEmpty)) {
+        _invoiceNumber = saleInvoice!.prefix! + saleInvoice!.invoice!;
+      }
+    } else if (purchaseInvoice != null) {
+      invoiceParty = purchaseInvoice?.party;
+
+      await _retriveAddedItems(purchaseData: purchaseInvoice);
+
+      if ((purchaseInvoice?.prefix != null &&
+              purchaseInvoice!.prefix!.isNotEmpty) &&
+          (purchaseInvoice?.invoice != null &&
+              purchaseInvoice!.invoice!.isNotEmpty)) {
+        _invoiceNumber = purchaseInvoice!.prefix! + purchaseInvoice!.invoice!;
+      }
+    }
+
+    // Invoice Number
+    invoiceNumberController.text = _invoiceNumber ?? '';
+
+    //Return Date
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    // Party Name
+    partyNameController.text = invoiceParty?.name ?? '';
+
+    invoiceTotalAmount(saleInvoice?.grandTotal ?? purchaseInvoice?.grandTotal);
+    invoicePaidAmount(saleInvoice?.paidAmount ?? purchaseInvoice?.paidAmount);
+    invoiceDueAmount(saleInvoice?.dueAmount ?? purchaseInvoice?.dueAmount);
   }
 
-  num invoicePaidAmount = 0;
-  num invoiceDueAmount = 0;
-  num invoiceTotalAmount = 0;
-  num calculateDueAmount() {
-    return 0;
+  Future<void> _retriveAddedItems({
+    slm.SaleData? saleData,
+    plm.PurchaseData? purchaseData,
+  }) async {
+    if (saleData == null && purchaseData == null) return;
+    addedItems.clear();
+    refItems.clear();
+
+    final _returnData = saleData ?? purchaseData;
+    if (_returnData != null && _returnData is slm.SaleData) {
+      _invoicePaymentType = _returnData.paymentTypeId;
+
+      for (final _saleItem in _returnData.saleDetails!) {
+        final bool _isVariation =
+            (_saleItem.variation != null && _saleItem.variation!.isNotEmpty);
+
+        List<pm.CustomVariation> _variationList = [];
+        if (_isVariation) {
+          wm.Warehouse? _warehouse;
+          if (_saleItem.productStock?.warehouseId != null) {
+            await warehouseRepo.getWarehouseList().then(
+                  (_) =>
+                      _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+                    (element) =>
+                        element.id == _saleItem.productStock?.warehouseId,
+                  ),
+                );
+          }
+          final _variation = pm.CustomVariation(
+            id: _variationList.length + 1,
+            color: pCm.ProductColor(
+              id: _saleItem.productStock?.color?.id,
+              name: _saleItem.productStock?.color?.name,
+            ),
+            size: pSm.ProductSize(
+              id: _saleItem.productStock?.size?.id,
+              name: _saleItem.productStock?.size?.name,
+            ),
+            weight: pWm.Weight(
+              id: _saleItem.productStock?.weight?.id,
+              name: _saleItem.productStock?.weight?.name,
+            ),
+            capacity: pCpm.Capacity(
+              id: _saleItem.productStock?.capacity?.id,
+              name: _saleItem.productStock?.capacity?.name,
+            ),
+            type: pTm.Types(
+              id: _saleItem.productStock?.type?.id,
+              name: _saleItem.productStock?.type?.name,
+            ),
+            purchasePrice: _saleItem.purchasePrice,
+            salePrice: _returnData.party?.partyType == "3"
+                ? _saleItem.salePrice
+                : _saleItem.productStock?.salePrice,
+            dealerPrice: _returnData.party?.partyType == "2"
+                ? _saleItem.salePrice
+                : _saleItem.productStock?.dealerPrice,
+            wholesalePrice: _returnData.party?.partyType == "4"
+                ? _saleItem.salePrice
+                : _saleItem.productStock?.wholesalePrice,
+            discountType: _saleItem.productStock?.discountType,
+            discount: _saleItem.productStock?.discount,
+            quantity: _saleItem.productStock?.quantity,
+            freeQuantity: _saleItem.productStock?.freeQuantity,
+            serialNo: _saleItem.productStock?.serialNo,
+            freeSerialNo: _saleItem.productStock?.freeSerialNo,
+            warehouse: _warehouse,
+          );
+          _variationList.add(_variation);
+        }
+
+        List<String>? _prevSerial = [];
+        List<String>? _selectedSerial = [];
+        List<String>? _prevFreeSerial = [];
+        List<String>? _selectedFreeSerial = [];
+        int _pQty = 0;
+        int _pFQty = 0;
+        if ((_saleItem.saleFreeQuantity ?? 0) > 0) {
+          _selectedSerial = [
+            ...(_saleItem.serialNo ?? []),
+            ...(_saleItem.saleFreeSerialNo ?? [])
+          ];
+
+          _pFQty = (_saleItem.saleFreeQuantity ?? 0) +
+              (_saleItem.freeQuantity ?? 0) +
+              (_saleItem.productStock?.freeQuantity ?? 0);
+        } else {
+          _selectedSerial = _saleItem.serialNo;
+          _pFQty = (_saleItem.freeQuantity ?? 0) +
+              (_saleItem.productStock?.freeQuantity ?? 0);
+        }
+        _prevSerial.addAll([
+          ...(_saleItem.productStock?.serialNo ?? []),
+          ...(_saleItem.serialNo ?? [])
+        ]);
+        _prevFreeSerial.addAll([
+          ...(_saleItem.productStock?.freeSerialNo ?? []),
+          ...(_saleItem.freeSerialNo ?? []),
+          ...(_saleItem.saleFreeSerialNo ?? []),
+        ]);
+
+        _selectedFreeSerial = _saleItem.freeSerialNo;
+        _pQty =
+            (_saleItem.quantity ?? 0) + (_saleItem.productStock?.quantity ?? 0);
+
+        String? _warehouseName;
+        if (_saleItem.warehouseId != null) {
+          await warehouseRepo.getWarehouseList().then(
+                (_) => _warehouseName = warehouseRepo.warehouseList
+                    .firstWhereOrNull(
+                        (element) => element.id == _saleItem.warehouseId)
+                    ?.name,
+              );
+        }
+
+        final _retrivedItem = TransactionableProduct(
+          productId: _saleItem.productId!.toString(),
+          productName: _saleItem.productStock?.product?.name ?? '',
+          purchasePrice: _saleItem.purchasePrice ?? 0,
+          salePrice: (_returnData.party?.partyType == "3"
+                  ? _saleItem.salePrice
+                  : _saleItem.productStock?.salePrice) ??
+              0,
+          wholesalePrice: (_returnData.party?.partyType == "4"
+                  ? _saleItem.salePrice
+                  : _saleItem.productStock?.wholesalePrice) ??
+              0,
+          dealerPrice: (_returnData.party?.partyType == "2"
+                  ? _saleItem.salePrice
+                  : _saleItem.productStock?.dealerPrice) ??
+              0,
+          productType: _isVariation
+              ? TransactionableProductType.VARIATION
+              : TransactionableProductType.STANDARD,
+          stockCode: _saleItem.stockCode,
+          quantity: _saleItem.quantity ?? 0,
+          serialNo: _prevSerial,
+          selectedSerialNo: _selectedSerial,
+          freeQuantity: _saleItem.freeQuantity ?? 0,
+          freeSerialNo: _prevFreeSerial,
+          selectedfreeSerialNo: _selectedFreeSerial,
+          productQuantity: _pQty,
+          productFreeQuantity: _pFQty,
+          discount: _saleItem.discount,
+          discountInPercent: _saleItem.productStock?.discountPercent,
+          isPercentDiscount:
+              _saleItem.discountType?.trim().toLowerCase() != 'fixed',
+          unit: pm.Brand(
+            id: _saleItem.productStock?.product?.unit?.id,
+            name: _saleItem.productStock?.product?.unit?.name,
+          ),
+          warehouseId: _saleItem.productStock?.warehouseId,
+          warehouseName: _warehouseName,
+          variation: _variationList,
+        );
+
+        addedItems.add(
+          _retrivedItem.copyWith(
+            quantity: 0,
+            serialNo: [],
+            freeQuantity: 0,
+            freeSerialNo: [],
+          ),
+        );
+
+        refItems.add(_retrivedItem);
+      }
+    }
   }
+  //-------------------------Invoice Data Retrival-------------------------//
 
-  RxString selectedPayment = RxString('Cash');
+  //-------------------------Return Calculation-------------------------//
+  RxNum invoiceTotalAmount = RxNum(0);
+  RxNum invoicePaidAmount = RxNum(0);
+  RxNum invoiceDueAmount = RxNum(0);
+  //-------------------------Return Calculation-------------------------//
 
-  //--Image Picker Functions--//
-  final imagePickerController =
-      Get.put<AcnooImagePickerController>(AcnooImagePickerController());
+  //-------------------------Return Submit-------------------------//
+  RxString selectedPayment = RxString('cash');
+  //-----------Image Picker Functions----------//
+  final _imagePickerController = Get.put<AcnooImagePickerController>(
+    AcnooImagePickerController(),
+  );
   Rx<File?> image = Rx<File?>(null);
   void pickImage(bool isCamera) async {
     final tempImage = isCamera
-        ? await imagePickerController.cameraImage()
-        : await imagePickerController.galleryImage();
+        ? await _imagePickerController.cameraImage()
+        : await _imagePickerController.galleryImage();
 
     if (tempImage != null) {
       image(tempImage);
       update();
     }
   }
-  //--Image Picker Functions--//
-
-  //-------Selected Options--------//
-
-  //-------API Requests--------//
-  void handleReturning() => Get.showOverlay(
-        asyncFunction: () async {
-          Map<String, dynamic>? result = await salesRepo.returnSale(
-            saleID: saleInvoice!.id!,
-            partyID: saleInvoice!.partyId!,
-            userID: userInfoRepo.userInfo!.id!,
-            returnDate: dateController.text,
-            items: addedItems,
-            warehouseID: saleInvoice?.warehouseId,
-            totalAmount: calculcateSubtotal(),
-            grandTotal: calculcateSubtotal(),
-            paidAmount: calculcateSubtotal(),
-            paymentBy: selectedPayment.value,
-            note: descriptionController.text,
-            image: image.value,
-            paymentTypeId: selectedPaymentType ?? 0,
-          );
-          if (result?["statusCode"] == 200) {
-            ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
-              content: Text("Sale Returned Successfully"),
-              backgroundColor: Colors.green,
-              duration: const Duration(seconds: 3),
-            ));
-            Get.back();
-          } else {
-            ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
-              content: Text(result?["message"] ?? "Error Occured"),
-              backgroundColor: Colors.red,
-              duration: const Duration(seconds: 3),
-            ));
-          }
-        },
-        loadingWidget: Center(
-          child: AcnooLoadingWidget(),
-        ),
-      );
-  //-------API Requests--------//
+  //-----------Image Picker Functions----------//
+  //-------------------------Return Submit-------------------------//
 
   @override
-  void onInit() {
-    getInvData().then((value) => setInvoiceData()).then((value) => update());
+  void onInit() async {
+    await _getInvoiceData()
+        .then((_) async => await _setInvoiceData())
+        .then((_) => update());
     super.onInit();
   }
 }

@@ -2,609 +2,647 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../data/products/products/transactionable_product_model.dart'
+    as tpm;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
-import '../../../../widgets/theme/add_serial_no.dart';
+import '../../sales/add_items/widgets/serial_no_popup.dart';
 import '../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/return_controller.dart';
 
 class ReturnView extends StatelessWidget {
-  const ReturnView({Key? key}) : super(key: key);
+  const ReturnView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ReturnController>(
-      builder: (controller) => GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(
-              (controller.saleInvoice != null &&
-                      controller.purchaseInvoice == null)
-                  ? 'Sales Return'
-                  : 'Purchase Return',
-            ),
-          ),
+      init: ReturnController(),
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _size = constraints.biggest;
 
-          //Action Buttons
-          bottomNavigationBar: Visibility(
-            // visible: !controller.isLoading.value,
-            child: Container(
-              color: AcnooAppColors.kWhite,
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () => Get.back(),
-                      style: AcnooButtonStyle.kTertiaryButton,
-                      child: Text('Cancel'),
-                    ),
-                  ),
-                  const Gap(20),
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () {
-                        if (controller.formKey.currentState!.validate()) {
-                          if (controller
-                              .makeReturnItems(controller.addedItems)) {
-                            showScaffoldToast(
-                              context: context,
-                              message: 'Please select return item quantity',
-                            );
-                            return;
-                          }
-
-                          controller.handleReturning();
-                        }
-                      },
-                      style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Save'),
-                    ),
-                  ),
-                ],
+          return GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  (controller.saleInvoice != null)
+                      ? 'Sales Return'
+                      : (controller.purchaseInvoice != null)
+                          ? 'Purchase Return'
+                          : 'Return',
+                ),
               ),
-            ),
-          ),
 
-          body: AcnooScaffoldContainer(
-            child: SingleChildScrollView(
-              child: Form(
-                key: controller.formKey,
-                child: Column(
+              //Action Buttons
+              bottomNavigationBar: Container(
+                color: AcnooAppColors.kWhite,
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                child: Row(
                   children: [
-                    Column(
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Get.back(closeOverlays: true),
+                        style: AcnooButtonStyle.kTertiaryButton,
+                        child: const Text('Cancel'),
+                      ),
+                    ),
+                    const RSizedBox(width: 20),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {},
+                        style: AcnooButtonStyle.kPrimaryTextButton,
+                        child: const Text('Save'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              body: AcnooScaffoldContainer(
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: controller.formkey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        //Invoice Header
-                        Row(
-                          children: [
-                            //Invoice Field
-                            Expanded(
-                              child: TextFormField(
-                                enabled: false,
-                                controller: controller.invoiceNoController,
-                                decoration: InputDecoration(
-                                  // contentPadding: REdgeInsets.fromLTRB(14, 12, 8, 12),
-                                  labelText: 'Invoice No',
-                                  hintText: 'Enter Invoice',
-                                ),
-                              ),
-                            ),
-
-                            const Gap(20),
-
-                            //DateField
-                            Expanded(
-                              child: TextFormField(
-                                controller: controller.dateController,
-                                readOnly: true,
-                                decoration: InputDecoration(
-                                  labelText: 'Date',
-                                  hintText: 'Enter Date',
-                                  // suffixIcon: Icon(
-                                  //   IconlyLight.calendar,
-                                  //   size: 18.sp,
-                                  // ),
-                                  // suffixIconConstraints:
-                                  //     BoxConstraints(minWidth: 16 * 1.5),
-                                ),
-                                onTap: () => showDatePicker(
-                                  context: context,
-                                  initialDate: DateTime.now(),
-                                  firstDate: DateTime(2000),
-                                  lastDate: DateTime(2030),
-                                ).then(
-                                  (selectedDate) => selectedDate != null
-                                      ? controller.dateController.text =
-                                          DateFormat('dd/MM/yyyy')
-                                              .format(selectedDate)
-                                      : null,
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                        const Gap(20),
-
-                        //Party Balance
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              'Party Balance:  ',
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                color: AcnooAppColors.k03,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            Text(
-                              '${AcnooUtils.businessCurrency}${controller.selectedParty.value?.balance?.abs().addCommaSeparator ?? 0}',
-                              style: AcnooTextStyle.kSubtitleText.copyWith(
-                                color: switch (controller.selectedParty.value
-                                    ?.balanceInfo?.openingBalanceType) {
-                                  "Advance" => AcnooAppColors.k10,
-                                  "Due" => AcnooAppColors.k05,
-                                  _ => AcnooAppColors.k05
-                                },
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        ),
-                        RSizedBox(height: 6),
-
-                        //Party List
-                        TextFormField(
-                          enabled: false,
-                          controller: controller.partyListController,
-                          decoration: InputDecoration(labelText: 'Parties*'),
-                        ),
-                        const Gap(24),
-
-                        //Added Items
+                        // Return Basic Info
                         Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Container(
-                                // padding: REdgeInsets.symmetric(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(
-                                    color: AcnooAppColors.kLine,
-                                  ),
-                                ),
-                                child: ExpansionWidget(
-                                  initiallyExpanded: true,
-                                  titleBuilder: (animationValue, easeInValue,
-                                          isExpanded, toggleFunction) =>
-
-                                      //Expansion Header
-                                      InkWell(
-                                    onTap: () => toggleFunction(animated: true),
-                                    child: Container(
-                                      padding: REdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 10),
-                                      margin: REdgeInsets.all(6),
-                                      decoration: ShapeDecoration(
-                                        color: Color(0xffEEF3FF),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(4),
-                                        ),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Icon(isExpanded
-                                              ? UniconsLine.angle_up
-                                              : UniconsLine.angle_down),
-                                          SizedBox(width: 16.w),
-                                          Text(
-                                            'Item Added',
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 15.sp,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                            // Invoice Header
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Invoice Number
+                                Expanded(
+                                  child: TextFormField(
+                                    controller:
+                                        controller.invoiceNumberController,
+                                    enabled: false,
+                                    decoration: const InputDecoration(
+                                      labelText: 'Invoice No',
+                                      hintText: 'Enter Invoice',
                                     ),
                                   ),
-                                  content: ObxValue(
-                                    (addedItems) => ListView.builder(
-                                        shrinkWrap: true,
-                                        primary: false,
-                                        addAutomaticKeepAlives: false,
-                                        itemCount: controller.addedItems.length,
-                                        itemBuilder: (context, index) {
-                                          final refItem =
-                                              controller.refItems[index];
-                                          final item = addedItems[index];
+                                ),
+                                const RSizedBox(width: 16),
 
-                                          return Padding(
-                                            padding: REdgeInsets.only(
-                                              top: index == 0 ? 12 : 0,
-                                              bottom: index + 1 ==
-                                                      controller.refItems.length
-                                                  ? 0
-                                                  : 4,
-                                            ),
-                                            child: AddedItemWidget(
-                                              serialNo: index + 1,
-                                              productName: refItem.productName,
-                                              salePrice: refItem.salePrice,
-                                              selectedQty:
-                                                  refItem.quantity.toInt(),
-                                              hasSerialNo: refItem
-                                                      .serialNo?.isNotEmpty ??
-                                                  true,
-                                              productUnit: refItem.unit?.name,
-                                              freeQty:
-                                                  refItem.freeQuantity.toInt(),
-                                              discount:
-                                                  refItem.discountInPercent ??
-                                                      0,
-                                              onSuffixTap: (value) {
-                                                FocusScope.of(context)
-                                                    .unfocus();
-                                                addedItems[index].quantity =
-                                                    value;
-                                                controller.update();
-                                              },
-                                              onPrefixTap: (value) {
-                                                FocusScope.of(context)
-                                                    .unfocus();
-                                                addedItems[index].quantity =
-                                                    value;
-                                                controller.update();
-                                              },
-                                              returnQTY: item.quantity.toInt(),
-                                              onReturnChange: (value) {
-                                                item.quantity = value;
-                                              },
-                                              onSerialTap: () async =>
-                                                  await showDialog(
-                                                context: context,
-                                                builder: (context) =>
-                                                    QtySerialPopup(
-                                                  fromSales: true,
-                                                  isEditMode: true,
-                                                  serialNumbers:
-                                                      refItem.serialNo ?? [],
-                                                  maxLimit:
-                                                      item.serialNo?.length ??
-                                                          0,
-                                                  saleSerialNumbers:
-                                                      item.serialNo,
-                                                  productName: item.productName,
-                                                ),
-                                              ).then((value) {
-                                                int _tempQty =
-                                                    item.serialNo?.length ?? 0;
-                                                item.quantity = _tempQty;
-
-                                                controller.update();
-                                              }),
-                                              showItemName: true,
-                                              showItemPrice: true,
-                                              showItemQty: true,
-                                              showFreeQty: false,
-                                              showItemDiscount: true,
-                                              showItemTax: true,
-                                              fromReturn: true,
-                                            ),
-                                          );
-                                        }),
-                                    controller.addedItems,
+                                // Return Date
+                                Expanded(
+                                  child: TextFormField(
+                                    controller: controller.dateController,
+                                    readOnly: true,
+                                    decoration: const InputDecoration(
+                                      labelText: 'Date',
+                                      hintText: 'Select Date',
+                                    ),
+                                    onTap: () => showDatePicker(
+                                      context: context,
+                                      initialDate: DateTime.now(),
+                                      firstDate: DateTime(2020),
+                                      lastDate: DateTime.now(),
+                                    ).then((value) {
+                                      if (value != null) {
+                                        controller.dateController.text =
+                                            DateFormat("dd/MM/yyyy").format(
+                                          value,
+                                        );
+                                      }
+                                    }),
                                   ),
-                                )),
-                            RSizedBox(height: 12),
-                            //Subtotal Amount
+                                ),
+                              ],
+                            ),
+                            const RSizedBox(height: 12),
 
+                            // Party Balance
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: Text.rich(
+                                TextSpan(
+                                  text: 'Party Balance: ',
+                                  children: [
+                                    TextSpan(
+                                      text:
+                                          "${AcnooUtils.businessCurrency}${controller.invoiceParty?.balance?.addCommaSeparator ?? '0'}",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w500,
+                                            color: (controller.invoiceParty
+                                                            ?.balance ??
+                                                        0) <=
+                                                    0
+                                                ? AcnooAppColors.k05
+                                                : AcnooAppColors.kPrimary,
+                                          ),
+                                    )
+                                  ],
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        color: AcnooAppColors.kParagraphColor,
+                                      ),
+                                ),
+                              ),
+                            ),
+
+                            // Party Name Field
+                            TextFormField(
+                              enabled: false,
+                              controller: controller.partyNameController,
+                              decoration: InputDecoration(
+                                labelText: 'Parties*',
+                                hintText: 'Enter Party Name',
+                              ),
+                            ),
+                            const RSizedBox(height: 20),
+
+                            // Invoice Items
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(
+                                  color: AcnooAppColors.kLine,
+                                ),
+                              ),
+                              child: ExpansionWidget(
+                                initiallyExpanded: true,
+                                titleBuilder: (animationValue, easeInValue,
+                                        isExpanded, toggleFunction) =>
+
+                                    //Expansion Header
+                                    InkWell(
+                                  onTap: () => toggleFunction(animated: true),
+                                  child: Container(
+                                    padding: REdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 10),
+                                    margin: REdgeInsets.all(6),
+                                    decoration: ShapeDecoration(
+                                      color: Color(0xffEEF3FF),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(isExpanded
+                                            ? UniconsLine.angle_up
+                                            : UniconsLine.angle_down),
+                                        SizedBox(width: 16.w),
+                                        Text(
+                                          'Item Added',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            fontSize: 15.sp,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                content: ObxValue(
+                                  (addedItems) => ListView.builder(
+                                    shrinkWrap: true,
+                                    addAutomaticKeepAlives: false,
+                                    primary: false,
+                                    itemCount: addedItems.length,
+                                    itemBuilder: (context, index) {
+                                      final _refItem =
+                                          controller.refItems[index];
+                                      final _item = addedItems[index];
+                                      return Padding(
+                                        padding: REdgeInsets.only(
+                                          top: index == 0 ? 12 : 0,
+                                          bottom: index + 1 ==
+                                                  controller.refItems.length
+                                              ? 0
+                                              : 4,
+                                        ),
+                                        child: AddedItemWidget(
+                                          key: ValueKey(_item.hashCode),
+                                          serialNo: index + 1,
+                                          productName: _refItem.productName,
+                                          salePrice: _refItem.salePrice,
+                                          selectedQty:
+                                              _refItem.quantity.toInt(),
+                                          hasSerialNo:
+                                              _refItem.serialNo?.isNotEmpty ??
+                                                  true,
+                                          productUnit: _refItem.unit?.name,
+                                          freeQty:
+                                              _refItem.freeQuantity.toInt(),
+                                          discount:
+                                              _refItem.discountInPercent ?? 0,
+                                          onSuffixTap: (value) {
+                                            FocusScope.of(context).unfocus();
+                                            addedItems[index].quantity = value;
+                                            controller.update();
+                                          },
+                                          onPrefixTap: (value) {
+                                            FocusScope.of(context).unfocus();
+                                            addedItems[index].quantity = value;
+                                            controller.update();
+                                          },
+                                          returnQTY: _item.quantity.toInt(),
+                                          onReturnChange: (value) {
+                                            _item.quantity = value;
+                                          },
+                                          onSerialTap: () async =>
+                                              await _getSerialPopup(
+                                            context,
+                                            controller,
+                                            item: _item,
+                                          ),
+                                          showItemName: true,
+                                          showItemPrice: true,
+                                          showItemQty: true,
+                                          showFreeQty: true,
+                                          showItemDiscount: true,
+                                          showItemTax: true,
+                                          fromReturn: true,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  controller.addedItems,
+                                ),
+                              ),
+                            ),
+                            const RSizedBox(height: 12),
+
+                            // Total Return Quantity & Return Subtotal
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text.rich(
-                                  TextSpan(
-                                    text: 'Total Qty: ',
-                                    children: [
-                                      TextSpan(
-                                        text:
-                                            '${controller.calculateTotalQty()}',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          color: AcnooAppColors.k02,
-                                          fontWeight: FontWeight.w600,
+                                // Return Quantity
+                                Flexible(
+                                  child: Text.rich(
+                                    TextSpan(
+                                      text: 'Total Qty: ',
+                                      children: [
+                                        TextSpan(
+                                          text: 50000.addCommaSeparator,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                color: AcnooAppColors.k02,
+                                                fontWeight: FontWeight.w500,
+                                              ),
                                         ),
-                                      ),
-                                    ],
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      color: AcnooAppColors.k03,
+                                      ],
                                     ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          color: AcnooAppColors.kParagraphColor,
+                                        ),
                                   ),
                                 ),
-                                Text.rich(
-                                  TextSpan(
-                                    text: 'Subtotal: ',
+
+                                // Return Subtotal
+                                Flexible(
+                                  child: Text.rich(
+                                    TextSpan(
+                                      text: 'Subtotal: ',
+                                      children: [
+                                        TextSpan(
+                                          text:
+                                              "${AcnooUtils.businessCurrency}${50000.addCommaSeparator}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                color: AcnooAppColors.k02,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          color: AcnooAppColors.kParagraphColor,
+                                        ),
+                                  ),
+                                )
+                              ],
+                            ),
+                            const RSizedBox(height: 20),
+
+                            // Calculation Overview
+                            Container(
+                              padding: REdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                border: Border.all(
+                                  color: AcnooAppColors.kLine,
+                                  strokeAlign: BorderSide.strokeAlignOutside,
+                                ),
+                              ),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      TextSpan(
-                                        text:
-                                            '${AcnooUtils.businessCurrency}${controller.calculcateSubtotal().addCommaSeparator}',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          color: AcnooAppColors.k02,
-                                          fontWeight: FontWeight.w600,
+                                      Flexible(
+                                        child: Text(
+                                          'Invoice Total',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        child: Text(
+                                          "${AcnooUtils.businessCurrency}${controller.invoiceTotalAmount.value.addCommaSeparator}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
                                         ),
                                       )
                                     ],
                                   ),
-                                  style: AcnooTextStyle.kSubtitleText
-                                      .copyWith(color: AcnooAppColors.k03),
-                                ),
-                              ],
+                                  const RSizedBox(height: 6),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          'Invoice Due',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        child: Text(
+                                          "${AcnooUtils.businessCurrency}${controller.invoiceDueAmount.value.addCommaSeparator}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                  const RSizedBox(height: 6),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          'Invoice Paid',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        child: Text(
+                                          "${AcnooUtils.businessCurrency}${controller.invoicePaidAmount.value.addCommaSeparator}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
-                            RSizedBox(height: 16),
                           ],
-                        ),
-                        const Gap(20),
+                        ).marginAll(20.h),
+                        const RSizedBox(height: 24),
 
+                        // Return payment type
                         Container(
-                          padding: REdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            border: Border.all(
-                              color: AcnooAppColors.kLine,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      'Invoice Total',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Text(
-                                      controller
-                                          .invoiceTotalAmount.addCommaSeparator,
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                              const Gap(8),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      'Invoice Due',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Text(
-                                      controller
-                                          .invoiceDueAmount.addCommaSeparator,
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                              const Gap(8),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      'Invoice Paid',
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Text(
-                                      controller
-                                          .invoicePaidAmount.addCommaSeparator,
-                                      style:
-                                          AcnooTextStyle.kSubtitleText.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
-                    ).paddingAll(20),
-
-                    //Payment Option
-                    Container(
-                      padding: REdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(
-                        border: Border.symmetric(
-                          horizontal: BorderSide(color: AcnooAppColors.kLine),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                'Payment By',
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 14.spMax,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const Gap(20),
-                              Icon(
-                                IconlyBold.wallet,
-                                size: 20.sp,
-                                color: AcnooAppColors.kPrimary,
-                              ),
-                            ],
-                          ),
-
-                          //Payment Dropdown
-                          DropdownButton2(
-                            underline: SizedBox(),
-                            customButton: Container(
-                              margin: REdgeInsets.symmetric(vertical: 14),
-                              padding: REdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 6),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: AcnooAppColors.kLine,
-                                ),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    controller
-                                        .paymentTypeRepo.paymentTypes
-                                        .firstWhereOrNull((element) =>
-                                    element.id ==
-                                        controller
-                                            .selectedPaymentType)
-                                        ?.name ??
-                                        '',
-                                  ),
-                                  RSizedBox(width: 6),
-                                  Icon(
-                                    UniconsLine.angle_down,
-                                    size: 16.sp,
-                                    color: AcnooAppColors.k03,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            dropdownStyleData: DropdownStyleData(
-                              width: 135,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                            ),
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 13.spMax,
-                                color: AcnooAppColors.kParagraphColor),
-                            value: controller.selectedPaymentType,
-                            items: List.generate(
-                              controller
-                                  .paymentTypeRepo.paymentTypes.length,
-                                  (index) => DropdownMenuItem(
-                                child: Text(controller.paymentTypeRepo
-                                    .paymentTypes[index].name),
-                                value: controller.paymentTypeRepo
-                                    .paymentTypes[index].id,
-                              ),
-                            ),
-                            onChanged: (value) {
-                              controller.selectedPaymentType = value;
-                              controller.paymentTypeRepo.paymentTypes.forEach((element) {
-                                if (element.id == value) {
-                                  controller.selectedPayment.value = element.name;
-                                }
-                              });
-                              controller.update();
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Gap(24),
-
-                    Row(
-                      children: [
-                        //Description
-                        Expanded(
-                          child: TextFormField(
-                            controller: controller.descriptionController,
-                            decoration: InputDecoration(
-                              labelText: 'Description',
-                              hintText: 'Add Note',
-                            ),
-                            maxLines: 2,
-                          ),
-                        ),
-                        const Gap(10),
-
-                        //Image Picker
-                        InkWell(
-                          onTap: () => showDialog(
-                            context: context,
-                            builder: (context) => AcnooImagePickerPopup(
-                              galleryImage: () => controller.pickImage(false),
-                              cameraImage: () => controller.pickImage(true),
-                            ),
-                          ),
-                          child: Container(
-                            padding: REdgeInsets.all(22),
-                            decoration: BoxDecoration(
-                              image: controller.image.value != null
-                                  ? DecorationImage(
-                                      fit: BoxFit.cover,
-                                      image: FileImage(
-                                        controller.image.value!,
-                                      ),
-                                    )
-                                  : null,
-                              borderRadius: BorderRadius.circular(5),
-                              border: Border.all(
+                          padding: REdgeInsets.symmetric(horizontal: 20),
+                          decoration: const BoxDecoration(
+                            border: Border.symmetric(
+                              horizontal: BorderSide(
                                 color: AcnooAppColors.kLine,
                               ),
                             ),
-                            child: Icon(
-                              IconlyBold.camera,
-                              size: 24.sp,
-                              color: controller.image.value == null
-                                  ? AcnooAppColors.k03
-                                  : AcnooAppColors.kWhite,
-                            ),
                           ),
-                        )
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text.rich(
+                                TextSpan(
+                                  text: 'Payment By ',
+                                  children: [
+                                    WidgetSpan(
+                                      child: Icon(
+                                        IconlyBold.wallet,
+                                        size: 20.sp,
+                                        color: AcnooAppColors.kPrimary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                style: Theme.of(context).textTheme.titleSmall,
+                              ),
+                              ObxValue(
+                                (selectedPayment) => DropdownButton2<String>(
+                                  underline: SizedBox.shrink(),
+                                  customButton: _buildPaymentByDropdownButton(
+                                    context,
+                                    selectedPayment.value,
+                                  ),
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: 135,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  value: selectedPayment.value,
+                                  items: [
+                                    ...[
+                                      "cash",
+                                      "wallet",
+                                      "due-cash",
+                                      "due-wallet"
+                                    ].map<DropdownMenuItem<String>>(
+                                      (e) => DropdownMenuItem(
+                                        child: Text(
+                                          e.split('-').join(' ').toTitleCase,
+                                        ),
+                                        value: e,
+                                      ),
+                                    )
+                                  ],
+                                  onChanged: (value) => selectedPayment(value),
+                                ),
+                                controller.selectedPayment,
+                              ).marginSymmetric(vertical: 10.h)
+                            ],
+                          ),
+                        ),
+                        const RSizedBox(height: 24),
+
+                        // Image & Note
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              flex: 10,
+                              child: TextFormField(
+                                controller: controller.descriptionController,
+                                maxLines: 2,
+                                decoration: InputDecoration(
+                                  labelText: 'Description',
+                                  hintText: 'Add Note',
+                                ),
+                              ),
+                            ),
+                            const RSizedBox(width: 10),
+                            Flexible(
+                              flex: 2,
+                              child: InkWell(
+                                onTap: () => showDialog(
+                                  context: context,
+                                  builder: (context) => AcnooImagePickerPopup(
+                                    galleryImage: () =>
+                                        controller.pickImage(false),
+                                    cameraImage: () =>
+                                        controller.pickImage(true),
+                                  ),
+                                ),
+                                child: Container(
+                                  padding: REdgeInsets.all(22),
+                                  decoration: BoxDecoration(
+                                    image: controller.image.value != null
+                                        ? DecorationImage(
+                                            fit: BoxFit.cover,
+                                            image: FileImage(
+                                              controller.image.value!,
+                                            ),
+                                          )
+                                        : null,
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: AcnooAppColors.kLine,
+                                    ),
+                                  ),
+                                  child: Icon(
+                                    IconlyBold.camera,
+                                    size: 24.sp,
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ),
+                              ),
+                            )
+                          ],
+                        ).marginSymmetric(horizontal: 20.h),
+                        const RSizedBox(height: 24),
                       ],
-                    ).paddingSymmetric(horizontal: 20)
-                  ],
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _getSerialPopup(
+    BuildContext context,
+    ReturnController controller, {
+    required tpm.TransactionableProduct item,
+  }) async {
+    var _slResult = await showDialog(
+      context: context,
+      builder: (popupContext) => SaleProductSerialNoPopup(
+        productName: item.productName,
+        availableSerials: item.serialNo ?? [],
+        selectedSerials: item.selectedSerialNo ?? [],
+        freeSerials: [
+          ...item.freeSerialNo!.where(
+            (p0) => !item.selectedfreeSerialNo!.contains(p0),
+          )
+        ],
+        isEditMode: true,
+        onSave: (updatedSL) {
+          controller.update();
+        },
+      ),
+    );
+
+    if (_slResult != null && _slResult is int) {
+      final _qty = _slResult.addCommaSeparator;
+      // if (isFree) {
+      //   controller.freeQuantityController.text = _qty;
+      // } else {
+      //   controller.quantityController.text = _qty;
+      // }
+    }
+  }
+
+  Widget _buildPaymentByDropdownButton(
+    BuildContext context,
+    String selectedValue,
+  ) {
+    return Container(
+      padding: REdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: AcnooAppColors.kLine,
         ),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Row(
+        children: [
+          Text(
+            selectedValue.split('-').join(' ').toTitleCase,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.normal,
+                ),
+          ),
+          const RSizedBox(width: 6),
+          Icon(
+            UniconsLine.angle_down,
+            size: 20.sp,
+            color: AcnooAppColors.k02,
+          ),
+        ],
       ),
     );
   }
