@@ -317,16 +317,17 @@ class BusinessSettingsRepository extends GetxService {
           ..insert(
             0,
             cur.Currencies(
-                id: 0,
-                name: 'No Currency',
-                isoCode: 'No currency',
-                symbol: '',
-                defaults: 0,
-                status: 0),
+              id: 0,
+              name: 'No Currency',
+              isoCode: 'No currency',
+              symbol: '',
+              defaults: 0,
+              status: 0,
+            ),
           );
       }
     } on dio.DioException catch (e) {
-      throw Exception(e.message);
+      print(e.message);
     }
     return null;
   }

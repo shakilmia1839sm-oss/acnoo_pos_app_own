@@ -1,5 +1,3 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,9 +8,11 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../widgets/constants.dart';
 import '../controllers/owner_login_controller.dart';
+import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class OwnerLoginView extends StatelessWidget {
-  const OwnerLoginView({Key? key}) : super(key: key);
+  const OwnerLoginView({super.key});
   @override
   Widget build(BuildContext context) {
     return GetX<OwnerLoginController>(
