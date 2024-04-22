@@ -80,6 +80,7 @@ class UserSettingsController extends GetxController {
   Future<void> _eraseSavedValues() async {
     await _box.deleteData(storageKeys.bearerToken);
     await _box.deleteData(storageKeys.profileUpdated);
+    await _box.deleteData(storageKeys.businessCurrency);
     _eraseRepo();
   }
 
