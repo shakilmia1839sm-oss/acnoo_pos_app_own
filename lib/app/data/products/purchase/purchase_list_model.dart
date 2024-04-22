@@ -283,6 +283,7 @@ class PurchaseData {
 
 class Party {
   int? id;
+  String? partyType;
   String? name;
   String? phone;
   String? email;
@@ -293,6 +294,7 @@ class Party {
 
   Party({
     this.id,
+    this.partyType,
     this.name,
     this.phone,
     this.email,
@@ -305,6 +307,7 @@ class Party {
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
         name: json["name"],
+        partyType: json["party_type"] ?? '1',
         phone: json["phone"],
         email: json["email"],
         address: json["address"],
@@ -318,6 +321,7 @@ class Party {
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
+        "party_type": partyType ?? "1",
         "phone": phone,
         "email": email,
         "address": address,
