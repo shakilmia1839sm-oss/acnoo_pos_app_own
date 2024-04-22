@@ -27,7 +27,8 @@ class StockTab extends StatelessWidget {
                   keyboardType: TextInputType.number,
                   enabled: controller.selectedProductType.value ==
                       productModel.ProductType.Standard,
-                  readOnly: controller.serialNumbers.isNotEmpty ||
+                  readOnly: (controller.serialNumbers.isNotEmpty ||
+                          controller.freeSerialNumbers.isNotEmpty) ||
                       (controller.isEditMode && !controller.isInhouse),
                   decoration: InputDecoration(
                     labelText: controller.selectedProductType.value ==
@@ -64,7 +65,8 @@ class StockTab extends StatelessWidget {
                     if (controller.isEditMode && !controller.isInhouse) {
                       return _showInhouseError(context);
                     }
-                    if (controller.serialNumbers.isNotEmpty) {
+                    if (controller.serialNumbers.isNotEmpty ||
+                        controller.freeSerialNumbers.isNotEmpty) {
                       _getSerialPopup(context, controller: controller);
                     }
                   },
@@ -87,7 +89,8 @@ class StockTab extends StatelessWidget {
                     keyboardType: TextInputType.number,
                     enabled: controller.selectedProductType.value ==
                         productModel.ProductType.Standard,
-                    readOnly: controller.serialNumbers.isNotEmpty ||
+                    readOnly: (controller.serialNumbers.isNotEmpty ||
+                            controller.freeSerialNumbers.isNotEmpty) ||
                         (controller.isEditMode && !controller.isInhouse),
                     decoration: InputDecoration(
                       labelText: controller.selectedProductType.value ==
@@ -131,7 +134,8 @@ class StockTab extends StatelessWidget {
                       if (controller.isEditMode && !controller.isInhouse) {
                         return _showInhouseError(context);
                       }
-                      if (controller.serialNumbers.isNotEmpty) {
+                      if (controller.serialNumbers.isNotEmpty ||
+                          controller.freeSerialNumbers.isNotEmpty) {
                         _getSerialPopup(
                           context,
                           controller: controller,
@@ -448,9 +452,19 @@ class StockTab extends StatelessWidget {
     );
 
     if (_slResult != null && _slResult is int) {
+      final isProductQtyNotEmpty =
+          controller.productQtyController.text.isNotEmpty;
+      final isFreeQtyNotEmpty = controller.freeQtyController.text.isNotEmpty;
+
       if (isFree) {
+        if (controller.serialNumbers.isEmpty && isProductQtyNotEmpty) {
+          controller.productQtyController.clear();
+        }
         controller.freeQtyController.text = _slResult.addCommaSeparator;
       } else {
+        if (controller.freeSerialNumbers.isEmpty && isFreeQtyNotEmpty) {
+          controller.freeQtyController.clear();
+        }
         controller.productQtyController.text = _slResult.addCommaSeparator;
       }
     }

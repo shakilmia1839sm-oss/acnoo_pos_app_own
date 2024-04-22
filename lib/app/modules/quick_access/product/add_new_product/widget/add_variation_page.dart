@@ -671,7 +671,8 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                               readOnly: (widget.isEditProduct
                                       ? !_isInHouse
                                       : false) ||
-                                  mainQtySerial.isNotEmpty,
+                                  (mainQtySerial.isNotEmpty ||
+                                      freeQtySerial.isNotEmpty),
                               keyboardType: TextInputType.number,
                               decoration: InputDecoration(
                                 labelText: 'Qty',
@@ -699,7 +700,8 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                 if (_isEditMode && !_isInHouse) {
                                   return _showInhouseError(context);
                                 }
-                                if (mainQtySerial.isNotEmpty) {
+                                if (mainQtySerial.isNotEmpty ||
+                                    freeQtySerial.isNotEmpty) {
                                   _getSerialNoPopup(context);
                                 }
                               },
@@ -728,7 +730,8 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     readOnly: (widget.isEditProduct
                                             ? !_isInHouse
                                             : false) ||
-                                        mainQtySerial.isNotEmpty,
+                                        (mainQtySerial.isNotEmpty ||
+                                            freeQtySerial.isNotEmpty),
                                     keyboardType: TextInputType.number,
                                     decoration: InputDecoration(
                                       labelText: 'Free Qty',
@@ -768,7 +771,8 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                       if (_isEditMode && !_isInHouse) {
                                         return _showInhouseError(context);
                                       }
-                                      if (mainQtySerial.isNotEmpty) {
+                                      if (mainQtySerial.isNotEmpty ||
+                                          freeQtySerial.isNotEmpty) {
                                         _getSerialNoPopup(
                                           context,
                                           isFree: true,
@@ -1259,9 +1263,17 @@ class __AddVariationPageState extends State<__AddVariationPage> {
     );
 
     if (_slResult != null && _slResult is int) {
+      final _isProductQtyNotEmpty = _qtyController.text.isNotEmpty;
+      final _isProductFreeQtyNotEmpty = _freeQtyController.text.isNotEmpty;
       if (isFree) {
+        if (mainQtySerial.isEmpty && _isProductQtyNotEmpty) {
+          _qtyController.clear();
+        }
         _freeQtyController.text = _slResult.addCommaSeparator;
       } else {
+        if (freeQtySerial.isEmpty && _isProductFreeQtyNotEmpty) {
+          _freeQtyController.clear();
+        }
         _qtyController.text = _slResult.addCommaSeparator;
       }
     }
