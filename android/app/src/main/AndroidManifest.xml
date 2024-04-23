@@ -6,7 +6,9 @@
         android:label="Acnoo POS"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-		android:roundIcon="@mipmap/ic_launcher_rounded">
+		    android:roundIcon="@mipmap/ic_launcher_rounded"
+        android:allowBackup="false"
+        android:fullBackupOnly="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"
