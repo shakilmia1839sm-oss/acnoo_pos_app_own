@@ -25,7 +25,7 @@ class ReturnView extends StatelessWidget {
       init: ReturnController(),
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _size = constraints.biggest;
+          // final _size = constraints.biggest;
 
           return GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -56,7 +56,9 @@ class ReturnView extends StatelessWidget {
                     const RSizedBox(width: 20),
                     Expanded(
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          controller.handleReturnSale();
+                        },
                         style: AcnooButtonStyle.kPrimaryTextButton,
                         child: const Text('Save'),
                       ),
@@ -219,32 +221,31 @@ class ReturnView extends StatelessWidget {
                                     primary: false,
                                     itemCount: addedItems.length,
                                     itemBuilder: (context, index) {
-                                      final _refItem =
-                                          controller.refItems[index];
                                       final _item = addedItems[index];
                                       return Padding(
                                         padding: REdgeInsets.only(
                                           top: index == 0 ? 12 : 0,
                                           bottom: index + 1 ==
-                                                  controller.refItems.length
+                                                  controller.addedItems.length
                                               ? 0
                                               : 4,
                                         ),
                                         child: AddedItemWidget(
                                           key: ValueKey(_item.hashCode),
                                           serialNo: index + 1,
-                                          productName: _refItem.productName,
-                                          salePrice: _refItem.salePrice,
+                                          productName: _item.productName,
+                                          salePrice: _item.salePrice,
                                           selectedQty:
-                                              _refItem.quantity.toInt(),
+                                              _item.productQuantity ?? 0,
                                           hasSerialNo:
-                                              _refItem.serialNo?.isNotEmpty ??
+                                              _item.serialNo?.isNotEmpty ??
                                                   true,
-                                          productUnit: _refItem.unit?.name,
-                                          freeQty:
-                                              _refItem.freeQuantity.toInt(),
+                                          productUnit: _item.unit?.name,
+                                          freeQty: _item.freeQuantity.toInt(),
                                           discount:
-                                              _refItem.discountInPercent ?? 0,
+                                              _item.discountInPercent ?? 0,
+                                          discountInPercent:
+                                              _item.discountInPercent ?? 0,
                                           onSuffixTap: (value) {
                                             FocusScope.of(context).unfocus();
                                             addedItems[index].quantity = value;
@@ -256,19 +257,19 @@ class ReturnView extends StatelessWidget {
                                             controller.update();
                                           },
                                           returnQTY: _item.quantity.toInt(),
-                                          onReturnChange: (value) {
-                                            _item.quantity = value;
+                                          onReturnChange: (qty) {
+                                            _item.quantity = qty;
                                           },
                                           onSerialTap: () async =>
                                               await _getSerialPopup(
                                             context,
                                             controller,
-                                            item: _item,
+                                            returnItem: _item,
                                           ),
                                           showItemName: true,
                                           showItemPrice: true,
                                           showItemQty: true,
-                                          showFreeQty: true,
+                                          showFreeQty: false,
                                           showItemDiscount: true,
                                           showItemTax: true,
                                           fromReturn: true,
@@ -293,7 +294,9 @@ class ReturnView extends StatelessWidget {
                                       text: 'Total Qty: ',
                                       children: [
                                         TextSpan(
-                                          text: 50000.addCommaSeparator,
+                                          text: controller
+                                              .calculateQuantity()
+                                              .addCommaSeparator,
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleMedium
@@ -321,7 +324,7 @@ class ReturnView extends StatelessWidget {
                                       children: [
                                         TextSpan(
                                           text:
-                                              "${AcnooUtils.businessCurrency}${50000.addCommaSeparator}",
+                                              "${AcnooUtils.businessCurrency}${controller.calculateReturnTotal().addCommaSeparator}",
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleMedium
@@ -495,8 +498,10 @@ class ReturnView extends StatelessWidget {
                                     ...[
                                       "cash",
                                       "wallet",
+                                      /* For Next Version 
                                       "due-cash",
                                       "due-wallet"
+                                      */
                                     ].map<DropdownMenuItem<String>>(
                                       (e) => DropdownMenuItem(
                                         child: Text(
@@ -586,34 +591,25 @@ class ReturnView extends StatelessWidget {
   Future<void> _getSerialPopup(
     BuildContext context,
     ReturnController controller, {
-    required tpm.TransactionableProduct item,
+    required tpm.TransactionableProduct returnItem,
   }) async {
-    var _slResult = await showDialog(
+    final _slResult = await showDialog(
       context: context,
       builder: (popupContext) => SaleProductSerialNoPopup(
-        productName: item.productName,
-        availableSerials: item.serialNo ?? [],
-        selectedSerials: item.selectedSerialNo ?? [],
-        freeSerials: [
-          ...item.freeSerialNo!.where(
-            (p0) => !item.selectedfreeSerialNo!.contains(p0),
-          )
-        ],
+        productName: returnItem.productName,
+        availableSerials: returnItem.serialNo ?? [],
+        selectedSerials: returnItem.selectedSerialNo ?? [],
+        freeSerials: returnItem.freeSerialNo,
         isEditMode: true,
-        onSave: (updatedSL) {
-          controller.update();
-        },
+        onSave: (updatedSL) => returnItem.selectedSerialNo = updatedSL,
       ),
     );
 
     if (_slResult != null && _slResult is int) {
-      final _qty = _slResult.addCommaSeparator;
-      // if (isFree) {
-      //   controller.freeQuantityController.text = _qty;
-      // } else {
-      //   controller.quantityController.text = _qty;
-      // }
+      returnItem.quantity = _slResult;
     }
+
+    controller.update();
   }
 
   Widget _buildPaymentByDropdownButton(

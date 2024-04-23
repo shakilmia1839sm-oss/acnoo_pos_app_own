@@ -11,7 +11,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../../services/api_services/api_const.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../sale_loss_profit_model.dart';
-import '../../../products/products/transactionable_product_model.dart';
+import '../../../products/products/transactionable_product_model.dart' as tlm;
 import '../installment_days/days_model.dart' as daysModel;
 import 'sales_list_model.dart';
 
@@ -20,7 +20,7 @@ class _SalesRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  List<TransactionableProduct> items = <TransactionableProduct>[];
+  List<tlm.TransactionableProduct> items = <tlm.TransactionableProduct>[];
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
@@ -280,8 +280,8 @@ class _SalesRepository {
       } else {
         if (item.quantity <= (item.productQuantity ?? 0)) {
           _saleFreeQuantity = 0;
-      } else {
-        _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+        } else {
+          _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
         }
       }
 
@@ -469,8 +469,8 @@ class _SalesRepository {
       } else {
         if (item.quantity <= (item.productQuantity ?? 0)) {
           _saleFreeQuantity = 0;
-      } else {
-        _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+        } else {
+          _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
         }
       }
 
@@ -575,81 +575,129 @@ class _SalesRepository {
 
   //------Return Sale-------//
   Future<Map<String, dynamic>?> returnSale({
-    required int saleID,
-    required int partyID,
-    required int paymentTypeId,
-    required int userID,
-    int? warehouseID,
+    required int saleId,
+    int? partyId,
+    required int userId,
     required String returnDate,
-    required List<TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> refItems,
     required num totalAmount,
+    num discount = 0,
     required num grandTotal,
     required num paidAmount,
     required String paymentBy,
-    // int? paymentTypeID,
+    required String paymentTypeId,
     String? note,
     File? image,
   }) async {
-    String _token = await _getJWT();
     String? _imageBase64 = image != null ? await imageToBase64(image) : null;
-    print(_token);
-    //Item Conversion
-    List<Map<String, dynamic>> _newItems = List.generate(items.length, (index) {
-      final item = items[index];
+    List<tlm.TransactionableProduct> _rItems = List.unmodifiable(items);
+    List<tlm.TransactionableProduct> _nRefItems = [...refItems];
 
-      num? _totalPrice = item.salePrice * item.quantity;
+    //Item Conversion
+    List<Map<String, dynamic>> _returnItems = _rItems.map((item) {
+      final _refItem = _nRefItems.firstWhere(
+        (_) => _.productId == item.productId,
+      );
+
+      List<Map<String, dynamic>> _newVariation = [];
+      bool _isStandard =
+          item.productType == tlm.TransactionableProductType.STANDARD;
+
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        _newVariation = item.variation!.map((v) {
+          return {
+            'color_id': v.color?.id,
+            'size_id': v.size?.id,
+            'weight_id': v.weight?.id,
+            'capacity_id': v.capacity?.id,
+            'type_id': v.type?.id,
+          };
+        }).toList();
+      }
+
+      num _totalPrice = item.salePrice * item.quantity;
+      List<String> _mainSerial = [];
+      List<String> _saleFreeSerial = [];
+      num _saleFreeQuantity = 0;
+
+      item.selectedSerialNo?.forEach((element) {
+        (item.freeSerialNo?.contains(element) ?? false)
+            ? _saleFreeSerial.add(element)
+            : _mainSerial.add(element);
+      });
+
+      if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
+        _saleFreeQuantity = _saleFreeSerial.length;
+        if (_saleFreeQuantity > 0) {
+          item.quantity = item.quantity - _saleFreeQuantity;
+        }
+      } else {
+        if (item.quantity <= (_refItem.productQuantity ?? 0)) {
+          _saleFreeQuantity = 0;
+        } else {
+          _saleFreeQuantity = item.quantity - (_refItem.productQuantity ?? 0);
+          item.quantity = item.quantity - _saleFreeQuantity;
+        }
+      }
+      final _fullReturn =
+          item.productQuantity == (item.quantity + _saleFreeQuantity);
       return {
         "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
+        "stock_code": item.stockCode,
         "quantity": item.quantity,
-        "free_quantity": item.freeQuantity,
+        "sale_free_quantity": _saleFreeQuantity,
+        "free_quantity": _fullReturn ? item.freeQuantity : 0,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
-        "total_price": "$_totalPrice",
-        "serial_no": item.serialNo ?? [],
-        "variation": item.variation ?? [],
+        "total_price": _totalPrice,
+        "serial_no": _mainSerial,
+        "sale_free_serial_no": _saleFreeSerial,
+        "free_serial_no": _fullReturn ? item.freeSerialNo : [],
+        "variation": _isStandard ? [] : _newVariation,
       };
-    });
+    }).toList();
 
-    //Return Data
-    final Map<String, dynamic> newReturn = {
-      "sale_id": "$saleID",
-      "party_id": "$partyID",
-      "user_id": "$userID",
-      "warehouse_id": 1,
+    final _newReturn = {
+      "sale_id": saleId,
+      "party_id": partyId,
+      "user_id": userId,
       "return_date": returnDate,
-      "items": _newItems,
-      "total_amount": "$totalAmount",
-      "discount": "0",
-      "grand_total": "$grandTotal",
-      "paid_amount": "$paidAmount",
-      "payment_by": paymentBy, //cash,walet,due-cash,due-wallet
-      "payment_type_id": paymentTypeId, //loan=5
+      "items": _returnItems,
+      "total_amount": totalAmount,
+      "discount": discount,
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "payment_by": paymentBy,
+      "payment_type_id": paymentTypeId,
       "note": note,
       "image": _imageBase64,
     };
 
-    log(jsonEncode(newReturn));
-    try {
-      dio.Response response = await dioClient.post(
-        _apiConf.baseUrl + _apiConf.saleReturn,
-        options: dio.Options(
-          headers: {
-            "Authorization": "Bearer $_token",
-            "Accept": "application/json",
-          },
-        ),
-        data: jsonEncode(newReturn),
-      );
-
-      print(response.data);
-      return {
-        "statusCode": response.statusCode,
-        "message": response.data,
-      };
-    } on dio.DioException catch (e) {
-      print(e);
-      throw e;
-    }
+    log(jsonEncode(_newReturn));
+    // try {
+    //   dio.Response response = await dioClient.post(
+    //     _apiConf.baseUrl + _apiConf.saleReturn,
+    //     options: dio.Options(
+    //       headers: {
+    //         "Authorization": "Bearer ${_getJWT()}",
+    //         "Accept": "application/json",
+    //       },
+    //     ),
+    //     data: _newReturn,
+    //   );
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "message": response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   print(e.response?.data);
+    //   return {
+    //     "statusCode": -1,
+    //     "message": e.response?.data,
+    //   };
+    // }
   }
   //------Return Sale-------//
 

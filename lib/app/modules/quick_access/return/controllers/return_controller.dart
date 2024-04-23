@@ -1,9 +1,12 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../data/business/parties/parties_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/products/products/products_repo.dart';
@@ -20,12 +23,14 @@ import '../../../../data/products/sizes/sizes_model.dart' as pSm;
 import '../../../../data/products/weight/weights_mode.dart' as pWm;
 import '../../../../data/products/capacity/capacities_model.dart' as pCpm;
 import '../../../../data/products/types/types_model.dart' as pTm;
+import '../../../../widgets/common_widgets.dart';
 
 class ReturnController extends GetxController {
   //--------API Repos---------//
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
   final salesRepo = SalesRepoSingleton.instance;
+  final partiesRepo = PartiesRepoSingleton.instance;
   final warehouseRepo = WarehouseRepository.getInstance();
   //--------API Repos---------//
 
@@ -40,8 +45,7 @@ class ReturnController extends GetxController {
 
   //-------------------------Invoice Data Retrival-------------------------//
   RxList<TransactionableProduct> addedItems = <TransactionableProduct>[].obs;
-  List<TransactionableProduct> refItems = <TransactionableProduct>[];
-  List<TransactionableProduct> returnItems = <TransactionableProduct>[];
+  List<TransactionableProduct> _refItems = <TransactionableProduct>[];
 
   slm.SaleData? saleInvoice;
   plm.PurchaseData? purchaseInvoice;
@@ -103,7 +107,6 @@ class ReturnController extends GetxController {
   }) async {
     if (saleData == null && purchaseData == null) return;
     addedItems.clear();
-    refItems.clear();
 
     final _returnData = saleData ?? purchaseData;
     if (_returnData != null && _returnData is slm.SaleData) {
@@ -188,15 +191,16 @@ class ReturnController extends GetxController {
           _pFQty = (_saleItem.freeQuantity ?? 0) +
               (_saleItem.productStock?.freeQuantity ?? 0);
         }
-        _prevSerial.addAll([
+
+        _prevSerial = [
           ...(_saleItem.productStock?.serialNo ?? []),
           ...(_saleItem.serialNo ?? [])
-        ]);
-        _prevFreeSerial.addAll([
+        ];
+        _prevFreeSerial = [
           ...(_saleItem.productStock?.freeSerialNo ?? []),
           ...(_saleItem.freeSerialNo ?? []),
           ...(_saleItem.saleFreeSerialNo ?? []),
-        ]);
+        ];
 
         _selectedFreeSerial = _saleItem.freeSerialNo;
         _pQty =
@@ -206,10 +210,28 @@ class ReturnController extends GetxController {
         if (_saleItem.warehouseId != null) {
           await warehouseRepo.getWarehouseList().then(
                 (_) => _warehouseName = warehouseRepo.warehouseList
-                    .firstWhereOrNull(
-                        (element) => element.id == _saleItem.warehouseId)
+                    .firstWhereOrNull((_w) => _w.id == _saleItem.warehouseId)
                     ?.name,
               );
+        }
+
+        final _isPercentDiscount = _saleItem.discountType == "Percentage";
+
+        num _cashDiscount = 0;
+        num _percentDiscount = 0;
+        if (_isPercentDiscount) {
+          _percentDiscount = _saleItem.discount ?? 0;
+          _cashDiscount = _calculateDiscount(
+            basePrice: _saleItem.productStock?.salePrice ?? 0,
+            value: _percentDiscount,
+            isPercent: true,
+          );
+        } else {
+          _cashDiscount = _saleItem.discount ?? 0;
+          _percentDiscount = _calculateDiscount(
+            basePrice: _saleItem.productStock?.salePrice ?? 0,
+            value: _percentDiscount,
+          );
         }
 
         final _retrivedItem = TransactionableProduct(
@@ -240,10 +262,9 @@ class ReturnController extends GetxController {
           selectedfreeSerialNo: _selectedFreeSerial,
           productQuantity: _pQty,
           productFreeQuantity: _pFQty,
-          discount: _saleItem.discount,
-          discountInPercent: _saleItem.productStock?.discountPercent,
-          isPercentDiscount:
-              _saleItem.discountType?.trim().toLowerCase() != 'fixed',
+          discount: _cashDiscount,
+          discountInPercent: _percentDiscount,
+          isPercentDiscount: _isPercentDiscount,
           unit: pm.Brand(
             id: _saleItem.productStock?.product?.unit?.id,
             name: _saleItem.productStock?.product?.unit?.name,
@@ -253,18 +274,45 @@ class ReturnController extends GetxController {
           variation: _variationList,
         );
 
+        _refItems.add(_retrivedItem);
         addedItems.add(
           _retrivedItem.copyWith(
             quantity: 0,
-            serialNo: [],
-            freeQuantity: 0,
-            freeSerialNo: [],
+            serialNo: _saleItem.serialNo,
+            selectedSerialNo: [],
+            freeQuantity: _saleItem.freeQuantity,
+            freeSerialNo: _saleItem.saleFreeSerialNo,
+            selectedfreeSerialNo: [],
+            productQuantity: ((_saleItem.saleFreeQuantity ?? 0) +
+                    (_retrivedItem.productQuantity ?? 0))
+                .toInt(),
+            productFreeQuantity: _saleItem.saleFreeQuantity,
           ),
         );
-
-        refItems.add(_retrivedItem);
       }
     }
+  }
+
+  num _calculateDiscount({
+    required num basePrice,
+    required num value,
+    bool isPercent = false,
+  }) {
+    if (isPercent) {
+      // If the discount is in percentage
+      if (value >= 0 && value <= 100) {
+        num _discountInCash = (value * basePrice) / 100;
+        return _discountInCash;
+      }
+    } else {
+      // If the discount is a fixed value
+      if (value > 0) {
+        num _discountInPercent = (value / basePrice) * 100;
+        return _discountInPercent;
+      }
+    }
+
+    return 0;
   }
   //-------------------------Invoice Data Retrival-------------------------//
 
@@ -292,6 +340,72 @@ class ReturnController extends GetxController {
     }
   }
   //-----------Image Picker Functions----------//
+
+  int calculateQuantity() {
+    final _qty = addedItems.fold<num>(0, (p, eV) => p + eV.quantity);
+    return _qty.toInt();
+  }
+
+  num calculateReturnTotal() {
+    final _totalReturnAmount = addedItems.fold<num>(
+      0,
+      (p, eV) => p + (eV.quantity * eV.salePrice),
+    );
+
+    return _totalReturnAmount;
+  }
+
+  Future<void> handleReturnSale() async {
+    if (saleInvoice == null || userInfoRepo.userInfo == null) return;
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await salesRepo.returnSale(
+        saleId: saleInvoice!.id!,
+        partyId: saleInvoice!.partyId,
+        userId: userInfoRepo.userInfo!.id!,
+        returnDate: dateController.text.addTimeWithDate(
+          DateFormat("hh:mm:ss").format(DateTime.now()),
+        ),
+        items: addedItems,
+        refItems: _refItems,
+        totalAmount: calculateReturnTotal(),
+        grandTotal: calculateReturnTotal(),
+        paidAmount: calculateReturnTotal(),
+        paymentBy: selectedPayment.value,
+        paymentTypeId: _invoicePaymentType!.toString(),
+        image: image.value,
+        note: descriptionController.text,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      salesRepo.items.clear();
+      salesRepo.updateSalesList();
+      productRepo.updateProductList();
+      partiesRepo.updatePartiesList();
+
+      final _saleInvoiceJson = _result['message']?['data']?['sale'];
+      // SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
+      // Get.offNamed(
+      //   '/invoice-print-setting',
+      //   arguments: {'invoiceData': saleInvoiceModel},
+      // );
+    } else {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?.toString() ?? 'Unknown error',
+      );
+    }
+  }
   //-------------------------Return Submit-------------------------//
 
   @override
