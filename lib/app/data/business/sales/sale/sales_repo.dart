@@ -205,7 +205,7 @@ class _SalesRepository {
     required int userID,
     int? warehouseID,
     required String saleDate,
-    required List<TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> items,
     required num subtotalAmount,
     num? discountAmount,
     num? discountInPercent,
@@ -241,7 +241,7 @@ class _SalesRepository {
     List<Map<String, dynamic>> _newItems = items.map((item) {
       List<Map<String, dynamic>> _newVariation = [];
       bool _isStandard =
-          item.productType == TransactionableProductType.STANDARD;
+          item.productType == tlm.TransactionableProductType.STANDARD;
 
       if (item.variation != null && item.variation!.isNotEmpty) {
         _newVariation = item.variation!.map((v) {
@@ -267,17 +267,22 @@ class _SalesRepository {
       num _saleFreeQuantity = 0;
 
       item.selectedSerialNo?.forEach((element) {
-        if (item.freeSerialNo?.contains(element) ?? false) {
-          _saleFreeSerial.add(element);
-        } else {
-          _mainSerial.add(element);
-        }
+        (item.freeSerialNo?.contains(element) ?? false)
+            ? _saleFreeSerial.add(element)
+            : _mainSerial.add(element);
       });
 
-      if (_saleFreeSerial.isNotEmpty) {
+      if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
         _saleFreeQuantity = _saleFreeSerial.length;
+        if (_saleFreeQuantity > 0) {
+          item.quantity = item.quantity - _saleFreeQuantity;
+        }
+      } else {
+        if (item.quantity <= (item.productQuantity ?? 0)) {
+          _saleFreeQuantity = 0;
       } else {
         _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+        }
       }
 
       return {
@@ -389,7 +394,7 @@ class _SalesRepository {
     required int userID,
     int? warehouseID,
     required String saleDate,
-    required List<TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> items,
     required num subtotalAmount,
     num? discountAmount,
     num? discountInPercent,
@@ -425,7 +430,7 @@ class _SalesRepository {
     List<Map<String, dynamic>> _newItems = items.map((item) {
       List<Map<String, dynamic>> _newVariation = [];
       bool _isStandard =
-          item.productType == TransactionableProductType.STANDARD;
+          item.productType == tlm.TransactionableProductType.STANDARD;
 
       if (item.variation != null && item.variation!.isNotEmpty) {
         _newVariation = item.variation!.map((v) {
@@ -451,17 +456,22 @@ class _SalesRepository {
       num _saleFreeQuantity = 0;
 
       item.selectedSerialNo?.forEach((element) {
-        if (item.freeSerialNo?.contains(element) ?? false) {
-          _saleFreeSerial.add(element);
-        } else {
-          _mainSerial.add(element);
-        }
+        (item.freeSerialNo?.contains(element) ?? false)
+            ? _saleFreeSerial.add(element)
+            : _mainSerial.add(element);
       });
 
-      if (_saleFreeSerial.isNotEmpty) {
+      if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
         _saleFreeQuantity = _saleFreeSerial.length;
+        if (_saleFreeQuantity > 0) {
+          item.quantity = item.quantity - _saleFreeQuantity;
+        }
+      } else {
+        if (item.quantity <= (item.productQuantity ?? 0)) {
+          _saleFreeQuantity = 0;
       } else {
         _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+        }
       }
 
       return {
