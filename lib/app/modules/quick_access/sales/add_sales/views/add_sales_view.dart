@@ -1247,8 +1247,10 @@ class AddSalesView extends StatelessWidget {
                                                           controller.update();
                                                         },
                                                         onTap: () => AcnooUtils
-                                                            .clearIfZero(controller
-                                                                .discountInCashController),
+                                                            .clearIfZero(
+                                                          controller
+                                                              .discountInCashController,
+                                                        ),
                                                         height: 35,
                                                         chipUnit: '\$',
                                                       ),
@@ -1288,7 +1290,7 @@ class AddSalesView extends StatelessWidget {
                                               decoration: AcnooInputDecoration
                                                   .kUnstyledTextField,
                                               child: Text(
-                                                "${AcnooUtils.businessCurrency}${num.tryParse(controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount).toStringAsFixed(2))?.addCommaSeparator ?? 0}",
+                                                "${AcnooUtils.businessCurrency}${num.tryParse(controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount).toString())?.addCommaSeparator ?? 0}",
                                                 textAlign: TextAlign.end,
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
@@ -1329,8 +1331,7 @@ class AddSalesView extends StatelessWidget {
                                                                 .text =
                                                             controller
                                                                 .paidAmount
-                                                                .toStringAsFixed(
-                                                                    2);
+                                                                .addCommaSeparator;
                                                       } else {
                                                         controller.paidAmount =
                                                             0;
@@ -1374,9 +1375,6 @@ class AddSalesView extends StatelessWidget {
                                               keyboardType:
                                                   TextInputType.number,
                                               inputFormatters: <TextInputFormatter>[
-                                                // FilteringTextInputFormatter
-                                                //     .allow(RegExp(
-                                                //         r'^\d*\.?\d{0,2}'))
                                                 AcnooInputNumberFormatter
                                                     .commaSeparator,
                                               ],
@@ -1388,32 +1386,32 @@ class AddSalesView extends StatelessWidget {
                                               ),
                                               onChanged: (value) {
                                                 final num _received =
-                                                    num.tryParse(value) ?? 0;
+                                                    num.tryParse(
+                                                          value.removeComma,
+                                                        ) ??
+                                                        0;
                                                 controller.paidAmount =
                                                     _received;
                                                 controller.handleUpdatingValues(
                                                   receivedAmount: value,
                                                 );
-                                                controller.isReceived(
-                                                  controller.calculateGrandTotalAmount(
-                                                          discount: controller
-                                                              .discountAmount,
-                                                          vat: controller
-                                                              .vatAmount) ==
-                                                      _received,
-                                                );
+
+                                                final _isReceived = controller
+                                                        .calculateGrandTotalAmount(
+                                                      discount: controller
+                                                          .discountAmount,
+                                                      vat: controller.vatAmount,
+                                                    ) ==
+                                                    _received;
+                                                controller
+                                                    .isReceived(_isReceived);
                                                 controller.update();
                                               },
-                                              onTap: () => AcnooUtils
-                                                  .clearIfZero(controller
-                                                      .receivedAmountController),
-                                              // validator: (value) {
-                                              //   if (value == null ||
-                                              //       value.isEmpty) {
-                                              //     return "Please enter amount";
-                                              //   }
-                                              //   return null;
-                                              // },
+                                              onTap: () =>
+                                                  AcnooUtils.clearIfZero(
+                                                controller
+                                                    .receivedAmountController,
+                                              ),
                                             ),
                                           )
                                         ],
@@ -1437,7 +1435,7 @@ class AddSalesView extends StatelessWidget {
                                           ),
                                           Expanded(
                                             child: Text(
-                                              '${AcnooUtils.businessCurrency}${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount)) : controller.dueAmount).toStringAsFixed(2)}',
+                                              '${AcnooUtils.businessCurrency}${(controller.dueAmount < 0 ? ((num.tryParse(controller.receivedAmountController.text.removeComma) ?? 0) - controller.calculateGrandTotalAmount(discount: controller.discountAmount, vat: controller.vatAmount)) : controller.dueAmount).addCommaSeparator}',
                                               textAlign: TextAlign.end,
                                               style: AcnooTextStyle
                                                   .kSubtitleText
