@@ -57,7 +57,34 @@ class ReturnView extends StatelessWidget {
                     Expanded(
                       child: TextButton(
                         onPressed: () {
-                          controller.handleReturnSale();
+                          final _hasSelectedQty = controller.addedItems
+                              .any((element) => element.quantity > 0);
+
+                          if (!_hasSelectedQty) {
+                            showScaffoldToast(
+                              context: Get.context!,
+                              message: 'Return quantity cannot be 0',
+                            );
+                            return;
+                          }
+
+                          if (controller.formkey.currentState!.validate()) {
+                            if (controller.isEditMode) {
+                              if (controller.saleInvoice != null &&
+                                  controller.purchaseInvoice == null) {
+                                // controller.handleReturnSaleEdit();
+                              } else {
+                                // controller.handleReturnPurchaseEdit();
+                              }
+                            } else {
+                              if (controller.saleInvoice != null &&
+                                  controller.purchaseInvoice == null) {
+                                controller.handleReturnSale();
+                              } else {
+                                // controller.handleReturnPurchase();
+                              }
+                            }
+                          }
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton,
                         child: const Text('Save'),
@@ -234,7 +261,13 @@ class ReturnView extends StatelessWidget {
                                           key: ValueKey(_item.hashCode),
                                           serialNo: index + 1,
                                           productName: _item.productName,
-                                          salePrice: _item.salePrice,
+                                          salePrice: switch (controller
+                                              .invoiceParty?.partyType) {
+                                            "2" => _item.dealerPrice,
+                                            "3" => _item.salePrice,
+                                            "4" => _item.wholesalePrice,
+                                            _ => _item.salePrice,
+                                          },
                                           selectedQty:
                                               _item.productQuantity ?? 0,
                                           hasSerialNo:

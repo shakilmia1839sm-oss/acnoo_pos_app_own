@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../data/business/parties/parties_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../../../data/business/sales/sale/sales_repo.dart';
@@ -283,9 +283,8 @@ class ReturnController extends GetxController {
             freeQuantity: _saleItem.freeQuantity,
             freeSerialNo: _saleItem.saleFreeSerialNo,
             selectedfreeSerialNo: [],
-            productQuantity: ((_saleItem.saleFreeQuantity ?? 0) +
-                    (_retrivedItem.productQuantity ?? 0))
-                .toInt(),
+            productQuantity:
+                ((_saleItem.quantity ?? 0) + (_saleItem.saleFreeQuantity ?? 0)),
             productFreeQuantity: _saleItem.saleFreeQuantity,
           ),
         );
@@ -314,6 +313,11 @@ class ReturnController extends GetxController {
 
     return 0;
   }
+
+  //---------------Check If Edit Mode---------------//
+  bool isEditMode = false;
+  //---------------Check If Edit Mode---------------//
+
   //-------------------------Invoice Data Retrival-------------------------//
 
   //-------------------------Return Calculation-------------------------//
@@ -349,7 +353,15 @@ class ReturnController extends GetxController {
   num calculateReturnTotal() {
     final _totalReturnAmount = addedItems.fold<num>(
       0,
-      (p, eV) => p + (eV.quantity * eV.salePrice),
+      (p, eV) =>
+          p +
+          (eV.quantity *
+              switch (invoiceParty?.partyType) {
+                "2" => eV.dealerPrice,
+                "3" => eV.salePrice,
+                "4" => eV.wholesalePrice,
+                _ => eV.salePrice,
+              }),
     );
 
     return _totalReturnAmount;
@@ -357,8 +369,9 @@ class ReturnController extends GetxController {
 
   Future<void> handleReturnSale() async {
     if (saleInvoice == null || userInfoRepo.userInfo == null) return;
+
     final _result = await Get.showOverlay(
-      asyncFunction: () async => await salesRepo.returnSale(
+      asyncFunction: () async => await salesRepo.addSaleReturn(
         saleId: saleInvoice!.id!,
         partyId: saleInvoice!.partyId,
         userId: userInfoRepo.userInfo!.id!,
@@ -402,7 +415,7 @@ class ReturnController extends GetxController {
     } else {
       return showScaffoldToast(
         context: Get.context!,
-        message: _result["message"]?.toString() ?? 'Unknown error',
+        message: _result["message"]?["message"]?.toString() ?? 'Unknown error',
       );
     }
   }

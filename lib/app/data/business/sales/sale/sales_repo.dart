@@ -574,7 +574,7 @@ class _SalesRepository {
   //------Edit Sale-------//
 
   //------Return Sale-------//
-  Future<Map<String, dynamic>?> returnSale({
+  Future<Map<String, dynamic>?> addSaleReturn({
     required int saleId,
     int? partyId,
     required int userId,
@@ -591,12 +591,10 @@ class _SalesRepository {
     File? image,
   }) async {
     String? _imageBase64 = image != null ? await imageToBase64(image) : null;
-    List<tlm.TransactionableProduct> _rItems = List.unmodifiable(items);
-    List<tlm.TransactionableProduct> _nRefItems = [...refItems];
 
     //Item Conversion
-    List<Map<String, dynamic>> _returnItems = _rItems.map((item) {
-      final _refItem = _nRefItems.firstWhere(
+    List<Map<String, dynamic>> _returnItems = items.map((item) {
+      final _refItem = refItems.firstWhere(
         (_) => _.productId == item.productId,
       );
 
@@ -620,6 +618,7 @@ class _SalesRepository {
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
+      num _itemQty = 0;
 
       item.selectedSerialNo?.forEach((element) {
         (item.freeSerialNo?.contains(element) ?? false)
@@ -630,14 +629,15 @@ class _SalesRepository {
       if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
         _saleFreeQuantity = _saleFreeSerial.length;
         if (_saleFreeQuantity > 0) {
-          item.quantity = item.quantity - _saleFreeQuantity;
+          _itemQty = item.quantity - _saleFreeQuantity;
         }
       } else {
         if (item.quantity <= (_refItem.productQuantity ?? 0)) {
           _saleFreeQuantity = 0;
+          _itemQty = item.quantity;
         } else {
           _saleFreeQuantity = item.quantity - (_refItem.productQuantity ?? 0);
-          item.quantity = item.quantity - _saleFreeQuantity;
+          _itemQty = item.quantity - _saleFreeQuantity;
         }
       }
       final _fullReturn =
@@ -646,7 +646,7 @@ class _SalesRepository {
         "product_id": item.productId,
         "warehouse_id": item.warehouseId,
         "stock_code": item.stockCode,
-        "quantity": item.quantity,
+        "quantity": _itemQty,
         "sale_free_quantity": _saleFreeQuantity,
         "free_quantity": _fullReturn ? item.freeQuantity : 0,
         "purchase_price": item.purchasePrice,
@@ -676,28 +676,28 @@ class _SalesRepository {
     };
 
     log(jsonEncode(_newReturn));
-    // try {
-    //   dio.Response response = await dioClient.post(
-    //     _apiConf.baseUrl + _apiConf.saleReturn,
-    //     options: dio.Options(
-    //       headers: {
-    //         "Authorization": "Bearer ${_getJWT()}",
-    //         "Accept": "application/json",
-    //       },
-    //     ),
-    //     data: _newReturn,
-    //   );
-    //   return {
-    //     "statusCode": response.statusCode,
-    //     "message": response.data,
-    //   };
-    // } on dio.DioException catch (e) {
-    //   print(e.response?.data);
-    //   return {
-    //     "statusCode": -1,
-    //     "message": e.response?.data,
-    //   };
-    // }
+    try {
+      dio.Response response = await dioClient.post(
+        _apiConf.baseUrl + _apiConf.saleReturn,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        data: _newReturn,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
+    }
   }
   //------Return Sale-------//
 
