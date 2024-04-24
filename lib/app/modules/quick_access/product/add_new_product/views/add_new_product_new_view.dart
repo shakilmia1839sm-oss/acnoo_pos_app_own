@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -15,7 +16,6 @@ import '../../../../../data/business/business_settings/business_settings_repo.da
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/helper_widgets/sticky_header_delegate.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
@@ -116,25 +116,21 @@ class AddNewProductNewView extends StatelessWidget {
               child: TextButton(
                 onPressed: () {
                   if (controller.formKey.currentState!.validate()) {
-                    if (controller.selectedProductType.value?.name ==
-                        'Variation') {
+                    final _isVariation =
+                        controller.selectedProductType.value?.name ==
+                            'Variation';
+                    if (_isVariation) {
                       if (controller.variationList.isEmpty) {
-                        showScaffoldToast(
+                        return showScaffoldToast(
                           context: context,
                           message: 'Variation List cannot be empty',
                         );
-
-                        return;
                       }
                     }
 
                     controller.isEditMode
-                        ? controller.handleEditing(
-                            loadingWidget: AcnooLoadingWidget(),
-                          )
-                        : controller.handleAddProduct(
-                            loadingWidget: AcnooLoadingWidget(),
-                          );
+                        ? controller.handleEditing()
+                        : controller.handleAddProduct();
                   }
                 },
                 style: AcnooButtonStyle.kPrimaryTextButton,

@@ -102,61 +102,62 @@ class PricingTab extends StatelessWidget {
           Visibility(
             visible: controller.drawerSettings["price"]!["product_discount"]!,
             child: TextFormField(
-              controller: controller.discountController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: 'Discount',
-                hintText: 'Enter Discount',
-                suffixIcon: ObxValue(
-                  (selected) => AcnooDropdownSuffix<String?>(
-                    value: selected.value,
-                    items: [
-                      DropdownMenuItem(
-                          child: Text('Percentage'), value: 'Percentage'),
-                      DropdownMenuItem(
-                        child: Text('Fixed'),
-                        value: 'Fixed',
-                      ),
-                    ],
-                    onChanged: (value) {
-                      selected.value = value;
-                      controller.update();
-                    },
-                  ).marginAll(8),
-                  controller.selectedDiscountType,
+                controller: controller.discountController,
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  labelText: 'Discount',
+                  hintText: 'Enter Discount',
+                  suffixIcon: ObxValue(
+                    (selected) => AcnooDropdownSuffix<String?>(
+                      value: selected.value,
+                      items: [
+                        DropdownMenuItem(
+                            child: Text('Percentage'), value: 'Percentage'),
+                        DropdownMenuItem(
+                          child: Text('Fixed'),
+                          value: 'Fixed',
+                        ),
+                      ],
+                      onChanged: (value) {
+                        selected.value = value;
+                        controller.discountController.clear();
+                        controller.update();
+                      },
+                    ).marginAll(8),
+                    controller.selectedDiscountType,
+                  ),
+                  suffixIconConstraints: BoxConstraints.loose(
+                    Size(136 + 8, 40 + 8),
+                  ),
                 ),
-                suffixIconConstraints: BoxConstraints.loose(
-                  Size(136 + 8, 40 + 8),
-                ),
-                counterText: '',
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) return null;
+                validator: (value) {
+                  if (value == null || value.isEmpty) return null;
+                  final _isFixed =
+                      controller.selectedDiscountType.value?.toLowerCase() ==
+                          'fixed';
 
-                final isFixed =
-                    controller.selectedDiscountType.value == "Fixed";
-                final salesPrice =
-                    num.tryParse(controller.salesPriceController.text) ?? 0;
-                final inputAmount = num.tryParse(value);
+                  final _discount = num.tryParse(value.removeComma) ?? 0;
 
-                if (inputAmount == null) {
-                  return "Invalid input. Please enter a valid number.";
-                }
+                  final _salePrice = num.tryParse(
+                        controller.salesPriceController.text.removeComma,
+                      ) ??
+                      0;
 
-                if (isFixed && inputAmount > salesPrice) {
-                  return "Invalid Discount Price";
-                } else if (!isFixed && (inputAmount < 0 || inputAmount > 100)) {
-                  return "Invalid Discount Percent";
-                }
+                  if (_isFixed && (_salePrice < _discount)) {
+                    return "Discount cannot be greater than sale price";
+                  } else if (!_isFixed && (_discount < 0 || _discount > 100)) {
+                    return "Invalid discount amount";
+                  }
 
-                return null;
-              },
-              inputFormatters: controller.selectedDiscountType.value == "Fixed"
-                  ? [AcnooInputNumberFormatter.commaSeparator]
-                  : [AcnooInputNumberFormatter.percentSeparator],
-              onTap: () =>
-                  AcnooUtils.clearIfZero(controller.discountController),
-            ).marginOnly(bottom: 20),
+                  return null;
+                },
+                inputFormatters:
+                    controller.selectedDiscountType.value == "Fixed"
+                        ? [AcnooInputNumberFormatter.commaSeparator]
+                        : [AcnooInputNumberFormatter.percentSeparator],
+                onTap: () {
+                  AcnooUtils.clearIfZero(controller.discountController);
+                }).marginOnly(bottom: 20),
           ),
 
           // Dealer Price

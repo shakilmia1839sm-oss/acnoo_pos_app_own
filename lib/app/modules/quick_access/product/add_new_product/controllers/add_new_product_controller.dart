@@ -13,6 +13,7 @@ import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_model.dart'
     as brandModel;
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../product_list/controllers/product_list_controller.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
@@ -287,38 +288,26 @@ class AddNewProductController extends GetxController {
   //-------------Form Fields Props-------------//
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  late final TextEditingController productNameController =
-      TextEditingController();
-
-  late final TextEditingController articleCodeController =
-      TextEditingController();
+  late final productNameController = TextEditingController();
+  late final articleCodeController = TextEditingController();
 
   // Product Stock Info
-  late final TextEditingController productQtyController =
-      TextEditingController();
-  late final TextEditingController freeQtyController = TextEditingController();
-  late final TextEditingController lowStockController = TextEditingController();
+  late final productQtyController = TextEditingController();
+  late final freeQtyController = TextEditingController();
+  late final lowStockController = TextEditingController();
 
-  late final TextEditingController manufactureController =
-      TextEditingController();
-  late final TextEditingController expireDateController =
-      TextEditingController();
-  late final TextEditingController manufacturingDateController =
-      TextEditingController();
-  late final TextEditingController descriptionController =
-      TextEditingController();
+  late final manufactureController = TextEditingController();
+  late final expireDateController = TextEditingController();
+  late final manufacturingDateController = TextEditingController();
+  late final descriptionController = TextEditingController();
   // Product Stock Info
 
   // Product Pricing Info
-  late final TextEditingController purchasePriceController =
-      TextEditingController();
-  late final TextEditingController salesPriceController =
-      TextEditingController();
-  late final TextEditingController discountController = TextEditingController();
-  late final TextEditingController dealerPriceController =
-      TextEditingController();
-  late final TextEditingController wholeSalePriceController =
-      TextEditingController();
+  late final purchasePriceController = TextEditingController();
+  late final salesPriceController = TextEditingController();
+  late final discountController = TextEditingController();
+  late final dealerPriceController = TextEditingController();
+  late final wholeSalePriceController = TextEditingController();
   // Product Pricing Info
 
   //------Selected Options-------//
@@ -364,7 +353,7 @@ class AddNewProductController extends GetxController {
   Map<String, Map<String, dynamic>> drawerSettings = {};
 
   //-------------Add Product Function--------------//
-  void handleAddProduct({Widget? loadingWidget}) => Get.showOverlay(
+  void handleAddProduct() => Get.showOverlay(
         asyncFunction: () async {
           Map<String, dynamic>? result = await productRepo.addProduct(
             productName: productNameController.text,
@@ -418,12 +407,12 @@ class AddNewProductController extends GetxController {
             }
           }
         },
-        loadingWidget: loadingWidget,
+        loadingWidget: const AcnooLoadingWidget(),
       );
   //-------------Add Product Function--------------//
 
   //-------------Edit Product Function--------------//
-  void handleEditing({Widget? loadingWidget}) => Get.showOverlay(
+  void handleEditing() => Get.showOverlay(
         asyncFunction: () async {
           Map<String, dynamic>? result = await productRepo.editProduct(
             productID: editProductValue!.id!,
@@ -485,7 +474,7 @@ class AddNewProductController extends GetxController {
             }
           }
         },
-        loadingWidget: loadingWidget,
+        loadingWidget: const AcnooLoadingWidget(),
       );
   //-------------Edit Product Function--------------//
 
