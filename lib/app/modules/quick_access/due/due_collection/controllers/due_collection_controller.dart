@@ -224,7 +224,7 @@ class DueCollectionController extends GetxController {
             );
           } else {
             await dueListRepo.updateDueList();
-            await saleRepo.updateSalesList();
+            await saleRepo.getSaleList();
             _updateDependency();
 
             var _invoiceData = result['message'];

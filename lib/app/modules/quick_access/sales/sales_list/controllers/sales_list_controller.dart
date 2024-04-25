@@ -1,32 +1,28 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 
-import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
-import '../../../../../data/business/sales/sale/sales_list_model.dart';
+import '../../../../../data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../../due/model/due_model.dart' as dm;
+import '../../../../../data/business/due_list/due_list_model.dart' as dlm
+    show DueParty, BalanceInfo, DueCollect;
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
-import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/user_info/user_info_repo.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 
 class SalesListController extends GetxController {
+  //------------Repository------------//
   final salesRepo = SalesRepoSingleton.instance;
   final businessSettings = Get.find<BusinessSettingsRepository>();
-
-  var invoiceSettings = settings.InvoicePrintModel();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
-  final GetStorage _box = GetStorage();
+  //------------Repository------------//
 
-  final _storageKeys = AcnooLocalStorageKeys();
   //------------Sales List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
@@ -43,15 +39,13 @@ class SalesListController extends GetxController {
   //------------Sales List Filter Properties------------//
 
   //------------Sales List Pagination Properties------------//
-  final PagingController<int, SaleData> pagingController =
+  final PagingController<int, slm.SaleData> pagingController =
       PagingController(firstPageKey: 1);
 
-  bool _isLastPage = false;
-
-  Future<List<SaleData>> getSalesList(int pageKey) async {
-    SalesListModel? _data;
+  Future<void> fetchSalesData(int pageKey) async {
+    slm.SalesListModel? _data;
     try {
-      final result = await salesRepo.searchSalesList(
+      _data = await salesRepo.getSaleList(
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
         fromDate: fromDate,
@@ -59,29 +53,18 @@ class SalesListController extends GetxController {
         filter: selectedFilter,
       );
 
-      if (result != null) {
-        _data = result['data'] as SalesListModel;
-        _isLastPage =
+      if (_data != null) {
+        final newItems = _data.data?.sale?.data ?? [];
+        final isLastPage =
             _data.data?.sale?.lastPage == _data.data?.sale?.currentPage;
-        return _data.data?.sale?.data ?? [];
-      }
-    } catch (error) {
-      print('Error fetching sales list: $error');
-    } finally {
-      calculateOverview(_data);
-    }
-    return [];
-  }
 
-  Future<void> pagination({required int pageKey}) async {
-    try {
-      final newItems = await getSalesList(pageKey);
-
-      if (_isLastPage) {
-        pagingController.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + 1;
-        pagingController.appendPage(newItems, nextPageKey);
+        if (isLastPage) {
+          pagingController.appendLastPage(newItems);
+        } else {
+          final nextPageKey = pageKey + 1;
+          pagingController.appendPage(newItems, nextPageKey);
+        }
+        calculateOverview(_data);
       }
     } catch (error) {
       pagingController.error = error;
@@ -89,29 +72,16 @@ class SalesListController extends GetxController {
   }
   //------------Sales List Pagination Properties------------//
 
-  //Tab Title
-  List<String> tabTitle = [
-    "All Sales",
-    "Due Sales",
-    "Paid Sales",
-    "Return Sales",
-    "Loan Sales",
-  ];
-
   Future<void> deleteSales(int salesID) async {
     await Get.showOverlay(
       asyncFunction: () async {
         try {
           await salesRepo.deleteSales(salesID);
-          salesRepo.salesList?.data?.sale?.data!
-              .removeWhere((sale) => sale.id == salesID);
         } catch (e) {
           print("Error deleting brand: $e");
         }
       },
-      loadingWidget: Center(
-        child: CircularProgressIndicator(),
-      ),
+      loadingWidget: const AcnooLoadingWidget(),
     ).then(
       (value) => update(),
     );
@@ -120,7 +90,7 @@ class SalesListController extends GetxController {
   RxNum totalSale = RxNum(0);
   RxNum totalDue = RxNum(0);
   RxNum totalReturn = RxNum(0);
-  void calculateOverview(SalesListModel? salesListModel) {
+  void calculateOverview(slm.SalesListModel? salesListModel) {
     totalSale(0);
     totalDue(0);
     totalReturn(0);
@@ -134,13 +104,12 @@ class SalesListController extends GetxController {
   @override
   void onInit() async {
     pagingController.addPageRequestListener(
-      (pageKey) => pagination(pageKey: pageKey),
+      (pageKey) => fetchSalesData(pageKey),
     );
-    getInvoiceSettings();
     super.onInit();
   }
 
-  Future<String?> handleGeneratingInvoice(SaleData saleData) async {
+  Future<String?> handleGeneratingInvoice(slm.SaleData saleData) async {
     // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
     // if (!_hasStoragePermission) return null;
 
@@ -161,53 +130,37 @@ class SalesListController extends GetxController {
     return _path;
   }
 
-  //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Print Company Info': {
-      "Company Name": true.obs,
-      "Mobile number": true.obs,
-      "Email": true.obs,
-      "Address": true.obs,
-    },
-    'Print Taxes': {
-      "Total Item Quantity": true.obs,
-      "VAT/GST": true.obs,
-    },
-    'Action': {
-      "Print": true.obs,
-      "Pos Print": true.obs,
-      "Share": true.obs,
-    },
-  };
+  void handleDueCollection(slm.SaleData? saleData) {
+    if (saleData == null) return;
 
-  void getInvoiceSettings() {
-    if (_box.read(_storageKeys.invoiceSettings) != null) {
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    } else {
-      var data = settings.InvoicePrintModel(
-          action: settings.Action(
-            print: drawerSettings['Action']!['Print']!.value,
-            share: drawerSettings['Action']!['Pos Print']!.value,
-            posPrint: drawerSettings['Action']!['Share']!.value,
-          ),
-          printCompanyInfo: settings.PrintCompanyInfo(
-            companyName:
-                drawerSettings['Print Company Info']!['Company Name']!.value,
-            mobilenumber:
-                drawerSettings['Print Company Info']!['Mobile number']!.value,
-            address: drawerSettings['Print Company Info']!['Email']!.value,
-            email: drawerSettings['Print Company Info']!['Address']!.value,
-          ),
-          printTaxes: settings.PrintTaxes(
-            totalItemQuantity:
-                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
-            vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
-          ));
-      print(jsonEncode(data.toJson()));
-      var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings =
-          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
-    }
+    final _dueData = dm.DueData(
+      party: dlm.DueParty(
+        id: saleData.party?.id,
+        name: saleData.party?.name,
+        balance: saleData.party?.balance,
+        balanceInfo: dlm.BalanceInfo.fromJson(
+          saleData.party?.balanceInfo?.toJson() ?? {},
+        ),
+      ),
+      currentDueAmount: saleData.payableDueAmount,
+      history: saleData.dueCollects
+          ?.map((e) => dlm.DueCollect.fromJson(e.toJson()))
+          .toList(),
+      invoiceDate: saleData.saleDate,
+      invoiceGrandTotal: saleData.grandTotal,
+      invoiceID: saleData.id,
+      invoiceNumber: (saleData.invoice != null && saleData.prefix != null)
+          ? '${saleData.prefix}${saleData.invoice}'
+          : null,
+      invoicePaidAmount: saleData.paidAmount,
+      invoiceTotalDue: saleData.dueAmount,
+      totalDuePaidAmount: saleData.paidAllAmount,
+      dueType: dm.DueType.SALES,
+    );
+
+    Get.toNamed('/due-collection', arguments: {
+      'singleCollect': true,
+      'dueData': _dueData,
+    });
   }
 }

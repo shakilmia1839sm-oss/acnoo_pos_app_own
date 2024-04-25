@@ -993,7 +993,7 @@ class AddSalesController extends GetxController {
 
     if (_statusCode >= 200 && _statusCode <= 299) {
       salesRepo.items.clear();
-      salesRepo.updateSalesList();
+      salesRepo.getSaleList();
       productRepo.updateProductList();
       partiesRepo.updatePartiesList();
       dueListRepo.updateDueList();
@@ -1178,7 +1178,7 @@ class AddSalesController extends GetxController {
 
     if (_statusCode >= 200 && _statusCode <= 299) {
       salesRepo.items.clear();
-      salesRepo.updateSalesList();
+      salesRepo.getSaleList();
       productRepo.updateProductList();
       partiesRepo.updatePartiesList();
       dueListRepo.updateDueList();

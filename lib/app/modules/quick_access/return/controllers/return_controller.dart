@@ -402,7 +402,6 @@ class ReturnController extends GetxController {
 
     if (_statusCode >= 200 && _statusCode <= 299) {
       salesRepo.items.clear();
-      salesRepo.updateSalesList();
       productRepo.updateProductList();
       partiesRepo.updatePartiesList();
 

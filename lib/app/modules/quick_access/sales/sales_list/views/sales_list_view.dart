@@ -24,9 +24,7 @@ class SalesListView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            // leading: SizedBox(),
-            // leadingWidth: 24.w,
-            title: Text('Sales List'),
+            title: const Text('Sales List'),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -47,7 +45,6 @@ class SalesListView extends StatelessWidget {
                 arguments: {"isEditMode": false})?.then(
               (value) => controller.update(),
             ),
-            // onPressed: () async => await controller.loadMoreSale(loadNew: true),
             label: Text('+ Add Sale'),
           ),
 
@@ -126,11 +123,12 @@ class SalesListView extends StatelessWidget {
               ],
             ).paddingOnly(top: 20, left: 20, right: 20),
             child: RefreshIndicator.adaptive(
-              onRefresh: () =>
-                  Future.sync(() => controller.pagingController.refresh()),
+              onRefresh: () async => await Future.sync(
+                () => controller.pagingController.refresh(),
+              ),
               child: PagedListView(
                 pagingController: controller.pagingController,
-                padding: EdgeInsets.only(bottom: 80),
+                padding: const EdgeInsets.only(bottom: 80),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<SaleData>(
@@ -145,9 +143,7 @@ class SalesListView extends StatelessWidget {
                     status: (item.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
                     onPrintTap: () => Get.toNamed(
                       '/invoice-print-setting',
-                      arguments: {
-                        'invoiceData': item,
-                      },
+                      arguments: {'invoiceData': item},
                     ),
                     onShareTap: () async {
                       final String? _path =
@@ -161,13 +157,13 @@ class SalesListView extends StatelessWidget {
                           print('Thank you for sharing the invoice!');
                         }
                       } else {
-                        showScaffoldToast(
+                        return showScaffoldToast(
                           context: context,
                           message: 'Something went wrong, please try again',
                         );
                       }
                     },
-                    onReceived: () => print("Paid Amount: ${item.paidAmount}"),
+                    onReceived: () => controller.handleDueCollection(item),
                     onReturn: () async {
                       if ((item.discount ?? 0) == 0) {
                         await Get.toNamed('/return', arguments: {

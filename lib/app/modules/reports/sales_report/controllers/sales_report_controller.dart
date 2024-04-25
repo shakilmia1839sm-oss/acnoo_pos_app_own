@@ -52,7 +52,7 @@ class SalesReportController extends GetxController {
     totalSaleDue = 0;
 
     try {
-      final result = await salesRepo.searchSalesList(
+      final _result = await salesRepo.getSaleList(
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
         fromDate: fromDate,
@@ -60,14 +60,13 @@ class SalesReportController extends GetxController {
         filter: selectedSaleType,
       );
 
-      if (result != null) {
-        var _data = result['data'] as SalesListModel;
+      if (_result != null) {
         _isLastPage =
-            _data.data?.sale?.currentPage == _data.data?.sale?.lastPage;
+            _result.data?.sale?.currentPage == _result.data?.sale?.lastPage;
 
-        totalSaleAmount = _data.data?.saleFilterTotal?.first.saleTotal ?? 0;
-        totalSaleDue = _data.data?.saleFilterTotal?.first.saleDue ?? 0;
-        return _data.data?.sale?.data ?? [];
+        totalSaleAmount = _result.data?.saleFilterTotal?.first.saleTotal ?? 0;
+        totalSaleDue = _result.data?.saleFilterTotal?.first.saleDue ?? 0;
+        return _result.data?.sale?.data ?? [];
       }
     } catch (error) {
       print('Error fetching sales list: $error');

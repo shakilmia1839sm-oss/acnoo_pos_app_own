@@ -24,81 +24,25 @@ class _SalesRepository {
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  SalesListModel? salesList;
-
   List<SaleData> saleList = <SaleData>[];
-  dio.Dio dioClient = dio.Dio()
-    ..interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      compact: false,
-    ));
-
-  Future<bool> getSalesData() async {
-    bool loadingComplete = true;
-    if (salesList == null) {
-      loadingComplete = false;
-      salesList = await _fetchSalesList();
-      loadingComplete = true;
-    }
-    return loadingComplete;
-  }
-
-  Future<bool> updateSalesList({
-    String? fromDate,
-    String? toDate,
-    String? filter,
-    String? searchQuery,
-  }) async {
-    bool _loading = false;
-    try {
-      _loading = true;
-      var _data = await _fetchSalesList(
-        fromDate: fromDate,
-        toDate: toDate,
-        filter: filter,
-        searchQuery: searchQuery,
-      );
-
-      salesList = _data;
-
-      _loading = false;
-    } catch (e) {}
-
-    return _loading;
-  }
-
-  Future<Map<String, dynamic>?> searchSalesList({
-    String? fromDate,
-    String? toDate,
-    String? filter,
-    String? searchQuery,
-    String? nextPage,
-  }) async {
-    bool _loading = true;
-
-    var _data = await _fetchSalesList(
-      fromDate: fromDate,
-      toDate: toDate,
-      filter: filter,
-      searchQuery: searchQuery,
-      nextPage: nextPage,
+  dio.Dio _dioClient = dio.Dio()
+    ..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
     );
-    _loading = false;
 
-    return {"loading": _loading, "data": _data};
-  }
-
-  Future<SalesListModel?> _fetchSalesList({
+  Future<SalesListModel?> getSaleList({
     String? fromDate,
     String? toDate,
     String? filter,
     String? searchQuery,
     String? nextPage,
   }) async {
-    String token = await _getJWT();
-    Map<String, dynamic> queryParam = {
+    Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
       "to_date": toDate,
       "filter": filter,
@@ -106,35 +50,23 @@ class _SalesRepository {
       "page": nextPage,
     };
 
-    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.sale).replace(
-      queryParameters: queryParam.map((key, value) {
-        if (value != null) {
-          return MapEntry(key, value);
-        }
-        return MapEntry("", "");
-      }),
-    );
-
-    print(_uri);
-
     try {
-      http.Response response = await http.get(
-        _uri,
-        headers: {
-          "Authorization": "Bearer $token",
-          "Accept": "application/json",
-        },
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.sale,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        queryParameters: _queryParam,
       );
 
-      if (response.statusCode == 200 || response.statusCode == 404) {
-        SalesListModel salesListModel =
-            SalesListModel.fromJson(jsonDecode(response.body));
-        return salesListModel;
-      } else {
-        return null;
-      }
-    } on http.ClientException catch (e) {
-      print(e);
+      final _data = SalesListModel.fromJson(_response.data);
+
+      return _data;
+    } on dio.DioException catch (e) {
+      print(e.message);
       return null;
     }
   }
@@ -359,7 +291,7 @@ class _SalesRepository {
 
     log(jsonEncode(_newSale));
     try {
-      dio.Response response = await dioClient.post(
+      dio.Response response = await _dioClient.post(
         _apiConf.baseUrl + _apiConf.sale,
         options: dio.Options(
           headers: {
@@ -548,7 +480,7 @@ class _SalesRepository {
 
     log(jsonEncode(_newSale));
     try {
-      dio.Response response = await dioClient.put(
+      dio.Response response = await _dioClient.put(
         _apiConf.baseUrl + _apiConf.sale + '/$saleID',
         options: dio.Options(
           headers: {
@@ -677,7 +609,7 @@ class _SalesRepository {
 
     log(jsonEncode(_newReturn));
     try {
-      dio.Response response = await dioClient.post(
+      dio.Response response = await _dioClient.post(
         _apiConf.baseUrl + _apiConf.saleReturn,
         options: dio.Options(
           headers: {
@@ -705,7 +637,7 @@ class _SalesRepository {
   Future<void> deleteSales(int salesID) async {
     String token = await _getJWT();
     try {
-      dio.Response response = await dioClient.delete(
+      dio.Response _response = await _dioClient.delete(
         _apiConf.baseUrl + _apiConf.sale + '/$salesID',
         options: dio.Options(
           headers: {
@@ -714,9 +646,7 @@ class _SalesRepository {
           },
         ),
       );
-      updateSalesList();
-
-      print(response.data);
+      print(_response);
     } catch (e) {
       print(e);
     }
