@@ -54,15 +54,15 @@ class SalesListController extends GetxController {
       );
 
       if (_data != null) {
-        final newItems = _data.data?.sale?.data ?? [];
-        final isLastPage =
-            _data.data?.sale?.lastPage == _data.data?.sale?.currentPage;
+        final _newItems = _data.data?.pagination?.data ?? [];
+        final isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
 
         if (isLastPage) {
-          pagingController.appendLastPage(newItems);
+          pagingController.appendLastPage(_newItems);
         } else {
           final nextPageKey = pageKey + 1;
-          pagingController.appendPage(newItems, nextPageKey);
+          pagingController.appendPage(_newItems, nextPageKey);
         }
         calculateOverview(_data);
       }
