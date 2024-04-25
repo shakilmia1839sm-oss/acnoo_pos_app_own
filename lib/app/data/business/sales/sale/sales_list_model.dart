@@ -20,14 +20,15 @@ class SalesListModel {
 }
 
 class Data {
-  Sale? sale;
+  Pagination? pagination;
   List<SaleFilterTotal>? saleFilterTotal;
   num? saleReturnTotal;
 
-  Data({this.sale, this.saleFilterTotal, this.saleReturnTotal});
+  Data({this.pagination, this.saleFilterTotal, this.saleReturnTotal});
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        sale: json["sale"] == null ? null : Sale.fromJson(json["sale"]),
+        pagination:
+            json["sale"] == null ? null : Pagination.fromJson(json["sale"]),
         saleFilterTotal: json["sale_filter_total"] == null
             ? []
             : List<SaleFilterTotal>.from(json["sale_filter_total"]!
@@ -36,7 +37,7 @@ class Data {
       );
 
   Map<String, dynamic> toJson() => {
-        "sale": sale?.toJson(),
+        "sale": pagination?.toJson(),
         "sale_filter_total": saleFilterTotal == null
             ? []
             : List<dynamic>.from(saleFilterTotal!.map((x) => x.toJson())),
@@ -44,7 +45,7 @@ class Data {
       };
 }
 
-class Sale {
+class Pagination {
   int? currentPage;
   List<SaleData>? data;
   String? firstPageUrl;
@@ -59,7 +60,7 @@ class Sale {
   int? to;
   int? total;
 
-  Sale({
+  Pagination({
     this.currentPage,
     this.data,
     this.firstPageUrl,
@@ -75,7 +76,7 @@ class Sale {
     this.total,
   });
 
-  factory Sale.fromJson(Map<String, dynamic> json) => Sale(
+  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
         currentPage: json["current_page"],
         data: json["data"] == null
             ? []
