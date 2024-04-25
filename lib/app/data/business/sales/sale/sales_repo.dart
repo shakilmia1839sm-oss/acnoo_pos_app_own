@@ -41,6 +41,7 @@ class _SalesRepository {
     String? filter,
     String? searchQuery,
     String? nextPage,
+    int? perPage = 20,
   }) async {
     Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
@@ -48,6 +49,7 @@ class _SalesRepository {
       "filter": filter,
       "search": searchQuery,
       "page": nextPage,
+      "per_page": perPage,
     };
 
     try {
