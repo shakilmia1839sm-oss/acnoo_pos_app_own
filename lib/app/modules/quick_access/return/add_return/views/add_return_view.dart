@@ -7,22 +7,22 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../data/products/products/transactionable_product_model.dart'
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart'
     as tpm;
-import '../../../../widgets/common_widgets.dart';
-import '../../../../widgets/constants.dart';
-import '../../sales/add_items/widgets/serial_no_popup.dart';
-import '../../sales/add_sales/widgets/added_item_widget.dart';
-import '../controllers/return_controller.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../sales/add_items/widgets/serial_no_popup.dart';
+import '../../../sales/add_sales/widgets/added_item_widget.dart';
+import '../controllers/add_return_controller.dart';
 
-class ReturnView extends StatelessWidget {
-  const ReturnView({super.key});
+class AddReturnView extends StatelessWidget {
+  const AddReturnView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ReturnController>(
-      init: ReturnController(),
+    return GetBuilder<AddReturnController>(
+      init: AddReturnController(),
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
           // final _size = constraints.biggest;
@@ -623,7 +623,7 @@ class ReturnView extends StatelessWidget {
 
   Future<void> _getSerialPopup(
     BuildContext context,
-    ReturnController controller, {
+    AddReturnController controller, {
     required tpm.TransactionableProduct returnItem,
   }) async {
     final _slResult = await showDialog(

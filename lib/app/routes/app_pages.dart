@@ -131,6 +131,8 @@ import '../modules/quick_access/product/unit_list/views/unit_list_view.dart';
 import '../modules/quick_access/product/warehouse_list/bindings/warehouse_list_binding.dart';
 import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/bindings/add_warehouse_binding.dart';
 import '../modules/quick_access/product/warehouse_list/modules/add_warehouse/views/add_warehouse_view.dart';
+import '../modules/quick_access/product/warehouse_list/modules/warehouse_details/bindings/warehouse_details_binding.dart';
+import '../modules/quick_access/product/warehouse_list/modules/warehouse_details/views/warehouse_details_view.dart';
 import '../modules/quick_access/product/warehouse_list/views/warehouse_list_view.dart';
 import '../modules/quick_access/product_warranty/bindings/product_warranty_binding.dart';
 import '../modules/quick_access/product_warranty/views/product_warranty_view.dart';
@@ -138,8 +140,8 @@ import '../modules/quick_access/purchase/add_purchase/bindings/add_purchase_bind
 import '../modules/quick_access/purchase/add_purchase/views/add_purchase_view.dart';
 import '../modules/quick_access/purchase/purchase_list/bindings/purchase_list_binding.dart';
 import '../modules/quick_access/purchase/purchase_list/views/purchase_list_view.dart';
-import '../modules/quick_access/return/bindings/return_binding.dart';
-import '../modules/quick_access/return/views/return_view.dart';
+import '../modules/quick_access/return/add_return/bindings/add_return_binding.dart';
+import '../modules/quick_access/return/add_return/views/add_return_view.dart';
 import '../modules/quick_access/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/quick_access/sales/add_items/views/add_items_view.dart';
 import '../modules/quick_access/sales/add_sales/bindings/add_sales_binding.dart';
@@ -214,6 +216,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/quick_access/return/return_list/bindings/return_list_binding.dart';
+import '../modules/quick_access/return/return_list/views/return_list_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
@@ -258,8 +262,6 @@ import '../modules/user_settings/support_helpdesk/bindings/support_helpdesk_bind
 import '../modules/user_settings/support_helpdesk/views/support_helpdesk_view.dart';
 import '../modules/user_settings/terms_conditions/bindings/terms_conditions_binding.dart';
 import '../modules/user_settings/terms_conditions/views/terms_conditions_view.dart';
-import '../modules/quick_access/product/warehouse_list/modules/warehouse_details/bindings/warehouse_details_binding.dart';
-import '../modules/quick_access/product/warehouse_list/modules/warehouse_details/views/warehouse_details_view.dart';
 
 // Previous SplashView
 
@@ -832,8 +834,8 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.RETURN,
-      page: () => const ReturnView(),
-      binding: ReturnBinding(),
+      page: () => const AddReturnView(),
+      binding: AddReturnBinding(),
     ),
     GetPage(
       name: _Paths.FEEDBACK_LIST,
@@ -954,6 +956,11 @@ class AppPages {
       name: _Paths.WAREHOUSE_DETAILS,
       page: () => const WarehouseDetailsView(),
       binding: WarehouseDetailsBinding(),
+    ),
+    GetPage(
+      name: _Paths.RETURN_LIST,
+      page: () => const ReturnListView(),
+      binding: ReturnListBinding(),
     ),
   ];
 }

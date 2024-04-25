@@ -4,28 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../../../data/business/parties/parties_repo.dart';
-import '../../../../data/business/sales/sale/sales_list_model.dart' as slm;
-import '../../../../data/business/sales/sale/sales_repo.dart';
-import '../../../../data/products/products/products_repo.dart';
-import '../../../../data/products/products/transactionable_product_model.dart';
-import '../../../../data/products/purchase/purchase_list_model.dart' as plm;
-import '../../../../data/user_info/user_info_repo.dart';
-import '../../../../data/products/warehouse/warehouse_repo.dart';
-import '../../../../shared_controller/image_picker_controller.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/purchase/purchase_list_model.dart' as plm;
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../shared_controller/image_picker_controller.dart';
 
-import '../../../../data/products/warehouse/warehouse_model.dart' as wm;
-import '../../../../data/products/products/products_model.dart' as pm;
-import '../../../../data/products/colors/colors_model.dart' as pCm;
-import '../../../../data/products/sizes/sizes_model.dart' as pSm;
-import '../../../../data/products/weight/weights_mode.dart' as pWm;
-import '../../../../data/products/capacity/capacities_model.dart' as pCpm;
-import '../../../../data/products/types/types_model.dart' as pTm;
-import '../../../../widgets/common_widgets.dart';
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
+import '../../../../../data/products/products/products_model.dart' as pm;
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/types/types_model.dart' as pTm;
+import '../../../../../widgets/common_widgets.dart';
 
-class ReturnController extends GetxController {
+class AddReturnController extends GetxController {
   //--------API Repos---------//
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
