@@ -152,7 +152,7 @@ class SaleData {
   String? saleStatus;
   String? creditCash;
   String? paidStatus;
-  int? reward;
+  num? reward;
   int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
