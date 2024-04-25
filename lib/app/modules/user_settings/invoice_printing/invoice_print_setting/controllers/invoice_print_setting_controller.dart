@@ -33,7 +33,6 @@ class InvoicePrintSettingController extends GetxController {
   //--------------API Repos--------------//
 
   //-----------Providers----------//
-
   //Drawer Settings
   Map<String, Map<String, dynamic>> drawerSettings = {};
   final businessSettings = Get.find<BusinessSettingsRepository>();
@@ -122,7 +121,6 @@ class InvoicePrintSettingController extends GetxController {
       },
       loadingWidget: AcnooLoadingWidget(),
     );
-    isLoading(false);
 
     return _path;
   }
@@ -142,13 +140,18 @@ class InvoicePrintSettingController extends GetxController {
       }
     });
 
-    final _pdfPath = Get.arguments?['pdfPath'];
-    if (_pdfPath != null && _pdfPath is String && _pdfPath.isNotEmpty) {
-      pdfPath = _pdfPath;
-    } else {
-      _getData(fromTransaction).then((_) async {
-        pdfPath = await handleGeneratingInvoice();
-      }).then((_) => update());
+    if (fromTransaction) {
+      final _pdfPath = Get.arguments?['pdfPath'];
+      if (_pdfPath != null && _pdfPath is String && _pdfPath.isNotEmpty) {
+        pdfPath = _pdfPath;
+      } else {
+        _getData(fromTransaction).then((_) async {
+          pdfPath = await handleGeneratingInvoice();
+        }).then((_) {
+          isLoading(false);
+          update();
+        });
+      }
     }
     qrString = _generateQRString(userInfo);
     super.onInit();
