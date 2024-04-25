@@ -10,8 +10,8 @@ class HomeScreenController extends GetxController {
   final apiConfig = AcnooAppApi();
   final userInfoRepo = UserInfoRepoSingleton.instance;
 
-  final box = Get.find<AcnooLocalStorageService>();
-  final storageKeys = AcnooLocalStorageKeys();
+  final _box = Get.find<AcnooLocalStorageService>();
+  final _storageKeys = AcnooLocalStorageKeys();
 
   //Dashboard Menu Items
   void onReorder(int oldIndex, int newIndex) {
@@ -42,12 +42,12 @@ class HomeScreenController extends GetxController {
 
   void handleSavingGridOrder(List<Map<String, dynamic>> newOrder) {
     final _encodedData = jsonEncode(newOrder);
-    box.writeData(storageKeys.quickGridOrder, _encodedData);
+    _box.writeData(_storageKeys.quickGridOrder, _encodedData);
   }
 
   Future<void> handleRetriveGridOrder() async {
     menuItems.clear();
-    final _data = box.readData<String?>(storageKeys.quickGridOrder);
+    final _data = _box.readData<String?>(_storageKeys.quickGridOrder);
     if (_data != null || _data is String) {
       final _decodedData = jsonDecode(_data) as List;
       final _newList =
@@ -109,6 +109,12 @@ class HomeScreenController extends GetxController {
       "title": "Purchase List",
       "color": 0xffEDEFFF,
       "navigation": "/purchase-list",
+      "image": "assets/images/grid_menu/light_theme/grid_item09.png"
+    },
+    {
+      "title": "Return List",
+      "color": 0xffEDEFFF,
+      "navigation": "/return-list",
       "image": "assets/images/grid_menu/light_theme/grid_item09.png"
     },
 
