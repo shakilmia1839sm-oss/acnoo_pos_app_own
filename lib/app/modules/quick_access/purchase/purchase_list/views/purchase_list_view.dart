@@ -75,6 +75,7 @@ class PurchaseListView extends StatelessWidget {
 
                 //SearchField
                 AcnooSearchInputField(
+                  controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
@@ -105,10 +106,7 @@ class PurchaseListView extends StatelessWidget {
                       },
                     ),
                   ),
-                  onChanged: (value) {
-                    controller.searchController.text = value;
-                    controller.pagingController.refresh();
-                  },
+                  onChanged: (_) => controller.pagingController.refresh(),
                 ),
               ],
             ).paddingOnly(top: 20, left: 20, right: 20),

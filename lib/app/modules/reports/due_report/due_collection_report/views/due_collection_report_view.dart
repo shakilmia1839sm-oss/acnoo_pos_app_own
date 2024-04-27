@@ -137,6 +137,7 @@ class DueCollectionReportView extends StatelessWidget {
               Padding(
                 padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
                 child: AcnooSearchInputField(
+                  controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
@@ -165,10 +166,8 @@ class DueCollectionReportView extends StatelessWidget {
                       },
                     ),
                   ),
-                  onChanged: (value) async {
-                    controller.searchController.text = value;
-                    await controller.getDueCollectionList();
-                  },
+                  onChanged: (_) async =>
+                      await controller.getDueCollectionList(),
                 ),
               ),
             ],

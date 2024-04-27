@@ -172,6 +172,7 @@ class StockListView extends StatelessWidget {
               const SizedBox(height: 10),
 
               AcnooSearchInputField(
+                controller: controller.searchController,
                 onFilterTap: () => showModalBottomSheet(
                   context: context,
                   shape: RoundedRectangleBorder(

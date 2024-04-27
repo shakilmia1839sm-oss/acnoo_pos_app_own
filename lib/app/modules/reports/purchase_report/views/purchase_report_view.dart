@@ -141,6 +141,7 @@ class PurchaseReportView extends StatelessWidget {
                 Padding(
                   padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
                   child: AcnooSearchInputField(
+                    controller: controller.searchController,
                     onFilterTap: () => showModalBottomSheet(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.vertical(
@@ -171,10 +172,7 @@ class PurchaseReportView extends StatelessWidget {
                         },
                       ),
                     ),
-                    onChanged: (value) {
-                      controller.searchController.text = value;
-                      controller.pagingController.refresh();
-                    },
+                    onChanged: (_) => controller.pagingController.refresh(),
                   ),
                 ),
               ],

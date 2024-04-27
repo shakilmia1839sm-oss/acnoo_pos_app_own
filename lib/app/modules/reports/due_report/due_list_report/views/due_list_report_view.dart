@@ -124,6 +124,7 @@ class DueListReportView extends StatelessWidget {
 
               //SearchField
               AcnooSearchInputField(
+                controller: controller.searchController,
                 onFilterTap: () => showModalBottomSheet(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.vertical(
@@ -152,10 +153,7 @@ class DueListReportView extends StatelessWidget {
                     },
                   ),
                 ),
-                onChanged: (value) async {
-                  controller.searchController.text = value;
-                  await controller.getDueList();
-                },
+                onChanged: (_) async => await controller.getDueList(),
               ),
             ],
           ).paddingOnly(top: 20, left: 20, right: 20),

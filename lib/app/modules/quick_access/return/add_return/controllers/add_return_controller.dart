@@ -290,6 +290,190 @@ class AddReturnController extends GetxController {
         );
       }
     }
+    /*
+    else if (_returnData != null && _returnData is plm.PurchaseData) {
+      _invoicePaymentType = _returnData.paymentTypeId;
+
+      for (final _purchaseItem in _returnData.purchaseDetails!) {
+        final bool _isVariation = (_purchaseItem.variation != null &&
+            _purchaseItem.variation!.isNotEmpty);
+
+        List<pm.CustomVariation> _variationList = [];
+        if (_isVariation) {
+          wm.Warehouse? _warehouse;
+          if (_purchaseItem.product?.productStocks?. != null) {
+            await warehouseRepo.getWarehouseList().then(
+                  (_) =>
+                      _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+                    (element) =>
+                        element.id == _purchaseItem.productStock?.warehouseId,
+                  ),
+                );
+          }
+          final _variation = pm.CustomVariation(
+            id: _variationList.length + 1,
+            color: pCm.ProductColor(
+              id: _purchaseItem.productStock?.color?.id,
+              name: _purchaseItem.productStock?.color?.name,
+            ),
+            size: pSm.ProductSize(
+              id: _purchaseItem.productStock?.size?.id,
+              name: _purchaseItem.productStock?.size?.name,
+            ),
+            weight: pWm.Weight(
+              id: _purchaseItem.productStock?.weight?.id,
+              name: _purchaseItem.productStock?.weight?.name,
+            ),
+            capacity: pCpm.Capacity(
+              id: _purchaseItem.productStock?.capacity?.id,
+              name: _purchaseItem.productStock?.capacity?.name,
+            ),
+            type: pTm.Types(
+              id: _purchaseItem.productStock?.type?.id,
+              name: _purchaseItem.productStock?.type?.name,
+            ),
+            purchasePrice: _purchaseItem.purchasePrice,
+            salePrice: _returnData.party?.partyType == "3"
+                ? _purchaseItem.salePrice
+                : _purchaseItem.productStock?.salePrice,
+            dealerPrice: _returnData.party?.partyType == "2"
+                ? _purchaseItem.salePrice
+                : _purchaseItem.productStock?.dealerPrice,
+            wholesalePrice: _returnData.party?.partyType == "4"
+                ? _purchaseItem.salePrice
+                : _purchaseItem.productStock?.wholesalePrice,
+            discountType: _purchaseItem.productStock?.discountType,
+            discount: _purchaseItem.productStock?.discount,
+            quantity: _purchaseItem.productStock?.quantity,
+            freeQuantity: _purchaseItem.productStock?.freeQuantity,
+            serialNo: _purchaseItem.productStock?.serialNo,
+            freeSerialNo: _purchaseItem.productStock?.freeSerialNo,
+            warehouse: _warehouse,
+          );
+          _variationList.add(_variation);
+        }
+
+        List<String>? _prevSerial = [];
+        List<String>? _selectedSerial = [];
+        List<String>? _prevFreeSerial = [];
+        List<String>? _selectedFreeSerial = [];
+        int _pQty = 0;
+        int _pFQty = 0;
+        if ((_purchaseItem.saleFreeQuantity ?? 0) > 0) {
+          _selectedSerial = [
+            ...(_purchaseItem.serialNo ?? []),
+            ...(_purchaseItem.saleFreeSerialNo ?? [])
+          ];
+
+          _pFQty = (_purchaseItem.saleFreeQuantity ?? 0) +
+              (_purchaseItem.freeQuantity ?? 0) +
+              (_purchaseItem.productStock?.freeQuantity ?? 0);
+        } else {
+          _selectedSerial = _purchaseItem.serialNo;
+          _pFQty = (_purchaseItem.freeQuantity ?? 0) +
+              (_purchaseItem.productStock?.freeQuantity ?? 0);
+        }
+
+        _prevSerial = [
+          ...(_purchaseItem.productStock?.serialNo ?? []),
+          ...(_purchaseItem.serialNo ?? [])
+        ];
+        _prevFreeSerial = [
+          ...(_purchaseItem.productStock?.freeSerialNo ?? []),
+          ...(_purchaseItem.freeSerialNo ?? []),
+          ...(_purchaseItem.saleFreeSerialNo ?? []),
+        ];
+
+        _selectedFreeSerial = _purchaseItem.freeSerialNo;
+        _pQty = (_purchaseItem.quantity ?? 0) +
+            (_purchaseItem.productStock?.quantity ?? 0);
+
+        String? _warehouseName;
+        if (_purchaseItem.warehouseId != null) {
+          await warehouseRepo.getWarehouseList().then(
+                (_) => _warehouseName = warehouseRepo.warehouseList
+                    .firstWhereOrNull(
+                        (_w) => _w.id == _purchaseItem.warehouseId)
+                    ?.name,
+              );
+        }
+
+        final _isPercentDiscount = _purchaseItem.discountType == "Percentage";
+
+        num _cashDiscount = 0;
+        num _percentDiscount = 0;
+        if (_isPercentDiscount) {
+          _percentDiscount = _purchaseItem.discount ?? 0;
+          _cashDiscount = _calculateDiscount(
+            basePrice: _purchaseItem.productStock?.salePrice ?? 0,
+            value: _percentDiscount,
+            isPercent: true,
+          );
+        } else {
+          _cashDiscount = _purchaseItem.discount ?? 0;
+          _percentDiscount = _calculateDiscount(
+            basePrice: _purchaseItem.productStock?.salePrice ?? 0,
+            value: _percentDiscount,
+          );
+        }
+
+        final _retrivedItem = TransactionableProduct(
+          productId: _purchaseItem.productId!.toString(),
+          productName: _purchaseItem.productStock?.product?.name ?? '',
+          purchasePrice: _purchaseItem.purchasePrice ?? 0,
+          salePrice: (_returnData.party?.partyType == "3"
+                  ? _purchaseItem.salePrice
+                  : _purchaseItem.productStock?.salePrice) ??
+              0,
+          wholesalePrice: (_returnData.party?.partyType == "4"
+                  ? _purchaseItem.salePrice
+                  : _purchaseItem.productStock?.wholesalePrice) ??
+              0,
+          dealerPrice: (_returnData.party?.partyType == "2"
+                  ? _purchaseItem.salePrice
+                  : _purchaseItem.productStock?.dealerPrice) ??
+              0,
+          productType: _isVariation
+              ? TransactionableProductType.VARIATION
+              : TransactionableProductType.STANDARD,
+          stockCode: _purchaseItem.stockCode,
+          quantity: _purchaseItem.quantity ?? 0,
+          serialNo: _prevSerial,
+          selectedSerialNo: _selectedSerial,
+          freeQuantity: _purchaseItem.freeQuantity ?? 0,
+          freeSerialNo: _prevFreeSerial,
+          selectedfreeSerialNo: _selectedFreeSerial,
+          productQuantity: _pQty,
+          productFreeQuantity: _pFQty,
+          discount: _cashDiscount,
+          discountInPercent: _percentDiscount,
+          isPercentDiscount: _isPercentDiscount,
+          unit: pm.Brand(
+            id: _purchaseItem.productStock?.product?.unit?.id,
+            name: _purchaseItem.productStock?.product?.unit?.name,
+          ),
+          warehouseId: _purchaseItem.productStock?.warehouseId,
+          warehouseName: _warehouseName,
+          variation: _variationList,
+        );
+
+        _refItems.add(_retrivedItem);
+        addedItems.add(
+          _retrivedItem.copyWith(
+            quantity: 0,
+            serialNo: _purchaseItem.serialNo,
+            selectedSerialNo: [],
+            freeQuantity: _purchaseItem.freeQuantity,
+            freeSerialNo: _purchaseItem.saleFreeSerialNo,
+            selectedfreeSerialNo: [],
+            productQuantity: ((_purchaseItem.quantity ?? 0) +
+                (_purchaseItem.saleFreeQuantity ?? 0)),
+            productFreeQuantity: _purchaseItem.saleFreeQuantity,
+          ),
+        );
+      }
+    }
+    */
   }
 
   num _calculateDiscount({

@@ -135,11 +135,9 @@ class LossProfitReportView extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.fromLTRB(24, 16, 24, 12),
                     child: AcnooSearchInputField(
+                      controller: controller.searchController,
                       showFilterSuffix: false,
-                      onChanged: (value) {
-                        controller.searchController.text = value;
-                        controller.pagingController.refresh();
-                      },
+                      onChanged: (_) => controller.pagingController.refresh(),
                     ),
                   ),
                 ],

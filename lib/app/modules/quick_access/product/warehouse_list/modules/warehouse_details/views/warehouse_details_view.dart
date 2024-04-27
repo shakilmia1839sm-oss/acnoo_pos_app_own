@@ -76,30 +76,17 @@ class WarehouseDetailsView extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.fromLTRB(24, 0, 24, 12),
                       child: AcnooSearchInputField(
+                          controller: controller.searchFieldController,
                           showFilterSuffix: false,
-                          onChanged: (value) {
-                            controller.searchFieldController.text = value;
-                            switch (controller.tabController.index) {
-                              case 0:
-                                {
-                                  controller.productPagingController.refresh();
-                                  break;
-                                }
-                              case 1:
-                                {
-                                  controller.salePagingController.refresh();
-                                  break;
-                                }
-                              case 2:
-                                {
-                                  controller.purchasePagingController.refresh();
-                                  break;
-                                }
-                              default:
-                                null;
-                            }
-                            ;
-                          }),
+                          onChanged: (value) =>
+                              switch (controller.tabController.index) {
+                                0 =>
+                                  controller.productPagingController.refresh(),
+                                1 => controller.salePagingController.refresh(),
+                                2 =>
+                                  controller.purchasePagingController.refresh(),
+                                _ => null,
+                              }),
                     ),
                   ],
                 ),

@@ -127,17 +127,16 @@ class __AllExpenseTab extends StatelessWidget {
             Obx(
               () => __OverviewContainer2(
                 title: 'Total Expense',
-                value: "${AcnooUtils.businessCurrency}${controller.totalExpense.value.addCommaSeparator}",
+                value:
+                    "${AcnooUtils.businessCurrency}${controller.totalExpense.value.addCommaSeparator}",
               ),
             ),
 
             // Search Field
             AcnooSearchInputField(
+              controller: controller.expenseSearchController,
               showFilterSuffix: false,
-              onChanged: (value) {
-                controller.expenseSearchController.text = value;
-                controller.pagingController.refresh();
-              },
+              onChanged: (value) => controller.pagingController.refresh(),
             ).marginSymmetric(
               horizontal: 20.fWidth(_size),
               vertical: 16.fWidth(_size),
@@ -491,9 +490,9 @@ class __ExpenseCategoryTab extends StatelessWidget {
 
             // Search Field
             AcnooSearchInputField(
+              controller: controller.categorySearchController,
               showFilterSuffix: false,
               onChanged: (value) {
-                controller.categorySearchController.text = value;
                 controller.handleCategorySearch(query: value);
               },
             ).marginSymmetric(

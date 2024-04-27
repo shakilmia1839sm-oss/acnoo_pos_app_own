@@ -112,16 +112,15 @@ class IncomeReportView extends StatelessWidget {
                   ObxValue(
                     (totalIncome) => __OverviewContainer2(
                       title: 'Total Income',
-                      value: "${AcnooUtils.businessCurrency}${totalIncome.value.addCommaSeparator}",
+                      value:
+                          "${AcnooUtils.businessCurrency}${totalIncome.value.addCommaSeparator}",
                     ),
                     controller.totalIncome,
                   ),
                   AcnooSearchInputField(
+                    controller: controller.incomeSearchController,
                     showFilterSuffix: false,
-                    onChanged: (value) {
-                      controller.incomeSearchController.text = value;
-                      controller.pagingController.refresh();
-                    },
+                    onChanged: (_) => controller.pagingController.refresh(),
                   ).marginOnly(
                     top: 16.fHeight(_size),
                     left: 20.fWidth(_size),

@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
@@ -64,40 +63,9 @@ class LossProfitView extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.fromLTRB(24, 16, 24, 12),
                 child: AcnooSearchInputField(
+                  controller: controller.searchController,
                   showFilterSuffix: false,
-                  onFilterTap: () => showModalBottomSheet(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(30),
-                      ),
-                    ),
-                    context: context,
-                    builder: (context) => AcnooFilterBottomSheet(
-                      filters: [
-                        // Party Type Filter
-                        AcnooCustomFilters(
-                          title: 'Sale Type',
-                          filterItems: controller.filters.entries
-                              .map((e) => DropdownMenuItem(
-                                    child: Text(e.key),
-                                    value: e.value,
-                                  ))
-                              .toList(),
-                        )
-                      ],
-                      selectedValues: {
-                        // "Sale Type": controller.selectedSaleType,
-                      },
-                      onChanged: (value) {
-                        // controller.selectedSaleType = value?['Sale Type'];
-                        // controller.pagingController.refresh();
-                      },
-                    ),
-                  ),
-                  onChanged: (value) {
-                    controller.searchController.text = value;
-                    controller.pagingController.refresh();
-                  },
+                  onChanged: (value) => controller.pagingController.refresh(),
                 ),
               ),
             ],

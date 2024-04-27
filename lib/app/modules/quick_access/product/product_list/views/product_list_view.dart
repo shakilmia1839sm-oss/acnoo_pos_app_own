@@ -55,6 +55,7 @@ class ProductListView extends StatelessWidget {
 
           body: AcnooScaffoldContainer(
             topBar: AcnooSearchInputField(
+              controller: controller.searchController,
               onFilterTap: () => showModalBottomSheet(
                 context: context,
                 shape: RoundedRectangleBorder(
@@ -88,10 +89,7 @@ class ProductListView extends StatelessWidget {
                   },
                 ),
               ),
-              onChanged: (value) {
-                controller.searchController.text = value;
-                controller.handleSearch(query: value);
-              },
+              onChanged: (value) => controller.handleSearch(query: value),
             ).marginSymmetric(horizontal: 20, vertical: 16),
             child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())

@@ -28,6 +28,7 @@ class LedgerListView extends StatelessWidget {
               appBar: AppBar(title: const Text('Ledger')),
               body: AcnooScaffoldContainer(
                 topBar: AcnooSearchInputField(
+                  controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
@@ -65,10 +66,7 @@ class LedgerListView extends StatelessWidget {
                       },
                     ),
                   ),
-                  onChanged: (value) {
-                    controller.searchController.text = value;
-                    controller.pagingController.refresh();
-                  },
+                  onChanged: (value) => controller.pagingController.refresh(),
                 ).marginAll(20.fHeight(_size)),
                 child: RefreshIndicator.adaptive(
                   onRefresh: () =>

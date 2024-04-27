@@ -113,16 +113,15 @@ class ExpenseReportView extends StatelessWidget {
                   ObxValue(
                     (totalExpense) => __OverviewContainer2(
                       title: 'Total Expense',
-                      value: "${AcnooUtils.businessCurrency}${totalExpense.value.addCommaSeparator}",
+                      value:
+                          "${AcnooUtils.businessCurrency}${totalExpense.value.addCommaSeparator}",
                     ),
                     controller.totalExpense,
                   ),
                   AcnooSearchInputField(
+                    controller: controller.expenseSearchController,
                     showFilterSuffix: false,
-                    onChanged: (value) {
-                      controller.expenseSearchController.text = value;
-                      controller.pagingController.refresh();
-                    },
+                    onChanged: (_) => controller.pagingController.refresh(),
                   ).marginOnly(
                     top: 16.fHeight(_size),
                     left: 20.fWidth(_size),
