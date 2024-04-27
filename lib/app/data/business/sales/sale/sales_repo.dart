@@ -13,7 +13,8 @@ import '../../../../../services/storage_service/local_storage_service.dart';
 import '../sale_loss_profit_model.dart';
 import '../../../products/products/transactionable_product_model.dart' as tlm;
 import '../installment_days/days_model.dart' as daysModel;
-import 'sales_list_model.dart';
+import 'sales_list_model.dart' as slm;
+import 'return_sales_model.dart' as rSm;
 
 class _SalesRepository {
   final GetStorage _box = GetStorage();
@@ -24,7 +25,7 @@ class _SalesRepository {
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  List<SaleData> saleList = <SaleData>[];
+  List<slm.SaleData> saleList = <slm.SaleData>[];
   dio.Dio _dioClient = dio.Dio()
     ..interceptors.add(
       PrettyDioLogger(
@@ -35,7 +36,7 @@ class _SalesRepository {
       ),
     );
 
-  Future<SalesListModel?> getSaleList({
+  Future<slm.SalesListModel?> getSaleList({
     String? fromDate,
     String? toDate,
     String? filter,
@@ -64,9 +65,11 @@ class _SalesRepository {
         queryParameters: _queryParam,
       );
 
-      final _data = SalesListModel.fromJson(_response.data);
-
-      return _data;
+      if (_response.statusCode == 200) {
+        final _data = slm.SalesListModel.fromJson(_response.data);
+        return _data;
+      }
+      return null;
     } on dio.DioException catch (e) {
       print(e.message);
       return null;
@@ -631,6 +634,48 @@ class _SalesRepository {
         "statusCode": -1,
         "message": e.response?.data,
       };
+    }
+  }
+
+  Future<rSm.SalesReturnSalesModel?> getReturnSaleList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+    int? perPage = 20,
+  }) async {
+    Map<String, dynamic> _queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "search": searchQuery,
+      "page": nextPage,
+      "per_page": perPage,
+    };
+
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.saleReturn,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        queryParameters: _queryParam,
+      );
+
+      if (_response.statusCode == 200) {
+        final _data = rSm.SalesReturnSalesModel.fromJson(_response.data);
+
+        return _data;
+      }
+
+      return null;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
     }
   }
   //------Return Sale-------//

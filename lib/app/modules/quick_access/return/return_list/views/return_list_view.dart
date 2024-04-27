@@ -1,8 +1,18 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
+import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/return_list_controller.dart';
+
+import '../../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
 
 class ReturnListView extends StatelessWidget {
   const ReturnListView({super.key});
@@ -12,16 +22,147 @@ class ReturnListView extends StatelessWidget {
       init: ReturnListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('ReturnListView'),
-          centerTitle: true,
+          title: const Text('Return List'),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+              child: AcnooDateFilterDropdown(
+                onChanged: ({fromDate, toDate}) {
+                  // controller.fromDate = fromDate;
+                  // controller.toDate = toDate;
+                  // controller.pagingController.refresh();
+                },
+              ),
+            )
+          ],
         ),
-        body: const Center(
-          child: Text(
-            'ReturnListView is working',
-            style: TextStyle(fontSize: 20),
+        body: AcnooScaffoldContainer(
+          topBar: Container(
+            width: double.maxFinite,
+            decoration: BoxDecoration(color: AcnooAppColors.kbg),
+            child: TabBar(
+              controller: controller.tabController,
+              tabs: ["Sales Return", "Purchase Return"]
+                  .map((e) => Tab(text: e))
+                  .toList(),
+              labelColor: AcnooAppColors.kPrimary,
+              unselectedLabelColor: AcnooAppColors.kParagraphColor,
+              labelPadding: EdgeInsets.zero,
+            ),
+          ),
+          child: TabBarView(
+            controller: controller.tabController,
+            children: [
+              __buildSalesReturnList(context, controller),
+              __buildPurchaseReturnList(context, controller),
+            ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget __buildSalesReturnList(
+    BuildContext context,
+    ReturnListController controller,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Total Sale Return Overview
+        Obx(
+          () => OverviewContainer(
+            amount: controller.totalSalesReturn.value,
+            title: 'Total Sales Return',
+            bgColor: const Color(0xffD7FFEE),
+          ).marginAll(16),
+        ),
+
+        // Sale Return SearchField
+        AcnooSearchInputField(
+          showFilterSuffix: false,
+          controller: controller.searchController,
+        ).marginSymmetric(
+          horizontal: 16,
+        ),
+
+        // Sale Return List
+        Flexible(
+          child: RefreshIndicator.adaptive(
+            onRefresh: () async => await Future.sync(
+              () => controller.returnSalesPaging.refresh(),
+            ),
+            child: PagedListView(
+              pagingController: controller.returnSalesPaging,
+              padding: const EdgeInsets.only(bottom: 80),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              builderDelegate: PagedChildBuilderDelegate<rSm.SaleReturnData>(
+                itemBuilder: (context, item, index) {
+                  return TransactionOverviewCard(
+                    customerName: item.party?.name,
+                    currentStatus: ["Paid", "Due", "Return"][index],
+                    status: <String, Color>{
+                      "Paid": AcnooAppColors.k09,
+                      "Due": AcnooAppColors.k05,
+                      "Return": AcnooAppColors.k07,
+                    },
+                    invoiceNumber: (item.prefix != null && item.invoice != null)
+                        ? "${item.prefix}-${item.invoice}"
+                        : 'N/A',
+                    invoiceDate: item.returnDate!,
+                    calcValues: <String, num>{
+                      "Total": item.grandTotal ?? 0,
+                      "Paid": item.paidAmount ?? 0,
+                      "Return": item.paidAmount ?? 0,
+                    },
+                    calcValuesStyle: <String, TextStyle?>{
+                      "Return":
+                          Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: Colors.red,
+                                fontWeight: FontWeight.w500,
+                              )
+                    },
+                    customActionWidget: [
+                      DefaultTransactionAction(
+                        showDotMenu: false,
+                        onShare: () {},
+                      ),
+                      InkResponse(
+                        onTap: () {},
+                        child: Icon(
+                          FeatherIcons.edit3,
+                          color: AcnooAppColors.k03,
+                        ),
+                      )
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget __buildPurchaseReturnList(
+    BuildContext context,
+    ReturnListController controller,
+  ) {
+    return Column(
+      children: [
+        // Total Purchase Return Overview
+        OverviewContainer(
+          amount: 20000,
+          title: 'Total Purchase Return',
+          bgColor: const Color(0xffD7FFEE),
+        ).marginAll(16),
+
+        // Purchase Return SearchField
+        AcnooSearchInputField().marginSymmetric(
+          horizontal: 16,
+        ),
+      ],
     );
   }
 }

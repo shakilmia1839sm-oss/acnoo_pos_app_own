@@ -1,28 +1,29 @@
-class ReturnSalesModel {
+class SalesReturnSalesModel {
   bool? success;
   Message? message;
-  Data? data;
+  Pagination? pagination;
 
-  ReturnSalesModel({this.success, this.message, this.data});
+  SalesReturnSalesModel({this.success, this.message, this.pagination});
 
-  factory ReturnSalesModel.fromJson(Map<String, dynamic> json) =>
-      ReturnSalesModel(
+  factory SalesReturnSalesModel.fromJson(Map<String, dynamic> json) =>
+      SalesReturnSalesModel(
         success: json["success"],
         message:
             json["message"] == null ? null : Message.fromJson(json["message"]),
-        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+        pagination:
+            json["data"] == null ? null : Pagination.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "message": message?.toJson(),
-        "data": data?.toJson(),
+        "data": pagination?.toJson(),
       };
 }
 
-class Data {
+class Pagination {
   int? currentPage;
-  List<ReturnData>? data;
+  List<SaleReturnData>? data;
   String? firstPageUrl;
   int? from;
   int? lastPage;
@@ -35,7 +36,7 @@ class Data {
   int? to;
   int? total;
 
-  Data({
+  Pagination({
     this.currentPage,
     this.data,
     this.firstPageUrl,
@@ -51,12 +52,12 @@ class Data {
     this.total,
   });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
+  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
         currentPage: json["current_page"],
         data: json["data"] == null
             ? []
-            : List<ReturnData>.from(
-                json["data"]!.map((x) => ReturnData.fromJson(x))),
+            : List<SaleReturnData>.from(
+                json["data"]!.map((x) => SaleReturnData.fromJson(x))),
         firstPageUrl: json["first_page_url"],
         from: json["from"],
         lastPage: json["last_page"],
@@ -93,7 +94,7 @@ class Data {
       };
 }
 
-class ReturnData {
+class SaleReturnData {
   int? id;
   int? businessId;
   int? saleId;
@@ -107,7 +108,7 @@ class ReturnData {
   num? paidDue;
   num? paidAmount;
   String? paymentBy;
-  dynamic dueInfo;
+  String? dueInfo;
   DateTime? returnDate;
   String? note;
   String? image;
@@ -120,7 +121,7 @@ class ReturnData {
   List<SaleReturnDetail>? saleReturnDetails;
   Sale? sale;
 
-  ReturnData({
+  SaleReturnData({
     this.id,
     this.businessId,
     this.saleId,
@@ -148,7 +149,7 @@ class ReturnData {
     this.sale,
   });
 
-  factory ReturnData.fromJson(Map<String, dynamic> json) => ReturnData(
+  factory SaleReturnData.fromJson(Map<String, dynamic> json) => SaleReturnData(
         id: json["id"],
         businessId: json["business_id"],
         saleId: json["sale_id"],
@@ -274,10 +275,7 @@ class BalanceInfo {
   String? openingBalance;
   String? openingBalanceType;
 
-  BalanceInfo({
-    this.openingBalance,
-    this.openingBalanceType,
-  });
+  BalanceInfo({this.openingBalance, this.openingBalanceType});
 
   factory BalanceInfo.fromJson(Map<String, dynamic> json) => BalanceInfo(
         openingBalance: json["opening_balance"],
@@ -316,7 +314,7 @@ class Sale {
   String? transactionid;
   DateTime? saleDate;
   DateTime? dueInstallmentDate;
-  int? numInstallment;
+  num? numInstallment;
   num? installmentAmount;
   int? installmentTypeId;
   List<String>? daysId;
@@ -325,6 +323,7 @@ class Sale {
   String? saleStatus;
   String? creditCash;
   String? paidStatus;
+  String? returnStatus;
   num? reward;
   int? status;
   DateTime? createdAt;
@@ -367,6 +366,7 @@ class Sale {
     this.saleStatus,
     this.creditCash,
     this.paidStatus,
+    this.returnStatus,
     this.reward,
     this.status,
     this.createdAt,
@@ -416,6 +416,7 @@ class Sale {
         saleStatus: json["sale_status"],
         creditCash: json["credit_cash"],
         paidStatus: json["paid_status"],
+        returnStatus: json["return_status"],
         reward: json["reward"],
         status: json["status"],
         createdAt: json["created_at"] == null
@@ -463,12 +464,13 @@ class Sale {
         "installment_amount": installmentAmount,
         "installment_type_id": installmentTypeId,
         "days_id":
-            daysId == null ? [] : List<String>.from(daysId!.map((x) => x)),
+            daysId == null ? [] : List<dynamic>.from(daysId!.map((x) => x)),
         "note": note,
         "image": image,
         "sale_status": saleStatus,
         "credit_cash": creditCash,
         "paid_status": paidStatus,
+        "return_status": returnStatus,
         "reward": reward,
         "status": status,
         "created_at": createdAt?.toIso8601String(),
@@ -487,7 +489,7 @@ class SaleDetail {
   int? warehouseId;
   String? stockCode;
   List<String>? serialNo;
-  List<String>? freeSerialNo;
+  List<dynamic>? freeSerialNo;
   List<String>? saleFreeSerialNo;
   int? saleFreeQuantity;
   int? quantity;
@@ -542,7 +544,7 @@ class SaleDetail {
             : List<String>.from(json["serial_no"]!.map((x) => x)),
         freeSerialNo: json["free_serial_no"] == null
             ? []
-            : List<String>.from(json["free_serial_no"]!.map((x) => x)),
+            : List<dynamic>.from(json["free_serial_no"]!.map((x) => x)),
         saleFreeSerialNo: json["sale_free_serial_no"] == null
             ? []
             : List<String>.from(json["sale_free_serial_no"]!.map((x) => x)),
@@ -745,12 +747,7 @@ class User {
   String? email;
   String? phone;
 
-  User({
-    this.id,
-    this.name,
-    this.email,
-    this.phone,
-  });
+  User({this.id, this.name, this.email, this.phone});
 
   factory User.fromJson(Map<String, dynamic> json) => User(
         id: json["id"],
@@ -795,10 +792,7 @@ class Message {
   String? message;
   String? alertType;
 
-  Message({
-    this.message,
-    this.alertType,
-  });
+  Message({this.message, this.alertType});
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],
