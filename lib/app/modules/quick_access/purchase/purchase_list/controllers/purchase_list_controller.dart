@@ -1,15 +1,15 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
-import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
-import '../../../../../data/invoice_print_model.dart' as settings;
-import '../../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../../data/products/purchase/purchase_list_model.dart' as plm;
+
+import '../../../due/model/due_model.dart' as dm;
+import '../../../../../data/business/due_list/due_list_model.dart' as dlm
+    show DueParty, BalanceInfo, DueCollect;
+
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 
@@ -23,11 +23,8 @@ class PurchaseListController extends GetxController
 
   final purchaseRepo = PurchaseRepoSingleton.instance;
 
-  var invoiceSettings = settings.InvoicePrintModel();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
-  final GetStorage _box = GetStorage();
 
-  final _storageKeys = AcnooLocalStorageKeys();
   //------------Purchase List Filter Properties------------//
   late final TextEditingController searchController = TextEditingController();
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
@@ -44,12 +41,12 @@ class PurchaseListController extends GetxController
   //------------Purchase List Filter Properties------------//
 
   //------------Purchase List Pagination Properties------------//
-  final PagingController<int, PurchaseData> pagingController =
+  final PagingController<int, plm.PurchaseData> pagingController =
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
 
-  Future<List<PurchaseData>> getPurchaseList(int pageKey) async {
-    PurchaseListModel? _data;
+  Future<List<plm.PurchaseData>> getPurchaseList(int pageKey) async {
+    plm.PurchaseListModel? _data;
     try {
       final result = await purchaseRepo.searchPurchaseList(
         nextPage: pageKey.toString(),
@@ -60,7 +57,7 @@ class PurchaseListController extends GetxController
       );
 
       if (result != null) {
-        _data = result['data'] as PurchaseListModel;
+        _data = result['data'] as plm.PurchaseListModel;
         _isLastPage =
             _data.data?.purchase?.currentPage == _data.data?.purchase?.lastPage;
 
@@ -93,7 +90,7 @@ class PurchaseListController extends GetxController
 
   RxNum totalPurchase = RxNum(0);
   RxNum totalDue = RxNum(0);
-  void calculateOverview(PurchaseListModel? purchaseListModel) {
+  void calculateOverview(plm.PurchaseListModel? purchaseListModel) {
     totalPurchase(0);
     totalDue(0);
     if (purchaseListModel == null) return;
@@ -109,14 +106,10 @@ class PurchaseListController extends GetxController
     pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
     );
-    getInvoiceSettings();
     super.onInit();
   }
 
-  Future<String?> handleGeneratingInvoice(PurchaseData purchaseData) async {
-    // bool _hasStoragePermission = await aph.getStoragePermission(Get.context!);
-    // if (!_hasStoragePermission) return null;
-
+  Future<String?> handleGeneratingInvoice(plm.PurchaseData purchaseData) async {
     String? _path;
     await Get.showOverlay(
       asyncFunction: () async {
@@ -134,53 +127,38 @@ class PurchaseListController extends GetxController
     return _path;
   }
 
-  //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Print Company Info': {
-      "Company Name": true.obs,
-      "Mobile number": true.obs,
-      "Email": true.obs,
-      "Address": true.obs,
-    },
-    'Print Taxes': {
-      "Total Item Quantity": true.obs,
-      "VAT/GST": true.obs,
-    },
-    'Action': {
-      "Print": true.obs,
-      "Pos Print": true.obs,
-      "Share": true.obs,
-    },
-  };
+  void handleDueCollection(plm.PurchaseData? purchaseData) {
+    if (purchaseData == null) return;
 
-  void getInvoiceSettings() {
-    if (_box.read(_storageKeys.invoiceSettings) != null) {
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    } else {
-      var data = settings.InvoicePrintModel(
-          action: settings.Action(
-            print: drawerSettings['Action']!['Print']!.value,
-            share: drawerSettings['Action']!['Pos Print']!.value,
-            posPrint: drawerSettings['Action']!['Share']!.value,
-          ),
-          printCompanyInfo: settings.PrintCompanyInfo(
-            companyName:
-                drawerSettings['Print Company Info']!['Company Name']!.value,
-            mobilenumber:
-                drawerSettings['Print Company Info']!['Mobile number']!.value,
-            address: drawerSettings['Print Company Info']!['Email']!.value,
-            email: drawerSettings['Print Company Info']!['Address']!.value,
-          ),
-          printTaxes: settings.PrintTaxes(
-            totalItemQuantity:
-                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
-            vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
-          ));
-      print(jsonEncode(data.toJson()));
-      var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings =
-          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
-    }
+    final _dueData = dm.DueData(
+      party: dlm.DueParty(
+        id: purchaseData.party?.id,
+        name: purchaseData.party?.name,
+        balance: purchaseData.party?.balance,
+        balanceInfo: dlm.BalanceInfo.fromJson(
+          purchaseData.party?.balanceInfo?.toJson() ?? {},
+        ),
+      ),
+      currentDueAmount: purchaseData.payableDueAmount,
+      // history: purchaseData.
+      //     ?.map((e) => dlm.DueCollect.fromJson(e.toJson()))
+      //     .toList(),
+      invoiceDate: purchaseData.purchaseDate,
+      invoiceGrandTotal: purchaseData.grandTotal,
+      invoiceID: purchaseData.id,
+      invoiceNumber:
+          (purchaseData.invoice != null && purchaseData.prefix != null)
+              ? '${purchaseData.prefix}${purchaseData.invoice}'
+              : null,
+      invoicePaidAmount: purchaseData.paidAmount,
+      invoiceTotalDue: purchaseData.dueAmount,
+      // totalDuePaidAmount: purchaseData.,
+      dueType: dm.DueType.PURCHASE,
+    );
+
+    Get.toNamed('/due-collection', arguments: {
+      'singleCollect': true,
+      'dueData': _dueData,
+    });
   }
 }
