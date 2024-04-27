@@ -111,12 +111,6 @@ class HomeScreenController extends GetxController {
       "navigation": "/purchase-list",
       "image": "assets/images/grid_menu/light_theme/grid_item09.png"
     },
-    {
-      "title": "Return List",
-      "color": 0xffEDEFFF,
-      "navigation": "/return-list",
-      "image": "assets/images/grid_menu/light_theme/grid_item09.png"
-    },
 
     /*{
       "title": "Loan List",
@@ -185,6 +179,12 @@ class HomeScreenController extends GetxController {
       "color": 0xffEDFAFF,
       "navigation": "/warehouse-list",
       "image": "assets/images/grid_menu/light_theme/grid_item19.png"
+    },
+    {
+      "title": "Return List",
+      "color": 0xffEDEFFF,
+      "navigation": "/return-list",
+      "image": "assets/images/grid_menu/light_theme/grid_item20.png"
     },
   ];
 
