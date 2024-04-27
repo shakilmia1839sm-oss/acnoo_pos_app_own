@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -522,3 +523,207 @@ class LossProfitInfoWidget extends StatelessWidget {
     );
   }
 }
+
+class TransactionOverviewCard extends StatelessWidget {
+  const TransactionOverviewCard({
+    super.key,
+    this.customerName,
+    required this.currentStatus,
+    required this.status,
+    required this.invoiceNumber,
+    required this.invoiceDate,
+    required this.calcValues,
+    this.calcValuesStyle,
+    this.customActionWidget,
+  });
+
+  final String? customerName;
+  final String currentStatus;
+  final Map<String, Color> status;
+  final String invoiceNumber;
+  final DateTime invoiceDate;
+  final Map<String, num> calcValues;
+  final Map<String, TextStyle?>? calcValuesStyle;
+  final List<Widget>? customActionWidget;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.topLeft,
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 9,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Customer Name
+                if (customerName != null)
+                  Text(
+                    customerName!,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
+                  ),
+                const SizedBox(height: 2),
+
+                // Status
+                Container(
+                  padding: REdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: status[currentStatus]?.withOpacity(0.10),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                  child: Text(
+                    currentStatus,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          letterSpacing: 0.2,
+                          color: status[currentStatus],
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+
+                // Calculation Values
+                ...calcValues.entries.map(
+                  (value) => Text.rich(
+                    TextSpan(
+                      text: value.key + " : ",
+                      children: [
+                        TextSpan(
+                          text:
+                              "${AcnooUtils.businessCurrency}${value.value.addCommaSeparator}",
+                        ),
+                      ],
+                    ),
+                    style: calcValuesStyle?[value.key] ??
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: AcnooAppColors.kParagraphColor,
+                            ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 7,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // Invoice Number
+                Text(
+                  "#" + invoiceNumber,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AcnooAppColors.k02,
+                        fontSize: 13,
+                      ),
+                ),
+
+                // Invoice Date
+                Text.rich(
+                  TextSpan(
+                    text: DateFormat('dd MMM yyyy').format(invoiceDate) + "\n",
+                    children: [
+                      TextSpan(
+                        text: DateFormat('hh:mm a').format(invoiceDate),
+                      )
+                    ],
+                  ),
+                  textAlign: TextAlign.end,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AcnooAppColors.kParagraphColor,
+                        fontSize: 13,
+                      ),
+                ),
+                SizedBox(height: customerName == null ? 8 : 30),
+
+                // Action Buttons
+                if (customActionWidget != null)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: customActionWidget!,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class DefaultTransactionAction<T> extends StatelessWidget {
+  const DefaultTransactionAction({
+    super.key,
+    this.onShare,
+    this.onPrint,
+    this.dotActions,
+    this.onSelected,
+    this.showDotMenu = true,
+    this.showShare = true,
+    this.showPrinter = true,
+  });
+  final void Function()? onShare;
+  final void Function()? onPrint;
+  final _DotActions<T>? dotActions;
+  final void Function(T value)? onSelected;
+  final bool showDotMenu;
+  final bool showShare;
+  final bool showPrinter;
+
+  final _iconColor = AcnooAppColors.k03;
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        if (showPrinter)
+          InkResponse(
+            onTap: onShare,
+            child: Icon(Icons.print, color: _iconColor),
+          ),
+        if (showPrinter) const SizedBox(width: 10),
+        if (showShare)
+          InkResponse(
+            onTap: onShare,
+            child: Icon(MdiIcons.share, color: _iconColor),
+          ),
+        if (showShare) const SizedBox(width: 10),
+        if (showDotMenu)
+          PopupMenuButton<T>(
+            child: Icon(
+              MdiIcons.dotsVertical,
+              color: _iconColor,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4),
+            ),
+            itemBuilder: (context) => dotActions ?? _defaultOptions(),
+            onSelected: onSelected,
+          ),
+      ],
+    );
+  }
+
+  _DotActions<T> _defaultOptions() => [
+        /*"Received",*/
+        "Return",
+        "Edit",
+        "Delete",
+      ]
+          .map<PopupMenuItem<T>>((item) => PopupMenuItem<T>(
+                child: Text(item),
+                value: item as T,
+              ))
+          .toList();
+}
+
+typedef _DotActions<T> = List<PopupMenuItem<T>>;
