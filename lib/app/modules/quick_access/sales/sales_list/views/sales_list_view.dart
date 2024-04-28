@@ -164,7 +164,7 @@ class SalesListView extends StatelessWidget {
                     onReceived: () => controller.handleDueCollection(item),
                     onReturn: () async {
                       if ((item.discount ?? 0) == 0) {
-                        await Get.toNamed('/return', arguments: {
+                        await Get.toNamed('/add-sale-return', arguments: {
                           'returnData': item,
                         })?.then((value) => controller.update());
                       } else {

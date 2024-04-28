@@ -108,7 +108,7 @@ abstract class Routes {
   static const NEW_PASSWORD = _Paths.NEW_PASSWORD;
   static const BANK_ACCOUNTS = _Paths.BANK_ACCOUNTS;
   static const ADD_BANK_ACCOUNT = _Paths.ADD_BANK_ACCOUNT;
-  static const RETURN = _Paths.RETURN;
+  static const RETURN = _Paths.ADD_SALE_RETURN;
   static const FEEDBACK_LIST = _Paths.FEEDBACK_LIST;
   static const PRODUCT_BRAND_MODEL_LIST = _Paths.PRODUCT_BRAND_MODEL_LIST;
   static const ADD_PRODUCT_BRAND_MODEL = _Paths.ADD_PRODUCT_BRAND_MODEL;
@@ -243,7 +243,7 @@ abstract class _Paths {
   static const NEW_PASSWORD = '/new-password';
   static const BANK_ACCOUNTS = '/bank-accounts';
   static const ADD_BANK_ACCOUNT = '/add-bank-account';
-  static const RETURN = '/return';
+  static const ADD_SALE_RETURN = '/add-sale-return';
   static const FEEDBACK_LIST = '/feedback-list';
   static const PRODUCT_BRAND_MODEL_LIST = '/product-brand-model-list';
   static const ADD_PRODUCT_BRAND_MODEL = '/add-product-brand-model';

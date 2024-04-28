@@ -833,7 +833,7 @@ class AppPages {
       binding: AddBankAccountBinding(),
     ),
     GetPage(
-      name: _Paths.RETURN,
+      name: _Paths.ADD_SALE_RETURN,
       page: () => const AddSaleReturnView(),
       binding: AddSaleReturnBinding(),
     ),
