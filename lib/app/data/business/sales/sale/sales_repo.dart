@@ -639,7 +639,7 @@ class _SalesRepository {
     }
   }
 
-  Future<rSm.SalesReturnSalesModel?> getReturnSaleList({
+  Future<rSm.SalesReturnListModel?> getReturnSaleList({
     String? fromDate,
     String? toDate,
     String? filter,
@@ -669,7 +669,7 @@ class _SalesRepository {
       );
 
       if (_response.statusCode == 200) {
-        final _data = rSm.SalesReturnSalesModel.fromJson(_response.data);
+        final _data = rSm.SalesReturnListModel.fromJson(_response.data);
 
         return _data;
       }

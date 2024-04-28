@@ -29,7 +29,7 @@ class ReturnListController extends GetxController
       PagingController(firstPageKey: 1);
 
   Future<void> fetchSalesReturnData(int pageKey) async {
-    rsm.SalesReturnSalesModel? _data;
+    rsm.SalesReturnListModel? _data;
     try {
       _data = await salesRepo.getReturnSaleList(
         nextPage: pageKey.toString(),
@@ -40,9 +40,9 @@ class ReturnListController extends GetxController
       );
 
       if (_data != null) {
-        final _newItems = _data.pagination?.data ?? [];
-        final _isLastPage =
-            _data.pagination?.lastPage == _data.pagination?.currentPage;
+        final _newItems = _data.data?.pagination?.saleReturnList ?? [];
+        final _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
 
         if (_isLastPage) {
           returnSalesPaging.appendLastPage(_newItems);
@@ -50,10 +50,21 @@ class ReturnListController extends GetxController
           final nextPageKey = pageKey + 1;
           returnSalesPaging.appendPage(_newItems, nextPageKey);
         }
+
+        _calculateOverview(saleReturnListModel: _data);
       }
     } catch (error) {
       returnSalesPaging.error = error;
     }
+  }
+
+  void _calculateOverview({
+    rsm.SalesReturnListModel? saleReturnListModel,
+  }) {
+    totalSalesReturn(0);
+    totalPurchaseReturn(0);
+    if (saleReturnListModel == null) return;
+    totalSalesReturn(saleReturnListModel.data?.totalGrandTotal ?? 0);
   }
   //------------Sales Return List Pagination Properties------------//
 

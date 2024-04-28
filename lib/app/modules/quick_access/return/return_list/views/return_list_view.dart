@@ -28,28 +28,60 @@ class ReturnListView extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: AcnooDateFilterDropdown(
                 onChanged: ({fromDate, toDate}) {
-                  // controller.fromDate = fromDate;
-                  // controller.toDate = toDate;
-                  // controller.pagingController.refresh();
+                  controller.fromDate = fromDate;
+                  controller.toDate = toDate;
+                  controller.returnSalesPaging.refresh();
                 },
               ),
             )
           ],
         ),
         body: AcnooScaffoldContainer(
-          topBar: Container(
-            width: double.maxFinite,
-            decoration: BoxDecoration(color: AcnooAppColors.kbg),
-            child: TabBar(
-              controller: controller.tabController,
-              tabs: ["Sales Return", "Purchase Return"]
-                  .map((e) => Tab(text: e))
-                  .toList(),
-              labelColor: AcnooAppColors.kPrimary,
-              unselectedLabelColor: AcnooAppColors.kParagraphColor,
-              labelPadding: EdgeInsets.zero,
-            ),
-          ),
+          topBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Obx(
+                () => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Total Sale Return Overview
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.totalSalesReturn.value,
+                        title: 'Total Sale Return',
+                        bgColor: const Color(0xffD7FFEE),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+
+                    // Total Purchase Return Overview
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: 20000,
+                        title: 'Total Purchase Return',
+                        bgColor: const Color(0xffFFD9D9),
+                      ),
+                    ),
+                  ],
+                ),
+              ).marginOnly(left: 16, right: 16, top: 16, bottom: 12),
+
+              // Tabbar
+              Container(
+                width: double.maxFinite,
+                decoration: BoxDecoration(color: AcnooAppColors.kbg),
+                child: TabBar(
+                  controller: controller.tabController,
+                  tabs: ["Sales Return", "Purchase Return"]
+                      .map((e) => Tab(text: e))
+                      .toList(),
+                  labelColor: AcnooAppColors.kPrimary,
+                  unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                  labelPadding: EdgeInsets.zero,
+                ),
+              ),
+            ],
+          ).marginOnly(bottom: 12),
           child: TabBarView(
             controller: controller.tabController,
             children: [
@@ -69,15 +101,6 @@ class ReturnListView extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Total Sale Return Overview
-        Obx(
-          () => OverviewContainer(
-            amount: controller.totalSalesReturn.value,
-            title: 'Total Sales Return',
-            bgColor: const Color(0xffD7FFEE),
-          ).marginAll(16),
-        ),
-
         // Sale Return SearchField
         AcnooSearchInputField(
           showFilterSuffix: false,
@@ -156,13 +179,6 @@ class ReturnListView extends StatelessWidget {
   ) {
     return Column(
       children: [
-        // Total Purchase Return Overview
-        OverviewContainer(
-          amount: 20000,
-          title: 'Total Purchase Return',
-          bgColor: const Color(0xffD7FFEE),
-        ).marginAll(16),
-
         // Purchase Return SearchField
         AcnooSearchInputField().marginSymmetric(
           horizontal: 16,
