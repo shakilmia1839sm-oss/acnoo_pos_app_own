@@ -32,11 +32,7 @@ class AddSaleReturnView extends StatelessWidget {
             child: Scaffold(
               appBar: AppBar(
                 title: Text(
-                  (controller.saleInvoice != null)
-                      ? 'Sales Return'
-                      : (controller.purchaseInvoice != null)
-                          ? 'Purchase Return'
-                          : 'Return',
+                  controller.isEditMode ? 'Edit Return' : 'Sale Return',
                 ),
               ),
 
@@ -70,19 +66,8 @@ class AddSaleReturnView extends StatelessWidget {
 
                           if (controller.formkey.currentState!.validate()) {
                             if (controller.isEditMode) {
-                              if (controller.saleInvoice != null &&
-                                  controller.purchaseInvoice == null) {
-                                // controller.handleReturnSaleEdit();
-                              } else {
-                                // controller.handleReturnPurchaseEdit();
-                              }
                             } else {
-                              if (controller.saleInvoice != null &&
-                                  controller.purchaseInvoice == null) {
-                                controller.handleReturnSale();
-                              } else {
-                                // controller.handleReturnPurchase();
-                              }
+                              controller.handleReturnSale();
                             }
                           }
                         },
