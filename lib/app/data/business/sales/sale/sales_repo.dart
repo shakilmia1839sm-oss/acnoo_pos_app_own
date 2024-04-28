@@ -202,6 +202,7 @@ class _SalesRepository {
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
+      num _itemQty = 0;
 
       item.selectedSerialNo?.forEach((element) {
         (item.freeSerialNo?.contains(element) ?? false)
@@ -212,7 +213,7 @@ class _SalesRepository {
       if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
         _saleFreeQuantity = _saleFreeSerial.length;
         if (_saleFreeQuantity > 0) {
-          item.quantity = item.quantity - _saleFreeQuantity;
+          _itemQty = item.quantity - _saleFreeQuantity;
         }
       } else {
         if (item.quantity <= (item.productQuantity ?? 0)) {
@@ -226,7 +227,7 @@ class _SalesRepository {
         "product_id": item.productId,
         "warehouse_id": item.warehouseId,
         "stock_code": item.stockCode,
-        "quantity": item.quantity,
+        "quantity": _itemQty,
         "free_quantity": item.freeQuantity,
         "sale_free_quantity": _saleFreeQuantity,
         "purchase_price": item.purchasePrice,
@@ -391,6 +392,7 @@ class _SalesRepository {
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
+      num _itemQty = 0;
 
       item.selectedSerialNo?.forEach((element) {
         (item.freeSerialNo?.contains(element) ?? false)
@@ -401,7 +403,7 @@ class _SalesRepository {
       if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
         _saleFreeQuantity = _saleFreeSerial.length;
         if (_saleFreeQuantity > 0) {
-          item.quantity = item.quantity - _saleFreeQuantity;
+          _itemQty = item.quantity - _saleFreeQuantity;
         }
       } else {
         if (item.quantity <= (item.productQuantity ?? 0)) {
@@ -415,7 +417,7 @@ class _SalesRepository {
         "product_id": item.productId,
         "warehouse_id": item.warehouseId,
         "stock_code": item.stockCode,
-        "quantity": item.quantity,
+        "quantity": _itemQty,
         "free_quantity": item.freeQuantity,
         "sale_free_quantity": _saleFreeQuantity,
         "purchase_price": item.purchasePrice,
