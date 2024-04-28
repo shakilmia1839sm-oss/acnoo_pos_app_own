@@ -123,25 +123,25 @@ class PurchaseListView extends StatelessWidget {
                     customerName: item.party?.name,
                     totalAmount: item.grandTotal ?? 0,
                     paidAmount: item.paidAmount ?? 0,
-                    dueAmount: item.dueAmount ?? 0,
+                    dueAmount: item.payableDueAmount ?? 0,
                     dateTime: item.purchaseDate,
                     transactionID: (item.prefix ?? '') + (item.invoice ?? ''),
-                    status: item.paidStatus ?? 'Paid',
+                    status: (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
                     customOptions: ["Return", "Edit"],
                     onReceived: () => print("On Received"),
                     onReturn: () async {
-                      if ((item.discount ?? 0) == 0) {
-                        await Get.toNamed('/return', arguments: {
-                          'returnData': item,
-                        })?.then(
-                          (value) => controller.update(),
-                        );
-                      } else {
-                        return showScaffoldToast(
-                          context: context,
-                          message: "Discounted purchase can't be returned.",
-                        );
-                      }
+                      // if ((item.discount ?? 0) == 0) {
+                      //   await Get.toNamed('/return', arguments: {
+                      //     'returnData': item,
+                      //   })?.then(
+                      //     (value) => controller.update(),
+                      //   );
+                      // } else {
+                      //   return showScaffoldToast(
+                      //     context: context,
+                      //     message: "Discounted purchase can't be returned.",
+                      //   );
+                      // }
                     },
                     onShareTap: () async {
                       final String? _path =

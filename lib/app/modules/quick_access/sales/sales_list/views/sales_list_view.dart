@@ -138,7 +138,7 @@ class SalesListView extends StatelessWidget {
                     dueAmount: item.payableDueAmount,
                     transactionID: "${item.prefix ?? ''}-${item.invoice ?? ''}",
                     dateTime: item.saleDate,
-                    status: (item.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
+                    status: (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
                     onPrintTap: () => Get.toNamed(
                       '/invoice-print-setting',
                       arguments: {'invoiceData': item},
