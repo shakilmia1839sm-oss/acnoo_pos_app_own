@@ -25,7 +25,7 @@ import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
 import '../../../../../data/products/types/types_model.dart' as pTm;
 import '../../../../../widgets/common_widgets.dart';
 
-class AddReturnController extends GetxController {
+class AddSaleReturnController extends GetxController {
   //--------API Repos---------//
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;

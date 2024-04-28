@@ -140,8 +140,8 @@ import '../modules/quick_access/purchase/add_purchase/bindings/add_purchase_bind
 import '../modules/quick_access/purchase/add_purchase/views/add_purchase_view.dart';
 import '../modules/quick_access/purchase/purchase_list/bindings/purchase_list_binding.dart';
 import '../modules/quick_access/purchase/purchase_list/views/purchase_list_view.dart';
-import '../modules/quick_access/return/add_return/bindings/add_return_binding.dart';
-import '../modules/quick_access/return/add_return/views/add_return_view.dart';
+import '../modules/quick_access/return/add_sale_return/bindings/add_sale_return_binding.dart';
+import '../modules/quick_access/return/add_sale_return/views/add_sale_return_view.dart';
 import '../modules/quick_access/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/quick_access/sales/add_items/views/add_items_view.dart';
 import '../modules/quick_access/sales/add_sales/bindings/add_sales_binding.dart';
@@ -834,8 +834,8 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.RETURN,
-      page: () => const AddReturnView(),
-      binding: AddReturnBinding(),
+      page: () => const AddSaleReturnView(),
+      binding: AddSaleReturnBinding(),
     ),
     GetPage(
       name: _Paths.FEEDBACK_LIST,

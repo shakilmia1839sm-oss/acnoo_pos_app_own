@@ -14,15 +14,15 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../sales/add_items/widgets/serial_no_popup.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
-import '../controllers/add_return_controller.dart';
+import '../controllers/add_sale_return_controller.dart';
 
-class AddReturnView extends StatelessWidget {
-  const AddReturnView({super.key});
+class AddSaleReturnView extends StatelessWidget {
+  const AddSaleReturnView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AddReturnController>(
-      init: AddReturnController(),
+    return GetBuilder<AddSaleReturnController>(
+      init: AddSaleReturnController(),
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
           // final _size = constraints.biggest;
@@ -623,7 +623,7 @@ class AddReturnView extends StatelessWidget {
 
   Future<void> _getSerialPopup(
     BuildContext context,
-    AddReturnController controller, {
+    AddSaleReturnController controller, {
     required tpm.TransactionableProduct returnItem,
   }) async {
     final _slResult = await showDialog(
