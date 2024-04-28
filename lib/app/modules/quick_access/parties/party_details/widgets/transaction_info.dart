@@ -525,21 +525,41 @@ class LossProfitInfoWidget extends StatelessWidget {
 }
 
 class TransactionOverviewCard extends StatelessWidget {
-  const TransactionOverviewCard({
+  TransactionOverviewCard({
     super.key,
     this.customerName,
-    required this.currentStatus,
+    this.currentStatus,
+    this.multiStatus,
     required this.status,
+    this.showMultiStatus = false,
     required this.invoiceNumber,
     required this.invoiceDate,
     required this.calcValues,
     this.calcValuesStyle,
     this.customActionWidget,
-  });
+  })  : assert(
+          !showMultiStatus || currentStatus == null,
+          'Can\'t use current status while using multi-status',
+        ),
+        assert(
+          !showMultiStatus || multiStatus != null && multiStatus.isNotEmpty,
+          'multiStatus cannot be empty when showMultiStatus is true',
+        ),
+        assert(
+          !showMultiStatus || multiStatus!.length == status.length,
+          'multiStatus and status length must be the same when using multi-status',
+        ),
+        assert(
+          !showMultiStatus ||
+              multiStatus!.every((element) => status.containsKey(element)),
+          'multiStatus elements must exactly match status map keys when showMultiStatus is false',
+        );
 
   final String? customerName;
-  final String currentStatus;
+  final String? currentStatus;
+  final List<String>? multiStatus;
   final Map<String, Color> status;
+  final bool showMultiStatus;
   final String invoiceNumber;
   final DateTime invoiceDate;
   final Map<String, num> calcValues;
@@ -560,7 +580,7 @@ class TransactionOverviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            flex: 9,
+            flex: 15,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -575,21 +595,26 @@ class TransactionOverviewCard extends StatelessWidget {
                 const SizedBox(height: 2),
 
                 // Status
-                Container(
-                  padding: REdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: status[currentStatus]?.withOpacity(0.10),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                  child: Text(
-                    currentStatus,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          letterSpacing: 0.2,
-                          color: status[currentStatus],
-                          fontWeight: FontWeight.w600,
-                        ),
+                Wrap(
+                  // crossAxisAlignment: CrossAxisAlignment.start,
+                  // mainAxisSize: MainAxisSize.min,
+                  children: List.generate(
+                    showMultiStatus ? (multiStatus?.length ?? 0) : 1,
+                    (index) => Padding(
+                      padding: const EdgeInsets.only(right: 4),
+                      child: _buildStatus(
+                        context,
+                        statusColor: showMultiStatus
+                            ? status[multiStatus?[index]]
+                            : status[currentStatus],
+                        status: showMultiStatus
+                            ? (multiStatus?[index] ?? '')
+                            : (currentStatus ?? ''),
+                      ),
+                    ),
                   ),
                 ),
+
                 const SizedBox(height: 8),
 
                 // Calculation Values
@@ -656,6 +681,28 @@ class TransactionOverviewCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildStatus(
+    BuildContext context, {
+    required String status,
+    Color? statusColor,
+  }) {
+    return Container(
+      padding: REdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: statusColor?.withOpacity(0.10),
+        borderRadius: BorderRadius.circular(2),
+      ),
+      child: Text(
+        status,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              letterSpacing: 0.2,
+              color: statusColor,
+              fontWeight: FontWeight.w600,
+            ),
       ),
     );
   }
