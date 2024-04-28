@@ -28,7 +28,7 @@ class ReturnListController extends GetxController
   final PagingController<int, rsm.SaleReturnData> returnSalesPaging =
       PagingController(firstPageKey: 1);
 
-  Future<void> fetchSalesData(int pageKey) async {
+  Future<void> fetchSalesReturnData(int pageKey) async {
     rsm.SalesReturnSalesModel? _data;
     try {
       _data = await salesRepo.getReturnSaleList(
@@ -50,8 +50,6 @@ class ReturnListController extends GetxController
           final nextPageKey = pageKey + 1;
           returnSalesPaging.appendPage(_newItems, nextPageKey);
         }
-      } else {
-        returnSalesPaging.appendLastPage([]);
       }
     } catch (error) {
       returnSalesPaging.error = error;
@@ -63,7 +61,7 @@ class ReturnListController extends GetxController
   void onInit() {
     tabController = TabController(length: 2, vsync: this);
     returnSalesPaging.addPageRequestListener(
-      (pageKey) => fetchSalesData(pageKey),
+      (pageKey) => fetchSalesReturnData(pageKey),
     );
     super.onInit();
   }

@@ -94,13 +94,12 @@ class ReturnListView extends StatelessWidget {
             ),
             child: PagedListView(
               pagingController: controller.returnSalesPaging,
-              padding: const EdgeInsets.only(bottom: 80),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               builderDelegate: PagedChildBuilderDelegate<rSm.SaleReturnData>(
                 itemBuilder: (context, item, index) {
                   return TransactionOverviewCard(
                     customerName: item.party?.name,
-                    currentStatus: ["Paid", "Due", "Return"][index],
+                    currentStatus: "Return",
                     status: <String, Color>{
                       "Paid": AcnooAppColors.k09,
                       "Due": AcnooAppColors.k05,
@@ -128,7 +127,13 @@ class ReturnListView extends StatelessWidget {
                         onShare: () {},
                       ),
                       InkResponse(
-                        onTap: () {},
+                        onTap: () async => await Get.toNamed(
+                          '/add-sale-return',
+                          arguments: {
+                            'isEditMode': true,
+                            'returnInvoice': item,
+                          },
+                        ),
                         child: Icon(
                           FeatherIcons.edit3,
                           color: AcnooAppColors.k03,
