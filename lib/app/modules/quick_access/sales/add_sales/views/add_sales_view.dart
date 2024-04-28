@@ -574,7 +574,7 @@ class AddSalesView extends StatelessWidget {
                                 ),
 
                           //Warehouse
-                          DropdownButtonFormField2(
+                          DropdownButtonFormField2<int?>(
                             hint: Text('Select Warehouse'),
                             decoration: InputDecoration(labelText: 'Warehouse'),
                             style: AcnooDropdownStyle.textStyle,
@@ -584,9 +584,10 @@ class AddSalesView extends StatelessWidget {
                             menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                             items: [
                               //First Item
-                              AcnooDropdownStyle.firstItem(
+                              AcnooDropdownStyle.firstItem<int?>(
                                 title: 'Select Warehouse',
                                 actionTitle: '+ Add New',
+                                value: -1,
                                 onTap: () async {
                                   controller.selectedWarehouse = null;
                                   await Get.offNamed(
@@ -603,16 +604,20 @@ class AddSalesView extends StatelessWidget {
                               ),
 
                               //Warehouse List
+                              DropdownMenuItem<int?>(
+                                child: Text('In-house'),
+                                value: null,
+                              ),
                               ...List.generate(
                                 controller.warehouseRepo.warehouseList.length,
-                                (index) => DropdownMenuItem(
+                                (index) => DropdownMenuItem<int?>(
                                   child: Text(controller.warehouseRepo
                                           .warehouseList[index].name ??
                                       'N/A'),
                                   value: controller
                                       .warehouseRepo.warehouseList[index].id,
                                 ),
-                              )
+                              ),
                             ],
                             value: controller.selectedWarehouse,
                             onChanged: (value) {
