@@ -1,5 +1,6 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -25,7 +26,7 @@ class ReturnListView extends StatelessWidget {
           title: const Text('Return List'),
           actions: [
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: AcnooDateFilterDropdown(
                 onChanged: ({fromDate, toDate}) {
                   controller.fromDate = fromDate;
@@ -52,7 +53,7 @@ class ReturnListView extends StatelessWidget {
                         bgColor: const Color(0xffD7FFEE),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const RSizedBox(width: 10),
 
                     // Total Purchase Return Overview
                     Expanded(
@@ -64,7 +65,7 @@ class ReturnListView extends StatelessWidget {
                     ),
                   ],
                 ),
-              ).marginOnly(left: 16, right: 16, top: 16, bottom: 12),
+              ).marginOnly(left: 20.w, right: 20.w, top: 20.h, bottom: 12.h),
 
               // Tabbar
               Container(
@@ -81,7 +82,7 @@ class ReturnListView extends StatelessWidget {
                 ),
               ),
             ],
-          ).marginOnly(bottom: 12),
+          ).marginOnly(bottom: 12.h),
           child: TabBarView(
             controller: controller.tabController,
             children: [
@@ -106,7 +107,7 @@ class ReturnListView extends StatelessWidget {
           showFilterSuffix: false,
           controller: controller.searchController,
         ).marginSymmetric(
-          horizontal: 16,
+          horizontal: 16.w,
         ),
 
         // Sale Return List
