@@ -153,6 +153,7 @@ class SaleData {
   String? saleStatus;
   String? creditCash;
   String? paidStatus;
+  String? returnStatus;
   num? reward;
   int? status;
   DateTime? createdAt;
@@ -202,6 +203,7 @@ class SaleData {
     this.saleStatus,
     this.creditCash,
     this.paidStatus,
+    this.returnStatus,
     this.reward,
     this.status,
     this.createdAt,
@@ -258,6 +260,7 @@ class SaleData {
         saleStatus: json["sale_status"],
         creditCash: json["credit_cash"],
         paidStatus: json["paid_status"],
+        returnStatus: json["return_status"],
         reward: json["reward"],
         status: json["status"],
         createdAt: json["created_at"] == null
@@ -357,8 +360,8 @@ class DueCollect {
   int? userId;
   String? invoice;
   int? paymentTypeId;
-  int? amount;
-  int? remainingDueAmount;
+  num? amount;
+  num? remainingDueAmount;
   DateTime? collectDate;
   String? note;
   int? bankId;
@@ -458,8 +461,8 @@ class DueInstallment {
   int? userId;
   String? invoice;
   int? paymentTypeId;
-  int? amount;
-  int? passAmount;
+  num? amount;
+  num? passAmount;
   int? passId;
   DateTime? collectDate;
   DateTime? receivedDate;
@@ -555,8 +558,8 @@ class Party {
   String? phone;
   String? email;
   String? address;
-  int? balance;
-  int? creditLimit;
+  num? balance;
+  num? creditLimit;
   BalanceInfo? balanceInfo;
 
   Party({
