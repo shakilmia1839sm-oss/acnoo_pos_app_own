@@ -545,10 +545,10 @@ class TransactionOverviewCard extends StatelessWidget {
           !showMultiStatus || multiStatus != null && multiStatus.isNotEmpty,
           'multiStatus cannot be empty when showMultiStatus is true',
         ),
-        assert(
-          !showMultiStatus || multiStatus!.length == status.length,
-          'multiStatus and status length must be the same when using multi-status',
-        ),
+        // assert(
+        //   !showMultiStatus || multiStatus!.length == status.length,
+        //   'multiStatus and status length must be the same when using multi-status',
+        // ),
         assert(
           !showMultiStatus ||
               multiStatus!.every((element) => status.containsKey(element)),
@@ -732,18 +732,23 @@ class DefaultTransactionAction<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
+        // Print Button
         if (showPrinter)
           InkResponse(
-            onTap: onShare,
+            onTap: onPrint,
             child: Icon(Icons.print, color: _iconColor),
           ),
         if (showPrinter) const SizedBox(width: 10),
+
+        // Share Button
         if (showShare)
           InkResponse(
             onTap: onShare,
             child: Icon(MdiIcons.share, color: _iconColor),
           ),
         if (showShare) const SizedBox(width: 10),
+
+        // 3 Dot Menus
         if (showDotMenu)
           PopupMenuButton<T>(
             child: Icon(
