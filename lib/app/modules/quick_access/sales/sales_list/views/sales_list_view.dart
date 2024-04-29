@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -130,59 +131,126 @@ class SalesListView extends StatelessWidget {
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<SaleData>(
-                  itemBuilder: (context, item, index) => TransactionInfoWidget(
+                    itemBuilder: (context, item, index) {
+                  final _alreadyReturned = (item.returnStatus != null ||
+                      (item.returnStatus
+                              ?.trim()
+                              .toLowerCase()
+                              .contains('return') ??
+                          false));
+                  final _hasDue = (item.payableDueAmount ?? 0) > 0;
+
+                  return TransactionOverviewCard(
                     customerName: item.party?.name,
-                    totalAmount:
-                        ((item.grandTotal ?? 0) + (item.interestAmount ?? 0)),
-                    paidAmount: item.paidAllAmount,
-                    dueAmount: item.payableDueAmount,
-                    transactionID: "${item.prefix ?? ''}-${item.invoice ?? ''}",
-                    dateTime: item.saleDate,
-                    status: (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                    onPrintTap: () => Get.toNamed(
-                      '/invoice-print-setting',
-                      arguments: {'invoiceData': item},
-                    ),
-                    onShareTap: () async {
-                      final String? _path =
-                          await controller.handleGeneratingInvoice(item);
+                    showMultiStatus: true,
+                    multiStatus: [
+                      // Check if Paid or Due
+                      ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
 
-                      if (_path != null) {
-                        final result = await Share.shareXFiles([XFile(_path)],
-                            text: 'Invoice');
+                      // Check if has return
+                      if (_alreadyReturned) "Return",
+                    ],
+                    status: <String, Color>{
+                      "Paid": AcnooAppColors.k09,
+                      "Due": AcnooAppColors.k05,
+                      "Return": AcnooAppColors.k07,
+                    },
+                    invoiceNumber: (item.prefix != null && item.invoice != null)
+                        ? "${item.prefix}-${item.invoice}"
+                        : 'N/A',
+                    invoiceDate: item.saleDate!,
+                    calcValues: <String, num>{
+                      "Total": item.grandTotal ?? 0,
+                      "Paid": item.paidAllAmount ?? 0,
+                      "Due": item.payableDueAmount ?? 0,
+                    },
+                    calcValuesStyle: <String, TextStyle?>{
+                      "Due": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AcnooAppColors.k05,
+                            fontWeight: FontWeight.w500,
+                          )
+                    },
+                    customActionWidget: [
+                      DefaultTransactionAction<String>(
+                        onPrint: () => Get.toNamed(
+                          '/invoice-print-setting',
+                          arguments: {'invoiceData': item},
+                        ),
+                        onShare: () async {
+                          final _path =
+                              await controller.handleGeneratingInvoice(item);
 
-                        if (result.status == ShareResultStatus.success) {
-                          print('Thank you for sharing the invoice!');
-                        }
-                      } else {
-                        return showScaffoldToast(
-                          context: context,
-                          message: 'Something went wrong, please try again',
-                        );
-                      }
-                    },
-                    onReceived: () => controller.handleDueCollection(item),
-                    onReturn: () async {
-                      if ((item.discount ?? 0) == 0) {
-                        await Get.toNamed('/add-sale-return', arguments: {
-                          'returnData': item,
-                        })?.then((value) => controller.update());
-                      } else {
-                        return showScaffoldToast(
-                          context: context,
-                          message: "Discounted sale can't be returned.",
-                        );
-                      }
-                    },
-                    onEdit: () async => await Get.toNamed(
-                      '/add-sales',
-                      arguments: {
-                        "isEditMode": true,
-                        "editSalesValue": item,
-                      },
-                    )?.then((value) => controller.update()),
-                  ),
-                ),
+                          if (_path != null) {
+                            final result = await Share.shareXFiles(
+                                [XFile(_path)],
+                                text: 'Invoice');
+
+                            if (result.status == ShareResultStatus.success) {
+                              print('Thank you for sharing the invoice!');
+                            }
+                          } else {
+                            return showScaffoldToast(
+                              context: context,
+                              message: 'Something went wrong, please try again',
+                            );
+                          }
+                        },
+                        dotActions: [
+                          if (_hasDue) "Receive",
+                          if (!_alreadyReturned) "Return",
+                          "Edit",
+                        ]
+                            .map<PopupMenuItem<String>>(
+                              (e) => PopupMenuItem<String>(
+                                child: Text(e),
+                                value: e.toLowerCase(),
+                              ),
+                            )
+                            .toList(),
+                        onSelected: (value) async {
+                          // Handle "receive" case
+                          if (value == "receive") {
+                            return controller.handleDueCollection(item);
+                          }
+
+                          // Handle "return" case
+                          if (value == "return") {
+                            if ((item.discount ?? 0) == 0) {
+                              await Get.toNamed('/add-sale-return', arguments: {
+                                'returnData': item,
+                              })?.then((value) => controller.update());
+                              return;
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message: "Discounted sale can't be returned.",
+                              );
+                            }
+                          }
+
+                          // Handle "edit" case
+                          if (value == "edit") {
+                            if (!_alreadyReturned) {
+                              await Get.toNamed(
+                                '/add-sales',
+                                arguments: {
+                                  "isEditMode": true,
+                                  "editSalesValue": item,
+                                },
+                              )?.then((value) => controller.update());
+                              return;
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message: 'Cannot edit returned sale',
+                              );
+                            }
+                          }
+                        },
+                      ),
+                    ],
+                  );
+                }),
               ),
             ),
           ),
