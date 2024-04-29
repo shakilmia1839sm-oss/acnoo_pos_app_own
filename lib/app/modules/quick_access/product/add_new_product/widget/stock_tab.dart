@@ -435,6 +435,9 @@ class StockTab extends StatelessWidget {
       context: context,
       builder: (popupContext) => PurchaseProductSerialNoPopup(
         productName: controller.productNameController.text,
+        checkList:
+            isFree ? controller.serialNumbers : controller.freeSerialNumbers,
+        isFree: isFree,
         previousSerialNumbers:
             isFree ? controller.freeSerialNumbers : controller.serialNumbers,
         newlyAddedSerials:

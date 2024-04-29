@@ -1250,6 +1250,8 @@ class __AddVariationPageState extends State<__AddVariationPage> {
       context: context,
       builder: (popupContext) => PurchaseProductSerialNoPopup(
         productName: '',
+        checkList: isFree ? mainQtySerial : freeQtySerial,
+        isFree: isFree,
         previousSerialNumbers: isFree ? freeQtySerial : mainQtySerial,
         newlyAddedSerials: isFree ? freeQtySerial : mainQtySerial,
         onSave: (updatedSL) => setState(() {

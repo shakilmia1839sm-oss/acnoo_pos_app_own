@@ -771,6 +771,16 @@ class AddItemsView extends StatelessWidget {
         builder: (popupContext) => controller.fromPurchase
             ? PurchaseProductSerialNoPopup(
                 productName: controller.itemNameController.text,
+                checkList: isFree
+                    ? [
+                        ...controller.availableSerial,
+                        ...controller.selectedSerial
+                      ]
+                    : [
+                        ...controller.availableFreeSerial,
+                        ...controller.selectedFreeSerial
+                      ],
+                isFree: isFree,
                 previousSerialNumbers: isFree
                     ? controller.availableFreeSerial
                     : controller.availableSerial,

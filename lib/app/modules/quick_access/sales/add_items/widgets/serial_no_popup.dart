@@ -333,6 +333,8 @@ class PurchaseProductSerialNoPopup extends StatefulWidget {
   const PurchaseProductSerialNoPopup({
     super.key,
     required this.productName,
+    required this.checkList,
+    required this.isFree,
     required this.previousSerialNumbers,
     required this.newlyAddedSerials,
     this.isEditMode = false,
@@ -340,6 +342,8 @@ class PurchaseProductSerialNoPopup extends StatefulWidget {
   });
 
   final String productName;
+  final List<String> checkList;
+  final bool isFree;
   final List<String> previousSerialNumbers;
   final List<String> newlyAddedSerials;
   final bool isEditMode;
@@ -367,6 +371,10 @@ class _PurchaseProductSerialNoPopupState
 
     if (_newSerialNo.any((element) => element.trim() == trimmedValue)) {
       return 'Serial No. already added';
+    }
+
+    if (widget.checkList.any((element) => element.trim() == trimmedValue)) {
+      return "Serial No. already added in ${widget.isFree ? "Main Serial" : "Free Serial"}";
     }
 
     return null;
