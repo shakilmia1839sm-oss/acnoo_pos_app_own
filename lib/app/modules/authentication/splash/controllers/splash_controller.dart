@@ -57,15 +57,18 @@ class SplashController extends GetxController
         _box.readData<bool>(storageKeys.onboardComplete) ?? false;
     final bool _profileUpdated =
         _box.readData<bool>(storageKeys.profileUpdated) ?? false;
-    final bool loggedIn = await _isLoggedIn();
+
+    final _apiResult = await _isLoggedIn();
+    final bool _loggedIn = _apiResult['loggedIn'] ?? false;
+    final bool _profileSetup = _apiResult['profileSetup'] ?? false;
 
     String route;
     Map<String, dynamic>? arguments;
 
     if (_onboardComplete) {
-      if (loggedIn) {
+      if (_loggedIn) {
         _businessSettings.token = _box.readData(storageKeys.bearerToken);
-        if (_profileUpdated) {
+        if (_profileSetup || _profileUpdated) {
           await _businessSettings.getBusinessSettings(reloadSettings: true);
           route = '/home';
         } else {
@@ -85,10 +88,16 @@ class SplashController extends GetxController
   //---------Splash Logic----------//
 
   //---------Check Login with Valid Token----------//
-  Future<bool> _isLoggedIn() async {
+  Future<Map<String, bool>> _isLoggedIn() async {
     final String? _token =
         await _box.readData<String?>(storageKeys.bearerToken);
-    return _token != null && await userAuthProvider.validateToken(_token);
+
+    final _result = await userAuthProvider.validateToken(_token);
+
+    return {
+      "loggedIn": _result != null,
+      "profileSetup": _result?.business != null,
+    };
   }
   //---------Check Login with Valid Token----------//
 

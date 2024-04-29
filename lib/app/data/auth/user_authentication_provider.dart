@@ -5,6 +5,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../core/exceptions/network_exeception.dart';
 import '../../../services/api_services/api_const.dart';
+import '../../data/user_info/user_info_model.dart';
 
 class UserAuthenticationProvider {
   final _apiConf = AcnooAppApi();
@@ -38,8 +39,8 @@ class UserAuthenticationProvider {
   //-----------Request Header-------------//
 
   //-----------Validate Token-------------//
-  Future<bool> validateToken(String? token) async {
-    if (token == null) return false;
+  Future<UserInfo?> validateToken(String? token) async {
+    if (token == null) return null;
 
     try {
       dio.Response _response = await _dioClient
@@ -53,10 +54,15 @@ class UserAuthenticationProvider {
           throw CustomTimeoutException(requestOptions: dio.RequestOptions());
         },
       );
+      if (_response.statusCode == 200) {
+        final _data = UserInfoModel.fromJson(_response.data);
+        return _data.data?.userInfo;
+      }
 
-      return _response.statusCode == 200;
+      return null;
     } on dio.DioException catch (e) {
-      return (e.response?.statusCode ?? 404) == 200;
+      print(e.toString());
+      return null;
     }
   }
   //-----------Validate Token-------------//
