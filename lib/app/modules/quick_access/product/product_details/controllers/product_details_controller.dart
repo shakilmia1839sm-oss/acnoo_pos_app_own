@@ -70,7 +70,6 @@ class ProductDetailsController extends GetxController {
       await productsRepo.updateProductList().then((_) => _updateDependency());
       return Get.back(closeOverlays: true);
     } else {
-      Get.close(1);
       return showScaffoldToast(
         context: Get.context!,
         message: _result['message']?.toString() ?? 'Unknown error.',

@@ -47,9 +47,12 @@ class ProductDetailsView extends StatelessWidget {
                     ShowRemoveAlert(
                       msg: 'Are you sure you want to delete this product?',
                       onCancel: () => Get.close(1),
-                      onYes: () => controller.deleteProduct(
-                        controller.product.id!,
-                      ),
+                      onYes: () {
+                        Get.close(1);
+                        controller.deleteProduct(
+                          controller.product.id!,
+                        );
+                      },
                     ),
                   ),
                   icon: Icon(IconlyBold.delete),
