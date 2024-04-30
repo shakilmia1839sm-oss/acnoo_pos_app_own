@@ -395,9 +395,10 @@ class AddNewProductController extends GetxController {
 
           if (result != null) {
             if (result['statusCode'] != 201) {
-              showScaffoldToast(
+              return showScaffoldToast(
                 context: Get.context!,
-                message: result['message']!['message'],
+                message: result['message']?['message']?.toString() ??
+                    'Something went wrong, please try again',
               );
             } else {
               await productRepo.updateProductList().then(
@@ -457,10 +458,10 @@ class AddNewProductController extends GetxController {
 
           if (result != null) {
             if (result['statusCode'] != 200) {
-              showScaffoldToast(
+              return showScaffoldToast(
                 context: Get.context!,
-                message:
-                    result['message']?['message'] ?? 'Unknown Error Occured',
+                message: result['message']?['message']?.toString() ??
+                    'Something went wrong, please try again',
               );
             } else {
               await productRepo.updateProductList().then(

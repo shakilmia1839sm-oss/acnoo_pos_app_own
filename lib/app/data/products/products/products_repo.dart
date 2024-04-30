@@ -32,6 +32,7 @@ class _ProductRepository {
         compact: false,
       ),
     );
+  final _cancelToken = dio.CancelToken();
   final Duration _defaultTimeOut = Duration(seconds: 20);
 
   List<Product> productList = <Product>[];
@@ -299,7 +300,11 @@ class _ProductRepository {
           .timeout(
         _defaultTimeOut,
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
       return {
@@ -482,7 +487,11 @@ class _ProductRepository {
           .timeout(
         _defaultTimeOut,
         onTimeout: () {
-          throw CustomTimeoutException(requestOptions: dio.RequestOptions());
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
       return {

@@ -100,7 +100,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
         currentVariation.capacity != null ||
         currentVariation.type != null;
     if (!_isValid) {
-      return "Variation should have at least 1 field";
+      return "Variation must have at least 1 field";
     }
 
     bool _alreadyAdded = widget.previousList.any((element) {
@@ -109,7 +109,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
               element?.weight?.id == currentVariation.weight?.id &&
               element?.capacity?.id == currentVariation.capacity?.id &&
               element?.type?.id == currentVariation.type?.id) &&
-          (element!.id != widget.variation!.id);
+          (element?.id != widget.variation?.id);
     });
 
     if (_alreadyAdded) {
@@ -705,12 +705,14 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                   _getSerialNoPopup(context);
                                 }
                               },
+                              /*
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return 'Quantity cannot be empty';
                                 }
                                 return null;
                               },
+                              */
                               inputFormatters: [
                                 AcnooInputNumberFormatter.commaSeparator,
                               ],
@@ -897,6 +899,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
 
                           // Purchase & Sales Price
                           Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // Purchase Price
                               Expanded(
@@ -912,6 +915,17 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                   ],
                                   onTap: () => AcnooUtils.clearIfZero(
                                       _purchasePriceController),
+                                  validator: (value) {
+                                    final qty =
+                                        int.tryParse(_qtyController.text) ?? 0;
+
+                                    if (qty > 0 &&
+                                        (value == null || value.isEmpty)) {
+                                      return "Purchase price is required";
+                                    }
+
+                                    return null;
+                                  },
                                 ).marginOnly(right: 12.fWidth(_size)),
                               ),
 
@@ -928,7 +942,19 @@ class __AddVariationPageState extends State<__AddVariationPage> {
                                     AcnooInputNumberFormatter.commaSeparator,
                                   ],
                                   onTap: () => AcnooUtils.clearIfZero(
-                                      _salesPriceController),
+                                    _salesPriceController,
+                                  ),
+                                  validator: (value) {
+                                    final _qty =
+                                        int.tryParse(_qtyController.text) ?? 0;
+
+                                    if (_qty > 0 &&
+                                        (value == null || value.isEmpty)) {
+                                      return "Sale price is required";
+                                    }
+
+                                    return null;
+                                  },
                                 ),
                               )
                             ],

@@ -7,7 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -116,14 +115,27 @@ class AddNewProductNewView extends StatelessWidget {
               child: TextButton(
                 onPressed: () {
                   if (controller.formKey.currentState!.validate()) {
-                    final _isVariation =
+                    final isVariation =
                         controller.selectedProductType.value?.name ==
                             'Variation';
-                    if (_isVariation) {
-                      if (controller.variationList.isEmpty) {
+                    final qty =
+                        int.tryParse(controller.productQtyController.text) ?? 0;
+
+                    if (isVariation && controller.variationList.isEmpty) {
+                      return showScaffoldToast(
+                        context: context,
+                        message: 'Variation List cannot be empty',
+                      );
+                    } else if (!isVariation && qty > 0) {
+                      final hasPurchasePrice =
+                          controller.purchasePriceController.text.isNotEmpty;
+                      final hasSalePrice =
+                          controller.salesPriceController.text.isNotEmpty;
+                      if (!hasSalePrice || !hasPurchasePrice) {
                         return showScaffoldToast(
                           context: context,
-                          message: 'Variation List cannot be empty',
+                          message:
+                              'Purchase & Sale price cannot be empty if product has quantity',
                         );
                       }
                     }
