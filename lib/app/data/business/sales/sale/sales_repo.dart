@@ -214,12 +214,16 @@ class _SalesRepository {
         _saleFreeQuantity = _saleFreeSerial.length;
         if (_saleFreeQuantity > 0) {
           _itemQty = item.quantity - _saleFreeQuantity;
+        } else {
+          _itemQty = _mainSerial.length;
         }
       } else {
         if (item.quantity <= (item.productQuantity ?? 0)) {
           _saleFreeQuantity = 0;
+          _itemQty = item.quantity;
         } else {
           _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+          _itemQty = item.quantity - _saleFreeQuantity;
         }
       }
 
@@ -404,12 +408,16 @@ class _SalesRepository {
         _saleFreeQuantity = _saleFreeSerial.length;
         if (_saleFreeQuantity > 0) {
           _itemQty = item.quantity - _saleFreeQuantity;
+        } else {
+          _itemQty = _mainSerial.length;
         }
       } else {
         if (item.quantity <= (item.productQuantity ?? 0)) {
           _saleFreeQuantity = 0;
+          _itemQty = item.quantity;
         } else {
           _saleFreeQuantity = item.quantity - (item.productQuantity ?? 0);
+          _itemQty = item.quantity - _saleFreeQuantity;
         }
       }
 
@@ -509,7 +517,6 @@ class _SalesRepository {
       };
     }
   }
-
   //------Edit Sale-------//
 
   //------Return Sale-------//
@@ -569,6 +576,8 @@ class _SalesRepository {
         _saleFreeQuantity = _saleFreeSerial.length;
         if (_saleFreeQuantity > 0) {
           _itemQty = item.quantity - _saleFreeQuantity;
+        } else {
+          _itemQty = _mainSerial.length;
         }
       } else {
         if (item.quantity <= (_refItem.productQuantity ?? 0)) {
@@ -579,6 +588,7 @@ class _SalesRepository {
           _itemQty = item.quantity - _saleFreeQuantity;
         }
       }
+
       final _fullReturn =
           item.productQuantity == (item.quantity + _saleFreeQuantity);
       return {
