@@ -234,6 +234,19 @@ class AddSaleReturnView extends StatelessWidget {
                                     itemCount: addedItems.length,
                                     itemBuilder: (context, index) {
                                       final _item = addedItems[index];
+
+                                      final _variation = [
+                                        _item.variation?.firstOrNull?.color
+                                            ?.name,
+                                        _item
+                                            .variation?.firstOrNull?.size?.name,
+                                        _item.variation?.firstOrNull?.weight
+                                            ?.name,
+                                        _item.variation?.firstOrNull?.capacity
+                                            ?.name,
+                                        _item
+                                            .variation?.firstOrNull?.type?.name,
+                                      ];
                                       return Padding(
                                         padding: REdgeInsets.only(
                                           top: index == 0 ? 12 : 0,
@@ -253,6 +266,7 @@ class AddSaleReturnView extends StatelessWidget {
                                             "4" => _item.wholesalePrice,
                                             _ => _item.salePrice,
                                           },
+                                          variation: _variation,
                                           selectedQty:
                                               _item.productQuantity ?? 0,
                                           hasSerialNo:
