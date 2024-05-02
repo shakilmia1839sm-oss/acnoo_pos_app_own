@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/quick_access/return/add_purchase_return/bindings/add_purchase_return_binding.dart';
+import '../modules/quick_access/return/add_purchase_return/views/add_purchase_return_view.dart';
 import '../modules/authentication/congratulation/bindings/congratulation_binding.dart';
 import '../modules/authentication/congratulation/views/congratulation_view.dart';
 import '../modules/authentication/forgot_password/bindings/forgot_password_binding.dart';
@@ -142,6 +144,8 @@ import '../modules/quick_access/purchase/purchase_list/bindings/purchase_list_bi
 import '../modules/quick_access/purchase/purchase_list/views/purchase_list_view.dart';
 import '../modules/quick_access/return/add_sale_return/bindings/add_sale_return_binding.dart';
 import '../modules/quick_access/return/add_sale_return/views/add_sale_return_view.dart';
+import '../modules/quick_access/return/return_list/bindings/return_list_binding.dart';
+import '../modules/quick_access/return/return_list/views/return_list_view.dart';
 import '../modules/quick_access/sales/add_items/bindings/add_items_binding.dart';
 import '../modules/quick_access/sales/add_items/views/add_items_view.dart';
 import '../modules/quick_access/sales/add_sales/bindings/add_sales_binding.dart';
@@ -216,8 +220,6 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/quick_access/return/return_list/bindings/return_list_binding.dart';
-import '../modules/quick_access/return/return_list/views/return_list_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
@@ -961,6 +963,11 @@ class AppPages {
       name: _Paths.RETURN_LIST,
       page: () => const ReturnListView(),
       binding: ReturnListBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PURCHASE_RETURN,
+      page: () => const AddPurchaseReturnView(),
+      binding: AddPurchaseReturnBinding(),
     ),
   ];
 }

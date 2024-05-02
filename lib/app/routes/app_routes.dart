@@ -134,6 +134,7 @@ abstract class Routes {
   static const INVOICE_PREFIX = _Paths.INVOICE_PREFIX;
   static const WAREHOUSE_DETAILS = _Paths.WAREHOUSE_DETAILS;
   static const RETURN_LIST = _Paths.RETURN_LIST;
+  static const ADD_PURCHASE_RETURN = _Paths.ADD_PURCHASE_RETURN;
 }
 
 abstract class _Paths {
@@ -269,4 +270,5 @@ abstract class _Paths {
   static const INVOICE_PREFIX = '/invoice-prefix';
   static const WAREHOUSE_DETAILS = '/warehouse-details';
   static const RETURN_LIST = '/return-list';
+  static const ADD_PURCHASE_RETURN = '/add-purchase-return';
 }
