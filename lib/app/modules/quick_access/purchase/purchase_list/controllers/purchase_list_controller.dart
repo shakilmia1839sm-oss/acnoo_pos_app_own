@@ -58,10 +58,10 @@ class PurchaseListController extends GetxController
 
       if (result != null) {
         _data = result['data'] as plm.PurchaseListModel;
-        _isLastPage =
-            _data.data?.purchase?.currentPage == _data.data?.purchase?.lastPage;
+        _isLastPage = _data.data?.pagination?.currentPage ==
+            _data.data?.pagination?.lastPage;
 
-        return _data.data?.purchase?.data ?? [];
+        return _data.data?.pagination?.purchaseList ?? [];
       }
     } catch (error) {
       print('Error fetching purchase list: $error');

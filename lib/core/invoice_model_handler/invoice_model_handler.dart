@@ -50,7 +50,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
               .toList() ??
           purchaseData?.purchaseDetails
               ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.product?.name,
+                    itemName: item.productStock?.product?.name,
                     quantity: item.quantity,
                     unitPrice: item.purchasePrice,
                     subtotalAmount: item.totalPrice,

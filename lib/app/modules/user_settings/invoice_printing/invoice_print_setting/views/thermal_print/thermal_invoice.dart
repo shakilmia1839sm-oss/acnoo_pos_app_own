@@ -95,7 +95,8 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                             ?.map((sale) => sale.productStock?.product?.name)
                             .toList() ??
                         controller.purchaseInvoice?.purchaseDetails
-                            ?.map((purchase) => purchase.product?.name)
+                            ?.map((purchase) =>
+                                purchase.productStock?.product?.name)
                             .toList() ??
                         [],
                     itemPrices: controller.saleInvoice?.saleDetails

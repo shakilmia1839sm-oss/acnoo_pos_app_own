@@ -61,14 +61,14 @@ class PurchaseReportController extends GetxController {
       if (result != null) {
         var _data = result['data'] as PurchaseListModel;
 
-        _isLastPage =
-            _data.data?.purchase?.lastPage == _data.data?.purchase?.currentPage;
+        _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
         totalPurchaseAmount =
             _data.data?.purchaseFilterTotal?.first.purchaseTotal ?? 0;
         totalPurchaseDue =
             _data.data?.purchaseFilterTotal?.first.purchaseDue ?? 0;
 
-        return _data.data?.purchase?.data ?? [];
+        return _data.data?.pagination?.purchaseList ?? [];
       }
     } catch (error) {
       print('Error fetching Purchases list: $error');

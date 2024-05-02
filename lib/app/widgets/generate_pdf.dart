@@ -1364,7 +1364,8 @@ FutureOr<String> generatePurchaseDocument(
                       ('${i + 1}'),
                       (saleInvoice.purchaseDetails!
                               .elementAt(i)
-                              .product
+                              .productStock
+                              ?.product
                               ?.name ??
                           'Not Found'),
                       ('Not Found'),
@@ -2986,7 +2987,8 @@ class __PurchaseReportItems extends pw.StatelessWidget {
                               width: (__innerColumnWidths[columnIndex] - 20)
                                   .pdfWidth(_size),
                               child: pw.Text(
-                                __itemInfo?.product?.name ?? 'N/A',
+                                __itemInfo?.productStock?.product?.name ??
+                                    'N/A',
                                 style: pw.Theme.of(context)
                                     .paragraphStyle
                                     .copyWith(

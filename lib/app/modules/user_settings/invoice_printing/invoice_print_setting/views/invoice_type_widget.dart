@@ -18,7 +18,7 @@ class _SalePurchaseInvoice extends StatelessWidget {
                   ?.map((sale) => sale.productStock?.product?.name)
                   .toList() ??
               controller.purchaseInvoice?.purchaseDetails
-                  ?.map((purchase) => purchase.product?.name)
+                  ?.map((purchase) => purchase.productStock?.product?.name)
                   .toList(),
           quantities: controller.saleInvoice?.saleDetails
                   ?.map((sale) => sale.quantity ?? 0)
