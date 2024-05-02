@@ -260,7 +260,9 @@ class SaleData {
         saleStatus: json["sale_status"],
         creditCash: json["credit_cash"],
         paidStatus: json["paid_status"],
-        returnStatus: ReturnStatus.values.byName(json["return_status"]),
+        returnStatus: json["return_status"] == null
+            ? null
+            : ReturnStatus.values.byName(json["return_status"]),
         reward: json["reward"],
         status: json["status"],
         createdAt: json["created_at"] == null
@@ -1012,9 +1014,8 @@ class Message {
 }
 
 enum ReturnStatus {
-  partial_return("Return"),
-  full_return("Full Return"),
-  none(null);
+  Return("Return"),
+  FullReturn("Full Return");
 
   final String? displayTag;
 
