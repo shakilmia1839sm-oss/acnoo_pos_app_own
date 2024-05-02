@@ -589,21 +589,21 @@ class _SalesRepository {
         }
       }
 
-      final _fullReturn =
-          item.productQuantity == (item.quantity + _saleFreeQuantity);
+      final _fullReturn = _refItem.quantity == item.quantity;
+
       return {
         "product_id": item.productId,
         "warehouse_id": item.warehouseId,
         "stock_code": item.stockCode,
         "quantity": _itemQty,
         "sale_free_quantity": _saleFreeQuantity,
-        "free_quantity": _fullReturn ? item.freeQuantity : 0,
+        "free_quantity": _fullReturn ? _refItem.freeQuantity : 0,
         "purchase_price": item.purchasePrice,
         "sale_price": item.salePrice,
         "total_price": _totalPrice,
         "serial_no": _mainSerial,
         "sale_free_serial_no": _saleFreeSerial,
-        "free_serial_no": _fullReturn ? item.freeSerialNo : [],
+        "free_serial_no": _fullReturn ? _refItem.selectedfreeSerialNo : [],
         "variation": _isStandard ? [] : _newVariation,
       };
     }).toList();
