@@ -131,6 +131,8 @@ class AddSalesController extends GetxController {
     }
 
     if (_data.saleDetails != null && _data.saleDetails!.isNotEmpty) {
+      final _partyType = _data.party?.partyType;
+
       for (final _saleItem in _data.saleDetails!) {
         final bool _isVariation =
             (_saleItem.variation != null && _saleItem.variation!.isNotEmpty);
@@ -190,39 +192,27 @@ class AddSalesController extends GetxController {
           _variationList.add(_variation);
         }
 
-        List<String>? _prevSerial = [];
-        List<String>? _selectedSerial = [];
-        List<String>? _prevFreeSerial = [];
-        List<String>? _selectedFreeSerial = [];
-        int _pQty = 0;
-        int _pFQty = 0;
-        if ((_saleItem.saleFreeQuantity ?? 0) > 0) {
-          _selectedSerial = [
-            ...(_saleItem.serialNo ?? []),
-            ...(_saleItem.saleFreeSerialNo ?? [])
-          ];
-
-          _pFQty = (_saleItem.saleFreeQuantity ?? 0) +
-              (_saleItem.freeQuantity ?? 0) +
-              (_saleItem.productStock?.freeQuantity ?? 0);
-        } else {
-          _selectedSerial = _saleItem.serialNo;
-          _pFQty = (_saleItem.freeQuantity ?? 0) +
-              (_saleItem.productStock?.freeQuantity ?? 0);
-        }
-        _prevSerial.addAll([
+        List<String>? _prevSerial = [
+          ...(_saleItem.serialNo ?? []),
           ...(_saleItem.productStock?.serialNo ?? []),
-          ...(_saleItem.serialNo ?? [])
-        ]);
-        _prevFreeSerial.addAll([
-          ...(_saleItem.productStock?.freeSerialNo ?? []),
+        ];
+        List<String>? _prevFreeSerial = [
           ...(_saleItem.freeSerialNo ?? []),
           ...(_saleItem.saleFreeSerialNo ?? []),
-        ]);
+          ...(_saleItem.productStock?.freeSerialNo ?? []),
+        ];
 
-        _selectedFreeSerial = _saleItem.freeSerialNo;
-        _pQty =
+        List<String>? _selectedSerial = [
+          ...(_saleItem.serialNo ?? []),
+          ...(_saleItem.saleFreeSerialNo ?? []),
+        ];
+        List<String>? _selectedFreeSerial = _saleItem.freeSerialNo;
+        int _pQty =
             (_saleItem.quantity ?? 0) + (_saleItem.productStock?.quantity ?? 0);
+
+        int _pFQty = (_saleItem.freeQuantity ?? 0) +
+            (_saleItem.saleFreeQuantity ?? 0) +
+            (_saleItem.productStock?.freeQuantity ?? 0);
 
         String? _warehouseName;
         if (_saleItem.warehouseId != null) {
@@ -238,15 +228,15 @@ class AddSalesController extends GetxController {
           productId: _saleItem.productId!.toString(),
           productName: _saleItem.productStock?.product?.name ?? '',
           purchasePrice: _saleItem.purchasePrice ?? 0,
-          salePrice: (_data.party?.partyType == "3"
+          salePrice: (_partyType == "3"
                   ? _saleItem.salePrice
                   : _saleItem.productStock?.salePrice) ??
               0,
-          wholesalePrice: (_data.party?.partyType == "4"
+          wholesalePrice: (_partyType == "4"
                   ? _saleItem.salePrice
                   : _saleItem.productStock?.wholesalePrice) ??
               0,
-          dealerPrice: (_data.party?.partyType == "2"
+          dealerPrice: (_partyType == "2"
                   ? _saleItem.salePrice
                   : _saleItem.productStock?.dealerPrice) ??
               0,
@@ -254,7 +244,8 @@ class AddSalesController extends GetxController {
               ? TransactionableProductType.VARIATION
               : TransactionableProductType.STANDARD,
           stockCode: _saleItem.stockCode,
-          quantity: _saleItem.quantity ?? 0,
+          quantity:
+              (_saleItem.quantity ?? 0) + (_saleItem.saleFreeQuantity ?? 0),
           serialNo: _prevSerial,
           selectedSerialNo: _selectedSerial,
           freeQuantity: _saleItem.freeQuantity ?? 0,

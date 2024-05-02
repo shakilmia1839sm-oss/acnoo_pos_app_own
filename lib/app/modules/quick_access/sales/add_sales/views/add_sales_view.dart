@@ -154,10 +154,12 @@ class AddSalesView extends StatelessWidget {
                                         firstDate: DateTime(2000),
                                         lastDate: DateTime(2030),
                                       ).then(
-                                        (selectedDate) =>
-                                            controller.dateController.text =
-                                                DateFormat('dd/MM/yyyy')
-                                                    .format(selectedDate!),
+                                        (selectedDate) => selectedDate == null
+                                            ? null
+                                            : controller.dateController.text =
+                                                DateFormat('dd/MM/yyyy').format(
+                                                selectedDate,
+                                              ),
                                       ),
                                     ),
                                   ),
@@ -185,9 +187,10 @@ class AddSalesView extends StatelessWidget {
                                           context: context,
                                           initialTime: TimeOfDay.now(),
                                         ).then(
-                                          (selectedTime) =>
-                                              controller.timeController.text =
-                                                  selectedTime!.format(context),
+                                          (selectedTime) => selectedTime == null
+                                              ? null
+                                              : controller.timeController.text =
+                                                  selectedTime.format(context),
                                         ),
                                       ).marginOnly(left: 10),
                                     ),
