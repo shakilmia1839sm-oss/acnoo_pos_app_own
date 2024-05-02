@@ -223,7 +223,9 @@ class PurchaseData {
             : DateTime.parse(json["purchase_date"]),
         dueDate:
             json["due_date"] == null ? null : DateTime.parse(json["due_date"]),
-        returnStatus: ReturnStatus.values.byName(json["return_status"]),
+        returnStatus: json["return_status"] == null
+            ? null
+            : ReturnStatus.values.byName(json["return_status"]),
         note: json["note"],
         image: json["image"],
         createdAt: json["created_at"] == null
@@ -776,9 +778,8 @@ class Message {
 }
 
 enum ReturnStatus {
-  partial_return("Return"),
-  full_return("Full Return"),
-  none(null);
+  Return("Return"),
+  FullReturn("Full Return");
 
   final String? displayTag;
 
