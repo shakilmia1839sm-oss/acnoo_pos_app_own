@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,6 +10,7 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../../../../data/business/sales/sale/return_sales_model.dart' as sRm;
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
@@ -42,20 +45,20 @@ class AddSaleReturnController extends GetxController {
   late final descriptionController = TextEditingController();
   //-------------------------Form Field Props-------------------------//
 
-  //-------------------------Invoice Data Retrival-------------------------//
+  //-------------------------Sale Invoice Data Retrival-------------------------//
   RxList<TransactionableProduct> addedItems = <TransactionableProduct>[].obs;
   List<TransactionableProduct> _refItems = <TransactionableProduct>[];
   int? saleId;
   slm.Party? invoiceParty;
   int? _invoicePaymentType;
-  Future<void> _setInvoiceData() async {
+  Future<void> _setSaleInvoiceData() async {
     final _data = Get.arguments?['returnData'];
     if (_data == null || _data is! slm.SaleData) return;
     invoiceParty = _data.party;
     saleId = _data.id;
 
     String? _invoiceNumber;
-    await _retriveAddedItems(_data);
+    await _retriveAddedSaleItems(_data);
 
     if ((_data.prefix != null && _data.prefix!.isNotEmpty) &&
         (_data.invoice != null && _data.invoice!.isNotEmpty)) {
@@ -76,19 +79,18 @@ class AddSaleReturnController extends GetxController {
     invoiceDueAmount(_data.dueAmount);
   }
 
-  Future<void> _retriveAddedItems(slm.SaleData? saleData) async {
+  Future<void> _retriveAddedSaleItems(slm.SaleData? saleData) async {
     if (saleData == null) return;
     addedItems.clear();
-
     _invoicePaymentType = saleData.paymentTypeId;
 
     for (final _saleItem in saleData.saleDetails!) {
+      //-----------Retrieve Variation List-----------//
       final bool _isVariation =
           (_saleItem.variation != null && _saleItem.variation!.isNotEmpty);
-
       List<pm.CustomVariation> _variationList = [];
+      wm.Warehouse? _warehouse;
       if (_isVariation) {
-        wm.Warehouse? _warehouse;
         if (_saleItem.productStock?.warehouseId != null) {
           await warehouseRepo.getWarehouseList().then(
                 (_) =>
@@ -120,70 +122,43 @@ class AddSaleReturnController extends GetxController {
             id: _saleItem.productStock?.type?.id,
             name: _saleItem.productStock?.type?.name,
           ),
-          purchasePrice: _saleItem.purchasePrice,
-          salePrice: saleData.party?.partyType == "3"
-              ? _saleItem.salePrice
-              : _saleItem.productStock?.salePrice,
-          dealerPrice: saleData.party?.partyType == "2"
-              ? _saleItem.salePrice
-              : _saleItem.productStock?.dealerPrice,
-          wholesalePrice: saleData.party?.partyType == "4"
-              ? _saleItem.salePrice
-              : _saleItem.productStock?.wholesalePrice,
-          discountType: _saleItem.productStock?.discountType,
-          discount: _saleItem.productStock?.discount,
-          quantity: _saleItem.productStock?.quantity,
-          freeQuantity: _saleItem.productStock?.freeQuantity,
-          serialNo: _saleItem.productStock?.serialNo,
-          freeSerialNo: _saleItem.productStock?.freeSerialNo,
           warehouse: _warehouse,
         );
         _variationList.add(_variation);
-      }
-
-      List<String>? _prevSerial = [];
-      List<String>? _selectedSerial = [];
-      List<String>? _prevFreeSerial = [];
-      List<String>? _selectedFreeSerial = [];
-      int _pQty = 0;
-      int _pFQty = 0;
-      if ((_saleItem.saleFreeQuantity ?? 0) > 0) {
-        _selectedSerial = [
-          ...(_saleItem.serialNo ?? []),
-          ...(_saleItem.saleFreeSerialNo ?? [])
-        ];
-
-        _pFQty = (_saleItem.saleFreeQuantity ?? 0) +
-            (_saleItem.freeQuantity ?? 0) +
-            (_saleItem.productStock?.freeQuantity ?? 0);
       } else {
-        _selectedSerial = _saleItem.serialNo;
-        _pFQty = (_saleItem.freeQuantity ?? 0) +
-            (_saleItem.productStock?.freeQuantity ?? 0);
-      }
-
-      _prevSerial = [
-        ...(_saleItem.productStock?.serialNo ?? []),
-        ...(_saleItem.serialNo ?? [])
-      ];
-      _prevFreeSerial = [
-        ...(_saleItem.productStock?.freeSerialNo ?? []),
-        ...(_saleItem.freeSerialNo ?? []),
-        ...(_saleItem.saleFreeSerialNo ?? []),
-      ];
-
-      _selectedFreeSerial = _saleItem.freeSerialNo;
-      _pQty =
-          (_saleItem.quantity ?? 0) + (_saleItem.productStock?.quantity ?? 0);
-
-      String? _warehouseName;
-      if (_saleItem.warehouseId != null) {
         await warehouseRepo.getWarehouseList().then(
-              (_) => _warehouseName = warehouseRepo.warehouseList
-                  .firstWhereOrNull((_w) => _w.id == _saleItem.warehouseId)
-                  ?.name,
+              (_) => _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+                  (element) => element.id == _saleItem.warehouseId),
             );
       }
+      //-----------Retrieve Variation List-----------//
+
+      List<String>? _prevSerial = [
+        ...(_saleItem.serialNo ?? []),
+        ...(_saleItem.productStock?.serialNo ?? []),
+      ];
+      List<String>? _prevFreeSerial = [
+        ...(_saleItem.freeSerialNo ?? []),
+        ...(_saleItem.saleFreeSerialNo ?? []),
+        ...(_saleItem.productStock?.freeSerialNo ?? []),
+      ];
+
+      List<String>? _selectedSerial = [
+        ...(_saleItem.serialNo ?? []),
+        ...(_saleItem.saleFreeSerialNo ?? []),
+      ];
+      List<String>? _selectedFreeSerial = [
+        ...(_saleItem.freeSerialNo ?? []),
+      ];
+
+      int _pQty =
+          (_saleItem.quantity ?? 0) + (_saleItem.productStock?.quantity ?? 0);
+      int _pFQty = (_saleItem.freeQuantity ?? 0) +
+          (_saleItem.saleFreeQuantity ?? 0) +
+          (_saleItem.productStock?.freeQuantity ?? 0);
+
+      int _sQty = (_saleItem.quantity ?? 0) + (_saleItem.saleFreeQuantity ?? 0);
+      int _sFQty = _saleItem.freeQuantity ?? 0;
 
       final _isPercentDiscount = _saleItem.discountType == "Percentage";
 
@@ -204,19 +179,21 @@ class AddSaleReturnController extends GetxController {
         );
       }
 
-      final _retrivedItem = TransactionableProduct(
+      final _partyType = saleData.party?.partyType;
+
+      final _retrivedRefItem = TransactionableProduct(
         productId: _saleItem.productId!.toString(),
         productName: _saleItem.productStock?.product?.name ?? '',
         purchasePrice: _saleItem.purchasePrice ?? 0,
-        salePrice: (saleData.party?.partyType == "3"
+        salePrice: (_partyType == "3"
                 ? _saleItem.salePrice
                 : _saleItem.productStock?.salePrice) ??
             0,
-        wholesalePrice: (saleData.party?.partyType == "4"
+        wholesalePrice: (_partyType == "4"
                 ? _saleItem.salePrice
                 : _saleItem.productStock?.wholesalePrice) ??
             0,
-        dealerPrice: (saleData.party?.partyType == "2"
+        dealerPrice: (_partyType == "2"
                 ? _saleItem.salePrice
                 : _saleItem.productStock?.dealerPrice) ??
             0,
@@ -224,14 +201,14 @@ class AddSaleReturnController extends GetxController {
             ? TransactionableProductType.VARIATION
             : TransactionableProductType.STANDARD,
         stockCode: _saleItem.stockCode,
-        quantity: _saleItem.quantity ?? 0,
-        serialNo: _prevSerial,
-        selectedSerialNo: _selectedSerial,
-        freeQuantity: _saleItem.freeQuantity ?? 0,
-        freeSerialNo: _prevFreeSerial,
-        selectedfreeSerialNo: _selectedFreeSerial,
         productQuantity: _pQty,
         productFreeQuantity: _pFQty,
+        quantity: _sQty,
+        freeQuantity: _sFQty,
+        serialNo: _prevSerial,
+        freeSerialNo: _prevFreeSerial,
+        selectedSerialNo: _selectedSerial,
+        selectedfreeSerialNo: _selectedFreeSerial,
         discount: _cashDiscount,
         discountInPercent: _percentDiscount,
         isPercentDiscount: _isPercentDiscount,
@@ -240,24 +217,24 @@ class AddSaleReturnController extends GetxController {
           name: _saleItem.productStock?.product?.unit?.name,
         ),
         warehouseId: _saleItem.productStock?.warehouseId,
-        warehouseName: _warehouseName,
+        warehouseName: _warehouse?.name,
         variation: _variationList,
       );
+      _refItems.add(_retrivedRefItem);
 
-      _refItems.add(_retrivedItem);
-      addedItems.add(
-        _retrivedItem.copyWith(
-          quantity: 0,
-          serialNo: _saleItem.serialNo,
-          selectedSerialNo: [],
-          freeQuantity: _saleItem.freeQuantity,
-          freeSerialNo: _saleItem.saleFreeSerialNo,
-          selectedfreeSerialNo: [],
-          productQuantity:
-              ((_saleItem.quantity ?? 0) + (_saleItem.saleFreeQuantity ?? 0)),
-          productFreeQuantity: _saleItem.saleFreeQuantity,
-        ),
-      );
+      int _returnMaxQty =
+          (_saleItem.quantity ?? 0) + (_saleItem.saleFreeQuantity ?? 0);
+
+      addedItems.add(_retrivedRefItem.copyWith(
+        productQuantity: _returnMaxQty,
+        productFreeQuantity: 0,
+        quantity: 0,
+        freeQuantity: 0,
+        serialNo: _saleItem.serialNo,
+        freeSerialNo: _saleItem.saleFreeSerialNo,
+        selectedSerialNo: [],
+        selectedfreeSerialNo: [],
+      ));
     }
   }
 
@@ -282,12 +259,211 @@ class AddSaleReturnController extends GetxController {
 
     return 0;
   }
+  //-------------------------Sale Invoice Data Retrival-------------------------//
 
   //---------------Check If Edit Mode---------------//
   bool isEditMode = false;
-  //---------------Check If Edit Mode---------------//
 
-  //-------------------------Invoice Data Retrival-------------------------//
+  Future<void> _checkIfEditMode(bool mode) async {
+    if (!mode || Get.arguments?['returnInvoice'] is! sRm.SaleReturnData) return;
+    final _data = Get.arguments?['returnInvoice'] as sRm.SaleReturnData;
+
+    // Set Return Invoice Number
+    if (_data.prefix?.isNotEmpty == true && _data.invoice?.isNotEmpty == true) {
+      invoiceNumberController.text = "${_data.prefix}-${_data.invoice}";
+    }
+
+    // Invoice Party
+    if (_data.party != null) {
+      invoiceParty = slm.Party.fromJson(_data.party!.toJson());
+      partyNameController.text = invoiceParty?.name ?? '';
+    }
+
+    // Retrieve Return Items
+    if (_data.sale?.saleDetails?.isNotEmpty == true &&
+        _data.saleReturnDetails?.isNotEmpty == true) {
+      addedItems.clear();
+      _invoicePaymentType = _data.sale?.paymentTypeId;
+
+      final _partyType = _data.party?.partyType;
+
+      final _saleList = _data.sale!.saleDetails!;
+      final _returnList = _data.saleReturnDetails!;
+
+      _saleList.forEach(
+        (sItem) {
+          final _returnedItem = _returnList.firstWhereOrNull(
+            (element) => element.productId == sItem.productId,
+          );
+
+          final bool _isVariation =
+              (sItem.variation != null && sItem.variation!.isNotEmpty);
+
+          List<pm.CustomVariation> _variationList = [];
+          if (_isVariation) {
+            wm.Warehouse? _warehouse;
+            if (sItem.warehouseId != null) {
+              warehouseRepo.getWarehouseList().then(
+                    (_) => _warehouse =
+                        warehouseRepo.warehouseList.firstWhereOrNull(
+                      (element) => element.id == sItem.warehouseId,
+                    ),
+                  );
+            }
+            final _variation = pm.CustomVariation(
+              id: _variationList.length + 1,
+              color: pCm.ProductColor(
+                id: sItem.productStock?.colorId,
+                name: sItem.productStock?.color?.name,
+              ),
+              size: pSm.ProductSize(
+                id: sItem.productStock?.size?.id,
+                name: sItem.productStock?.size?.name,
+              ),
+              weight: pWm.Weight(
+                id: sItem.productStock?.weight?.id,
+                name: sItem.productStock?.weight?.name,
+              ),
+              capacity: pCpm.Capacity(
+                id: sItem.productStock?.capacity?.id,
+                name: sItem.productStock?.capacity?.name,
+              ),
+              type: pTm.Types(
+                id: sItem.productStock?.type?.id,
+                name: sItem.productStock?.type?.name,
+              ),
+              purchasePrice: sItem.purchasePrice,
+              salePrice: _partyType == "3"
+                  ? sItem.salePrice
+                  : sItem.productStock?.salePrice,
+              dealerPrice: _partyType == "2"
+                  ? sItem.salePrice
+                  : sItem.productStock?.dealerPrice,
+              wholesalePrice: _partyType == "4"
+                  ? sItem.salePrice
+                  : sItem.productStock?.wholesalePrice,
+              discountType: sItem.productStock?.discountType,
+              discount: sItem.productStock?.discount,
+              quantity: sItem.quantity,
+              freeQuantity: sItem.freeQuantity,
+              serialNo: sItem.serialNo,
+              freeSerialNo: sItem.freeSerialNo,
+              lowQuantity: sItem.productStock?.lowQuantity,
+              warehouse: _warehouse,
+            );
+            _variationList.add(_variation);
+          }
+
+          String? _warehouseName;
+          if (sItem.warehouseId != null) {
+            warehouseRepo.getWarehouseList().then(
+                  (_) => _warehouseName = warehouseRepo.warehouseList
+                      .firstWhereOrNull((_w) => _w.id == sItem.warehouseId)
+                      ?.name,
+                );
+          }
+
+          final _isPercentDiscount = sItem.discountType == "Percentage";
+          num _cashDiscount = 0;
+          num _percentDiscount = 0;
+          if (_isPercentDiscount) {
+            _percentDiscount = sItem.discount ?? 0;
+            _cashDiscount = _calculateDiscount(
+              basePrice: sItem.productStock?.salePrice ?? 0,
+              value: _percentDiscount,
+              isPercent: true,
+            );
+          } else {
+            _cashDiscount = sItem.discount ?? 0;
+            _percentDiscount = _calculateDiscount(
+              basePrice: sItem.productStock?.salePrice ?? 0,
+              value: _percentDiscount,
+            );
+          }
+
+          List<String>? _prevSerial = [
+            ...(_returnedItem?.serialNo ?? []),
+            ...(sItem.serialNo ?? []),
+          ];
+
+          List<String>? _prevFreeSerial = [
+            ...(_returnedItem?.freeSerialNo ?? []),
+            ...(sItem.freeSerialNo ?? []),
+            ...(_returnedItem?.saleFreeSerialNo ?? []),
+            ...(sItem.saleFreeSerialNo ?? []),
+          ];
+          List<String>? _selectedSerial = [
+            ...(_returnedItem?.serialNo ?? []),
+            // ...(_returnedItem?.saleFreeSerialNo ?? []),
+          ];
+
+          List<String>? _selectedFreeSerial = [
+            ...(_returnedItem?.freeSerialNo ?? []),
+          ];
+
+          num _pQty = (sItem.quantity ?? 0) +
+              (sItem.saleFreeQuantity ?? 0) +
+              (_returnedItem?.quantity ?? 0) +
+              (_returnedItem?.saleFreeQuantity ?? 0);
+          num _pFQty =
+              (sItem.freeQuantity ?? 0) + (_returnedItem?.freeQuantity ?? 0);
+
+          final _retrivedItem = TransactionableProduct(
+            productId: sItem.productId!.toString(),
+            productName: sItem.productStock?.product?.name ?? 'N/A',
+            purchasePrice: sItem.purchasePrice ?? 0,
+            salePrice: (_partyType == "3"
+                    ? sItem.salePrice
+                    : sItem.productStock?.salePrice) ??
+                0,
+            wholesalePrice: (_partyType == "4"
+                    ? sItem.salePrice
+                    : sItem.productStock?.wholesalePrice) ??
+                0,
+            dealerPrice: (_partyType == "2"
+                    ? sItem.salePrice
+                    : sItem.productStock?.dealerPrice) ??
+                0,
+            productType: _isVariation
+                ? TransactionableProductType.VARIATION
+                : TransactionableProductType.STANDARD,
+            stockCode: sItem.stockCode,
+            quantity: _returnedItem?.quantity ?? 0,
+            freeQuantity: _returnedItem?.freeQuantity ?? 0,
+            selectedSerialNo: _selectedSerial,
+            selectedfreeSerialNo: _selectedFreeSerial,
+            serialNo: _prevSerial,
+            freeSerialNo: _prevFreeSerial,
+            productQuantity: _pQty.toInt(),
+            productFreeQuantity: _pFQty.toInt(),
+            discount: _cashDiscount,
+            discountInPercent: _percentDiscount,
+            isPercentDiscount: _isPercentDiscount,
+            unit: pm.Brand(
+              id: sItem.productStock?.product?.unitId,
+              // name: sItem.productStock?.product?.unit?.name,
+            ),
+            warehouseId: sItem.productStock?.warehouseId,
+            warehouseName: _warehouseName,
+            variation: _variationList,
+          );
+
+          _refItems.add(_retrivedItem);
+          addedItems.add(_retrivedItem);
+        },
+      );
+    }
+    print(addedItems.length);
+
+    //Return Date
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    invoiceTotalAmount(_data.sale?.grandTotal ?? 0);
+    invoicePaidAmount(_data.sale?.paidAmount ?? 0);
+    invoiceDueAmount(_data.sale?.dueAmount ?? 0);
+  }
+
+  //---------------Check If Edit Mode---------------//
 
   //-------------------------Return Calculation-------------------------//
   RxNum invoiceTotalAmount = RxNum(0);
@@ -370,7 +546,6 @@ class AddSaleReturnController extends GetxController {
     int _statusCode = _result['statusCode'];
 
     if (_statusCode >= 200 && _statusCode <= 299) {
-      salesRepo.items.clear();
       productRepo.updateProductList();
       partiesRepo.updatePartiesList();
 
@@ -391,7 +566,14 @@ class AddSaleReturnController extends GetxController {
 
   @override
   void onInit() async {
-    await _setInvoiceData().then((_) => update());
+    isEditMode = Get.arguments?['isEditMode'] ?? false;
+
+    if (isEditMode) {
+      await _checkIfEditMode(isEditMode).then((_) => update());
+    } else {
+      await _setSaleInvoiceData().then((_) => update());
+    }
+
     super.onInit();
   }
 }
