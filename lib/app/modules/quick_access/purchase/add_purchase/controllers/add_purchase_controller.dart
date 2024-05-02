@@ -24,12 +24,13 @@ import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/products/products_model.dart' as pdm;
-import '../../../../../data/products/colors/colors_model.dart' as pdc;
-import '../../../../../data/products/sizes/sizes_model.dart' as pds;
-import '../../../../../data/products/weight/weights_mode.dart' as pdw;
-import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
-import '../../../../../data/products/types/types_model.dart' as pdT;
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/types/types_model.dart' as pTm;
 
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//
@@ -138,62 +139,66 @@ class AddPurchaseController extends GetxController {
         final bool _isVariation = (_purchaseItem.variation != null &&
             _purchaseItem.variation!.isNotEmpty);
 
+        wm.Warehouse? _warehouse;
+        if (_purchaseItem.warehouseId != null) {
+          await warehouseRepo.getWarehouseList().then(
+                (_) =>
+                    _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+                  (element) =>
+                      element.id == _purchaseItem.productStock?.warehouseId,
+                ),
+              );
+        }
         List<pdm.CustomVariation> _variationList = [];
         if (_isVariation) {
-          for (final _v in _purchaseItem.variation!) {
-            final _variation = pdm.CustomVariation(
-              color: pdc.ProductColor(id: _v.colorId),
-              size: pds.ProductSize(id: _v.sizeId),
-              weight: pdw.Weight(id: _v.weightId),
-              capacity: pdcp.Capacity(id: _v.capacityId),
-              type: pdT.Types(id: _v.typeId),
-              // quantity: _v.quantity,
-              // serialNo: _v.serialNo,
-              // freeQuantity: _v.freeQuantity,
-              // freeSerialNo: _v.freeSerialNo,
-            );
-            _variationList.add(_variation);
-          }
-        }
-
-        List<String>? _prevSerial = [];
-        List<String>? _selectedSerial = [];
-        List<String>? _prevFreeSerial = [];
-        List<String>? _selectedFreeSerial = [];
-
-        if (!_isVariation) {
-          _prevSerial.addAll(
-            _purchaseItem.product?.productStocks?.firstOrNull?.serialNo ?? [],
-          );
-          _prevFreeSerial.addAll(
-            _purchaseItem.product?.productStocks?.firstOrNull?.freeSerialNo ??
-                [],
-          );
-        } else {
-          final _pVS = _purchaseItem.product?.productStocks?.firstWhereOrNull(
-            (prevData) => _variationList.any(
-              (currData) {
-                return prevData.colorId == currData.color?.id &&
-                    prevData.sizeId == currData.size?.id &&
-                    prevData.weightId == currData.weight?.id &&
-                    prevData.capacityId == currData.capacity?.id &&
-                    prevData.typeId == currData.type?.id;
-              },
+          final _variation = pdm.CustomVariation(
+            id: _variationList.length + 1,
+            color: pCm.ProductColor(
+              id: _purchaseItem.productStock?.color?.id,
+              name: _purchaseItem.productStock?.color?.name,
             ),
+            size: pSm.ProductSize(
+              id: _purchaseItem.productStock?.size?.id,
+              name: _purchaseItem.productStock?.size?.name,
+            ),
+            weight: pWm.Weight(
+              id: _purchaseItem.productStock?.weight?.id,
+              name: _purchaseItem.productStock?.weight?.name,
+            ),
+            capacity: pCpm.Capacity(
+              id: _purchaseItem.productStock?.capacity?.id,
+              name: _purchaseItem.productStock?.capacity?.name,
+            ),
+            type: pTm.Types(
+              id: _purchaseItem.productStock?.type?.id,
+              name: _purchaseItem.productStock?.type?.name,
+            ),
+            warehouse: _warehouse,
           );
-          _prevSerial.addAll(_pVS?.serialNo ?? []);
-          _prevFreeSerial.addAll(_pVS?.freeSerialNo ?? []);
+          _variationList.add(_variation);
         }
-        _selectedSerial = _purchaseItem.serialNo;
-        _selectedFreeSerial = _purchaseItem.freeSerialNo;
+
+        List<String> _prevSerial = [
+          ...(_purchaseItem.productStock?.serialNo ?? []),
+        ];
+        List<String> _prevFreeSerial = [
+          ...(_purchaseItem.productStock?.freeSerialNo ?? []),
+        ];
+
+        List<String>? _selectedSerial = [
+          ...(_purchaseItem.serialNo ?? []),
+        ];
+        List<String>? _selectedFreeSerial = [
+          ...(_purchaseItem.freeSerialNo ?? []),
+        ];
 
         final _retrivedItem = TransactionableProduct(
-          productId: _purchaseItem.productId?.toString() ?? '0',
-          productName: _purchaseItem.product?.name ?? '',
+          productId: _purchaseItem.productId!.toString(),
+          productName: _purchaseItem.productStock?.product?.name ?? '',
           purchasePrice: _purchaseItem.purchasePrice ?? 0,
           salePrice: _purchaseItem.salePrice ?? 0,
-          wholesalePrice: _purchaseItem.wholesalePrice ?? 0,
-          dealerPrice: _purchaseItem.dealerPrice ?? 0,
+          wholesalePrice: _purchaseItem.salePrice ?? 0,
+          dealerPrice: _purchaseItem.salePrice ?? 0,
           productType: _isVariation
               ? TransactionableProductType.VARIATION
               : TransactionableProductType.STANDARD,
@@ -204,18 +209,21 @@ class AddPurchaseController extends GetxController {
           freeQuantity: _purchaseItem.freeQuantity ?? 0,
           freeSerialNo: _prevFreeSerial,
           selectedfreeSerialNo: _selectedFreeSerial,
+          productQuantity: _purchaseItem.productStock?.quantity ?? 0,
+          productFreeQuantity: _purchaseItem.productStock?.freeQuantity,
           discount: _purchaseItem.discount,
-          discountInPercent: _purchaseItem.discountPercent,
-
+          discountInPercent: _purchaseItem.productStock?.discountPercent,
           isPercentDiscount:
               _purchaseItem.discountType?.trim().toLowerCase() != 'fixed',
-          unit: null,
-          warehouseId: _purchaseItem.warehouseId,
-          warehouseName: _purchaseItem.warehouse?.name,
-          // TODO : Add Variation ID later
-          // variationId: _purchaseItem,
+          unit: pdm.Brand(
+            id: _purchaseItem.productStock?.product?.unit?.id,
+            name: _purchaseItem.productStock?.product?.unit?.name,
+          ),
+          warehouseId: _purchaseItem.productStock?.warehouseId,
+          warehouseName: _warehouse?.name,
           variation: _variationList,
         );
+
         purchaseRepo.items.add(_retrivedItem);
       }
     }
