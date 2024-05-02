@@ -625,15 +625,20 @@ class AddSaleReturnView extends StatelessWidget {
     AddSaleReturnController controller, {
     required tpm.TransactionableProduct returnItem,
   }) async {
+    final _selectedSL = [
+      ...(returnItem.selectedSerialNo ?? []),
+      ...(returnItem.selectedfreeSerialNo ?? []),
+    ];
+
     final _slResult = await showDialog(
       context: context,
       builder: (popupContext) => SaleProductSerialNoPopup(
         productName: returnItem.productName,
         availableSerials: returnItem.serialNo ?? [],
-        selectedSerials: returnItem.selectedSerialNo ?? [],
+        selectedSerials: _selectedSL,
         freeSerials: returnItem.freeSerialNo,
         isEditMode: true,
-        onSave: (updatedSL) => returnItem.selectedSerialNo = updatedSL,
+        onSave: (updatedSL) {},
       ),
     );
 
