@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -527,7 +528,7 @@ class AddPurchaseController extends GetxController {
   //---------Amount Calculations----------//
 
   //---------Add Purchase Function----------//
-  void handleAddPurchase({Widget? loadingWidget}) {
+  void handleAddPurchase() {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.addPurchase(
@@ -559,8 +560,8 @@ class AddPurchaseController extends GetxController {
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message:
-                  result['message']?['message']?.toString() ?? 'Unknown Error',
+              message: result['message']?['message']?['message']?.toString() ??
+                  'Unknown Error',
             );
           } else {
             purchaseRepo.items.clear();
@@ -577,13 +578,13 @@ class AddPurchaseController extends GetxController {
           }
         }
       },
-      loadingWidget: loadingWidget,
+      loadingWidget: const AcnooLoadingWidget(),
     );
   }
   //---------Add Purchase Function----------//
 
   //---------Edit Purchase Function----------//
-  void handleEditPurchase({Widget? loadingWidget}) {
+  void handleEditPurchase() {
     Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
@@ -616,8 +617,8 @@ class AddPurchaseController extends GetxController {
           if (result['statusCode'] != 200) {
             showScaffoldToast(
               context: Get.context!,
-              message:
-                  result['message']?['message']?.toString() ?? 'Unknown Error',
+              message: result['message']?['message']?['message']?.toString() ??
+                  'Unknown Error',
             );
           } else {
             purchaseRepo.items.clear();
@@ -634,7 +635,7 @@ class AddPurchaseController extends GetxController {
           }
         }
       },
-      loadingWidget: loadingWidget,
+      loadingWidget: const AcnooLoadingWidget(),
     );
   }
   //---------Edit Purchase Function----------//
