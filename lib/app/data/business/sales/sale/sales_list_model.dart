@@ -153,7 +153,7 @@ class SaleData {
   String? saleStatus;
   String? creditCash;
   String? paidStatus;
-  String? returnStatus;
+  ReturnStatus? returnStatus;
   num? reward;
   int? status;
   DateTime? createdAt;
@@ -260,7 +260,7 @@ class SaleData {
         saleStatus: json["sale_status"],
         creditCash: json["credit_cash"],
         paidStatus: json["paid_status"],
-        returnStatus: json["return_status"],
+        returnStatus: ReturnStatus.values.byName(json["return_status"]),
         reward: json["reward"],
         status: json["status"],
         createdAt: json["created_at"] == null
@@ -1009,4 +1009,14 @@ class Message {
         "message": message,
         "alert-type": alertType,
       };
+}
+
+enum ReturnStatus {
+  partial_return("Return"),
+  full_return("Full Return"),
+  none(null);
+
+  final String? displayTag;
+
+  const ReturnStatus(this.displayTag);
 }
