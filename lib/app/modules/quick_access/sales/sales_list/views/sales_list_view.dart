@@ -132,11 +132,11 @@ class SalesListView extends StatelessWidget {
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<SaleData>(
                     itemBuilder: (context, item, index) {
-                  final _alreadyReturned = (item.returnStatus != null ||
+                  final _fullReturned = (item.returnStatus != null ||
                       (item.returnStatus
                               ?.trim()
                               .toLowerCase()
-                              .contains('return') ??
+                              .contains('full return') ??
                           false));
                   final _hasDue = (item.payableDueAmount ?? 0) > 0;
 
@@ -148,7 +148,7 @@ class SalesListView extends StatelessWidget {
                       ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
 
                       // Check if has return
-                      if (_alreadyReturned) "Return",
+                      if (_fullReturned) "Return",
                     ],
                     status: <String, Color>{
                       "Paid": AcnooAppColors.k09,
@@ -197,7 +197,7 @@ class SalesListView extends StatelessWidget {
                         },
                         dotActions: [
                           if (_hasDue) "Receive",
-                          if (!_alreadyReturned) "Return",
+                          if (_fullReturned) "Return",
                           "Edit",
                         ]
                             .map<PopupMenuItem<String>>(
@@ -230,7 +230,7 @@ class SalesListView extends StatelessWidget {
 
                           // Handle "edit" case
                           if (value == "edit") {
-                            if (!_alreadyReturned) {
+                            if (!_fullReturned) {
                               await Get.toNamed(
                                 '/add-sales',
                                 arguments: {
