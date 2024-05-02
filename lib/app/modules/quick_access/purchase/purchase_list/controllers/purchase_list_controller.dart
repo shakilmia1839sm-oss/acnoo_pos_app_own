@@ -8,7 +8,7 @@ import '../../../../../data/products/purchase/purchase_list_model.dart' as plm;
 
 import '../../../due/model/due_model.dart' as dm;
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm
-    show DueParty, BalanceInfo, DueCollect;
+    show DueParty, BalanceInfo;
 
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';

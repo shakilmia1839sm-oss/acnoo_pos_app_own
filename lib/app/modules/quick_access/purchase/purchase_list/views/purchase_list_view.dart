@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -119,63 +120,128 @@ class PurchaseListView extends StatelessWidget {
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
-                  itemBuilder: (context, item, index) => TransactionInfoWidget(
+                    itemBuilder: (context, item, index) {
+                  final _hasReturn = item.returnStatus != null;
+
+                  final _hasDue = (item.payableDueAmount ?? 0) > 0;
+                  final _fullReturn =
+                      item.returnStatus == ReturnStatus.FullReturn;
+
+                  return TransactionOverviewCard(
                     customerName: item.party?.name,
-                    totalAmount: item.grandTotal ?? 0,
-                    paidAmount: item.paidAmount ?? 0,
-                    dueAmount: item.payableDueAmount ?? 0,
-                    dateTime: item.purchaseDate,
-                    transactionID: (item.prefix ?? '') + (item.invoice ?? ''),
-                    status: (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                    customOptions: ["Return", "Edit"],
-                    onReceived: () => print("On Received"),
-                    onReturn: () async {
-                      // if ((item.discount ?? 0) == 0) {
-                      //   await Get.toNamed('/return', arguments: {
-                      //     'returnData': item,
-                      //   })?.then(
-                      //     (value) => controller.update(),
-                      //   );
-                      // } else {
-                      //   return showScaffoldToast(
-                      //     context: context,
-                      //     message: "Discounted purchase can't be returned.",
-                      //   );
-                      // }
-                    },
-                    onShareTap: () async {
-                      final String? _path =
-                          await controller.handleGeneratingInvoice(item);
+                    showMultiStatus: true,
+                    multiStatus: [
+                      // Check if Paid or Due
+                      ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
 
-                      if (_path != null) {
-                        final result = await Share.shareXFiles([XFile(_path)],
-                            text: 'Invoice');
-
-                        if (result.status == ShareResultStatus.success) {
-                          print('Thank you for sharing the invoice!');
-                        }
-                      } else {
-                        showScaffoldToast(
-                          context: context,
-                          message: 'Something went wrong, please try again',
-                        );
-                      }
+                      // Check if has return
+                      if (_hasReturn) item.returnStatus!.displayTag!,
+                    ],
+                    status: <String, Color>{
+                      "Paid": AcnooAppColors.k09,
+                      "Due": AcnooAppColors.k05,
+                      "Return": AcnooAppColors.k07,
+                      "Full Return": AcnooAppColors.k07,
                     },
-                    onEdit: () async => await Get.toNamed(
-                      '/add-purchase',
-                      arguments: {
-                        "isEditMode": true,
-                        "editPurchaseValue": item,
-                      },
-                    )?.then(
-                      (value) => controller.pagingController.refresh(),
-                    ),
-                    onPrintTap: () => Get.toNamed(
-                      '/invoice-print-setting',
-                      arguments: {'invoiceData': item},
-                    ),
-                  ),
-                ),
+                    invoiceNumber: (item.prefix != null && item.invoice != null)
+                        ? "${item.prefix}-${item.invoice}"
+                        : 'N/A',
+                    invoiceDate: item.purchaseDate!,
+                    calcValues: <String, num>{
+                      "Total": item.grandTotal ?? 0,
+                      "Paid": ((item.grandTotal ?? 0) -
+                          (item.payableDueAmount ?? 0)),
+                      "Due": item.payableDueAmount ?? 0,
+                    },
+                    calcValuesStyle: <String, TextStyle?>{
+                      "Due": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AcnooAppColors.k05,
+                            fontWeight: FontWeight.w500,
+                          )
+                    },
+                    customActionWidget: [
+                      DefaultTransactionAction<String>(
+                        onPrint: () => Get.toNamed(
+                          '/invoice-print-setting',
+                          arguments: {'invoiceData': item},
+                        ),
+                        onShare: () async {
+                          final _path =
+                              await controller.handleGeneratingInvoice(item);
+
+                          if (_path != null) {
+                            final result = await Share.shareXFiles(
+                                [XFile(_path)],
+                                text: 'Invoice');
+
+                            if (result.status == ShareResultStatus.success) {
+                              print('Thank you for sharing the invoice!');
+                            }
+                          } else {
+                            return showScaffoldToast(
+                              context: context,
+                              message: 'Something went wrong, please try again',
+                            );
+                          }
+                        },
+                        dotActions: [
+                          if (_hasDue) "Payment",
+                          if (!_fullReturn) "Return",
+                          "Edit",
+                        ]
+                            .map<PopupMenuItem<String>>(
+                              (e) => PopupMenuItem<String>(
+                                child: Text(e),
+                                value: e.toLowerCase(),
+                              ),
+                            )
+                            .toList(),
+                        onSelected: (value) async {
+                          // Handle "receive" case
+                          if (value == "payment") {
+                            return controller.handleDueCollection(item);
+                          }
+
+                          // Handle "return" case
+                          if (value == "return") {
+                            if ((item.discount ?? 0) == 0) {
+                              await Get.toNamed('/add-purchase-return',
+                                  arguments: {
+                                    'returnData': item,
+                                  })?.then((value) => controller.update());
+                              return;
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message:
+                                    "Discounted purchase can't be returned.",
+                              );
+                            }
+                          }
+
+                          // Handle "edit" case
+                          if (value == "edit") {
+                            if (!_hasReturn) {
+                              await Get.toNamed(
+                                '/add-purchase',
+                                arguments: {
+                                  "isEditMode": true,
+                                  "editPurchaseValue": item,
+                                },
+                              )?.then((value) => controller.update());
+                              return;
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message: 'Cannot edit returned purchase',
+                              );
+                            }
+                          }
+                        },
+                      ),
+                    ],
+                  );
+                }),
               ),
             ),
           ),
