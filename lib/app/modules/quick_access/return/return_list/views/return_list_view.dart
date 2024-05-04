@@ -15,6 +15,9 @@ import '../controllers/return_list_controller.dart';
 
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
 
+import '../../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
+
 class ReturnListView extends StatelessWidget {
   const ReturnListView({super.key});
   @override
@@ -32,6 +35,7 @@ class ReturnListView extends StatelessWidget {
                   controller.fromDate = fromDate;
                   controller.toDate = toDate;
                   controller.returnSalesPaging.refresh();
+                  controller.returnPurchasePaging.refresh();
                 },
               ),
             )
@@ -58,7 +62,7 @@ class ReturnListView extends StatelessWidget {
                     // Total Purchase Return Overview
                     Expanded(
                       child: OverviewContainer(
-                        amount: 20000,
+                        amount: controller.totalPurchaseReturn.value,
                         title: 'Total Purchase Return',
                         bgColor: const Color(0xffFFD9D9),
                       ),
@@ -105,10 +109,9 @@ class ReturnListView extends StatelessWidget {
         // Sale Return SearchField
         AcnooSearchInputField(
           showFilterSuffix: false,
-          controller: controller.searchController,
-        ).marginSymmetric(
-          horizontal: 16.w,
-        ),
+          controller: controller.saleSearchController,
+          onChanged: (value) => controller.returnSalesPaging.refresh(),
+        ).marginSymmetric(horizontal: 16.w),
 
         // Sale Return List
         Flexible(
@@ -179,11 +182,75 @@ class ReturnListView extends StatelessWidget {
     ReturnListController controller,
   ) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         // Purchase Return SearchField
-        AcnooSearchInputField().marginSymmetric(
-          horizontal: 16,
-        ),
+        AcnooSearchInputField(
+          showFilterSuffix: false,
+          controller: controller.purchaseSearchController,
+          onChanged: (value) => controller.returnPurchasePaging.refresh(),
+        ).marginSymmetric(horizontal: 16.w),
+
+        // Purchase Return List
+        Flexible(
+          child: RefreshIndicator.adaptive(
+            onRefresh: () async => await Future.sync(
+              () => controller.returnPurchasePaging.refresh(),
+            ),
+            child: PagedListView(
+              pagingController: controller.returnPurchasePaging,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              builderDelegate: PagedChildBuilderDelegate<prlm.PurchaseReturn>(
+                itemBuilder: (context, item, index) {
+                  return TransactionOverviewCard(
+                    customerName: item.party?.name,
+                    currentStatus: "Return",
+                    status: <String, Color>{
+                      "Paid": AcnooAppColors.k09,
+                      "Due": AcnooAppColors.k05,
+                      "Return": AcnooAppColors.k07,
+                    },
+                    invoiceNumber: (item.prefix != null && item.invoice != null)
+                        ? "${item.prefix}-${item.invoice}"
+                        : 'N/A',
+                    invoiceDate: item.returnDate!,
+                    calcValues: <String, num>{
+                      "Total": item.grandTotal ?? 0,
+                      "Paid": item.paidAmount ?? 0,
+                      "Return": item.paidAmount ?? 0,
+                    },
+                    calcValuesStyle: <String, TextStyle?>{
+                      "Return":
+                          Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: Colors.red,
+                                fontWeight: FontWeight.w500,
+                              )
+                    },
+                    customActionWidget: [
+                      DefaultTransactionAction(
+                        showDotMenu: false,
+                        onShare: () {},
+                      ),
+                      InkResponse(
+                        onTap: () async => await Get.toNamed(
+                          '/add-purchase-return',
+                          arguments: {
+                            'isEditMode': true,
+                            'returnInvoice': item,
+                          },
+                        ),
+                        child: Icon(
+                          FeatherIcons.edit3,
+                          color: AcnooAppColors.k03,
+                        ),
+                      )
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        )
       ],
     );
   }

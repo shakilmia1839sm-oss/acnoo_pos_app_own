@@ -13,6 +13,7 @@ import '../../../widgets/constants.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import '../products/transactionable_product_model.dart' as tlm;
 import 'purchase_list_model.dart';
+import 'purchase_return_list_model.dart' as prlm;
 
 class _PurchaseRepository {
   final GetStorage _box = GetStorage();
@@ -457,6 +458,48 @@ class _PurchaseRepository {
         "statusCode": -1,
         "message": e.response?.data,
       };
+    }
+  }
+
+  Future<prlm.PurchaseReturnListModel?> getReturnPurchaseList({
+    String? fromDate,
+    String? toDate,
+    String? filter,
+    String? searchQuery,
+    String? nextPage,
+    int? perPage = 20,
+  }) async {
+    Map<String, dynamic> _queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "filter": filter,
+      "search": searchQuery,
+      "page": nextPage,
+      "per_page": perPage,
+    };
+
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.purchaseReturn,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        queryParameters: _queryParam,
+      );
+
+      if (_response.statusCode == 200) {
+        final _data = prlm.PurchaseReturnListModel.fromJson(_response.data);
+
+        return _data;
+      }
+
+      return null;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
     }
   }
 }

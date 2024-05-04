@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
+import '../../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 
 class ReturnListController extends GetxController
     with GetTickerProviderStateMixin {
@@ -17,7 +19,8 @@ class ReturnListController extends GetxController
   late TabController tabController;
 
   //------------Sales Return List Filter Properties------------//
-  late final searchController = TextEditingController();
+  late final saleSearchController = TextEditingController();
+  late final purchaseSearchController = TextEditingController();
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   //------------Sales Return List Filter Properties------------//
@@ -27,13 +30,15 @@ class ReturnListController extends GetxController
   RxNum totalPurchaseReturn = RxNum(0);
   final PagingController<int, rsm.SaleReturnData> returnSalesPaging =
       PagingController(firstPageKey: 1);
+  final PagingController<int, prlm.PurchaseReturn> returnPurchasePaging =
+      PagingController(firstPageKey: 1);
 
   Future<void> fetchSalesReturnData(int pageKey) async {
     rsm.SalesReturnListModel? _data;
     try {
       _data = await salesRepo.getReturnSaleList(
         nextPage: pageKey.toString(),
-        searchQuery: searchController.text,
+        searchQuery: saleSearchController.text,
         fromDate: fromDate,
         toDate: toDate,
         // filter: selectedFilter,
@@ -58,13 +63,50 @@ class ReturnListController extends GetxController
     }
   }
 
+  Future<void> fetchPurchaseReturnData(int pageKey) async {
+    prlm.PurchaseReturnListModel? _data;
+    try {
+      _data = await purchaseRepo.getReturnPurchaseList(
+        nextPage: pageKey.toString(),
+        searchQuery: purchaseSearchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
+        // filter: selectedFilter,
+      );
+
+      if (_data != null) {
+        final _newItems = _data.data?.pagination?.purchaseReturnList ?? [];
+        final _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
+
+        if (_isLastPage) {
+          returnPurchasePaging.appendLastPage(_newItems);
+        } else {
+          final nextPageKey = pageKey + 1;
+          returnPurchasePaging.appendPage(_newItems, nextPageKey);
+        }
+
+        _calculateOverview(purchaseReturnListModel: _data);
+      }
+    } catch (error) {
+      returnPurchasePaging.error = error;
+    }
+  }
+
   void _calculateOverview({
     rsm.SalesReturnListModel? saleReturnListModel,
+    prlm.PurchaseReturnListModel? purchaseReturnListModel,
   }) {
-    totalSalesReturn(0);
-    totalPurchaseReturn(0);
-    if (saleReturnListModel == null) return;
-    totalSalesReturn(saleReturnListModel.data?.totalGrandTotal ?? 0);
+    // totalSalesReturn(0);
+    // totalPurchaseReturn(0);
+    // if (saleReturnListModel == null || purchaseReturnListModel == null) return;
+    if (saleReturnListModel != null) {
+      totalSalesReturn(saleReturnListModel.data?.totalGrandTotal ?? 0);
+    }
+
+    if (purchaseReturnListModel != null) {
+      totalPurchaseReturn(purchaseReturnListModel.data?.totalGrandTotal ?? 0);
+    }
   }
   //------------Sales Return List Pagination Properties------------//
 
@@ -73,6 +115,9 @@ class ReturnListController extends GetxController
     tabController = TabController(length: 2, vsync: this);
     returnSalesPaging.addPageRequestListener(
       (pageKey) => fetchSalesReturnData(pageKey),
+    );
+    returnPurchasePaging.addPageRequestListener(
+      (pageKey) => fetchPurchaseReturnData(pageKey),
     );
     super.onInit();
   }
