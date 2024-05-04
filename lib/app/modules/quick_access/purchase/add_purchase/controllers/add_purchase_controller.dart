@@ -560,8 +560,8 @@ class AddPurchaseController extends GetxController {
           if (result['statusCode'] != 201) {
             showScaffoldToast(
               context: Get.context!,
-              message: result['message']?['message']?['message']?.toString() ??
-                  'Unknown Error',
+              message:
+                  result['message']?['message']?.toString() ?? 'Unknown Error',
             );
           } else {
             purchaseRepo.items.clear();
