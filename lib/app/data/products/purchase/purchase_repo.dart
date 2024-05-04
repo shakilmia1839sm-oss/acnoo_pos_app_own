@@ -9,8 +9,9 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 
 import '../../../../services/api_services/api_const.dart';
+import '../../../widgets/constants.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import '../products/transactionable_product_model.dart';
+import '../products/transactionable_product_model.dart' as tlm;
 import 'purchase_list_model.dart';
 
 class _PurchaseRepository {
@@ -18,7 +19,7 @@ class _PurchaseRepository {
   final _apiConf = AcnooAppApi();
   final _storageKeys = AcnooLocalStorageKeys();
 
-  List<TransactionableProduct> items = <TransactionableProduct>[];
+  List<tlm.TransactionableProduct> items = <tlm.TransactionableProduct>[];
   PurchaseListModel? purchaseList;
 
   var purchaseLists = <PurchaseData>[].obs;
@@ -55,7 +56,7 @@ class _PurchaseRepository {
     required int userID,
     required String purchaseDate,
     String? dueDate,
-    required List<TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> items,
     required num totalAmount,
     num? discountAmount,
     num? discountInPercent,
@@ -82,7 +83,7 @@ class _PurchaseRepository {
       final item = items[index];
       List<Map<String, dynamic>> _newVariation = [];
       final bool _isStandard =
-          item.productType == TransactionableProductType.STANDARD;
+          item.productType == tlm.TransactionableProductType.STANDARD;
       if (item.variation != null && item.variation!.isNotEmpty) {
         for (var _v in item.variation!) {
           _newVariation.add({
@@ -167,7 +168,7 @@ class _PurchaseRepository {
     required int userID,
     required String purchaseDate,
     String? dueDate,
-    required List<TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> items,
     required num totalAmount,
     num? discountAmount,
     num? discountInPercent,
@@ -196,7 +197,7 @@ class _PurchaseRepository {
         final item = items[index];
         List<Map<String, dynamic>> _newVariation = [];
         final bool _isStandard =
-            item.productType == TransactionableProductType.STANDARD;
+            item.productType == tlm.TransactionableProductType.STANDARD;
         if (item.variation != null && item.variation!.isNotEmpty) {
           for (var _v in item.variation!) {
             _newVariation.add({
@@ -361,6 +362,101 @@ class _PurchaseRepository {
       print(response.data);
     } catch (e) {
       print(e);
+    }
+  }
+
+  Future<Map<String, dynamic>?> addPurchaseReturn({
+    required int purchaseId,
+    int? partyId,
+    required int userId,
+    required String returnDate,
+    required List<tlm.TransactionableProduct> items,
+    required num totalAmount,
+    num discount = 0,
+    required num grandTotal,
+    required num paidAmount,
+    required String paymentBy,
+    required String paymentTypeId,
+    String? note,
+    File? image,
+  }) async {
+    String? _imageBase64 =
+        image != null ? await AcnooUtils.imageToBase64(image) : null;
+
+    // Item Conversion
+    List<Map<String, dynamic>> _returnItems = items.map((item) {
+      List<Map<String, dynamic>> _newVariation = [];
+      bool _isStandard =
+          item.productType == tlm.TransactionableProductType.STANDARD;
+
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        _newVariation = item.variation!.map((v) {
+          return {
+            'color_id': v.color?.id,
+            'size_id': v.size?.id,
+            'weight_id': v.weight?.id,
+            'capacity_id': v.capacity?.id,
+            'type_id': v.type?.id,
+          };
+        }).toList();
+      }
+
+      final _fullReturn = item.productQuantity == item.quantity;
+
+      return {
+        "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
+        "stock_code": item.stockCode,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": item.purchasePrice * item.quantity,
+        "serial_no": item.selectedSerialNo,
+        "free_serial_no": _fullReturn ? item.freeSerialNo : [],
+        "variation": _isStandard ? [] : _newVariation,
+      };
+    }).toList();
+
+    final _newReturn = {
+      "purchase_id": purchaseId,
+      "party_id": partyId,
+      "user_id": userId,
+      "return_date": returnDate,
+      "items": _returnItems,
+      "total_amount": totalAmount,
+      "discount": discount,
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "payment_by": paymentBy,
+      "payment_type_id": paymentTypeId,
+      "note": note,
+      "image": _imageBase64,
+    };
+
+    log(jsonEncode(_newReturn));
+
+    try {
+      dio.Response response = await _dioClient.post(
+        _apiConf.baseUrl + _apiConf.purchaseReturn,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        data: _newReturn,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
     }
   }
 }

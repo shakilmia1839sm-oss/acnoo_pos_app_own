@@ -5,7 +5,9 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/parties/parties_repo.dart';
-import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
@@ -21,12 +23,15 @@ import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
 import '../../../../../data/products/weight/weights_mode.dart' as pWm;
 import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
 import '../../../../../data/products/types/types_model.dart' as pTm;
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class AddPurchaseReturnController extends GetxController {
   //--------API Repos---------//
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
-  final salesRepo = SalesRepoSingleton.instance;
+  final purchaseRepo = PurchaseRepoSingleton.instance;
   final partiesRepo = PartiesRepoSingleton.instance;
   final warehouseRepo = WarehouseRepository.getInstance();
   //--------API Repos---------//
@@ -430,6 +435,60 @@ class AddPurchaseReturnController extends GetxController {
     if (tempImage != null) {
       image(tempImage);
       update();
+    }
+  }
+
+  Future<void> handleReturnPurchase() async {
+    if (invoiceParty == null || userInfoRepo.userInfo == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await purchaseRepo.addPurchaseReturn(
+        purchaseId: purchaseId!,
+        partyId: invoiceParty!.id,
+        userId: userInfoRepo.userInfo!.id!,
+        returnDate: dateController.text.addTimeWithDate(
+          DateFormat("hh:mm:ss").format(DateTime.now()),
+        ),
+        items: addedItems,
+        totalAmount: calculateReturnTotal(),
+        grandTotal: calculateReturnTotal(),
+        paidAmount: calculateReturnTotal(),
+        paymentBy: selectedPayment.value,
+        paymentTypeId: _invoicePaymentType!.toString(),
+        image: image.value,
+        note: descriptionController.text,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      productRepo.updateProductList();
+      partiesRepo.updatePartiesList();
+
+      final _purchaseReturnInvoice =
+          _result['message']?['data']?['purchase_return'];
+      prlm.PurchaseReturn _returnInvoice =
+          prlm.PurchaseReturn.fromJson(_purchaseReturnInvoice);
+
+      Get.offNamed(
+        '/invoice-print-setting',
+        arguments: {'invoiceData': _returnInvoice},
+      );
+      print(_purchaseReturnInvoice);
+    } else {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?["message"]?.toString() ?? 'Unknown error',
+      );
     }
   }
   //-----------Image Picker Functions----------//

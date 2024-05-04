@@ -63,6 +63,7 @@ class AcnooAppApi {
 
   //Purchase
   final String purchase = "/purchase";
+  final String purchaseReturn = "/purchase-return";
 
   //Banks
   final String banks = "/bank";

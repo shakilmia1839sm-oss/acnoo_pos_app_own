@@ -54,23 +54,23 @@ class AddPurchaseReturnView extends StatelessWidget {
                     Expanded(
                       child: TextButton(
                         onPressed: () {
-                          // final _hasSelectedQty = controller.addedItems
-                          //     .any((element) => element.quantity > 0);
+                          final _hasSelectedQty = controller.addedItems
+                              .any((element) => element.quantity > 0);
 
-                          // if (!_hasSelectedQty) {
-                          //   showScaffoldToast(
-                          //     context: Get.context!,
-                          //     message: 'Return quantity cannot be 0',
-                          //   );
-                          //   return;
-                          // }
+                          if (!_hasSelectedQty) {
+                            showScaffoldToast(
+                              context: Get.context!,
+                              message: 'Return quantity cannot be 0',
+                            );
+                            return;
+                          }
 
-                          // if (controller.formkey.currentState!.validate()) {
-                          //   if (controller.isEditMode) {
-                          //   } else {
-                          //     controller.handleReturnSale();
-                          //   }
-                          // }
+                          if (controller.formkey.currentState!.validate()) {
+                            if (controller.isEditMode) {
+                            } else {
+                              controller.handleReturnPurchase();
+                            }
+                          }
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton,
                         child: const Text('Save'),
@@ -626,7 +626,7 @@ class AddPurchaseReturnView extends StatelessWidget {
         productName: returnItem.productName,
         availableSerials: returnItem.serialNo ?? [],
         selectedSerials: returnItem.selectedSerialNo ?? [],
-        freeSerials: returnItem.freeSerialNo,
+        showFreeSL: false,
         onSave: (updatedSL) => returnItem.selectedSerialNo = updatedSL,
       ),
     );
