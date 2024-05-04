@@ -112,6 +112,35 @@ class TransactionableProduct {
         variationId: variationId ?? this.variationId,
         variation: variation ?? this.variation,
       );
+
+  Map<String, dynamic> toJson() => {
+        'productId': productId,
+        'productName': productName,
+        'warehouseId': warehouseId,
+        'warehouseName': warehouseName,
+        'unit': unit?.toJson(),
+        'discount': discount,
+        'discountInPercent': discountInPercent,
+        'isPercentDiscount': isPercentDiscount,
+        'tax': tax,
+        'quantity': quantity,
+        'freeQuantity': freeQuantity,
+        'productQuantity': productQuantity,
+        'productFreeQuantity': productFreeQuantity,
+        'purchasePrice': purchasePrice,
+        'salePrice': salePrice,
+        'unitPrice': unitPrice,
+        'wholesalePrice': wholesalePrice,
+        'dealerPrice': dealerPrice,
+        'productType': productType?.toString(),
+        'stockCode': stockCode,
+        'serialNo': serialNo,
+        'selectedSerialNo': selectedSerialNo,
+        'freeSerialNo': freeSerialNo,
+        'selectedfreeSerialNo': selectedfreeSerialNo,
+        'variationId': variationId,
+        'variation': variation?.map((v) => v.toJson()).toList(),
+      };
 }
 
 enum TransactionableProductType { STANDARD, VARIATION }
