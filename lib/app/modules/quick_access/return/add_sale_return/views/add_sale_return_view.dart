@@ -625,7 +625,7 @@ class AddSaleReturnView extends StatelessWidget {
     AddSaleReturnController controller, {
     required tpm.TransactionableProduct returnItem,
   }) async {
-    final _selectedSL = [
+    final _selectedSL = <String>[
       ...(returnItem.selectedSerialNo ?? []),
       ...(returnItem.selectedfreeSerialNo ?? []),
     ];
