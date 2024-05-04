@@ -16,6 +16,7 @@ class TransactionableProduct {
   num freeQuantity;
   num purchasePrice;
   num salePrice;
+  num? unitPrice;
   num wholesalePrice;
   num dealerPrice;
   TransactionableProductType? productType;
@@ -42,6 +43,7 @@ class TransactionableProduct {
     this.productQuantity,
     this.productFreeQuantity,
     required this.purchasePrice,
+    this.unitPrice,
     required this.salePrice,
     required this.wholesalePrice,
     required this.dealerPrice,
@@ -98,6 +100,7 @@ class TransactionableProduct {
         productFreeQuantity: productFreeQuantity ?? this.productFreeQuantity,
         purchasePrice: purchasePrice ?? this.purchasePrice,
         salePrice: salePrice ?? this.salePrice,
+        unitPrice: this.unitPrice,
         wholesalePrice: wholesalePrice ?? this.wholesalePrice,
         dealerPrice: dealerPrice ?? this.dealerPrice,
         productType: productType ?? this.productType,

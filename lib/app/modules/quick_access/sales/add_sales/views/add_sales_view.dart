@@ -996,6 +996,8 @@ class AddSalesView extends StatelessWidget {
                                     await Get.toNamed('/add-items', arguments: {
                                   "fromPurchase": false,
                                   "warehouseId": controller.selectedWarehouse,
+                                  "party_type":
+                                      controller.selectedParty.value?.partyType,
                                 })?.then(
                                   (value) {
                                     controller.handleUpdatingValues(

@@ -113,6 +113,7 @@ class Product {
   List<String>? freeSerialNo;
   num? purchasePrice;
   num? salePrice;
+  num? unitPrice;
   num? wholesalePrice;
   num? dealerPrice;
   num? totalQuantity;
@@ -155,6 +156,7 @@ class Product {
     this.freeSerialNo,
     this.purchasePrice,
     this.salePrice,
+    this.unitPrice,
     this.wholesalePrice,
     this.dealerPrice,
     this.totalQuantity,
@@ -202,6 +204,7 @@ class Product {
             : List<String>.from(json["free_serial_no"]!.map((x) => x)),
         purchasePrice: json["purchase_price"],
         salePrice: json["sale_price"],
+        unitPrice: json["unit_price"],
         wholesalePrice: json["wholesale_price"],
         dealerPrice: json["dealer_price"],
         totalQuantity: json["total_quantity"],

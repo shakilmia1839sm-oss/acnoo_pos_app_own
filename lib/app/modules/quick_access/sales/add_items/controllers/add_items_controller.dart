@@ -98,7 +98,6 @@ class AddItemsController extends GetxController {
 
     final _isStandardProduct =
         product.productType?.trim().toLowerCase() == 'standard';
-    print('warehouse:${product.warehouseId}');
 
     final _stock = pdm.CustomVariation(
       color: pdc.ProductColor(id: product.colorId, name: product.color),
@@ -128,6 +127,7 @@ class AddItemsController extends GetxController {
       freeQuantity: 0,
       purchasePrice: product.purchasePrice ?? 0,
       salePrice: product.salePrice ?? 0,
+      unitPrice: product.unitPrice ?? 0,
       wholesalePrice: product.wholesalePrice ?? 0,
       dealerPrice: product.dealerPrice ?? 0,
       productType: _isStandardProduct
@@ -139,7 +139,7 @@ class AddItemsController extends GetxController {
       variation: [_stock],
       discount: product.discount,
       discountInPercent: product.discountPercent,
-      isPercentDiscount: product.discountType?.trim().toLowerCase() == 'fixed',
+      isPercentDiscount: product.discountType?.trim().toLowerCase() != 'fixed',
       warehouseId: fromPurchase
           ? (isEditMode ? product.warehouseId : null)
           : product.warehouseId,
@@ -251,12 +251,18 @@ class AddItemsController extends GetxController {
       unit: selectedItem.unit,
       selectedSerialNo: selectedSerial,
       selectedfreeSerialNo: selectedFreeSerial,
-      discount: _isPercentage
-          ? _discountAmount
-          : (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0),
-      discountInPercent: _isPercentage
-          ? (num.tryParse(discountSalesPriceController.text.removeComma) ?? 0)
-          : _discountAmount,
+      discount: _selectedPartyType == null || _selectedPartyType == "3"
+          ? (_isPercentage
+              ? _discountAmount
+              : (num.tryParse(discountSalesPriceController.text.removeComma) ??
+                  0))
+          : 0,
+      discountInPercent: _selectedPartyType == null || _selectedPartyType == "3"
+          ? (_isPercentage
+              ? (num.tryParse(discountSalesPriceController.text.removeComma) ??
+                  0)
+              : _discountAmount)
+          : 0,
       isPercentDiscount: _isPercentage,
       warehouseId: fromPurchase ? selectedWarehouse : selectedItem.warehouseId,
       warehouseName:
@@ -356,6 +362,42 @@ class AddItemsController extends GetxController {
   ];
   //--------Drawer Settings---------//
 
+  //--------Calculate discount based on party type---------//
+  String? _selectedPartyType;
+  void calculatePartyDiscount() {
+    num _basePrice = switch (_selectedPartyType) {
+      // "1" => (selectedProduct.value?.purchasePrice ?? 0),
+      "2" => (selectedProduct.value?.dealerPrice ?? 0),
+      "3" => (selectedProduct.value?.unitPrice ?? 0),
+      "4" => (selectedProduct.value?.wholesalePrice ?? 0),
+      _ => (selectedProduct.value?.unitPrice ?? 0),
+    };
+
+    String _enteredPriceText = switch (_selectedPartyType) {
+      // "1" => purchasePriceController.text,
+      "2" => dealerPriceController.text,
+      "3" => salesPriceController.text,
+      "4" => wholesalePriceController.text,
+      _ => salesPriceController.text,
+    };
+    num _enteredPrice = num.tryParse(_enteredPriceText.removeComma) ?? 0;
+
+    final _isPercent = selectedProduct.value?.isPercentDiscount ?? false;
+
+    num _discountAmount = _basePrice - _enteredPrice;
+    if (_isPercent) {
+      _discountAmount = (_discountAmount * 100) / _basePrice;
+    }
+
+    if (_discountAmount <= 0) {
+      discountSalesPriceController.text = 0.addCommaSeparator;
+    } else {
+      discountSalesPriceController.text = _discountAmount.addCommaSeparator;
+    }
+    print(_basePrice);
+  }
+  //--------Calculate discount based on party type---------//
+
   @override
   void onInit() async {
     businessSettings.cloudSettings?.product?.toJson().forEach((key, value) {
@@ -373,6 +415,7 @@ class AddItemsController extends GetxController {
     isEditMode = Get.arguments?['isEditMode'] ?? false;
 
     _prevWarehouseId = Get.arguments?['warehouseId'];
+    _selectedPartyType = Get.arguments?['party_type'];
     if (!isEditMode) selectedWarehouse = _prevWarehouseId;
 
     _worker = debounce(

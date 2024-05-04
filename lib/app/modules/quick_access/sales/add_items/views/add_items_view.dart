@@ -470,6 +470,8 @@ class AddItemsView extends StatelessWidget {
                             onTap: () => AcnooUtils.clearIfZero(
                               controller.purchasePriceController,
                             ),
+                            onChanged: (value) =>
+                                controller.calculatePartyDiscount(),
                           ),
                         ),
                         const SizedBox(width: 16),
@@ -477,7 +479,7 @@ class AddItemsView extends StatelessWidget {
                           child: TextFormField(
                             controller: controller.salesPriceController,
                             keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
+                            decoration: const InputDecoration(
                               labelText: 'Sales Price*',
                               hintText: 'Ex. 10',
                             ),
@@ -487,6 +489,8 @@ class AddItemsView extends StatelessWidget {
                               }
                               return null;
                             },
+                            onChanged: (value) =>
+                                controller.calculatePartyDiscount(),
                             inputFormatters: [
                               AcnooInputNumberFormatter.commaSeparator,
                             ],
@@ -517,6 +521,8 @@ class AddItemsView extends StatelessWidget {
                                   labelText: 'Dealer Price',
                                   hintText: 'Ex. 1000',
                                 ),
+                                onChanged: (value) =>
+                                    controller.calculatePartyDiscount(),
                                 inputFormatters: [
                                   AcnooInputNumberFormatter.commaSeparator,
                                 ],
@@ -550,6 +556,8 @@ class AddItemsView extends StatelessWidget {
                                 onTap: () => AcnooUtils.clearIfZero(
                                   controller.wholesalePriceController,
                                 ),
+                                onChanged: (value) =>
+                                    controller.calculatePartyDiscount(),
                               ),
                             ),
                           ),
@@ -622,6 +630,7 @@ class AddItemsView extends StatelessWidget {
                           TextFormField(
                             controller: controller.discountSalesPriceController,
                             keyboardType: TextInputType.number,
+                            enabled: controller.fromPurchase,
                             decoration: InputDecoration(
                               labelText: 'Discount Sales Price',
                               hintText: 'Ex 30',
