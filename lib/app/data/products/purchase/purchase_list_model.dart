@@ -629,6 +629,7 @@ class Product {
   int? quantity;
   int? freeQuantity;
   PaymentType? unit;
+  PaymentType? warranty;
 
   Product({
     this.id,
@@ -637,6 +638,7 @@ class Product {
     this.quantity,
     this.freeQuantity,
     this.unit,
+    this.warranty,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -646,6 +648,9 @@ class Product {
         quantity: json["quantity"],
         freeQuantity: json["free_quantity"],
         unit: json["unit"] == null ? null : PaymentType.fromJson(json["unit"]),
+        warranty: json["warranty"] == null
+            ? null
+            : PaymentType.fromJson(json["warranty"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -655,6 +660,7 @@ class Product {
         "quantity": quantity,
         "free_quantity": freeQuantity,
         "unit": unit?.toJson(),
+        "warranty": warranty?.toJson(),
       };
 }
 

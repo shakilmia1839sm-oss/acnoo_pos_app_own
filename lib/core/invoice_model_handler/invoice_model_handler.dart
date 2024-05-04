@@ -54,9 +54,9 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                     quantity: item.quantity,
                     unitPrice: item.purchasePrice,
                     subtotalAmount: item.totalPrice,
-                    // discount: item.discount,
+                    discount: item.discount,
                     serialNo: item.serialNo,
-                    // warranty: item.warranty,
+                    warranty: item.productStock?.product?.warranty?.name,
                   ))
               .toList(),
       invoiceSubtotal: saleData?.totalAmount ?? purchaseData?.totalAmount,
