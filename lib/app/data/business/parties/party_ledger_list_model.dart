@@ -100,11 +100,11 @@ class Datum {
   int? id;
   String? name;
   String? partyType;
-  int? balance;
+  num? balance;
   BalanceInfo? balanceInfo;
-  int? partyTotalTransaction;
-  int? partyTotalDue;
-  int? partyTotalPaid;
+  num? partyTotalTransaction;
+  num? partyTotalDue;
+  num? partyTotalPaid;
 
   Datum({
     this.id,
