@@ -143,6 +143,8 @@ class WarehouseListView extends StatelessWidget {
         ),
       ),
       child: ListTile(
+        onTap: () =>
+            Get.arguments == null ? null : Get.back(result: warehouse.id),
         contentPadding: EdgeInsets.zero,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
