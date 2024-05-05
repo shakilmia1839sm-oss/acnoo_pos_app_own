@@ -775,6 +775,10 @@ class AddSalesView extends StatelessWidget {
                                                                   true,
                                                               "item": product,
                                                               "index": index,
+                                                              "party_type": controller
+                                                                  .selectedParty
+                                                                  .value
+                                                                  ?.partyType,
                                                             },
                                                           )?.then(
                                                             (value) {
