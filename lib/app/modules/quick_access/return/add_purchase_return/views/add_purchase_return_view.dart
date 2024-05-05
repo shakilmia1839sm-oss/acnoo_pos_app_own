@@ -67,8 +67,9 @@ class AddPurchaseReturnView extends StatelessWidget {
 
                           if (controller.formkey.currentState!.validate()) {
                             if (controller.isEditMode) {
+                              controller.handleEditReturnPurchase();
                             } else {
-                              controller.handleReturnPurchase();
+                              controller.handleAddReturnPurchase();
                             }
                           }
                         },

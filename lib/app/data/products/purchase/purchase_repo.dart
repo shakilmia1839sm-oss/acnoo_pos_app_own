@@ -461,6 +461,102 @@ class _PurchaseRepository {
     }
   }
 
+  Future<Map<String, dynamic>?> updatePurchaseReturn({
+    required int returnId,
+    required int purchaseId,
+    int? partyId,
+    required int userId,
+    required String returnDate,
+    required List<tlm.TransactionableProduct> items,
+    required num totalAmount,
+    num discount = 0,
+    required num grandTotal,
+    required num paidAmount,
+    required String paymentBy,
+    required String paymentTypeId,
+    String? note,
+    File? image,
+  }) async {
+    String? _imageBase64 =
+        image != null ? await AcnooUtils.imageToBase64(image) : null;
+
+    // Item Conversion
+    List<Map<String, dynamic>> _returnItems = items.map((item) {
+      List<Map<String, dynamic>> _newVariation = [];
+      bool _isStandard =
+          item.productType == tlm.TransactionableProductType.STANDARD;
+
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        _newVariation = item.variation!.map((v) {
+          return {
+            'color_id': v.color?.id,
+            'size_id': v.size?.id,
+            'weight_id': v.weight?.id,
+            'capacity_id': v.capacity?.id,
+            'type_id': v.type?.id,
+          };
+        }).toList();
+      }
+
+      final _fullReturn = item.productQuantity == item.quantity;
+
+      return {
+        "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
+        "stock_code": item.stockCode,
+        "quantity": item.quantity,
+        "free_quantity": item.freeQuantity,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": item.purchasePrice * item.quantity,
+        "serial_no": item.selectedSerialNo,
+        "free_serial_no": _fullReturn ? item.freeSerialNo : [],
+        "variation": _isStandard ? [] : _newVariation,
+      };
+    }).toList();
+
+    final _newReturn = {
+      "purchase_id": purchaseId,
+      "party_id": partyId,
+      "user_id": userId,
+      "return_date": returnDate,
+      "items": _returnItems,
+      "total_amount": totalAmount,
+      "discount": discount,
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "payment_by": paymentBy,
+      "payment_type_id": paymentTypeId,
+      "note": note,
+      "image": _imageBase64,
+    };
+
+    log(jsonEncode(_newReturn));
+
+    try {
+      dio.Response response = await _dioClient.patch(
+        _apiConf.baseUrl + _apiConf.purchaseReturn + "/$returnId",
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        data: _newReturn,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
+    }
+  }
+
   Future<prlm.PurchaseReturnListModel?> getReturnPurchaseList({
     String? fromDate,
     String? toDate,

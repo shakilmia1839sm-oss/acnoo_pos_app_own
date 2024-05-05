@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/modules/quick_access/return/return_list/controllers/return_list_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -27,6 +28,8 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
+import '../../../purchase/purchase_list/controllers/purchase_list_controller.dart';
+
 class AddPurchaseReturnController extends GetxController {
   //--------API Repos---------//
   final userInfoRepo = UserInfoRepoSingleton.instance;
@@ -47,203 +50,200 @@ class AddPurchaseReturnController extends GetxController {
 
   //---------------Check If Edit Mode---------------//
   bool isEditMode = false;
+  int? _returnId;
   Future<void> _checkIfEditMode(bool mode) async {
-    // if (!mode || Get.arguments?['returnInvoice'] is! sRm.SaleReturnData) return;
-    // final _data = Get.arguments?['returnInvoice'] as sRm.SaleReturnData;
+    if (!mode || Get.arguments?['returnInvoice'] is! prlm.PurchaseReturn) {
+      return;
+    }
+    final _data = Get.arguments?['returnInvoice'] as prlm.PurchaseReturn;
 
-    // // Set Return Invoice Number
-    // if (_data.prefix?.isNotEmpty == true && _data.invoice?.isNotEmpty == true) {
-    //   invoiceNumberController.text = "${_data.prefix}-${_data.invoice}";
-    // }
+    // Set Return Invoice Number
+    if (_data.prefix?.isNotEmpty == true && _data.invoice?.isNotEmpty == true) {
+      invoiceNumberController.text = "${_data.prefix}-${_data.invoice}";
+      _returnId = _data.id;
+      purchaseId = _data.purchaseId;
+    }
 
-    // // Invoice Party
-    // if (_data.party != null) {
-    //   invoiceParty = slm.Party.fromJson(_data.party!.toJson());
-    //   partyNameController.text = invoiceParty?.name ?? '';
-    // }
+    // Invoice Party
+    if (_data.party != null) {
+      invoiceParty = pLm.Party.fromJson(_data.party!.toJson());
+      partyNameController.text = invoiceParty?.name ?? '';
+    }
 
-    // // Retrieve Return Items
-    // if (_data.sale?.purchaseDetails?.isNotEmpty == true &&
-    //     _data.saleReturnDetails?.isNotEmpty == true) {
-    //   addedItems.clear();
-    //   _invoicePaymentType = _data.sale?.paymentTypeId;
+    // Retrieve Return Items
+    if (_data.purchase?.purchaseDetails?.isNotEmpty == true &&
+        _data.purchaseReturnDetails?.isNotEmpty == true) {
+      addedItems.clear();
+      _invoicePaymentType = _data.purchase?.paymentTypeId;
 
-    //   final _partyType = _data.party?.partyType;
+      final _partyType = _data.party?.partyType;
 
-    //   final _saleList = _data.sale!.purchaseDetails!;
-    //   final _returnList = _data.saleReturnDetails!;
+      final _purchaseList = _data.purchase!.purchaseDetails!;
+      final _returnList = _data.purchaseReturnDetails!;
 
-    //   _saleList.forEach(
-    //     (sItem) {
-    //       final _returnedItem = _returnList.firstWhereOrNull(
-    //         (element) => element.productId == sItem.productId,
-    //       );
+      _purchaseList.forEach(
+        (pItem) {
+          final _returnedItem = _returnList.firstWhereOrNull(
+            (element) => element.productId == pItem.productId,
+          );
 
-    //       final bool _isVariation =
-    //           (sItem.variation != null && sItem.variation!.isNotEmpty);
+          final bool _isVariation =
+              (pItem.variation != null && pItem.variation!.isNotEmpty);
 
-    //       List<pm.CustomVariation> _variationList = [];
-    //       if (_isVariation) {
-    //         wm.Warehouse? _warehouse;
-    //         if (sItem.warehouseId != null) {
-    //           warehouseRepo.getWarehouseList().then(
-    //                 (_) => _warehouse =
-    //                     warehouseRepo.warehouseList.firstWhereOrNull(
-    //                   (element) => element.id == sItem.warehouseId,
-    //                 ),
-    //               );
-    //         }
-    //         final _variation = pm.CustomVariation(
-    //           id: _variationList.length + 1,
-    //           color: pCm.ProductColor(
-    //             id: sItem.productStock?.colorId,
-    //             name: sItem.productStock?.color?.name,
-    //           ),
-    //           size: pSm.ProductSize(
-    //             id: sItem.productStock?.size?.id,
-    //             name: sItem.productStock?.size?.name,
-    //           ),
-    //           weight: pWm.Weight(
-    //             id: sItem.productStock?.weight?.id,
-    //             name: sItem.productStock?.weight?.name,
-    //           ),
-    //           capacity: pCpm.Capacity(
-    //             id: sItem.productStock?.capacity?.id,
-    //             name: sItem.productStock?.capacity?.name,
-    //           ),
-    //           type: pTm.Types(
-    //             id: sItem.productStock?.type?.id,
-    //             name: sItem.productStock?.type?.name,
-    //           ),
-    //           purchasePrice: sItem.purchasePrice,
-    //           salePrice: _partyType == "3"
-    //               ? sItem.salePrice
-    //               : sItem.productStock?.salePrice,
-    //           dealerPrice: _partyType == "2"
-    //               ? sItem.salePrice
-    //               : sItem.productStock?.dealerPrice,
-    //           wholesalePrice: _partyType == "4"
-    //               ? sItem.salePrice
-    //               : sItem.productStock?.wholesalePrice,
-    //           discountType: sItem.productStock?.discountType,
-    //           discount: sItem.productStock?.discount,
-    //           quantity: sItem.quantity,
-    //           freeQuantity: sItem.freeQuantity,
-    //           serialNo: sItem.serialNo,
-    //           freeSerialNo: sItem.freeSerialNo,
-    //           lowQuantity: sItem.productStock?.lowQuantity,
-    //           warehouse: _warehouse,
-    //         );
-    //         _variationList.add(_variation);
-    //       }
+          List<pm.CustomVariation> _variationList = [];
+          if (_isVariation) {
+            wm.Warehouse? _warehouse;
+            if (pItem.warehouseId != null) {
+              warehouseRepo.getWarehouseList().then(
+                    (_) => _warehouse =
+                        warehouseRepo.warehouseList.firstWhereOrNull(
+                      (element) => element.id == pItem.warehouseId,
+                    ),
+                  );
+            }
+            final _variation = pm.CustomVariation(
+              id: _variationList.length + 1,
+              color: pCm.ProductColor(
+                id: pItem.productStock?.colorId,
+                name: pItem.productStock?.color?.name,
+              ),
+              size: pSm.ProductSize(
+                id: pItem.productStock?.size?.id,
+                name: pItem.productStock?.size?.name,
+              ),
+              weight: pWm.Weight(
+                id: pItem.productStock?.weight?.id,
+                name: pItem.productStock?.weight?.name,
+              ),
+              capacity: pCpm.Capacity(
+                id: pItem.productStock?.capacity?.id,
+                name: pItem.productStock?.capacity?.name,
+              ),
+              type: pTm.Types(
+                id: pItem.productStock?.type?.id,
+                name: pItem.productStock?.type?.name,
+              ),
+              purchasePrice: pItem.purchasePrice,
+              salePrice: _partyType == "3"
+                  ? pItem.salePrice
+                  : pItem.productStock?.salePrice,
+              dealerPrice: _partyType == "2"
+                  ? pItem.salePrice
+                  : pItem.productStock?.dealerPrice,
+              wholesalePrice: _partyType == "4"
+                  ? pItem.salePrice
+                  : pItem.productStock?.wholesalePrice,
+              discountType: pItem.productStock?.discountType,
+              discount: pItem.productStock?.discount,
+              quantity: pItem.quantity,
+              freeQuantity: pItem.freeQuantity,
+              serialNo: pItem.serialNo,
+              freeSerialNo: pItem.freeSerialNo,
+              lowQuantity: pItem.productStock?.lowQuantity,
+              warehouse: _warehouse,
+            );
+            _variationList.add(_variation);
+          }
 
-    //       String? _warehouseName;
-    //       if (sItem.warehouseId != null) {
-    //         warehouseRepo.getWarehouseList().then(
-    //               (_) => _warehouseName = warehouseRepo.warehouseList
-    //                   .firstWhereOrNull((_w) => _w.id == sItem.warehouseId)
-    //                   ?.name,
-    //             );
-    //       }
+          String? _warehouseName;
+          if (pItem.warehouseId != null) {
+            warehouseRepo.getWarehouseList().then(
+                  (_) => _warehouseName = warehouseRepo.warehouseList
+                      .firstWhereOrNull((_w) => _w.id == pItem.warehouseId)
+                      ?.name,
+                );
+          }
 
-    //       final _isPercentDiscount = sItem.discountType == "Percentage";
-    //       num _cashDiscount = 0;
-    //       num _percentDiscount = 0;
-    //       if (_isPercentDiscount) {
-    //         _percentDiscount = sItem.discount ?? 0;
-    //         _cashDiscount = _calculateDiscount(
-    //           basePrice: sItem.productStock?.salePrice ?? 0,
-    //           value: _percentDiscount,
-    //           isPercent: true,
-    //         );
-    //       } else {
-    //         _cashDiscount = sItem.discount ?? 0;
-    //         _percentDiscount = _calculateDiscount(
-    //           basePrice: sItem.productStock?.salePrice ?? 0,
-    //           value: _percentDiscount,
-    //         );
-    //       }
+          final _isPercentDiscount = pItem.discountType == "Percentage";
+          num _cashDiscount = 0;
+          num _percentDiscount = 0;
+          if (_isPercentDiscount) {
+            _percentDiscount = pItem.discount ?? 0;
+            _cashDiscount = _calculateDiscount(
+              basePrice: pItem.productStock?.salePrice ?? 0,
+              value: _percentDiscount,
+              isPercent: true,
+            );
+          } else {
+            _cashDiscount = pItem.discount ?? 0;
+            _percentDiscount = _calculateDiscount(
+              basePrice: pItem.productStock?.salePrice ?? 0,
+              value: _percentDiscount,
+            );
+          }
 
-    //       List<String>? _prevSerial = [
-    //         ...(_returnedItem?.serialNo ?? []),
-    //         ...(sItem.serialNo ?? []),
-    //       ];
+          List<String>? _prevSerial = [
+            ...(_returnedItem?.serialNo ?? []),
+            ...(pItem.serialNo ?? []),
+          ];
 
-    //       List<String>? _prevFreeSerial = [
-    //         ...(_returnedItem?.freeSerialNo ?? []),
-    //         ...(sItem.freeSerialNo ?? []),
-    //         ...(_returnedItem?.saleFreeSerialNo ?? []),
-    //         ...(sItem.saleFreeSerialNo ?? []),
-    //       ];
-    //       List<String>? _selectedSerial = [
-    //         ...(_returnedItem?.serialNo ?? []),
-    //         // ...(_returnedItem?.saleFreeSerialNo ?? []),
-    //       ];
+          List<String>? _prevFreeSerial = [
+            ...(_returnedItem?.freeSerialNo ?? []),
+            ...(pItem.freeSerialNo ?? []),
+          ];
+          List<String>? _selectedSerial = [
+            ...(_returnedItem?.serialNo ?? []),
+          ];
 
-    //       List<String>? _selectedFreeSerial = [
-    //         ...(_returnedItem?.freeSerialNo ?? []),
-    //       ];
+          List<String>? _selectedFreeSerial = [
+            ...(_returnedItem?.freeSerialNo ?? []),
+          ];
 
-    //       num _pQty = (sItem.quantity ?? 0) +
-    //           (sItem.saleFreeQuantity ?? 0) +
-    //           (_returnedItem?.quantity ?? 0) +
-    //           (_returnedItem?.saleFreeQuantity ?? 0);
-    //       num _pFQty =
-    //           (sItem.freeQuantity ?? 0) + (_returnedItem?.freeQuantity ?? 0);
+          num _pQty = (pItem.quantity ?? 0) + (_returnedItem?.quantity ?? 0);
+          num _pFQty =
+              (pItem.freeQuantity ?? 0) + (_returnedItem?.freeQuantity ?? 0);
 
-    //       final _retrivedItem = TransactionableProduct(
-    //         productId: sItem.productId!.toString(),
-    //         productName: sItem.productStock?.product?.name ?? 'N/A',
-    //         purchasePrice: sItem.purchasePrice ?? 0,
-    //         salePrice: (_partyType == "3"
-    //                 ? sItem.salePrice
-    //                 : sItem.productStock?.salePrice) ??
-    //             0,
-    //         wholesalePrice: (_partyType == "4"
-    //                 ? sItem.salePrice
-    //                 : sItem.productStock?.wholesalePrice) ??
-    //             0,
-    //         dealerPrice: (_partyType == "2"
-    //                 ? sItem.salePrice
-    //                 : sItem.productStock?.dealerPrice) ??
-    //             0,
-    //         productType: _isVariation
-    //             ? TransactionableProductType.VARIATION
-    //             : TransactionableProductType.STANDARD,
-    //         stockCode: sItem.stockCode,
-    //         quantity: _returnedItem?.quantity ?? 0,
-    //         freeQuantity: _returnedItem?.freeQuantity ?? 0,
-    //         selectedSerialNo: _selectedSerial,
-    //         selectedfreeSerialNo: _selectedFreeSerial,
-    //         serialNo: _prevSerial,
-    //         freeSerialNo: _prevFreeSerial,
-    //         productQuantity: _pQty.toInt(),
-    //         productFreeQuantity: _pFQty.toInt(),
-    //         discount: _cashDiscount,
-    //         discountInPercent: _percentDiscount,
-    //         isPercentDiscount: _isPercentDiscount,
-    //         unit: pm.Brand(
-    //           id: sItem.productStock?.product?.unitId,
-    //           // name: sItem.productStock?.product?.unit?.name,
-    //         ),
-    //         warehouseId: sItem.productStock?.warehouseId,
-    //         warehouseName: _warehouseName,
-    //         variation: _variationList,
-    //       );
+          final _retrivedItem = TransactionableProduct(
+            productId: pItem.productId!.toString(),
+            productName: pItem.productStock?.product?.name ?? 'N/A',
+            purchasePrice: pItem.purchasePrice ?? 0,
+            salePrice: (_partyType == "3"
+                    ? pItem.salePrice
+                    : pItem.productStock?.salePrice) ??
+                0,
+            wholesalePrice: (_partyType == "4"
+                    ? pItem.salePrice
+                    : pItem.productStock?.wholesalePrice) ??
+                0,
+            dealerPrice: (_partyType == "2"
+                    ? pItem.salePrice
+                    : pItem.productStock?.dealerPrice) ??
+                0,
+            productType: _isVariation
+                ? TransactionableProductType.VARIATION
+                : TransactionableProductType.STANDARD,
+            stockCode: pItem.stockCode,
+            quantity: _returnedItem?.quantity ?? 0,
+            freeQuantity: _returnedItem?.freeQuantity ?? 0,
+            selectedSerialNo: _selectedSerial,
+            selectedfreeSerialNo: _selectedFreeSerial,
+            serialNo: _prevSerial,
+            freeSerialNo: _prevFreeSerial,
+            productQuantity: _pQty.toInt(),
+            productFreeQuantity: _pFQty.toInt(),
+            discount: _cashDiscount,
+            discountInPercent: _percentDiscount,
+            isPercentDiscount: _isPercentDiscount,
+            unit: pm.Brand(
+              id: pItem.productStock?.product?.unitId,
+              // name: sItem.productStock?.product?.unit?.name,
+            ),
+            warehouseId: pItem.productStock?.warehouseId,
+            warehouseName: _warehouseName,
+            variation: _variationList,
+          );
 
-    //       _refItems.add(_retrivedItem);
-    //       addedItems.add(_retrivedItem);
-    //     },
-    //   );
-    // }
-    // print(addedItems.length);
+          addedItems.add(_retrivedItem);
+        },
+      );
+    }
 
-    // //Return Date
-    // dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    //Return Date
+    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
 
-    // invoiceTotalAmount(_data.sale?.grandTotal ?? 0);
-    // invoicePaidAmount(_data.sale?.paidAmount ?? 0);
-    // invoiceDueAmount(_data.sale?.dueAmount ?? 0);
+    invoiceTotalAmount(_data.purchase?.grandTotal ?? 0);
+    invoicePaidAmount(_data.purchase?.paidAmount ?? 0);
+    invoiceDueAmount(_data.purchase?.dueAmount ?? 0);
   }
   //---------------Check If Edit Mode---------------//
 
@@ -437,8 +437,23 @@ class AddPurchaseReturnController extends GetxController {
       update();
     }
   }
+  //-----------Image Picker Functions----------//
 
-  Future<void> handleReturnPurchase() async {
+  int calculateQuantity() {
+    final _qty = addedItems.fold<num>(0, (p, eV) => p + eV.quantity);
+    return _qty.toInt();
+  }
+
+  num calculateReturnTotal() {
+    final _totalReturnAmount = addedItems.fold<num>(
+      0,
+      (p, eV) => p + (eV.purchasePrice * eV.quantity),
+    );
+
+    return _totalReturnAmount;
+  }
+
+  Future<void> handleAddReturnPurchase() async {
     if (invoiceParty == null || userInfoRepo.userInfo == null) return;
 
     final _result = await Get.showOverlay(
@@ -471,13 +486,12 @@ class AddPurchaseReturnController extends GetxController {
     int _statusCode = _result['statusCode'];
 
     if (_statusCode >= 200 && _statusCode <= 299) {
-      productRepo.updateProductList();
-      partiesRepo.updatePartiesList();
+      await _updateDependency();
 
       final _purchaseReturnInvoice =
           _result['message']?['data']?['purchase_return'];
-      prlm.PurchaseReturn _returnInvoice =
-          prlm.PurchaseReturn.fromJson(_purchaseReturnInvoice);
+      prlm.Pagination _returnInvoice =
+          prlm.Pagination.fromJson(_purchaseReturnInvoice);
 
       Get.offNamed(
         '/invoice-print-setting',
@@ -491,22 +505,91 @@ class AddPurchaseReturnController extends GetxController {
       );
     }
   }
-  //-----------Image Picker Functions----------//
 
-  int calculateQuantity() {
-    final _qty = addedItems.fold<num>(0, (p, eV) => p + eV.quantity);
-    return _qty.toInt();
-  }
+  Future<void> handleEditReturnPurchase() async {
+    if (invoiceParty == null || userInfoRepo.userInfo == null) return;
 
-  num calculateReturnTotal() {
-    final _totalReturnAmount = addedItems.fold<num>(
-      0,
-      (p, eV) => p + (eV.purchasePrice * eV.quantity),
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await purchaseRepo.updatePurchaseReturn(
+        returnId: _returnId!,
+        purchaseId: purchaseId!,
+        partyId: invoiceParty!.id,
+        userId: userInfoRepo.userInfo!.id!,
+        returnDate: dateController.text.addTimeWithDate(
+          DateFormat("hh:mm:ss").format(DateTime.now()),
+        ),
+        items: addedItems,
+        totalAmount: calculateReturnTotal(),
+        grandTotal: calculateReturnTotal(),
+        paidAmount: calculateReturnTotal(),
+        paymentBy: selectedPayment.value,
+        paymentTypeId: _invoicePaymentType!.toString(),
+        image: image.value,
+        note: descriptionController.text,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
     );
 
-    return _totalReturnAmount;
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await _updateDependency();
+
+      final _purchaseReturnInvoice =
+          _result['message']?['data']?['purchase_return'];
+      prlm.Pagination _returnInvoice =
+          prlm.Pagination.fromJson(_purchaseReturnInvoice);
+
+      Get.offNamed(
+        '/invoice-print-setting',
+        arguments: {'invoiceData': _returnInvoice},
+      );
+      print(_purchaseReturnInvoice);
+    } else {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?["message"]?.toString() ?? 'Unknown error',
+      );
+    }
   }
   //-------------------------Return Submit-------------------------//
+
+  Future<void> _updateDependency() async {
+    if (Get.isRegistered<PurchaseListController>()) {
+      await Future.sync(
+        () => Get.find<PurchaseListController>().pagingController.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<PurchaseListController>(PurchaseListController())
+            .pagingController
+            .refresh(),
+      );
+    }
+    if (Get.isRegistered<ReturnListController>()) {
+      await Future.sync(
+        () => Get.find<ReturnListController>().returnPurchasePaging.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<ReturnListController>(ReturnListController())
+            .returnPurchasePaging
+            .refresh(),
+      );
+    }
+
+    await Future.wait([
+      productRepo.updateProductList(),
+      partiesRepo.updatePartiesList(),
+    ]);
+  }
 
   @override
   void onInit() async {
