@@ -47,9 +47,9 @@ class OverviewRepository {
 
   //----------Http Client----------//
   dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
+    sendTimeout: Duration(seconds: 50),
+    connectTimeout: Duration(seconds: 50),
+    receiveTimeout: Duration(seconds: 50),
     baseUrl: AcnooAppApi().baseUrl,
   ))
     ..interceptors.add(PrettyDioLogger(
@@ -69,8 +69,10 @@ class OverviewRepository {
           headers: _getHeaders(token: token),
         ),
       );
-      ItemOverviewModel? _itemOverview =
-          ItemOverviewModel.fromJson(_response.data);
+      ItemOverviewModel? _itemOverview;
+      if(_response.statusCode == 200){
+        _itemOverview = ItemOverviewModel.fromJson(_response.data);
+      }
       return _itemOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -90,8 +92,10 @@ class OverviewRepository {
         ),
       );
       print(_response.data);
-      SalesOverviewModel? _salesOverview =
-          SalesOverviewModel.fromJson(_response.data);
+      SalesOverviewModel? _salesOverview;
+     if(_response.statusCode == 200){
+       _salesOverview = SalesOverviewModel.fromJson(_response.data);
+      }
       return _salesOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -111,8 +115,10 @@ class OverviewRepository {
         ),
       );
       print(_response.data);
-      PurchaseOverviewModel? _purchaseOverview =
-          PurchaseOverviewModel.fromJson(_response.data);
+      PurchaseOverviewModel? _purchaseOverview;
+      if(_response.statusCode == 200){
+        _purchaseOverview = PurchaseOverviewModel.fromJson(_response.data);
+      }
       return _purchaseOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -132,8 +138,10 @@ class OverviewRepository {
         ),
       );
       print(_response.data);
-      LossProfitOverviewModel? _lossProfitOverview =
-          LossProfitOverviewModel.fromJson(_response.data);
+      LossProfitOverviewModel? _lossProfitOverview;
+      if(_response.statusCode == 200){
+        _lossProfitOverview = LossProfitOverviewModel.fromJson(_response.data);
+      }
       return _lossProfitOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -154,8 +162,11 @@ class OverviewRepository {
         ),
       );
       print(_response.data);
-      IncomeExpenseOverviewModel? _incomeExpenseOverviewModel =
+      IncomeExpenseOverviewModel? _incomeExpenseOverviewModel;
+      if(_response.statusCode == 200){
+        _incomeExpenseOverviewModel =
           IncomeExpenseOverviewModel.fromJson(_response.data);
+      }
       return _incomeExpenseOverviewModel;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -176,8 +187,10 @@ class OverviewRepository {
           headers: _getHeaders(token: token),
         ),
       );
-      SalesGraphDataModel? _itemOverview =
-          SalesGraphDataModel.fromJson(_response.data);
+      SalesGraphDataModel? _itemOverview;
+      if(_response.statusCode == 200){
+        _itemOverview = SalesGraphDataModel.fromJson(_response.data);
+      }
       return _itemOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);
@@ -198,8 +211,10 @@ class OverviewRepository {
           headers: _getHeaders(token: token),
         ),
       );
-      SalesGraphDataModel? _itemOverview =
-          SalesGraphDataModel.fromJson(_response.data);
+      SalesGraphDataModel? _itemOverview;
+      if(_response.statusCode == 200){
+        _itemOverview = SalesGraphDataModel.fromJson(_response.data);
+      }
       return _itemOverview;
     } on dio.DioException catch (e) {
       if (kDebugMode) print(e);

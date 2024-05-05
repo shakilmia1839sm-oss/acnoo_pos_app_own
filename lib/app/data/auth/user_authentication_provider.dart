@@ -11,9 +11,9 @@ class UserAuthenticationProvider {
   final _apiConf = AcnooAppApi();
 
   final dio.Dio _dioClient = dio.Dio(dio.BaseOptions(
-    sendTimeout: Duration(seconds: 20),
-    connectTimeout: Duration(seconds: 20),
-    receiveTimeout: Duration(seconds: 20),
+    sendTimeout: Duration(seconds: 50),
+    connectTimeout: Duration(seconds: 50),
+    receiveTimeout: Duration(seconds: 50),
   ))
     ..interceptors.add(PrettyDioLogger(
       requestHeader: true,

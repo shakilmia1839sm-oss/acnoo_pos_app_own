@@ -553,8 +553,8 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
         print('called');
 
         totalItem = itemData.data?.product ?? 0;
-        totalItemCategory = itemData.data?.productCategory ?? 0;
-        totalStockValue = itemData.data?.productInfo?.first.totalSalePrice ?? 0;
+        totalItemCategory = itemData.data?.productcategory ?? 0;
+        totalStockValue = itemData.data?.productinfo?.totalSalePrice ?? 0;
 
         print(itemData.data?.product);
       });

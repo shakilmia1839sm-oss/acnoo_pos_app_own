@@ -248,7 +248,7 @@ class DashboardView extends StatelessWidget {
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
                             amount: controller
-                                    .itemOverviewModel.data?.productCategory ??
+                                    .itemOverviewModel.data?.productcategory ??
                                 0,
                             title: 'Item Category',
                             showDollaSign: false,
@@ -282,7 +282,8 @@ class DashboardView extends StatelessWidget {
                             // amount: controller.itemOverviewModel.data
                             //         ?.productInfo?.first.totalSalePrice ??
                             //     0,
-                            amount: 0,
+                            amount: controller
+                                .itemOverviewModel.data?.productinfo?.totalQuantity ?? 0,
                             title: 'Stock value',
                           ),
                         ),
@@ -293,7 +294,8 @@ class DashboardView extends StatelessWidget {
                             // amount: int.parse(controller.itemOverviewModel.data
                             //         ?.productInfo?.first.totalQuantity ??
                             //     "0"),
-                            amount: 0,
+                            amount: controller
+                                .itemOverviewModel.data?.lowstockitem ?? 0,
                             showDollaSign: false,
                             title: 'Low stock',
                           ),

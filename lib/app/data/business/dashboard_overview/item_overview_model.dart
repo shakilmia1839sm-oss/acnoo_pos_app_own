@@ -1,118 +1,137 @@
-import 'dart:convert';
-
 class ItemOverviewModel {
-  bool? success;
-  Message? message;
-  Data? data;
-
   ItemOverviewModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+      bool? success, 
+      Message? message, 
+      Data? data,}){
+    _success = success;
+    _message = message;
+    _data = data;
+}
 
-  factory ItemOverviewModel.fromRawJson(String str) =>
-      ItemOverviewModel.fromJson(json.decode(str));
+  ItemOverviewModel.fromJson(dynamic json) {
+    _success = json['success'];
+    _message = json['message'] != null ? Message.fromJson(json['message']) : null;
+    _data = json['data'] != null ? Data.fromJson(json['data']) : null;
+  }
+  bool? _success;
+  Message? _message;
+  Data? _data;
 
-  String toRawJson() => json.encode(toJson());
+  bool? get success => _success;
+  Message? get message => _message;
+  Data? get data => _data;
 
-  factory ItemOverviewModel.fromJson(Map<String, dynamic> json) =>
-      ItemOverviewModel(
-        success: json["success"],
-        message:
-            json["message"] == null ? null : Message.fromJson(json["message"]),
-        data: json["data"] == null ? null : Data.fromJson(json["data"]),
-      );
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['success'] = _success;
+    if (_message != null) {
+      map['message'] = _message?.toJson();
+    }
+    if (_data != null) {
+      map['data'] = _data?.toJson();
+    }
+    return map;
+  }
 
-  Map<String, dynamic> toJson() => {
-        "success": success,
-        "message": message?.toJson(),
-        "data": data?.toJson(),
-      };
 }
 
 class Data {
-  int? productCategory;
-  int? product;
-  List<ProductInfo>? productInfo;
-
   Data({
-    this.productCategory,
-    this.product,
-    this.productInfo,
-  });
+      num? productcategory, 
+      num? product, 
+      num? lowstockitem, 
+      ProductInfo? productinfo,}){
+    _productcategory = productcategory;
+    _product = product;
+    _lowstockitem = lowstockitem;
+    _productinfo = productinfo;
+}
 
-  factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
+  Data.fromJson(dynamic json) {
+    _productcategory = json['product-category'];
+    _product = json['product'];
+    _lowstockitem = json['low-stock-item'];
+    _productinfo = json['product-info'] != null ? ProductInfo.fromJson(json['product-info']) : null;
+  }
+  num? _productcategory;
+  num? _product;
+  num? _lowstockitem;
+  ProductInfo? _productinfo;
 
-  String toRawJson() => json.encode(toJson());
+  num? get productcategory => _productcategory;
+  num? get product => _product;
+  num? get lowstockitem => _lowstockitem;
+  ProductInfo? get productinfo => _productinfo;
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-        productCategory: json["product-category"],
-        product: json["product"],
-        productInfo: json["product-info"] == null
-            ? []
-            : List<ProductInfo>.from(
-                json["product-info"]!.map((x) => ProductInfo.fromJson(x))),
-      );
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['product-category'] = _productcategory;
+    map['product'] = _product;
+    map['low-stock-item'] = _lowstockitem;
+    if (_productinfo != null) {
+      map['product-info'] = _productinfo?.toJson();
+    }
+    return map;
+  }
 
-  Map<String, dynamic> toJson() => {
-        "product-category": productCategory,
-        "product": product,
-        "product-info": productInfo == null
-            ? []
-            : List<dynamic>.from(productInfo!.map((x) => x.toJson())),
-      };
 }
 
 class ProductInfo {
-  num? totalSalePrice;
-  String? totalQuantity;
-  int? laravelThroughKey;
-
   ProductInfo({
-    this.totalSalePrice,
-    this.totalQuantity,
-    this.laravelThroughKey,
-  });
+      num? totalPurchasePrice, 
+      num? totalSalePrice, 
+      num? totalQuantity,}){
+    _totalPurchasePrice = totalPurchasePrice;
+    _totalSalePrice = totalSalePrice;
+    _totalQuantity = totalQuantity;
+}
 
-  factory ProductInfo.fromRawJson(String str) =>
-      ProductInfo.fromJson(json.decode(str));
+  ProductInfo.fromJson(dynamic json) {
+    _totalPurchasePrice = json['total_purchase_price'];
+    _totalSalePrice = json['total_sale_price'];
+    _totalQuantity = json['total_quantity'];
+  }
+  num? _totalPurchasePrice;
+  num? _totalSalePrice;
+  num? _totalQuantity;
 
-  String toRawJson() => json.encode(toJson());
+  num? get totalPurchasePrice => _totalPurchasePrice;
+  num? get totalSalePrice => _totalSalePrice;
+  num? get totalQuantity => _totalQuantity;
 
-  factory ProductInfo.fromJson(Map<String, dynamic> json) => ProductInfo(
-        totalSalePrice: json["total_sale_price"],
-        totalQuantity: json["total_quantity"],
-        laravelThroughKey: json["laravel_through_key"],
-      );
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['total_purchase_price'] = _totalPurchasePrice;
+    map['total_sale_price'] = _totalSalePrice;
+    map['total_quantity'] = _totalQuantity;
+    return map;
+  }
 
-  Map<String, dynamic> toJson() => {
-        "total_sale_price": totalSalePrice,
-        "total_quantity": totalQuantity,
-        "laravel_through_key": laravelThroughKey,
-      };
 }
 
 class Message {
-  String? message;
-  String? alertType;
-
   Message({
-    this.message,
-    this.alertType,
-  });
+      String? message, 
+      String? alerttype,}){
+    _message = message;
+    _alerttype = alerttype;
+}
 
-  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
+  Message.fromJson(dynamic json) {
+    _message = json['message'];
+    _alerttype = json['alert-type'];
+  }
+  String? _message;
+  String? _alerttype;
 
-  String toRawJson() => json.encode(toJson());
+  String? get message => _message;
+  String? get alerttype => _alerttype;
 
-  factory Message.fromJson(Map<String, dynamic> json) => Message(
-        message: json["message"],
-        alertType: json["alert-type"],
-      );
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['message'] = _message;
+    map['alert-type'] = _alerttype;
+    return map;
+  }
 
-  Map<String, dynamic> toJson() => {
-        "message": message,
-        "alert-type": alertType,
-      };
 }

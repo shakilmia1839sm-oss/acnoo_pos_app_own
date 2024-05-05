@@ -57,7 +57,7 @@ class DashboardController extends GetxController {
 
   Future<void> initOverviewData() async {
     await overviewRepo.getItemOverview().then((itemData) {
-      itemOverviewModel = itemData!;
+      itemOverviewModel = itemData ?? ItemOverviewModel();
       update();
       });
   }
@@ -75,8 +75,8 @@ class DashboardController extends GetxController {
   Future<void> saleGraphData(String filter) async {
     splineAreaData.clear();
     await overviewRepo.getSalesGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
-      if(itemData!.data!.data!.isNotEmpty){
-        for(var element in itemData.data!.data!){
+      if(itemData?.data?.data?.isNotEmpty ?? true){
+        for(var element in itemData?.data?.data??[]){
           splineAreaData.add(SplineAreaData(element.name!, element.totalAmount!.toDouble()));
           splineAreaData.refresh();
         }
@@ -87,8 +87,8 @@ class DashboardController extends GetxController {
   Future<void> purchaseGraphData(String filter) async {
     splineAreaPurchaseData.clear();
     await overviewRepo.getPurchaseGraphOverview(getFromAndToDate(filter),filter.toLowerCase()).then((itemData) {
-      if(itemData!.data!.data!.isNotEmpty){
-        for(var element in itemData.data!.data!){
+      if(itemData?.data?.data?.isNotEmpty ?? true){
+        for(var element in itemData ?.data?.data??[]){
           splineAreaPurchaseData.add(SplineAreaData(element.name!, element.totalAmount!.toDouble()));
           splineAreaPurchaseData.refresh();
         }
@@ -101,8 +101,8 @@ class DashboardController extends GetxController {
   Future<void> purchaseOverviewData(String filter) async {
     purchaseOverviewModel = PurchaseOverviewModel();
     await overviewRepo.getPurchaseOverview(getFromAndToDate(filter)).then((itemData) {
-      if(itemData!.data!.purchaseInfo!.isNotEmpty){
-        purchaseOverviewModel = itemData;
+      if(itemData?.data?.purchaseInfo?.isNotEmpty ?? true){
+        purchaseOverviewModel = itemData ?? PurchaseOverviewModel();
         update();
       }
     });
@@ -111,8 +111,8 @@ class DashboardController extends GetxController {
   Future<void> lossProfitOverviewData(String filter) async {
     lossProfitOverviewModel = LossProfitOverviewModel();
     await overviewRepo.getLossProfitOverview(getFromAndToDate(filter)).then((itemData) {
-      if(itemData!.data!.lossProfitInfo!.isNotEmpty){
-        lossProfitOverviewModel = itemData;
+      if(itemData?.data?.lossProfitInfo?.isNotEmpty ?? true){
+        lossProfitOverviewModel = itemData ?? LossProfitOverviewModel();
         update();
       }
     });
@@ -121,7 +121,7 @@ class DashboardController extends GetxController {
   Future<void> incomeExpenseOverviewData(String filter) async {
     incomeExpenseOverviewModel = IncomeExpenseOverviewModel();
     await overviewRepo.getIncomeExpenseOverview(getFromAndToDate(filter)).then((itemData) {
-        incomeExpenseOverviewModel = itemData!;
+        incomeExpenseOverviewModel = itemData ?? IncomeExpenseOverviewModel();
         update();
     });
   }
