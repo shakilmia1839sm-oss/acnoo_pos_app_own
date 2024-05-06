@@ -15,6 +15,7 @@ import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../purchase/purchase_list/controllers/purchase_list_controller.dart';
 import '../../../sales/sales_list/controllers/sales_list_controller.dart';
 import '../../due_list/controllers/due_list_controller.dart';
 import '../../model/due_model.dart' as dd;
@@ -225,7 +226,7 @@ class DueCollectionController extends GetxController {
           } else {
             await dueListRepo.updateDueList();
             await saleRepo.getSaleList();
-            _updateDependency();
+            await _updateDependency();
 
             var _invoiceData = result['message'];
 
@@ -245,29 +246,40 @@ class DueCollectionController extends GetxController {
   //-------Handle Due Collection--------//
 
   //-------Update Dependency--------//
-  DueListController? _dueListController;
-  SalesListController? _salesListController;
-  void _findDepency() {
-    if (Get.isRegistered<SalesListController>()) {
-      _salesListController = Get.find<SalesListController>();
-    } else {
-      _salesListController =
-          Get.put<SalesListController>(SalesListController());
-    }
-    if (Get.isRegistered<DueListController>()) {
-      _dueListController = Get.find<DueListController>();
-    } else {
-      _dueListController = Get.put<DueListController>(DueListController());
-    }
-  }
 
-  void _updateDependency() {
-    _findDepency();
-    if (_dueListController != null) {
-      _dueListController!.getDueList();
+  Future<void> _updateDependency() async {
+    if (Get.isRegistered<SalesListController>()) {
+      await Future.sync(
+        () => Get.find<SalesListController>().pagingController.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<SalesListController>(SalesListController())
+            .pagingController
+            .refresh(),
+      );
     }
-    if (_salesListController != null) {
-      _salesListController!.pagingController.refresh();
+
+    if (Get.isRegistered<PurchaseListController>()) {
+      await Future.sync(
+        () => Get.find<PurchaseListController>().pagingController.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<PurchaseListController>(PurchaseListController())
+            .pagingController
+            .refresh(),
+      );
+    }
+
+    if (Get.isRegistered<DueListController>()) {
+      await Future.sync(
+        () => Get.find<DueListController>().getDueList(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<DueListController>(DueListController()).getDueList(),
+      );
     }
   }
   //-------Update Dependency--------//
