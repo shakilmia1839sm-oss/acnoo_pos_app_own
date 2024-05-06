@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:excel/excel.dart';
 import 'package:path_provider/path_provider.dart';
 import '../data/products/products/products_model.dart' as p;
+import '../data/products/warehouse/warehouse_model.dart' as wm;
 import '../data/business/sales/sale/sales_list_model.dart';
 import '../data/products/purchase/purchase_list_model.dart';
 
@@ -154,6 +155,49 @@ class GenerateExcelReport {
     final String dir = (await getApplicationDocumentsDirectory()).path;
     var file = File('$dir/stock_report.xlsx');
     await file.writeAsBytes(excel.encode()!);
+    print('Excel file generated: ${file.path}');
+    return file.path;
+  }
+
+  static FutureOr<String> generateWarehouseReport(
+    List<wm.Warehouse> warehouseList,
+  ) async {
+    // Create an Excel workbook
+    final _excel = Excel.createExcel();
+
+    // Create a sheet
+    final _sheet = _excel['Sheet1'];
+
+    // Add headers
+    _sheet.appendRow(["S.L", "Warehouse Name", "Total Items", "Stock Value"]);
+
+    for (var i = 0; i < warehouseList.length; i++) {
+      final _warehouse = warehouseList[i];
+
+      _sheet.appendRow([
+        (i + 1),
+        _warehouse.name,
+        _warehouse.totalProduct,
+        _warehouse.purchaseProductValue,
+      ]);
+    }
+
+    _sheet.appendRow(
+      [
+        'Total Value:',
+        '',
+        '',
+        warehouseList.fold<num>(
+          0,
+          (p, eV) => p + (eV.purchaseProductValue ?? 0),
+        ),
+      ],
+    );
+
+    // Save the Excel file
+    final String dir = (await getApplicationDocumentsDirectory()).path;
+    var file = File('$dir/Warehouse Report.xlsx');
+    await file.writeAsBytes(_excel.encode()!);
     print('Excel file generated: ${file.path}');
     return file.path;
   }

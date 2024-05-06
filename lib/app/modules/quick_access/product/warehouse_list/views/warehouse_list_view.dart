@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
+import '../../../../../widgets/generate_excel_report.dart';
 import '../controllers/warehouse_list_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
@@ -36,10 +38,14 @@ class WarehouseListView extends StatelessWidget {
                       children: [
                         InkWell(
                           onTap: () async {
-                            // var data = await GenerateExcelReport()
-                            //     .generateSellReport(controller.salesList);
-                            // await Share.shareXFiles([XFile(data)],
-                            //     text: 'Sale Report');
+                            var data = await GenerateExcelReport
+                                .generateWarehouseReport(
+                              controller.warehouseRepo.warehouseList,
+                            );
+                            await Share.shareXFiles(
+                              [XFile(data)],
+                              text: 'Warehouse Report Report',
+                            );
                           },
                           child: Container(
                             height: 30.h,
