@@ -36,9 +36,13 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       saleReturn.saleReturnDetails?.forEach((returnedItem) {
         if (saleItem.productId == returnedItem.productId) {
           _returnedList.add(saleItem.copyWith(
-            quantity: returnedItem.quantity,
+            quantity: (returnedItem.quantity ?? 0) +
+                (returnedItem.saleFreeQuantity ?? 0),
             freeQuantity: returnedItem.freeQuantity,
-            serialNo: returnedItem.serialNo,
+            serialNo: [
+              ...(returnedItem.serialNo ?? []),
+              ...(returnedItem.saleFreeSerialNo ?? [])
+            ],
             freeSerialNo: returnedItem.freeSerialNo,
           ));
         }
@@ -139,50 +143,62 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       saleBy: userInfo.name,
     ),
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
-      items: saleData?.saleDetails
-              ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.productStock?.product?.name,
-                    quantity: item.quantity,
-                    unitPrice: item.salePrice,
-                    subtotalAmount: item.totalPrice,
-                    discount: item.discount,
-                    serialNo: item.serialNo,
-                    warranty: item.warranty,
-                  ))
-              .toList() ??
-          _saleReturnItems()
-              ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.productStock?.product?.name,
-                    quantity: item.quantity,
-                    unitPrice: item.salePrice,
-                    subtotalAmount: item.totalPrice,
-                    discount: item.discount,
-                    serialNo: item.serialNo,
-                    warranty: item.warranty,
-                  ))
-              .toList() ??
-          _purchaseReturnItems()
-              ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.productStock?.product?.name,
-                    quantity: item.quantity,
-                    unitPrice: item.salePrice,
-                    subtotalAmount: item.totalPrice,
-                    discount: item.discount,
-                    serialNo: item.serialNo,
-                    warranty: item.warranty,
-                  ))
-              .toList() ??
-          purchaseData?.purchaseDetails
-              ?.map((item) => InvoiceItemPDFModel(
-                    itemName: item.productStock?.product?.name,
-                    quantity: item.quantity,
-                    unitPrice: item.purchasePrice,
-                    subtotalAmount: item.totalPrice,
-                    discount: item.discount,
-                    serialNo: item.serialNo,
-                    warranty: item.productStock?.product?.warranty?.name,
-                  ))
-              .toList(),
+      items:
+          // Sales Items
+          saleData?.saleDetails
+                  ?.map((item) => InvoiceItemPDFModel(
+                        itemName: item.productStock?.product?.name,
+                        quantity:
+                            (item.quantity ?? 0) + (item.saleFreeQuantity ?? 0),
+                        unitPrice: item.salePrice,
+                        subtotalAmount: item.totalPrice,
+                        discount: item.discount,
+                        serialNo: [
+                          ...(item.serialNo ?? []),
+                          ...(item.saleFreeSerialNo ?? []),
+                        ],
+                        warranty: item.warranty,
+                      ))
+                  .toList() ??
+
+              // Sales Return Items
+              _saleReturnItems()
+                  ?.map((item) => InvoiceItemPDFModel(
+                        itemName: item.productStock?.product?.name,
+                        quantity: item.quantity,
+                        unitPrice: item.salePrice,
+                        subtotalAmount: item.totalPrice,
+                        discount: item.discount,
+                        serialNo: item.serialNo,
+                        warranty: item.warranty,
+                      ))
+                  .toList() ??
+
+              // Purchase Items
+              purchaseData?.purchaseDetails
+                  ?.map((item) => InvoiceItemPDFModel(
+                        itemName: item.productStock?.product?.name,
+                        quantity: item.quantity,
+                        unitPrice: item.purchasePrice,
+                        subtotalAmount: item.totalPrice,
+                        discount: item.discount,
+                        serialNo: item.serialNo,
+                        warranty: item.productStock?.product?.warranty?.name,
+                      ))
+                  .toList() ??
+
+              // Purchase Return Items
+              _purchaseReturnItems()
+                  ?.map((item) => InvoiceItemPDFModel(
+                        itemName: item.productStock?.product?.name,
+                        quantity: item.quantity,
+                        unitPrice: item.salePrice,
+                        subtotalAmount: item.totalPrice,
+                        discount: item.discount,
+                        serialNo: item.serialNo,
+                        warranty: item.warranty,
+                      ))
+                  .toList(),
       invoiceSubtotal: saleData?.totalAmount ?? purchaseData?.totalAmount,
       invoiceDiscount: saleData?.discount ?? purchaseData?.discount,
       invoiceDiscountPercentage:
