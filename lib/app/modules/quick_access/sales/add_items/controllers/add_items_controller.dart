@@ -310,7 +310,7 @@ class AddItemsController extends GetxController {
         searchQuery: query,
         perPage: 50,
         warehouseId: !fromPurchase ? _prevWarehouseId : null,
-        filter: fromPurchase ? 'Purchase' : "Sale",
+        filter: fromPurchase ? null : "Sale",
       );
 
       if (_data == null) {
