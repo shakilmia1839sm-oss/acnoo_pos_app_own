@@ -113,7 +113,10 @@ class AddItemsView extends StatelessWidget {
                             .toList()
                           ..insert(
                             0,
-                            DropdownMenuItem(child: Text('None'), value: null),
+                            DropdownMenuItem(
+                              child: Text('In-house'),
+                              value: null,
+                            ),
                           ),
                         onChanged: (value) {
                           controller.selectedWarehouse = value;
