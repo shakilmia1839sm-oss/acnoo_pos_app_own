@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class WarehouseListController extends GetxController {
@@ -51,5 +53,15 @@ class WarehouseListController extends GetxController {
   void onInit() async {
     await getWarehouse().then((_) => isLoading(false)).then((_) => update());
     super.onInit();
+  }
+
+  Future<void> getPdfWarehouseReport() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async => await generateWarehouseListPdf(
+        warehouseList: warehouseRepo.warehouseList,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    await Share.shareXFiles([XFile(_data)], text: 'Warehouse Report');
   }
 }

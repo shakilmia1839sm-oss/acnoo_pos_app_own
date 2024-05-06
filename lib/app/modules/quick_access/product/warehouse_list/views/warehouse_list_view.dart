@@ -1,5 +1,6 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -25,7 +26,84 @@ class WarehouseListView extends StatelessWidget {
           return GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
-              appBar: AppBar(title: const Text('Warehouse')),
+              appBar: AppBar(
+                title: const Text('Warehouse'),
+                actions: [
+                  Padding(
+                    padding:
+                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    child: Row(
+                      children: [
+                        InkWell(
+                          onTap: () async {
+                            // var data = await GenerateExcelReport()
+                            //     .generateSellReport(controller.salesList);
+                            // await Share.shareXFiles([XFile(data)],
+                            //     text: 'Sale Report');
+                          },
+                          child: Container(
+                            height: 30.h,
+                            width: 30.h,
+                            padding: REdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              // color: AcnooAppColors.kWhite.withOpacity(0.22),
+                              border: Border.all(
+                                color: AcnooAppColors.kWhite,
+                                width: 1.2,
+                                strokeAlign: BorderSide.strokeAlignOutside,
+                              ),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Image.asset(
+                              'assets/images/acnoo_assets/sheet_icon.png',
+                            ),
+                          ),
+                        ),
+                        RSizedBox.horizontal(16),
+                        InkWell(
+                          onTap: controller.getPdfWarehouseReport,
+                          child: Container(
+                            height: 30.h,
+                            width: 30.h,
+                            padding: REdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AcnooAppColors.kWhite,
+                                width: 1.2,
+                                strokeAlign: BorderSide.strokeAlignOutside,
+                              ),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Image.asset(
+                                'assets/images/acnoo_assets/pdf_icon.png'),
+                          ),
+                        ),
+
+                        /*
+                  RSizedBox.horizontal(16),
+                  InkWell(
+                    child: Container(
+                      height: 30.h,
+                      width: 30.h,
+                      padding: REdgeInsets.all(5),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AcnooAppColors.kWhite,
+                          width: 1.2,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Image.asset(
+                          'assets/images/acnoo_assets/printer_icon.png'),
+                    ),
+                  */
+                      ],
+                    ),
+                  ),
+                ],
+              ),
               body: AcnooScaffoldContainer(
                 topBar: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
