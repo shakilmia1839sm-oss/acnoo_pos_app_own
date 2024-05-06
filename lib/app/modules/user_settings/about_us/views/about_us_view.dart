@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 
-import '../controllers/about_us_controller.dart';
-import '../../../../widgets/common_widgets.dart';
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../widgets/common_widgets.dart';
+import '../controllers/about_us_controller.dart';
 
 class AboutUsView extends StatelessWidget {
   const AboutUsView({super.key});

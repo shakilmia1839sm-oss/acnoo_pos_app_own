@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 
-import '../controllers/create_income_category_controller.dart';
-import '../../../../../../widgets/constants.dart';
-import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../core/helpers/extensions.dart';
+import '../../../../../../widgets/common_widgets.dart';
+import '../../../../../../widgets/constants.dart';
+import '../controllers/create_income_category_controller.dart';
 
 class CreateIncomeCategoryView extends StatelessWidget {
   const CreateIncomeCategoryView({super.key});

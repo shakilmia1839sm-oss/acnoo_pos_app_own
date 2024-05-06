@@ -1,12 +1,12 @@
 import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../app/data/business/due_list/due_invoice_model.dart';
-import '../../app/data/user_info/user_info_model.dart';
-import '../../app/data/business/sales/sale/sales_list_model.dart';
 import '../../app/data/business/sales/sale/return_sales_model.dart' as rsm;
+import '../../app/data/business/sales/sale/sales_list_model.dart';
 import '../../app/data/products/purchase/purchase_list_model.dart';
 import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
+import '../../app/data/user_info/user_info_model.dart';
 import '../../services/api_services/api_const.dart';
 
 SalePurcahsePDFModel? convertToInvoiceModel(

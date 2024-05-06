@@ -1,24 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../../../widgets/helper_widgets/acnoo_search_field.dart';
-import '../controllers/warehouse_details_controller.dart';
-import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../../core/helpers/extensions.dart';
-import '../../../../../../../widgets/common_widgets.dart';
-import '../../../../../../home/modules/home_screen/widgets/overview_container.dart';
-
 import '../../../../../../../data/products/warehouse/warehouse_product_model.dart'
     as wpm;
-
-import '../../../../../../../data/products/warehouse/warehouse_sales_model.dart'
-    as wSm;
 import '../../../../../../../data/products/warehouse/warehouse_purchase_model.dart'
     as wPrm;
+import '../../../../../../../data/products/warehouse/warehouse_sales_model.dart'
+    as wSm;
+import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../widgets/constants.dart';
+import '../../../../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../controllers/warehouse_details_controller.dart';
 
 class WarehouseDetailsView extends StatelessWidget {
   const WarehouseDetailsView({super.key});

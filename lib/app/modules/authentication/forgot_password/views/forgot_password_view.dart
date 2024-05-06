@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 
-import '../controllers/forgot_password_controller.dart';
-import '../../../../widgets/constants.dart';
 import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/constants.dart';
+import '../controllers/forgot_password_controller.dart';
 
 class ForgotPasswordView extends StatelessWidget {
   const ForgotPasswordView({super.key});

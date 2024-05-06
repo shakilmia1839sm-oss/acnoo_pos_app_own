@@ -4,19 +4,18 @@ import 'package:get/get.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
-import '../../../../../data/products/products/products_model.dart' as pdm;
-import '../../../../../data/products/colors/colors_model.dart' as pdc;
 import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
-import '../../../../../data/products/types/types_model.dart' as pdT;
+import '../../../../../data/products/colors/colors_model.dart' as pdc;
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
+import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
-import '../../../../../data/products/sizes/sizes_model.dart' as pds;
-import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../../data/products/sizes/sizes_model.dart' as pds;
+import '../../../../../data/products/types/types_model.dart' as pdT;
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/weight/weights_mode.dart' as pdw;
-
 import '../../../../../widgets/common_widgets.dart';
 
 class AddItemsController extends GetxController {

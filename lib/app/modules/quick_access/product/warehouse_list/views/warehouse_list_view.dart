@@ -5,14 +5,13 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/generate_excel_report.dart';
 import '../controllers/warehouse_list_controller.dart';
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../../core/helpers/extensions.dart';
-
-import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 
 class WarehouseListView extends StatelessWidget {
   const WarehouseListView({super.key});

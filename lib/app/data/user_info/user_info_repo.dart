@@ -1,16 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:dio/dio.dart' as dio;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../services/api_services/api_const.dart';
 import '../../../services/storage_service/local_storage_service.dart';
 import '../auth/business_categories.dart' as businessCategories;
-import 'user_info_model.dart';
 import 'invoice_prefix_model.dart' as ivPx;
+import 'user_info_model.dart';
 
 class _UserInfoRepo {
   final _box = Get.find<AcnooLocalStorageService>();

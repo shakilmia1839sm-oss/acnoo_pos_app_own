@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/products/sizes/sizes_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../../../../data/products/sizes/sizes_repo.dart';
 
 class ProductSizeListController extends GetxController {
   final productSizeRepo = ProductSizeRepoSingleton.getInstance();

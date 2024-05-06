@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../../../data/products/colors/colors_model.dart' as pCm;
-import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
+import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class AddNewProductColorController extends GetxController {
   final productColorRepo = ProductColorRepoSingleton.getInstance();

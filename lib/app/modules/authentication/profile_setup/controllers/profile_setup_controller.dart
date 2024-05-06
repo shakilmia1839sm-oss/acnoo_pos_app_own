@@ -3,13 +3,13 @@ import "dart:io";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 
+import '../../../../../core/helpers/extensions.dart';
 import "../../../../../services/storage_service/local_storage_service.dart";
+import '../../../../data/auth/business_categories.dart' as businessCategory;
 import "../../../../data/business/business_settings/business_settings_repo.dart";
 import "../../../../data/user_info/user_info_repo.dart";
 import "../../../../shared_controller/image_picker_controller.dart";
 import "../../../../widgets/common_widgets.dart";
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../data/auth/business_categories.dart' as businessCategory;
 
 class ProfileSetupController extends GetxController {
   //--------Providers--------//

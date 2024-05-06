@@ -3,7 +3,6 @@ import 'package:electronics_pos/app/widgets/helper_widgets/otp_verification_dial
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 

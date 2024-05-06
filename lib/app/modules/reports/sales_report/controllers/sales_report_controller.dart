@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/user_info/user_info_repo.dart';
 import '../../../../widgets/generate_pdf.dart';
-
-import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
-    as imh;
 import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class SalesReportController extends GetxController {

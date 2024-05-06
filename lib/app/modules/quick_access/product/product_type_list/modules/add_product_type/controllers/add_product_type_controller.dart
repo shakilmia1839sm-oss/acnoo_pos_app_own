@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../../data/products/types/types_repo.dart';
 import '../../../../../../../data/products/types/types_model.dart';
+import '../../../../../../../data/products/types/types_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
 class AddProductTypeController extends GetxController {

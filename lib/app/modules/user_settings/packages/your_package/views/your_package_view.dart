@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-import '../../../../../widgets/constants.dart';
-import '../controllers/your_package_controller.dart';
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../widgets/common_widgets.dart';
 import '../../../../../data/user_info/subscriptions/plan_history_model.dart'
     as plan;
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../controllers/your_package_controller.dart';
 
 class YourPackageView extends StatelessWidget {
   const YourPackageView({super.key});

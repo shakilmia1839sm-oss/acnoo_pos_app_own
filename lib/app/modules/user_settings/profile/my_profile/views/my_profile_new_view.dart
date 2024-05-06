@@ -3,9 +3,9 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../controllers/my_profile_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../controllers/my_profile_controller.dart';
 
 class MyProfileNewView extends StatelessWidget {
   const MyProfileNewView({super.key});

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/colors/colors_repo.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class ProductColorListController extends GetxController {
   final productColorRepo = ProductColorRepoSingleton.getInstance();

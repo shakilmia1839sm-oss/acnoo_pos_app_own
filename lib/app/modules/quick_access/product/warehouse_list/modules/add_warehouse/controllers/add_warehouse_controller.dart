@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../data/products/warehouse/warehouse_model.dart'
     as wm;
 import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class AddWarehouseController extends GetxController {

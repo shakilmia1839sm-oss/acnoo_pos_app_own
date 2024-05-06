@@ -1,14 +1,14 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../product_list/controllers/product_list_controller.dart';
-import '../../../../../../core/helpers/extensions.dart';
 
 class ProductDetailsController extends GetxController {
   late productsModel.Product product;

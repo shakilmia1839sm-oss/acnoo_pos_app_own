@@ -10,7 +10,6 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
-
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
 import '../../../../../widgets/common_widgets.dart';

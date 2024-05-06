@@ -3,20 +3,18 @@ import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../data/products/products/transactionable_product_model.dart'
+    as tpm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../sales/add_items/widgets/serial_no_popup.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/add_purchase_return_controller.dart';
-
-import '../../../../../data/products/products/transactionable_product_model.dart'
-    as tpm;
 
 class AddPurchaseReturnView extends StatelessWidget {
   const AddPurchaseReturnView({super.key});

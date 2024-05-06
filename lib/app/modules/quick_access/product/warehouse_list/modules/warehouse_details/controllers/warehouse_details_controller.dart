@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../../../data/products/warehouse/warehouse_product_model.dart'
     as wpm;
-
-import '../../../../../../../data/products/warehouse/warehouse_sales_model.dart'
-    as wSm;
 import '../../../../../../../data/products/warehouse/warehouse_purchase_model.dart'
     as wPrm;
+import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../../../data/products/warehouse/warehouse_sales_model.dart'
+    as wSm;
 
 class WarehouseDetailsController extends GetxController
     with GetTickerProviderStateMixin {

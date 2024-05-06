@@ -4,13 +4,12 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:readmore/readmore.dart';
 
-import '../controllers/product_details_controller.dart';
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
 import '../../../../../../core/helpers/extensions.dart';
-
 import '../../../../../data/products/products/products_model.dart'
     as productModel;
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../controllers/product_details_controller.dart';
 
 class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({super.key});

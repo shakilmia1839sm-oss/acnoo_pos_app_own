@@ -9,8 +9,8 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-import 'products_model.dart';
 import 'product_search_list_model.dart' as pslm;
+import 'products_model.dart';
 
 class _ProductRepository {
   final GetStorage _box = GetStorage();

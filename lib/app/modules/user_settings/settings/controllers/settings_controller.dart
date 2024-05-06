@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 
+import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/business/business_settings/business_currency_model.dart'
     as cur;
 import '../../../../data/business/business_settings/business_settings_repo.dart';
-import '../../../../../services/storage_service/local_storage_service.dart';
 
 class SettingsController extends GetxController {
   //----------------------Dependencies----------------------//

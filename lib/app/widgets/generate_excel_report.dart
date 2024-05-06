@@ -4,10 +4,11 @@ import 'dart:io';
 
 import 'package:excel/excel.dart';
 import 'package:path_provider/path_provider.dart';
-import '../data/products/products/products_model.dart' as p;
-import '../data/products/warehouse/warehouse_model.dart' as wm;
+
 import '../data/business/sales/sale/sales_list_model.dart';
+import '../data/products/products/products_model.dart' as p;
 import '../data/products/purchase/purchase_list_model.dart';
+import '../data/products/warehouse/warehouse_model.dart' as wm;
 
 class GenerateExcelReport {
   FutureOr<String> generateSellReport(List<SaleData> saleList) async {

@@ -4,10 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../controllers/product_color_list_controller.dart';
-import '../../../../../widgets/common_widgets.dart';
 
 class ProductColorListView extends StatelessWidget {
   const ProductColorListView({super.key});

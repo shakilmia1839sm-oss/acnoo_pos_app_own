@@ -3,11 +3,10 @@ import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-
 import 'package:get/get.dart';
 
-import '../controllers/add_new_feedback_controller.dart';
 import '../../../../widgets/common_widgets.dart';
+import '../controllers/add_new_feedback_controller.dart';
 
 class AddNewFeedbackView extends StatelessWidget {
   const AddNewFeedbackView({super.key});

@@ -11,31 +11,30 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart'
+    as capacityModel;
+import '../../../../../data/products/colors/colors_model.dart' as colorModel;
+import '../../../../../data/products/products/products_model.dart'
+    as productModel;
+import '../../../../../data/products/sizes/sizes_model.dart' as sizeModel;
+import '../../../../../data/products/types/types_model.dart' as typeModel;
+import '../../../../../data/products/warehouse/warehouse_model.dart'
+    as warehouseModel;
+import '../../../../../data/products/weight/weights_mode.dart' as weightModel;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_suffix.dart';
 import '../../../../../widgets/helper_widgets/sticky_header_delegate.dart';
-import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../sales/add_items/widgets/serial_no_popup.dart';
 import '../controllers/add_new_product_controller.dart';
 import '../widget/product_settings_drawer.dart';
-import '../../../../../data/products/products/products_model.dart'
-    as productModel;
 
-import '../../../../../data/products/colors/colors_model.dart' as colorModel;
-import '../../../../../data/products/sizes/sizes_model.dart' as sizeModel;
-import '../../../../../data/products/weight/weights_mode.dart' as weightModel;
-import '../../../../../data/products/capacity/capacities_model.dart'
-    as capacityModel;
-import '../../../../../data/products/types/types_model.dart' as typeModel;
-import '../../../../../data/products/warehouse/warehouse_model.dart'
-    as warehouseModel;
-
-part '../widget/stock_tab.dart';
-part '../widget/pricing_tab.dart';
 part '../widget/add_variation_page.dart';
+part '../widget/pricing_tab.dart';
+part '../widget/stock_tab.dart';
 
 class AddNewProductNewView extends StatelessWidget {
   const AddNewProductNewView({super.key});

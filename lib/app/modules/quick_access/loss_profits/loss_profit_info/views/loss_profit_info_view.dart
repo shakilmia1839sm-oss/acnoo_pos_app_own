@@ -1,14 +1,13 @@
 import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../home/modules/home_screen/widgets/overview_container.dart';
-import '../controllers/loss_profit_info_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../controllers/loss_profit_info_controller.dart';
 
 class LossProfitInfoView extends StatelessWidget {
   const LossProfitInfoView({super.key});

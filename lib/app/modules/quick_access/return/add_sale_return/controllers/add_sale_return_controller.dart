@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,25 +5,24 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
-import '../../../../../data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as sRm;
+import '../../../../../data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/products/products_model.dart' as pm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
-import '../../../../../data/user_info/user_info_repo.dart';
-import '../../../../../data/products/warehouse/warehouse_repo.dart';
-import '../../../../../shared_controller/image_picker_controller.dart';
-
-import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
-import '../../../../../data/products/products/products_model.dart' as pm;
-import '../../../../../data/products/colors/colors_model.dart' as pCm;
 import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
-import '../../../../../data/products/weight/weights_mode.dart' as pWm;
-import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
 import '../../../../../data/products/types/types_model.dart' as pTm;
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class AddSaleReturnController extends GetxController {
   //--------API Repos---------//

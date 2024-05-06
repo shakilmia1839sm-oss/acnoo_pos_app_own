@@ -1,13 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
-
-import '../../../../../data/user_info/user_info_repo.dart';
-import '../../../../../data/products/sizes/sizes_repo.dart';
-import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/dashboard_overview/overview_repo.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -20,9 +14,11 @@ import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
+import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../../data/products/sizes/sizes_repo.dart';
 import '../../../../../data/products/types/types_repo.dart';
 import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
@@ -30,6 +26,9 @@ import '../../../../../data/products/warranty/warranty_repo.dart';
 import '../../../../../data/products/weight/weight_repo.dart';
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/locale/locale_repo.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class UserSettingsController extends GetxController {
   final _box = Get.find<AcnooLocalStorageService>();

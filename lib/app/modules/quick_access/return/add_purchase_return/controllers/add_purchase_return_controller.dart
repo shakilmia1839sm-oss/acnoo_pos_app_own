@@ -4,31 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/products/products_model.dart' as pm;
+import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/purchase/purchase_list_model.dart' as pLm;
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/purchase/purchase_return_list_model.dart'
     as prlm;
-import '../../../../../data/products/products/products_repo.dart';
-import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../data/products/types/types_model.dart' as pTm;
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
-
-import '../../../../../data/products/purchase/purchase_list_model.dart' as pLm;
-
-import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
-import '../../../../../data/products/products/products_model.dart' as pm;
-import '../../../../../data/products/colors/colors_model.dart' as pCm;
-import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
-import '../../../../../data/products/weight/weights_mode.dart' as pWm;
-import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
-import '../../../../../data/products/types/types_model.dart' as pTm;
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-
-import '../../return_list/controllers/return_list_controller.dart';
 import '../../../purchase/purchase_list/controllers/purchase_list_controller.dart';
+import '../../return_list/controllers/return_list_controller.dart';
 
 class AddPurchaseReturnController extends GetxController {
   //--------API Repos---------//

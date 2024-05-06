@@ -9,18 +9,18 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
-import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
 import 'thermal_print/custom_invoice_table.dart';
 
-part 'invoice_type_widget.dart';
-part 'thermal_print/thermal_invoice.dart';
 part 'a4_print/a4_invoice.dart';
 part 'a4_print/a4_invoice_items_table.dart';
+part 'invoice_type_widget.dart';
+part 'thermal_print/thermal_invoice.dart';
 
 class InvoicePrintSettingView extends StatelessWidget {
   const InvoicePrintSettingView({super.key});

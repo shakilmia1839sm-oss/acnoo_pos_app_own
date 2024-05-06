@@ -1,5 +1,6 @@
-import '../constants.dart';
 import 'package:flutter/material.dart';
+
+import '../constants.dart';
 
 class ReportGenPromptDialog extends StatelessWidget {
   const ReportGenPromptDialog({super.key});

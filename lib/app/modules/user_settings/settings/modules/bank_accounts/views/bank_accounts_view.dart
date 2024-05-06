@@ -4,10 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../widgets/empty_view.dart';
 import '../../../../../../data/user_info/bank_accounts/banks_model.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/constants.dart';
+import '../../../../../../widgets/empty_view.dart';
 import '../controllers/bank_accounts_controller.dart';
 
 class BankAccountsView extends StatelessWidget {

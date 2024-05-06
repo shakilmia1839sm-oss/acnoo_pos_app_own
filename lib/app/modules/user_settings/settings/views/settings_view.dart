@@ -2,17 +2,16 @@ import 'package:atlas_icons/atlas_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../data/business/business_settings/business_currency_model.dart'
+    as cur;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/settings_controller.dart';
-import '../../../../data/business/business_settings/business_currency_model.dart'
-    as cur;
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});

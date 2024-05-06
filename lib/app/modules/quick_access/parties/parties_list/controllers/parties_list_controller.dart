@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart' as pm;
+import '../../../../../data/business/parties/parties_repo.dart';
 
 class PartiesListController extends GetxController {
   //--------------------Dependencies--------------------//

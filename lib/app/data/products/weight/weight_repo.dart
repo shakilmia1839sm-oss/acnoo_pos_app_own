@@ -5,7 +5,6 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
-
 import 'weights_mode.dart';
 
 class _ProductWeightRepository {

@@ -4,39 +4,35 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
-import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
-
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/installment_days/days_model.dart'
     as daysModel;
-import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
-import '../../../../../data/products/products/products_model.dart' as pm;
-
-import '../../../../../data/products/colors/colors_model.dart' as pCm;
-import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
-import '../../../../../data/products/weight/weights_mode.dart' as pWm;
-import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
-import '../../../../../data/products/types/types_model.dart' as pTm;
-
-import '../../sales_list/controllers/sales_list_controller.dart';
-import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/installment_days/days_repo.dart';
 import '../../../../../data/business/sales/installment_type/installment_type_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/products/products_model.dart' as pm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../data/products/types/types_model.dart' as pTm;
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
+import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
-
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../sales_list/controllers/sales_list_controller.dart';
 
 class AddSalesController extends GetxController {
   //-----------Add Sales Drawer Key----------//

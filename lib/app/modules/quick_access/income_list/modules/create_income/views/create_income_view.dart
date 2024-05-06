@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../controllers/create_income_controller.dart';
+import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/constants.dart';
-import '../../../../../../../core/helpers/extensions.dart';
+import '../controllers/create_income_controller.dart';
 
 class CreateIncomeView extends StatelessWidget {
   const CreateIncomeView({super.key});

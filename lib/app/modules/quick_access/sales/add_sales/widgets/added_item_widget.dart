@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_utils/src/extensions/widget_extensions.dart';
 
-import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 
 class AddedItemWidget extends StatefulWidget {

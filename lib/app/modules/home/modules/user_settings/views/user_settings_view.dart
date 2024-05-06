@@ -1,13 +1,12 @@
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../controllers/user_settings_controller.dart';
 
 class UserSettingsView extends StatelessWidget {

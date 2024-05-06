@@ -1,6 +1,5 @@
 import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 
 import '../../../../widgets/constants.dart';

@@ -13,12 +13,9 @@ import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_model.dart'
     as brandModel;
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../product_list/controllers/product_list_controller.dart';
 import '../../../../../data/products/product_brand_model/product_brand_model_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
-
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/sizes/sizes_repo.dart';
 import '../../../../../data/products/types/types_repo.dart';
@@ -28,6 +25,8 @@ import '../../../../../data/products/warranty/warranty_repo.dart';
 import '../../../../../data/products/weight/weight_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../product_list/controllers/product_list_controller.dart';
 
 class AddNewProductController extends GetxController {
   //----------API Data Providers---------//

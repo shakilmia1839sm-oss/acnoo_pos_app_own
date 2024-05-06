@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
 import 'package:get/get.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
-import '../../../../home/modules/home_screen/widgets/overview_container.dart';
-import '../../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/due_collection_report_controller.dart';
 
 class DueCollectionReportView extends StatelessWidget {

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/products/category/categories_repo.dart';
-import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
+import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';

@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 
-import '../../../../../data/user_info/subscriptions/subscription_repo.dart';
 import '../../../../../data/user_info/subscriptions/plan_history_model.dart'
     as plan;
+import '../../../../../data/user_info/subscriptions/subscription_repo.dart';
 
 class YourPackageController extends GetxController {
   final _subscriptionRepo = SubscriptionRepository.getInstance();

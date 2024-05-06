@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../controllers/terms_conditions_controller.dart';
-import '../../../../../core/helpers/extensions.dart';
 
 class TermsConditionsView extends StatelessWidget {
   const TermsConditionsView({super.key});

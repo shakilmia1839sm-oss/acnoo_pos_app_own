@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
-import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
 
 class HomeScreenController extends GetxController {
   final apiConfig = AcnooAppApi();

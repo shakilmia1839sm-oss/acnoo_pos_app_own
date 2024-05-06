@@ -6,10 +6,10 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/edit_profile_controller.dart';
-import '../../../../../widgets/common_widgets.dart';
 
 class EditProfileNewView extends StatelessWidget {
   const EditProfileNewView({super.key});

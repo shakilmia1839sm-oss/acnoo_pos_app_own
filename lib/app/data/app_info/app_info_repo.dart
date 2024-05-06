@@ -2,10 +2,9 @@ import 'package:dio/dio.dart' as dio;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../services/api_services/api_const.dart';
-
 import 'faq_list_model.dart' as faqModel;
-import 'tutorial_list_model.dart' as tlm;
 import 'terms_conditions_model.dart' as tcm;
+import 'tutorial_list_model.dart' as tlm;
 
 class AppInfoRepository {
   //----------------Singleton Instance----------------//

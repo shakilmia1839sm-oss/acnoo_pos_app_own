@@ -5,8 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/helpers/number_formatter.dart';
 import '../../core/helpers/extensions.dart';
+import '../../core/helpers/number_formatter.dart';
 import '../data/business/parties/parties_model.dart';
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';

@@ -3,13 +3,13 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
+import '../../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/loss_profit_controller.dart';
-import '../../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 
 class LossProfitView extends StatelessWidget {
   const LossProfitView({super.key});

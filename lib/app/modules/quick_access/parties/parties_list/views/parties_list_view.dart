@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../controllers/parties_list_controller.dart';

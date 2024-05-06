@@ -5,33 +5,32 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_model.dart'
     as paymentType;
-import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/sales/payment_type/payment_type_repo.dart';
-import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
+import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/purchase/purchase_list_model.dart' as pLm;
 import '../../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
+import '../../../../../data/products/types/types_model.dart' as pTm;
 import '../../../../../data/products/units/units_repo.dart';
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/warehouse/warehouse_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/weight/weights_mode.dart' as pWm;
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
-
-import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
-import '../../../../../data/products/products/products_model.dart' as pdm;
-import '../../../../../data/products/colors/colors_model.dart' as pCm;
-import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
-import '../../../../../data/products/weight/weights_mode.dart' as pWm;
-import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
-import '../../../../../data/products/types/types_model.dart' as pTm;
 
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//

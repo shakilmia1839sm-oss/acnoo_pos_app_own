@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../data/products/units/units_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../../../../data/products/units/units_repo.dart';
 
 class UnitListController extends GetxController {
   final unitsRepo = UnitRepositorySingleton.instance;

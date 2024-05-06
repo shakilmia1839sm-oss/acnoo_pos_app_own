@@ -2,14 +2,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../widgets/constants.dart';
-import '../controllers/owner_login_controller.dart';
 import '../../../../widgets/common_widgets.dart';
+import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
+import '../controllers/owner_login_controller.dart';
 
 class OwnerLoginView extends StatelessWidget {
   const OwnerLoginView({super.key});

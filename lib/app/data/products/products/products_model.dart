@@ -1,11 +1,10 @@
+import '../../../../core/helpers/extensions.dart';
+import '../capacity/capacities_model.dart' as capacityModel;
 import '../colors/colors_model.dart' as colorModel;
 import '../sizes/sizes_model.dart' as sizeModel;
-import '../weight/weights_mode.dart' as weightModel;
-import '../capacity/capacities_model.dart' as capacityModel;
 import '../types/types_model.dart' as typeModel;
 import '../warehouse/warehouse_model.dart' as warehouseModel;
-
-import '../../../../core/helpers/extensions.dart';
+import '../weight/weights_mode.dart' as weightModel;
 
 class ProductsModel {
   bool? success;

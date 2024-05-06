@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/generate_excel_report.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
-import '../../../product/product_list/widgets/product_card.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../../../product/product_list/widgets/product_card.dart';
 import '../controllers/stock_list_controller.dart';
-import '../../../../../widgets/common_widgets.dart';
 
 class StockListView extends StatelessWidget {
   const StockListView({super.key});
