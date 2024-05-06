@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/modules/quick_access/return/return_list/controllers/return_list_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -28,6 +27,7 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
+import '../../return_list/controllers/return_list_controller.dart';
 import '../../../purchase/purchase_list/controllers/purchase_list_controller.dart';
 
 class AddPurchaseReturnController extends GetxController {
@@ -490,8 +490,8 @@ class AddPurchaseReturnController extends GetxController {
 
       final _purchaseReturnInvoice =
           _result['message']?['data']?['purchase_return'];
-      prlm.Pagination _returnInvoice =
-          prlm.Pagination.fromJson(_purchaseReturnInvoice);
+      prlm.PurchaseReturn _returnInvoice =
+          prlm.PurchaseReturn.fromJson(_purchaseReturnInvoice);
 
       Get.offNamed(
         '/invoice-print-setting',
@@ -544,8 +544,8 @@ class AddPurchaseReturnController extends GetxController {
 
       final _purchaseReturnInvoice =
           _result['message']?['data']?['purchase_return'];
-      prlm.Pagination _returnInvoice =
-          prlm.Pagination.fromJson(_purchaseReturnInvoice);
+      prlm.PurchaseReturn _returnInvoice =
+          prlm.PurchaseReturn.fromJson(_purchaseReturnInvoice);
 
       Get.offNamed(
         '/invoice-print-setting',

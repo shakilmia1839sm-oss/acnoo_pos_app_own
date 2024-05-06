@@ -20,11 +20,7 @@ class AcnooA4PrintPreview extends StatelessWidget {
             children: [
               // Company Header
               __A4CompanyHeader(
-                companyLogo: (controller.userInfo?.image
-                            ?.split('storage/')
-                            .join('')
-                            .isNotEmpty ??
-                        false)
+                companyLogo: (controller.userInfo?.business?.image != null)
                     ? NetworkImage(
                         controller.apiConf.imageBaseUrl +
                             controller.userInfo!.business!.image!,
@@ -101,7 +97,9 @@ class AcnooA4PrintPreview extends StatelessWidget {
                     ],
                   ),
                 AcnooInvoiceType.SALE ||
-                AcnooInvoiceType.PURCHASE =>
+                AcnooInvoiceType.PURCHASE ||
+                AcnooInvoiceType.SALERETURN ||
+                AcnooInvoiceType.PURCHASERETURN =>
                   __A4ItemsWrapperWithCredit(
                     controller: controller,
                   ),

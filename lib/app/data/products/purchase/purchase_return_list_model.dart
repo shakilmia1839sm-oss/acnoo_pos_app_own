@@ -473,6 +473,7 @@ class PurchaseDetail {
   num? discount;
   num? discountPercent;
   List<Variation>? variation;
+  String? warranty;
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
@@ -497,11 +498,64 @@ class PurchaseDetail {
     this.discount,
     this.discountPercent,
     this.variation,
+    this.warranty,
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
     this.productStock,
   });
+
+  PurchaseDetail copyWith({
+    int? id,
+    int? purchaseId,
+    int? productId,
+    int? warehouseId,
+    String? stockCode,
+    List<String>? freeSerialNo,
+    List<String>? serialNo,
+    int? quantity,
+    int? freeQuantity,
+    num? purchasePrice,
+    num? totalPrice,
+    num? salePrice,
+    num? wholesalePrice,
+    num? dealerPrice,
+    String? discountType,
+    num? discount,
+    num? discountPercent,
+    List<Variation>? variation,
+    String? warranty,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    DateTime? deletedAt,
+    ProductStock? productStock,
+  }) {
+    return PurchaseDetail(
+      id: id ?? this.id,
+      purchaseId: purchaseId ?? this.purchaseId,
+      productId: productId ?? this.productId,
+      warehouseId: warehouseId ?? this.warehouseId,
+      stockCode: stockCode ?? this.stockCode,
+      freeSerialNo: freeSerialNo ?? this.freeSerialNo,
+      serialNo: serialNo ?? this.serialNo,
+      quantity: quantity ?? this.quantity,
+      freeQuantity: freeQuantity ?? this.freeQuantity,
+      purchasePrice: purchasePrice ?? this.purchasePrice,
+      totalPrice: totalPrice ?? this.totalPrice,
+      salePrice: salePrice ?? this.salePrice,
+      wholesalePrice: wholesalePrice ?? this.wholesalePrice,
+      dealerPrice: dealerPrice ?? this.dealerPrice,
+      discountType: discountType ?? this.discountType,
+      discount: discount ?? this.discount,
+      discountPercent: discountPercent ?? this.discountPercent,
+      variation: variation ?? this.variation,
+      warranty: warranty ?? this.warranty,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      productStock: productStock ?? this.productStock,
+    );
+  }
 
   factory PurchaseDetail.fromJson(Map<String, dynamic> json) => PurchaseDetail(
         id: json["id"],
@@ -525,6 +579,7 @@ class PurchaseDetail {
         discountType: json["discount_type"],
         discount: json["discount"],
         discountPercent: json["discount_percent"],
+        warranty: json["warranty"],
         variation: json["variation"] == null
             ? []
             : List<Variation>.from(

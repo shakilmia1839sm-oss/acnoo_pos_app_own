@@ -3,18 +3,105 @@ import 'package:invoice_generator/invoice_generator.dart';
 import '../../app/data/business/due_list/due_invoice_model.dart';
 import '../../app/data/user_info/user_info_model.dart';
 import '../../app/data/business/sales/sale/sales_list_model.dart';
+import '../../app/data/business/sales/sale/return_sales_model.dart' as rsm;
 import '../../app/data/products/purchase/purchase_list_model.dart';
+import '../../app/data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 import '../../services/api_services/api_const.dart';
 
 SalePurcahsePDFModel? convertToInvoiceModel(
   UserInfo userInfo, {
   SaleData? saleData,
+  rsm.SaleReturnData? saleReturn,
   PurchaseData? purchaseData,
+  prlm.PurchaseReturn? purchaseReturn,
 }) {
   assert(
-    saleData == null || purchaseData == null,
+    saleData == null ||
+        purchaseData == null ||
+        saleReturn == null ||
+        purchaseReturn == null,
     'Sale Data or Purchase Data both cannot be null together',
   );
+
+  List<rsm.SaleDetail>? _saleReturnItems() {
+    if (saleReturn?.sale?.saleDetails == null ||
+        saleReturn?.saleReturnDetails == null) {
+      return null;
+    }
+
+    List<rsm.SaleDetail> _returnedList = [];
+
+    saleReturn?.sale?.saleDetails?.forEach((saleItem) {
+      saleReturn.saleReturnDetails?.forEach((returnedItem) {
+        if (saleItem.productId == returnedItem.productId) {
+          _returnedList.add(saleItem.copyWith(
+            quantity: returnedItem.quantity,
+            freeQuantity: returnedItem.freeQuantity,
+            serialNo: returnedItem.serialNo,
+            freeSerialNo: returnedItem.freeSerialNo,
+          ));
+        }
+      });
+    });
+
+    return _returnedList;
+  }
+
+  List<prlm.PurchaseDetail>? _purchaseReturnItems() {
+    if (purchaseReturn?.purchase?.purchaseDetails == null ||
+        purchaseReturn?.purchaseReturnDetails == null) {
+      return null;
+    }
+
+    List<prlm.PurchaseDetail> _returnedList = [];
+
+    purchaseReturn?.purchase?.purchaseDetails?.forEach((purchaseItem) {
+      purchaseReturn.purchaseReturnDetails?.forEach((returnedItem) {
+        if (purchaseItem.productId == returnedItem.productId) {
+          _returnedList.add(purchaseItem.copyWith(
+            quantity: returnedItem.quantity,
+            freeQuantity: returnedItem.freeQuantity,
+            serialNo: returnedItem.serialNo,
+            freeSerialNo: returnedItem.freeSerialNo,
+          ));
+        }
+      });
+    });
+
+    return _returnedList;
+  }
+
+  String? _invoiceNumber() {
+    String? prefix;
+    String? invoice;
+
+    if (saleData != null) {
+      prefix = saleData.prefix;
+      invoice = saleData.invoice;
+    }
+
+    if (saleReturn != null) {
+      prefix = saleReturn.prefix;
+      invoice = saleReturn.invoice;
+    }
+
+    if (purchaseData != null) {
+      prefix = purchaseData.prefix;
+      invoice = purchaseData.invoice;
+    }
+
+    if (purchaseReturn != null) {
+      prefix = purchaseReturn.prefix;
+      invoice = purchaseReturn.invoice;
+    }
+
+    if (prefix != null && invoice != null) {
+      return prefix + '-' + invoice;
+    }
+
+    return null;
+  }
 
   return SalePurcahsePDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
@@ -22,22 +109,59 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       companyMobile: userInfo.phone,
       companyAddress: userInfo.business?.businessAddress,
       companyEmail: userInfo.email,
-      companyLogoUrl: (userInfo.image != null && userInfo.image!.isNotEmpty)
-          ? AcnooAppApi().imageBaseUrl + userInfo.image!
+      companyLogoUrl: (userInfo.business?.image != null)
+          ? AcnooAppApi().imageBaseUrl + userInfo.business!.image!
           : null,
     ),
     invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
-      customerName: saleData?.party?.name ?? purchaseData?.party?.name,
-      customerMobile: saleData?.party?.phone ?? purchaseData?.party?.name,
-      customerAddress: saleData?.party?.address ?? purchaseData?.party?.address,
-      invoiceNo: saleData?.invoice ?? purchaseData?.invoice,
-      date: saleData?.saleDate ?? purchaseData?.purchaseDate,
-      billType: saleData?.paymentTypeId ?? purchaseData?.paymentTypeId,
+      customerName: saleData?.party?.name ??
+          saleReturn?.party?.name ??
+          purchaseData?.party?.name ??
+          purchaseReturn?.party?.name,
+      customerMobile: saleData?.party?.phone ??
+          saleReturn?.party?.phone ??
+          purchaseData?.party?.phone ??
+          purchaseReturn?.party?.phone,
+      customerAddress: saleData?.party?.address ??
+          saleReturn?.party?.address ??
+          purchaseData?.party?.address ??
+          purchaseReturn?.party?.address,
+      invoiceNo: _invoiceNumber(),
+      date: saleData?.saleDate ??
+          saleReturn?.returnDate ??
+          purchaseData?.purchaseDate ??
+          purchaseReturn?.returnDate,
+      billType: saleData?.paymentTypeId ??
+          saleReturn?.sale?.paymentTypeId ??
+          purchaseData?.paymentTypeId ??
+          purchaseReturn?.purchase?.paymentTypeId,
       soldBy: userInfo.name,
       saleBy: userInfo.name,
     ),
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
       items: saleData?.saleDetails
+              ?.map((item) => InvoiceItemPDFModel(
+                    itemName: item.productStock?.product?.name,
+                    quantity: item.quantity,
+                    unitPrice: item.salePrice,
+                    subtotalAmount: item.totalPrice,
+                    discount: item.discount,
+                    serialNo: item.serialNo,
+                    warranty: item.warranty,
+                  ))
+              .toList() ??
+          _saleReturnItems()
+              ?.map((item) => InvoiceItemPDFModel(
+                    itemName: item.productStock?.product?.name,
+                    quantity: item.quantity,
+                    unitPrice: item.salePrice,
+                    subtotalAmount: item.totalPrice,
+                    discount: item.discount,
+                    serialNo: item.serialNo,
+                    warranty: item.warranty,
+                  ))
+              .toList() ??
+          _purchaseReturnItems()
               ?.map((item) => InvoiceItemPDFModel(
                     itemName: item.productStock?.product?.name,
                     quantity: item.quantity,

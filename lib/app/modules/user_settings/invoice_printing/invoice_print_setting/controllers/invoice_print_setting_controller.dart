@@ -7,8 +7,11 @@ import '../../../../../data/business/business_settings/business_settings_repo.da
 import '../../../../../data/business/due_list/due_invoice_model.dart';
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
+import '../../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
 import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/products/purchase/purchase_list_model.dart';
+import '../../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 import '../../../../../data/user_info/user_info_repo.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
@@ -63,6 +66,7 @@ class InvoicePrintSettingController extends GetxController {
   bool fromTransaction = true;
   SaleData? saleInvoice;
   PurchaseData? purchaseInvoice;
+  prlm.PurchaseReturn? purchaseReturnInvoice;
   DueInvoice? dueInvoice;
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
 
@@ -83,6 +87,11 @@ class InvoicePrintSettingController extends GetxController {
       } else if (_data is DueInvoice) {
         dueInvoice = _data;
         invoiceType = AcnooInvoiceType.DUE;
+      } else if (_data is rsm.SaleReturnData) {
+        invoiceType = AcnooInvoiceType.SALERETURN;
+      } else if (_data is prlm.PurchaseReturn) {
+        purchaseReturnInvoice = _data;
+        invoiceType = AcnooInvoiceType.PURCHASERETURN;
       } else {
         return;
       }
@@ -92,7 +101,10 @@ class InvoicePrintSettingController extends GetxController {
   RxBool isLoading = false.obs;
 
   Future<String?> handleGeneratingInvoice() async {
-    if (saleInvoice == null && purchaseInvoice == null && dueInvoice == null) {
+    if (saleInvoice == null &&
+        purchaseInvoice == null &&
+        dueInvoice == null &&
+        purchaseReturnInvoice == null) {
       return null;
     }
 
@@ -107,15 +119,21 @@ class InvoicePrintSettingController extends GetxController {
                 settingsModel: businessSettings.invoicePrintSettingsModel(),
               )
             : await InvoicePDFGenerator.generateInvoicePDF(
-                invoiceModel: invoiceType == AcnooInvoiceType.SALE
-                    ? imh.convertToInvoiceModel(
-                        userInfo!,
-                        saleData: saleInvoice,
-                      )
-                    : imh.convertToInvoiceModel(
-                        userInfo!,
-                        purchaseData: purchaseInvoice,
-                      ),
+                invoiceModel: switch (invoiceType) {
+                  AcnooInvoiceType.SALE => imh.convertToInvoiceModel(
+                      userInfo!,
+                      saleData: saleInvoice,
+                    ),
+                  AcnooInvoiceType.PURCHASE => imh.convertToInvoiceModel(
+                      userInfo!,
+                      purchaseData: purchaseInvoice,
+                    ),
+                  AcnooInvoiceType.PURCHASERETURN => imh.convertToInvoiceModel(
+                      userInfo!,
+                      purchaseReturn: purchaseReturnInvoice,
+                    ),
+                  _ => null,
+                },
                 settingsModel: businessSettings.invoicePrintSettingsModel(),
               );
       },
@@ -158,4 +176,4 @@ class InvoicePrintSettingController extends GetxController {
   }
 }
 
-enum AcnooInvoiceType { SALE, PURCHASE, DUE }
+enum AcnooInvoiceType { SALE, PURCHASE, DUE, SALERETURN, PURCHASERETURN }

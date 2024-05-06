@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -151,6 +152,10 @@ class ReturnListView extends StatelessWidget {
                     customActionWidget: [
                       DefaultTransactionAction(
                         showDotMenu: false,
+                        onPrint: () => Get.toNamed(
+                          '/invoice-print-setting',
+                          arguments: {'invoiceData': item},
+                        ),
                         onShare: () {},
                       ),
                       InkResponse(
@@ -229,7 +234,30 @@ class ReturnListView extends StatelessWidget {
                     customActionWidget: [
                       DefaultTransactionAction(
                         showDotMenu: false,
-                        onShare: () {},
+                        onPrint: () => Get.toNamed(
+                          '/invoice-print-setting',
+                          arguments: {'invoiceData': item},
+                        ),
+                        onShare: () async {
+                          final _path =
+                              await controller.handleGeneratingInvoice(item);
+
+                          if (_path != null) {
+                            final result = await Share.shareXFiles(
+                              [XFile(_path)],
+                              text: 'Invoice',
+                            );
+
+                            if (result.status == ShareResultStatus.success) {
+                              print('Thank you for sharing the invoice!');
+                            }
+                          } else {
+                            return showScaffoldToast(
+                              context: context,
+                              message: 'Something went wrong, please try again',
+                            );
+                          }
+                        },
                       ),
                       InkResponse(
                         onTap: () async => await Get.toNamed(
