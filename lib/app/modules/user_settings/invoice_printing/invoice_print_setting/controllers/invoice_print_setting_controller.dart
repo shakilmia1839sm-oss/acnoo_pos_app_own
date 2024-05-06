@@ -65,6 +65,7 @@ class InvoicePrintSettingController extends GetxController {
 
   bool fromTransaction = true;
   SaleData? saleInvoice;
+  rsm.SaleReturnData? saleReturnInvoice;
   PurchaseData? purchaseInvoice;
   prlm.PurchaseReturn? purchaseReturnInvoice;
   DueInvoice? dueInvoice;
@@ -88,6 +89,7 @@ class InvoicePrintSettingController extends GetxController {
         dueInvoice = _data;
         invoiceType = AcnooInvoiceType.DUE;
       } else if (_data is rsm.SaleReturnData) {
+        saleReturnInvoice = _data;
         invoiceType = AcnooInvoiceType.SALERETURN;
       } else if (_data is prlm.PurchaseReturn) {
         purchaseReturnInvoice = _data;
@@ -102,6 +104,7 @@ class InvoicePrintSettingController extends GetxController {
 
   Future<String?> handleGeneratingInvoice() async {
     if (saleInvoice == null &&
+        saleReturnInvoice == null &&
         purchaseInvoice == null &&
         dueInvoice == null &&
         purchaseReturnInvoice == null) {
@@ -123,6 +126,10 @@ class InvoicePrintSettingController extends GetxController {
                   AcnooInvoiceType.SALE => imh.convertToInvoiceModel(
                       userInfo!,
                       saleData: saleInvoice,
+                    ),
+                  AcnooInvoiceType.SALERETURN => imh.convertToInvoiceModel(
+                      userInfo!,
+                      saleReturn: saleReturnInvoice,
                     ),
                   AcnooInvoiceType.PURCHASE => imh.convertToInvoiceModel(
                       userInfo!,
