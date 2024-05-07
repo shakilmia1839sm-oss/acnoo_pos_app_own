@@ -4,6 +4,9 @@ import 'package:intl/intl.dart';
 
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class StockTransferController extends GetxController {
   //---------------------Repository---------------------//
@@ -29,6 +32,49 @@ class StockTransferController extends GetxController {
   Rx<int?> selectedToWarehouse = Rx<int?>(null);
   RxList<TransactionableProduct> selectedProducts =
       <TransactionableProduct>[].obs;
+
+  Future<void> handleAddingStockTransfer() async {
+    num _totalAmount = selectedProducts.fold<num>(
+      0,
+      (p, eV) => p + (eV.quantity * eV.purchasePrice),
+    );
+    num _totalQty = selectedProducts.fold<num>(
+      0,
+      (p, eV) => p + eV.quantity,
+    );
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await warehouseRepo.addStockTransfer(
+        transferDate: dateController.text.addTimeWithDate(
+          DateFormat("hh:mm:ss").format(DateTime.now()),
+        ),
+        fromWarehouse: selectedFromWarehouse.value,
+        toWarehouse: selectedToWarehouse.value,
+        totalAmount: _totalAmount,
+        totalQty: _totalQty.toInt(),
+        items: selectedProducts,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
+
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await warehouseRepo.getWarehouseList(reload: true);
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
+    }
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
+  }
   //---------------------Stock Transfer Field---------------------//
 
   @override

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -5,6 +8,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
+import '../products/transactionable_product_model.dart';
 import 'warehouse_model.dart' as wm;
 import 'warehouse_product_model.dart' as wpm;
 import 'warehouse_purchase_model.dart' as wprm;
@@ -242,6 +246,76 @@ class WarehouseRepository {
     }
   }
   //----------Get Warehouse Details---------//
+
+  //----------Stock Transfer---------//
+  Future<Map<String, dynamic>?> addStockTransfer({
+    required String transferDate,
+    int? fromWarehouse,
+    int? toWarehouse,
+    int totalQty = 0,
+    num totalAmount = 0,
+    required List<TransactionableProduct> items,
+  }) async {
+    final _formData = dio.FormData.fromMap({
+      "transfer_date": transferDate,
+      "from_warehouse_id": fromWarehouse,
+      "to_warehouse_id": toWarehouse,
+      "quantity": totalQty,
+      "amount": totalAmount,
+    });
+
+    if (items.isNotEmpty) {
+      List<MapEntry<String, String>> _itemEntries = [];
+      for (int i = 0; i < items.length; i++) {
+        final _item = items[i];
+
+        _itemEntries.addAll([
+          MapEntry("item[$i][stock_id]", _item.variationId.toString()),
+          MapEntry("item[$i][quantity]", _item.quantity.toString()),
+          MapEntry("item[$i][free_quantity]", _item.freeQuantity.toString()),
+          if (_item.selectedSerialNo != null &&
+              _item.selectedSerialNo!.isNotEmpty)
+            ..._item.selectedSerialNo!.asMap().entries.map(
+                  (sl) => MapEntry("item[$i][serial_no][${sl.key}]", sl.value),
+                ),
+          if (_item.selectedfreeSerialNo != null &&
+              _item.selectedfreeSerialNo!.isNotEmpty)
+            ..._item.selectedfreeSerialNo!.asMap().entries.map(
+                  (sl) =>
+                      MapEntry("item[$i][free_serial_no][${sl.key}]", sl.value),
+                )
+        ]);
+      }
+
+      _formData.fields.addAll(_itemEntries);
+    }
+
+    final _d = <String, dynamic>{};
+    _formData.fields.forEach((element) {
+      _d[element.key] = element.value;
+    });
+
+    log(jsonEncode(_d));
+
+    // try {
+    //   dio.Response _response = await _dioClient.post(
+    //     _apiConf.stockTransfer,
+    //     options: dio.Options(headers: _getHeaders(token: _getJWT())),
+    //     data: _formData,
+    //   );
+
+    //   return {
+    //     'statusCode': _response.statusCode,
+    //     'message': _response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   return {
+    //     'statusCode': e.response?.statusCode,
+    //     'message': e.response?.data,
+    //   };
+    // }
+  }
+  //----------Stock Transfer---------//
 }
 
 enum WarehouseDetailsType {

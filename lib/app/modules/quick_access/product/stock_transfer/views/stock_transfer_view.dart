@@ -46,7 +46,12 @@ class StockTransferView extends StatelessWidget {
                 Expanded(
                   child: TextButton(
                     onPressed: () {
-                      if (controller.formKey.currentState!.validate()) {}
+                      if (controller.formKey.currentState!.validate()) {
+                        if (controller.isEditMode) {
+                        } else {
+                          controller.handleAddingStockTransfer();
+                        }
+                      }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
                     child: Text('Save'),
