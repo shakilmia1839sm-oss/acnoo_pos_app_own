@@ -1733,7 +1733,7 @@ Future<pw.PageTheme> _pageTheme(PdfPageFormat format) async {
       italic: await PdfGoogleFonts.poppinsItalic(),
       icons: await PdfGoogleFonts.materialIcons(),
       fontFallback: [
-        await PdfGoogleFonts.notoSansBengaliMedium(),
+        await PdfGoogleFonts.notoSansRegular(),
       ],
     ),
   );
