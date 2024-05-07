@@ -580,13 +580,15 @@ class _SalesRepository {
           _itemQty = _mainSerial.length;
         }
       } else {
-        if (item.quantity <= (_refItem.productQuantity ?? 0)) {
-          _saleFreeQuantity = 0;
-          _itemQty = item.quantity;
-        } else {
-          _saleFreeQuantity = item.quantity - (_refItem.productQuantity ?? 0);
-          _itemQty = item.quantity - _saleFreeQuantity;
-        }
+        // if (item.quantity <= (_refItem.productQuantity ?? 0)) {
+        //   _saleFreeQuantity = 0;
+        //   _itemQty = item.quantity;
+        // } else {
+        //   _saleFreeQuantity = item.quantity - (_refItem.productQuantity ?? 0);
+        //   _itemQty = item.quantity - _saleFreeQuantity;
+        // }
+        _saleFreeQuantity = 0;
+        _itemQty = item.quantity;
       }
 
       final _fullReturn = _refItem.quantity == item.quantity;
@@ -628,6 +630,138 @@ class _SalesRepository {
     try {
       dio.Response response = await _dioClient.post(
         _apiConf.baseUrl + _apiConf.saleReturn,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        data: _newReturn,
+      );
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      print(e.response?.data);
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> updateSaleReturn({
+    required int returnId,
+    required int saleId,
+    int? partyId,
+    required int userId,
+    required String returnDate,
+    required List<tlm.TransactionableProduct> items,
+    required List<tlm.TransactionableProduct> refItems,
+    required num totalAmount,
+    num discount = 0,
+    required num grandTotal,
+    required num paidAmount,
+    required String paymentBy,
+    required String paymentTypeId,
+    String? note,
+    File? image,
+  }) async {
+    String? _imageBase64 = image != null ? await imageToBase64(image) : null;
+
+    //Item Conversion
+    List<Map<String, dynamic>> _returnItems = items.map((item) {
+      final _refItem = refItems.firstWhere(
+        (_) => _.productId == item.productId,
+      );
+
+      List<Map<String, dynamic>> _newVariation = [];
+      bool _isStandard =
+          item.productType == tlm.TransactionableProductType.STANDARD;
+
+      if (item.variation != null && item.variation!.isNotEmpty) {
+        _newVariation = item.variation!.map((v) {
+          return {
+            'color_id': v.color?.id,
+            'size_id': v.size?.id,
+            'weight_id': v.weight?.id,
+            'capacity_id': v.capacity?.id,
+            'type_id': v.type?.id,
+          };
+        }).toList();
+      }
+
+      num _totalPrice = item.salePrice * item.quantity;
+      List<String> _mainSerial = [];
+      List<String> _saleFreeSerial = [];
+      num _saleFreeQuantity = 0;
+      num _itemQty = 0;
+
+      item.selectedSerialNo?.forEach((element) {
+        (item.freeSerialNo?.contains(element) ?? false)
+            ? _saleFreeSerial.add(element)
+            : _mainSerial.add(element);
+      });
+
+      if (_mainSerial.isNotEmpty || _saleFreeSerial.isNotEmpty) {
+        _saleFreeQuantity = _saleFreeSerial.length;
+        if (_saleFreeQuantity > 0) {
+          _itemQty = item.quantity - _saleFreeQuantity;
+        } else {
+          _itemQty = _mainSerial.length;
+        }
+      } else {
+        // if (item.quantity <= (_refItem.productQuantity ?? 0)) {
+        //   _saleFreeQuantity = 0;
+        //   _itemQty = item.quantity;
+        // } else {
+        //   _saleFreeQuantity = item.quantity - (_refItem.productQuantity ?? 0);
+        //   _itemQty = item.quantity - _saleFreeQuantity;
+        // }
+        _saleFreeQuantity = 0;
+        _itemQty = item.quantity;
+      }
+
+      final _fullReturn = _refItem.quantity == item.quantity;
+
+      return {
+        "product_id": item.productId,
+        "warehouse_id": item.warehouseId,
+        "stock_code": item.stockCode,
+        "quantity": _itemQty,
+        "sale_free_quantity": _saleFreeQuantity,
+        "free_quantity": _fullReturn ? _refItem.freeQuantity : 0,
+        "purchase_price": item.purchasePrice,
+        "sale_price": item.salePrice,
+        "total_price": _totalPrice,
+        "serial_no": _mainSerial,
+        "sale_free_serial_no": _saleFreeSerial,
+        "free_serial_no": _fullReturn ? _refItem.selectedfreeSerialNo : [],
+        "variation": _isStandard ? [] : _newVariation,
+      };
+    }).toList();
+
+    final _newReturn = {
+      "sale_id": saleId,
+      "party_id": partyId,
+      "user_id": userId,
+      "return_date": returnDate,
+      "items": _returnItems,
+      "total_amount": totalAmount,
+      "discount": discount,
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "payment_by": paymentBy,
+      "payment_type_id": paymentTypeId,
+      "note": note,
+      "image": _imageBase64,
+    };
+
+    log(jsonEncode(_newReturn));
+    try {
+      dio.Response response = await _dioClient.put(
+        _apiConf.baseUrl + _apiConf.saleReturn + "/$returnId",
         options: dio.Options(
           headers: {
             "Authorization": "Bearer ${_getJWT()}",

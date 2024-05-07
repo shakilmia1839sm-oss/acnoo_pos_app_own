@@ -23,6 +23,8 @@ import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../sales/sales_list/controllers/sales_list_controller.dart';
+import '../../return_list/controllers/return_list_controller.dart';
 
 class AddSaleReturnController extends GetxController {
   //--------API Repos---------//
@@ -45,14 +47,14 @@ class AddSaleReturnController extends GetxController {
   //-------------------------Sale Invoice Data Retrival-------------------------//
   RxList<TransactionableProduct> addedItems = <TransactionableProduct>[].obs;
   List<TransactionableProduct> _refItems = <TransactionableProduct>[];
-  int? saleId;
+  int? _saleId;
   slm.Party? invoiceParty;
   int? _invoicePaymentType;
   Future<void> _setSaleInvoiceData() async {
     final _data = Get.arguments?['returnData'];
     if (_data == null || _data is! slm.SaleData) return;
     invoiceParty = _data.party;
-    saleId = _data.id;
+    _saleId = _data.id;
 
     String? _invoiceNumber;
     await _retriveAddedSaleItems(_data);
@@ -260,7 +262,7 @@ class AddSaleReturnController extends GetxController {
 
   //---------------Check If Edit Mode---------------//
   bool isEditMode = false;
-
+  int? _returnId;
   Future<void> _checkIfEditMode(bool mode) async {
     if (!mode || Get.arguments?['returnInvoice'] is! sRm.SaleReturnData) return;
     final _data = Get.arguments?['returnInvoice'] as sRm.SaleReturnData;
@@ -268,6 +270,8 @@ class AddSaleReturnController extends GetxController {
     // Set Return Invoice Number
     if (_data.prefix?.isNotEmpty == true && _data.invoice?.isNotEmpty == true) {
       invoiceNumberController.text = "${_data.prefix}-${_data.invoice}";
+      _returnId = _data.id;
+      _saleId = _data.saleId;
     }
 
     // Invoice Party
@@ -296,17 +300,18 @@ class AddSaleReturnController extends GetxController {
           final bool _isVariation =
               (sItem.variation != null && sItem.variation!.isNotEmpty);
 
+          wm.Warehouse? _warehouse;
+          if (sItem.warehouseId != null) {
+            warehouseRepo.getWarehouseList().then(
+                  (_) =>
+                      _warehouse = warehouseRepo.warehouseList.firstWhereOrNull(
+                    (element) => element.id == sItem.warehouseId,
+                  ),
+                );
+          }
+
           List<pm.CustomVariation> _variationList = [];
           if (_isVariation) {
-            wm.Warehouse? _warehouse;
-            if (sItem.warehouseId != null) {
-              warehouseRepo.getWarehouseList().then(
-                    (_) => _warehouse =
-                        warehouseRepo.warehouseList.firstWhereOrNull(
-                      (element) => element.id == sItem.warehouseId,
-                    ),
-                  );
-            }
             final _variation = pm.CustomVariation(
               id: _variationList.length + 1,
               color: pCm.ProductColor(
@@ -341,23 +346,14 @@ class AddSaleReturnController extends GetxController {
                   : sItem.productStock?.wholesalePrice,
               discountType: sItem.productStock?.discountType,
               discount: sItem.productStock?.discount,
-              quantity: sItem.quantity,
-              freeQuantity: sItem.freeQuantity,
-              serialNo: sItem.serialNo,
-              freeSerialNo: sItem.freeSerialNo,
-              lowQuantity: sItem.productStock?.lowQuantity,
+              // quantity: sItem.quantity,
+              // freeQuantity: sItem.freeQuantity,
+              // serialNo: sItem.serialNo,
+              // freeSerialNo: sItem.freeSerialNo,
+              // lowQuantity: sItem.productStock?.lowQuantity,
               warehouse: _warehouse,
             );
             _variationList.add(_variation);
-          }
-
-          String? _warehouseName;
-          if (sItem.warehouseId != null) {
-            warehouseRepo.getWarehouseList().then(
-                  (_) => _warehouseName = warehouseRepo.warehouseList
-                      .firstWhereOrNull((_w) => _w.id == sItem.warehouseId)
-                      ?.name,
-                );
           }
 
           final _isPercentDiscount = sItem.discountType == "Percentage";
@@ -385,13 +381,14 @@ class AddSaleReturnController extends GetxController {
 
           List<String>? _prevFreeSerial = [
             ...(_returnedItem?.freeSerialNo ?? []),
-            ...(sItem.freeSerialNo ?? []),
             ...(_returnedItem?.saleFreeSerialNo ?? []),
+            ...(sItem.freeSerialNo ?? []),
             ...(sItem.saleFreeSerialNo ?? []),
           ];
+
           List<String>? _selectedSerial = [
             ...(_returnedItem?.serialNo ?? []),
-            // ...(_returnedItem?.saleFreeSerialNo ?? []),
+            ...(_returnedItem?.saleFreeSerialNo ?? []),
           ];
 
           List<String>? _selectedFreeSerial = [
@@ -402,8 +399,14 @@ class AddSaleReturnController extends GetxController {
               (sItem.saleFreeQuantity ?? 0) +
               (_returnedItem?.quantity ?? 0) +
               (_returnedItem?.saleFreeQuantity ?? 0);
+
           num _pFQty =
               (sItem.freeQuantity ?? 0) + (_returnedItem?.freeQuantity ?? 0);
+
+          num _returnQty = (_returnedItem?.quantity ?? 0) +
+              (_returnedItem?.saleFreeQuantity ?? 0);
+
+          num _returnFreeQty = (_returnedItem?.freeQuantity ?? 0);
 
           final _retrivedItem = TransactionableProduct(
             productId: sItem.productId!.toString(),
@@ -425,8 +428,8 @@ class AddSaleReturnController extends GetxController {
                 ? TransactionableProductType.VARIATION
                 : TransactionableProductType.STANDARD,
             stockCode: sItem.stockCode,
-            quantity: _returnedItem?.quantity ?? 0,
-            freeQuantity: _returnedItem?.freeQuantity ?? 0,
+            quantity: _returnQty,
+            freeQuantity: _returnFreeQty,
             selectedSerialNo: _selectedSerial,
             selectedfreeSerialNo: _selectedFreeSerial,
             serialNo: _prevSerial,
@@ -441,7 +444,7 @@ class AddSaleReturnController extends GetxController {
               // name: sItem.productStock?.product?.unit?.name,
             ),
             warehouseId: sItem.productStock?.warehouseId,
-            warehouseName: _warehouseName,
+            warehouseName: _warehouse?.name,
             variation: _variationList,
           );
 
@@ -509,12 +512,12 @@ class AddSaleReturnController extends GetxController {
     return _totalReturnAmount;
   }
 
-  Future<void> handleReturnSale() async {
+  Future<void> handleAddReturnSale() async {
     if (invoiceParty == null || userInfoRepo.userInfo == null) return;
 
     final _result = await Get.showOverlay(
       asyncFunction: () async => await salesRepo.addSaleReturn(
-        saleId: saleId!,
+        saleId: _saleId!,
         partyId: invoiceParty!.id,
         userId: userInfoRepo.userInfo!.id!,
         returnDate: dateController.text.addTimeWithDate(
@@ -543,15 +546,68 @@ class AddSaleReturnController extends GetxController {
     int _statusCode = _result['statusCode'];
 
     if (_statusCode >= 200 && _statusCode <= 299) {
-      productRepo.updateProductList();
-      partiesRepo.updatePartiesList();
+      await _updateDependency();
+      final _saleReturnInvoice = _result['message']?['data']?['sale_return'];
+      sRm.SaleReturnData _returnInvoice =
+          sRm.SaleReturnData.fromJson(_saleReturnInvoice);
 
-      final _saleInvoiceJson = _result['message']?['data']?['sale'];
-      // SaleData? saleInvoiceModel = SaleData.fromJson(_saleInvoiceJson);
-      // Get.offNamed(
-      //   '/invoice-print-setting',
-      //   arguments: {'invoiceData': saleInvoiceModel},
-      // );
+      Get.offNamed(
+        '/invoice-print-setting',
+        arguments: {'invoiceData': _returnInvoice},
+      );
+    } else {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result["message"]?["message"]?.toString() ?? 'Unknown error',
+      );
+    }
+  }
+
+  Future<void> handleEditReturnSale() async {
+    if (invoiceParty == null || userInfoRepo.userInfo == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await salesRepo.updateSaleReturn(
+        returnId: _returnId!,
+        saleId: _saleId!,
+        partyId: invoiceParty!.id,
+        userId: userInfoRepo.userInfo!.id!,
+        returnDate: dateController.text.addTimeWithDate(
+          DateFormat("hh:mm:ss").format(DateTime.now()),
+        ),
+        items: addedItems,
+        refItems: _refItems,
+        totalAmount: calculateReturnTotal(),
+        grandTotal: calculateReturnTotal(),
+        paidAmount: calculateReturnTotal(),
+        paymentBy: selectedPayment.value,
+        paymentTypeId: _invoicePaymentType!.toString(),
+        image: image.value,
+        note: descriptionController.text,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await _updateDependency();
+
+      final _saleReturnInvoice = _result['message']?['data']?['sale_return'];
+      sRm.SaleReturnData _returnInvoice =
+          sRm.SaleReturnData.fromJson(_saleReturnInvoice);
+
+      Get.offNamed(
+        '/invoice-print-setting',
+        arguments: {'invoiceData': _returnInvoice},
+      );
     } else {
       return showScaffoldToast(
         context: Get.context!,
@@ -560,6 +616,36 @@ class AddSaleReturnController extends GetxController {
     }
   }
   //-------------------------Return Submit-------------------------//
+
+  Future<void> _updateDependency() async {
+    if (Get.isRegistered<SalesListController>()) {
+      await Future.sync(
+        () => Get.find<SalesListController>().pagingController.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<SalesListController>(SalesListController())
+            .pagingController
+            .refresh(),
+      );
+    }
+    if (Get.isRegistered<ReturnListController>()) {
+      await Future.sync(
+        () => Get.find<ReturnListController>().returnPurchasePaging.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<ReturnListController>(ReturnListController())
+            .returnPurchasePaging
+            .refresh(),
+      );
+    }
+
+    await Future.wait([
+      productRepo.updateProductList(),
+      partiesRepo.updatePartiesList(),
+    ]);
+  }
 
   @override
   void onInit() async {

@@ -66,8 +66,9 @@ class AddSaleReturnView extends StatelessWidget {
 
                           if (controller.formkey.currentState!.validate()) {
                             if (controller.isEditMode) {
+                              controller.handleEditReturnSale();
                             } else {
-                              controller.handleReturnSale();
+                              controller.handleAddReturnSale();
                             }
                           }
                         },
@@ -638,7 +639,7 @@ class AddSaleReturnView extends StatelessWidget {
         selectedSerials: _selectedSL,
         freeSerials: returnItem.freeSerialNo,
         isEditMode: true,
-        onSave: (updatedSL) {},
+        onSave: (updatedSL) => returnItem.selectedSerialNo = updatedSL,
       ),
     );
 
