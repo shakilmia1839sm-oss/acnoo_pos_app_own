@@ -220,6 +220,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
+import '../modules/quick_access/product/stock_transfer/bindings/stock_transfer_binding.dart';
+import '../modules/quick_access/product/stock_transfer/views/stock_transfer_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
@@ -968,6 +970,11 @@ class AppPages {
       name: _Paths.ADD_PURCHASE_RETURN,
       page: () => const AddPurchaseReturnView(),
       binding: AddPurchaseReturnBinding(),
+    ),
+    GetPage(
+      name: _Paths.STOCK_TRANSFER,
+      page: () => const StockTransferView(),
+      binding: StockTransferBinding(),
     ),
   ];
 }
