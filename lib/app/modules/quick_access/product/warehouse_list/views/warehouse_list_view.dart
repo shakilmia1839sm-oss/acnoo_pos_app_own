@@ -185,6 +185,12 @@ class WarehouseListView extends StatelessWidget {
                                     "delete": "Delete",
                                   },
                                   onSelected: (value) => switch (value) {
+                                    "transfer" => Get.toNamed(
+                                        '/stock-transfer',
+                                        arguments: {
+                                          "isEditMode": false,
+                                        },
+                                      ),
                                     "details" => __showDetails(
                                         context,
                                         _warehouse,
