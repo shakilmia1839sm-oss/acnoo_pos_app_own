@@ -118,7 +118,7 @@ class AddItemsController extends GetxController {
     );
     return TransactionableProduct(
       productId: product.id.toString(),
-      variationId: product.variationId,
+      variationId: product.stockId,
       productName: product.name ?? '',
       productQuantity: product.quantity ?? 0,
       productFreeQuantity: (product.freeQuantity ?? 0).toInt(),

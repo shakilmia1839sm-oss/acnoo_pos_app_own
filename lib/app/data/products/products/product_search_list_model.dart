@@ -96,7 +96,7 @@ class Product {
   int? quantity;
   List<String>? serialNo;
   int? uniqueId;
-  int? variationId;
+  int? stockId;
   String? stockCode;
   int? warehouseId;
   String? warehouse;
@@ -139,7 +139,7 @@ class Product {
     this.quantity,
     this.serialNo,
     this.uniqueId,
-    this.variationId,
+    this.stockId,
     this.stockCode,
     this.warehouseId,
     this.warehouse,
@@ -185,7 +185,7 @@ class Product {
             ? []
             : List<String>.from(json["serial_no"]!.map((x) => x)),
         uniqueId: json["unique_id"],
-        variationId: json["variation_id"],
+        stockId: json["stock_id"],
         stockCode: json["stock_code"],
         warehouseId: json["warehouse_id"],
         warehouse: json["warehouse"],
@@ -232,7 +232,7 @@ class Product {
         "serial_no":
             serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
         "unique_id": uniqueId,
-        "variation_id": variationId,
+        "stock_id": stockId,
         "stock_code": stockCode,
         "warehouse_id": warehouseId,
         "warehouse": warehouse,
