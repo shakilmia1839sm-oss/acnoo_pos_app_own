@@ -453,10 +453,11 @@ class AddSaleReturnController extends GetxController {
         },
       );
     }
-    print(addedItems.length);
 
     //Return Date
-    dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    if (_data.returnDate != null) {
+      dateController.text = DateFormat('dd/MM/yyyy').format(_data.returnDate!);
+    }
 
     invoiceTotalAmount(_data.sale?.grandTotal ?? 0);
     invoicePaidAmount(_data.sale?.paidAmount ?? 0);
@@ -518,7 +519,8 @@ class AddSaleReturnController extends GetxController {
     final _result = await Get.showOverlay(
       asyncFunction: () async => await salesRepo.addSaleReturn(
         saleId: _saleId!,
-        partyId: invoiceParty!.id,
+        partyId: invoiceParty?.id,
+        partyType: invoiceParty?.partyType,
         userId: userInfoRepo.userInfo!.id!,
         returnDate: dateController.text.addTimeWithDate(
           DateFormat("hh:mm:ss").format(DateTime.now()),
@@ -570,7 +572,8 @@ class AddSaleReturnController extends GetxController {
       asyncFunction: () async => await salesRepo.updateSaleReturn(
         returnId: _returnId!,
         saleId: _saleId!,
-        partyId: invoiceParty!.id,
+        partyId: invoiceParty?.id,
+        partyType: invoiceParty?.partyType,
         userId: userInfoRepo.userInfo!.id!,
         returnDate: dateController.text.addTimeWithDate(
           DateFormat("hh:mm:ss").format(DateTime.now()),
@@ -631,12 +634,12 @@ class AddSaleReturnController extends GetxController {
     }
     if (Get.isRegistered<ReturnListController>()) {
       await Future.sync(
-        () => Get.find<ReturnListController>().returnPurchasePaging.refresh(),
+        () => Get.find<ReturnListController>().returnSalesPaging.refresh(),
       );
     } else {
       await Future.sync(
         () => Get.put<ReturnListController>(ReturnListController())
-            .returnPurchasePaging
+            .returnSalesPaging
             .refresh(),
       );
     }

@@ -523,6 +523,7 @@ class _SalesRepository {
   Future<Map<String, dynamic>?> addSaleReturn({
     required int saleId,
     int? partyId,
+    String? partyType,
     required int userId,
     required String returnDate,
     required List<tlm.TransactionableProduct> items,
@@ -560,7 +561,13 @@ class _SalesRepository {
         }).toList();
       }
 
-      num _totalPrice = item.salePrice * item.quantity;
+      num _totalPrice = switch (partyType) {
+            "2" => item.dealerPrice,
+            "3" => item.salePrice,
+            "4" => item.wholesalePrice,
+            _ => item.salePrice,
+          } *
+          item.quantity;
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
@@ -655,6 +662,7 @@ class _SalesRepository {
     required int returnId,
     required int saleId,
     int? partyId,
+    String? partyType,
     required int userId,
     required String returnDate,
     required List<tlm.TransactionableProduct> items,
@@ -692,7 +700,13 @@ class _SalesRepository {
         }).toList();
       }
 
-      num _totalPrice = item.salePrice * item.quantity;
+      num _totalPrice = switch (partyType) {
+            "2" => item.dealerPrice,
+            "3" => item.salePrice,
+            "4" => item.wholesalePrice,
+            _ => item.salePrice,
+          } *
+          item.quantity;
       List<String> _mainSerial = [];
       List<String> _saleFreeSerial = [];
       num _saleFreeQuantity = 0;
