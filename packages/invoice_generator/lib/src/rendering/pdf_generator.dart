@@ -63,6 +63,9 @@ class InvoicePDFGenerator {
             PDFTextSizes.MEDIUM => 22,
             PDFTextSizes.LARGE => 24,
           }, // Default 18
+          fontFallback: [
+            await PdfGoogleFonts.notoSansRegular(),
+          ],
         ),
         header2: pw.TextStyle(
           font: await PdfGoogleFonts.interBold(),
@@ -71,6 +74,9 @@ class InvoicePDFGenerator {
             PDFTextSizes.MEDIUM => 10,
             PDFTextSizes.LARGE => 12,
           }, // Default 18
+          fontFallback: [
+            await PdfGoogleFonts.notoSansRegular(),
+          ],
         ),
         header3: pw.TextStyle(
           font: await PdfGoogleFonts.interSemiBold(),
@@ -79,6 +85,9 @@ class InvoicePDFGenerator {
             PDFTextSizes.MEDIUM => 12,
             PDFTextSizes.LARGE => 13,
           }, // Default 15.60,
+          fontFallback: [
+            await PdfGoogleFonts.notoSansRegular(),
+          ],
         ),
         header5: pw.TextStyle(
           font: await PdfGoogleFonts.interSemiBold(),
@@ -87,6 +96,9 @@ class InvoicePDFGenerator {
             PDFTextSizes.MEDIUM => 10,
             PDFTextSizes.LARGE => 14,
           }, // Default 13,
+          fontFallback: [
+            await PdfGoogleFonts.notoSansRegular(),
+          ],
         ),
         paragraphStyle: pw.TextStyle(
           font: await PdfGoogleFonts.interRegular(),
@@ -95,6 +107,9 @@ class InvoicePDFGenerator {
             PDFTextSizes.MEDIUM => 10,
             PDFTextSizes.LARGE => 11,
           }, // Default 12,
+          fontFallback: [
+            await PdfGoogleFonts.notoSansRegular(),
+          ],
         ),
       ),
     );

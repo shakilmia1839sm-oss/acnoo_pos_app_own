@@ -100,7 +100,7 @@ class DueReceiptPage {
                   style: pw.Theme.of(context).header3.copyWith(),
                 ),
                 pw.Text(
-                  nfu.addCommaSeparator(receiptPDFModel.collectionAmount),
+                  "${settingsModel.companyInfo.currency}${nfu.addCommaSeparator(receiptPDFModel.collectionAmount)}",
                   style: pw.Theme.of(context).header3.copyWith(),
                 )
               ],
@@ -111,14 +111,14 @@ class DueReceiptPage {
               children: [
                 pw.Expanded(
                   child: pw.Text(
-                    nfu.numberToWords(receiptPDFModel.collectionAmount ?? 0),
+                    "${settingsModel.companyInfo.currency}${nfu.numberToWords(receiptPDFModel.collectionAmount ?? 0)}",
                     textAlign: pw.TextAlign.start,
                     style: pw.Theme.of(context).header3.copyWith(),
                   ),
                 ),
                 pw.Expanded(
                   child: pw.Text(
-                    nfu.addCommaSeparator(receiptPDFModel.collectionAmount),
+                    "${settingsModel.companyInfo.currency}${nfu.addCommaSeparator(receiptPDFModel.collectionAmount)}",
                     textAlign: pw.TextAlign.end,
                     style: pw.Theme.of(context).header3.copyWith(),
                   ),

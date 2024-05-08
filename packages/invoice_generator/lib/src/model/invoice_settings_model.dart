@@ -29,12 +29,14 @@ class PrintCompanyInfo {
   bool showMobile;
   bool showAddress;
   bool showEmail;
+  String currency;
 
   PrintCompanyInfo({
     this.showLogo = true,
     this.showMobile = true,
     this.showAddress = true,
     this.showEmail = true,
+    this.currency = "\$",
   });
 }
 

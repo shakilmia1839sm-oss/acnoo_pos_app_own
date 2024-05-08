@@ -85,12 +85,14 @@ class SalePurchaseInvoicePage {
           overViewPDFModel: invoiceModel.invoiceOverViewPDFModel,
           showItemDiscount: settingsModel.invoiceItem.showItemDiscount,
           showItemWarranty: settingsModel.invoiceItem.showItemWarranty,
+          currency: settingsModel.companyInfo.currency,
         ),
 
         // Items Calculation
         __InvoiceItemsCalculations(
           _pageSize(),
           overViewPDFModel: invoiceModel.invoiceOverViewPDFModel,
+          currency: settingsModel.companyInfo.currency,
         ),
       ],
       footer: (context) => __InvoiceFooter(
@@ -445,6 +447,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
 class __InvoiceItemsTable extends pw.StatelessWidget {
   final Size pageSize;
   final InvoiceOverViewPDFModel? overViewPDFModel;
+  final String currency;
 
   final bool showItemDiscount;
   final bool showItemWarranty;
@@ -453,6 +456,7 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
     this.overViewPDFModel,
     this.showItemDiscount = true,
     this.showItemWarranty = true,
+    this.currency = "\$",
   });
   @override
   pw.Widget build(pw.Context context) {
@@ -477,10 +481,10 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
         1: pw.Alignment.centerLeft,
         2: pw.Alignment.center,
         3: pw.Alignment.center,
-        4: pw.Alignment.centerRight,
-        5: pw.Alignment.centerRight,
-        6: pw.Alignment.centerRight,
-        7: pw.Alignment.centerRight,
+        4: pw.Alignment.center,
+        5: pw.Alignment.center,
+        6: pw.Alignment.center,
+        7: pw.Alignment.center,
       },
       headerPadding: const pw.EdgeInsets.symmetric(
         horizontal: 4,
@@ -513,10 +517,11 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
             (index + 1).toString(),
             ("${(_item?.itemName ?? 'N/A')}${((_item?.serialNo == null || (_item?.serialNo?.isEmpty ?? true)) ? '' : '\nS/N: ${_item?.serialNo?.join(', ')}')}"),
             if (showItemWarranty) (_item?.warranty ?? 'N/A'),
-            (nfu.addCommaSeparator(_item?.quantity ?? 0)),
-            (nfu.addCommaSeparator(_item?.unitPrice ?? 0)),
-            if (showItemDiscount) (nfu.addCommaSeparator(_item?.discount ?? 0)),
-            (nfu.addCommaSeparator(_item?.subtotalAmount ?? 0)),
+            "$currency ${(nfu.addCommaSeparator(_item?.quantity ?? 0))}",
+            "$currency ${(nfu.addCommaSeparator(_item?.unitPrice ?? 0))}",
+            if (showItemDiscount)
+              "$currency ${(nfu.addCommaSeparator(_item?.discount ?? 0))}",
+            "$currency ${(nfu.addCommaSeparator(_item?.subtotalAmount ?? 0))}",
           ];
         })
       ],
@@ -528,9 +533,11 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
   __InvoiceItemsCalculations(
     this.pageSize, {
     this.overViewPDFModel,
+    this.currency = "\$",
   });
   final Size pageSize;
   final InvoiceOverViewPDFModel? overViewPDFModel;
+  final String currency;
 
   @override
   pw.Widget build(pw.Context context) {
@@ -575,7 +582,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                       style: pw.Theme.of(context).paragraphStyle,
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(overViewPDFModel?.invoiceSubtotal),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceSubtotal)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle,
                     )
@@ -592,7 +599,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                       style: pw.Theme.of(context).paragraphStyle,
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(overViewPDFModel?.invoiceDiscount),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceDiscount)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle,
                     )
@@ -609,7 +616,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                       style: pw.Theme.of(context).paragraphStyle,
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(overViewPDFModel?.invoiceVat),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceVat)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle,
                     )
@@ -626,8 +633,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                       style: pw.Theme.of(context).paragraphStyle,
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(
-                          overViewPDFModel?.invoiceServiceCharge),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceServiceCharge)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle,
                     )
@@ -651,8 +657,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                           ),
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(
-                          overViewPDFModel?.invoiceGrandTotal),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceGrandTotal)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).header5.copyWith(
                             fontWeight: pw.FontWeight.bold,
@@ -671,7 +676,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                       style: pw.Theme.of(context).paragraphStyle,
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(overViewPDFModel?.paidAmount),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.paidAmount)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle,
                     )
@@ -688,8 +693,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                       style: pw.Theme.of(context).paragraphStyle,
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(
-                          overViewPDFModel?.previousDueAmount),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.previousDueAmount)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).paragraphStyle,
                     )
@@ -713,7 +717,7 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                           ),
                     ),
                     pw.Text(
-                      nfu.addCommaSeparator(overViewPDFModel?.currentDueAmount),
+                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.currentDueAmount)}",
                       textAlign: pw.TextAlign.end,
                       style: pw.Theme.of(context).header5.copyWith(
                             fontWeight: pw.FontWeight.bold,
@@ -809,8 +813,7 @@ class __InvoiceFooter extends pw.StatelessWidget {
                             ? null
                             : [
                                 pw.TextSpan(
-                                  text: customMessage ??
-                                      'Non voluptas sit. Numquam consequatur qui praesentium doloribus sit excepturi. Tenetur ut aut officiis ea repudiandae sed enim. Consequatur itaque autem officiis beatae.',
+                                  text: customMessage ?? '',
                                   style: pw.Theme.of(context).paragraphStyle,
                                 )
                               ],

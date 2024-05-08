@@ -9,6 +9,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
+import '../../../widgets/constants.dart';
 import 'business_currency_model.dart' as cur;
 import 'business_settings_model.dart' as bsm;
 
@@ -241,6 +242,7 @@ class BusinessSettingsRepository extends GetxService {
             cloudSettings?.invoicePrintSettings?.companyInfo?.email ?? false,
         showMobile:
             cloudSettings?.invoicePrintSettings?.companyInfo?.mobile ?? false,
+        currency: AcnooUtils.businessCurrency,
       ),
       printerSettings: PrinterSettings(
         normalPrinter: NormalPrinter(
