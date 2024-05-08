@@ -124,6 +124,8 @@ import '../modules/quick_access/product/product_weight_list/bindings/product_wei
 import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/bindings/add_product_weight_binding.dart';
 import '../modules/quick_access/product/product_weight_list/modules/add_product_weight/views/add_product_weight_view.dart';
 import '../modules/quick_access/product/product_weight_list/views/product_weight_list_view.dart';
+import '../modules/quick_access/product/stock_transfer/bindings/stock_transfer_binding.dart';
+import '../modules/quick_access/product/stock_transfer/views/stock_transfer_view.dart';
 import '../modules/quick_access/product/unit_list/bindings/unit_list_binding.dart';
 import '../modules/quick_access/product/unit_list/modules/add_unit/bindings/add_unit_binding.dart';
 import '../modules/quick_access/product/unit_list/modules/add_unit/views/add_unit_view.dart';
@@ -220,8 +222,8 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/quick_access/product/stock_transfer/bindings/stock_transfer_binding.dart';
-import '../modules/quick_access/product/stock_transfer/views/stock_transfer_view.dart';
+import '../modules/reports/return_purchase_report/bindings/return_purchase_report_binding.dart';
+import '../modules/reports/return_purchase_report/views/return_purchase_report_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
@@ -975,6 +977,11 @@ class AppPages {
       name: _Paths.STOCK_TRANSFER,
       page: () => const StockTransferView(),
       binding: StockTransferBinding(),
+    ),
+    GetPage(
+      name: _Paths.RETURN_PURCHASE_REPORT,
+      page: () => const ReturnPurchaseReportView(),
+      binding: ReturnPurchaseReportBinding(),
     ),
   ];
 }

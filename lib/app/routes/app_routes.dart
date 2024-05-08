@@ -136,6 +136,7 @@ abstract class Routes {
   static const RETURN_LIST = _Paths.RETURN_LIST;
   static const ADD_PURCHASE_RETURN = _Paths.ADD_PURCHASE_RETURN;
   static const STOCK_TRANSFER = _Paths.STOCK_TRANSFER;
+  static const RETURN_PURCHASE_REPORT = _Paths.RETURN_PURCHASE_REPORT;
 }
 
 abstract class _Paths {
@@ -273,4 +274,5 @@ abstract class _Paths {
   static const RETURN_LIST = '/return-list';
   static const ADD_PURCHASE_RETURN = '/add-purchase-return';
   static const STOCK_TRANSFER = '/stock-transfer';
+  static const RETURN_PURCHASE_REPORT = '/return-purchase-report';
 }
