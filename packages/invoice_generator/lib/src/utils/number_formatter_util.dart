@@ -1,11 +1,12 @@
 String addCommaSeparator(num? input) {
-  if (input == null) return '0';
-  String _formatted = input.toString().replaceAllMapped(
-        RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-        (Match m) => '${m[1]},',
-      );
-
-  return _formatted;
+  if (input == null) return "0";
+  if (input % 1 == 0 || input.toString().split('.').last.isEmpty) {
+    return input.toString().replaceAllMapped(
+        RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+  } else {
+    return input.toStringAsFixed(2).replaceAllMapped(
+        RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+  }
 }
 
 String numberToWords(num inputNumber) {
