@@ -75,6 +75,7 @@ class SalePurchaseInvoicePage {
           billType: invoiceModel.invoiceHeaderPDFModel?.billType,
           saleBy: invoiceModel.invoiceHeaderPDFModel?.saleBy,
           soldBy: invoiceModel.invoiceHeaderPDFModel?.soldBy,
+          flagTitle: invoiceModel.invoiceHeaderPDFModel?.invoiceFlag,
         ),
 
         pw.SizedBox(height: _pageSize().height * 0.016),
@@ -93,6 +94,14 @@ class SalePurchaseInvoicePage {
           _pageSize(),
           overViewPDFModel: invoiceModel.invoiceOverViewPDFModel,
           currency: settingsModel.companyInfo.currency,
+          showInvoiceCurrentDue:
+              settingsModel.invoiceItem.showInvoiceCurrentDue,
+          showInvoiceDiscount: settingsModel.invoiceItem.showInvoiceDiscount,
+          showInvoicePreviousDue:
+              settingsModel.invoiceItem.showInvoicePreviousDue,
+          showInvoiceServiceCharge:
+              settingsModel.invoiceItem.showInvoiceServiceCharge,
+          showInvoiceVat: settingsModel.invoiceItem.showInvoiceVat,
         ),
       ],
       footer: (context) => __InvoiceFooter(
@@ -242,7 +251,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
   __InvoiceHeader(
     this.pageSize,
     this.pdfTextSize, {
-    this.flagTitle = "Invoice/Bill",
+    this.flagTitle,
     // Customer Props
     this.customerName,
     this.customerMobile,
@@ -258,7 +267,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
   });
   final Size pageSize;
   final PDFTextSizes pdfTextSize;
-  final String flagTitle;
+  final String? flagTitle;
   // Customer Info
   final String? customerName;
   final String? customerMobile;
@@ -303,7 +312,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
           mainAxisSize: pw.MainAxisSize.min,
           children: [
             pw.Text(
-              flagTitle,
+              flagTitle ?? "Invoice/Bill",
               style: pw.Theme.of(context).header5.copyWith(
                     fontWeight: pw.FontWeight.bold,
                     fontSize: 14,
@@ -517,7 +526,7 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
             (index + 1).toString(),
             ("${(_item?.itemName ?? 'N/A')}${((_item?.serialNo == null || (_item?.serialNo?.isEmpty ?? true)) ? '' : '\nS/N: ${_item?.serialNo?.join(', ')}')}"),
             if (showItemWarranty) (_item?.warranty ?? 'N/A'),
-            "$currency ${(nfu.addCommaSeparator(_item?.quantity ?? 0))}",
+            (nfu.addCommaSeparator(_item?.quantity ?? 0)),
             "$currency ${(nfu.addCommaSeparator(_item?.unitPrice ?? 0))}",
             if (showItemDiscount)
               "$currency ${(nfu.addCommaSeparator(_item?.discount ?? 0))}",
@@ -534,10 +543,21 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
     this.pageSize, {
     this.overViewPDFModel,
     this.currency = "\$",
+    this.showInvoiceDiscount = true,
+    this.showInvoiceVat = true,
+    this.showInvoiceServiceCharge = true,
+    this.showInvoicePreviousDue = true,
+    this.showInvoiceCurrentDue = true,
   });
   final Size pageSize;
   final InvoiceOverViewPDFModel? overViewPDFModel;
   final String currency;
+
+  final bool showInvoiceDiscount;
+  final bool showInvoiceVat;
+  final bool showInvoiceServiceCharge;
+  final bool showInvoicePreviousDue;
+  final bool showInvoiceCurrentDue;
 
   @override
   pw.Widget build(pw.Context context) {
@@ -591,54 +611,65 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                 pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
 
                 // Discount Amount
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text(
-                      'Discount ${overViewPDFModel?.invoiceDiscountPercentage ?? 0}%',
-                      style: pw.Theme.of(context).paragraphStyle,
-                    ),
-                    pw.Text(
-                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceDiscount)}",
-                      textAlign: pw.TextAlign.end,
-                      style: pw.Theme.of(context).paragraphStyle,
-                    )
-                  ],
-                ),
-                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+                if (showInvoiceDiscount)
+                  pw.Column(
+                    children: [
+                      pw.Row(
+                        mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                        children: [
+                          pw.Text(
+                            'Discount ${overViewPDFModel?.invoiceDiscountPercentage ?? 0}%',
+                            style: pw.Theme.of(context).paragraphStyle,
+                          ),
+                          pw.Text(
+                            "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceDiscount)}",
+                            textAlign: pw.TextAlign.end,
+                            style: pw.Theme.of(context).paragraphStyle,
+                          )
+                        ],
+                      ),
+                      pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+                    ],
+                  ),
 
                 // Add VAT
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text(
-                      'Added VAT ${overViewPDFModel?.invoiceVatPercentage ?? 0}%',
-                      style: pw.Theme.of(context).paragraphStyle,
-                    ),
-                    pw.Text(
-                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceVat)}",
-                      textAlign: pw.TextAlign.end,
-                      style: pw.Theme.of(context).paragraphStyle,
-                    )
-                  ],
-                ),
-                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+                if (showInvoiceVat)
+                  pw.Column(
+                    children: [
+                      pw.Row(
+                        mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                        children: [
+                          pw.Text(
+                            'Added VAT ${overViewPDFModel?.invoiceVatPercentage ?? 0}%',
+                            style: pw.Theme.of(context).paragraphStyle,
+                          ),
+                          pw.Text(
+                            "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceVat)}",
+                            textAlign: pw.TextAlign.end,
+                            style: pw.Theme.of(context).paragraphStyle,
+                          )
+                        ],
+                      ),
+                      pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+                    ],
+                  ),
 
                 // Add Service Charges
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text(
-                      'Add Service Charges',
-                      style: pw.Theme.of(context).paragraphStyle,
-                    ),
-                    pw.Text(
-                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceServiceCharge)}",
-                      textAlign: pw.TextAlign.end,
-                      style: pw.Theme.of(context).paragraphStyle,
-                    )
-                  ],
-                ),
+                if (showInvoiceServiceCharge)
+                  pw.Row(
+                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    children: [
+                      pw.Text(
+                        'Add Service Charges',
+                        style: pw.Theme.of(context).paragraphStyle,
+                      ),
+                      pw.Text(
+                        "$currency ${nfu.addCommaSeparator(overViewPDFModel?.invoiceServiceCharge)}",
+                        textAlign: pw.TextAlign.end,
+                        style: pw.Theme.of(context).paragraphStyle,
+                      )
+                    ],
+                  ),
 
                 pw.Divider(
                   color: AcnooPDFColors.kTextColor,
@@ -685,47 +716,49 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
                 pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
 
                 // Previous Due
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text(
-                      'Previous Due',
-                      style: pw.Theme.of(context).paragraphStyle,
-                    ),
-                    pw.Text(
-                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.previousDueAmount)}",
-                      textAlign: pw.TextAlign.end,
-                      style: pw.Theme.of(context).paragraphStyle,
-                    )
-                  ],
-                ),
+                if (showInvoicePreviousDue)
+                  pw.Row(
+                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    children: [
+                      pw.Text(
+                        'Previous Due',
+                        style: pw.Theme.of(context).paragraphStyle,
+                      ),
+                      pw.Text(
+                        "$currency ${nfu.addCommaSeparator(overViewPDFModel?.previousDueAmount)}",
+                        textAlign: pw.TextAlign.end,
+                        style: pw.Theme.of(context).paragraphStyle,
+                      )
+                    ],
+                  ),
 
-                pw.Divider(
-                  color: AcnooPDFColors.kTextColor,
-                  thickness: 0.75,
-                  height: pageSize.height * 0.008,
-                ),
+                if (showInvoiceCurrentDue)
+                  pw.Divider(
+                    color: AcnooPDFColors.kTextColor,
+                    thickness: 0.75,
+                    height: pageSize.height * 0.008,
+                  ),
 
                 // Current Due Amount
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text(
-                      'Current Due Amount',
-                      style: pw.Theme.of(context).header5.copyWith(
-                            fontWeight: pw.FontWeight.bold,
-                          ),
-                    ),
-                    pw.Text(
-                      "$currency ${nfu.addCommaSeparator(overViewPDFModel?.currentDueAmount)}",
-                      textAlign: pw.TextAlign.end,
-                      style: pw.Theme.of(context).header5.copyWith(
-                            fontWeight: pw.FontWeight.bold,
-                          ),
-                    )
-                  ],
-                ),
-                pw.SizedBox(height: pageSize.width * (0.006 * 0.65)),
+                if (showInvoiceCurrentDue)
+                  pw.Row(
+                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    children: [
+                      pw.Text(
+                        'Current Due Amount',
+                        style: pw.Theme.of(context).header5.copyWith(
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      ),
+                      pw.Text(
+                        "$currency ${nfu.addCommaSeparator(overViewPDFModel?.currentDueAmount)}",
+                        textAlign: pw.TextAlign.end,
+                        style: pw.Theme.of(context).header5.copyWith(
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                      )
+                    ],
+                  ),
               ],
             ),
           )

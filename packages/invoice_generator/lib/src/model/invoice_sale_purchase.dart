@@ -31,6 +31,7 @@ class InvoiceHeaderPDFModel {
   final String? customerMobile;
   final String? customerAddress;
   final String? customerRemarks;
+  final String? invoiceFlag;
 
   final String? invoiceNo;
   final DateTime? date;
@@ -47,6 +48,7 @@ class InvoiceHeaderPDFModel {
     this.billType,
     this.soldBy,
     this.saleBy,
+    this.invoiceFlag,
   });
 }
 

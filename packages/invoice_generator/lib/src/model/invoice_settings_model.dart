@@ -43,10 +43,20 @@ class PrintCompanyInfo {
 class PrintInvoiceItem {
   bool showItemWarranty;
   bool showItemDiscount;
+  bool showInvoiceCurrentDue;
+  bool showInvoiceDiscount;
+  bool showInvoicePreviousDue;
+  bool showInvoiceServiceCharge;
+  bool showInvoiceVat;
 
   PrintInvoiceItem({
     this.showItemWarranty = true,
     this.showItemDiscount = true,
+    this.showInvoiceCurrentDue = true,
+    this.showInvoiceDiscount = true,
+    this.showInvoicePreviousDue = true,
+    this.showInvoiceServiceCharge = true,
+    this.showInvoiceVat = true,
   });
 }
 
