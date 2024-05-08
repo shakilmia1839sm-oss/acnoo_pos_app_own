@@ -311,27 +311,27 @@ class __InvoiceHeader extends pw.StatelessWidget {
         pw.Column(
           mainAxisSize: pw.MainAxisSize.min,
           children: [
-            pw.Text(
-              flagTitle ?? "Invoice/Bill",
-              style: pw.Theme.of(context).header5.copyWith(
-                    fontWeight: pw.FontWeight.bold,
-                    fontSize: 14,
-                  ),
-            ),
             pw.Container(
               padding: const pw.EdgeInsets.only(top: 1.5),
-              margin: const pw.EdgeInsets.only(top: 1.5),
+              margin: const pw.EdgeInsets.only(bottom: 1.5),
               decoration: pw.BoxDecoration(
                 border: pw.Border(
-                  top: pw.BorderSide(color: AcnooPDFColors.kTextColor),
+                  bottom: pw.BorderSide(color: AcnooPDFColors.kTextColor),
                 ),
               ),
               child: pw.Text(
-                "Terms of Payment",
-                style: pw.Theme.of(context).paragraphStyle.copyWith(
-                      fontSize: 8,
+                flagTitle ?? "Invoice/Bill",
+                style: pw.Theme.of(context).header5.copyWith(
+                      fontWeight: pw.FontWeight.bold,
+                      fontSize: 14,
                     ),
               ),
+            ),
+            pw.Text(
+              "Terms of Payment",
+              style: pw.Theme.of(context).paragraphStyle.copyWith(
+                    fontSize: 8,
+                  ),
             ),
             pw.SizedBox(height: pageSize.height * 0.005),
             pw.Align(
