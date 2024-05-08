@@ -18,7 +18,13 @@ class ReportsController extends GetxController {
       "title": 'Return Sales Report',
       "icon": "assets/images/report_icons/return_sales.svg",
       "navigation": "/return-sales-report",
-      "hasFeature": false,
+      "hasFeature": true,
+    },
+    {
+      "title": 'Return Purchase Report',
+      "icon": "assets/images/report_icons/return_purchase.svg",
+      "navigation": "/return-purchase-report",
+      "hasFeature": true,
     },
     /*{
       "title": 'All Transactions',

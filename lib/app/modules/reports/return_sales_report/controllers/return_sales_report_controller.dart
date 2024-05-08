@@ -1,27 +1,83 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+
+import '../../../../data/business/business_settings/business_settings_repo.dart';
+import '../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
+import '../../../../data/business/sales/sale/sales_repo.dart';
+import '../../../../data/user_info/user_info_repo.dart';
 
 class ReturnSalesReportController extends GetxController {
-  final TextEditingController fromDateController = TextEditingController();
-  final TextEditingController toDateController = TextEditingController();
+  //-------------------Repository-------------------//
+  final salesRepo = SalesRepoSingleton.instance;
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  //-------------------Repository-------------------//
+  String? fromDate;
+  String? toDate;
+  String? selectedSaleType;
 
-  List<String> filterByFrequency = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
-  ];
-  RxString selectedFilterByFrequency = ''.obs;
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Sale': null,
+    'Paid Sale': 'Paid',
+    'Due Sale': 'Due',
+    'Loan Sale': 'Loan',
+    'Return Sale': 'Return',
+  };
+
+  //------------Sales List Pagination Properties------------//
+  late final saleSearchController = TextEditingController();
+  final PagingController<int, rsm.SaleReturnData> pagingController =
+      PagingController(firstPageKey: 1);
+
+  RxNum totalSaleReturn = RxNum(0);
+  Future<void> fetchSalesReturnData(int pageKey) async {
+    rsm.SalesReturnListModel? _data;
+    try {
+      _data = await salesRepo.getReturnSaleList(
+        nextPage: pageKey.toString(),
+        searchQuery: saleSearchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
+        filter: selectedSaleType,
+      );
+
+      if (_data != null) {
+        final _newItems = _data.data?.pagination?.saleReturnList ?? [];
+        final _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
+
+        if (_isLastPage) {
+          pagingController.appendLastPage(_newItems);
+        } else {
+          final nextPageKey = pageKey + 1;
+          pagingController.appendPage(_newItems, nextPageKey);
+        }
+      }
+      totalSaleReturn(_data?.data?.totalGrandTotal ?? 0);
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+
+  Future<void> getPdfSalesReport() async {
+    // final _data = await Get.showOverlay(
+    //   asyncFunction: () async => await generateSalesReportPdf(
+    //     salesReport: await getSalesList(1, generate: true),
+    //     fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+    //     toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+    //   ),
+    //   loadingWidget: const AcnooLoadingWidget(),
+    // );
+    // await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
+  }
+  //------------Sales List Pagination Properties------------//
 
   @override
   void onInit() {
+    pagingController.addPageRequestListener(
+      (pageKey) => fetchSalesReturnData(pageKey),
+    );
     super.onInit();
-    selectedFilterByFrequency.value = filterByFrequency.first;
-
-    fromDateController.text = DateFormat('dd MMM yyyy')
-        .format(DateTime.now().subtract(Duration(days: 2)));
-
-    toDateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
   }
 }
