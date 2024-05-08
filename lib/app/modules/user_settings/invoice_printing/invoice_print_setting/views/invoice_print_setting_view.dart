@@ -144,18 +144,15 @@ class InvoicePrintSettingView extends StatelessWidget {
                 child: Expanded(
                   child: InkWell(
                     onTap: () async {
-                      var _path = await controller.handleGeneratingInvoice();
-
-                      if (_path == null) {
-                        showScaffoldToast(
+                      if (controller.pdfPath == null) {
+                        return showScaffoldToast(
                           context: context,
                           message: "Invalid Invoice Data",
                         );
-                        return;
                       }
 
                       await Share.shareXFiles(
-                        [XFile(_path)],
+                        [XFile(controller.pdfPath!)],
                         text: 'Invoice',
                       );
                     },
