@@ -231,7 +231,13 @@ class BusinessSettingsRepository extends GetxService {
   }
   //-----------Update Settings-------------//
 
-  InvoicePrintSettingsModel invoicePrintSettingsModel() {
+  InvoicePrintSettingsModel invoicePrintSettingsModel({
+    bool showInvoiceCurrentDue = true,
+    bool showInvoiceDiscount = true,
+    bool showInvoicePreviousDue = true,
+    bool showInvoiceServiceCharge = true,
+    bool showInvoiceVat = true,
+  }) {
     return InvoicePrintSettingsModel(
       companyInfo: PrintCompanyInfo(
         showLogo:
@@ -281,6 +287,11 @@ class BusinessSettingsRepository extends GetxService {
             cloudSettings?.invoicePrintSettings?.invoiceItem?.discount ?? false,
         showItemWarranty:
             cloudSettings?.invoicePrintSettings?.invoiceItem?.warranty ?? false,
+        showInvoiceCurrentDue: showInvoiceCurrentDue,
+        showInvoiceDiscount: showInvoiceDiscount,
+        showInvoicePreviousDue: showInvoicePreviousDue,
+        showInvoiceServiceCharge: showInvoiceServiceCharge,
+        showInvoiceVat: showInvoiceVat,
       ),
       action: PrintAction(
         invoiceShare:

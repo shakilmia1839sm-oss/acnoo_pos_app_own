@@ -107,6 +107,12 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     return null;
   }
 
+  String? _invoiceFlag() {
+    if (saleReturn != null) return 'Sales Return';
+    if (purchaseReturn != null) return 'Purchase Return';
+    return null;
+  }
+
   return SalePurcahsePDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
@@ -141,6 +147,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           purchaseReturn?.purchase?.paymentTypeId,
       soldBy: userInfo.name,
       saleBy: userInfo.name,
+      invoiceFlag: _invoiceFlag(),
     ),
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
       items:
@@ -199,18 +206,32 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                         warranty: item.warranty,
                       ))
                   .toList(),
-      invoiceSubtotal: saleData?.totalAmount ?? purchaseData?.totalAmount,
-      invoiceDiscount: saleData?.discount ?? purchaseData?.discount,
+      invoiceSubtotal: saleData?.totalAmount ??
+          saleReturn?.totalAmount ??
+          purchaseData?.totalAmount ??
+          purchaseReturn?.totalAmount,
+      invoiceDiscount: saleData?.discount ??
+          saleReturn?.discount ??
+          purchaseData?.discount ??
+          purchaseReturn?.discount,
       invoiceDiscountPercentage:
           saleData?.discountPercent ?? purchaseData?.discountPercent,
       invoiceVat: saleData?.vatAmount ?? purchaseData?.vat,
       invoiceVatPercentage: saleData?.vatPercent ?? purchaseData?.vatPercent,
       invoiceServiceCharge:
           saleData?.serviceCharge ?? purchaseData?.serviceCharge,
-      invoiceGrandTotal: saleData?.grandTotal ?? purchaseData?.grandTotal,
-      paidAmount: saleData?.paidAmount ?? purchaseData?.paidAmount,
-      currentDueAmount:
-          saleData?.payableDueAmount ?? purchaseData?.payableDueAmount,
+      invoiceGrandTotal: saleData?.grandTotal ??
+          saleReturn?.grandTotal ??
+          purchaseData?.grandTotal ??
+          purchaseReturn?.grandTotal,
+      paidAmount: saleData?.paidAmount ??
+          saleReturn?.paidAmount ??
+          purchaseData?.paidAmount ??
+          purchaseReturn?.paidAmount,
+      currentDueAmount: saleData?.payableDueAmount ??
+          saleReturn?.paidDue ??
+          purchaseData?.payableDueAmount ??
+          purchaseReturn?.paidDue,
     ),
   );
 }
