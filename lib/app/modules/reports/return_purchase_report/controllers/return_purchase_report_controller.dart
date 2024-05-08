@@ -1,23 +1,85 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+
+import '../../../../data/business/business_settings/business_settings_repo.dart';
+import '../../../../data/products/purchase/purchase_repo.dart';
+import '../../../../data/user_info/user_info_repo.dart';
+
+import '../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 
 class ReturnPurchaseReportController extends GetxController {
-  //TODO: Implement ReturnPurchaseReportController
+  //-------------------Repository-------------------//
+  final purchaseRepo = PurchaseRepoSingleton.instance;
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  //-------------------Repository-------------------//
+  String? fromDate;
+  String? toDate;
+  String? selectedSaleType;
 
-  final count = 0.obs;
+  Map<String, dynamic> filters = <String, dynamic>{
+    'All Sale': null,
+    'Paid Sale': 'Paid',
+    'Due Sale': 'Due',
+    'Loan Sale': 'Loan',
+    'Return Sale': 'Return',
+  };
+
+  //------------Sales List Pagination Properties------------//
+  late final purchaseSearchController = TextEditingController();
+  final PagingController<int, prlm.PurchaseReturn> pagingController =
+      PagingController(firstPageKey: 1);
+
+  RxNum totalPurchaseReturn = RxNum(0);
+  Future<void> fetchPurchaseReturnData(int pageKey) async {
+    prlm.PurchaseReturnListModel? _data;
+    try {
+      _data = await purchaseRepo.getReturnPurchaseList(
+        nextPage: pageKey.toString(),
+        searchQuery: purchaseSearchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
+        // filter: selectedFilter,
+      );
+
+      if (_data != null) {
+        final _newItems = _data.data?.pagination?.purchaseReturnList ?? [];
+        final _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
+
+        if (_isLastPage) {
+          pagingController.appendLastPage(_newItems);
+        } else {
+          final nextPageKey = pageKey + 1;
+          pagingController.appendPage(_newItems, nextPageKey);
+        }
+      }
+      totalPurchaseReturn(_data?.data?.totalGrandTotal ?? 0);
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
+
+  Future<void> getPdfSalesReport() async {
+    // final _data = await Get.showOverlay(
+    //   asyncFunction: () async => await generateSalesReportPdf(
+    //     salesReport: await getSalesList(1, generate: true),
+    //     fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+    //     toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+    //   ),
+    //   loadingWidget: const AcnooLoadingWidget(),
+    // );
+    // await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
+  }
+  //------------Sales List Pagination Properties------------//
+
   @override
   void onInit() {
+    pagingController.addPageRequestListener(
+      (pageKey) => fetchPurchaseReturnData(pageKey),
+    );
     super.onInit();
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
