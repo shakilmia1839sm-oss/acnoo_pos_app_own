@@ -64,6 +64,8 @@ class InvoicePDFGenerator {
             PDFTextSizes.LARGE => 24,
           }, // Default 18
           fontFallback: [
+            await PdfGoogleFonts.notoSansBengaliMedium(),
+            await PdfGoogleFonts.notoSansArabicMedium(),
             await PdfGoogleFonts.notoSansRegular(),
           ],
         ),
@@ -75,6 +77,8 @@ class InvoicePDFGenerator {
             PDFTextSizes.LARGE => 12,
           }, // Default 18
           fontFallback: [
+            await PdfGoogleFonts.notoSansBengaliMedium(),
+            await PdfGoogleFonts.notoSansArabicMedium(),
             await PdfGoogleFonts.notoSansRegular(),
           ],
         ),
@@ -86,6 +90,8 @@ class InvoicePDFGenerator {
             PDFTextSizes.LARGE => 13,
           }, // Default 15.60,
           fontFallback: [
+            await PdfGoogleFonts.notoSansBengaliMedium(),
+            await PdfGoogleFonts.notoSansArabicMedium(),
             await PdfGoogleFonts.notoSansRegular(),
           ],
         ),
@@ -97,6 +103,8 @@ class InvoicePDFGenerator {
             PDFTextSizes.LARGE => 14,
           }, // Default 13,
           fontFallback: [
+            await PdfGoogleFonts.notoSansBengaliMedium(),
+            await PdfGoogleFonts.notoSansArabicMedium(),
             await PdfGoogleFonts.notoSansRegular(),
           ],
         ),
@@ -108,6 +116,8 @@ class InvoicePDFGenerator {
             PDFTextSizes.LARGE => 11,
           }, // Default 12,
           fontFallback: [
+            await PdfGoogleFonts.notoSansBengaliMedium(),
+            await PdfGoogleFonts.notoSansArabicMedium(),
             await PdfGoogleFonts.notoSansRegular(),
           ],
         ),
