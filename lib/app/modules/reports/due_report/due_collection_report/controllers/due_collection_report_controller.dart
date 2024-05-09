@@ -66,7 +66,6 @@ class DueCollectionReportController extends GetxController {
   }
 
   Future<String?> getPdfDueCollectionReport({
-    bool generateDetails = true,
     required List<dclm.TransactionInvoice> reportList,
   }) async {
     final _path = await Get.showOverlay(
