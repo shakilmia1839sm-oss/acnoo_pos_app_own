@@ -10,6 +10,7 @@ import '../../../widgets/constants.dart' show AcnooUtils;
 import 'add_parties_model.dart';
 import 'parties_model.dart';
 import 'party_ledger_list_model.dart' as pllm;
+import 'party_ledger_details.dart' as pldm;
 
 class _PartiesRepository {
   final GetStorage _box = GetStorage();
@@ -324,7 +325,40 @@ class _PartiesRepository {
       return null;
     }
   }
+
+
+  Future<pldm.PartyLedgerDetails?> getPartyLedgerDetails({
+    int? nextPage,
+    int? perPage,
+    String? search,
+    int? partyId,
+    String? from,
+    String? to,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.partyLedgerDetails + "/$partyId",
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+        ),
+        queryParameters: {
+          "page": nextPage,
+          "per_page": perPage,
+          "search": search,
+          "from_date": from,
+          "to_date": to,
+        },
+      );
+      final _model = pldm.PartyLedgerDetails.fromJson(_response.data);
+
+      return _model;
+    } on dio.DioException catch (e) {
+      print(e.error.toString());
+      return null;
+    }
+  }
 }
+
 
 class PartiesRepoSingleton {
   static _PartiesRepository? _instance;
