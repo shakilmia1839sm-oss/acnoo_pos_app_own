@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/products/purchase/purchase_repo.dart';
@@ -8,6 +9,10 @@ import '../../../../data/user_info/user_info_repo.dart';
 
 import '../../../../data/products/purchase/purchase_return_list_model.dart'
     as prlm;
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
+import '../../../../widgets/generate_pdf.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class ReturnPurchaseReportController extends GetxController {
   //-------------------Repository-------------------//
@@ -62,16 +67,35 @@ class ReturnPurchaseReportController extends GetxController {
     }
   }
 
-  Future<void> getPdfSalesReport() async {
-    // final _data = await Get.showOverlay(
-    //   asyncFunction: () async => await generateSalesReportPdf(
-    //     salesReport: await getSalesList(1, generate: true),
-    //     fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
-    //     toDate: toDate ?? DateTime.now().toString().substring(0, 10),
-    //   ),
-    //   loadingWidget: const AcnooLoadingWidget(),
-    // );
-    // await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
+  Future<String?> handleGeneratingInvoice(
+      prlm.PurchaseReturn returnData) async {
+    String? _path;
+    await Get.showOverlay(
+      asyncFunction: () async {
+        _path = await InvoicePDFGenerator.generateInvoicePDF(
+          invoiceModel: imh.convertToInvoiceModel(
+            userInfo!,
+            purchaseReturn: returnData,
+          ),
+          settingsModel: businessSettings.invoicePrintSettingsModel(),
+        );
+      },
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
+  }
+
+  Future<String?> getPdfReturnPurchaseReport() async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async => await generatePurchaseReturnReportPdf(
+        purchaseReturnReport: pagingController.itemList ?? [],
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    return _path;
   }
   //------------Sales List Pagination Properties------------//
 

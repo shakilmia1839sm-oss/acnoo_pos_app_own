@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -24,7 +25,7 @@ class ReturnPurchaseReportView extends StatelessWidget {
       init: ReturnPurchaseReportController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Sale Return Report'),
+          title: const Text('Purchase Return Report'),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -56,7 +57,21 @@ class ReturnPurchaseReportView extends StatelessWidget {
                   ),
                   RSizedBox.horizontal(16),
                   InkWell(
-                    // onTap: controller.getPdfSalesReport,
+                    onTap: () async {
+                      final _path =
+                          await controller.getPdfReturnPurchaseReport();
+                      if (_path == null) {
+                        return showScaffoldToast(
+                          context: context,
+                          message: 'Unable to generate pdf! please try again.',
+                        );
+                      }
+
+                      await Share.shareXFiles(
+                        [XFile(_path)],
+                        text: 'Sale Return Report',
+                      );
+                    },
                     child: Container(
                       height: 30.h,
                       width: 30.h,
@@ -200,7 +215,23 @@ class ReturnPurchaseReportView extends StatelessWidget {
                           '/invoice-print-setting',
                           arguments: {'invoiceData': item},
                         ),
-                        onShare: () {},
+                        onShare: () async {
+                          final _path =
+                              await controller.handleGeneratingInvoice(item);
+
+                          if (_path == null) {
+                            return showScaffoldToast(
+                              context: context,
+                              message:
+                                  'Unable to generate pdf! please try again.',
+                            );
+                          }
+
+                          await Share.shareXFiles(
+                            [XFile(_path)],
+                            text: 'Purchase Return Report',
+                          );
+                        },
                       ),
                     ],
                   );
