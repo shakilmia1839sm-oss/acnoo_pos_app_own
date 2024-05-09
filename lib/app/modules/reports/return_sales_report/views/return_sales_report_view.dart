@@ -55,7 +55,20 @@ class ReturnSalesReportView extends StatelessWidget {
                   ),
                   RSizedBox.horizontal(16),
                   InkWell(
-                    // onTap: controller.getPdfSalesReport,
+                    onTap: () async {
+                      final _path = await controller.getPdfReturnSalesReport();
+                      if (_path == null) {
+                        return showScaffoldToast(
+                          context: context,
+                          message: 'Unable to generate pdf! please try again.',
+                        );
+                      }
+
+                      await Share.shareXFiles(
+                        [XFile(_path)],
+                        text: 'Sale Return Report',
+                      );
+                    },
                     child: Container(
                       height: 30.h,
                       width: 30.h,

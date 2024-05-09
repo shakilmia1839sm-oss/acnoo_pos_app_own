@@ -10,6 +10,7 @@ import '../../../../data/user_info/user_info_repo.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../widgets/generate_pdf.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class ReturnSalesReportController extends GetxController {
@@ -83,6 +84,17 @@ class ReturnSalesReportController extends GetxController {
     return _path;
   }
 
+  Future<String?> getPdfReturnSalesReport() async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async => await generateSalesReturnReportPdf(
+        salesReturnReport: pagingController.itemList ?? [],
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    return _path;
+  }
   //------------Sales List Pagination Properties------------//
 
   @override
