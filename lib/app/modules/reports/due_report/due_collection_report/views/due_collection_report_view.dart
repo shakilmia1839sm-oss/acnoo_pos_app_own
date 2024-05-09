@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -178,26 +179,83 @@ class DueCollectionReportView extends StatelessWidget {
                   : ListView.builder(
                       itemCount: controller.dueCollectionList.length,
                       itemBuilder: (context, index) {
-                        final _collectionData =
-                            controller.dueCollectionList[index];
+                        final item = controller.dueCollectionList[index];
 
-                        return TransactionInfoWidget(
-                          customerName: _collectionData.party?.name,
-                          transactionID: _collectionData.invoice,
-                          totalAmount: _collectionData.dueAmount,
-                          dateTime: _collectionData.saleDate ??
-                              _collectionData.purchaseDate,
-                          paidAmount: (_collectionData.dueAmount ?? 0) -
-                              (_collectionData.payableDueAmount ?? 0),
-                          dueAmount: _collectionData.payableDueAmount,
-                          status: _collectionData.purchaseDate == null
-                              ? 'Collection'
-                              : 'Payment',
-                          showOptions: false,
-                          onShareTap: () =>
-                              controller.getPdfDueCollectionReport(
-                            reportList: [_collectionData],
-                          ),
+                        return TransactionOverviewCard(
+                          customerName: item.party?.name,
+                          currentStatus: item.purchaseDate == null
+                              ? "Collection"
+                              : "Payment",
+                          status: <String, Color>{
+                            "Collection": AcnooAppColors.k09,
+                            "Payment": AcnooAppColors.k05,
+                          },
+                          invoiceNumber:
+                              (item.prefix != null && item.invoice != null)
+                                  ? "${item.prefix}${item.invoice}"
+                                  : 'N/A',
+                          invoiceDate: item.saleDate ??
+                              item.purchaseDate ??
+                              DateTime.now(),
+                          calcValues: <String, num>{
+                            "Total": item.dueAmount ?? 0,
+                            // if ((item.saleDetailsSumProfit ?? 0) > 0)
+                            "Paid": (item.dueAmount ?? 0) -
+                                (item.payableDueAmount ?? 0),
+                            // if ((item.saleDetailsSumLoss ?? 0) > 0)
+                            "Due": item.payableDueAmount ?? 0,
+                          },
+                          calcValuesStyle: <String, TextStyle?>{
+                            "Due": Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: AcnooAppColors.k05,
+                                  fontWeight: FontWeight.w500,
+                                )
+                          },
+                          customActionWidget: [
+                            DefaultTransactionAction(
+                              showDotMenu: false,
+                              onPrint: () async {
+                                final _path =
+                                    await controller.getPdfDueCollectionReport(
+                                  reportList: [item],
+                                );
+
+                                if (_path == null) {
+                                  return showScaffoldToast(
+                                    context: context,
+                                    message:
+                                        'Unable to generate pdf! please try again.',
+                                  );
+                                }
+                                await Get.toNamed(
+                                  '/invoice-print-setting',
+                                  arguments: {'pdfPath': _path},
+                                );
+                              },
+                              onShare: () async {
+                                final _path =
+                                    await controller.getPdfDueCollectionReport(
+                                  reportList: [item],
+                                );
+
+                                if (_path == null) {
+                                  return showScaffoldToast(
+                                    context: context,
+                                    message:
+                                        'Unable to generate pdf! please try again.',
+                                  );
+                                }
+
+                                await Share.shareXFiles(
+                                  [XFile(_path)],
+                                  text: 'Due Collection Report',
+                                );
+                              },
+                            ),
+                          ],
                         );
                       },
                     ),
