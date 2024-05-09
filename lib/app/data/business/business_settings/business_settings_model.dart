@@ -434,11 +434,17 @@ class Prefix {
   String? saleDuePrefix;
   String? purchaseDuePrefix;
   String? loanPrefix;
+  String? saleReturnPrefix;
+  String? purchaseReturnPrefix;
+  String? stockTransferPrefix;
   bool? saleInvoicePrefix;
   bool? purchaseInvoicePrefix;
   bool? saleDueInvoicePrefix;
   bool? purchaseDueInvoicePrefix;
   bool? loanInvoicePrefix;
+  bool? saleReturnInvoicePrefix;
+  bool? purchaseReturnInvoicePrefix;
+  bool? stockTransferInvoicePrefix;
 
   Prefix({
     this.salePrefix,
@@ -446,11 +452,17 @@ class Prefix {
     this.saleDuePrefix,
     this.purchaseDuePrefix,
     this.loanPrefix,
+    this.saleReturnPrefix,
+    this.purchaseReturnPrefix,
+    this.stockTransferPrefix,
     this.saleInvoicePrefix,
     this.purchaseInvoicePrefix,
     this.saleDueInvoicePrefix,
     this.purchaseDueInvoicePrefix,
     this.loanInvoicePrefix,
+    this.saleReturnInvoicePrefix,
+    this.purchaseReturnInvoicePrefix,
+    this.stockTransferInvoicePrefix,
   });
 
   factory Prefix.fromJson(Map<String, dynamic> json) => Prefix(
@@ -459,11 +471,17 @@ class Prefix {
         saleDuePrefix: json["sale_due_prefix"],
         purchaseDuePrefix: json["purchase_due_prefix"],
         loanPrefix: json["loan_prefix"],
+        saleReturnPrefix: json["sale_return_prefix"],
+        purchaseReturnPrefix: json["purchase_return_prefix"],
+        stockTransferPrefix: json["stock_transfer_prefix"],
         saleInvoicePrefix: json["sale_invoice_prefix"],
         purchaseInvoicePrefix: json["purchase_invoice_prefix"],
         saleDueInvoicePrefix: json["sale_due_invoice_prefix"],
         purchaseDueInvoicePrefix: json["purchase_due_invoice_prefix"],
         loanInvoicePrefix: json["loan_invoice_prefix"],
+        saleReturnInvoicePrefix: json["sale_return_invoice_prefix"],
+        purchaseReturnInvoicePrefix: json["purchase_return_invoice_prefix"],
+        stockTransferInvoicePrefix: json["stock_transfer_invoice_prefix"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -472,11 +490,17 @@ class Prefix {
         "sale_due_prefix": saleDuePrefix,
         "purchase_due_prefix": purchaseDuePrefix,
         "loan_prefix": loanPrefix,
+        "sale_return_prefix": saleReturnPrefix,
+        "purchase_return_prefix": purchaseReturnPrefix,
+        "stock_transfer_prefix": stockTransferPrefix,
         "sale_invoice_prefix": saleInvoicePrefix,
         "purchase_invoice_prefix": purchaseInvoicePrefix,
         "sale_due_invoice_prefix": saleDueInvoicePrefix,
         "purchase_due_invoice_prefix": purchaseDueInvoicePrefix,
         "loan_invoice_prefix": loanInvoicePrefix,
+        "sale_return_invoice_prefix": saleReturnInvoicePrefix,
+        "purchase_return_invoice_prefix": purchaseReturnInvoicePrefix,
+        "stock_transfer_invoice_prefix": stockTransferInvoicePrefix,
       };
 }
 

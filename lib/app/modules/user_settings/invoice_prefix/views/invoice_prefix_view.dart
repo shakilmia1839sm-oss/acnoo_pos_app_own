@@ -205,6 +205,102 @@ class InvoicePrefixView extends StatelessWidget {
                         },
                       ).marginOnly(bottom: 16.fHeight(_size))
                       */
+
+                      // Sale Return prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                                .prefixSettings['sale_return_invoice_prefix']
+                            as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings[
+                              'sale_return_invoice_prefix'] = value;
+                          controller.update();
+                        },
+                        title: 'Sale Return Prefix',
+                        hintText: 'Enter Sale return prefix',
+                        prefixValue:
+                            controller.prefixSettings['sale_return_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['sale_return_prefix'] =
+                              value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller
+                                  .prefixSettings['sale_return_invoice_prefix']
+                              as bool?);
+
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter purchase due prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
+
+                      // Purchase Return prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller.prefixSettings[
+                            'purchase_return_invoice_prefix'] as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings[
+                              'purchase_return_invoice_prefix'] = value;
+                          controller.update();
+                        },
+                        title: 'Purchase Return Prefix',
+                        hintText: 'Enter Purchase return prefix',
+                        prefixValue:
+                            controller.prefixSettings['purchase_return_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['purchase_return_prefix'] =
+                              value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller.prefixSettings[
+                              'purchase_return_invoice_prefix'] as bool?);
+
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter purchase due prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
+
+                      // Stock Transfer prefix
+                      __buildCheckboxField(
+                        context,
+                        enabled: (controller
+                                .prefixSettings['stock_transfer_invoice_prefix']
+                            as bool?),
+                        onCheck: (value) {
+                          controller.prefixSettings[
+                              'stock_transfer_invoice_prefix'] = value;
+                          controller.update();
+                        },
+                        title: 'Stock Transfer Prefix',
+                        hintText: 'Enter Stock Transfer prefix',
+                        prefixValue:
+                            controller.prefixSettings['stock_transfer_prefix'],
+                        onPrefixChange: (value) {
+                          controller.prefixSettings['stock_transfer_prefix'] =
+                              value;
+                        },
+                        fieldValidator: (value) {
+                          bool? _isEnabled = (controller.prefixSettings[
+                              'stock_transfer_invoice_prefix'] as bool?);
+
+                          if (_isEnabled != null && _isEnabled) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter purchase due prefix';
+                            }
+                          }
+                          return null;
+                        },
+                      ).marginOnly(bottom: 16.fHeight(_size)),
                     ],
                   ),
                 ),

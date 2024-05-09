@@ -6,11 +6,13 @@ import '../../../../../data/products/products/transactionable_product_model.dart
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class StockTransferController extends GetxController {
   //---------------------Repository---------------------//
   final warehouseRepo = WarehouseRepository.getInstance();
+  final userInfoRepo = UserInfoRepoSingleton.instance;
   //---------------------Repository---------------------//
 
   //---------------------Form Field Props---------------------//
@@ -82,6 +84,13 @@ class StockTransferController extends GetxController {
     isEditMode = Get.arguments?['isEditMode'] ?? false;
     if (!isEditMode) {
       dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+      userInfoRepo.getNextInvoice().then((value) {
+        final invoice = value?.stockTransferInvoice?.toString();
+
+        if (invoice != null) {
+          invoiceController.text = invoice;
+        }
+      });
     }
 
     super.onInit();
