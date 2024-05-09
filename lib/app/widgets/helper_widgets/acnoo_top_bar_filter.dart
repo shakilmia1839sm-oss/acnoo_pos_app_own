@@ -106,14 +106,18 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
     required String fromDate,
     required String toDate,
   }) {
-    var parsedFromDate = DateTime.tryParse(fromDate);
-    var parsedToDate = DateTime.tryParse(toDate);
+    final parsedFromDate = DateTime.tryParse(
+      fromDate.replaceAll(RegExp(r'[/-\s]'), ''),
+    );
+    final parsedToDate = DateTime.tryParse(
+      toDate.replaceAll(RegExp(r'[/-\s]'), ''),
+    );
 
     if (parsedFromDate == null || parsedToDate == null) return;
 
-    var now = DateTime.now();
-    var today = DateTime(now.year, now.month, now.day);
-    var sixDaysAgo = today.subtract(const Duration(days: 6));
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final sixDaysAgo = today.subtract(const Duration(days: 6));
 
     if (parsedFromDate == today && parsedToDate == now) {
       _selectedFilter = _filters[0];
