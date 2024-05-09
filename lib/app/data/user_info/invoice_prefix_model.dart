@@ -34,7 +34,8 @@ class Data {
   String? saleDueInvoice;
   String? loanPrefix;
   String? loanInvoice;
-
+  String? stockTransferPrefix;
+  String? stockTransferInvoice;
   Data({
     this.purchasePrefix,
     this.purchaseDuePrefix,
@@ -45,6 +46,8 @@ class Data {
     this.saleDueInvoice,
     this.loanPrefix,
     this.loanInvoice,
+    this.stockTransferPrefix,
+    this.stockTransferInvoice,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -57,6 +60,8 @@ class Data {
         saleDueInvoice: json["sale-due-invoice"],
         loanPrefix: json["loan-prefix"],
         loanInvoice: json["loan-invoice"],
+        stockTransferPrefix: json["stock-transfer-prefix"],
+        stockTransferInvoice: json["stock-transfer-invoice"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -69,6 +74,8 @@ class Data {
         "sale-due-invoice": saleDueInvoice,
         "loan-prefix": loanPrefix,
         "loan-invoice": loanInvoice,
+        "stock-transfer-prefix": stockTransferPrefix,
+        "stock-transfer-invoice": stockTransferInvoice,
       };
 }
 
