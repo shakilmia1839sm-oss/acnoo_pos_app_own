@@ -99,6 +99,7 @@ class LossProfit {
   int? id;
   int? businessId;
   int? partyId;
+  String? prefix;
   String? invoice;
   num? grandTotal;
   num? paidAmount;
@@ -114,6 +115,7 @@ class LossProfit {
     this.id,
     this.businessId,
     this.partyId,
+    this.prefix,
     this.invoice,
     this.grandTotal,
     this.paidAmount,
@@ -135,6 +137,7 @@ class LossProfit {
         id: json["id"],
         businessId: json["business_id"],
         partyId: json["party_id"],
+        prefix: json["prefix"],
         invoice: json["invoice"],
         grandTotal: json["grand_total"]?.toDouble(),
         paidAmount: json["paid_amount"]?.toDouble(),
@@ -156,6 +159,7 @@ class LossProfit {
         "id": id,
         "business_id": businessId,
         "party_id": partyId,
+        "prefix": prefix,
         "invoice": invoice,
         "grand_total": grandTotal,
         "paid_amount": paidAmount,

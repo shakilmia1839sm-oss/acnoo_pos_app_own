@@ -527,6 +527,7 @@ class LossProfitInfoWidget extends StatelessWidget {
 class TransactionOverviewCard extends StatelessWidget {
   TransactionOverviewCard({
     super.key,
+    this.onTap,
     this.customerName,
     this.currentStatus,
     this.multiStatus,
@@ -555,6 +556,7 @@ class TransactionOverviewCard extends StatelessWidget {
           'multiStatus elements must exactly match status map keys when showMultiStatus is false',
         );
 
+  final void Function()? onTap;
   final String? customerName;
   final String? currentStatus;
   final List<String>? multiStatus;
@@ -568,120 +570,126 @@ class TransactionOverviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.topLeft,
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AcnooAppColors.kLine),
-        ),
-      ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 15,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Customer Name
-                if (customerName != null)
-                  Text(
-                    customerName!,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
-                  ),
-                const SizedBox(height: 2),
-
-                // Status
-                Wrap(
-                  // crossAxisAlignment: CrossAxisAlignment.start,
-                  // mainAxisSize: MainAxisSize.min,
-                  children: List.generate(
-                    showMultiStatus ? (multiStatus?.length ?? 0) : 1,
-                    (index) => Padding(
-                      padding: const EdgeInsets.only(right: 4),
-                      child: _buildStatus(
-                        context,
-                        statusColor: showMultiStatus
-                            ? status[multiStatus?[index]]
-                            : status[currentStatus],
-                        status: showMultiStatus
-                            ? (multiStatus?[index] ?? '')
-                            : (currentStatus ?? ''),
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 8),
-
-                // Calculation Values
-                ...calcValues.entries.map(
-                  (value) => Text.rich(
-                    TextSpan(
-                      text: value.key + " : ",
-                      children: [
-                        TextSpan(
-                          text:
-                              "${AcnooUtils.businessCurrency}${value.value.addCommaSeparator}",
-                        ),
-                      ],
-                    ),
-                    style: calcValuesStyle?[value.key] ??
-                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+    return Material(
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          alignment: Alignment.topLeft,
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: AcnooAppColors.kLine),
+            ),
+          ),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 15,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Customer Name
+                    if (customerName != null)
+                      Text(
+                        customerName!,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.w500,
-                              color: AcnooAppColors.kParagraphColor,
                             ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            flex: 7,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                // Invoice Number
-                Text(
-                  "#" + invoiceNumber,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AcnooAppColors.k02,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
                       ),
-                ),
+                    const SizedBox(height: 2),
 
-                // Invoice Date
-                Text.rich(
-                  TextSpan(
-                    text: DateFormat('dd MMM yyyy').format(invoiceDate) + "\n",
-                    children: [
+                    // Status
+                    Wrap(
+                      // crossAxisAlignment: CrossAxisAlignment.start,
+                      // mainAxisSize: MainAxisSize.min,
+                      children: List.generate(
+                        showMultiStatus ? (multiStatus?.length ?? 0) : 1,
+                        (index) => Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: _buildStatus(
+                            context,
+                            statusColor: showMultiStatus
+                                ? status[multiStatus?[index]]
+                                : status[currentStatus],
+                            status: showMultiStatus
+                                ? (multiStatus?[index] ?? '')
+                                : (currentStatus ?? ''),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    // Calculation Values
+                    ...calcValues.entries.map(
+                      (value) => Text.rich(
+                        TextSpan(
+                          text: value.key + " : ",
+                          children: [
+                            TextSpan(
+                              text:
+                                  "${AcnooUtils.businessCurrency}${value.value.addCommaSeparator}",
+                            ),
+                          ],
+                        ),
+                        style: calcValuesStyle?[value.key] ??
+                            Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: AcnooAppColors.kParagraphColor,
+                                ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                flex: 7,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    // Invoice Number
+                    Text(
+                      "#" + invoiceNumber,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AcnooAppColors.k02,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                    ),
+
+                    // Invoice Date
+                    Text.rich(
                       TextSpan(
-                        text: DateFormat('hh:mm a').format(invoiceDate),
-                      )
-                    ],
-                  ),
-                  textAlign: TextAlign.end,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AcnooAppColors.kParagraphColor,
-                        fontSize: 13,
+                        text: DateFormat('dd MMM yyyy').format(invoiceDate) +
+                            "\n",
+                        children: [
+                          TextSpan(
+                            text: DateFormat('hh:mm a').format(invoiceDate),
+                          )
+                        ],
                       ),
-                ),
-                SizedBox(height: customerName == null ? 8 : 30),
+                      textAlign: TextAlign.end,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AcnooAppColors.kParagraphColor,
+                            fontSize: 13,
+                          ),
+                    ),
+                    SizedBox(height: customerName == null ? 8 : 30),
 
-                // Action Buttons
-                if (customActionWidget != null)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: customActionWidget!,
-                  ),
-              ],
-            ),
+                    // Action Buttons
+                    if (customActionWidget != null)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: customActionWidget!,
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

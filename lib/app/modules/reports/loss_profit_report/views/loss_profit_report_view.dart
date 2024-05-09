@@ -151,21 +151,48 @@ class LossProfitReportView extends StatelessWidget {
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   builderDelegate: PagedChildBuilderDelegate<slp.LossProfit>(
-                    itemBuilder: (context, item, index) => LossProfitInfoWidget(
-                      customerName: item.party?.name,
-                      totalAmount: item.grandTotal,
-                      profitAmount: item.saleDetailsSumProfit,
-                      lossAmount: item.saleDetailsSumLoss,
-                      transactionID: item.invoice,
-                      dateTime: item.saleDate,
-                      onTap: () => Get.toNamed(
-                        '/loss-profit-info',
-                        arguments: {'data': item},
-                      ),
-                      status:
-                          (item.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                      showOptions: false,
-                    ),
+                    itemBuilder: (context, item, index) {
+                      return TransactionOverviewCard(
+                        customerName: item.party?.name,
+                        currentStatus: ((item.payableDueAmount ?? 0) <= 0)
+                            ? "Paid"
+                            : "Due",
+                        status: <String, Color>{
+                          "Paid": AcnooAppColors.k09,
+                          "Due": AcnooAppColors.k05,
+                          "Return": AcnooAppColors.k07,
+                          "Full Return": AcnooAppColors.k07,
+                        },
+                        invoiceNumber:
+                            (item.prefix != null && item.invoice != null)
+                                ? "${item.prefix}${item.invoice}"
+                                : 'N/A',
+                        invoiceDate: item.saleDate!,
+                        calcValues: <String, num>{
+                          "Total": item.grandTotal ?? 0,
+                          // if ((item.saleDetailsSumProfit ?? 0) > 0)
+                          "Profit": item.saleDetailsSumProfit ?? 0,
+                          // if ((item.saleDetailsSumLoss ?? 0) > 0)
+                          "Loss": item.saleDetailsSumLoss ?? 0,
+                        },
+                        calcValuesStyle: <String, TextStyle?>{
+                          // "Profit":
+                          //     Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          //           color: AcnooAppColors.k09,
+                          //           fontWeight: FontWeight.w500,
+                          //         ),
+                          "Loss":
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: AcnooAppColors.k05,
+                                    fontWeight: FontWeight.w500,
+                                  )
+                        },
+                        onTap: () => Get.toNamed(
+                          '/loss-profit-info',
+                          arguments: {'data': item},
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
