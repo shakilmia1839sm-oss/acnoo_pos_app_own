@@ -371,7 +371,7 @@ class SalesReportView extends StatelessWidget {
                     "Full Return": AcnooAppColors.k07,
                   },
                   invoiceNumber: (item.prefix != null && item.invoice != null)
-                      ? "${item.prefix}-${item.invoice}"
+                      ? "${item.prefix}${item.invoice}"
                       : 'N/A',
                   invoiceDate: item.saleDate!,
                   calcValues: <String, num>{
