@@ -122,7 +122,7 @@ class PurchaseReportView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalPurchaseAmount,
-                        title: 'Sale Amount',
+                        title: 'Purchase Amount',
                         bgColor: Color(0xffD7FFEE),
                       ),
                     ),
@@ -185,35 +185,73 @@ class PurchaseReportView extends StatelessWidget {
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
-                  itemBuilder: (context, purchaseData, index) =>
-                      TransactionInfoWidget(
-                    customerName: purchaseData.party?.name,
-                    totalAmount: ((purchaseData.grandTotal ?? 0)).toInt(),
-                    paidAmount: purchaseData.paidAmount?.round(),
-                    dueAmount: purchaseData.dueAmount?.round(),
-                    transactionID: purchaseData.invoice,
-                    dateTime: purchaseData.purchaseDate,
-                    status: (purchaseData.dueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                    onShareTap: () async {
-                      final String? _path = await controller
-                          .handleGeneratingInvoice(purchaseData);
+                  itemBuilder: (context, item, index) {
+                    final _hasReturn = item.returnStatus != null;
 
-                      if (_path != null) {
-                        final result = await Share.shareXFiles([XFile(_path)],
-                            text: 'Invoice');
+                    return TransactionOverviewCard(
+                      customerName: item.party?.name,
+                      showMultiStatus: true,
+                      multiStatus: [
+                        // Check if Paid or Due
+                        ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
 
-                        if (result.status == ShareResultStatus.success) {
-                          print('Thank you for sharing the invoice!');
-                        }
-                      } else {
-                        showScaffoldToast(
-                          context: context,
-                          message: 'Something went wrong, please try again',
-                        );
-                      }
-                    },
-                    showOptions: false,
-                  ),
+                        // Check if has return
+                        if (_hasReturn) item.returnStatus!.displayTag!,
+                      ],
+                      status: <String, Color>{
+                        "Paid": AcnooAppColors.k09,
+                        "Due": AcnooAppColors.k05,
+                        "Return": AcnooAppColors.k07,
+                        "Full Return": AcnooAppColors.k07,
+                      },
+                      invoiceNumber:
+                          (item.prefix != null && item.invoice != null)
+                              ? "${item.prefix}${item.invoice}"
+                              : 'N/A',
+                      invoiceDate: item.purchaseDate!,
+                      calcValues: <String, num>{
+                        "Total": item.grandTotal ?? 0,
+                        "Paid": ((item.grandTotal ?? 0) -
+                            (item.payableDueAmount ?? 0)),
+                        "Due": item.payableDueAmount ?? 0,
+                      },
+                      calcValuesStyle: <String, TextStyle?>{
+                        "Due": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AcnooAppColors.k05,
+                              fontWeight: FontWeight.w500,
+                            )
+                      },
+                      customActionWidget: [
+                        DefaultTransactionAction<String>(
+                          showDotMenu: false,
+                          onPrint: () => Get.toNamed(
+                            '/invoice-print-setting',
+                            arguments: {'invoiceData': item},
+                          ),
+                          onShare: () async {
+                            final _path =
+                                await controller.handleGeneratingInvoice(item);
+
+                            if (_path != null) {
+                              final result = await Share.shareXFiles(
+                                  [XFile(_path)],
+                                  text: 'Invoice');
+
+                              if (result.status == ShareResultStatus.success) {
+                                print('Thank you for sharing the invoice!');
+                              }
+                            } else {
+                              return showScaffoldToast(
+                                context: context,
+                                message:
+                                    'Something went wrong, please try again',
+                              );
+                            }
+                          },
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
