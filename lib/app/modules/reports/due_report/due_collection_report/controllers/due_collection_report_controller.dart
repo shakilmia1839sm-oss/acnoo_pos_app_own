@@ -13,7 +13,7 @@ class DueCollectionReportController extends GetxController {
   //------------API Repos------------//
 
   //------------Sales List Filter Properties------------//
-  late final TextEditingController searchController = TextEditingController();
+  late final searchController = TextEditingController();
   String? fromDate;
   String? toDate;
   String? selectedFilter;
@@ -48,16 +48,12 @@ class DueCollectionReportController extends GetxController {
       );
 
       if (result != null) {
-        _data = result['data'] as dclm.DueCollectionReportModel;
+        _data = result['data'] as dclm.DueCollectionReportModel?;
 
-        // _isLastPage =
-        // _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
-        // var _dueList = _makeDueList(_data.data?.dueList ?? []);
-
-        purchaseDue = _data.data?.totalDuePayment ?? 0;
-        salesDue = _data.data?.totalDueCollect ?? 0;
+        purchaseDue = _data?.data?.totalDuePayment ?? 0;
+        salesDue = _data?.data?.totalDueCollect ?? 0;
         isLoading(false);
-        dueCollectionList = _data.data?.data ?? [];
+        dueCollectionList = _data?.data?.data ?? [];
 
         update();
       }
