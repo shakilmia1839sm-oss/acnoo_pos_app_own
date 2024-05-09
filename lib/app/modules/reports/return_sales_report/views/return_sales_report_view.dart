@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -194,11 +195,39 @@ class ReturnSalesReportView extends StatelessWidget {
                     customActionWidget: [
                       DefaultTransactionAction(
                         showDotMenu: false,
-                        onPrint: () => Get.toNamed(
-                          '/invoice-print-setting',
-                          arguments: {'invoiceData': item},
-                        ),
-                        onShare: () {},
+                        onPrint: () async {
+                          final _path =
+                              await controller.handleGeneratingInvoice(item);
+
+                          if (_path == null) {
+                            return showScaffoldToast(
+                              context: context,
+                              message:
+                                  'Unable to generate pdf! please try again.',
+                            );
+                          }
+                          await Get.toNamed(
+                            '/invoice-print-setting',
+                            arguments: {'pdfPath': _path},
+                          );
+                        },
+                        onShare: () async {
+                          final _path =
+                              await controller.handleGeneratingInvoice(item);
+
+                          if (_path == null) {
+                            return showScaffoldToast(
+                              context: context,
+                              message:
+                                  'Unable to generate pdf! please try again.',
+                            );
+                          }
+
+                          await Share.shareXFiles(
+                            [XFile(_path)],
+                            text: 'Due Collection Report',
+                          );
+                        },
                       ),
                     ],
                   );
