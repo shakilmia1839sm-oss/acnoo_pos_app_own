@@ -351,41 +351,69 @@ class SalesReportView extends StatelessWidget {
               pagingController: controller.pagingController,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               builderDelegate: PagedChildBuilderDelegate<SaleData>(
-                itemBuilder: (context, salesData, index) =>
-                    TransactionInfoWidget(
-                  customerName: salesData.party?.name,
-                  totalAmount: ((salesData.grandTotal ?? 0) +
-                      (salesData.interestAmount ?? 0)),
-                  paidAmount: salesData.paidAllAmount,
-                  dueAmount: salesData.payableDueAmount,
-                  transactionID: salesData.invoice,
-                  dateTime: salesData.saleDate,
-                  status:
-                      (salesData.payableDueAmount ?? 0) <= 0 ? "Paid" : "Due",
-                  onPrintTap: () => Get.toNamed(
-                    '/invoice-print-setting',
-                    arguments: {'invoiceData': salesData},
-                  ),
-                  onShareTap: () async {
-                    var _path =
-                        await controller.handleGeneratingInvoice(salesData);
-                    if (_path == null) {
-                      showScaffoldToast(
-                        context: context,
-                        message: "Couldn't generate invoice pdf. Try again",
-                      );
-                      return;
-                    }
+                  itemBuilder: (context, item, index) {
+                final _hasReturn = item.returnStatus != null;
 
-                    final result = await Share.shareXFiles([XFile(_path)],
-                        text: 'Invoice');
-                    if (result.status == ShareResultStatus.success) {
-                      print('Thank you for sharing the invoice!');
-                    }
+                return TransactionOverviewCard(
+                  customerName: item.party?.name,
+                  showMultiStatus: true,
+                  multiStatus: [
+                    // Check if Paid or Due
+                    ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
+
+                    // Check if has return
+                    if (_hasReturn) item.returnStatus!.displayTag!,
+                  ],
+                  status: <String, Color>{
+                    "Paid": AcnooAppColors.k09,
+                    "Due": AcnooAppColors.k05,
+                    "Return": AcnooAppColors.k07,
+                    "Full Return": AcnooAppColors.k07,
                   },
-                  showOptions: false,
-                ),
-              ),
+                  invoiceNumber: (item.prefix != null && item.invoice != null)
+                      ? "${item.prefix}-${item.invoice}"
+                      : 'N/A',
+                  invoiceDate: item.saleDate!,
+                  calcValues: <String, num>{
+                    "Total": item.grandTotal ?? 0,
+                    "Paid": item.paidAllAmount ?? 0,
+                    "Due": item.payableDueAmount ?? 0,
+                  },
+                  calcValuesStyle: <String, TextStyle?>{
+                    "Due": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AcnooAppColors.k05,
+                          fontWeight: FontWeight.w500,
+                        )
+                  },
+                  customActionWidget: [
+                    DefaultTransactionAction<String>(
+                      showDotMenu: false,
+                      onPrint: () => Get.toNamed(
+                        '/invoice-print-setting',
+                        arguments: {'invoiceData': item},
+                      ),
+                      onShare: () async {
+                        final _path =
+                            await controller.handleGeneratingInvoice(item);
+
+                        if (_path != null) {
+                          final result = await Share.shareXFiles([XFile(_path)],
+                              text: 'Invoice');
+
+                          if (result.status == ShareResultStatus.success) {
+                            print('Thank you for sharing the invoice!');
+                          }
+                        } else {
+                          return showScaffoldToast(
+                            context: context,
+                            message: 'Something went wrong, please try again',
+                          );
+                        }
+                      },
+                    ),
+                  ],
+                );
+              }),
             ),
           ),
         ),

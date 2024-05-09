@@ -649,6 +649,7 @@ class TransactionOverviewCard extends StatelessWidget {
                   "#" + invoiceNumber,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.bold,
                         fontSize: 13,
                       ),
                 ),
