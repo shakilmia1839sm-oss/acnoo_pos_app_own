@@ -178,7 +178,7 @@ class __CompanyHeader extends pw.StatelessWidget {
                       image: companyLogo != null
                           ? pw.DecorationImage(
                               image: companyLogo!,
-                              fit: pw.BoxFit.fitWidth,
+                              fit: pw.BoxFit.fitHeight,
                               alignment: pw.Alignment.center,
                             )
                           : null,
