@@ -43,6 +43,7 @@ class _SalesRepository {
     String? searchQuery,
     String? nextPage,
     int? perPage = 20,
+    bool isReport = false,
   }) async {
     Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
@@ -51,6 +52,7 @@ class _SalesRepository {
       "search": searchQuery,
       "page": nextPage,
       "per_page": perPage,
+      if (isReport) "filter_report": "Report",
     };
 
     try {
@@ -82,6 +84,7 @@ class _SalesRepository {
     String? filter,
     String? searchQuery,
     String? nextPage,
+    bool isReport = false,
   }) async {
     String token = await _getJWT();
     Map<String, dynamic> queryParam = {
@@ -90,6 +93,7 @@ class _SalesRepository {
       "filter": filter,
       "search": searchQuery,
       "page": nextPage,
+      if (isReport) "filter_report": "Report",
     };
 
     Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.saleLossProfit).replace(
@@ -804,6 +808,7 @@ class _SalesRepository {
     String? searchQuery,
     String? nextPage,
     int? perPage = 20,
+    bool isReport = false,
   }) async {
     Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
@@ -812,6 +817,7 @@ class _SalesRepository {
       "search": searchQuery,
       "page": nextPage,
       "per_page": perPage,
+      if (isReport) "filter_report": "Report",
     };
 
     try {

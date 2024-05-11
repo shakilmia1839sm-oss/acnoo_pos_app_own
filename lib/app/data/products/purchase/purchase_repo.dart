@@ -283,6 +283,7 @@ class _PurchaseRepository {
     String? filter,
     String? searchQuery,
     String? nextPage,
+    bool isReport = false,
   }) async {
     bool _loading = true;
 
@@ -292,6 +293,7 @@ class _PurchaseRepository {
       filter: filter,
       searchQuery: searchQuery,
       nextPage: nextPage,
+      isReport: isReport,
     );
     _loading = false;
 
@@ -304,6 +306,7 @@ class _PurchaseRepository {
     String? filter,
     String? searchQuery,
     String? nextPage,
+    bool isReport = false,
   }) async {
     String token = await _getJWT();
     Map<String, dynamic> queryParam = {
@@ -312,6 +315,7 @@ class _PurchaseRepository {
       "filter": filter,
       "search": searchQuery,
       "page": nextPage,
+      if (isReport) "filter_report": "Report",
     };
 
     Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.purchase).replace(
@@ -564,6 +568,7 @@ class _PurchaseRepository {
     String? searchQuery,
     String? nextPage,
     int? perPage = 20,
+    bool isReport = false,
   }) async {
     Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
@@ -572,6 +577,7 @@ class _PurchaseRepository {
       "search": searchQuery,
       "page": nextPage,
       "per_page": perPage,
+      if (isReport) "filter_report": "Report",
     };
 
     try {
