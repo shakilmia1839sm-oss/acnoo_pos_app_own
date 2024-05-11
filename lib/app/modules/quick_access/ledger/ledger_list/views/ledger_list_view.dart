@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/party_ledger_list_model.dart'
@@ -25,7 +27,102 @@ class LedgerListView extends StatelessWidget {
           return GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
-              appBar: AppBar(title: const Text('Ledger')),
+              appBar: AppBar(
+                title: const Text('Ledger'),
+                actions: !(controller.fromReport)
+                    ? null
+                    : [
+                        Padding(
+                          padding: REdgeInsets.symmetric(
+                              horizontal: 20, vertical: 16),
+                          child: Row(
+                            children: [
+                              InkWell(
+                                onTap: () async {
+                                  // var data = await GenerateExcelReport().generateSellReport(
+                                  //     controller.pagingController.itemList ?? []);
+                                  // await Share.shareXFiles([XFile(data)],
+                                  //     text: 'Sale Report');
+                                },
+                                child: Container(
+                                  height: 30.h,
+                                  width: 30.h,
+                                  padding: REdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    // color: AcnooAppColors.kWhite.withOpacity(0.22),
+                                    border: Border.all(
+                                      color: AcnooAppColors.kWhite,
+                                      width: 1.2,
+                                      strokeAlign:
+                                          BorderSide.strokeAlignOutside,
+                                    ),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Image.asset(
+                                      'assets/images/acnoo_assets/sheet_icon.png'),
+                                ),
+                              ),
+                              RSizedBox.horizontal(16),
+                              InkWell(
+                                onTap: () async {
+                                  final _path =
+                                      await controller.getPdfLedgerListReport();
+                                  if (_path == null) {
+                                    return showScaffoldToast(
+                                      context: context,
+                                      message:
+                                          'Unable to generate pdf! please try again.',
+                                    );
+                                  }
+                                  await Share.shareXFiles(
+                                    [XFile(_path)],
+                                    text: 'Sale Return Report',
+                                  );
+                                },
+                                child: Container(
+                                  height: 30.h,
+                                  width: 30.h,
+                                  padding: REdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AcnooAppColors.kWhite,
+                                      width: 1.2,
+                                      strokeAlign:
+                                          BorderSide.strokeAlignOutside,
+                                    ),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Image.asset(
+                                      'assets/images/acnoo_assets/pdf_icon.png'),
+                                ),
+                              ),
+
+                              /*
+                  RSizedBox.horizontal(16),
+                  InkWell(
+                    child: Container(
+                      height: 30.h,
+                      width: 30.h,
+                      padding: REdgeInsets.all(5),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AcnooAppColors.kWhite,
+                          width: 1.2,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Image.asset(
+                          'assets/images/acnoo_assets/printer_icon.png'),
+                    ),
+                  ),
+                  */
+                            ],
+                          ),
+                        )
+                      ],
+              ),
               body: AcnooScaffoldContainer(
                 topBar: AcnooSearchInputField(
                   controller: controller.searchController,
@@ -69,8 +166,9 @@ class LedgerListView extends StatelessWidget {
                   onChanged: (value) => controller.pagingController.refresh(),
                 ).marginAll(20.fHeight(_size)),
                 child: RefreshIndicator.adaptive(
-                  onRefresh: () =>
-                      Future.sync(() => controller.pagingController.refresh()),
+                  onRefresh: () => Future.sync(
+                    () => controller.pagingController.refresh(),
+                  ),
                   child: PagedListView(
                     pagingController: controller.pagingController,
                     padding: EdgeInsets.only(bottom: 80),
@@ -79,7 +177,8 @@ class LedgerListView extends StatelessWidget {
                     builderDelegate: PagedChildBuilderDelegate<pllm.Datum?>(
                       itemBuilder: (context, item, index) {
                         final num _closingBalance =
-                            ((item?.balance ?? 0) - (item?.partyTotalDue ?? 0));
+                            ((item?.partyTotalPaid ?? 0) -
+                                (item?.partyTotalTransaction ?? 0));
 
                         return __buildDuePartyTile(
                           context,
@@ -87,7 +186,8 @@ class LedgerListView extends StatelessWidget {
                           partyType: int.tryParse(item?.partyType ?? '0'),
                           closingBalance: _closingBalance,
                           onTap: () async => await Get.toNamed(
-                            '/ledger-details',arguments: {
+                            '/ledger-details',
+                            arguments: {
                               'partyId': item?.id,
                               'partyName': item?.name,
                             },

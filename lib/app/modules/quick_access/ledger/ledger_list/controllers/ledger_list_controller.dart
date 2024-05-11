@@ -5,11 +5,14 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/parties/party_ledger_list_model.dart'
     as pllm;
+import '../../../../../widgets/generate_pdf.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class LedgerListController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
 
   //------------Ledger List Pagination Properties------------//
+  final fromReport = Get.arguments?['fromReport'] ?? false;
   final PagingController<int, pllm.Datum?> pagingController =
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
@@ -53,6 +56,16 @@ class LedgerListController extends GetxController {
     }
   }
   //------------Ledger List Pagination Properties------------//
+
+  Future<String?> getPdfLedgerListReport() async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async => await generateLedgerReportPdf(
+        ledgerList: pagingController.itemList ?? [],
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    return _path;
+  }
 
   @override
   void onInit() {

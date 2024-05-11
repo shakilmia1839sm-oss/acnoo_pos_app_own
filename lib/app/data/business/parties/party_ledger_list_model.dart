@@ -100,6 +100,8 @@ class Datum {
   int? id;
   String? name;
   String? partyType;
+  String? phone;
+  String? email;
   num? balance;
   BalanceInfo? balanceInfo;
   num? partyTotalTransaction;
@@ -110,6 +112,8 @@ class Datum {
     this.id,
     this.name,
     this.partyType,
+    this.phone,
+    this.email,
     this.balance,
     this.balanceInfo,
     this.partyTotalTransaction,
@@ -121,6 +125,8 @@ class Datum {
         id: json["id"],
         name: json["name"],
         partyType: json["party_type"],
+        phone: json["phone"],
+        email: json["email"],
         balance: json["balance"],
         balanceInfo: json["balance_info"] == null
             ? null
@@ -134,6 +140,8 @@ class Datum {
         "id": id,
         "name": name,
         "party_type": partyType,
+        "phone": phone,
+        "email": email,
         "balance": balance,
         "balance_info": balanceInfo?.toJson(),
         "party_total_transaction": partyTotalTransaction,
