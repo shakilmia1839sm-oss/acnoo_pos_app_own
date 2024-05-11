@@ -45,7 +45,10 @@ class PurchaseReportController extends GetxController {
 
   num totalPurchaseAmount = 0;
   num totalPurchaseDue = 0;
-  Future<List<PurchaseData>> getPurchasesList(int pageKey) async {
+  Future<List<PurchaseData>> getPurchasesList(
+    int pageKey, {
+    bool generate = false,
+  }) async {
     totalPurchaseAmount = 0;
     totalPurchaseDue = 0;
 
@@ -56,6 +59,7 @@ class PurchaseReportController extends GetxController {
         fromDate: fromDate,
         toDate: toDate,
         filter: selectedPurchaseType,
+        isReport: generate,
       );
 
       if (result != null) {
@@ -77,12 +81,12 @@ class PurchaseReportController extends GetxController {
     return [];
   }
 
-  getPdfPurchaseReport() async {
-    var data = await generatePurchaseReportPdf(
-        purchaseReport: pagingController.itemList ?? [],
+  Future<void> getPdfPurchaseReport() async {
+    final _data = await generatePurchaseReportPdf(
+        purchaseReport: await getPurchasesList(1, generate: true),
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
-    await Share.shareXFiles([XFile(data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
   }
 
   Future<void> pagination({required int pageKey}) async {

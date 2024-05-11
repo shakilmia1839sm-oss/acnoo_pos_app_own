@@ -37,7 +37,10 @@ class ReturnSalesReportController extends GetxController {
       PagingController(firstPageKey: 1);
 
   RxNum totalSaleReturn = RxNum(0);
-  Future<void> fetchSalesReturnData(int pageKey) async {
+  Future<List<rsm.SaleReturnData>?> fetchSalesReturnData(
+    int pageKey, {
+    bool generate = false,
+  }) async {
     rsm.SalesReturnListModel? _data;
     try {
       _data = await salesRepo.getReturnSaleList(
@@ -46,12 +49,15 @@ class ReturnSalesReportController extends GetxController {
         fromDate: fromDate,
         toDate: toDate,
         filter: selectedSaleType,
+        isReport: generate,
       );
 
       if (_data != null) {
         final _newItems = _data.data?.pagination?.saleReturnList ?? [];
         final _isLastPage = _data.data?.pagination?.lastPage ==
             _data.data?.pagination?.currentPage;
+
+        if (generate) return _newItems;
 
         if (_isLastPage) {
           pagingController.appendLastPage(_newItems);
@@ -64,6 +70,7 @@ class ReturnSalesReportController extends GetxController {
     } catch (error) {
       pagingController.error = error;
     }
+    return null;
   }
 
   Future<String?> handleGeneratingInvoice(rsm.SaleReturnData returnData) async {
@@ -87,7 +94,7 @@ class ReturnSalesReportController extends GetxController {
   Future<String?> getPdfReturnSalesReport() async {
     final _path = await Get.showOverlay(
       asyncFunction: () async => await generateSalesReturnReportPdf(
-        salesReturnReport: pagingController.itemList ?? [],
+        salesReturnReport: await fetchSalesReturnData(1, generate: true) ?? [],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10),
       ),

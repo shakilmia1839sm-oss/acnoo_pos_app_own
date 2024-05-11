@@ -52,7 +52,7 @@ class SalesReportController extends GetxController {
         fromDate: fromDate,
         toDate: toDate,
         filter: selectedSaleType,
-        perPage: generate ? 100 : null,
+        isReport: generate,
       );
 
       if (_result != null) {

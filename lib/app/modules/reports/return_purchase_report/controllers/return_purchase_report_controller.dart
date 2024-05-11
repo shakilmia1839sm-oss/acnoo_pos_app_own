@@ -38,7 +38,10 @@ class ReturnPurchaseReportController extends GetxController {
       PagingController(firstPageKey: 1);
 
   RxNum totalPurchaseReturn = RxNum(0);
-  Future<void> fetchPurchaseReturnData(int pageKey) async {
+  Future<List<prlm.PurchaseReturn>?> fetchPurchaseReturnData(
+    int pageKey, {
+    bool generate = false,
+  }) async {
     prlm.PurchaseReturnListModel? _data;
     try {
       _data = await purchaseRepo.getReturnPurchaseList(
@@ -46,13 +49,15 @@ class ReturnPurchaseReportController extends GetxController {
         searchQuery: purchaseSearchController.text,
         fromDate: fromDate,
         toDate: toDate,
-        // filter: selectedFilter,
+        isReport: generate,
       );
 
       if (_data != null) {
         final _newItems = _data.data?.pagination?.purchaseReturnList ?? [];
         final _isLastPage = _data.data?.pagination?.lastPage ==
             _data.data?.pagination?.currentPage;
+
+        if (generate) return _newItems;
 
         if (_isLastPage) {
           pagingController.appendLastPage(_newItems);
@@ -65,6 +70,8 @@ class ReturnPurchaseReportController extends GetxController {
     } catch (error) {
       pagingController.error = error;
     }
+
+    return null;
   }
 
   Future<String?> handleGeneratingInvoice(
@@ -89,7 +96,8 @@ class ReturnPurchaseReportController extends GetxController {
   Future<String?> getPdfReturnPurchaseReport() async {
     final _path = await Get.showOverlay(
       asyncFunction: () async => await generatePurchaseReturnReportPdf(
-        purchaseReturnReport: pagingController.itemList ?? [],
+        purchaseReturnReport:
+            await fetchPurchaseReturnData(1, generate: true) ?? [],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10),
       ),
