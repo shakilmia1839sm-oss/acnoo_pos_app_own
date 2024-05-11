@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:electronics_pos/app/data/business/parties/party_ledger_details.dart';
+
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
-import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
+import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../controllers/ledger_details_controller.dart';
+
+import '../../../../../data/business/parties/party_ledger_details_model.dart'
+    as pldm;
 
 class LedgerDetailsView extends StatelessWidget {
   const LedgerDetailsView({super.key});
@@ -17,109 +20,129 @@ class LedgerDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<LedgerDetailsController>(
       init: LedgerDetailsController(),
-      builder: (controller) =>
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final _size = constraints.biggest;
+      builder: (controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final _partyName = Get.arguments?['partyName'];
+          final _size = constraints.biggest;
 
-              return Scaffold(
-                appBar: AppBar(
-                  title: Row(
-                    children: [
-                      AcnooInitialsAvatar(
-                        fullName: Get.arguments['partyName'] ?? 'N/A',
-                        size: 40,
-                        backgroundColor: AcnooAppColors.kWhite,
-                        textColor: AcnooAppColors.kPrimary,
-                      ),
-                      SizedBox(width: 12.fWidth(_size)),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text(
-                            Get.arguments['partyName'] ?? 'N/A',
-                            style:
-                            Theme
-                                .of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: AcnooAppColors.kWhite,
-                            ),
-                          ),
-                          Text(
-                            'Ledger',
-                            style: Theme
-                                .of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: AcnooAppColors.kWhite,
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
+          return Scaffold(
+            appBar: AppBar(
+              title: Row(
+                children: [
+                  AcnooInitialsAvatar(
+                    fullName: _partyName ?? 'N/A',
+                    size: 40,
+                    backgroundColor: AcnooAppColors.kWhite,
+                    textColor: AcnooAppColors.kPrimary,
                   ),
-                ),
-                body: AcnooScaffoldContainer(
-                  topBar: Column(
+                  SizedBox(width: 12.fWidth(_size)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.end,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      AcnooTopbarFilter(),
-                      SizedBox(height: 16.fHeight(_size)),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OverviewContainer(
-                              amount: controller.totalSales,
-                              title: 'Total Sale',
-                              bgColor: Color(0xffD7FFEE),
-                            ),
-                          ),
-                          SizedBox(width: 10.fWidth(_size)),
-                          Expanded(
-                            child: OverviewContainer(
-                              amount: controller.totalDue,
-                              title: 'Total Due',
-                              bgColor: Color(0xffFFD9D9),
-                            ),
-                          )
-                        ],
-                      ).marginSymmetric(horizontal: 20.fWidth(_size))
-                    ],
-                  ),
-                  child: RefreshIndicator.adaptive(
-                    onRefresh: () =>
-                        Future.sync(() =>
-                            controller.pagingController.refresh()),
-                    child: PagedListView(
-                      pagingController: controller.pagingController,
-                      padding: EdgeInsets.only(bottom: 80),
-                      keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                      builderDelegate: PagedChildBuilderDelegate<Data?>(
-                        itemBuilder: (context, item, index) {
-                          return TransactionInfoWidget(status: (item?.transactionable?.dueAmount ?? 0.0 )== 0 ? "Paid" : "Due",
-                            totalAmount: item?.transactionable?.grandTotal ??
-                                0.0,
-                            paidAmount: item?.transactionable?.paidAmount ??
-                                0.0,
-                            dueAmount: item?.transactionable?.dueAmount ?? 0.0,
-                            transactionID: item?.transactionable?.id.toString() ?? "",
-                            customerName: Get.arguments['partyName'] ?? 'N/A',
-                          );
-                        },
+                      Text(
+                        _partyName ?? 'N/A',
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: AcnooAppColors.kWhite,
+                                ),
                       ),
-                    ),
+                      Text(
+                        'Ledger',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: AcnooAppColors.kWhite,
+                            ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+            body: AcnooScaffoldContainer(
+              topBar: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Date Filter
+                  AcnooTopbarFilter(
+                    onSelectDate: (fromDate, toDate) {
+                      controller.fromDate = fromDate;
+                      controller.toDate = toDate;
+                      controller.transactionPaging.refresh();
+                    },
+                  ),
+
+                  // Overview Containers
+                  Obx(
+                    () => Row(
+                      children: [
+                        Expanded(
+                          child: OverviewContainer(
+                            amount: controller.totalTransaction.value,
+                            title: 'Total Transaction',
+                            bgColor: Color(0xffD7FFEE),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OverviewContainer(
+                            amount: controller.totalDue.value,
+                            title: 'Total Due',
+                            bgColor: Color(0xffFFD9D9),
+                          ),
+                        ),
+                      ],
+                    ).marginOnly(left: 20, right: 20, top: 14),
+                  ),
+                ],
+              ),
+              child: RefreshIndicator.adaptive(
+                onRefresh: () async => await Future.sync(
+                  () => controller.transactionPaging.refresh(),
+                ),
+                child: PagedListView(
+                  pagingController: controller.transactionPaging,
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  builderDelegate: PagedChildBuilderDelegate<pldm.Transaction>(
+                    itemBuilder: (context, item, index) {
+                      return TransactionOverviewCard(
+                        customerName: _partyName ?? 'N/A',
+                        currentStatus: "Return",
+                        status: <String, Color>{
+                          "Paid": AcnooAppColors.k09,
+                          "Due": AcnooAppColors.k05,
+                          "Return": AcnooAppColors.k07,
+                        },
+                        invoiceNumber: (item.transactionable?.prefix != null &&
+                                item.transactionable?.invoice != null)
+                            ? "${item.transactionable?.prefix}${item.transactionable?.invoice}"
+                            : 'N/A',
+                        invoiceDate: item.transactionableDate!,
+                        calcValues: <String, num>{
+                          "Total": item.transactionable?.grandTotal ?? 0,
+                          "Paid": item.transactionable?.paidAmount ?? 0,
+                          "Due": item.transactionable?.payableDueAmount ?? 0,
+                        },
+                        calcValuesStyle: <String, TextStyle?>{
+                          "Due":
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.w500,
+                                  )
+                        },
+                        customActionWidget: [],
+                      );
+                    },
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

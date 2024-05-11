@@ -1,88 +1,67 @@
-import 'package:electronics_pos/app/data/business/parties/party_ledger_details.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../data/business/parties/parties_repo.dart';
-
+import '../../../../../data/business/parties/party_ledger_details_model.dart'
+    as pldm;
 
 class LedgerDetailsController extends GetxController {
+  //-------------------Repository-------------------//
   final partiesRepo = PartiesRepoSingleton.instance;
-  final PagingController<int, Data?> pagingController =
-  PagingController(firstPageKey: 1);
-  bool _isLastPage = false;
-  String filter = "Yearly";
+  //-------------------Repository-------------------//
+
+  //------------Ledger Transaction List Pagination Properties------------//
+  int? _partyId = Get.arguments?['partyId'];
   late final searchController = TextEditingController();
-  var selectedPartyType = Get.arguments['partyId'];
+
+  RxNum totalTransaction = RxNum(0);
+  RxNum totalDue = RxNum(0);
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-  var totalSales = 0.0;
-  var totalDue = 0.0;
-  Future<List<Data>> getLedgerList(int pageKey) async {
-    PartyLedgerDetails? _data;
+
+  final PagingController<int, pldm.Transaction> transactionPaging =
+      PagingController(firstPageKey: 1);
+
+  Future<void> fetchLedgerDetailsData(int pageKey) async {
+    if (_partyId == null) return;
+
+    pldm.PartyLedgerDetailsModel? _data;
     try {
-      final result = await partiesRepo.getPartyLedgerDetails(
-        nextPage: pageKey,
-        search: searchController.text,
-        perPage: 10,
-        partyId: selectedPartyType,
-        from: DateFormat('dd/MM/yyyy').format(getFromAndToDate(filter)),
-        to: toDate,
+      _data = await partiesRepo.getPartyLedgerDetails(
+        partyId: _partyId!,
+        nextPage: pageKey.toString(),
+        searchQuery: searchController.text,
+        fromDate: fromDate,
+        toDate: toDate,
       );
 
-      if (result != null) {
-        _data = result;
-        totalSales = _data.data?.salePurchaseTotal?.toDouble() ?? 0.0;
-        totalDue = _data.data?.currentDue?.toDouble() ?? 0.0;
-        _isLastPage = _data.data?.transaction?.lastPage == _data.data?.transaction?.currentPage;
-        update();
-        return _data.data?.transaction?.data ?? [];
-      }
-    } catch (error) {
-      pagingController.error = error;
-      print('Error fetching ledger list: $error');
-    }
-    return [];
-  }
+      if (_data != null) {
+        final _newItems = _data.data?.pagination?.transactions ?? [];
+        final _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
 
-  Future<void> pagination({required int pageKey}) async {
-    try {
-      final newItems = await getLedgerList(pageKey);
-
-      if (_isLastPage) {
-        pagingController.appendLastPage(newItems);
-      } else {
-        final nextPageKey = pageKey + 1;
-        pagingController.appendPage(newItems, nextPageKey);
+        if (_isLastPage) {
+          transactionPaging.appendLastPage(_newItems);
+        } else {
+          final nextPageKey = pageKey + 1;
+          transactionPaging.appendPage(_newItems, nextPageKey);
+        }
       }
+      totalTransaction(_data?.data?.totalTransaction ?? 0);
+      totalDue(_data?.data?.currentDue ?? 0);
     } catch (error) {
-      pagingController.error = error;
+      transactionPaging.error = error;
     }
   }
+  //------------Ledger Transaction List Pagination Properties------------//
 
   @override
   void onInit() {
-    pagingController.addPageRequestListener(
-          (pageKey) => pagination(pageKey: pageKey),
+    transactionPaging.addPageRequestListener(
+      (pageKey) => fetchLedgerDetailsData(pageKey),
     );
     super.onInit();
   }
-
-  DateTime getFromAndToDate(String filter) {
-    switch (filter) {
-      case "Daily":
-        return DateTime.now();
-      case "Weekly":
-        return DateTime.now().subtract(Duration(days: 7));
-      case "Monthly":
-        return DateTime.now().subtract(Duration(days: 30));
-      case "Yearly":
-        return DateTime.now().subtract(Duration(days: 365));
-      default:
-        return DateTime.now();
-    }
-  }
-
-
 }

@@ -10,7 +10,7 @@ import '../../../widgets/constants.dart' show AcnooUtils;
 import 'add_parties_model.dart';
 import 'parties_model.dart';
 import 'party_ledger_list_model.dart' as pllm;
-import 'party_ledger_details.dart' as pldm;
+import 'party_ledger_details_model.dart' as pldm;
 
 class _PartiesRepository {
   final GetStorage _box = GetStorage();
@@ -48,8 +48,8 @@ class _PartiesRepository {
 
     return headers;
   }
-
   //-----------Request Header-------------//
+
   List<Party?> partiesList = <Party?>[];
 
   Future<bool> getPartiesList() async {
@@ -326,39 +326,46 @@ class _PartiesRepository {
     }
   }
 
-
-  Future<pldm.PartyLedgerDetails?> getPartyLedgerDetails({
-    int? nextPage,
-    int? perPage,
-    String? search,
-    int? partyId,
-    String? from,
-    String? to,
+  Future<pldm.PartyLedgerDetailsModel?> getPartyLedgerDetails({
+    required int partyId,
+    String? fromDate,
+    String? toDate,
+    String? searchQuery,
+    String? nextPage,
+    int? perPage = 20,
   }) async {
+    Map<String, dynamic> _queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "search": searchQuery,
+      "page": nextPage,
+      "per_page": perPage,
+    };
+
     try {
       dio.Response _response = await _dioClient.get(
         _apiConf.baseUrl + _apiConf.partyLedgerDetails + "/$partyId",
         options: dio.Options(
-          headers: _getHeaders(token: _getJWT()),
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
         ),
-        queryParameters: {
-          "page": nextPage,
-          "per_page": perPage,
-          "search": search,
-          "from_date": from,
-          "to_date": to,
-        },
+        queryParameters: _queryParam,
       );
-      final _model = pldm.PartyLedgerDetails.fromJson(_response.data);
 
-      return _model;
+      if (_response.statusCode == 200) {
+        final _data = pldm.PartyLedgerDetailsModel.fromJson(_response.data);
+        return _data;
+      }
+
+      return null;
     } on dio.DioException catch (e) {
-      print(e.error.toString());
+      print(e.message);
       return null;
     }
   }
 }
-
 
 class PartiesRepoSingleton {
   static _PartiesRepository? _instance;
