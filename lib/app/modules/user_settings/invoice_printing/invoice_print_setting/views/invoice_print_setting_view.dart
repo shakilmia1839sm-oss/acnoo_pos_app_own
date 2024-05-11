@@ -51,14 +51,18 @@ class InvoicePrintSettingView extends StatelessWidget {
           ],
         ),
 
-        endDrawer: InvoicePrintDrawerSettings(controller: controller),
-        onEndDrawerChanged: (isOpened) => controller.handleSavingSettings(
-          isOpened: isOpened,
-          onError: (error) => showScaffoldToast(
-            context: context,
-            message: error,
-          ),
-        ),
+        endDrawer: (controller.fromTransaction)
+            ? null
+            : InvoicePrintDrawerSettings(controller: controller),
+        onEndDrawerChanged: (controller.fromTransaction)
+            ? null
+            : (isOpened) => controller.handleSavingSettings(
+                  isOpened: isOpened,
+                  onError: (error) => showScaffoldToast(
+                    context: context,
+                    message: error,
+                  ),
+                ),
 
         //Action Button
         bottomNavigationBar: DecoratedBox(
