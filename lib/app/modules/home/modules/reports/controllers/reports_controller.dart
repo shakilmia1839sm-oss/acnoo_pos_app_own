@@ -43,6 +43,7 @@ class ReportsController extends GetxController {
       "icon": "assets/images/report_icons/ledger.svg",
       "navigation": '/ledger-list',
       "hasFeature": true,
+      "arguments": {'fromReport': true},
     },
     {
       "title": 'Due Report',

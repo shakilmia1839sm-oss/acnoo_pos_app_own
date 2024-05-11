@@ -48,7 +48,10 @@ class ReportsView extends StatelessWidget {
                                   message: 'Comming Soon!',
                                 );
                               } else {
-                                Get.toNamed(reportItem['navigation']);
+                                Get.toNamed(
+                                  reportItem['navigation'],
+                                  arguments: reportItem['arguments'],
+                                );
                               }
                             },
                           ))
