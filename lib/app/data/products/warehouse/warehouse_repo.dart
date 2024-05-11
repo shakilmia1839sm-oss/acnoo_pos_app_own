@@ -269,22 +269,27 @@ class WarehouseRepository {
       for (int i = 0; i < items.length; i++) {
         final _item = items[i];
 
-        _itemEntries.addAll([
-          MapEntry("item[$i][stock_id]", _item.variationId.toString()),
-          MapEntry("item[$i][quantity]", _item.quantity.toString()),
-          MapEntry("item[$i][free_quantity]", _item.freeQuantity.toString()),
-          if (_item.selectedSerialNo != null &&
-              _item.selectedSerialNo!.isNotEmpty)
-            ..._item.selectedSerialNo!.asMap().entries.map(
-                  (sl) => MapEntry("item[$i][serial_no][${sl.key}]", sl.value),
-                ),
-          if (_item.selectedfreeSerialNo != null &&
-              _item.selectedfreeSerialNo!.isNotEmpty)
-            ..._item.selectedfreeSerialNo!.asMap().entries.map(
-                  (sl) =>
-                      MapEntry("item[$i][free_serial_no][${sl.key}]", sl.value),
-                )
-        ]);
+        _itemEntries.addAll(
+          [
+            MapEntry("item[$i][stock_id]", _item.variationId.toString()),
+            MapEntry("item[$i][quantity]", _item.quantity.toString()),
+            MapEntry("item[$i][free_quantity]", _item.freeQuantity.toString()),
+            if (_item.selectedSerialNo != null &&
+                _item.selectedSerialNo!.isNotEmpty)
+              ..._item.selectedSerialNo!.asMap().entries.map(
+                    (sl) =>
+                        MapEntry("item[$i][serial_no][${sl.key}]", sl.value),
+                  ),
+            if (_item.selectedfreeSerialNo != null &&
+                _item.selectedfreeSerialNo!.isNotEmpty)
+              ..._item.selectedfreeSerialNo!.asMap().entries.map(
+                    (sl) => MapEntry(
+                      "item[$i][free_serial_no][${sl.key}]",
+                      sl.value,
+                    ),
+                  )
+          ],
+        );
       }
 
       _formData.fields.addAll(_itemEntries);
