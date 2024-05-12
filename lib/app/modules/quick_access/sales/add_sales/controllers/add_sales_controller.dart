@@ -995,7 +995,7 @@ class AddSalesController extends GetxController {
     } else {
       return showScaffoldToast(
         context: Get.context!,
-        message: _result["message"]?.toString() ?? 'Unknown error',
+        message: _result["message"]?["message"].toString() ?? 'Unknown error',
       );
     }
   }
@@ -1180,7 +1180,7 @@ class AddSalesController extends GetxController {
     } else {
       return showScaffoldToast(
         context: Get.context!,
-        message: _result["message"]?.toString() ?? 'Unknown error',
+        message: _result["message"]?["message"].toString() ?? 'Unknown error',
       );
     }
   }
