@@ -13,6 +13,7 @@ import 'warehouse_model.dart' as wm;
 import 'warehouse_product_model.dart' as wpm;
 import 'warehouse_purchase_model.dart' as wprm;
 import 'warehouse_sales_model.dart' as wsm;
+import 'stock_transfer_list_model.dart' as stlm;
 
 class WarehouseRepository {
   //----------------Singleton Instance----------------//
@@ -248,6 +249,48 @@ class WarehouseRepository {
   //----------Get Warehouse Details---------//
 
   //----------Stock Transfer---------//
+  Future<stlm.StockTransferListModel?> getItemTransferList({
+    String? fromDate,
+    String? toDate,
+    // String? filter,
+    String? searchQuery,
+    String? nextPage,
+    int? perPage = 20,
+    bool isReport = false,
+  }) async {
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.stockTransfer,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        cancelToken: _cancelToken,
+        queryParameters: {
+          "from_date": fromDate,
+          "to_date": toDate,
+          // "filter": filter,
+          "search": searchQuery,
+          "page": nextPage,
+          "per_page": perPage,
+          if (isReport) "filter_report": "Report",
+        },
+      ).timeout(const Duration(seconds: 20), onTimeout: () {
+        final _reason =
+            CustomTimeoutException(requestOptions: dio.RequestOptions());
+        _cancelToken.cancel(_reason);
+        throw _reason;
+      });
+
+      if (_response.statusCode == 200) {
+        final _data = stlm.StockTransferListModel.fromJson(_response.data);
+        return _data;
+      }
+
+      return null;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
+    }
+  }
+
   Future<Map<String, dynamic>?> addStockTransfer({
     required String transferDate,
     int? fromWarehouse,
@@ -268,20 +311,24 @@ class WarehouseRepository {
       List<MapEntry<String, String>> _itemEntries = [];
       for (int i = 0; i < items.length; i++) {
         final _item = items[i];
+        final _hasSerial = (_item.selectedSerialNo?.isNotEmpty ?? false) ||
+            (_item.selectedfreeSerialNo?.isNotEmpty ?? false);
 
         _itemEntries.addAll(
           [
             MapEntry("item[$i][stock_id]", _item.variationId.toString()),
             MapEntry("item[$i][quantity]", _item.quantity.toString()),
             MapEntry("item[$i][free_quantity]", _item.freeQuantity.toString()),
-            if (_item.selectedSerialNo != null &&
-                _item.selectedSerialNo!.isNotEmpty)
+            if (!_hasSerial)
+              MapEntry("item[0][serial_no][0]", '')
+            else
               ..._item.selectedSerialNo!.asMap().entries.map(
                     (sl) =>
                         MapEntry("item[$i][serial_no][${sl.key}]", sl.value),
                   ),
-            if (_item.selectedfreeSerialNo != null &&
-                _item.selectedfreeSerialNo!.isNotEmpty)
+            if (!_hasSerial)
+              MapEntry("item[0][free_serial_no][0]", '')
+            else
               ..._item.selectedfreeSerialNo!.asMap().entries.map(
                     (sl) => MapEntry(
                       "item[$i][free_serial_no][${sl.key}]",
@@ -302,23 +349,23 @@ class WarehouseRepository {
 
     log(jsonEncode(_d));
 
-    // try {
-    //   dio.Response _response = await _dioClient.post(
-    //     _apiConf.stockTransfer,
-    //     options: dio.Options(headers: _getHeaders(token: _getJWT())),
-    //     data: _formData,
-    //   );
+    try {
+      dio.Response _response = await _dioClient.post(
+        _apiConf.stockTransfer,
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+        data: _formData,
+      );
 
-    //   return {
-    //     'statusCode': _response.statusCode,
-    //     'message': _response.data,
-    //   };
-    // } on dio.DioException catch (e) {
-    //   return {
-    //     'statusCode': e.response?.statusCode,
-    //     'message': e.response?.data,
-    //   };
-    // }
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
   }
   //----------Stock Transfer---------//
 }

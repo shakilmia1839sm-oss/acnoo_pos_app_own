@@ -27,7 +27,7 @@ class StockTransferView extends StatelessWidget {
       builder: (controller) => GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
-          appBar: AppBar(title: const Text('Items Transfer')),
+          appBar: AppBar(title: const Text('Stock Transfer')),
 
           //Action Buttons
           bottomNavigationBar: Container(
