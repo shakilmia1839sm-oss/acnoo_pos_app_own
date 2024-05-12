@@ -344,8 +344,10 @@ class StockTab extends StatelessWidget {
                       onTap: () async => await showDatePicker(
                         context: context,
                         initialDate: DateTime.now(),
-                        firstDate: DateTime.now().subtract(Duration(days: 365)),
-                        lastDate: DateTime(2030),
+                        firstDate: DateTime.now().subtract(
+                          const Duration(days: 365),
+                        ),
+                        lastDate: DateTime(2035, 12, 31),
                       ).then(
                         (value) => value != null
                             ? controller.manufacturingDateController.text =
@@ -381,8 +383,10 @@ class StockTab extends StatelessWidget {
                       onTap: () async => await showDatePicker(
                         context: context,
                         initialDate: DateTime.now(),
-                        firstDate: DateTime.now().subtract(Duration(days: 365)),
-                        lastDate: DateTime(2030),
+                        firstDate: DateTime.now().subtract(
+                          const Duration(days: 365),
+                        ),
+                        lastDate: DateTime(2035, 12, 31),
                       ).then(
                         (value) => value != null
                             ? controller.expireDateController.text =
