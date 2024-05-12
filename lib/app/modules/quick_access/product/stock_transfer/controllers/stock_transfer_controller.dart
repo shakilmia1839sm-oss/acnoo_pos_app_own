@@ -7,12 +7,15 @@ import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../data/products/products/products_repo.dart';
+import '../../warehouse_list/controllers/warehouse_list_controller.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class StockTransferController extends GetxController {
   //---------------------Repository---------------------//
   final warehouseRepo = WarehouseRepository.getInstance();
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  final productRepo = ProductRepoSingleton.instance;
   //---------------------Repository---------------------//
 
   //---------------------Form Field Props---------------------//
@@ -44,6 +47,10 @@ class StockTransferController extends GetxController {
       0,
       (p, eV) => p + eV.quantity,
     );
+    num _totalFreeQty = selectedProducts.fold<num>(
+      0,
+      (p, eV) => p + eV.freeQuantity,
+    );
 
     final _result = await Get.showOverlay(
       asyncFunction: () async => await warehouseRepo.addStockTransfer(
@@ -54,6 +61,7 @@ class StockTransferController extends GetxController {
         toWarehouse: selectedToWarehouse.value,
         totalAmount: _totalAmount,
         totalQty: _totalQty.toInt(),
+        totalFreeQty: _totalFreeQty.toInt(),
         items: selectedProducts,
       ),
       loadingWidget: AcnooLoadingWidget(),
@@ -63,7 +71,7 @@ class StockTransferController extends GetxController {
       final statusCode = _result['statusCode'] as int?;
 
       if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
-        await warehouseRepo.getWarehouseList(reload: true);
+        await _updateDependency();
         Get.back(closeOverlays: true, result: true);
         return;
       }
@@ -78,6 +86,25 @@ class StockTransferController extends GetxController {
     );
   }
   //---------------------Stock Transfer Field---------------------//
+
+  Future<void> _updateDependency() async {
+    if (Get.isRegistered<WarehouseListController>()) {
+      await Future.sync(
+        () => Get.find<WarehouseListController>().stockTransferPaging.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<WarehouseListController>(WarehouseListController())
+            .stockTransferPaging
+            .refresh(),
+      );
+    }
+
+    await Future.wait([
+      productRepo.updateProductList(),
+      warehouseRepo.getWarehouseList(reload: true),
+    ]);
+  }
 
   @override
   void onInit() {

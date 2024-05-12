@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
-class WarehouseListController extends GetxController {
+class WarehouseListController extends GetxController
+    with GetTickerProviderStateMixin {
   final warehouseRepo = WarehouseRepository.getInstance();
 
   RxBool isLoading = false.obs;
@@ -46,12 +50,51 @@ class WarehouseListController extends GetxController {
     }
   }
 
+  late TabController tabController;
+
   RxBool foundWarehouse = RxBool(false);
-  final TextEditingController searchController = TextEditingController();
+  final TextEditingController warehouseSearchController =
+      TextEditingController();
+
+  //----------------------------Stock Transfer----------------------------//
+  final PagingController<int, stlm.StockTransfer> stockTransferPaging =
+      PagingController(firstPageKey: 1);
+  late final stockTransferSearchController = TextEditingController();
+
+  Future<void> fetchStockTransferData(int pageKey) async {
+    stlm.StockTransferListModel? _data;
+    try {
+      _data = await warehouseRepo.getStockTransferList(
+        nextPage: pageKey.toString(),
+        searchQuery: stockTransferSearchController.text,
+      );
+
+      if (_data != null) {
+        final _newItems = _data.data?.pagination?.stockTransfers ?? [];
+        final _isLastPage = _data.data?.pagination?.lastPage ==
+            _data.data?.pagination?.currentPage;
+
+        if (_isLastPage) {
+          stockTransferPaging.appendLastPage(_newItems);
+        } else {
+          final nextPageKey = pageKey + 1;
+          stockTransferPaging.appendPage(_newItems, nextPageKey);
+        }
+      }
+    } catch (error) {
+      stockTransferPaging.error = error;
+    }
+  }
+  //----------------------------Stock Transfer----------------------------//
 
   @override
   void onInit() async {
+    tabController = TabController(length: 2, vsync: this)..addListener(update);
+
     await getWarehouse().then((_) => isLoading(false)).then((_) => update());
+    stockTransferPaging.addPageRequestListener(
+      (pageKey) => fetchStockTransferData(pageKey),
+    );
     super.onInit();
   }
 

@@ -253,7 +253,7 @@ class WarehouseRepository {
   //----------Get Warehouse Details---------//
 
   //----------Stock Transfer---------//
-  Future<stlm.StockTransferListModel?> getItemTransferList({
+  Future<stlm.StockTransferListModel?> getStockTransferList({
     String? fromDate,
     String? toDate,
     // String? filter,
@@ -300,6 +300,7 @@ class WarehouseRepository {
     int? fromWarehouse,
     int? toWarehouse,
     int totalQty = 0,
+    int totalFreeQty = 0,
     num totalAmount = 0,
     required List<TransactionableProduct> items,
   }) async {
@@ -308,6 +309,7 @@ class WarehouseRepository {
       "from_warehouse_id": fromWarehouse,
       "to_warehouse_id": toWarehouse,
       "quantity": totalQty,
+      "free_quantity": totalFreeQty,
       "amount": totalAmount,
     });
 

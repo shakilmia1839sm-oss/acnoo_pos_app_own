@@ -118,6 +118,7 @@ class StockTransfer {
   int? fromWarehouseId;
   int? toWarehouseId;
   int? quantity;
+  int? freeQuantity;
   num? amount;
   int? status;
   DateTime? transferDate;
@@ -137,6 +138,7 @@ class StockTransfer {
     this.fromWarehouseId,
     this.toWarehouseId,
     this.quantity,
+    this.freeQuantity,
     this.amount,
     this.status,
     this.transferDate,
@@ -157,6 +159,7 @@ class StockTransfer {
         fromWarehouseId: json["from_warehouse_id"],
         toWarehouseId: json["to_warehouse_id"],
         quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
         amount: json["amount"],
         status: json["status"],
         transferDate: json["transfer_date"] == null
@@ -190,6 +193,7 @@ class StockTransfer {
         "from_warehouse_id": fromWarehouseId,
         "to_warehouse_id": toWarehouseId,
         "quantity": quantity,
+        "free_quantity": freeQuantity,
         "amount": amount,
         "status": status,
         "transfer_date": transferDate?.toIso8601String(),
@@ -229,6 +233,7 @@ class StockTransferDetail {
   String? fromStockCode;
   String? toStockCode;
   int? quantity;
+  int? freeQuantity;
   num? purchasePrice;
   int? typeId;
   int? colorId;
@@ -260,6 +265,7 @@ class StockTransferDetail {
     this.fromStockCode,
     this.toStockCode,
     this.quantity,
+    this.freeQuantity,
     this.purchasePrice,
     this.typeId,
     this.colorId,
@@ -293,6 +299,7 @@ class StockTransferDetail {
         fromStockCode: json["from_stock_code"],
         toStockCode: json["to_stock_code"],
         quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
         purchasePrice: json["purchase_price"],
         typeId: json["type_id"],
         colorId: json["color_id"],
@@ -339,6 +346,7 @@ class StockTransferDetail {
         "from_stock_code": fromStockCode,
         "to_stock_code": toStockCode,
         "quantity": quantity,
+        "free_quantity": freeQuantity,
         "purchase_price": purchasePrice,
         "type_id": typeId,
         "color_id": colorId,

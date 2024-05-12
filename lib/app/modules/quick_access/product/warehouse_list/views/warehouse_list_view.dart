@@ -2,15 +2,20 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/generate_excel_report.dart';
+import '../../../parties/party_details/widgets/transaction_info.dart';
+import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../controllers/warehouse_list_controller.dart';
 
 class WarehouseListView extends StatelessWidget {
@@ -22,7 +27,7 @@ class WarehouseListView extends StatelessWidget {
       init: WarehouseListController(),
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _size = constraints.biggest;
+          // final _size = constraints.biggest;
 
           return GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -110,112 +115,160 @@ class WarehouseListView extends StatelessWidget {
                 ],
               ),
               body: AcnooScaffoldContainer(
-                topBar: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Tabbar
+                topBar: Container(
+                  width: double.maxFinite,
+                  decoration: BoxDecoration(color: AcnooAppColors.kbg),
+                  child: TabBar(
+                    controller: controller.tabController,
+                    tabs: [
+                      ...['Warehouse List', 'Stock Transfer'].map(
+                        (label) => Tab(text: label),
+                      )
+                    ],
+                    labelColor: AcnooAppColors.kPrimary,
+                    unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                    labelPadding: EdgeInsets.zero,
+                  ),
+                ),
+                child: TabBarView(
+                  controller: controller.tabController,
                   children: [
-                    // Warehouse SearchField
-                    Expanded(
-                      child: TextFormField(
-                        controller: controller.searchController,
-                        decoration: InputDecoration(
-                          prefixIcon: Icon(FeatherIcons.search),
-                          hintText: 'Search here...',
-                        ),
-                        onChanged: (value) => controller.update(),
-                      ).marginOnly(right: 16.fWidth(_size)),
-                    ),
-
-                    // Add Warehouse Button
-                    InkWell(
-                      onTap: () async => await Get.toNamed(
-                        '/add-warehouse',
-                        arguments: {'isEditMode': false},
-                      )!
-                          .then((value) => controller.update()),
-                      child: Container(
-                        height: 48.fWidth(_size),
-                        width: 48.fWidth(_size),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                            color: AcnooAppColors.kPrimary,
-                          ),
-                        ),
-                        child: Icon(
-                          Icons.add,
-                          color: AcnooAppColors.kPrimary,
-                        ),
-                      ),
-                    )
+                    __WarehouseList(controller: controller),
+                    __StockTransferList(controller: controller),
                   ],
-                ).marginAll(20.fWidth(_size)),
-                child: controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
-                    : controller.warehouseRepo.warehouseList.isEmpty
-                        ? AcnooEmptyScreen(yourMsg: 'No Warehouse Added')
-                        : ListView.builder(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 20.fWidth(_size),
-                            ),
-                            itemCount:
-                                controller.warehouseRepo.warehouseList.length,
-                            itemBuilder: (context, index) {
-                              controller.foundWarehouse(
-                                controller
-                                    .warehouseRepo.warehouseList[index].name
-                                    ?.toLowerCase()
-                                    .contains(
-                                      controller.searchController.text
-                                          .toLowerCase(),
-                                    ),
-                              );
-                              final _warehouse =
-                                  controller.warehouseRepo.warehouseList[index];
-                              return Visibility(
-                                visible: controller.foundWarehouse.value,
-                                child: __buildWarehouseTile(
-                                  context,
-                                  _warehouse,
-                                  actions: {
-                                    "transfer": "Items Transfer",
-                                    "reports": "Reports",
-                                    "details": "View Details",
-                                    "edit": "Edit",
-                                    "delete": "Delete",
-                                  },
-                                  onSelected: (value) => switch (value) {
-                                    "transfer" => Get.toNamed(
-                                        '/stock-transfer',
-                                        arguments: {
-                                          "isEditMode": false,
-                                        },
-                                      ),
-                                    "details" => __showDetails(
-                                        context,
-                                        _warehouse,
-                                        controller,
-                                      ),
-                                    "edit" => __handleEdit(
-                                        controller,
-                                        _warehouse,
-                                      ),
-                                    "delete" => __showDeletePopup(
-                                        context,
-                                        controller,
-                                        _warehouse.id!,
-                                      ),
-                                    _ => null,
-                                  },
-                                ),
-                              );
-                            },
-                          ),
+                ),
               ),
+              floatingActionButton: controller.tabController.index == 0
+                  ? null
+                  : FloatingActionButton.extended(
+                      label: Text('+ Add items Transfer'),
+                      onPressed: () async =>
+                          await Get.toNamed('/stock-transfer')?.then(
+                        (_) => controller.update(),
+                      ),
+                    ),
             ),
           );
         },
       ),
+    );
+  }
+}
+
+class __WarehouseList extends StatelessWidget {
+  const __WarehouseList({
+    super.key,
+    required this.controller,
+  });
+  final WarehouseListController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Warehouse SearchField
+            Expanded(
+              child: TextFormField(
+                controller: controller.warehouseSearchController,
+                decoration: InputDecoration(
+                  prefixIcon: Icon(FeatherIcons.search),
+                  hintText: 'Search here...',
+                ),
+                onChanged: (value) => controller.update(),
+              ).marginOnly(right: 16.w),
+            ),
+
+            // Add Warehouse Button
+            InkWell(
+              onTap: () async => await Get.toNamed(
+                '/add-warehouse',
+                arguments: {'isEditMode': false},
+              )!
+                  .then((value) => controller.update()),
+              child: Container(
+                height: 48.w,
+                width: 48.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(5),
+                  border: Border.all(
+                    color: AcnooAppColors.kPrimary,
+                  ),
+                ),
+                child: Icon(
+                  Icons.add,
+                  color: AcnooAppColors.kPrimary,
+                ),
+              ),
+            )
+          ],
+        ).marginAll(20.w),
+
+        // Warehouse List
+        controller.isLoading.value
+            ? Center(child: CircularProgressIndicator())
+            : controller.warehouseRepo.warehouseList.isEmpty
+                ? AcnooEmptyScreen(yourMsg: 'No Warehouse Added')
+                : Expanded(
+                    child: ListView.builder(
+                      padding: REdgeInsets.symmetric(horizontal: 20),
+                      itemCount: controller.warehouseRepo.warehouseList.length,
+                      itemBuilder: (context, index) {
+                        controller.foundWarehouse(
+                          controller.warehouseRepo.warehouseList[index].name
+                              ?.toLowerCase()
+                              .contains(
+                                controller.warehouseSearchController.text
+                                    .toLowerCase(),
+                              ),
+                        );
+                        final _warehouse =
+                            controller.warehouseRepo.warehouseList[index];
+                        return Visibility(
+                          visible: controller.foundWarehouse.value,
+                          child: __buildWarehouseTile(
+                            context,
+                            _warehouse,
+                            actions: {
+                              "transfer": "Items Transfer",
+                              "reports": "Reports",
+                              "details": "View Details",
+                              "edit": "Edit",
+                              "delete": "Delete",
+                            },
+                            onSelected: (value) async => switch (value) {
+                              "transfer" => await Get.toNamed(
+                                  '/stock-transfer',
+                                  arguments: {
+                                    "isEditMode": false,
+                                  },
+                                )?.then((_) => controller.update()),
+                              "details" => __showDetails(
+                                  context,
+                                  _warehouse,
+                                  controller,
+                                ),
+                              "edit" => __handleEdit(
+                                  controller,
+                                  _warehouse,
+                                ),
+                              "delete" => __showDeletePopup(
+                                  context,
+                                  controller,
+                                  _warehouse.id!,
+                                ),
+                              _ => null,
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  )
+      ],
     );
   }
 
@@ -456,6 +509,221 @@ class WarehouseListView extends StatelessWidget {
               )
             ],
           ).marginSymmetric(horizontal: 20, vertical: 16)
+        ],
+      ),
+    );
+  }
+}
+
+class __StockTransferList extends StatelessWidget {
+  const __StockTransferList({
+    super.key,
+    required this.controller,
+  });
+  final WarehouseListController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        // SearchField
+        AcnooSearchInputField(
+          decoration: const InputDecoration(),
+          controller: controller.stockTransferSearchController,
+          showFilterSuffix: false,
+          onChanged: (value) => controller.stockTransferPaging.refresh(),
+        ).marginAll(20.w),
+
+        // Stock Transfer List
+        Flexible(
+          child: RefreshIndicator.adaptive(
+            onRefresh: () async => await Future.sync(
+              () => controller.stockTransferPaging.refresh(),
+            ),
+            child: PagedListView(
+              pagingController: controller.stockTransferPaging,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              builderDelegate: PagedChildBuilderDelegate<stlm.StockTransfer>(
+                itemBuilder: (context, item, index) {
+                  return __buildInvoiceTile(context, item);
+                },
+              ),
+            ),
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget __buildInvoiceTile(
+    BuildContext context,
+    stlm.StockTransfer item,
+  ) {
+    return Container(
+      padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
+      decoration: BoxDecoration(
+        border: const Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              // Invoice Number
+              Expanded(
+                flex: 6,
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Invoice  ID: ',
+                    children: [
+                      if (item.invoice != null && item.prefix != null)
+                        TextSpan(
+                          text: "#${item.prefix}${item.invoice}",
+                          style: TextStyle(
+                            color: AcnooAppColors.kPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        )
+                    ],
+                  ),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                      ),
+                ),
+              ),
+
+              // Action Buttons
+              Flexible(
+                flex: 2,
+                child: DefaultTransactionAction(
+                  dotActions: ["Edit", "Delete"]
+                      .map((e) => PopupMenuItem<String>(
+                          child: Text(e), value: e.toLowerCase()))
+                      .toList(),
+                ),
+              )
+            ],
+          ),
+          const RSizedBox(height: 14),
+
+          // Transfered Warehouses
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text.rich(
+                TextSpan(
+                  text: 'From\n',
+                  children: [
+                    TextSpan(
+                      text: item.formWarehouse?.name ?? 'In-House',
+                      style: const TextStyle(
+                        color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    )
+                  ],
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ),
+              ),
+              Text.rich(
+                TextSpan(
+                  text: 'To\n',
+                  children: [
+                    TextSpan(
+                      text: item.toWarehouse?.name ?? 'In-House',
+                      style: const TextStyle(
+                        color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ),
+                textAlign: TextAlign.end,
+              ),
+            ],
+          ),
+          const RSizedBox(height: 14),
+
+          // Calculation Amounts
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Total Quantity
+              Text.rich(
+                TextSpan(
+                  text: 'Total Qty\n',
+                  children: [
+                    TextSpan(
+                      text: (item.quantity ?? 0).addCommaSeparator,
+                      style: const TextStyle(
+                        color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    )
+                  ],
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ),
+              ),
+
+              // Total Free Qty
+              Text.rich(
+                TextSpan(
+                  text: 'Free Qty\n',
+                  children: [
+                    TextSpan(
+                      text: (item.freeQuantity ?? 0).addCommaSeparator,
+                      style: const TextStyle(
+                        color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ),
+                textAlign: TextAlign.center,
+              ),
+
+              // Total Stock Value
+              Text.rich(
+                TextSpan(
+                  text: 'Stock Value\n',
+                  children: [
+                    TextSpan(
+                      text:
+                          "${AcnooUtils.businessCurrency}${(item.amount ?? 0).addCommaSeparator}",
+                      style: const TextStyle(
+                        color: AcnooAppColors.k02,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ),
+                textAlign: TextAlign.end,
+              ),
+            ],
+          )
         ],
       ),
     );
