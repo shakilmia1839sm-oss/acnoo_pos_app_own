@@ -182,13 +182,14 @@ class __AddVariationPageState extends State<__AddVariationPage> {
 
   @override
   void dispose() {
-    if (!mounted) return;
-    _qtyController.dispose();
-    _purchasePriceController.dispose();
-    _salesPriceController.dispose();
-    _dealerPriceController.dispose();
-    _wholeSalePriceController.dispose();
-    _discountController.dispose();
+    if (mounted) {
+      _qtyController.dispose();
+      _purchasePriceController.dispose();
+      _salesPriceController.dispose();
+      _dealerPriceController.dispose();
+      _wholeSalePriceController.dispose();
+      _discountController.dispose();
+    }
     super.dispose();
   }
 
@@ -1274,6 +1275,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
   }) async {
     var _slResult = await showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (popupContext) => PurchaseProductSerialNoPopup(
         productName: '',
         checkList: isFree ? mainQtySerial : freeQtySerial,
