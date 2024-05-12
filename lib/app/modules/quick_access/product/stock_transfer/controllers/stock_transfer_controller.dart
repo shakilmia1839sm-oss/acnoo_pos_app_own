@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
@@ -23,13 +25,41 @@ class StockTransferController extends GetxController {
   final itemState = GlobalKey<FormFieldState<List<TransactionableProduct>>>();
   late final invoiceController = TextEditingController();
   late final dateController = TextEditingController();
-  late final fromWarehouseNameController = TextEditingController();
-  late final toWarehouseNameController = TextEditingController();
   //---------------------Form Field Props---------------------//
 
   //---------------------Edit Mode---------------------//
   bool isEditMode = false;
-  Future<void> _checkIfEditMode() async {}
+  int? _stockTransferId;
+  Future<void> _checkIfEditMode(bool mode) async {
+    if (!mode) return;
+    final _data = Get.arguments?['editValue'];
+    if (_data == null || _data is! stlm.StockTransfer) return;
+
+    //------------Set Invoice Fields------------//
+    if (_data.prefix != null && _data.invoice != null) {
+      invoiceController.text = "${_data.prefix}-${_data.invoice}";
+      _stockTransferId = _data.id;
+    }
+    selectedFromWarehouse(_data.fromWarehouseId);
+    selectedToWarehouse(_data.toWarehouseId);
+    //------------Set Invoice Fields------------//
+
+    //------------Retrieve Transfered Items------------//
+    final _transferedItems = _data.stockTransferDetails?.map((item) {
+      return TransactionableProduct(
+        productId: item.productId.toString(),
+        productName: item.product?.name ?? 'N/A',
+        quantity: item.quantity ?? 0,
+        freeQuantity: item.freeQuantity ?? 0,
+        purchasePrice: item.purchasePrice ?? 0,
+        salePrice: item.salePrice ?? 0,
+        wholesalePrice: item.wholesalePrice ?? 0,
+        dealerPrice: item.dealerPrice ?? 0,
+        serialNo: item.serialNo,
+      );
+    }).toList();
+    //------------Retrieve Transfered Items------------//
+  }
   //---------------------Edit Mode---------------------//
 
   //---------------------Stock Transfer Field---------------------//
@@ -107,8 +137,10 @@ class StockTransferController extends GetxController {
   }
 
   @override
-  void onInit() {
+  void onInit() async {
     isEditMode = Get.arguments?['isEditMode'] ?? false;
+    await _checkIfEditMode(isEditMode).then((_) => update());
+
     if (!isEditMode) {
       dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
       userInfoRepo.getNextInvoice().then((value) {

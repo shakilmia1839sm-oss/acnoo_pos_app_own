@@ -605,6 +605,13 @@ class __StockTransferList extends StatelessWidget {
                       .map((e) => PopupMenuItem<String>(
                           child: Text(e), value: e.toLowerCase()))
                       .toList(),
+                  onSelected: (value) async => switch (value) {
+                    "edit" => await Get.toNamed('/stock-transfer', arguments: {
+                        "isEditMode": true,
+                        "editValue": item,
+                      })?.then((_) => controller.update()),
+                    _ => null,
+                  },
                 ),
               )
             ],
