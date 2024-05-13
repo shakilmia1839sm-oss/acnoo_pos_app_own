@@ -58,7 +58,7 @@ class HomeScreenView extends StatelessWidget {
                 ),
               ),
               Text(
-                'Free plan',
+                controller.userInfoRepo.userInfo?.business?.plan?.name ?? 'N/A',
                 style: AcnooTextStyle.kSubtitleText,
               )
             ],
