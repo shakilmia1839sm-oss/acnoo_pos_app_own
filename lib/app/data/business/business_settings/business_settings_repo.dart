@@ -234,6 +234,7 @@ class BusinessSettingsRepository extends GetxService {
   InvoicePrintSettingsModel invoicePrintSettingsModel({
     bool showInvoiceCurrentDue = true,
     bool showInvoiceDiscount = true,
+    bool? showItemDiscount,
     bool showInvoicePreviousDue = true,
     bool showInvoiceServiceCharge = true,
     bool showInvoiceVat = true,
@@ -284,7 +285,9 @@ class BusinessSettingsRepository extends GetxService {
       ),
       invoiceItem: PrintInvoiceItem(
         showItemDiscount:
-            cloudSettings?.invoicePrintSettings?.invoiceItem?.discount ?? false,
+            (cloudSettings?.invoicePrintSettings?.invoiceItem?.discount ??
+                    false) &&
+                (showItemDiscount ?? false),
         showItemWarranty:
             cloudSettings?.invoicePrintSettings?.invoiceItem?.warranty ?? false,
         showInvoiceCurrentDue: showInvoiceCurrentDue,

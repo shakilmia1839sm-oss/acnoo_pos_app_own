@@ -110,6 +110,19 @@ class InvoicePrintSettingController extends GetxController {
       return null;
     }
 
+    bool? _hasItemDiscount = false;
+    if (saleInvoice != null) {
+      _hasItemDiscount = saleInvoice?.saleDetails?.any(
+        (_) => (_.discount ?? 0) > 0,
+      );
+    } else if (purchaseInvoice != null) {
+      _hasItemDiscount = purchaseInvoice?.purchaseDetails?.any(
+        (_) => (_.discount ?? 0) > 0,
+      );
+    }
+
+    print(_hasItemDiscount);
+
     final _path = await Get.showOverlay(
       asyncFunction: () async {
         return invoiceType == AcnooInvoiceType.DUE
@@ -140,7 +153,9 @@ class InvoicePrintSettingController extends GetxController {
                     ),
                   _ => null,
                 },
-                settingsModel: businessSettings.invoicePrintSettingsModel(),
+                settingsModel: businessSettings.invoicePrintSettingsModel(
+                  showItemDiscount: _hasItemDiscount,
+                ),
               );
       },
       loadingWidget: AcnooLoadingWidget(),
