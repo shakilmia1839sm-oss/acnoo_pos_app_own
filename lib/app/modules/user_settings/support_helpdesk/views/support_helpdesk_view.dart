@@ -33,8 +33,8 @@ class SupportHelpdeskView extends StatelessWidget {
                   visible: !controller.isLoading.value,
                   child: TabBar(
                     tabs: [
-                      "FAQs",
                       "Tutorials",
+                      "FAQs",
                     ].map((_tab) => Tab(child: Text(_tab))).toList(),
                     labelColor: AcnooAppColors.kPrimary,
                     indicator: BoxDecoration(
@@ -53,10 +53,8 @@ class SupportHelpdeskView extends StatelessWidget {
                     ? Center(child: CircularProgressIndicator())
                     : TabBarView(
                         children: [
+                          __TutorialsTab(tutorialList: controller.tutorialList),
                           __FAQListTab(faqList: controller.faqList),
-                          __TutorialsTab(
-                            tutorialList: controller.tutorialList,
-                          ),
                         ],
                       ),
               ),
