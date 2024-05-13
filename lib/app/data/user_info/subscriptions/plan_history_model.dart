@@ -98,7 +98,8 @@ class Plan {
         startedAt: json["started_at"] == null
             ? null
             : DateTime.parse(json["started_at"]),
-        endedAt: json["ended_at"],
+        endedAt:
+            json["ended_at"] == null ? null : DateTime.parse(json["ended_at"]),
         status: json["status"],
         createdAt: json["created_at"] == null
             ? null
