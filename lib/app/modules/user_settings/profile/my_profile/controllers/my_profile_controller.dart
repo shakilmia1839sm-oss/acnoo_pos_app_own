@@ -1,3 +1,5 @@
+import 'package:electronics_pos/app/widgets/constants.dart';
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
@@ -25,7 +27,7 @@ class MyProfileController extends GetxController {
     'Owner name': null,
     'Phone Number': null,
     'Email': null,
-    'Language': null,
+    // 'Language': null,
     'Opening Bal..': null,
     'NID Verified': null,
     'Plan Name': null,
@@ -37,9 +39,10 @@ class MyProfileController extends GetxController {
     userInfoMap['Owner name'] = userInfo.name;
     userInfoMap['Phone Number'] = userInfo.phone;
     userInfoMap['Email'] = userInfo.email;
-    userInfoMap['Language'] = userInfo.language?.name;
-    userInfoMap['Opening Bal..'] = userInfo.business?.balance;
-    userInfoMap['NID Verified'] = 'Yes';
+    // userInfoMap['Language'] = userInfo.language?.name;
+    userInfoMap['Opening Bal..'] =
+        "${AcnooUtils.businessCurrency}${(userInfo.business?.balance ?? 0).addCommaSeparator}";
+    userInfoMap['NID Verified'] = 'N/A';
     userInfoMap['Plan Name'] = userInfo.business?.plan?.name;
     userInfoMap['Registered'] = userInfo.business?.createdAt;
     userInfoMap['Date of Birth'] = userInfo.dob;

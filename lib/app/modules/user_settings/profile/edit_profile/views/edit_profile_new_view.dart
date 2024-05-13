@@ -192,6 +192,7 @@ class EditProfileNewView extends StatelessWidget {
                             const Gap(16),
 
                             // Language
+                            /*
                             DropdownButtonFormField2<String?>(
                               style: AcnooDropdownStyle.textStyle,
                               iconStyleData: AcnooDropdownStyle.iconStyle,
@@ -217,6 +218,7 @@ class EditProfileNewView extends StatelessWidget {
                                   .selectedLanguage = value.toString(),
                             ),
                             const Gap(16),
+                            */
 
                             // Country
                             DropdownButtonFormField2(
