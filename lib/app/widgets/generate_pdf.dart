@@ -3949,8 +3949,10 @@ class __StockReportItems extends pw.StatelessWidget {
                   ),
                   child: pw.Text(
                     header,
-                    textAlign:
-                        header == "S.L" ? pw.TextAlign.end : pw.TextAlign.start,
+                    textAlign: switch (header) {
+                      "Stock Value" => pw.TextAlign.end,
+                      _ => pw.TextAlign.start,
+                    },
                     style: pw.Theme.of(context).defaultTextStyle.copyWith(
                           fontSize: 12.pdfWidth(_size),
                           fontWeight: pw.FontWeight.bold,
@@ -3976,15 +3978,19 @@ class __StockReportItems extends pw.StatelessWidget {
                       style: _cellStyle),
                   pw.Text(
                     "${AcnooUtils.businessCurrency}${(_stockItem["purchase_price"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
                     style: _cellStyle,
                   ),
                   pw.Text(
                     "${AcnooUtils.businessCurrency}${(_stockItem["sale_price"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
                     style: _cellStyle,
                   ),
                   pw.Text(
-                      "${(_stockItem["stock_quantity"] as num?)?.addCommaSeparator ?? 0}",
-                      style: _cellStyle),
+                    "${(_stockItem["stock_quantity"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle,
+                  ),
                   pw.Text(
                     "${AcnooUtils.businessCurrency}${(((_stockItem["stock_quantity"] as num?) ?? 0) * ((_stockItem["purchase_price"] as num?) ?? 0)).addCommaSeparator}",
                     textAlign: pw.TextAlign.end,
