@@ -1,6 +1,8 @@
+import 'package:electronics_pos/app/data/business/business_settings/business_settings_repo.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
@@ -13,6 +15,8 @@ import '../../../../../data/products/weight/weights_mode.dart' as pdw;
 import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
 import '../../../../../data/products/colors/colors_model.dart' as pdc;
 
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
@@ -25,6 +29,7 @@ class StockTransferController extends GetxController {
   final warehouseRepo = WarehouseRepository.getInstance();
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final productRepo = ProductRepoSingleton.instance;
+  final _businessSettings = Get.find<BusinessSettingsRepository>();
   //---------------------Repository---------------------//
 
   //---------------------Form Field Props---------------------//
@@ -172,6 +177,17 @@ class StockTransferController extends GetxController {
 
       if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
         await _updateDependency();
+        if (_result['message'] != null) {
+          final _invoiceRes = _result['message']?['data'];
+          final _invoiceModel = stlm.StockTransfer.fromJson(_invoiceRes);
+          final _invoicePath = await handleGeneratingInvoice(_invoiceModel);
+          if (_invoicePath != null) {
+            Get.offNamed('/invoice-print-setting', arguments: {
+              'pdfPath': _invoicePath,
+            });
+            return;
+          }
+        }
         Get.back(closeOverlays: true, result: true);
         return;
       }
@@ -221,6 +237,18 @@ class StockTransferController extends GetxController {
 
       if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
         await _updateDependency();
+        if (_result['message'] != null) {
+          final _invoiceRes = _result['message']?['data'];
+          final _invoiceModel = stlm.StockTransfer.fromJson(_invoiceRes);
+          final _invoicePath = await handleGeneratingInvoice(_invoiceModel);
+          if (_invoicePath != null) {
+            Get.offNamed('/invoice-print-setting', arguments: {
+              'pdfPath': _invoicePath,
+            });
+            return;
+          }
+        }
+
         Get.back(closeOverlays: true, result: true);
         return;
       }
@@ -272,5 +300,21 @@ class StockTransferController extends GetxController {
     }
 
     super.onInit();
+  }
+
+  Future<String?> handleGeneratingInvoice(stlm.StockTransfer transfer) async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async =>
+          await InvoicePDFGenerator.generateStockTransferInvoice(
+        invoiceModel: imh.convertTransferInvoiceModel(
+          userInfoRepo.userInfo!,
+          transferData: transfer,
+        ),
+        settingsModel: _businessSettings.invoicePrintSettingsModel(),
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
   }
 }
