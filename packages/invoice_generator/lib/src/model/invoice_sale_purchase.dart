@@ -114,3 +114,31 @@ class DueCollectionReceiptPDFModel {
     this.note,
   });
 }
+
+class StockTransferHeaderPDFModel {
+  final CompanyInfoPDFModel? companyInfoPDFModel;
+  final String transferInvoice;
+  final String fromWarehouseName;
+  final String fromWarehousePhone;
+  final String fromWarehouseAddress;
+  final String toWarehouseName;
+  final String toWarehousePhone;
+  final String toWarehouseAddress;
+  final List<InvoiceItemPDFModel>? items;
+  final num totalQty;
+  final num totalStockValue;
+
+  StockTransferHeaderPDFModel({
+    this.companyInfoPDFModel,
+    required this.transferInvoice,
+    required this.fromWarehouseName,
+    required this.fromWarehousePhone,
+    required this.fromWarehouseAddress,
+    required this.toWarehouseName,
+    required this.toWarehousePhone,
+    required this.toWarehouseAddress,
+    this.items,
+    required this.totalQty,
+    required this.totalStockValue,
+  });
+}

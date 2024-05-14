@@ -124,9 +124,9 @@ class StockTransfer {
   DateTime? transferDate;
   DateTime? createdAt;
   DateTime? updatedAt;
-  User? user;
-  FormWarehouse? formWarehouse;
-  FormWarehouse? toWarehouse;
+  FromWarehouse? user;
+  FromWarehouse? fromWarehouse;
+  FromWarehouse? toWarehouse;
   List<StockTransferDetail>? stockTransferDetails;
 
   StockTransfer({
@@ -145,7 +145,7 @@ class StockTransfer {
     this.createdAt,
     this.updatedAt,
     this.user,
-    this.formWarehouse,
+    this.fromWarehouse,
     this.toWarehouse,
     this.stockTransferDetails,
   });
@@ -171,13 +171,14 @@ class StockTransfer {
         updatedAt: json["updated_at"] == null
             ? null
             : DateTime.parse(json["updated_at"]),
-        user: json["user"] == null ? null : User.fromJson(json["user"]),
-        formWarehouse: json["form_warehouse"] == null
+        user:
+            json["user"] == null ? null : FromWarehouse.fromJson(json["user"]),
+        fromWarehouse: json["from_warehouse"] == null
             ? null
-            : FormWarehouse.fromJson(json["form_warehouse"]),
+            : FromWarehouse.fromJson(json["from_warehouse"]),
         toWarehouse: json["to_warehouse"] == null
             ? null
-            : FormWarehouse.fromJson(json["to_warehouse"]),
+            : FromWarehouse.fromJson(json["to_warehouse"]),
         stockTransferDetails: json["stock_transfer_details"] == null
             ? []
             : List<StockTransferDetail>.from(json["stock_transfer_details"]!
@@ -200,7 +201,7 @@ class StockTransfer {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "user": user?.toJson(),
-        "form_warehouse": formWarehouse?.toJson(),
+        "from_warehouse": fromWarehouse?.toJson(),
         "to_warehouse": toWarehouse?.toJson(),
         "stock_transfer_details": stockTransferDetails == null
             ? []
@@ -208,20 +209,35 @@ class StockTransfer {
       };
 }
 
-class FormWarehouse {
+class FromWarehouse {
   int? id;
   String? name;
+  String? email;
+  String? phone;
+  String? address;
 
-  FormWarehouse({this.id, this.name});
+  FromWarehouse({
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+    this.address,
+  });
 
-  factory FormWarehouse.fromJson(Map<String, dynamic> json) => FormWarehouse(
+  factory FromWarehouse.fromJson(Map<String, dynamic> json) => FromWarehouse(
         id: json["id"],
         name: json["name"],
+        email: json["email"],
+        phone: json["phone"],
+        address: json["address"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
+        "email": email,
+        "phone": phone,
+        "address": address,
       };
 }
 
@@ -235,27 +251,22 @@ class StockTransferDetail {
   int? quantity;
   int? freeQuantity;
   num? purchasePrice;
+  num? unitPrice;
+  num? salePrice;
+  num? wholesalePrice;
+  num? dealerPrice;
   int? typeId;
   int? colorId;
   int? sizeId;
   int? weightId;
   int? capacityId;
-  num? unitPrice;
-  num? salePrice;
-  num? wholesalePrice;
-  num? dealerPrice;
   String? discountType;
   num? discount;
   num? discountPercent;
   List<String>? serialNo;
   List<String>? freeSerialNo;
   int? status;
-  FormWarehouse? product;
-  FormWarehouse? color;
-  FormWarehouse? size;
-  FormWarehouse? type;
-  FormWarehouse? weight;
-  FormWarehouse? capacity;
+  FromStock? fromStock;
 
   StockTransferDetail({
     this.id,
@@ -267,27 +278,22 @@ class StockTransferDetail {
     this.quantity,
     this.freeQuantity,
     this.purchasePrice,
+    this.unitPrice,
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
     this.typeId,
     this.colorId,
     this.sizeId,
     this.weightId,
     this.capacityId,
-    this.unitPrice,
-    this.salePrice,
-    this.wholesalePrice,
-    this.dealerPrice,
     this.discountType,
     this.discount,
     this.discountPercent,
     this.serialNo,
     this.freeSerialNo,
     this.status,
-    this.product,
-    this.color,
-    this.size,
-    this.type,
-    this.weight,
-    this.capacity,
+    this.fromStock,
   });
 
   factory StockTransferDetail.fromJson(Map<String, dynamic> json) =>
@@ -301,11 +307,141 @@ class StockTransferDetail {
         quantity: json["quantity"],
         freeQuantity: json["free_quantity"],
         purchasePrice: json["purchase_price"],
+        unitPrice: json["unit_price"],
+        salePrice: json["sale_price"],
+        wholesalePrice: json["wholesale_price"],
+        dealerPrice: json["dealer_price"],
         typeId: json["type_id"],
         colorId: json["color_id"],
         sizeId: json["size_id"],
         weightId: json["weight_id"],
         capacityId: json["capacity_id"],
+        discountType: json["discount_type"],
+        discount: json["discount"],
+        discountPercent: json["discount_percent"],
+        serialNo: json["serial_no"] == null
+            ? []
+            : List<String>.from(json["serial_no"]!.map((x) => x)),
+        freeSerialNo: json["free_serial_no"] == null
+            ? []
+            : List<String>.from(json["free_serial_no"]!.map((x) => x)),
+        status: json["status"],
+        fromStock: json["from_stock"] == null
+            ? null
+            : FromStock.fromJson(json["from_stock"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "stock_transfer_id": stockTransferId,
+        "product_id": productId,
+        "product_stock_id": productStockId,
+        "from_stock_code": fromStockCode,
+        "to_stock_code": toStockCode,
+        "quantity": quantity,
+        "free_quantity": freeQuantity,
+        "purchase_price": purchasePrice,
+        "unit_price": unitPrice,
+        "sale_price": salePrice,
+        "wholesale_price": wholesalePrice,
+        "dealer_price": dealerPrice,
+        "type_id": typeId,
+        "color_id": colorId,
+        "size_id": sizeId,
+        "weight_id": weightId,
+        "capacity_id": capacityId,
+        "discount_type": discountType,
+        "discount": discount,
+        "discount_percent": discountPercent,
+        "serial_no":
+            serialNo == null ? [] : List<dynamic>.from(serialNo!.map((x) => x)),
+        "free_serial_no": freeSerialNo == null
+            ? []
+            : List<dynamic>.from(freeSerialNo!.map((x) => x)),
+        "status": status,
+        "from_stock": fromStock?.toJson(),
+      };
+}
+
+class FromStock {
+  int? id;
+  int? productId;
+  int? warehouseId;
+  int? typeId;
+  int? colorId;
+  int? sizeId;
+  int? weightId;
+  int? capacityId;
+  String? stockCode;
+  int? quantity;
+  int? freeQuantity;
+  int? lowQuantity;
+  num? purchasePrice;
+  num? unitPrice;
+  num? salePrice;
+  num? wholesalePrice;
+  num? dealerPrice;
+  String? discountType;
+  num? discount;
+  num? discountPercent;
+  List<String>? serialNo;
+  List<String>? freeSerialNo;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  Capacity? product;
+  Capacity? color;
+  Capacity? size;
+  Capacity? type;
+  Capacity? weight;
+  Capacity? capacity;
+
+  FromStock({
+    this.id,
+    this.productId,
+    this.warehouseId,
+    this.typeId,
+    this.colorId,
+    this.sizeId,
+    this.weightId,
+    this.capacityId,
+    this.stockCode,
+    this.quantity,
+    this.freeQuantity,
+    this.lowQuantity,
+    this.purchasePrice,
+    this.unitPrice,
+    this.salePrice,
+    this.wholesalePrice,
+    this.dealerPrice,
+    this.discountType,
+    this.discount,
+    this.discountPercent,
+    this.serialNo,
+    this.freeSerialNo,
+    this.createdAt,
+    this.updatedAt,
+    this.product,
+    this.color,
+    this.size,
+    this.type,
+    this.weight,
+    this.capacity,
+  });
+
+  factory FromStock.fromJson(Map<String, dynamic> json) => FromStock(
+        id: json["id"],
+        productId: json["product_id"],
+        warehouseId: json["warehouse_id"],
+        typeId: json["type_id"],
+        colorId: json["color_id"],
+        sizeId: json["size_id"],
+        weightId: json["weight_id"],
+        capacityId: json["capacity_id"],
+        stockCode: json["stock_code"],
+        quantity: json["quantity"],
+        freeQuantity: json["free_quantity"],
+        lowQuantity: json["low_quantity"],
+        purchasePrice: json["purchase_price"],
         unitPrice: json["unit_price"],
         salePrice: json["sale_price"],
         wholesalePrice: json["wholesale_price"],
@@ -319,40 +455,38 @@ class StockTransferDetail {
         freeSerialNo: json["free_serial_no"] == null
             ? []
             : List<String>.from(json["free_serial_no"]!.map((x) => x)),
-        status: json["status"],
-        product: json["product"] == null
+        createdAt: json["created_at"] == null
             ? null
-            : FormWarehouse.fromJson(json["product"]),
-        color: json["color"] == null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
             ? null
-            : FormWarehouse.fromJson(json["color"]),
-        size:
-            json["size"] == null ? null : FormWarehouse.fromJson(json["size"]),
-        type:
-            json["type"] == null ? null : FormWarehouse.fromJson(json["type"]),
-        weight: json["weight"] == null
-            ? null
-            : FormWarehouse.fromJson(json["weight"]),
+            : DateTime.parse(json["updated_at"]),
+        product:
+            json["product"] == null ? null : Capacity.fromJson(json["product"]),
+        color: json["color"] == null ? null : Capacity.fromJson(json["color"]),
+        size: json["size"] == null ? null : Capacity.fromJson(json["size"]),
+        type: json["type"] == null ? null : Capacity.fromJson(json["type"]),
+        weight:
+            json["weight"] == null ? null : Capacity.fromJson(json["weight"]),
         capacity: json["capacity"] == null
             ? null
-            : FormWarehouse.fromJson(json["capacity"]),
+            : Capacity.fromJson(json["capacity"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "stock_transfer_id": stockTransferId,
         "product_id": productId,
-        "product_stock_id": productStockId,
-        "from_stock_code": fromStockCode,
-        "to_stock_code": toStockCode,
-        "quantity": quantity,
-        "free_quantity": freeQuantity,
-        "purchase_price": purchasePrice,
+        "warehouse_id": warehouseId,
         "type_id": typeId,
         "color_id": colorId,
         "size_id": sizeId,
         "weight_id": weightId,
         "capacity_id": capacityId,
+        "stock_code": stockCode,
+        "quantity": quantity,
+        "free_quantity": freeQuantity,
+        "low_quantity": lowQuantity,
+        "purchase_price": purchasePrice,
         "unit_price": unitPrice,
         "sale_price": salePrice,
         "wholesale_price": wholesalePrice,
@@ -365,7 +499,8 @@ class StockTransferDetail {
         "free_serial_no": freeSerialNo == null
             ? []
             : List<dynamic>.from(freeSerialNo!.map((x) => x)),
-        "status": status,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
         "product": product?.toJson(),
         "color": color?.toJson(),
         "size": size?.toJson(),
@@ -375,26 +510,20 @@ class StockTransferDetail {
       };
 }
 
-class User {
+class Capacity {
   int? id;
   String? name;
-  String? email;
-  String? phone;
 
-  User({this.id, this.name, this.email, this.phone});
+  Capacity({this.id, this.name});
 
-  factory User.fromJson(Map<String, dynamic> json) => User(
+  factory Capacity.fromJson(Map<String, dynamic> json) => Capacity(
         id: json["id"],
         name: json["name"],
-        email: json["email"],
-        phone: json["phone"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
-        "email": email,
-        "phone": phone,
       };
 }
 

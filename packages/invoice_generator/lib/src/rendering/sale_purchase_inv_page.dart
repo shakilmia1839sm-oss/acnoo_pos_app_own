@@ -1,6 +1,7 @@
 import 'dart:typed_data' show Uint8List;
 import 'dart:ui';
 
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
@@ -11,6 +12,7 @@ import '../model/invoice_settings_model.dart';
 import '../utils/colors.dart';
 import '../utils/number_formatter_util.dart' as nfu;
 part 'due_receipt_page.dart';
+part 'item_transfer_page.dart';
 
 class SalePurchaseInvoicePage {
   final pw.PageTheme pageTheme;
@@ -771,11 +773,16 @@ class __InvoiceItemsCalculations extends pw.StatelessWidget {
 class __InvoiceFooter extends pw.StatelessWidget {
   __InvoiceFooter(
     this.pageSize, {
+    this.leftSignatureType,
+    this.rightSignatureType,
     this.showCustomMessage = true,
     this.showMessageTitle = true,
     this.messageTitle,
     this.customMessage,
   });
+
+  final String? leftSignatureType;
+  final String? rightSignatureType;
   final Size pageSize;
   final bool showMessageTitle;
   final bool showCustomMessage;
@@ -798,7 +805,7 @@ class __InvoiceFooter extends pw.StatelessWidget {
                         ),
                       ),
                       child: pw.Text(
-                        'Customer Signaure',
+                        leftSignatureType ?? 'Customer Signaure',
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
                               fontSize: 8,
                               fontWeight: pw.FontWeight.bold,
@@ -813,7 +820,7 @@ class __InvoiceFooter extends pw.StatelessWidget {
                         ),
                       ),
                       child: pw.Text(
-                        'Authorized Signature',
+                        rightSignatureType ?? 'Authorized Signature',
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
                               fontSize: 8,
                               fontWeight: pw.FontWeight.bold,

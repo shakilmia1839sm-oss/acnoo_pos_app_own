@@ -156,4 +156,35 @@ class InvoicePDFGenerator {
     return _invoicePDFFile.path;
     //------------------Save PDF------------------//
   }
+
+  static Future<String?> generateStockTransferInvoice({
+    StockTransferHeaderPDFModel? invoiceModel,
+    required InvoicePrintSettingsModel settingsModel,
+  }) async {
+    if (invoiceModel == null) return null;
+    final pw.Document _document = pw.Document();
+    const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+    final _page = await ItemTransferInvoicePage(
+      pageTheme: await _pageTheme(
+        _pageFormat,
+        settingsModel.printerSettings.normalPrinter.textSize,
+      ),
+      invoiceModel: invoiceModel,
+      settingsModel: settingsModel,
+    ).getPage();
+
+    //------------------Save PDF------------------//
+    _document.addPage(_page);
+    final _savePATH = await getTemporaryDirectory();
+
+    final String _fileName =
+        '${_savePATH.path}${(invoiceModel.transferInvoice)}_${settingsModel.printerSettings.normalPrinter.textSize.name}.pdf';
+
+    print(_fileName);
+    final File _file = File(_fileName);
+    File _invoicePDFFile = await _file.writeAsBytes(await _document.save());
+    return _invoicePDFFile.path;
+    //------------------Save PDF------------------//
+  }
 }

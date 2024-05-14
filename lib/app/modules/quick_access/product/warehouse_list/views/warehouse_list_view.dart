@@ -612,6 +612,35 @@ class __StockTransferList extends StatelessWidget {
                       })?.then((_) => controller.update()),
                     _ => null,
                   },
+                  onPrint: () async {
+                    final _path = await controller.handleGeneratingInvoice(
+                      item,
+                    );
+                    if (_path == null) {
+                      return showScaffoldToast(
+                        context: context,
+                        message: 'Unable to generate invoice! please try again',
+                      );
+                    }
+
+                    await Get.toNamed(
+                      '/invoice-print-setting',
+                      arguments: {'pdfPath': _path},
+                    );
+                  },
+                  onShare: () async {
+                    final _path = await controller.handleGeneratingInvoice(
+                      item,
+                    );
+                    if (_path == null) {
+                      return showScaffoldToast(
+                        context: context,
+                        message: 'Unable to generate invoice! please try again',
+                      );
+                    }
+
+                    await Share.shareXFiles([XFile(_path)], text: 'Invoice');
+                  },
                 ),
               )
             ],
@@ -627,7 +656,7 @@ class __StockTransferList extends StatelessWidget {
                   text: 'From\n',
                   children: [
                     TextSpan(
-                      text: item.formWarehouse?.name ?? 'In-House',
+                      text: item.fromWarehouse?.name ?? 'In-House',
                       style: const TextStyle(
                         color: AcnooAppColors.k02,
                         fontWeight: FontWeight.w500,

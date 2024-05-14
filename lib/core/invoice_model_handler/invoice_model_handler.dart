@@ -6,6 +6,8 @@ import '../../app/data/business/sales/sale/sales_list_model.dart';
 import '../../app/data/products/purchase/purchase_list_model.dart';
 import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
+import '../../app/data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
 import '../../app/data/user_info/user_info_model.dart';
 import '../../services/api_services/api_const.dart';
 
@@ -234,6 +236,52 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           purchaseReturn?.paidDue,
     ),
   );
+}
+
+StockTransferHeaderPDFModel? convertTransferInvoiceModel(
+  UserInfo userInfo, {
+  stlm.StockTransfer? transferData,
+}) {
+  if (transferData == null) return null;
+
+  final _fromWarehouse = transferData.fromWarehouse;
+  final _toWarehouse = transferData.toWarehouse;
+
+  final _model = StockTransferHeaderPDFModel(
+    transferInvoice:
+        (transferData.prefix != null && transferData.invoice != null)
+            ? "${transferData.prefix}-${transferData.invoice}"
+            : "",
+    fromWarehouseName: _fromWarehouse?.name ?? 'In-House',
+    fromWarehousePhone: _fromWarehouse?.phone ?? 'N/A',
+    fromWarehouseAddress: _fromWarehouse?.address ?? 'N/A',
+    toWarehouseName: _toWarehouse?.name ?? 'In-House',
+    toWarehousePhone: _toWarehouse?.phone ?? 'N/A',
+    toWarehouseAddress: _toWarehouse?.address ?? 'N/A',
+    companyInfoPDFModel: CompanyInfoPDFModel(
+      companyName: userInfo.business?.name,
+      companyEmail: userInfo.email,
+      companyMobile: userInfo.phone,
+      companyAddress: userInfo.business?.businessAddress,
+      companyLogoUrl: (userInfo.business?.image != null)
+          ? AcnooAppApi().imageBaseUrl + userInfo.business!.image!
+          : null,
+    ),
+    items: transferData.stockTransferDetails?.map((item) {
+      return InvoiceItemPDFModel(
+        itemName: item.fromStock?.product?.name,
+        quantity: item.quantity,
+        subtotalAmount: (item.quantity ?? 0) * (item.purchasePrice ?? 0),
+        serialNo: item.serialNo,
+        discount: item.discount,
+        unitPrice: item.purchasePrice,
+      );
+    }).toList(),
+    totalQty: transferData.quantity ?? 0,
+    totalStockValue: transferData.amount ?? 0,
+  );
+
+  return _model;
 }
 
 DueCollectionReceiptPDFModel? convertToReceiptModel(

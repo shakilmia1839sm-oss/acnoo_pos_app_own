@@ -48,7 +48,7 @@ class StockTransferController extends GetxController {
     final _transferedItems = _data.stockTransferDetails?.map((item) {
       return TransactionableProduct(
         productId: item.productId.toString(),
-        productName: item.product?.name ?? 'N/A',
+        productName: item.fromStock?.product?.name ?? 'N/A',
         quantity: item.quantity ?? 0,
         freeQuantity: item.freeQuantity ?? 0,
         purchasePrice: item.purchasePrice ?? 0,

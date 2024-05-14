@@ -1,18 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
     as stlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
 
 class WarehouseListController extends GetxController
     with GetTickerProviderStateMixin {
   final warehouseRepo = WarehouseRepository.getInstance();
+  final businessSettings = Get.find<BusinessSettingsRepository>();
+  final _userInfo = UserInfoRepoSingleton.instance.userInfo;
 
   RxBool isLoading = false.obs;
   Future<void> getWarehouse() async {
@@ -106,5 +114,21 @@ class WarehouseListController extends GetxController
       loadingWidget: const AcnooLoadingWidget(),
     );
     await Share.shareXFiles([XFile(_data)], text: 'Warehouse Report');
+  }
+
+  Future<String?> handleGeneratingInvoice(stlm.StockTransfer transfer) async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async =>
+          await InvoicePDFGenerator.generateStockTransferInvoice(
+        invoiceModel: imh.convertTransferInvoiceModel(
+          _userInfo!,
+          transferData: transfer,
+        ),
+        settingsModel: businessSettings.invoicePrintSettingsModel(),
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
   }
 }
