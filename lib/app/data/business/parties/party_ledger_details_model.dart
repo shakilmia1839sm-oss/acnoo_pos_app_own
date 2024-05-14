@@ -218,7 +218,7 @@ class Transactionable {
   String? saleStatus;
   String? creditCash;
   String? paidStatus;
-  String? returnStatus;
+  ReturnStatus? returnStatus;
   num? reward;
   int? status;
   DateTime? createdAt;
@@ -318,7 +318,9 @@ class Transactionable {
         saleStatus: json["sale_status"],
         creditCash: json["credit_cash"],
         paidStatus: json["paid_status"],
-        returnStatus: json["return_status"],
+        returnStatus: json["return_status"] == null
+            ? null
+            : ReturnStatus.values.byName(json["return_status"]),
         reward: json["reward"]?.toDouble(),
         status: json["status"],
         createdAt: json["created_at"] == null
@@ -422,4 +424,13 @@ class Message {
         "message": message,
         "alert-type": alertType,
       };
+}
+
+enum ReturnStatus {
+  Return("Return"),
+  FullReturn("Full Return");
+
+  final String? displayTag;
+
+  const ReturnStatus(this.displayTag);
 }

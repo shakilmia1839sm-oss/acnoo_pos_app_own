@@ -108,10 +108,31 @@ class LedgerDetailsView extends StatelessWidget {
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   builderDelegate: PagedChildBuilderDelegate<pldm.Transaction>(
                     itemBuilder: (context, item, index) {
+                      final _hasReturn =
+                          item.transactionable?.returnStatus != null;
+
+                      final _hasDue =
+                          (item.transactionable?.payableDueAmount ?? 0) > 0;
+
                       return TransactionOverviewCard(
-                        customerName: _partyName ?? 'N/A',
-                        currentStatus: "Return",
+                        // customerName: _partyName ?? 'N/A',
+                        showMultiStatus: true,
+                        multiStatus: [
+                          item.transactionableType!,
+                          !_hasDue ? "Paid" : "Due",
+                          if (_hasReturn)
+                            item.transactionable!.returnStatus!.displayTag!,
+                        ],
                         status: <String, Color>{
+                          item.transactionableType!: switch (
+                              item.transactionableType) {
+                            "Sale" ||
+                            "Due Collect" ||
+                            "Installment" =>
+                              AcnooAppColors.k09,
+                            "Purchase" => AcnooAppColors.k05,
+                            _ => Colors.transparent,
+                          },
                           "Paid": AcnooAppColors.k09,
                           "Due": AcnooAppColors.k05,
                           "Return": AcnooAppColors.k07,
@@ -133,7 +154,6 @@ class LedgerDetailsView extends StatelessWidget {
                                     fontWeight: FontWeight.w500,
                                   )
                         },
-                        customActionWidget: [],
                       );
                     },
                   ),
