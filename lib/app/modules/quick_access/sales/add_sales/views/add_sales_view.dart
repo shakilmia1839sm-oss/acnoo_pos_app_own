@@ -299,10 +299,10 @@ class AddSalesView extends StatelessWidget {
                                           onTrailingTap: () async {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
-                                              '/parties-list',
-                                            )?.then((value) {
-                                              controller.updateCustomerList();
-                                            });
+                                              '/add-parties',
+                                              arguments: {'isEditMode': false},
+                                            )?.then((_) => controller
+                                                .updateCustomerList());
                                           },
                                         ),
                                         inputType: TextInputType.name,
@@ -317,10 +317,12 @@ class AddSalesView extends StatelessWidget {
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
                                               await Get.toNamed(
-                                                '/parties-list',
-                                              )?.then((value) {
-                                                controller.updateCustomerList();
-                                              });
+                                                '/add-parties',
+                                                arguments: {
+                                                  'isEditMode': false
+                                                },
+                                              )?.then((_) => controller
+                                                  .updateCustomerList());
                                             },
                                           ),
 
