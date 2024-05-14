@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -90,7 +91,7 @@ class EditProfileController extends GetxController {
     }
     countryCode = userInfo?.business?.countryCode;
     businessOpeningBalanceController.text =
-        userInfo?.business?.balance.toString() ?? '';
+        (userInfo?.business?.balance ?? 0).addCommaSeparator;
   }
 
   void handleSubmit({Widget? loadingWidget}) => Get.showOverlay(

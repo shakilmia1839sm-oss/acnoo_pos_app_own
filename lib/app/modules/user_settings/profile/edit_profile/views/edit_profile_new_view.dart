@@ -168,6 +168,17 @@ class EditProfileNewView extends StatelessWidget {
                             ),
                             const Gap(16),
 
+                            // Shop Address
+                            TextFormField(
+                              controller: controller.businessAddressController,
+                              keyboardType: TextInputType.streetAddress,
+                              decoration: InputDecoration(
+                                labelText: 'Shop Address',
+                                hintText: 'Enter shop address',
+                              ),
+                            ),
+                            const Gap(16),
+
                             // Phone Number
                             TextFormField(
                               controller:
