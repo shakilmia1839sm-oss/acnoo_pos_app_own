@@ -437,6 +437,7 @@ class StockTab extends StatelessWidget {
   }) async {
     var _slResult = await showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (popupContext) => PurchaseProductSerialNoPopup(
         productName: controller.productNameController.text,
         checkList:
