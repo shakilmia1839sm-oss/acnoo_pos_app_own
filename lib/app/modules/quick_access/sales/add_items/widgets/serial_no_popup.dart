@@ -363,17 +363,20 @@ class _PurchaseProductSerialNoPopupState
     if (value?.isEmpty ?? true) {
       return 'Please enter Serial No.';
     }
-    String trimmedValue = value!.trim();
+    String trimmedValue = value!.trim().toLowerCase();
 
-    if (_availableSL.any((element) => element.trim() == trimmedValue)) {
+    if (_availableSL
+        .any((element) => element.trim().toLowerCase() == trimmedValue)) {
       return 'Serial no. added previously';
     }
 
-    if (_newSerialNo.any((element) => element.trim() == trimmedValue)) {
+    if (_newSerialNo
+        .any((element) => element.trim().toLowerCase() == trimmedValue)) {
       return 'Serial No. already added';
     }
 
-    if (widget.checkList.any((element) => element.trim() == trimmedValue)) {
+    if (widget.checkList
+        .any((element) => element.trim().toLowerCase() == trimmedValue)) {
       return "Serial No. already added in ${widget.isFree ? "Main Serial" : "Free Serial"}";
     }
 
