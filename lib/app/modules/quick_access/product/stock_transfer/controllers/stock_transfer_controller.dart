@@ -6,6 +6,13 @@ import '../../../../../data/products/products/transactionable_product_model.dart
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
     as stlm;
+import '../../../../../data/products/products/products_model.dart' as pdm;
+import '../../../../../data/products/sizes/sizes_model.dart' as pds;
+import '../../../../../data/products/types/types_model.dart' as pdT;
+import '../../../../../data/products/weight/weights_mode.dart' as pdw;
+import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
+import '../../../../../data/products/colors/colors_model.dart' as pdc;
+
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
@@ -40,24 +47,87 @@ class StockTransferController extends GetxController {
       invoiceController.text = "${_data.prefix}-${_data.invoice}";
       _stockTransferId = _data.id;
     }
+    if (_data.transferDate != null) {
+      dateController.text =
+          DateFormat('dd/MM/yyyy').format(_data.transferDate!);
+    }
     selectedFromWarehouse(_data.fromWarehouseId);
     selectedToWarehouse(_data.toWarehouseId);
     //------------Set Invoice Fields------------//
 
     //------------Retrieve Transfered Items------------//
     final _transferedItems = _data.stockTransferDetails?.map((item) {
+      final _isStandardProduct = item.fromStock?.colorId == null &&
+          item.fromStock?.sizeId == null &&
+          item.fromStock?.weightId == null &&
+          item.fromStock?.capacityId == null &&
+          item.fromStock?.typeId == null;
+
+      final _stock = pdm.CustomVariation(
+        color: pdc.ProductColor(
+          id: item.fromStock?.color?.id,
+          name: item.fromStock?.color?.name,
+        ),
+        size: pds.ProductSize(
+            id: item.fromStock?.sizeId, name: item.fromStock?.size?.name),
+        weight: pdw.Weight(
+            id: item.fromStock?.weightId, name: item.fromStock?.weight?.name),
+        capacity: pdcp.Capacity(
+            id: item.fromStock?.capacityId,
+            name: item.fromStock?.capacity?.name),
+        type: pdT.Types(
+          id: item.fromStock?.typeId,
+          name: item.fromStock?.type?.name,
+        ),
+        serialNo: item.fromStock?.serialNo,
+        freeSerialNo: item.fromStock?.freeSerialNo,
+        quantity: item.fromStock?.quantity,
+        freeQuantity: item.fromStock?.freeQuantity,
+        lowQuantity: item.fromStock?.lowQuantity,
+        purchasePrice: item.fromStock?.purchasePrice,
+        salePrice: item.fromStock?.salePrice,
+        dealerPrice: item.fromStock?.dealerPrice,
+        wholesalePrice: item.fromStock?.wholesalePrice,
+        discountType: item.fromStock?.discountType,
+        discount: item.fromStock?.discount,
+      );
       return TransactionableProduct(
         productId: item.productId.toString(),
-        productName: item.fromStock?.product?.name ?? 'N/A',
+        variationId: item.fromStock?.id,
+        productName: item.fromStock?.product?.name ?? '',
         quantity: item.quantity ?? 0,
         freeQuantity: item.freeQuantity ?? 0,
-        purchasePrice: item.purchasePrice ?? 0,
-        salePrice: item.salePrice ?? 0,
-        wholesalePrice: item.wholesalePrice ?? 0,
-        dealerPrice: item.dealerPrice ?? 0,
-        serialNo: item.serialNo,
+        purchasePrice: item.fromStock?.purchasePrice ?? 0,
+        salePrice: item.fromStock?.salePrice ?? 0,
+        unitPrice: item.fromStock?.unitPrice ?? 0,
+        wholesalePrice: item.fromStock?.wholesalePrice ?? 0,
+        dealerPrice: item.fromStock?.dealerPrice ?? 0,
+        productType: _isStandardProduct
+            ? TransactionableProductType.STANDARD
+            : TransactionableProductType.VARIATION,
+        stockCode: item.fromStock?.stockCode,
+        productQuantity: (item.fromStock?.quantity ?? 0) + (item.quantity ?? 0),
+        productFreeQuantity:
+            (item.fromStock?.freeQuantity ?? 0) + (item.freeQuantity ?? 0),
+        serialNo: [
+          ...(item.fromStock?.serialNo ?? []),
+          ...(item.serialNo ?? [])
+        ],
+        freeSerialNo: [
+          ...(item.fromStock?.freeSerialNo ?? []),
+          ...(item.freeSerialNo ?? []),
+        ],
+        selectedSerialNo: item.serialNo,
+        selectedfreeSerialNo: item.freeSerialNo,
+        variation: [_stock],
+        discount: item.fromStock?.discount,
+        discountInPercent: item.fromStock?.discountPercent,
+        isPercentDiscount:
+            item.fromStock?.discountType?.trim().toLowerCase() != 'fixed',
+        warehouseId: item.fromStock?.warehouseId,
       );
     }).toList();
+    selectedProducts.addAll(_transferedItems ?? []);
     //------------Retrieve Transfered Items------------//
   }
   //---------------------Edit Mode---------------------//
@@ -84,6 +154,55 @@ class StockTransferController extends GetxController {
 
     final _result = await Get.showOverlay(
       asyncFunction: () async => await warehouseRepo.addStockTransfer(
+        transferDate: dateController.text.addTimeWithDate(
+          DateFormat("hh:mm:ss").format(DateTime.now()),
+        ),
+        fromWarehouse: selectedFromWarehouse.value,
+        toWarehouse: selectedToWarehouse.value,
+        totalAmount: _totalAmount,
+        totalQty: _totalQty.toInt(),
+        totalFreeQty: _totalFreeQty.toInt(),
+        items: selectedProducts,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result != null) {
+      final statusCode = _result['statusCode'] as int?;
+
+      if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
+        await _updateDependency();
+        Get.back(closeOverlays: true, result: true);
+        return;
+      }
+    }
+
+    showScaffoldToast(
+      context: Get.context!,
+      message: _result != null
+          ? (_result['message']?['message']?.toString() ??
+              'Something went wrong, please try again')
+          : 'Something went wrong, please try again',
+    );
+  }
+
+  Future<void> handleEditingStockTransfer() async {
+    num _totalAmount = selectedProducts.fold<num>(
+      0,
+      (p, eV) => p + (eV.quantity * eV.purchasePrice),
+    );
+    num _totalQty = selectedProducts.fold<num>(
+      0,
+      (p, eV) => p + eV.quantity,
+    );
+    num _totalFreeQty = selectedProducts.fold<num>(
+      0,
+      (p, eV) => p + eV.freeQuantity,
+    );
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await warehouseRepo.updateStockTransfer(
+        transferId: _stockTransferId!,
         transferDate: dateController.text.addTimeWithDate(
           DateFormat("hh:mm:ss").format(DateTime.now()),
         ),

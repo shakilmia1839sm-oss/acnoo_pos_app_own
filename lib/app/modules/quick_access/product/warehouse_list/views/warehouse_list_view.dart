@@ -610,6 +610,7 @@ class __StockTransferList extends StatelessWidget {
                         "isEditMode": true,
                         "editValue": item,
                       })?.then((_) => controller.update()),
+                    "delete" => _showDeletePopup(context, controller, item.id!),
                     _ => null,
                   },
                   onPrint: () async {
@@ -764,4 +765,23 @@ class __StockTransferList extends StatelessWidget {
       ),
     );
   }
+
+  void _showDeletePopup(
+    BuildContext context,
+    WarehouseListController controller,
+    int transferId, {
+    int close = 1,
+  }) =>
+      showDialog(
+        context: context,
+        builder: (popupContext) => ShowRemoveAlert(
+          msg: 'Are you sure you want to remove this brand?',
+          onCancel: () => Navigator.pop(popupContext),
+          onYes: () async {
+            await controller
+                .deleteStockTransfer(transferId, close: close)
+                .then((_) => controller.update());
+          },
+        ),
+      );
 }

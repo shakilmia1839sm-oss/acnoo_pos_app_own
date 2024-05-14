@@ -317,7 +317,7 @@ class WarehouseRepository {
       List<MapEntry<String, String>> _itemEntries = [];
       for (int i = 0; i < items.length; i++) {
         final _item = items[i];
-        final _hasSerial = (_item.selectedSerialNo?.isNotEmpty ?? false) ||
+        final _hasSerial = (_item.selectedSerialNo?.isNotEmpty ?? false) &&
             (_item.selectedfreeSerialNo?.isNotEmpty ?? false);
 
         _itemEntries.addAll(
@@ -370,6 +370,113 @@ class WarehouseRepository {
       return {
         'statusCode': e.response?.statusCode,
         'message': e.response?.data,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> updateStockTransfer({
+    required int transferId,
+    required String transferDate,
+    int? fromWarehouse,
+    int? toWarehouse,
+    int totalQty = 0,
+    int totalFreeQty = 0,
+    num totalAmount = 0,
+    required List<TransactionableProduct> items,
+  }) async {
+    final _formData = {
+      "transfer_date": transferDate,
+      "from_warehouse_id": fromWarehouse,
+      "to_warehouse_id": toWarehouse,
+      "quantity": totalQty,
+      "free_quantity": totalFreeQty,
+      "amount": totalAmount,
+    };
+
+    if (items.isNotEmpty) {
+      Map<String, dynamic> _itemEntries = {};
+
+      for (int i = 0; i < items.length; i++) {
+        final _item = items[i];
+        final _hasSerial = (_item.selectedSerialNo?.isNotEmpty ?? false) &&
+            (_item.selectedfreeSerialNo?.isNotEmpty ?? false);
+
+        _itemEntries["item[$i][stock_id]"] = _item.variationId;
+        _itemEntries["item[$i][quantity]"] = _item.quantity;
+        _itemEntries["item[$i][free_quantity]"] = _item.freeQuantity;
+        if (!_hasSerial) _itemEntries["item[0][serial_no][0]"] = '';
+        if (_hasSerial)
+          _item.selectedSerialNo?.asMap().entries.forEach((sl) {
+            _itemEntries["item[$i][serial_no][${sl.key}]"] = sl.value;
+          });
+
+        if (!_hasSerial) _itemEntries["item[0][free_serial_no][0]"] = '';
+        if (_hasSerial)
+          _item.selectedfreeSerialNo?.asMap().entries.forEach((sl) {
+            _itemEntries["item[$i][free_serial_no][${sl.key}]"] = sl.value;
+          });
+      }
+
+      _formData.addAll(_itemEntries);
+    }
+
+    final _d = <String, dynamic>{};
+    _formData.entries.forEach((element) {
+      _d[element.key] = element.value;
+    });
+    log(jsonEncode(_d));
+
+    try {
+      dio.Response _response = await _dioClient.patch(
+        _apiConf.stockTransfer + '/$transferId',
+        options: dio.Options(
+          headers: _getHeaders(token: _getJWT()),
+          contentType: dio.Headers.formUrlEncodedContentType,
+        ),
+        data: _formData,
+      );
+
+      return {
+        'statusCode': _response.statusCode,
+        'message': _response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data,
+      };
+    }
+  }
+
+  Future<Map<String, dynamic>?> deleteStockTransfer(int transferId) async {
+    try {
+      dio.Response _response = await _dioClient
+          .delete(
+        _apiConf.stockTransfer + "/$transferId",
+        options: dio.Options(headers: _getHeaders(token: _getJWT())),
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
+      );
+
+      if (_response.statusCode == 204) {
+        await getWarehouseList(reload: true);
+      }
+
+      return {
+        'statusCode': _response.statusCode,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        'statusCode': e.response?.statusCode,
+        'message': e.response?.data?['message']?['message'],
       };
     }
   }

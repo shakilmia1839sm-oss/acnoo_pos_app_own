@@ -48,6 +48,7 @@ class StockTransferView extends StatelessWidget {
                     onPressed: () {
                       if (controller.formKey.currentState!.validate()) {
                         if (controller.isEditMode) {
+                          controller.handleEditingStockTransfer();
                         } else {
                           controller.handleAddingStockTransfer();
                         }

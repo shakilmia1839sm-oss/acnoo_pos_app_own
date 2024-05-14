@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
@@ -19,6 +20,7 @@ import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
 class WarehouseListController extends GetxController
     with GetTickerProviderStateMixin {
   final warehouseRepo = WarehouseRepository.getInstance();
+  final _productRepo = ProductRepoSingleton.instance;
   final businessSettings = Get.find<BusinessSettingsRepository>();
   final _userInfo = UserInfoRepoSingleton.instance.userInfo;
 
@@ -93,7 +95,45 @@ class WarehouseListController extends GetxController
       stockTransferPaging.error = error;
     }
   }
+
+  Future<void> deleteStockTransfer(int? transferId, {int close = 1}) async {
+    if (transferId == null) return;
+
+    final _result = await Get.showOverlay(
+      asyncFunction: () async => await warehouseRepo.deleteStockTransfer(
+        transferId,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_result == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: 'Something went wrong!, please try again.',
+      );
+    }
+
+    int _statusCode = _result['statusCode'];
+    if (_statusCode >= 200 && _statusCode <= 299) {
+      await _updateDependency();
+      return Get.close(close);
+    } else {
+      Get.close(close);
+      return showScaffoldToast(
+        context: Get.context!,
+        message: _result['message']?.toString() ?? 'Unknown error.',
+      );
+    }
+  }
   //----------------------------Stock Transfer----------------------------//
+
+  Future<void> _updateDependency() async {
+    await Future.wait([
+      Future.sync(() => stockTransferPaging.refresh()),
+      _productRepo.updateProductList(),
+      warehouseRepo.getWarehouseList(reload: true),
+    ]);
+  }
 
   @override
   void onInit() async {
