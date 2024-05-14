@@ -284,11 +284,11 @@ class AddSalesController extends GetxController {
     vatInPercentController.text = (_data.vatPercent ?? 0).addCommaSeparator;
     /*------------------VAT Amount------------------*/
 
-    handleUpdatingValues(
-      receivedAmount: _data.paidAmount?.toString() ?? "0",
-      isPercentDiscount: true,
-      isPercentTax: true,
-    );
+    // handleUpdatingValues(
+    //   receivedAmount: _data.paidAmount?.toString() ?? "0",
+    //   isPercentDiscount: true,
+    //   isPercentTax: true,
+    // );
 
     // Get Sale Details
 
@@ -607,7 +607,7 @@ class AddSalesController extends GetxController {
     num _discountAmount = 0;
     if (isPercent) {
       num _percentDiscount =
-          num.tryParse(discountInPercentController.text) ?? 0;
+          num.tryParse(discountInPercentController.text.removeComma) ?? 0;
       if (subtotal == 0) {
         _discountAmount = 0;
         discountInCashController.text = _discountAmount.addCommaSeparator;
@@ -618,7 +618,8 @@ class AddSalesController extends GetxController {
         _discountAmount = _discountInCash;
       }
     } else {
-      num _cashDiscount = num.tryParse(discountInCashController.text) ?? 0;
+      num _cashDiscount =
+          num.tryParse(discountInCashController.text.removeComma) ?? 0;
       if (subtotal == 0) {
         _discountAmount = 0;
         discountInCashController.text = _discountAmount.toString();
@@ -655,7 +656,8 @@ class AddSalesController extends GetxController {
   num handleVatAmount({bool isPercent = false, required num subTotal}) {
     num _totalVatAmount = 0;
     if (isPercent) {
-      num _percentVAT = num.tryParse(vatInPercentController.text) ?? 0;
+      num _percentVAT =
+          num.tryParse(vatInPercentController.text.removeComma) ?? 0;
       if (subTotal == 0) {
         _totalVatAmount = 0;
         vatInCashController.text = _totalVatAmount.toString();
