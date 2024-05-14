@@ -745,11 +745,11 @@ class CustomerTile extends StatelessWidget {
             ),
           ),
           Text(
-            party.balanceInfo?.openingBalanceType ?? 'Paid',
+            (party.balance ?? 0) < 0 ? "Due" : "Advance",
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 12.spMax,
               color: _getBalanceColor(
-                party.balanceInfo?.openingBalanceType ?? 'Paid',
+                (party.balance ?? 0) < 0 ? "Due" : "Advance",
               ),
             ),
           ),
