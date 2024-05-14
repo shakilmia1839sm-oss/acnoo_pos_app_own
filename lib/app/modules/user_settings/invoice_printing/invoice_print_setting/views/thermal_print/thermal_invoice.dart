@@ -21,11 +21,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
               // Company Header
               Align(
                 child: __THCompanyHeader(
-                  companyLogo: (controller.userInfo?.image
-                              ?.split('storage/')
-                              .join('')
-                              .isNotEmpty ??
-                          false)
+                  companyLogo: (controller.userInfo?.business?.image != null)
                       ? NetworkImage(
                           controller.apiConf.imageBaseUrl +
                               controller.userInfo!.business!.image!,
