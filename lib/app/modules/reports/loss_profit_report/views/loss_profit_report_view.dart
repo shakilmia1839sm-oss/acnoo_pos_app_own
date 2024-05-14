@@ -176,11 +176,11 @@ class LossProfitReportView extends StatelessWidget {
                           "Loss": item.saleDetailsSumLoss ?? 0,
                         },
                         calcValuesStyle: <String, TextStyle?>{
-                          // "Profit":
-                          //     Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          //           color: AcnooAppColors.k09,
-                          //           fontWeight: FontWeight.w500,
-                          //         ),
+                          "Profit":
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: AcnooAppColors.k09,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                           "Loss":
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AcnooAppColors.k05,
