@@ -55,7 +55,7 @@ class DueListReportController extends GetxController {
         // _isLastPage =
         //     _data.data?.dueList?.currentPage == _data.data?.dueList?.lastPage;
 
-        var _dueParties = _data.data?.dueList;
+        var _dueParties = _data.data?.dueParties;
 
         purchaseDue = _data.data?.purchaseDue ?? 0;
         salesDue = _data.data?.saleDue ?? 0;
@@ -70,21 +70,6 @@ class DueListReportController extends GetxController {
 
     update();
   }
-
-  /* Future<void> pagination({required int pageKey}) async {
-    // try {
-    final newItems = await getDueList(pageKey);
-
-    if (_isLastPage) {
-      pagingController.appendLastPage(newItems);
-    } else {
-      final nextPageKey = pageKey + 1;
-      pagingController.appendPage(newItems, nextPageKey);
-    }
-    // } catch (error) {
-    //   pagingController.error = error;
-    // }
-  } */
   //------------Sales List Pagination Properties------------//
 
   List<DueData> _makeDueList(List<DueParty> dp) {
@@ -97,72 +82,66 @@ class DueListReportController extends GetxController {
         // Means Supplier's due
         if (dueParty.partyType == '1') {
           dueParty.purchase?.forEach(
-            (_purchaseDue) => _tempDueData.add(
-              DueData(
-                party: dueParty,
-                invoiceID: _purchaseDue.id,
-                invoiceNumber: _purchaseDue.purchaseInvoice,
-                invoiceDate: _purchaseDue.purchaseDate,
-                invoiceGrandTotal: _purchaseDue.grandTotal ?? 0,
-                invoiceTotalDue: _purchaseDue.dueAmount ?? 0,
-                invoicePaidAmount: _purchaseDue.paidAmount,
-                totalDuePaidAmount: (_purchaseDue.dueAmount ?? 0) -
-                    (_purchaseDue.payableDueAmount ?? 0),
-                currentDueAmount: _purchaseDue.payableDueAmount ?? 0,
-                dueType: DueType.PURCHASE,
-                history: (_purchaseDue.duePayments ?? []),
-              ),
-            ),
+            (_purchaseDue) {
+              final _invoice =
+                  (_purchaseDue.prefix != null && _purchaseDue.invoice != null)
+                      ? "${_purchaseDue.prefix}-${_purchaseDue.invoice}"
+                      : null;
+              _tempDueData.add(
+                DueData(
+                  party: dueParty,
+                  invoiceID: _purchaseDue.id,
+                  invoiceNumber: _invoice,
+                  invoiceDate: _purchaseDue.purchaseDate,
+                  invoiceGrandTotal: _purchaseDue.grandTotal ?? 0,
+                  invoiceTotalDue: _purchaseDue.dueAmount ?? 0,
+                  invoicePaidAmount: _purchaseDue.paidAmount,
+                  totalDuePaidAmount: (_purchaseDue.dueAmount ?? 0) -
+                      (_purchaseDue.payableDueAmount ?? 0),
+                  currentDueAmount: _purchaseDue.payableDueAmount ?? 0,
+                  dueType: DueType.PURCHASE,
+                  history: (_purchaseDue.duePayments ?? []),
+                ),
+              );
+            },
           );
         } else {
           dueParty.sales?.forEach(
-            (_salesDue) => _tempDueData.add(
-              DueData(
-                party: dueParty,
-                invoiceID: _salesDue.id,
-                invoiceNumber: _salesDue.invoice,
-                invoiceDate: _salesDue.saleDate,
-                invoiceGrandTotal: _salesDue.grandTotal ?? 0,
-                invoiceTotalDue: _salesDue.dueAmount ?? 0,
-                invoicePaidAmount: _salesDue.paidAmount,
-                totalDuePaidAmount: (_salesDue.dueAmount ?? 0) -
-                    (_salesDue.payableDueAmount ?? 0),
-                currentDueAmount: _salesDue.payableDueAmount ?? 0,
-                dueType: _salesDue.paymentTypeId == 5
-                    ? DueType.INSTALLMENT
-                    : DueType.SALES,
-                history: (_salesDue.dueCollects ?? []),
-              ),
-            ),
+            (_salesDue) {
+              final _invoice =
+                  (_salesDue.prefix != null && _salesDue.invoice != null)
+                      ? "${_salesDue.prefix}-${_salesDue.invoice}"
+                      : null;
+              _tempDueData.add(
+                DueData(
+                  party: dueParty,
+                  invoiceID: _salesDue.id,
+                  invoiceNumber: _invoice,
+                  invoiceDate: _salesDue.saleDate,
+                  invoiceGrandTotal: _salesDue.grandTotal ?? 0,
+                  invoiceTotalDue: _salesDue.dueAmount ?? 0,
+                  invoicePaidAmount: _salesDue.paidAmount,
+                  totalDuePaidAmount: (_salesDue.dueAmount ?? 0) -
+                      (_salesDue.payableDueAmount ?? 0),
+                  currentDueAmount: _salesDue.payableDueAmount ?? 0,
+                  dueType: _salesDue.paymentTypeId == 5
+                      ? DueType.INSTALLMENT
+                      : DueType.SALES,
+                  history: (_salesDue.dueCollects ?? []),
+                ),
+              );
+            },
           );
         }
       },
     );
     // Sorting _tempDueData based on invoiceDate in descending order
-    // _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
+    _tempDueData.sort((a, b) => b.invoiceDate!.compareTo(a.invoiceDate!));
     return _tempDueData;
   }
 
   getPdfDueListReport() async {
-    /* List<List<String>> purchaseReport = [
-      ['S.L', 'Date', 'Invoice', 'Name', 'Total', 'Paid', 'Due', 'Status']
-    ];
-    // List<String> tableHeader = [
-    //   'S.L', 'Name', 'Category', 'Sale Price', 'Purchase Price', 'Stock Value', 'Stock', 'Status'
-    // ];
-    for (int i = 0; i < purchaseLists.length; i++) {
-      purchaseReport.add([
-        i.toString(),
-        purchaseLists[i].purchaseDate!.toString(),
-        purchaseLists[i].invoice!,
-        purchaseLists[i].party?.name ?? "N/A",
-        purchaseLists[i].grandTotal.toString(),
-        purchaseLists[i].paidAmount.toString(),
-        purchaseLists[i].dueAmount.toString(),
-        purchaseLists[i].dueAmount!.toDouble() <= 0 ? "Paid" : "Due",
-      ]);
-    } */
-    var data = await generateDueReportPdf(
+    final data = await generateDueReportPdf(
         dueList: duePartyList,
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));

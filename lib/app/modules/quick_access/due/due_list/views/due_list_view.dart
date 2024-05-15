@@ -100,41 +100,42 @@ class DueListView extends StatelessWidget {
                   : ListView.builder(
                       itemCount: controller.dueList.length,
                       itemBuilder: (context, index) {
-                        final transactionInfo = controller.dueList[index];
+                        final _data = controller.dueList[index];
 
-                        return TransactionInfoWidget(
-                          customerName: transactionInfo.party?.name,
-                          transactionID: transactionInfo.invoiceNumber ?? '',
-                          totalAmount: transactionInfo.invoiceTotalDue ?? 0,
-                          paidAmount: transactionInfo.totalDuePaidAmount,
-                          dueAmount: transactionInfo.currentDueAmount,
-                          dateTime: transactionInfo.invoiceDate,
-                          status: "Due",
-                          customOptions: ["Collect", "History"],
-                          customAction: (value) async {
-                            switch (value) {
-                              case "Collect":
-                                {
-                                  await Get.toNamed('/due-collection',
+                        return TransactionOverviewCard(
+                          customerName: _data.party?.name ?? 'N/A',
+                          invoiceNumber: _data.invoiceNumber ?? '',
+                          invoiceDate: _data.invoiceDate!,
+                          status: {},
+                          calcValues: {
+                            "Total": _data.invoiceTotalDue ?? 0,
+                            "Paid": _data.totalDuePaidAmount ?? 0,
+                            "Due": _data.currentDueAmount ?? 0,
+                          },
+                          customActionWidget: [
+                            DefaultTransactionAction<String>(
+                              dotActions: ["Collect", "History"]
+                                  .map(
+                                    (action) => PopupMenuItem<String>(
+                                      child: Text(action),
+                                      value: action.trim().toLowerCase(),
+                                    ),
+                                  )
+                                  .toList(),
+                              onSelected: (value) async => switch (value) {
+                                "collect" => await Get.toNamed(
+                                      '/due-collection',
                                       arguments: {
                                         'singleCollect': true,
-                                        'dueData': transactionInfo,
-                                      })?.then((value) => controller.update());
-                                }
-                                break;
-
-                              case "History":
-                                {
-                                  showDialog(
+                                        'dueData': _data,
+                                      })?.then((_) => controller.update()),
+                                "history" => showDialog(
                                     context: context,
                                     builder: (popupContext) =>
                                         _PaymentHistoryDialog(
-                                      totalDue:
-                                          transactionInfo.currentDueAmount ?? 0,
-                                      totalPaid:
-                                          transactionInfo.invoicePaidAmount ??
-                                              0,
-                                      dueData: transactionInfo.history,
+                                      totalDue: _data.currentDueAmount ?? 0,
+                                      totalPaid: _data.invoicePaidAmount ?? 0,
+                                      dueData: _data.history,
                                       onDateTap: (index) {
                                         Navigator.pop(popupContext);
                                         Get.toNamed(
@@ -143,63 +144,53 @@ class DueListView extends StatelessWidget {
                                             'invoiceData':
                                                 controller.getInvData(
                                               index,
-                                              transactionInfo,
+                                              _data,
                                             ),
                                           },
                                         );
                                       },
                                     ),
+                                  ),
+                                _ => null,
+                              },
+                              onPrint: () async {
+                                final _path =
+                                    await controller.getPdfDueCollectionReport(
+                                  dueData: _data,
+                                );
+
+                                if (_path == null) {
+                                  return showScaffoldToast(
+                                    context: context,
+                                    message:
+                                        'Unable to generate invoice! please try again.',
                                   );
                                 }
-                                break;
-                              default:
-                            }
-                          },
-                          onShareTap: () async {
-                            final String? _path =
-                                await controller.getPdfDueCollectionReport(
-                              dueData: transactionInfo,
-                            );
+                                await Get.toNamed(
+                                  '/invoice-print-setting',
+                                  arguments: {'pdfPath': _path},
+                                )?.then((_) => controller.update());
+                              },
+                              onShare: () async {
+                                final _path =
+                                    await controller.getPdfDueCollectionReport(
+                                  dueData: _data,
+                                );
 
-                            if (_path != null) {
-                              final result = await Share.shareXFiles(
+                                if (_path == null) {
+                                  return showScaffoldToast(
+                                    context: context,
+                                    message:
+                                        'Unable to generate invoice! please try again.',
+                                  );
+                                }
+                                await Share.shareXFiles(
                                   [XFile(_path)],
-                                  text: 'Invoice');
-
-                              if (result.status == ShareResultStatus.success) {
-                                print('Thank you for sharing the invoice!');
-                              }
-                            } else {
-                              return showScaffoldToast(
-                                context: context,
-                                message:
-                                    'Something went wrong, please try again',
-                              );
-                            }
-                          },
-                          onPrintTap: () async {
-                            final String? _path =
-                                await controller.getPdfDueCollectionReport(
-                              dueData: transactionInfo,
-                            );
-
-                            if (_path != null) {
-                              Get.toNamed(
-                                '/invoice-print-setting',
-                                arguments: {"pdfPath": _path},
-                              );
-                            } else {
-                              return showScaffoldToast(
-                                context: context,
-                                message:
-                                    'Something went wrong, please try again',
-                              );
-                            }
-                          },
-                        ).marginOnly(
-                          bottom: index + 1 == controller.dueList.length
-                              ? MediaQuery.of(context).size.height * 0.095
-                              : 0,
+                                  text: 'Due Invoice',
+                                );
+                              },
+                            ),
+                          ],
                         );
                       },
                     ),

@@ -48,7 +48,7 @@ class DueListController extends GetxController {
       if (result != null) {
         _data = result['data'] as DueListModel;
 
-        var _dueList = _makeDueList(_data.data?.dueList ?? []);
+        var _dueList = _makeDueList(_data.data?.dueParties ?? []);
 
         purchaseDue = _data.data?.purchaseDue ?? 0;
         salesDue = _data.data?.saleDue ?? 0;
@@ -63,21 +63,6 @@ class DueListController extends GetxController {
 
     update();
   }
-
-  /* Future<void> pagination({required int pageKey}) async {
-    // try {
-    final newItems = await getDueList();
-
-    // if (_isLastPage) {
-    //   pagingController.appendLastPage(newItems);
-    // } else {
-    //   final nextPageKey = pageKey + 1;
-    //   pagingController.appendPage(newItems, nextPageKey);
-    // }
-    // } catch (error) {
-    //   pagingController.error = error;
-    // }
-  } */
   //------------Due List Pagination Properties------------//
 
   List<DueData> _makeDueList(List<DueParty> dp) {
@@ -90,43 +75,55 @@ class DueListController extends GetxController {
         // Means Supplier's due
         if (dueParty.partyType == '1') {
           dueParty.purchase?.forEach(
-            (_purchaseDue) => _tempDueData.add(
-              DueData(
-                party: dueParty,
-                invoiceID: _purchaseDue.id,
-                invoiceNumber: _purchaseDue.purchaseInvoice,
-                invoiceDate: _purchaseDue.purchaseDate,
-                invoiceGrandTotal: _purchaseDue.grandTotal ?? 0,
-                invoiceTotalDue: _purchaseDue.dueAmount ?? 0,
-                invoicePaidAmount: _purchaseDue.paidAmount,
-                totalDuePaidAmount: (_purchaseDue.dueAmount ?? 0) -
-                    (_purchaseDue.payableDueAmount ?? 0),
-                currentDueAmount: _purchaseDue.payableDueAmount ?? 0,
-                dueType: DueType.PURCHASE,
-                history: (_purchaseDue.duePayments ?? []),
-              ),
-            ),
+            (_purchaseDue) {
+              final _invoice =
+                  (_purchaseDue.prefix != null && _purchaseDue.invoice != null)
+                      ? "${_purchaseDue.prefix}-${_purchaseDue.invoice}"
+                      : null;
+              _tempDueData.add(
+                DueData(
+                  party: dueParty,
+                  invoiceID: _purchaseDue.id,
+                  invoiceNumber: _invoice,
+                  invoiceDate: _purchaseDue.purchaseDate,
+                  invoiceGrandTotal: _purchaseDue.grandTotal ?? 0,
+                  invoiceTotalDue: _purchaseDue.dueAmount ?? 0,
+                  invoicePaidAmount: _purchaseDue.paidAmount,
+                  totalDuePaidAmount: (_purchaseDue.dueAmount ?? 0) -
+                      (_purchaseDue.payableDueAmount ?? 0),
+                  currentDueAmount: _purchaseDue.payableDueAmount ?? 0,
+                  dueType: DueType.PURCHASE,
+                  history: (_purchaseDue.duePayments ?? []),
+                ),
+              );
+            },
           );
         } else {
           dueParty.sales?.forEach(
-            (_salesDue) => _tempDueData.add(
-              DueData(
-                party: dueParty,
-                invoiceID: _salesDue.id,
-                invoiceNumber: _salesDue.invoice,
-                invoiceDate: _salesDue.saleDate,
-                invoiceGrandTotal: _salesDue.grandTotal ?? 0,
-                invoiceTotalDue: _salesDue.dueAmount ?? 0,
-                invoicePaidAmount: _salesDue.paidAmount,
-                totalDuePaidAmount: (_salesDue.dueAmount ?? 0) -
-                    (_salesDue.payableDueAmount ?? 0),
-                currentDueAmount: _salesDue.payableDueAmount ?? 0,
-                dueType: _salesDue.paymentTypeId == 5
-                    ? DueType.INSTALLMENT
-                    : DueType.SALES,
-                history: (_salesDue.dueCollects ?? []),
-              ),
-            ),
+            (_salesDue) {
+              final _invoice =
+                  (_salesDue.prefix != null && _salesDue.invoice != null)
+                      ? "${_salesDue.prefix}-${_salesDue.invoice}"
+                      : null;
+              _tempDueData.add(
+                DueData(
+                  party: dueParty,
+                  invoiceID: _salesDue.id,
+                  invoiceNumber: _invoice,
+                  invoiceDate: _salesDue.saleDate,
+                  invoiceGrandTotal: _salesDue.grandTotal ?? 0,
+                  invoiceTotalDue: _salesDue.dueAmount ?? 0,
+                  invoicePaidAmount: _salesDue.paidAmount,
+                  totalDuePaidAmount: (_salesDue.dueAmount ?? 0) -
+                      (_salesDue.payableDueAmount ?? 0),
+                  currentDueAmount: _salesDue.payableDueAmount ?? 0,
+                  dueType: _salesDue.paymentTypeId == 5
+                      ? DueType.INSTALLMENT
+                      : DueType.SALES,
+                  history: (_salesDue.dueCollects ?? []),
+                ),
+              );
+            },
           );
         }
       },

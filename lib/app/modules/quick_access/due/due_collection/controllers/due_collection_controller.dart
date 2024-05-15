@@ -133,7 +133,7 @@ class DueCollectionController extends GetxController {
 
       var _dataList = _data["data"] as dlm.DueListModel?;
 
-      customerList(_dataList?.data?.dueList ?? <dlm.DueParty>[]);
+      customerList(_dataList?.data?.dueParties ?? <dlm.DueParty>[]);
     } catch (error) {
       print('Error fetching customer list: $error');
       customerList([]);
@@ -149,17 +149,17 @@ class DueCollectionController extends GetxController {
 
     if (party.partyType == "1") {
       for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
-        print(dueInv.purchaseInvoice);
+        // print(dueInv.purchaseInvoice);
         partyDueData.add(dd.DueData(
           party: party,
           invoiceID: dueInv.id,
-          invoiceNumber: dueInv.purchaseInvoice,
+          // invoiceNumber: dueInv.purchaseInvoice,
           currentDueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.PURCHASE,
         ));
       }
     } else {
-      for (var dueInv in party.sales ?? <dlm.Sale>[]) {
+      for (var dueInv in party.sales ?? <dlm.Purchase>[]) {
         partyDueData.add(dd.DueData(
           party: party,
           invoiceID: dueInv.id,
