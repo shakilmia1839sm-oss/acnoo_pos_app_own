@@ -23,6 +23,7 @@ import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
 import '../../../../../data/products/types/types_model.dart' as pTm;
 import '../../../../../data/products/units/units_repo.dart';
+import '../../purchase_list/controllers/purchase_list_controller.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/warehouse/warehouse_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
@@ -563,11 +564,7 @@ class AddPurchaseController extends GetxController {
                   result['message']?['message']?.toString() ?? 'Unknown Error',
             );
           } else {
-            purchaseRepo.items.clear();
-            purchaseRepo.updatePurchaseList();
-            productRepo.updateProductList();
-            partiesRepo.updatePartiesList();
-
+            await _updateDependency();
             pLm.PurchaseData? _purchaseInvoiceData = pLm.PurchaseData.fromJson(
                 result['message']?['data']?['purchase']);
             Get.offNamed(
@@ -620,10 +617,7 @@ class AddPurchaseController extends GetxController {
                   'Unknown Error',
             );
           } else {
-            purchaseRepo.items.clear();
-            purchaseRepo.updatePurchaseList();
-            productRepo.updateProductList();
-            partiesRepo.updatePartiesList();
+            await _updateDependency();
 
             pLm.PurchaseData? _purchaseInvoiceData = pLm.PurchaseData.fromJson(
                 result['message']?['data']?['purchase']);
@@ -638,6 +632,26 @@ class AddPurchaseController extends GetxController {
     );
   }
   //---------Edit Purchase Function----------//
+
+  Future<void> _updateDependency() async {
+    if (Get.isRegistered<PurchaseListController>()) {
+      await Future.sync(
+        () => Get.find<PurchaseListController>().pagingController.refresh(),
+      );
+    } else {
+      await Future.sync(
+        () => Get.put<PurchaseListController>(PurchaseListController())
+            .pagingController
+            .refresh(),
+      );
+    }
+    purchaseRepo.items.clear();
+    await Future.wait([
+      purchaseRepo.updatePurchaseList(),
+      productRepo.updateProductList(),
+      partiesRepo.updatePartiesList(),
+    ]);
+  }
 
   @override
   void onInit() async {
