@@ -114,7 +114,7 @@ class AddSalesController extends GetxController {
     // Get Party Data
 
     // Get Sale Details
-    invoiceNoController.text = "${_data.prefix ?? ''}-${_data.invoice ?? ''}";
+    invoiceNoController.text = "${_data.prefix ?? ''}${_data.invoice ?? ''}";
     if (_data.saleDate != null) {
       dateController.text = DateFormat("dd/MM/yyyy").format(_data.saleDate!);
       timeController.text = DateFormat("hh:mm a").format(_data.saleDate!);
@@ -1237,7 +1237,8 @@ class AddSalesController extends GetxController {
       timeController.text = DateFormat('hh:mm a').format(DateTime.now());
       await userInfoRepo.getNextInvoice().then((value) {
         if (value != null) {
-          invoiceNoController.text = value.saleInvoice ?? '';
+          invoiceNoController.text =
+              value.saleInvoice?.split('-').join('') ?? '';
         }
       });
     }
