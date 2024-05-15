@@ -78,7 +78,7 @@ class DueListController extends GetxController {
             (_purchaseDue) {
               final _invoice =
                   (_purchaseDue.prefix != null && _purchaseDue.invoice != null)
-                      ? "${_purchaseDue.prefix}-${_purchaseDue.invoice}"
+                      ? "${_purchaseDue.prefix}${_purchaseDue.invoice}"
                       : null;
               _tempDueData.add(
                 DueData(
@@ -103,7 +103,7 @@ class DueListController extends GetxController {
             (_salesDue) {
               final _invoice =
                   (_salesDue.prefix != null && _salesDue.invoice != null)
-                      ? "${_salesDue.prefix}-${_salesDue.invoice}"
+                      ? "${_salesDue.prefix}${_salesDue.invoice}"
                       : null;
               _tempDueData.add(
                 DueData(
