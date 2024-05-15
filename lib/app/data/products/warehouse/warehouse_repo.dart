@@ -304,42 +304,48 @@ class WarehouseRepository {
     num totalAmount = 0,
     required List<TransactionableProduct> items,
   }) async {
-    final _formData = {
+    final _formData = dio.FormData.fromMap({
       "transfer_date": transferDate,
       "from_warehouse_id": fromWarehouse,
       "to_warehouse_id": toWarehouse,
       "quantity": totalQty,
       "free_quantity": totalFreeQty,
       "amount": totalAmount,
-    };
+    });
 
     if (items.isNotEmpty) {
-      Map<String, dynamic> _itemEntries = {};
-
+      List<MapEntry<String, String>> _itemEntries = [];
       for (int i = 0; i < items.length; i++) {
         final _item = items[i];
         final _hasSerial = (_item.selectedSerialNo?.isNotEmpty ?? false) &&
             (_item.selectedfreeSerialNo?.isNotEmpty ?? false);
 
-        _itemEntries["item[$i][stock_id]"] = _item.variationId;
-        _itemEntries["item[$i][quantity]"] = _item.quantity;
-        _itemEntries["item[$i][free_quantity]"] = _item.freeQuantity;
-        if (_hasSerial)
-          _item.selectedSerialNo?.asMap().entries.forEach((sl) {
-            _itemEntries["item[$i][serial_no][${sl.key}]"] = sl.value;
-          });
-
-        if (_hasSerial)
-          _item.selectedfreeSerialNo?.asMap().entries.forEach((sl) {
-            _itemEntries["item[$i][free_serial_no][${sl.key}]"] = sl.value;
-          });
+        _itemEntries.addAll(
+          [
+            MapEntry("item[$i][stock_id]", _item.variationId.toString()),
+            MapEntry("item[$i][quantity]", _item.quantity.toString()),
+            MapEntry("item[$i][free_quantity]", _item.freeQuantity.toString()),
+            if (_hasSerial)
+              ..._item.selectedSerialNo!.asMap().entries.map(
+                    (sl) =>
+                        MapEntry("item[$i][serial_no][${sl.key}]", sl.value),
+                  ),
+            if (_hasSerial)
+              ..._item.selectedfreeSerialNo!.asMap().entries.map(
+                    (sl) => MapEntry(
+                      "item[$i][free_serial_no][${sl.key}]",
+                      sl.value,
+                    ),
+                  )
+          ],
+        );
       }
 
-      _formData.addAll(_itemEntries);
+      _formData.fields.addAll(_itemEntries);
     }
 
     final _d = <String, dynamic>{};
-    _formData.entries.forEach((element) {
+    _formData.fields.forEach((element) {
       _d[element.key] = element.value;
     });
 
@@ -415,7 +421,7 @@ class WarehouseRepository {
     log(jsonEncode(_d));
 
     try {
-      dio.Response _response = await _dioClient.patch(
+      dio.Response _response = await _dioClient.put(
         _apiConf.stockTransfer + '/$transferId',
         options: dio.Options(
           headers: _getHeaders(token: _getJWT()),

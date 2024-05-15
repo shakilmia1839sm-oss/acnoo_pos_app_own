@@ -163,7 +163,12 @@ class StockTransferView extends StatelessWidget {
                             },
                           ),
                         ],
-                        onChanged: (value) => fromWarehouse.value = value,
+                        onChanged: (value) {
+                          if (fromWarehouse.value != value) {
+                            controller.selectedProducts.clear();
+                          }
+                          fromWarehouse.value = value;
+                        },
                         validator: (value) {
                           if (value == controller.selectedToWarehouse.value) {
                             return "Both warehouse cannot be the same";
