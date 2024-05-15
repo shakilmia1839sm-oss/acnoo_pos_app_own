@@ -1,12 +1,12 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/helpers/extensions.dart';
-import '../../core/helpers/number_formatter.dart';
 import '../data/business/parties/parties_model.dart';
 import '../shared_controller/image_picker_controller.dart';
 import 'constants.dart';
@@ -392,7 +392,7 @@ class AcnooInfoCard extends StatelessWidget {
 //Acnoo Chip Style Discount TextFiled
 class AcnooDiscountChip extends StatelessWidget {
   const AcnooDiscountChip({
-    Key? key,
+    super.key,
     this.height,
     this.width,
     this.chipColor,
@@ -406,7 +406,8 @@ class AcnooDiscountChip extends StatelessWidget {
     this.onChanged,
     this.validator,
     this.chipController,
-  }) : super(key: key);
+    this.inputFormatters,
+  });
 
   final double? height;
   final double? width;
@@ -419,8 +420,9 @@ class AcnooDiscountChip extends StatelessWidget {
   final bool readOnly;
   final Function()? onTap;
   final Function(String value)? onChanged;
-  final String? Function(String?)? validator;
+  final String? Function(String? value)? validator;
   final TextEditingController? chipController;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -468,9 +470,7 @@ class AcnooDiscountChip extends StatelessWidget {
             onChanged: onChanged,
             maxLength: maxLength,
             keyboardType: TextInputType.number,
-            inputFormatters: [
-              AcnooInputNumberFormatter.commaSeparator,
-            ],
+            inputFormatters: inputFormatters,
           ),
         ),
       ]),

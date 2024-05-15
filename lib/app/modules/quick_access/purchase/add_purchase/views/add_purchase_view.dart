@@ -1293,7 +1293,6 @@ class AddPurchaseView extends StatelessWidget {
                                                           children: [
                                                             //Tax In Percent
                                                             AcnooDiscountChip(
-                                                              maxLength: 3,
                                                               chipController:
                                                                   controller
                                                                       .vatInPercentController,
@@ -1323,10 +1322,16 @@ class AddPurchaseView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
-                                                              onTap: () => AcnooUtils
-                                                                  .clearIfZero(
-                                                                      controller
-                                                                          .vatInPercentController),
+                                                              inputFormatters: [
+                                                                AcnooInputNumberFormatter
+                                                                    .percentSeparator,
+                                                              ],
+                                                              onTap: () =>
+                                                                  AcnooUtils
+                                                                      .clearIfZero(
+                                                                controller
+                                                                    .vatInPercentController,
+                                                              ),
                                                             ),
                                                             const RSizedBox(
                                                                 width: 10),
@@ -1359,10 +1364,16 @@ class AddPurchaseView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
-                                                              onTap: () => AcnooUtils
-                                                                  .clearIfZero(
-                                                                      controller
-                                                                          .vatInCashController),
+                                                              inputFormatters: [
+                                                                AcnooInputNumberFormatter
+                                                                    .commaSeparator
+                                                              ],
+                                                              onTap: () =>
+                                                                  AcnooUtils
+                                                                      .clearIfZero(
+                                                                controller
+                                                                    .vatInCashController,
+                                                              ),
                                                             ),
                                                           ],
                                                         ),
@@ -1396,7 +1407,6 @@ class AddPurchaseView extends StatelessWidget {
                                                               chipController:
                                                                   controller
                                                                       .discountInPercentController,
-                                                              maxLength: 3,
                                                               height: 35,
                                                               chipColor:
                                                                   AcnooAppColors
@@ -1407,6 +1417,10 @@ class AddPurchaseView extends StatelessWidget {
                                                                 controller
                                                                     .discountInPercentController,
                                                               ),
+                                                              inputFormatters: [
+                                                                AcnooInputNumberFormatter
+                                                                    .percentSeparator,
+                                                              ],
                                                               onChanged:
                                                                   (value) {
                                                                 controller
@@ -1433,7 +1447,8 @@ class AddPurchaseView extends StatelessWidget {
                                                               },
                                                             ),
                                                             const RSizedBox(
-                                                                width: 10),
+                                                              width: 10,
+                                                            ),
 
                                                             //Discount In Cash
                                                             AcnooDiscountChip(
@@ -1458,6 +1473,10 @@ class AddPurchaseView extends StatelessWidget {
                                                                 controller
                                                                     .update();
                                                               },
+                                                              inputFormatters: [
+                                                                AcnooInputNumberFormatter
+                                                                    .commaSeparator,
+                                                              ],
                                                               onTap: () => AcnooUtils
                                                                   .clearIfZero(
                                                                       controller
