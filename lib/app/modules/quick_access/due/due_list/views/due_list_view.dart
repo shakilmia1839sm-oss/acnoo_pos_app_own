@@ -12,6 +12,7 @@ import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
+import '../../model/due_model.dart' as dm;
 import '../controllers/due_list_controller.dart';
 
 class DueListView extends StatelessWidget {
@@ -43,7 +44,7 @@ class DueListView extends StatelessWidget {
                     child: OverviewContainer(
                       amount: controller.salesDue,
                       title: 'Customer Due',
-                      bgColor: Color(0xffFFD9D9),
+                      bgColor: const Color(0xffD7FFEE),
                     ),
                   ),
                   const Gap(10),
@@ -51,7 +52,7 @@ class DueListView extends StatelessWidget {
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
                       title: 'Supplier Due',
-                      bgColor: Color(0xffD7FFEE),
+                      bgColor: const Color(0xffFFD9D9),
                     ),
                   ),
                 ],
@@ -106,11 +107,28 @@ class DueListView extends StatelessWidget {
                           customerName: _data.party?.name ?? 'N/A',
                           invoiceNumber: _data.invoiceNumber ?? '',
                           invoiceDate: _data.invoiceDate!,
-                          status: {},
+                          currentStatus: switch (_data.dueType) {
+                            dm.DueType.SALES => "Sale Due",
+                            dm.DueType.PURCHASE => "Purchase Due",
+                            dm.DueType.INSTALLMENT => "Installment",
+                          },
+                          status: {
+                            "Sale Due": AcnooAppColors.k09,
+                            "Purchase Due": AcnooAppColors.k06,
+                          },
                           calcValues: {
                             "Total": _data.invoiceTotalDue ?? 0,
                             "Paid": _data.totalDuePaidAmount ?? 0,
                             "Due": _data.currentDueAmount ?? 0,
+                          },
+                          calcValuesStyle: {
+                            "Due": Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: AcnooAppColors.k05,
+                                  fontWeight: FontWeight.w500,
+                                ),
                           },
                           customActionWidget: [
                             DefaultTransactionAction<String>(
