@@ -142,6 +142,7 @@ class PurchaseData {
   num? grandTotal;
   String? paidStatus;
   num? paidAmount;
+  num? paidAllAmount;
   num? dueAmount;
   num? payableDueAmount;
   int? status;
@@ -177,6 +178,7 @@ class PurchaseData {
     this.grandTotal,
     this.paidStatus,
     this.paidAmount,
+    this.paidAllAmount,
     this.dueAmount,
     this.payableDueAmount,
     this.status,
@@ -211,6 +213,7 @@ class PurchaseData {
         vatPercent: json["vat_percent"],
         serviceCharge: json["service_charge"],
         grandTotal: json["grand_total"],
+        paidAllAmount: json["paid_all_amount"],
         paidStatus: json["paid_status"],
         paidAmount: json["paid_amount"],
         dueAmount: json["due_amount"],
@@ -265,6 +268,7 @@ class PurchaseData {
         "grand_total": grandTotal,
         "paid_status": paidStatus,
         "paid_amount": paidAmount,
+        "paid_all_amount": paidAllAmount,
         "due_amount": dueAmount,
         "payable_due_amount": payableDueAmount,
         "status": status,

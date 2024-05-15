@@ -149,8 +149,7 @@ class PurchaseListView extends StatelessWidget {
                     invoiceDate: item.purchaseDate!,
                     calcValues: <String, num>{
                       "Total": item.grandTotal ?? 0,
-                      "Paid": ((item.grandTotal ?? 0) -
-                          (item.payableDueAmount ?? 0)),
+                      "Paid": item.paidAllAmount ?? 0,
                       "Due": item.payableDueAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
