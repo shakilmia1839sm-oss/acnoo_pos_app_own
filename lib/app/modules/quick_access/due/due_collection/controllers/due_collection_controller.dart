@@ -213,7 +213,7 @@ class DueCollectionController extends GetxController {
       asyncFunction: () async {
         Map<String, dynamic>? result = await dueListRepo.collectDue(
           isSaleDue: dueInvoice.value?.dueType == dd.DueType.SALES,
-          dueId: dueInvoice.value!.invoiceID!,
+          dueId: dueInvoice.value?.invoiceID,
           userID: userInfoRepo.userInfo!.id!,
           paidAmount: num.tryParse(paidAmountController.text.removeComma) ?? 0,
           collectDate: dateController.text.addTimeWithDate(timeController.text),

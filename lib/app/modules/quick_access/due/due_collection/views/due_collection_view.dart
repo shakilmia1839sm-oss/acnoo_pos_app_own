@@ -614,6 +614,13 @@ class DueCollectionView extends StatelessWidget {
                                                     value.isEmpty) {
                                                   return "Please Enter Amount";
                                                 }
+                                                final _inputValue =
+                                                    num.tryParse(value
+                                                            .removeComma) ??
+                                                        0;
+                                                if (_inputValue <= 0) {
+                                                  return "Must be greater than 0";
+                                                }
                                                 return null;
                                               },
                                               onTap: () => AcnooUtils

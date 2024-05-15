@@ -104,7 +104,7 @@ class _DueListRepository {
   }
 
   Future<Map<String, dynamic>?> collectDue({
-    required int dueId,
+    int? dueId,
     bool isSaleDue = true,
     required int userID,
     required num paidAmount,
