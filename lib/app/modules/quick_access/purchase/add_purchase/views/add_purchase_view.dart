@@ -396,7 +396,8 @@ class AddPurchaseView extends StatelessWidget {
                                           onTrailingTap: () async {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
-                                              '/parties-list',
+                                              '/add-parties',
+                                              arguments: {'isEditMode': false},
                                             )
                                                 ?.then((_) => controller
                                                     .updateSupplierList())
@@ -417,7 +418,10 @@ class AddPurchaseView extends StatelessWidget {
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
                                               await Get.toNamed(
-                                                '/parties-list',
+                                                '/add-parties',
+                                                arguments: {
+                                                  'isEditMode': false
+                                                },
                                               )
                                                   ?.then((_) => controller
                                                       .updateSupplierList())
