@@ -251,8 +251,10 @@ class DueCollectionView extends StatelessWidget {
                                           context: context,
                                           initialTime: TimeOfDay.now(),
                                         ).then(
-                                          (value) => controller.timeController
-                                              .text = value!.format(context),
+                                          (value) => value == null
+                                              ? null
+                                              : controller.timeController.text =
+                                                  value.format(context),
                                         ),
                                       ),
                                     ),
