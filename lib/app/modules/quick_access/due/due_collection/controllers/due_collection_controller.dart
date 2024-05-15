@@ -85,7 +85,7 @@ class DueCollectionController extends GetxController {
       selectedParty.value = _data.party;
       partyListController.text = selectedParty.value?.name ?? '';
       invoiceDueAmount(_data.currentDueAmount);
-      dueAmount(_data.currentDueAmount);
+      remainingDue(_data.currentDueAmount);
     }
   }
 
@@ -101,17 +101,22 @@ class DueCollectionController extends GetxController {
   int? selectedMobileBank;
 
   RxNum invoiceDueAmount = RxNum(0);
-  RxNum dueAmount = RxNum(0);
+  RxNum remainingDue = RxNum(0);
   void handleDueCalculation(String value) {
     num _paidPaidAmount = num.tryParse(value) ?? 0;
-    num _dueAmount = dueInvoice.value?.currentDueAmount ?? 0;
+    num _dueAmount = (dueInvoice.value == null &&
+            (selectedParty.value != null &&
+                (selectedParty.value?.balance ?? 0) < 0))
+        ? (selectedParty.value?.balance ?? 0).abs()
+        : dueInvoice.value?.currentDueAmount ?? 0;
+
     if (_paidPaidAmount > _dueAmount) {
       paidAmountController.clear();
-      dueAmount(_dueAmount);
+      remainingDue(_dueAmount);
       showScaffoldToast(context: Get.context!, message: 'Invalid Paid Amount');
       return;
     }
-    dueAmount(_dueAmount - _paidPaidAmount);
+    remainingDue(_dueAmount - _paidPaidAmount);
   }
   //-----------Selected Data-----------//
 
@@ -149,21 +154,26 @@ class DueCollectionController extends GetxController {
 
     if (party.partyType == "1") {
       for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
-        // print(dueInv.purchaseInvoice);
+        final _invoice = (dueInv.invoice != null && dueInv.prefix != null)
+            ? "${dueInv.prefix}-${dueInv.invoice}"
+            : null;
         partyDueData.add(dd.DueData(
           party: party,
           invoiceID: dueInv.id,
-          // invoiceNumber: dueInv.purchaseInvoice,
+          invoiceNumber: _invoice,
           currentDueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.PURCHASE,
         ));
       }
     } else {
       for (var dueInv in party.sales ?? <dlm.Purchase>[]) {
+        final _invoice = (dueInv.invoice != null && dueInv.prefix != null)
+            ? "${dueInv.prefix}-${dueInv.invoice}"
+            : null;
         partyDueData.add(dd.DueData(
           party: party,
           invoiceID: dueInv.id,
-          invoiceNumber: dueInv.invoice,
+          invoiceNumber: _invoice,
           currentDueAmount: dueInv.payableDueAmount ?? 0,
           dueType: dd.DueType.SALES,
         ));
