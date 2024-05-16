@@ -53,10 +53,10 @@ class WarehouseRepository {
     ),
   )..interceptors.add(
       PrettyDioLogger(
-        requestHeader: false,
-        requestBody: false,
-        responseBody: false,
-        compact: false,
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: true,
       ),
     );
   final dio.CancelToken _cancelToken = dio.CancelToken();
