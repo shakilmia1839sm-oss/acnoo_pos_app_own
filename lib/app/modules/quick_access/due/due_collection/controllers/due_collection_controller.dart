@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/app/data/business/parties/parties_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -29,6 +30,8 @@ class DueCollectionController extends GetxController {
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final saleRepo = SalesRepoSingleton.instance;
   final bankRepo = BanksRepoSingleton.instance;
+  final partiesRepo = PartiesRepoSingleton.instance;
+  //---------Api Repos----------//
 
   RxBool isLoading = false.obs;
   Future<void> getApiData() async {
@@ -183,10 +186,10 @@ class DueCollectionController extends GetxController {
   //-------Party Due Data--------//
 
   //-------Handle Due Collection--------//
-  void handleDueCollect({
+  Future<void> handleDueCollect({
     Widget? loadingWidget,
     required Widget statusWidget,
-  }) {
+  }) async {
     int? _bankId;
     String? _transactionID;
 
@@ -209,12 +212,13 @@ class DueCollectionController extends GetxController {
         break;
     }
 
-    Get.showOverlay(
+    await Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await dueListRepo.collectDue(
-          isSaleDue: dueInvoice.value?.dueType == dd.DueType.SALES,
+          isSaleDue: selectedParty.value?.partyType != '1',
           dueId: dueInvoice.value?.invoiceID,
           userID: userInfoRepo.userInfo!.id!,
+          partyId: selectedParty.value?.id,
           paidAmount: num.tryParse(paidAmountController.text.removeComma) ?? 0,
           collectDate: dateController.text.addTimeWithDate(timeController.text),
           paymentTypeID: selectedPaymentType.value!.id,
@@ -291,6 +295,10 @@ class DueCollectionController extends GetxController {
         () => Get.put<DueListController>(DueListController()).getDueList(),
       );
     }
+
+    await Future.wait([
+      partiesRepo.updatePartiesList(),
+    ]);
   }
   //-------Update Dependency--------//
 

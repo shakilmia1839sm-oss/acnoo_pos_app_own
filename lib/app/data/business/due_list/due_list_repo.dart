@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
@@ -19,11 +20,17 @@ class _DueListRepository {
 
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
-  dio.Dio dioClient = dio.Dio();
+  dio.Dio _dioClient = dio.Dio()
+    ..interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        compact: false,
+      ),
+    );
 
-  Future<void> updateDueList() async {
-    dueListModel = await _fetchDueData();
-  }
+  Future<void> updateDueList() async => dueListModel = await _fetchDueData();
 
   Future<bool> getDueList() async {
     bool loadingComplete = true;
@@ -105,6 +112,7 @@ class _DueListRepository {
 
   Future<Map<String, dynamic>?> collectDue({
     int? dueId,
+    int? partyId,
     bool isSaleDue = true,
     required int userID,
     required num paidAmount,
@@ -120,6 +128,7 @@ class _DueListRepository {
     String _token = await _getJWT();
     dio.FormData _dueData = dio.FormData.fromMap({
       (isSaleDue ? "sale_id" : 'purchase_id'): dueId,
+      "party_id": partyId,
       "user_id": userID,
       "amount": paidAmount,
       "collect_date": collectDate,
@@ -137,7 +146,7 @@ class _DueListRepository {
     print(reqRes);
 
     try {
-      dio.Response response = await dioClient.post(
+      dio.Response response = await _dioClient.post(
         _apiConf.baseUrl +
             (isSaleDue ? _apiConf.dueCollect : _apiConf.duePayment),
         options: dio.Options(
