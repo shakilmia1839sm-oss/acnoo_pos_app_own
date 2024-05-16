@@ -46,6 +46,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
               ...(returnedItem.saleFreeSerialNo ?? [])
             ],
             freeSerialNo: returnedItem.freeSerialNo,
+            totalPrice: returnedItem.totalPrice,
           ));
         }
       });
@@ -70,6 +71,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
             freeQuantity: returnedItem.freeQuantity,
             serialNo: returnedItem.serialNo,
             freeSerialNo: returnedItem.freeSerialNo,
+            totalPrice: returnedItem.totalPrice,
           ));
         }
       });
