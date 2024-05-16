@@ -234,6 +234,8 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           saleReturn?.paidDue ??
           purchaseData?.payableDueAmount ??
           purchaseReturn?.paidDue,
+      previousDueAmount:
+          saleData?.previousDue ?? purchaseData?.previousDueAmount,
     ),
   );
 }

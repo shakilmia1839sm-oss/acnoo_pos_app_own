@@ -145,6 +145,7 @@ class PurchaseData {
   num? paidAllAmount;
   num? dueAmount;
   num? payableDueAmount;
+  num? previousDueAmount;
   int? status;
   int? paymentTypeId;
   String? paymentAccountCard;
@@ -181,6 +182,7 @@ class PurchaseData {
     this.paidAllAmount,
     this.dueAmount,
     this.payableDueAmount,
+    this.previousDueAmount,
     this.status,
     this.paymentTypeId,
     this.paymentAccountCard,
@@ -218,6 +220,7 @@ class PurchaseData {
         paidAmount: json["paid_amount"],
         dueAmount: json["due_amount"],
         payableDueAmount: json["payable_due_amount"],
+        previousDueAmount: json["previous_due_amount"],
         status: json["status"],
         paymentTypeId: json["payment_type_id"],
         paymentAccountCard: json["payment_account_card"],
