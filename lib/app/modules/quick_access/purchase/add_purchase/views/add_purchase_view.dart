@@ -100,12 +100,11 @@ class AddPurchaseView extends StatelessWidget {
 
                         if (!primaryValid) return;
 
-                        if (!walletValidation) {
-                          showScaffoldToast(
+                        if (!walletValidation && !(controller.isEditMode)) {
+                          return showScaffoldToast(
                             context: context,
                             message: 'Insufficient wallet amount',
                           );
-                          return;
                         }
 
                         if (controller.isEditMode) {
