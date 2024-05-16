@@ -345,6 +345,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
                   4 => 'Mobile Banking',
                   5 => 'Loan',
                   6 => 'Due',
+                  7 => 'Wallet',
                   _ => 'Cash'
                 }),
                 style: pw.Theme.of(context).header5,
