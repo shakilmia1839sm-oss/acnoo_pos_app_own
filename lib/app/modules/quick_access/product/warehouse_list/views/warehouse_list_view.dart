@@ -543,6 +543,7 @@ class __StockTransferList extends StatelessWidget {
             child: PagedListView(
               pagingController: controller.stockTransferPaging,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsets.only(bottom: 80),
               builderDelegate: PagedChildBuilderDelegate<stlm.StockTransfer>(
                 itemBuilder: (context, item, index) {
                   return __buildInvoiceTile(context, item);
