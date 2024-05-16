@@ -56,7 +56,7 @@ class AddPurchaseReturnController extends GetxController {
 
     // Set Return Invoice Number
     if (_data.prefix?.isNotEmpty == true && _data.invoice?.isNotEmpty == true) {
-      invoiceNumberController.text = "${_data.prefix}-${_data.invoice}";
+      invoiceNumberController.text = "${_data.prefix}${_data.invoice}";
       _returnId = _data.id;
       purchaseId = _data.purchaseId;
     }
@@ -81,7 +81,7 @@ class AddPurchaseReturnController extends GetxController {
       _purchaseList.forEach(
         (pItem) {
           final _returnedItem = _returnList.firstWhereOrNull(
-            (element) => element.productId == pItem.productId,
+            (element) => element.stockCode == pItem.stockCode,
           );
 
           final bool _isVariation =

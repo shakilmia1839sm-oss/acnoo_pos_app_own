@@ -36,7 +36,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
 
     saleReturn?.sale?.saleDetails?.forEach((saleItem) {
       saleReturn.saleReturnDetails?.forEach((returnedItem) {
-        if (saleItem.productId == returnedItem.productId) {
+        if (saleItem.stockCode == returnedItem.stockCode) {
           _returnedList.add(saleItem.copyWith(
             quantity: (returnedItem.quantity ?? 0) +
                 (returnedItem.saleFreeQuantity ?? 0),
@@ -65,7 +65,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
 
     purchaseReturn?.purchase?.purchaseDetails?.forEach((purchaseItem) {
       purchaseReturn.purchaseReturnDetails?.forEach((returnedItem) {
-        if (purchaseItem.productId == returnedItem.productId) {
+        if (purchaseItem.stockCode == returnedItem.stockCode) {
           _returnedList.add(purchaseItem.copyWith(
             quantity: returnedItem.quantity,
             freeQuantity: returnedItem.freeQuantity,

@@ -294,7 +294,7 @@ class AddSaleReturnController extends GetxController {
       _saleList.forEach(
         (sItem) {
           final _returnedItem = _returnList.firstWhereOrNull(
-            (element) => element.productId == sItem.productId,
+            (element) => element.stockCode == sItem.stockCode,
           );
 
           final bool _isVariation =
