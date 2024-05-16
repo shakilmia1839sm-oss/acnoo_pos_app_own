@@ -92,20 +92,7 @@ class AddPurchaseView extends StatelessWidget {
                                 (controller.formKey.currentState?.validate() ??
                                     false);
 
-                        final walletValidation =
-                            controller.selectedPaymentType.value?.id != 7 ||
-                                controller.paidAmount <=
-                                    (controller.selectedParty.value?.balance ??
-                                        0);
-
                         if (!primaryValid) return;
-
-                        if (!walletValidation && !(controller.isEditMode)) {
-                          return showScaffoldToast(
-                            context: context,
-                            message: 'Insufficient wallet amount',
-                          );
-                        }
 
                         if (controller.isEditMode) {
                           controller.handleEditPurchase();
