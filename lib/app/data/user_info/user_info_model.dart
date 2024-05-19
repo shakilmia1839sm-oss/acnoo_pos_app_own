@@ -48,7 +48,6 @@ class UserInfo {
   String? phone;
   DateTime? dob;
   String? address;
-  String? countryCode;
   String? image;
   String? nidImage;
   String? lang;
@@ -71,7 +70,6 @@ class UserInfo {
     this.phone,
     this.dob,
     this.address,
-    this.countryCode,
     this.image,
     this.nidImage,
     this.lang,
@@ -95,7 +93,6 @@ class UserInfo {
         phone: json["phone"],
         dob: json["dob"] == null ? null : DateTime.parse(json["dob"]),
         address: json["address"],
-        countryCode: json["country_code"],
         image: json["image"],
         nidImage: json["nid_image"],
         lang: json["lang"],
@@ -132,7 +129,6 @@ class UserInfo {
         "dob":
             "${dob!.year.toString().padLeft(4, '0')}-${dob!.month.toString().padLeft(2, '0')}-${dob!.day.toString().padLeft(2, '0')}",
         "address": address,
-        "country_code": countryCode,
         "image": image,
         "nid_image": nidImage,
         "lang": lang,
@@ -163,6 +159,7 @@ class Business {
   DateTime? deletedAt;
   BusinessCategory? businessCategory;
   Plan? plan;
+  SubscriptionActive? subscriptionActive;
   Country? country;
 
   Business({
@@ -180,6 +177,7 @@ class Business {
     this.deletedAt,
     this.businessCategory,
     this.plan,
+    this.subscriptionActive,
     this.country,
   });
 
@@ -206,6 +204,9 @@ class Business {
             ? null
             : BusinessCategory.fromJson(json["business_category"]),
         plan: json["plan"] == null ? null : Plan.fromJson(json["plan"]),
+        subscriptionActive: json["subscription_active"] == null
+            ? null
+            : SubscriptionActive.fromJson(json["subscription_active"]),
         country:
             json["country"] == null ? null : Country.fromJson(json["country"]),
       );
@@ -225,6 +226,7 @@ class Business {
         "deleted_at": deletedAt?.toIso8601String(),
         "business_category": businessCategory?.toJson(),
         "plan": plan?.toJson(),
+        "subscription_active": subscriptionActive?.toJson(),
         "country": country?.toJson(),
       };
 }
@@ -233,20 +235,11 @@ class BusinessCategory {
   int? id;
   String? name;
   String? description;
-  /*
-  int? status;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  */
+
   BusinessCategory({
     this.id,
     this.name,
     this.description,
-    /*
-    this.status,
-    this.createdAt,
-    this.updatedAt,
-    */
   });
 
   factory BusinessCategory.fromJson(Map<String, dynamic> json) =>
@@ -254,26 +247,12 @@ class BusinessCategory {
         id: json["id"],
         name: json["name"],
         description: json["description"],
-        /*
-        status: json["status"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        updatedAt: json["updated_at"] == null
-            ? null
-            : DateTime.parse(json["updated_at"]),
-        */
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
         "description": description,
-        /*
-        "status": status,
-        "created_at": createdAt?.toIso8601String(),
-        "updated_at": updatedAt?.toIso8601String(),
-        */
       };
 }
 
@@ -297,26 +276,6 @@ class Country {
       };
 }
 
-class Language {
-  String? name;
-  String? alias;
-
-  Language({
-    this.name,
-    this.alias,
-  });
-
-  factory Language.fromJson(Map<String, dynamic> json) => Language(
-        name: json["name"],
-        alias: json["alias"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "name": name,
-        "alias": alias,
-      };
-}
-
 class Plan {
   int? id;
   int? creatorId;
@@ -326,7 +285,7 @@ class Plan {
   num? price;
   num? salesPrice;
   num? discount;
-  int? duration;
+  num? duration;
   String? durationType;
   List<Feature>? features;
   String? status;
@@ -415,6 +374,70 @@ class Feature {
         "name": name,
         "details": details,
         "status": status,
+      };
+}
+
+class SubscriptionActive {
+  int? id;
+  int? businessId;
+  int? duration;
+  String? durationType;
+  DateTime? startedAt;
+  DateTime? endedAt;
+  int? status;
+
+  SubscriptionActive({
+    this.id,
+    this.businessId,
+    this.duration,
+    this.durationType,
+    this.startedAt,
+    this.endedAt,
+    this.status,
+  });
+
+  factory SubscriptionActive.fromJson(Map<String, dynamic> json) =>
+      SubscriptionActive(
+        id: json["id"],
+        businessId: json["business_id"],
+        duration: json["duration"],
+        durationType: json["duration_type"],
+        startedAt: json["started_at"] == null
+            ? null
+            : DateTime.parse(json["started_at"]),
+        endedAt:
+            json["ended_at"] == null ? null : DateTime.parse(json["ended_at"]),
+        status: json["status"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "business_id": businessId,
+        "duration": duration,
+        "duration_type": durationType,
+        "started_at": startedAt?.toIso8601String(),
+        "ended_at": endedAt?.toIso8601String(),
+        "status": status,
+      };
+}
+
+class Language {
+  String? name;
+  String? alias;
+
+  Language({
+    this.name,
+    this.alias,
+  });
+
+  factory Language.fromJson(Map<String, dynamic> json) => Language(
+        name: json["name"],
+        alias: json["alias"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "alias": alias,
       };
 }
 

@@ -1,8 +1,8 @@
-import 'package:electronics_pos/app/widgets/constants.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 
@@ -46,7 +46,7 @@ class MyProfileController extends GetxController {
     userInfoMap['Plan Name'] = userInfo.business?.plan?.name;
     userInfoMap['Registered'] = userInfo.business?.createdAt;
     userInfoMap['Date of Birth'] = userInfo.dob;
-    userInfoMap['Expire Date'] = userInfo.business?.plan?.createdAt;
+    userInfoMap['Expire Date'] = userInfo.business?.subscriptionActive?.endedAt;
   }
 
   @override
