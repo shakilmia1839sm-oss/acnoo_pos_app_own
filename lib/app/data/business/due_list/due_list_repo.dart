@@ -165,7 +165,7 @@ class _DueListRepository {
     } on dio.DioException catch (e) {
       return {
         "statusCode": -1,
-        "message": e.message,
+        "message": e.response?.data,
       };
     }
   }

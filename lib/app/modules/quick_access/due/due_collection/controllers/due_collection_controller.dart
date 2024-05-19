@@ -235,7 +235,8 @@ class DueCollectionController extends GetxController {
             print(result['message']);
             showScaffoldToast(
               context: Get.context!,
-              message: result["message"]?.toString() ?? 'Something went wrong',
+              message: result["message"]?["message"].toString() ??
+                  'Something went wrong',
             );
           } else {
             await dueListRepo.updateDueList();
