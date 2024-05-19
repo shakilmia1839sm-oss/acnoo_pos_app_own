@@ -324,42 +324,42 @@ class __BalanceTab extends StatelessWidget {
                     false),
                 child: Expanded(
                   child: TextFormField(
-                    controller: controller.creditLimitController,
-                    decoration: InputDecoration(
-                      labelText: 'Credit Limit',
-                      hintText: 'Enter credit limit',
-                    ),
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [
-                      AcnooInputNumberFormatter.commaSeparator,
-                    ],
-                    validator: (value) {
-                      if (value == null ||
-                          controller.openingBalanceController.text.isEmpty) {
-                        return null;
-                      }
+                      controller: controller.creditLimitController,
+                      decoration: InputDecoration(
+                        labelText: 'Credit Limit',
+                        hintText: 'Enter credit limit',
+                      ),
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        AcnooInputNumberFormatter.commaSeparator,
+                      ],
+                      validator: (value) {
+                        if (value == null ||
+                            controller.openingBalanceController.text.isEmpty) {
+                          return null;
+                        }
 
-                      if (value.isNotEmpty) {
-                        if (controller.selectedBalanceType == 'Due') {
-                          num _creditLimit = num.parse(value.removeComma);
-                          num _openingBalance = num.parse(
-                            controller
-                                .openingBalanceController.text.removeComma,
-                          );
+                        if (value.isNotEmpty &&
+                            controller.selectedBalanceType == 'Due') {
+                          final _creditLimit =
+                              num.tryParse(value.removeComma) ?? 0;
 
-                          if (_creditLimit < _openingBalance) {
-                            showScaffoldToast(
-                              context: context,
-                              message:
-                                  'Credit limit must be greater than opening due balance',
-                            );
-                            return '';
+                          final partyBalance = controller.isEditMode
+                              ? (controller.editPartyValue?.balance?.abs() ?? 0)
+                              : num.tryParse(controller.openingBalanceController
+                                      .text.removeComma) ??
+                                  0;
+
+                          if (_creditLimit < partyBalance) {
+                            final _dueBalanceType = controller.isEditMode
+                                ? "party due"
+                                : "opening due";
+                            return 'Credit limit must be greater than $_dueBalanceType balance';
                           }
                         }
-                      }
-                      return null;
-                    },
-                  ),
+
+                        return null;
+                      }),
                 ),
               ),
               Visibility(

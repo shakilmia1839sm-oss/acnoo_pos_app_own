@@ -72,15 +72,19 @@ class AddPartiesController extends GetxController
     partyEmailController.text = _data.email ?? '';
 
     partyReferences.addAll(
-      _data.reference?.map((ref) => AddPartyReferenceModel(
-                id: partyReferences.length + 1,
-                editing: false,
-                name: ref.name ?? '',
-                phone: ref.phone ?? '',
-                address: ref.address,
-                email: ref.email,
-                nidPassImage: ref.nidPassImage,
-              )) ??
+      _data.reference
+              ?.map(
+                (ref) => AddPartyReferenceModel(
+                  id: partyReferences.length + 1,
+                  editing: false,
+                  name: ref.name ?? '',
+                  phone: ref.phone ?? '',
+                  address: ref.address,
+                  email: ref.email,
+                  nidPassImage: ref.nidPassImage,
+                ),
+              )
+              .toList() ??
           [],
     );
 
