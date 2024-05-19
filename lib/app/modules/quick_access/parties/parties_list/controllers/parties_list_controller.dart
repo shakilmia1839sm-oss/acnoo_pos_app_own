@@ -76,6 +76,34 @@ class PartiesListController extends GetxController {
   }
   //-------Handle Search & Filter------//
 
+  //-------Delete Party------//
+  Future<String?> deleteParty(int? partyID, {Widget? loadingWidget}) async {
+    return await Get.showOverlay(
+      asyncFunction: () async {
+        if (partyID == null) return 'Invalid party';
+
+        Map<String, dynamic>? _result = await partiesRepo.deleteParty(partyID);
+
+        if (_result == null) return 'Something went wrong, please try again';
+
+        int _statusCode = _result['statusCode'];
+        if (_statusCode != 204) {
+          return _result['message']?['message']?.toString();
+        }
+        return null;
+      },
+      loadingWidget: loadingWidget,
+    );
+  }
+  //-------Delete Party------//
+
+  Future<void> handleDueNavigation(pm.Party? party) async {
+    await Get.toNamed('/due-collection', arguments: {
+      'singleCollect': true,
+      'partyId': party?.id,
+    })?.then((_) => handleSearch(query: searchController.text));
+  }
+
   @override
   void onInit() async {
     await getPartyList().then((value) => handleSearch());

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/parties_list_controller.dart';
 
 class PartiesListView extends StatelessWidget {
@@ -104,6 +106,45 @@ class PartiesListView extends StatelessWidget {
                               query: controller.searchController.text,
                             );
                           }),
+                          dotAction: PopupMenuButton<String>(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Icon(MdiIcons.dotsVertical),
+                            itemBuilder: (context) => [
+                              if ((_party.balance ?? 0) < 0)
+                                _party.partyType == "1" ? "Payment" : "Collect",
+                              "Edit",
+                              "Delete"
+                            ].map((action) {
+                              return PopupMenuItem<String>(
+                                child: Text(action),
+                                value: action.toLowerCase(),
+                              );
+                            }).toList(),
+                            onSelected: (value) async => switch (value) {
+                              "payment" ||
+                              "collect" =>
+                                await controller.handleDueNavigation(
+                                  _party,
+                                ),
+                              "edit" =>
+                                await Get.toNamed('/add-parties', arguments: {
+                                  "isEditMode": true,
+                                  "editPartyValue": _party,
+                                })?.then((_) {
+                                  controller.handleSearch(
+                                    query: controller.searchController.text,
+                                  );
+                                }),
+                              "delete" => await _getDeleteDialog(
+                                  context,
+                                  controller,
+                                  _party.id,
+                                ),
+                              _ => null,
+                            },
+                          ),
                         );
                       },
                     ),
@@ -111,4 +152,35 @@ class PartiesListView extends StatelessWidget {
       ),
     );
   }
+
+  Future<void> _getDeleteDialog(
+    BuildContext context,
+    PartiesListController controller,
+    int? partyId,
+  ) async =>
+      await showDialog(
+        context: context,
+        builder: (popupContext) => ShowRemoveAlert(
+          msg: 'Are you sure you want to delete this party?',
+          onCancel: () => Navigator.pop(popupContext),
+          onYes: () async {
+            String? _status = await controller.deleteParty(
+              partyId,
+              loadingWidget: AcnooLoadingWidget(),
+            );
+
+            if (_status != null) {
+              Navigator.pop(popupContext);
+              return showScaffoldToast(
+                context: context,
+                message: _status,
+              );
+            }
+            controller.handleSearch(
+              query: controller.searchController.text,
+            );
+            Get.back(closeOverlays: true);
+          },
+        ),
+      );
 }

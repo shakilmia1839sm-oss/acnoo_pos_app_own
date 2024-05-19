@@ -705,11 +705,12 @@ class CustomerTile extends StatelessWidget {
     super.key,
     required this.party,
     this.onTap,
+    this.dotAction,
   });
 
   final Party party;
   final VoidCallback? onTap;
-
+  final PopupMenuButton? dotAction;
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -755,7 +756,7 @@ class CustomerTile extends StatelessWidget {
           ),
         ],
       ),
-      // trailing: Icon(UniconsLine.angle_right),
+      trailing: dotAction,
     );
   }
 
