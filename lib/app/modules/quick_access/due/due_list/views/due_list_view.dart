@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -284,7 +285,8 @@ class _PaymentHistoryDialog extends StatelessWidget {
                       Expanded(
                         child: OverviewContainer(
                           amount: totalPaid,
-                          title: 'Received During Sale',
+                          title: 'Received',
+                          // title: 'Received During Sale',
                           bgColor: Color(0xffFFD9D9),
                         ),
                       ),
@@ -316,8 +318,9 @@ class _PaymentHistoryDialog extends StatelessWidget {
                       ),
                     )
                   else
-                    Flexible(
+                    Expanded(
                       child: Container(
+                        width: double.maxFinite,
                         clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
                           border: Border.all(
@@ -328,51 +331,68 @@ class _PaymentHistoryDialog extends StatelessWidget {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: SingleChildScrollView(
-                          child: DataTable(
-                            headingRowHeight: 34,
-                            columnSpacing: 15,
-                            border:
-                                TableBorder.all(color: AcnooAppColors.kLine),
-                            headingRowColor: MaterialStateProperty.all(
-                              Color(0xffF2F6F8),
-                            ),
-                            columns: [
-                              DataColumn(label: Text('Date')),
-                              DataColumn(label: Text('Invoice No.')),
-                              DataColumn(label: Text('Amount')),
-                            ],
-                            rows: List.generate(
-                              dueData?.length ?? 0,
-                              (index) {
-                                final _history = dueData?[index];
-                                return DataRow(
-                                  cells: [
-                                    DataCell(
-                                      Text(
-                                        _history?.collectDate != null
-                                            ? DateFormat('dd MMM yyyy').format(
-                                                _history!.collectDate!,
-                                              )
-                                            : '',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          color: AcnooAppColors.kPrimary,
-                                          decoration: TextDecoration.underline,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: DataTable(
+                              headingRowHeight: 34,
+                              columnSpacing: 26,
+                              border: TableBorder.all(
+                                color: AcnooAppColors.kLine,
+                              ),
+                              headingRowColor: MaterialStateProperty.all(
+                                const Color(0xffF2F6F8),
+                              ),
+                              columns: [
+                                DataColumn(label: Text('Date')),
+                                DataColumn(label: Text('Invoice No.')),
+                                DataColumn(
+                                  label: Text('Amount'),
+                                  numeric: true,
+                                ),
+                              ],
+                              rows: List.generate(
+                                dueData?.length ?? 0,
+                                (index) {
+                                  final _history = dueData?[index];
+                                  return DataRow(
+                                    cells: [
+                                      DataCell(
+                                        Text(
+                                          _history?.collectDate != null
+                                              ? DateFormat('dd MMM yyyy')
+                                                  .format(
+                                                  _history!.collectDate!,
+                                                )
+                                              : '',
+                                          style: AcnooTextStyle.kSubtitleText
+                                              .copyWith(
+                                            color: AcnooAppColors.kPrimary,
+                                            decoration:
+                                                TextDecoration.underline,
+                                          ),
+                                        ),
+                                        onTap: () => onDateTap?.call(index),
+                                      ),
+                                      DataCell(
+                                        Text(
+                                          _history?.prefix?.isNotEmpty ==
+                                                      true &&
+                                                  _history?.invoice
+                                                          ?.isNotEmpty ==
+                                                      true
+                                              ? '${_history?.prefix}${_history?.invoice}'
+                                              : 'N/A',
                                         ),
                                       ),
-                                      onTap: () => onDateTap?.call(index),
-                                    ),
-                                    DataCell(
-                                      Text(_history?.invoice ?? ''),
-                                    ),
-                                    DataCell(
-                                      Text(
-                                        '${AcnooUtils.businessCurrency}${(_history?.amount ?? 0).toStringAsFixed(2)}',
+                                      DataCell(
+                                        Text(
+                                          '${AcnooUtils.businessCurrency}${(_history?.amount ?? 0).addCommaSeparator}',
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                );
-                              },
+                                    ],
+                                  );
+                                },
+                              ),
                             ),
                           ),
                         ),

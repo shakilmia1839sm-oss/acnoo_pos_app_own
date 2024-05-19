@@ -166,7 +166,10 @@ class DueListController extends GetxController {
               ),
             )
           : null,
-      invoice: _dueInv?.invoice,
+      invoice: _dueInv?.prefix?.isNotEmpty == true &&
+              _dueInv?.invoice?.isNotEmpty == true
+          ? '${_dueInv?.prefix}${_dueInv?.invoice}'
+          : 'N/A',
       invoiceID: _dueInv?.id?.toString(),
       amount: _dueInv?.amount.toString(),
       paymentType: dueInvModel.PaymentType(
@@ -185,11 +188,15 @@ class DueListController extends GetxController {
     required DueData dueData,
   }) async {
     final _dueCollects = dueData.history?.map<dclm.DueCollection>((_) {
+      final _invoice =
+          _.prefix?.isNotEmpty == true && _.invoice?.isNotEmpty == true
+              ? '${_.prefix}${_.invoice}'
+              : 'N/A';
       return dclm.DueCollection(
         id: _.id,
         saleId: _.saleId,
         userId: _.userId,
-        invoice: _.invoice,
+        invoice: _invoice,
         paymentTypeId: _.paymentTypeId,
         amount: _.amount,
         remainingDueAmount: _.remainingDueAmount,
@@ -207,11 +214,15 @@ class DueListController extends GetxController {
     }).toList();
 
     final _duePayments = dueData.history?.map<dclm.DueCollection>((_) {
+      final _invoice =
+          _.prefix?.isNotEmpty == true && _.invoice?.isNotEmpty == true
+              ? '${_.prefix}${_.invoice}'
+              : 'N/A';
       return dclm.DueCollection(
         id: _.id,
         saleId: _.saleId,
         userId: _.userId,
-        invoice: _.invoice,
+        invoice: _invoice,
         paymentTypeId: _.paymentTypeId,
         amount: _.amount,
         remainingDueAmount: _.remainingDueAmount,
@@ -227,6 +238,7 @@ class DueListController extends GetxController {
         purchaseId: _.purchaseId,
       );
     }).toList();
+
     final dclm.TransactionInvoice _data = dclm.TransactionInvoice(
       partyId: dueData.party?.id,
       party: dclm.Party(
