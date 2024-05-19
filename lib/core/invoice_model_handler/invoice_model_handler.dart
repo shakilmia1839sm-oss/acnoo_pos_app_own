@@ -67,6 +67,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       purchaseReturn.purchaseReturnDetails?.forEach((returnedItem) {
         if (purchaseItem.stockCode == returnedItem.stockCode) {
           _returnedList.add(purchaseItem.copyWith(
+            purchasePrice: returnedItem.purchasePrice,
             quantity: returnedItem.quantity,
             freeQuantity: returnedItem.freeQuantity,
             serialNo: returnedItem.serialNo,
@@ -217,7 +218,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                   ?.map((item) => InvoiceItemPDFModel(
                         itemName: item.productStock?.product?.name,
                         quantity: item.quantity,
-                        unitPrice: item.salePrice,
+                        unitPrice: item.purchasePrice,
                         subtotalAmount: item.totalPrice,
                         discount: item.discount,
                         serialNo: item.serialNo,
