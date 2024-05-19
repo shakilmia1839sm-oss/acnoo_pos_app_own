@@ -2,17 +2,17 @@ import '../../../../data/business/due_list/due_list_model.dart'
     show DueCollect, DueParty;
 
 class DueData {
-  final DueParty? party;
-  final int? invoiceID;
-  final String? invoiceNumber;
-  final DateTime? invoiceDate;
-  final num? invoiceGrandTotal;
-  final num? invoiceTotalDue;
-  final num? invoicePaidAmount;
-  final num? totalDuePaidAmount;
-  final num? currentDueAmount;
-  final List<DueCollect>? history;
-  final DueType dueType;
+  DueParty? party;
+  int? invoiceID;
+  String? invoiceNumber;
+  DateTime? invoiceDate;
+  num? invoiceGrandTotal;
+  num? invoiceTotalDue;
+  num? invoicePaidAmount;
+  num? totalDuePaidAmount;
+  num? currentDueAmount;
+  List<DueCollect>? history;
+  DueType dueType;
   DueData({
     this.party,
     this.invoiceID,

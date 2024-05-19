@@ -102,7 +102,7 @@ class DueCollectionView extends StatelessWidget {
                                               child: Text(
                                                 controller.dueInvoice.value
                                                         ?.invoiceNumber ??
-                                                    '',
+                                                    'Party Due',
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),

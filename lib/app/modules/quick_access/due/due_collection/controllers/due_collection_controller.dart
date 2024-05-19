@@ -76,7 +76,7 @@ class DueCollectionController extends GetxController {
 
   //Get Single Due data from Due List
   bool singleCollect = false;
-  void handleSingleCollect() {
+  Future<void> handleSingleCollect() async {
     singleCollect = Get.arguments?['singleCollect'] ?? false;
     if (!singleCollect) return;
 
@@ -89,6 +89,18 @@ class DueCollectionController extends GetxController {
       partyListController.text = selectedParty.value?.name ?? '';
       invoiceDueAmount(_data.currentDueAmount);
       remainingDue(_data.currentDueAmount);
+    } else {
+      final _partyId = Get.arguments?["partyId"];
+      await getCustomerList().then(
+        (_) => selectedParty.value = customerList.firstWhereOrNull(
+          (party) => party.id == _partyId,
+        ),
+      );
+    }
+    if (selectedParty.value != null) {
+      partyListController.text = selectedParty.value?.name ?? '';
+      invoiceDueAmount(selectedParty.value?.balance?.abs());
+      dueInvoice.value?.invoiceNumber = 'adasdasd';
     }
   }
 
@@ -316,11 +328,11 @@ class DueCollectionController extends GetxController {
     );
     //------------------Search Debouncer-------------------//
 
-    await getApiData().then((value) {
+    await getApiData().then((_) async {
       selectedPaymentType(paymentTypeRepo.paymentTypes.first);
       getCustomerList();
 
-      handleSingleCollect();
+      await handleSingleCollect();
       update();
     });
 
