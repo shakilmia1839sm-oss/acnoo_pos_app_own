@@ -625,10 +625,12 @@ class AddSalesView extends StatelessWidget {
                               ),
                             ],
                             value: controller.selectedWarehouse,
-                            onChanged: (value) {
-                              controller.selectedWarehouse = value;
-                              controller.update();
-                            },
+                            onChanged: controller.selectedProducts.isNotEmpty
+                                ? null
+                                : (value) {
+                                    controller.selectedWarehouse = value;
+                                    controller.update();
+                                  },
                           ).marginOnly(bottom: 20),
 
                           //Item Added
