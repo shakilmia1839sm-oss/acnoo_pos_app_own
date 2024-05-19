@@ -59,6 +59,8 @@ class AddPurchaseReturnController extends GetxController {
       invoiceNumberController.text = "${_data.prefix}${_data.invoice}";
       _returnId = _data.id;
       purchaseId = _data.purchaseId;
+
+      selectedPayment(_data.paymentBy);
     }
 
     // Invoice Party

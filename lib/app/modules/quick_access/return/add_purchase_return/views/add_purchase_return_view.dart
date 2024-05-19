@@ -1,5 +1,4 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,6 +11,7 @@ import '../../../../../data/products/products/transactionable_product_model.dart
     as tpm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../sales/add_items/widgets/serial_no_popup.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/add_purchase_return_controller.dart';
@@ -524,10 +524,8 @@ class AddPurchaseReturnView extends StatelessWidget {
                                     ...[
                                       "cash",
                                       "wallet",
-                                      /* For Next Version 
                                       "due-cash",
                                       "due-wallet"
-                                      */
                                     ].map<DropdownMenuItem<String>>(
                                       (e) => DropdownMenuItem(
                                         child: Text(

@@ -117,6 +117,22 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     return null;
   }
 
+  int? _billType() {
+    final paymentBy = saleReturn?.paymentBy?.trim().toLowerCase() ??
+        purchaseReturn?.paymentBy?.trim().toLowerCase();
+
+    if (paymentBy != null) {
+      final match = {
+        'cash': 1,
+        'wallet': 7,
+        'due-cash': 99,
+        'due-wallet': 100,
+      };
+      return match[paymentBy];
+    }
+    return null;
+  }
+
   return SalePurcahsePDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
@@ -145,10 +161,8 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           saleReturn?.returnDate ??
           purchaseData?.purchaseDate ??
           purchaseReturn?.returnDate,
-      billType: saleData?.paymentTypeId ??
-          saleReturn?.sale?.paymentTypeId ??
-          purchaseData?.paymentTypeId ??
-          purchaseReturn?.purchase?.paymentTypeId,
+      billType:
+          saleData?.paymentTypeId ?? purchaseData?.paymentTypeId ?? _billType(),
       soldBy: userInfo.name,
       saleBy: userInfo.name,
       invoiceFlag: _invoiceFlag(),
