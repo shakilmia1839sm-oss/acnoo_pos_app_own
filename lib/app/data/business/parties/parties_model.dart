@@ -134,6 +134,7 @@ class Party {
   int? businessBusinessCategoryId;
   String? businessCategoryName;
   int? businessCategoryId;
+  bool? hasTransaction;
 
   Party({
     this.id,
@@ -161,6 +162,7 @@ class Party {
     this.businessBusinessCategoryId,
     this.businessCategoryName,
     this.businessCategoryId,
+    this.hasTransaction,
   });
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
@@ -198,6 +200,7 @@ class Party {
         businessBusinessCategoryId: json["business.business_category_id"],
         businessCategoryName: json["business_category.name"],
         businessCategoryId: json["business_category.id"],
+        hasTransaction: json["has_transaction"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -228,6 +231,7 @@ class Party {
         "business.business_category_id": businessBusinessCategoryId,
         "business_category.name": businessCategoryName,
         "business_category.id": businessCategoryId,
+        "has_transaction": hasTransaction,
       };
 }
 

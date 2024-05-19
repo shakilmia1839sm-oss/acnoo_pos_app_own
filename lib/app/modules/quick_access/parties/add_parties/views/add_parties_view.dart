@@ -274,6 +274,8 @@ class __BalanceTab extends StatelessWidget {
             Expanded(
               child: TextFormField(
                 controller: controller.openingBalanceController,
+                // enabled: !controller.isEditMode &&
+                //     !(controller.editPartyValue?.hasTransaction ?? true),
                 decoration: InputDecoration(
                   labelText: 'Opening Balance',
                   hintText: 'Enter balance',
@@ -287,7 +289,7 @@ class __BalanceTab extends StatelessWidget {
 
             // Balance Type
             Expanded(
-              child: DropdownButtonFormField2(
+              child: DropdownButtonFormField2<String?>(
                 style: AcnooDropdownStyle.textStyle,
                 iconStyleData: AcnooDropdownStyle.iconStyle,
                 buttonStyleData: AcnooDropdownStyle.buttonStyle,
@@ -299,10 +301,14 @@ class __BalanceTab extends StatelessWidget {
                 ),
                 value: controller.selectedBalanceType,
                 items: ['Advance', 'Due']
-                    .map((balType) =>
-                        DropdownMenuItem(child: Text(balType), value: balType))
+                    .map((balType) => DropdownMenuItem<String?>(
+                        child: Text(balType), value: balType))
                     .toList(),
-                onChanged: (value) {
+                onChanged:
+                    // (controller.isEditMode &&
+                    //         (controller.editPartyValue?.hasTransaction ?? false))
+                    //     ? null:
+                    (value) {
                   controller.selectedBalanceType = value;
                   controller.update();
                 },
