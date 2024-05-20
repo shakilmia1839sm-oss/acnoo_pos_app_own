@@ -96,11 +96,10 @@ class DueCollectionController extends GetxController {
           (party) => party.id == _partyId,
         ),
       );
-    }
-    if (selectedParty.value != null) {
-      partyListController.text = selectedParty.value?.name ?? '';
-      invoiceDueAmount(selectedParty.value?.balance?.abs());
-      dueInvoice.value?.invoiceNumber = 'adasdasd';
+      if (selectedParty.value != null) {
+        partyListController.text = selectedParty.value?.name ?? '';
+        invoiceDueAmount(selectedParty.value?.balance?.abs());
+      }
     }
   }
 
