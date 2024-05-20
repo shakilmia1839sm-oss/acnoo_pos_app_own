@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../../data/business/parties/parties_model.dart' as pm;
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PartiesListController extends GetxController {
   //--------------------Dependencies--------------------//
@@ -77,7 +78,7 @@ class PartiesListController extends GetxController {
   //-------Handle Search & Filter------//
 
   //-------Delete Party------//
-  Future<String?> deleteParty(int? partyID, {Widget? loadingWidget}) async {
+  Future<String?> deleteParty(int? partyID) async {
     return await Get.showOverlay(
       asyncFunction: () async {
         if (partyID == null) return 'Invalid party';
@@ -88,11 +89,11 @@ class PartiesListController extends GetxController {
 
         int _statusCode = _result['statusCode'];
         if (_statusCode != 204) {
-          return _result['message']?['message']?.toString();
+          return _result['message']?['message']?['message'].toString();
         }
         return null;
       },
-      loadingWidget: loadingWidget,
+      loadingWidget: const AcnooLoadingWidget(),
     );
   }
   //-------Delete Party------//

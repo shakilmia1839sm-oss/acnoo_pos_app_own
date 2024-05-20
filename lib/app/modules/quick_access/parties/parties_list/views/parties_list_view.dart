@@ -8,7 +8,6 @@ import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
-import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/parties_list_controller.dart';
 
 class PartiesListView extends StatelessWidget {
@@ -164,10 +163,7 @@ class PartiesListView extends StatelessWidget {
           msg: 'Are you sure you want to delete this party?',
           onCancel: () => Navigator.pop(popupContext),
           onYes: () async {
-            String? _status = await controller.deleteParty(
-              partyId,
-              loadingWidget: AcnooLoadingWidget(),
-            );
+            String? _status = await controller.deleteParty(partyId);
 
             if (_status != null) {
               Navigator.pop(popupContext);

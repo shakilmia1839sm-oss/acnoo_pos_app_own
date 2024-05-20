@@ -89,7 +89,7 @@ class PartyDetailsController extends GetxController {
 
         int _statusCode = _result['statusCode'];
         if (_statusCode != 204) {
-          return _result['message']?['message']?.toString();
+          return _result['message']?['message']?['message']?.toString();
         }
         return null;
       },
