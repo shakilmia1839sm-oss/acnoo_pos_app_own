@@ -550,7 +550,7 @@ class AddPurchaseController extends GetxController {
           vatAmount: vatAmount,
           paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
           dueAmount: dueAmount <= 0 ? 0 : dueAmount,
-          paymentTypeID: selectedPaymentType.value!.id,
+          paymentTypeID: paidAmount <= 0 ? 6 : selectedPaymentType.value!.id,
           isAdjustment: 1,
           image: image.value,
           note: descriptionController.text,
@@ -603,7 +603,7 @@ class AddPurchaseController extends GetxController {
           vatAmount: vatAmount,
           paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
           dueAmount: dueAmount <= 0 ? 0 : dueAmount,
-          paymentTypeID: selectedPaymentType.value!.id,
+          paymentTypeID: paidAmount <= 0 ? 6 : selectedPaymentType.value!.id,
           isAdjustment: 1,
           image: image.value,
           note: descriptionController.text,
@@ -674,7 +674,7 @@ class AddPurchaseController extends GetxController {
     //--------Purchase Drawer Settings--------//
 
     await getAPIData().then((value) {
-      selectedPaymentType(paymentTypeRepo.paymentTypes.first);
+      // selectedPaymentType(paymentTypeRepo.paymentTypes.first);
 
       if (!isEditMode) {
         userInfoRepo.getNextInvoice().then(

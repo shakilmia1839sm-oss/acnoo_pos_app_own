@@ -79,6 +79,20 @@ class AddSalesView extends StatelessWidget {
                   child: TextButton(
                     onPressed: () {
                       if (controller.formKey.currentState!.validate()) {
+                        if (controller.paidAmount > 0) {
+                          if (controller.selectedPaymentType == null) {
+                            return showScaffoldToast(
+                              context: context,
+                              message: 'Please select a payment type',
+                            );
+                          } else if (controller.selectedPaymentType == 6) {
+                            return showScaffoldToast(
+                              context: context,
+                              message:
+                                  "Change payment type if paid amount is greater than 0.",
+                            );
+                          }
+                        }
                         controller.isEditMode
                             ? controller.handleEditingSales()
                             : controller.handleAddingSales();
@@ -1379,6 +1393,14 @@ class AddSalesView extends StatelessWidget {
                                                       );
                                                       controller
                                                           .isReceived(value);
+                                                      if ((value ?? false) &&
+                                                          controller
+                                                                  .selectedPaymentType ==
+                                                              6) {
+                                                        controller
+                                                                .selectedPaymentType =
+                                                            null;
+                                                      }
 
                                                       controller.update();
                                                     },
@@ -1427,6 +1449,15 @@ class AddSalesView extends StatelessWidget {
                                                 controller.handleUpdatingValues(
                                                   receivedAmount: value,
                                                 );
+
+                                                if (_received > 0 &&
+                                                    controller
+                                                            .selectedPaymentType ==
+                                                        6) {
+                                                  controller
+                                                          .selectedPaymentType =
+                                                      null;
+                                                }
 
                                                 final _isReceived = controller
                                                         .calculateGrandTotalAmount(
@@ -1533,11 +1564,14 @@ class AddSalesView extends StatelessWidget {
                                 children: [
                                   Text(
                                     controller.paymentTypeRepo.paymentTypes
-                                            .firstWhereOrNull((element) =>
-                                                element.id ==
-                                                controller.selectedPaymentType)
+                                            .firstWhereOrNull(
+                                              (element) =>
+                                                  element.id ==
+                                                  controller
+                                                      .selectedPaymentType,
+                                            )
                                             ?.name ??
-                                        '',
+                                        'Select One',
                                   ),
                                   const RSizedBox(width: 6),
                                   Icon(

@@ -949,7 +949,7 @@ class AddSalesController extends GetxController {
         grandTotal: grandTotal,
         paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
         dueAmount: dueAmount <= 0 ? 0 : dueAmount,
-        paymentTypeID: selectedPaymentType!,
+        paymentTypeID: paidAmount <= 0 ? 6 : selectedPaymentType!,
 
         //Loan Fields
         interestRate: _interestRate,
@@ -1134,7 +1134,7 @@ class AddSalesController extends GetxController {
         grandTotal: grandTotal,
         paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
         dueAmount: dueAmount <= 0 ? 0 : dueAmount,
-        paymentTypeID: selectedPaymentType!,
+        paymentTypeID: paidAmount <= 0 ? 6 : selectedPaymentType!,
 
         //Loan Fields
         interestRate: _interestRate,
@@ -1226,7 +1226,7 @@ class AddSalesController extends GetxController {
     //--------Sale Drawer Settings--------//
 
     await getAPIData().then((value) {
-      selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
+      // selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
       checkIfEditMode(isEditMode);
       update();

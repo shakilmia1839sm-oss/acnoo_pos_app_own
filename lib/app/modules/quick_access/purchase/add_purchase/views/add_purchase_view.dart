@@ -86,19 +86,31 @@ class AddPurchaseView extends StatelessWidget {
                   Expanded(
                     child: TextButton(
                       onPressed: () {
-                        final primaryValid =
-                            (controller.itemState.currentState?.validate() ??
-                                    false) &&
-                                (controller.formKey.currentState?.validate() ??
-                                    false);
+                        final _isValid = controller.itemState.currentState
+                                    ?.validate() ==
+                                true &&
+                            controller.formKey.currentState?.validate() == true;
+                        if (!_isValid) return;
 
-                        if (!primaryValid) return;
-
-                        if (controller.isEditMode) {
-                          controller.handleEditPurchase();
-                        } else {
-                          controller.handleAddPurchase();
+                        if (controller.paidAmount > 0.0) {
+                          if (controller.selectedPaymentType.value == null) {
+                            return showScaffoldToast(
+                              context: context,
+                              message: 'Please select a payment type',
+                            );
+                          } else if (controller.selectedPaymentType.value?.id ==
+                              6) {
+                            return showScaffoldToast(
+                              context: context,
+                              message:
+                                  "Change payment type if paid amount is greater than 0.",
+                            );
+                          }
                         }
+
+                        controller.isEditMode
+                            ? controller.handleEditPurchase()
+                            : controller.handleAddPurchase();
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
                       child: Text('Save'),
@@ -1578,6 +1590,18 @@ class AddPurchaseView extends StatelessWidget {
                                                                   .isReceived(
                                                                       value);
 
+                                                              if ((value ??
+                                                                      false) &&
+                                                                  controller
+                                                                          .selectedPaymentType
+                                                                          .value
+                                                                          ?.id ==
+                                                                      6) {
+                                                                controller
+                                                                    .selectedPaymentType
+                                                                    .value = null;
+                                                              }
+
                                                               controller
                                                                   .update();
                                                             },
@@ -1629,6 +1653,17 @@ class AddPurchaseView extends StatelessWidget {
                                                           .handleUpdatingValues(
                                                         receivedAmount: value,
                                                       );
+
+                                                      if (_received > 0 &&
+                                                          controller
+                                                                  .selectedPaymentType
+                                                                  .value
+                                                                  ?.id ==
+                                                              6) {
+                                                        controller
+                                                            .selectedPaymentType
+                                                            .value = null;
+                                                      }
                                                       controller.isReceived(
                                                         controller.calculateGrandTotalAmount(
                                                                 discount: controller
@@ -1746,7 +1781,7 @@ class AddPurchaseView extends StatelessWidget {
                                       Text(
                                         controller.selectedPaymentType.value
                                                 ?.name ??
-                                            '',
+                                            'Select One',
                                       ),
                                       const RSizedBox(width: 6),
                                       Icon(
