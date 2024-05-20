@@ -280,9 +280,10 @@ class StockTab extends StatelessWidget {
                 value: selectedWarehourse.value,
                 items: [
                   // First Item
-                  AcnooDropdownStyle.firstItem(
+                  AcnooDropdownStyle.firstItem<int?>(
                     title: 'Select Warehouse',
                     actionTitle: '+Add New',
+                    value: -1,
                     onTap: () async {
                       controller.selectedWarehouse.value = null;
 
@@ -299,17 +300,25 @@ class StockTab extends StatelessWidget {
                     },
                   ),
 
+                  // In-house
+                  DropdownMenuItem<int?>(
+                    child: Text('In-house'),
+                    value: null,
+                  ),
+
                   // Warehouse List
                   ...List.generate(
-                      controller.warehouseRepo.warehouseList.length, (index) {
-                    final warehouse =
-                        controller.warehouseRepo.warehouseList[index];
+                    controller.warehouseRepo.warehouseList.length,
+                    (index) {
+                      final warehouse =
+                          controller.warehouseRepo.warehouseList[index];
 
-                    return DropdownMenuItem(
-                      child: Text(warehouse.name ?? 'N/A'),
-                      value: warehouse.id,
-                    );
-                  })
+                      return DropdownMenuItem<int?>(
+                        child: Text(warehouse.name ?? 'N/A'),
+                        value: warehouse.id,
+                      );
+                    },
+                  )
                 ],
                 onChanged: (value) => controller.selectedWarehouse(value),
               ).marginOnly(bottom: 20),
