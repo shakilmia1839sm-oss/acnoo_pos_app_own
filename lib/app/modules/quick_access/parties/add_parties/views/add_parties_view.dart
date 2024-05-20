@@ -281,9 +281,7 @@ class __BalanceTab extends StatelessWidget {
                   hintText: 'Enter balance',
                 ),
                 keyboardType: TextInputType.number,
-                inputFormatters: [
-                  AcnooInputNumberFormatter.commaSeparator,
-                ],
+                inputFormatters: [AcnooInputNumberFormatter.commaSeparator],
               ).marginOnly(right: 14),
             ),
 

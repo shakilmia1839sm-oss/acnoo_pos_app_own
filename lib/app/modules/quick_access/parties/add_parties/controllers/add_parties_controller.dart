@@ -71,22 +71,18 @@ class AddPartiesController extends GetxController
     partyAddressController.text = _data.address ?? '';
     partyEmailController.text = _data.email ?? '';
 
-    partyReferences.addAll(
-      _data.reference
-              ?.map(
-                (ref) => AddPartyReferenceModel(
-                  id: partyReferences.length + 1,
-                  editing: false,
-                  name: ref.name ?? '',
-                  phone: ref.phone ?? '',
-                  address: ref.address,
-                  email: ref.email,
-                  nidPassImage: ref.nidPassImage,
-                ),
-              )
-              .toList() ??
-          [],
-    );
+    _data.reference?.forEach((element) {
+      final _ref = AddPartyReferenceModel(
+        id: partyReferences.length + 1,
+        editing: false,
+        name: element.name ?? '',
+        phone: element.phone ?? '',
+        address: element.address,
+        email: element.email,
+        nidPassImage: element.nidPassImage,
+      );
+      partyReferences.add(_ref);
+    });
 
     editPartyValue = _data;
   }
@@ -133,7 +129,7 @@ class AddPartiesController extends GetxController
     File? refNidImage,
   }) {
     AddPartyReferenceModel _currentRef = AddPartyReferenceModel(
-      id: partyReferences.length,
+      id: partyReferences.length + 1,
       name: refName,
       phone: refPhone,
       email: refEmail,
@@ -174,7 +170,9 @@ class AddPartiesController extends GetxController
     if (refID == null) return;
 
     partyReferences.forEach(
-      (element) => element?.editing = element.id == refID,
+      (element) => element?.id == refID
+          ? element?.editing = true
+          : element?.editing = false,
     );
 
     referenceEditModel = partyReferences.firstWhereOrNull(
