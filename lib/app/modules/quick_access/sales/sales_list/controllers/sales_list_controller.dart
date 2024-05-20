@@ -33,7 +33,7 @@ class SalesListController extends GetxController {
     'Due Sales': 'Due',
     'Paid Sales': 'Paid',
     'Return Sales': 'Return',
-    'Loan Sales': 'Loan',
+    // 'Loan Sales': 'Loan',
   };
   //------------Sales List Filter Properties------------//
 
