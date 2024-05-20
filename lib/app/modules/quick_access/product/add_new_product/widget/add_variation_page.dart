@@ -173,7 +173,7 @@ class __AddVariationPageState extends State<__AddVariationPage> {
   void initState() {
     if (mounted) {
       _handleUpdatingVisibility();
-      _initRepos().then((value) => setState(() {}));
+      _initRepos().then((_) => !mounted ? null : setState(() {}));
       _isEditMode = widget.variation != null;
       _checkIfEditMode(_isEditMode);
     }
