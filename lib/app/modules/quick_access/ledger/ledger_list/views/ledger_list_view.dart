@@ -176,9 +176,7 @@ class LedgerListView extends StatelessWidget {
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     builderDelegate: PagedChildBuilderDelegate<pllm.Datum?>(
                       itemBuilder: (context, item, index) {
-                        final num _closingBalance =
-                            ((item?.partyTotalPaid ?? 0) -
-                                (item?.partyTotalTransaction ?? 0));
+                        final num _closingBalance = item?.balance ?? 0;
 
                         return __buildDuePartyTile(
                           context,
