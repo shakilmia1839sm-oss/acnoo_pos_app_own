@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
@@ -22,7 +23,6 @@ class LedgerDetailsView extends StatelessWidget {
       init: LedgerDetailsController(),
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _partyName = Get.arguments?['partyName'];
           final _size = constraints.biggest;
 
           return Scaffold(
@@ -30,7 +30,7 @@ class LedgerDetailsView extends StatelessWidget {
               title: Row(
                 children: [
                   AcnooInitialsAvatar(
-                    fullName: _partyName ?? 'N/A',
+                    fullName: controller.partyName ?? 'N/A',
                     size: 40,
                     backgroundColor: AcnooAppColors.kWhite,
                     textColor: AcnooAppColors.kPrimary,
@@ -42,7 +42,7 @@ class LedgerDetailsView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        _partyName ?? 'N/A',
+                        controller.partyName ?? 'N/A',
                         style:
                             Theme.of(context).textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w500,
@@ -60,6 +60,91 @@ class LedgerDetailsView extends StatelessWidget {
                   )
                 ],
               ),
+              actions: [
+                Padding(
+                  padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  child: Row(
+                    children: [
+                      InkWell(
+                        onTap: () {},
+                        child: Container(
+                          height: 30.h,
+                          width: 30.h,
+                          padding: REdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            // color: AcnooAppColors.kWhite.withOpacity(0.22),
+                            border: Border.all(
+                              color: AcnooAppColors.kWhite,
+                              width: 1.2,
+                              strokeAlign: BorderSide.strokeAlignOutside,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Image.asset(
+                              'assets/images/acnoo_assets/sheet_icon.png'),
+                        ),
+                      ),
+                      RSizedBox.horizontal(16),
+                      InkWell(
+                        onTap: () async {
+                          final _path =
+                              await controller.getPdfLedgerDetailsReport();
+                          if (_path == null) {
+                            return showScaffoldToast(
+                              context: context,
+                              message:
+                                  'Unable to generate pdf! please try again.',
+                            );
+                          }
+
+                          Get.toNamed(
+                            '/invoice-print-setting',
+                            arguments: {'pdfPath': _path},
+                          );
+                        },
+                        child: Container(
+                          height: 30.h,
+                          width: 30.h,
+                          padding: REdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: AcnooAppColors.kWhite,
+                              width: 1.2,
+                              strokeAlign: BorderSide.strokeAlignOutside,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Image.asset(
+                            'assets/images/acnoo_assets/pdf_icon.png',
+                          ),
+                        ),
+                      ),
+
+                      /*
+                  RSizedBox.horizontal(16),
+                  InkWell(
+                    child: Container(
+                      height: 30.h,
+                      width: 30.h,
+                      padding: REdgeInsets.all(5),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AcnooAppColors.kWhite,
+                          width: 1.2,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Image.asset(
+                          'assets/images/acnoo_assets/printer_icon.png'),
+                    ),
+                  ),
+                  */
+                    ],
+                  ),
+                ),
+              ],
             ),
             body: AcnooScaffoldContainer(
               topBar: Column(
@@ -130,7 +215,7 @@ class LedgerDetailsView extends StatelessWidget {
                             "Due Collect" ||
                             "Installment" =>
                               AcnooAppColors.k09,
-                            "Purchase" => AcnooAppColors.k05,
+                            "Due Payment" || "Purchase" => AcnooAppColors.k05,
                             _ => Colors.transparent,
                           },
                           "Paid": AcnooAppColors.k09,
@@ -143,7 +228,13 @@ class LedgerDetailsView extends StatelessWidget {
                             : 'N/A',
                         invoiceDate: item.transactionableDate!,
                         calcValues: <String, num>{
-                          "Total": item.transactionable?.grandTotal ?? 0,
+                          "Total": switch (
+                              item.transactionableType?.trim().toLowerCase()) {
+                            "due payment" ||
+                            "due collect" =>
+                              item.transactionable?.amount ?? 0,
+                            _ => 0,
+                          },
                           "Paid": item.transactionable?.paidAmount ?? 0,
                           "Due": item.transactionable?.payableDueAmount ?? 0,
                         },

@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/parties/party_ledger_details_model.dart'
     as pldm;
+import '../../../../../widgets/generate_pdf.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class LedgerDetailsController extends GetxController {
   //-------------------Repository-------------------//
@@ -14,6 +16,7 @@ class LedgerDetailsController extends GetxController {
 
   //------------Ledger Transaction List Pagination Properties------------//
   int? _partyId = Get.arguments?['partyId'];
+  String? partyName = Get.arguments?['partyName'];
   late final searchController = TextEditingController();
 
   RxNum totalTransaction = RxNum(0);
@@ -63,5 +66,28 @@ class LedgerDetailsController extends GetxController {
       (pageKey) => fetchLedgerDetailsData(pageKey),
     );
     super.onInit();
+  }
+
+  Future<String?> getPdfLedgerDetailsReport() async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async {
+        final _data = await partiesRepo.getPartyLedgerDetails(
+          partyId: _partyId!,
+          nextPage: 1.toString(),
+          searchQuery: searchController.text,
+          fromDate: fromDate,
+          toDate: toDate,
+        );
+        if (_data == null || _data.data == null) return null;
+
+        return await generateLedgerDetailsPdf(
+          ledgerDetails: _data.data!,
+          fromDate: fromDate,
+          toDate: toDate,
+        );
+      },
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    return _path;
   }
 }

@@ -15,1709 +15,15 @@ import '../data/business/income_expense/income_list_model.dart' as income;
 import '../data/business/sales/sale/sales_list_model.dart';
 import '../data/business/sales/sale/return_sales_model.dart' as rSm;
 import '../data/business/sales/sale_loss_profit_model.dart' as slp;
-import '../data/invoice_print_model.dart';
 import '../data/products/products/products_model.dart' as productsModel;
 import '../data/products/purchase/purchase_list_model.dart';
 import '../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../data/products/warehouse/warehouse_model.dart' as wm;
 import '../data/business/parties/party_ledger_list_model.dart' as ledger;
+import '../data/business/parties/party_ledger_details_model.dart' as pldm;
 
-import '../data/user_info/user_info_model.dart';
 import '../data/user_info/user_info_repo.dart';
 import 'constants.dart';
-
-///___________Sales_PDF_Formats____________________________________________________________________________________________________________________________
-FutureOr<String> generateSaleDocument(
-    {required SaleData saleInvoice,
-    required UserInfo userInfo,
-    required InvoicePrintModel settings}) async {
-  final pw.Document doc = pw.Document();
-  // double totalAmount({required SaleTransactionModel transactions}) {
-  //   double amount = 0;
-  //
-  //   for (var element in transactions.productList!) {
-  //     amount = amount + double.parse(element.subTotal) * double.parse(element.quantity.toString());
-  //   }
-  //
-  //   return double.parse(amount.toStringAsFixed(2));
-  // }
-
-  doc.addPage(
-    pw.MultiPage(
-      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
-      margin: pw.EdgeInsets.zero,
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      header: (pw.Context context) {
-        return pw.Padding(
-          padding: const pw.EdgeInsets.only(
-              left: 20.0, right: 20, bottom: 20, top: 5),
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.center,
-            children: [
-              ///________Company_Name_________________________________________________________
-              !(settings.printCompanyInfo?.companyName ?? false)
-                  ? pw.SizedBox()
-                  : pw.Container(
-                      width: double.infinity,
-                      padding: const pw.EdgeInsets.all(10.0),
-                      child: pw.Center(
-                        child: pw.Text(
-                          userInfo.business?.name ?? 'Business Name',
-                          style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                              color: PdfColors.black,
-                              fontSize: 22.0,
-                              fontWeight: pw.FontWeight.bold),
-                        ),
-                      ),
-                    ),
-
-              ///________Bill/Invoice_________________________________________________________
-              pw.Container(
-                width: double.infinity,
-                padding: const pw.EdgeInsets.all(10.0),
-                child: pw.Center(
-                    child: pw.Container(
-                        decoration: pw.BoxDecoration(
-                          border:
-                              pw.Border.all(color: PdfColors.black, width: 0.5),
-                          borderRadius:
-                              const pw.BorderRadius.all(pw.Radius.circular(10)),
-                        ),
-                        child: pw.Padding(
-                          padding: const pw.EdgeInsets.only(
-                              top: 2.0, bottom: 2, left: 5, right: 5),
-                          child: pw.Text(
-                            'Bill/Invoice',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(
-                                    color: PdfColors.black,
-                                    fontSize: 16.0,
-                                    fontWeight: pw.FontWeight.bold),
-                          ),
-                        ))),
-              ),
-
-              ///___________price_section_____________________________________________________
-              pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    ///_________Left_Side__________________________________________________________
-                    pw.Column(children: [
-                      ///_____Name_______________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Customer',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            saleInvoice.party?.name ?? 'John Doe',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-
-                      ///_____Phone_______________________________________
-                      pw.SizedBox(height: 2),
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Phone',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            saleInvoice.party?.phone ?? '0123456789',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-
-                      ///_____Address_______________________________________
-                      pw.SizedBox(height: 2),
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Address',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            saleInvoice.party?.address ?? '',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-
-                      ///_____Remarks_______________________________________
-                      pw.SizedBox(height: 2),
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Remarks',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            saleInvoice.note ?? '',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                    ]),
-
-                    ///_________Right_Side___________________________________________________________
-                    pw.Column(children: [
-                      ///______invoice_number_____________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Invoice',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 125.0,
-                          child: pw.Text(
-                            '#${saleInvoice.invoice ?? '000000'}',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                      pw.SizedBox(height: 2),
-
-                      ///_________Sells By________________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Sells By',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 125.0,
-                          child: pw.Text(
-                            saleInvoice.note ?? 'Not Found',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                      pw.SizedBox(height: 2),
-
-                      ///______Date__________________________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Date',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.Container(
-                          width: 125.0,
-                          child: pw.Text(
-                            DateFormat('dd MMM yyyy')
-                                .format(saleInvoice.saleDate!),
-                            // DateTimeFormat.format(DateTime.parse(transactions.purchaseDate), format: AmericanDateTimeFormats.),
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                      pw.SizedBox(height: 2),
-
-                      ///______Status____________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Status',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 125.0,
-                          child: pw.Text(
-                            saleInvoice.paidStatus ?? 'Due',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(
-                                    color: PdfColors.black,
-                                    fontWeight: pw.FontWeight.bold),
-                          ),
-                        ),
-                      ]),
-                    ]),
-                  ]),
-            ],
-          ),
-        );
-      },
-      footer: (pw.Context context) {
-        return pw.Column(children: [
-          pw.Padding(
-            padding: const pw.EdgeInsets.all(10.0),
-            child: pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Container(
-                    alignment: pw.Alignment.centerRight,
-                    margin: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    padding: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    child: pw.Column(children: [
-                      pw.Container(
-                        width: 120.0,
-                        height: 1.0,
-                        color: PdfColors.black,
-                      ),
-                      pw.SizedBox(height: 4.0),
-                      pw.Text(
-                        'Signature of Customer',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                              color: PdfColors.black,
-                              fontSize: 11,
-                            ),
-                      )
-                    ]),
-                  ),
-                  pw.Container(
-                    alignment: pw.Alignment.centerRight,
-                    margin: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    padding: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    child: pw.Column(children: [
-                      pw.Container(
-                        width: 120.0,
-                        height: 1.0,
-                        color: PdfColors.black,
-                      ),
-                      pw.SizedBox(height: 4.0),
-                      pw.Text(
-                        'Authorized Signature',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                              color: PdfColors.black,
-                              fontSize: 11,
-                            ),
-                      )
-                    ]),
-                  ),
-                ]),
-          ),
-          !(settings.printCompanyInfo?.address ?? false)
-              ? pw.SizedBox()
-              : pw.Container(
-                  width: double.infinity,
-                  decoration: pw.BoxDecoration(
-                      border: pw.Border.all(width: 1, color: PdfColors.black)),
-                  padding: const pw.EdgeInsets.all(5.0),
-                  child: pw.Column(children: [
-                    pw.Text('Shop Address: ${userInfo.address ?? 'Not Found'}',
-                        maxLines: 3,
-                        style: const pw.TextStyle(
-                          color: PdfColors.black,
-                          fontSize: 11,
-                        )),
-                  ]),
-                  // child: pw.Center(child: ),
-                ),
-          pw.SizedBox(height: 5),
-          pw.Text('Powered By Acnoo.com',
-              style: const pw.TextStyle(fontSize: 10, color: PdfColors.black)),
-        ]);
-      },
-      build: (pw.Context context) => <pw.Widget>[
-        pw.Padding(
-          padding:
-              const pw.EdgeInsets.only(left: 20.0, right: 20.0, bottom: 20.0),
-          child: pw.Column(
-            children: [
-              ///___________Table__________________________________________________________
-              pw.Table.fromTextArray(
-                context: context,
-                border: const pw.TableBorder(
-                  left: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  right: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  bottom: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  top: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  verticalInside: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  horizontalInside: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                ),
-                // headerDecoration: pw.BoxDecoration(color: PdfColor.fromHex('#D5D8DC')),
-                columnWidths: <int, pw.TableColumnWidth>{
-                  0: const pw.FlexColumnWidth(1),
-                  1: const pw.FlexColumnWidth(6),
-                  2: const pw.FlexColumnWidth(1.5),
-                  3: const pw.FlexColumnWidth(1.5),
-                  4: const pw.FlexColumnWidth(1.7),
-                  5: const pw.FlexColumnWidth(1.5),
-                },
-                headerStyle: pw.TextStyle(
-                    color: PdfColors.black,
-                    fontSize: 11,
-                    fontWeight: pw.FontWeight.bold),
-                rowDecoration: const pw.BoxDecoration(color: PdfColors.white),
-                // oddRowDecoration: const pw.BoxDecoration(color: PdfColors.grey100),
-                headerAlignments: <int, pw.Alignment>{
-                  0: pw.Alignment.center,
-                  1: pw.Alignment.centerLeft,
-                  2: pw.Alignment.center,
-                  3: pw.Alignment.center,
-                  4: pw.Alignment.centerRight,
-                  5: pw.Alignment.centerRight,
-                },
-                cellAlignments: <int, pw.Alignment>{
-                  0: pw.Alignment.center,
-                  1: pw.Alignment.centerLeft,
-                  2: pw.Alignment.center,
-                  3: pw.Alignment.center,
-                  4: pw.Alignment.centerRight,
-                  5: pw.Alignment.centerRight,
-                },
-                data: <List<String>>[
-                  <String>[
-                    'SL',
-                    'Product Description',
-                    'Warranty',
-                    'Quantity',
-                    'Unit Price',
-                    'Price'
-                  ],
-                  for (int i = 0; i < saleInvoice.saleDetails!.length; i++)
-                    <String>[
-                      ('${i + 1}'),
-                      (saleInvoice.saleDetails!
-                              .elementAt(i)
-                              .productStock
-                              ?.product
-                              ?.name ??
-                          'Not Found'),
-                      ('Not Found'),
-                      (saleInvoice.saleDetails!
-                          .elementAt(i)
-                          .quantity
-                          .toString()),
-                      (saleInvoice.saleDetails!
-                          .elementAt(i)
-                          .salePrice
-                          .toString()),
-                      (saleInvoice.saleDetails!
-                          .elementAt(i)
-                          .totalPrice
-                          .toString()),
-                    ],
-                ],
-              ),
-              // pw.SizedBox(width: 5),
-              pw.Paragraph(text: ""),
-              pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.Text(
-                          "Payment Method: ${switch (saleInvoice.paymentTypeId) {
-                            1 => "Cash",
-                            2 => "Bank",
-                            3 => "Cheque",
-                            4 => "Mobile Banking",
-                            5 => "Loan",
-                            _ => "Cash"
-                          }}",
-                          style: const pw.TextStyle(
-                            color: PdfColors.black,
-                            fontSize: 11,
-                          ),
-                        ),
-                        pw.SizedBox(height: 10.0),
-                        pw.Container(
-                          width: 300,
-                          child: pw.Text(
-                            "In Word: ${amountToWords(saleInvoice.totalAmount?.toInt() ?? 0)}",
-                            maxLines: 3,
-                            style: pw.TextStyle(
-                                color: PdfColors.black,
-                                fontSize: 11,
-                                fontWeight: pw.FontWeight.bold),
-                          ),
-                        )
-                      ]),
-                  pw.SizedBox(
-                    width: 250.0,
-                    child: pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.end,
-                      mainAxisAlignment: pw.MainAxisAlignment.end,
-                      children: [
-                        pw.Column(children: [
-                          ///________Total_Amount_____________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Total Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                '${saleInvoice.totalAmount?.toInt() ?? 0}',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________vat_______________________________________________
-                          !(settings.printTaxes?.vatgst ?? false)
-                              ? pw.SizedBox()
-                              : pw.Row(children: [
-                                  pw.SizedBox(
-                                    width: 100.0,
-                                    child: pw.Text(
-                                      'Vat',
-                                      style: pw.Theme.of(context)
-                                          .defaultTextStyle
-                                          .copyWith(
-                                            color: PdfColors.black,
-                                            fontSize: 11,
-                                          ),
-                                    ),
-                                  ),
-                                  pw.Container(
-                                    alignment: pw.Alignment.centerRight,
-                                    width: 150.0,
-                                    child: pw.Text(
-                                      saleInvoice.vatAmount?.toString() ?? '0',
-                                      style: pw.Theme.of(context)
-                                          .defaultTextStyle
-                                          .copyWith(
-                                            color: PdfColors.black,
-                                            fontSize: 11,
-                                          ),
-                                    ),
-                                  ),
-                                ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________Service/Shipping__________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                "Service/Shipping",
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                'Not Found',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///_________divider__________________________________________
-                          pw.Divider(
-                              thickness: .5,
-                              height: 0.5,
-                              color: PdfColors.black),
-                          pw.SizedBox(height: 2),
-
-                          ///________Sub Total Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Sub-Total',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.totalAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________Discount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Discount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                '- ${saleInvoice.discount?.toString() ?? '0'}',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///_________divider__________________________________________
-                          pw.Divider(
-                              thickness: .5,
-                              height: 0.5,
-                              color: PdfColors.black),
-                          pw.SizedBox(height: 2),
-
-                          ///________payable_Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 150.0,
-                              child: pw.Text(
-                                'Net Payable Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                        color: PdfColors.black,
-                                        fontSize: 11,
-                                        fontWeight: pw.FontWeight.bold),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 100.0,
-                              child: pw.Text(
-                                saleInvoice.grandTotal?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                        color: PdfColors.black,
-                                        fontSize: 11,
-                                        fontWeight: pw.FontWeight.bold),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________Received_Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Received Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.paidAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///_________divider__________________________________________
-                          pw.Divider(
-                              thickness: .5,
-                              height: 0.5,
-                              color: PdfColors.black),
-                          pw.SizedBox(height: 2),
-
-                          ///________Received_Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Due Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            // pw.SizedBox(
-                            //   width: 10.0,
-                            //   child: pw.Text(
-                            //     ':',
-                            //     style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                            //   ),
-                            // ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.dueAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-                        ]),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              pw.Padding(padding: const pw.EdgeInsets.all(10)),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/${saleInvoice.invoice}.pdf';
-  final File file = File(path);
-  var pdf = await doc.save();
-  var data = await file.writeAsBytes(pdf);
-  return data.path;
-}
-
-FutureOr<String> generatePurchaseDocument(
-    {required PurchaseData saleInvoice,
-    required UserInfo userInfo,
-    required InvoicePrintModel settings}) async {
-  final pw.Document doc = pw.Document();
-  // double totalAmount({required SaleTransactionModel transactions}) {
-  //   double amount = 0;
-  //
-  //   for (var element in transactions.productList!) {
-  //     amount = amount + double.parse(element.subTotal) * double.parse(element.quantity.toString());
-  //   }
-  //
-  //   return double.parse(amount.toStringAsFixed(2));
-  // }
-
-  doc.addPage(
-    pw.MultiPage(
-      // pageFormat: PdfPageFormat.letter.copyWith(marginBottom: 1.5 * PdfPageFormat.cm),
-      margin: pw.EdgeInsets.zero,
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      header: (pw.Context context) {
-        return pw.Padding(
-          padding: const pw.EdgeInsets.only(
-              left: 20.0, right: 20, bottom: 20, top: 5),
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.center,
-            children: [
-              ///________Company_Name_________________________________________________________
-              !(settings.printCompanyInfo?.companyName ?? false)
-                  ? pw.SizedBox()
-                  : pw.Container(
-                      width: double.infinity,
-                      padding: const pw.EdgeInsets.all(10.0),
-                      child: pw.Center(
-                        child: pw.Text(
-                          userInfo.business?.name ?? 'Business Name',
-                          style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                              color: PdfColors.black,
-                              fontSize: 22.0,
-                              fontWeight: pw.FontWeight.bold),
-                        ),
-                      ),
-                    ),
-
-              ///________Bill/Invoice_________________________________________________________
-              pw.Container(
-                width: double.infinity,
-                padding: const pw.EdgeInsets.all(10.0),
-                child: pw.Center(
-                    child: pw.Container(
-                        decoration: pw.BoxDecoration(
-                          border:
-                              pw.Border.all(color: PdfColors.black, width: 0.5),
-                          borderRadius:
-                              const pw.BorderRadius.all(pw.Radius.circular(10)),
-                        ),
-                        child: pw.Padding(
-                          padding: const pw.EdgeInsets.only(
-                              top: 2.0, bottom: 2, left: 5, right: 5),
-                          child: pw.Text(
-                            'Bill/Invoice',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(
-                                    color: PdfColors.black,
-                                    fontSize: 16.0,
-                                    fontWeight: pw.FontWeight.bold),
-                          ),
-                        ))),
-              ),
-
-              ///___________price_section_____________________________________________________
-              pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    ///_________Left_Side__________________________________________________________
-                    pw.Column(children: [
-                      ///_____Name_______________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Customer',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            saleInvoice.party?.name ?? 'John Doe',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-
-                      ///_____Phone_______________________________________
-                      pw.SizedBox(height: 2),
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Phone',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            saleInvoice.party?.phone ?? '0123456789',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-
-                      ///_____Address_______________________________________
-                      pw.SizedBox(height: 2),
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Address',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            '',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-
-                      ///_____Remarks_______________________________________
-                      pw.SizedBox(height: 2),
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 60.0,
-                          child: pw.Text(
-                            'Remarks',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 140.0,
-                          child: pw.Text(
-                            '',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                    ]),
-
-                    ///_________Right_Side___________________________________________________________
-                    pw.Column(children: [
-                      ///______invoice_number_____________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Invoice',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 125.0,
-                          child: pw.Text(
-                            '#${saleInvoice.invoice ?? '000000'}',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                      pw.SizedBox(height: 2),
-
-                      ///_________Sells By________________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Sells By',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 125.0,
-                          child: pw.Text(
-                            saleInvoice.note ?? 'Not Found',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                      pw.SizedBox(height: 2),
-
-                      ///______Date__________________________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Date',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.Container(
-                          width: 125.0,
-                          child: pw.Text(
-                            DateFormat('dd MMM yyyy').format(
-                              saleInvoice.purchaseDate ??
-                                  DateTime.tryParse('20230110 242000')!,
-                            ),
-                            // DateTimeFormat.format(DateTime.parse(transactions.purchaseDate), format: AmericanDateTimeFormats.),
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                      ]),
-                      pw.SizedBox(height: 2),
-
-                      ///______Status____________________________________________
-                      pw.Row(children: [
-                        pw.SizedBox(
-                          width: 50.0,
-                          child: pw.Text(
-                            'Status',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 10.0,
-                          child: pw.Text(
-                            ':',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(color: PdfColors.black),
-                          ),
-                        ),
-                        pw.SizedBox(
-                          width: 125.0,
-                          child: pw.Text(
-                            saleInvoice.paidStatus ?? 'Due',
-                            style: pw.Theme.of(context)
-                                .defaultTextStyle
-                                .copyWith(
-                                    color: PdfColors.black,
-                                    fontWeight: pw.FontWeight.bold),
-                          ),
-                        ),
-                      ]),
-                    ]),
-                  ]),
-            ],
-          ),
-        );
-      },
-      footer: (pw.Context context) {
-        return pw.Column(children: [
-          pw.Padding(
-            padding: const pw.EdgeInsets.all(10.0),
-            child: pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Container(
-                    alignment: pw.Alignment.centerRight,
-                    margin: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    padding: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    child: pw.Column(children: [
-                      pw.Container(
-                        width: 120.0,
-                        height: 1.0,
-                        color: PdfColors.black,
-                      ),
-                      pw.SizedBox(height: 4.0),
-                      pw.Text(
-                        'Signature of Customer',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                              color: PdfColors.black,
-                              fontSize: 11,
-                            ),
-                      )
-                    ]),
-                  ),
-                  pw.Container(
-                    alignment: pw.Alignment.centerRight,
-                    margin: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    padding: const pw.EdgeInsets.only(
-                        bottom: 3.0 * PdfPageFormat.mm),
-                    child: pw.Column(children: [
-                      pw.Container(
-                        width: 120.0,
-                        height: 1.0,
-                        color: PdfColors.black,
-                      ),
-                      pw.SizedBox(height: 4.0),
-                      pw.Text(
-                        'Authorized Signature',
-                        style: pw.Theme.of(context).defaultTextStyle.copyWith(
-                              color: PdfColors.black,
-                              fontSize: 11,
-                            ),
-                      )
-                    ]),
-                  ),
-                ]),
-          ),
-          !(settings.printCompanyInfo?.address ?? false)
-              ? pw.SizedBox()
-              : pw.Container(
-                  width: double.infinity,
-                  decoration: pw.BoxDecoration(
-                      border: pw.Border.all(width: 1, color: PdfColors.black)),
-                  padding: const pw.EdgeInsets.all(5.0),
-                  child: pw.Column(children: [
-                    pw.Text('Shop Address: ${userInfo.address ?? 'Not Found'}',
-                        maxLines: 3,
-                        style: const pw.TextStyle(
-                          color: PdfColors.black,
-                          fontSize: 11,
-                        )),
-                  ]),
-                  // child: pw.Center(child: ),
-                ),
-          pw.SizedBox(height: 5),
-          pw.Text('Powered By Acnoo.com',
-              style: const pw.TextStyle(fontSize: 10, color: PdfColors.black)),
-        ]);
-      },
-      build: (pw.Context context) => <pw.Widget>[
-        pw.Padding(
-          padding:
-              const pw.EdgeInsets.only(left: 20.0, right: 20.0, bottom: 20.0),
-          child: pw.Column(
-            children: [
-              ///___________Table__________________________________________________________
-              pw.Table.fromTextArray(
-                context: context,
-                border: const pw.TableBorder(
-                  left: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  right: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  bottom: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  top: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  verticalInside: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                  horizontalInside: pw.BorderSide(
-                    color: PdfColors.grey600,
-                  ),
-                ),
-                // headerDecoration: pw.BoxDecoration(color: PdfColor.fromHex('#D5D8DC')),
-                columnWidths: <int, pw.TableColumnWidth>{
-                  0: const pw.FlexColumnWidth(1),
-                  1: const pw.FlexColumnWidth(6),
-                  2: const pw.FlexColumnWidth(1.5),
-                  3: const pw.FlexColumnWidth(1.5),
-                  4: const pw.FlexColumnWidth(1.7),
-                  5: const pw.FlexColumnWidth(1.5),
-                },
-                headerStyle: pw.TextStyle(
-                    color: PdfColors.black,
-                    fontSize: 11,
-                    fontWeight: pw.FontWeight.bold),
-                rowDecoration: const pw.BoxDecoration(color: PdfColors.white),
-                // oddRowDecoration: const pw.BoxDecoration(color: PdfColors.grey100),
-                headerAlignments: <int, pw.Alignment>{
-                  0: pw.Alignment.center,
-                  1: pw.Alignment.centerLeft,
-                  2: pw.Alignment.center,
-                  3: pw.Alignment.center,
-                  4: pw.Alignment.centerRight,
-                  5: pw.Alignment.centerRight,
-                },
-                cellAlignments: <int, pw.Alignment>{
-                  0: pw.Alignment.center,
-                  1: pw.Alignment.centerLeft,
-                  2: pw.Alignment.center,
-                  3: pw.Alignment.center,
-                  4: pw.Alignment.centerRight,
-                  5: pw.Alignment.centerRight,
-                },
-                data: <List<String>>[
-                  <String>[
-                    'SL',
-                    'Product Description',
-                    'Warranty',
-                    'Quantity',
-                    'Unit Price',
-                    'Price'
-                  ],
-                  for (int i = 0; i < saleInvoice.purchaseDetails!.length; i++)
-                    <String>[
-                      ('${i + 1}'),
-                      (saleInvoice.purchaseDetails!
-                              .elementAt(i)
-                              .productStock
-                              ?.product
-                              ?.name ??
-                          'Not Found'),
-                      ('Not Found'),
-                      (saleInvoice.purchaseDetails!
-                          .elementAt(i)
-                          .quantity
-                          .toString()),
-                      (saleInvoice.purchaseDetails!
-                          .elementAt(i)
-                          .salePrice
-                          .toString()),
-                      (saleInvoice.purchaseDetails!
-                          .elementAt(i)
-                          .totalPrice
-                          .toString()),
-                    ],
-                ],
-              ),
-              // pw.SizedBox(width: 5),
-              pw.Paragraph(text: ""),
-              pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.Text(
-                          "Payment Method: ${switch (saleInvoice.paymentTypeId) {
-                            1 => "Cash",
-                            2 => "Bank",
-                            3 => "Cheque",
-                            4 => "Mobile Banking",
-                            5 => "Loan",
-                            _ => "Cash"
-                          }}",
-                          style: const pw.TextStyle(
-                            color: PdfColors.black,
-                            fontSize: 11,
-                          ),
-                        ),
-                        pw.SizedBox(height: 10.0),
-                        pw.Container(
-                          width: 300,
-                          child: pw.Text(
-                            "In Word: ${amountToWords(saleInvoice.totalAmount?.toInt() ?? 0)}",
-                            maxLines: 3,
-                            style: pw.TextStyle(
-                                color: PdfColors.black,
-                                fontSize: 11,
-                                fontWeight: pw.FontWeight.bold),
-                          ),
-                        )
-                      ]),
-                  pw.SizedBox(
-                    width: 250.0,
-                    child: pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.end,
-                      mainAxisAlignment: pw.MainAxisAlignment.end,
-                      children: [
-                        pw.Column(children: [
-                          ///________Total_Amount_____________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Total Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                '${saleInvoice.totalAmount?.toInt() ?? 0}',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________vat_______________________________________________
-                          !(settings.printTaxes?.vatgst ?? false)
-                              ? pw.SizedBox()
-                              : pw.Row(children: [
-                                  pw.SizedBox(
-                                    width: 100.0,
-                                    child: pw.Text(
-                                      'Vat',
-                                      style: pw.Theme.of(context)
-                                          .defaultTextStyle
-                                          .copyWith(
-                                            color: PdfColors.black,
-                                            fontSize: 11,
-                                          ),
-                                    ),
-                                  ),
-                                  pw.Container(
-                                    alignment: pw.Alignment.centerRight,
-                                    width: 150.0,
-                                    child: pw.Text(
-                                      saleInvoice.vat?.toString() ?? '0',
-                                      style: pw.Theme.of(context)
-                                          .defaultTextStyle
-                                          .copyWith(
-                                            color: PdfColors.black,
-                                            fontSize: 11,
-                                          ),
-                                    ),
-                                  ),
-                                ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________Service/Shipping__________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                "Service/Shipping",
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                'Not Found',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///_________divider__________________________________________
-                          pw.Divider(
-                              thickness: .5,
-                              height: 0.5,
-                              color: PdfColors.black),
-                          pw.SizedBox(height: 2),
-
-                          ///________Sub Total Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Sub-Total',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.totalAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________Discount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Discount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                '- ${saleInvoice.discount?.toString() ?? '0'}',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///_________divider__________________________________________
-                          pw.Divider(
-                              thickness: .5,
-                              height: 0.5,
-                              color: PdfColors.black),
-                          pw.SizedBox(height: 2),
-
-                          ///________payable_Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 150.0,
-                              child: pw.Text(
-                                'Net Payable Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                        color: PdfColors.black,
-                                        fontSize: 11,
-                                        fontWeight: pw.FontWeight.bold),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 100.0,
-                              child: pw.Text(
-                                saleInvoice.grandTotal?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                        color: PdfColors.black,
-                                        fontSize: 11,
-                                        fontWeight: pw.FontWeight.bold),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///________Received_Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Received Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.paidAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-
-                          ///_________divider__________________________________________
-                          pw.Divider(
-                              thickness: .5,
-                              height: 0.5,
-                              color: PdfColors.black),
-                          pw.SizedBox(height: 2),
-
-                          ///________Received_Amount_______________________________________________
-                          pw.Row(children: [
-                            pw.SizedBox(
-                              width: 100.0,
-                              child: pw.Text(
-                                'Due Amount',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                            // pw.SizedBox(
-                            //   width: 10.0,
-                            //   child: pw.Text(
-                            //     ':',
-                            //     style: pw.Theme.of(context).defaultTextStyle.copyWith(color: PdfColors.black),
-                            //   ),
-                            // ),
-                            pw.Container(
-                              alignment: pw.Alignment.centerRight,
-                              width: 150.0,
-                              child: pw.Text(
-                                saleInvoice.dueAmount?.toString() ?? '0',
-                                style: pw.Theme.of(context)
-                                    .defaultTextStyle
-                                    .copyWith(
-                                      color: PdfColors.black,
-                                      fontSize: 11,
-                                    ),
-                              ),
-                            ),
-                          ]),
-                          pw.SizedBox(height: 2),
-                        ]),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              pw.Padding(padding: const pw.EdgeInsets.all(10)),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/${saleInvoice.invoice}.pdf';
-  final File file = File(path);
-  var pdf = await doc.save();
-  var data = await file.writeAsBytes(pdf);
-  return data.path;
-}
 
 //----------------------Page Theme----------------------//
 Future<pw.PageTheme> _pageTheme(PdfPageFormat format) async {
@@ -2348,6 +654,135 @@ FutureOr<String> generateLedgerReportPdf({
   doc.addPage(_page);
   final String dir = (await getApplicationDocumentsDirectory()).path;
   final String path = '$dir/Ledger Report.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
+FutureOr<String> generateLedgerDetailsPdf({
+  required pldm.Data ledgerDetails,
+  String? fromDate,
+  String? toDate,
+}) async {
+  final pw.Document doc = pw.Document();
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+
+  final _party = ledgerDetails.party;
+
+  final _isDue = _party?.balanceInfo?.openingBalanceType == "Due";
+  num _openingBalance =
+      num.tryParse(_party?.balanceInfo?.openingBalance ?? '0') ?? 0;
+
+  final _pageFormat = PdfPageFormat.a4.landscape;
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(
+      _pageFormat,
+      // orientation: pw.PageOrientation.landscape,
+    ),
+    header: (context) => pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Align(
+          child: pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: 16.pdfWidth(_size)),
+            child: pw.Column(
+              mainAxisSize: pw.MainAxisSize.min,
+              children: [
+                pw.Text(
+                  userInfo?.business?.name ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 6.pdfHeight(_size)),
+                pw.Text(
+                  'Party Ledger',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
+                pw.Text(
+                  ledgerDetails.party?.name ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 14.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
+                if (fromDate != null && toDate != null)
+                  pw.Text(
+                    "$fromDate To $toDate",
+                    style: pw.Theme.of(context).paragraphStyle.copyWith(
+                          color: PdfColors.grey600,
+                          fontSize: 10.pdfWidth(_size),
+                        ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+    build: (context) => <pw.Widget>[
+      __PartyLedgerDetails(
+        transactions: ledgerDetails.pagination?.transactions ?? [],
+        openingBalanceInfo: [
+          // Date
+          ledgerDetails.party?.createdAt == null
+              ? "N/A"
+              : DateFormat("dd/MM/yyyy")
+                  .format(ledgerDetails.party!.createdAt!),
+
+          // Type
+          "",
+
+          // Transaction Mode
+          "Opening Balance",
+
+          // A/C Name
+          "",
+
+          // Narration
+          "",
+
+          // Chq No.
+          "",
+
+          // Received By
+          "N/A",
+
+          // Invoice No
+          "",
+
+          // Debit
+          "${AcnooUtils.businessCurrency}" +
+              (_isDue ? _openingBalance.addCommaSeparator : "0"),
+
+          // Credit
+          "${AcnooUtils.businessCurrency}" +
+              (!_isDue ? _openingBalance.addCommaSeparator : "0"),
+
+          // Balance
+          "${AcnooUtils.businessCurrency}${(_openingBalance).addCommaSeparator}"
+        ],
+      ),
+    ],
+    footer: (context) => __ReportFooter(),
+  );
+
+  doc.addPage(_page);
+  final String dir = (await getApplicationDocumentsDirectory()).path;
+  final String path =
+      '$dir/${(ledgerDetails.party?.name) ?? ''} Ledger Details.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
@@ -5895,6 +4330,336 @@ class __LedgerListReportItems extends pw.StatelessWidget {
         );
       },
     );
+  }
+}
+
+class __PartyLedgerDetails extends pw.StatelessWidget {
+  __PartyLedgerDetails({
+    required this.transactions,
+    this.openingBalanceInfo,
+  });
+  final List<pldm.Transaction> transactions;
+  List<String>? openingBalanceInfo;
+
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        final _columnWidths = {
+          0: pw.FlexColumnWidth(),
+          1: pw.FlexColumnWidth(),
+          2: pw.FlexColumnWidth(),
+          3: pw.FlexColumnWidth(),
+          4: pw.FlexColumnWidth(),
+          5: pw.FlexColumnWidth(),
+          6: pw.FlexColumnWidth(),
+          7: pw.FixedColumnWidth(_size.x * 0.105),
+          8: pw.FixedColumnWidth(_size.x * 0.115),
+          9: pw.FixedColumnWidth(_size.x * 0.115),
+          10: pw.FixedColumnWidth(_size.x * 0.115),
+        };
+
+        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+              fontSize: 10.pdfWidth(_size),
+            );
+
+        final _dataTable = pw.Table(
+          border: pw.TableBorder.all(color: PdfColor.fromHex('DEDEDE')),
+          columnWidths: _columnWidths,
+          defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
+          children: <pw.TableRow>[
+            // Header Row
+            pw.TableRow(
+              children: [
+                "Date",
+                "Type",
+                "Transaction Mode",
+                "A/C Name",
+                "Narration",
+                "Chq No.",
+                "Received By",
+                "Invoice No.",
+                "Debit",
+                "Credit",
+                "Balance",
+              ]
+                  .asMap()
+                  .entries
+                  .map(
+                    (header) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 6.pdfWidth(_size),
+                        vertical: 4.pdfHeight(_size),
+                      ),
+                      child: pw.Text(
+                        header.value,
+                        textAlign: pw.TextAlign.center,
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              fontSize: 10.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.black,
+                            ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+
+            // Opening Balance Header
+            if (openingBalanceInfo != null)
+              pw.TableRow(
+                children: openingBalanceInfo!
+                    .asMap()
+                    .entries
+                    .map(
+                      (cell) => pw.Text(
+                        cell.value,
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle.copyWith(
+                          fontWeight: cell.key > 7 ? pw.FontWeight.bold : null,
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+
+            // Other Transaction
+            if (transactions.isNotEmpty)
+              ...transactions.map(
+                (transaction) {
+                  final _date = transaction.transactionableDate == null
+                      ? "N/A"
+                      : DateFormat('dd/MM/yyyy')
+                          .format(transaction.transactionableDate!);
+
+                  final _invoice = transaction.transactionable?.invoice !=
+                              null &&
+                          transaction.transactionable?.prefix != null
+                      ? "${transaction.transactionable?.prefix}${transaction.transactionable?.invoice}"
+                      : "N/A";
+                  return pw.TableRow(
+                    children: [
+                      // Transaction Date
+                      pw.Text(
+                        _date,
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Transaction Type
+                      pw.Text(
+                        transaction.transactionableType ?? 'N/A',
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Transaction Mode
+                      pw.Text(
+                        switch (transaction.transactionable?.paymentTypeId) {
+                          1 => "Cash",
+                          2 => "Bank",
+                          3 => "Cheque",
+                          4 => "Mobile Banking",
+                          5 => "Loan",
+                          6 => "Due",
+                          7 => "Wallet",
+                          _ => "N/A",
+                        },
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // A/C Name
+                      pw.Text(
+                        transaction.transactionable?.transactionid ?? '',
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Narration
+                      pw.Text(
+                        transaction.transactionable?.note ?? '',
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Chq No.
+                      pw.Text(
+                        transaction.transactionable?.paymentAccountCard ?? '',
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Received By
+                      pw.Text(
+                        transaction.transactionable?.user?.name ?? '',
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Invoice No.
+                      pw.Text(
+                        _invoice,
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+
+                      // Debit
+                      // TODO: Fix Debit Credit Calculation
+                      pw.Text(
+                        '${_checkDebit(transactionType: 'debit', model: transaction, balance: 0)}',
+                        // "${AcnooUtils.businessCurrency}${((transaction.transactionable?.amount ?? 0)).addCommaSeparator}",
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle.copyWith(
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+
+                      // Credit
+                      pw.Text(
+                        '${_checkDebit(transactionType: 'Credit', model: transaction, balance: 0)}',
+                        // "${AcnooUtils.businessCurrency}${(/*transaction.transactionable?.amount ??*/ 10000000).addCommaSeparator}",
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle.copyWith(
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+
+                      // Balance
+                      pw.Text(
+                        "${AcnooUtils.businessCurrency}${(/*transaction.transactionable?.amount ??*/ 10000000).addCommaSeparator}",
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle.copyWith(
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ]
+                        .map((cell) => pw.Padding(
+                            padding: pw.EdgeInsets.symmetric(
+                                horizontal: 6.pdfWidth(_size),
+                                vertical: 4.pdfHeight(_size)),
+                            child: cell))
+                        .toList(),
+                  );
+                },
+              ),
+          ],
+        );
+
+        return pw.Column(
+          children: [
+            _dataTable,
+            pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.end,
+                children: [
+                  // Grand Total
+                  pw.Text(
+                    "Grand Total:",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle.copyWith(
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+
+                  // Total Debit
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle.copyWith(
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+
+                  // Total Credit
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle.copyWith(
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+
+                  // Total Balance
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle.copyWith(
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                ]
+                    .asMap()
+                    .entries
+                    .map((cell) => pw.Container(
+                          width: [
+                            _size.x * 0.105,
+                            _size.x * 0.115,
+                            _size.x * 0.115,
+                            _size.x * 0.115,
+                          ][cell.key],
+                          padding: pw.EdgeInsets.symmetric(
+                              horizontal: 6.pdfWidth(_size),
+                              vertical: 4.pdfHeight(_size)),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                            color: PdfColor.fromHex('DEDEDE'),
+                          )),
+                          child: cell.value,
+                        ))
+                    .toList()),
+            pw.SizedBox(height: 5.pdfHeight(_size)),
+
+            // Closing Balance
+            pw.Align(
+              alignment: pw.Alignment.centerRight,
+              child: pw.Text(
+                "Closing balance                ${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                textAlign: pw.TextAlign.end,
+                style: _cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  num _checkDebit(
+      {required String transactionType,
+      required pldm.Transaction model,
+      required num balance}) {
+    print('Total Sale : ${(model.transactionable?.grandTotal)}');
+    print('Total Due : ${(model.transactionable?.dueAmount)}');
+    if (transactionType.toLowerCase() == 'debit') {
+      if (model.transactionableType?.toLowerCase() == 'sale') {
+        return (model.transactionable?.grandTotal ?? 0);
+      }
+      // else if (model.transactionableType?.toLowerCase() == 'purchase') {
+      //   return (model.transactionable?.grandTotal ?? 0) -
+      //       (model.transactionable?.payableDueAmount ?? 0);
+      // }
+      else if (model.transactionableType?.toLowerCase() == 'due collect') {
+        return 0;
+      } else if (model.transactionableType?.toLowerCase() == 'due payment') {
+        return (model.transactionable?.amount ?? 0);
+      }
+    } else if (transactionType.toLowerCase() == 'credit') {
+      if (model.transactionableType?.toLowerCase() == 'sale') {
+        return (model.transactionable?.grandTotal ?? 0) -
+            (model.transactionable?.dueAmount ?? 0);
+      }
+      //  else if (model.transactionableType?.toLowerCase() == 'purchase') {
+      //   return (model.transactionable?.payableDueAmount ?? 0);
+      // }
+      else if (model.transactionableType?.toLowerCase() == 'due collect') {
+        return (model.transactionable?.amount ?? 0);
+      } else if (model.transactionableType?.toLowerCase() == 'due payment') {
+        return 0;
+      }
+    }
+    return 0;
   }
 }
 
