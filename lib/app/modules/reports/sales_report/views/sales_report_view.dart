@@ -1,4 +1,3 @@
-import 'package:electronics_pos/services/document_generator/excel_generator/excel_report_generator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -9,13 +8,13 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
-import '../../../../widgets/generate_excel_report.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_report_controller.dart';
+import '../../../../../services/document_generator/excel_report_generator.dart';
 
 class SalesReportView extends StatelessWidget {
   const SalesReportView({super.key});
@@ -42,6 +41,8 @@ class SalesReportView extends StatelessWidget {
                       final _path =
                           await AcnooExcelReportGenerator.generateSaleReport(
                         controller.pagingController.itemList ?? [],
+                        fromDate: controller.fromDate,
+                        toDate: controller.toDate,
                       );
                       if (_path == null) {
                         return showScaffoldToast(

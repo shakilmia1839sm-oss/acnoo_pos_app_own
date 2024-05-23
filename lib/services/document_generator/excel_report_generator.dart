@@ -1,0 +1,206 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:excel/excel.dart';
+
+import '../../app/data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../app/data/user_info/user_info_repo.dart';
+import '../../core/helpers/shared_directory.dart';
+
+class AcnooExcelReportGenerator {
+  static final _userInfo = UserInfoRepoSingleton.instance.userInfo;
+
+  // Shared Style
+  static final _cellStyle = CellStyle(
+    fontFamily: getFontFamily(FontFamily.Microsoft_Sans_Serif),
+    horizontalAlign: HorizontalAlign.Center,
+  );
+
+  static FutureOr<String?> generateSaleReport(
+    List<slm.SaleData> saleList, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("J6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nSales Reports\nDuration: ${fromDate ?? ''} to ${toDate ?? ''}',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Date",
+      "Invoice",
+      "Party Name",
+      "Party Type",
+      "Bill amount",
+      "Paid",
+      "Due",
+      "Payment Type",
+      "Sales By"
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // Sale List
+    saleList.asMap().entries.forEach((sale) {
+      final _invoice = (sale.value.invoice != null && sale.value.prefix != null)
+          ? "${sale.value.prefix}${sale.value.invoice}"
+          : "N/A";
+      final _partyType = switch (sale.value.party?.partyType) {
+        "1" => "Supplier",
+        "2" => "Dealer",
+        "3" => "Retailer",
+        "4" => "Wholesaler",
+        _ => "Retailer",
+      };
+
+      final _cells = <CellValue>[
+        IntCellValue(sale.key + 1),
+        DateTimeCellValue.fromDateTime(sale.value.saleDate!),
+        TextCellValue(_invoice),
+        TextCellValue(sale.value.party?.name ?? 'N/A'),
+        TextCellValue(_partyType),
+        DoubleCellValue((sale.value.grandTotal ?? 0).toDouble()),
+        DoubleCellValue((sale.value.paidAllAmount ?? 0).toDouble()),
+        DoubleCellValue((sale.value.payableDueAmount ?? 0).toDouble()),
+        TextCellValue(sale.value.paymentType?.name ?? 'N/A'),
+        TextCellValue(sale.value.user?.name ?? 'N/A'),
+      ];
+      _sheet1.appendRow(_cells);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalBillCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalBillCelll.value = FormulaCellValue(
+      'SUM(F8:F${_sheet1.rows.length - 1})',
+    );
+
+    final _totalPaidCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalPaidCelll.value = FormulaCellValue(
+      'SUM(G8:G${_sheet1.rows.length - 1})',
+    );
+
+    final _totalDueCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 7,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalDueCelll.value = FormulaCellValue(
+      'SUM(H8:H${_sheet1.rows.length - 1})',
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Date
+      1: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomDateTimeNumFormat(formatCode: 'DD/MM/yyyy'),
+      ),
+
+      // Invoice
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Name
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Type
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+      ),
+
+      // Bill amount
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+      ),
+
+      // Paid
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+      ),
+
+      // Due
+      7: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Payment Type
+      8: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Sales By
+      9: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 8; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Sale Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+}

@@ -122,6 +122,7 @@ class SaleData {
   int? id;
   int? businessId;
   int? userId;
+  User? user;
   int? partyId;
   int? warehouseId;
   String? prefix;
@@ -172,6 +173,7 @@ class SaleData {
     this.id,
     this.businessId,
     this.userId,
+    this.user,
     this.partyId,
     this.warehouseId,
     this.prefix,
@@ -223,6 +225,7 @@ class SaleData {
         id: json["id"],
         businessId: json["business_id"],
         userId: json["user_id"],
+        user: json["user"] == null ? null : User.fromJson(json["user"]),
         partyId: json["party_id"],
         warehouseId: json["warehouse_id"],
         prefix: json["prefix"],
@@ -945,6 +948,29 @@ class Variation {
         "weight_id": weightId,
         "capacity_id": capacityId,
         "type_id": typeId,
+      };
+}
+
+class User {
+  int? id;
+  String? name;
+  String? email;
+  String? phone;
+
+  User({this.id, this.name, this.email, this.phone});
+
+  factory User.fromJson(Map<String, dynamic> json) => User(
+        id: json["id"],
+        name: json["name"],
+        email: json["email"],
+        phone: json["phone"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "email": email,
+        "phone": phone,
       };
 }
 
