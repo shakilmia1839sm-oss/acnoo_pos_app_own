@@ -531,10 +531,8 @@ class AddSaleReturnView extends StatelessWidget {
                                     ...[
                                       "cash",
                                       "wallet",
-                                      /* For Next Version 
                                       "due-cash",
                                       "due-wallet"
-                                      */
                                     ].map<DropdownMenuItem<String>>(
                                       (e) => DropdownMenuItem(
                                         child: Text(
