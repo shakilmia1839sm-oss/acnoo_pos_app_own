@@ -14,7 +14,6 @@ import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/sales_report_controller.dart';
-import '../../../../../services/document_generator/excel_report_generator.dart';
 
 class SalesReportView extends StatelessWidget {
   const SalesReportView({super.key});
@@ -32,30 +31,7 @@ class SalesReportView extends StatelessWidget {
               child: Row(
                 children: [
                   InkWell(
-                    onTap: () async {
-                      // var data = await GenerateExcelReport().generateSellReport(
-                      //     controller.pagingController.itemList ?? []);
-                      // await Share.shareXFiles([XFile(data)],
-                      //     text: 'Sale Report');
-
-                      final _path =
-                          await AcnooExcelReportGenerator.generateSaleReport(
-                        controller.pagingController.itemList ?? [],
-                        fromDate: controller.fromDate,
-                        toDate: controller.toDate,
-                      );
-                      if (_path == null) {
-                        return showScaffoldToast(
-                          context: context,
-                          message:
-                              'Unable to generate report! please try again',
-                        );
-                      }
-                      await Share.shareXFiles(
-                        [XFile(_path)],
-                        text: 'Sale Report',
-                      );
-                    },
+                    onTap: controller.getPdfSaleReportExcel,
                     child: Container(
                       height: 30.h,
                       width: 30.h,

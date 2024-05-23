@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
@@ -103,6 +104,26 @@ class SalesReportController extends GetxController {
       );
     }
     await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
+  }
+
+  Future<void> getPdfSaleReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateSaleReport(
+        await getSalesList(1, generate: true),
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
   }
   //------------Sales List Pagination Properties------------//
 
