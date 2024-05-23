@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/invoice_print_model.dart' as settings;
@@ -87,6 +88,26 @@ class PurchaseReportController extends GetxController {
         purchaseReport: await getPurchasesList(1, generate: true),
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+  }
+
+  Future<void> getPdfPurchaseReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generatePurchaseReport(
+        await getPurchasesList(1, generate: true),
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
 
     if (_data == null) {
       return showScaffoldToast(

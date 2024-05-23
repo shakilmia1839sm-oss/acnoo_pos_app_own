@@ -8,7 +8,6 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
-import '../../../../widgets/generate_excel_report.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -33,15 +32,7 @@ class PurchaseReportView extends StatelessWidget {
                 child: Row(
                   children: [
                     InkWell(
-                      onTap: () async {
-                        print(controller.purchaseRepo.purchaseLists.length);
-                        var data =
-                            await GenerateExcelReport().generatePurchaseReport(
-                          controller.pagingController.itemList ?? [],
-                        );
-                        await Share.shareXFiles([XFile(data)],
-                            text: 'Purchase Report');
-                      },
+                      onTap: controller.getPdfPurchaseReportExcel,
                       child: Container(
                         height: 30.h,
                         width: 30.h,
