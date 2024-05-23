@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../data/business/income_expense/expense_list_model.dart'
     as expense;
 import '../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/generate_pdf.dart';
 
 class ExpenseReportController extends GetxController {
@@ -80,10 +81,17 @@ class ExpenseReportController extends GetxController {
   }
 
   Future<void> getExpenseListReport() async {
-    var data = await generateExpenseReportPdf(
+    var _data = await generateExpenseReportPdf(
         expenseList: pagingController.itemList ?? [],
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
-    await Share.shareXFiles([XFile(data)], text: 'Due Report');
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Due Report');
   }
 }

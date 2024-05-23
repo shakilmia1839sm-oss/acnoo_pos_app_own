@@ -73,6 +73,7 @@ dependencies:
   # Local Package
   invoice_generator:
     path: packages/invoice_generator
+  device_info_plus: ^9.1.2
 
   
   

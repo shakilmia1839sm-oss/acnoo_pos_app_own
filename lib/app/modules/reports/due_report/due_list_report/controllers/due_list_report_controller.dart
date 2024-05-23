@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../quick_access/due/model/due_model.dart';
 
@@ -141,11 +142,17 @@ class DueListReportController extends GetxController {
   }
 
   getPdfDueListReport() async {
-    final data = await generateDueReportPdf(
+    final _data = await generateDueReportPdf(
         dueList: duePartyList,
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
-    await Share.shareXFiles([XFile(data)], text: 'Due Report');
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Due Report');
   }
 
   @override

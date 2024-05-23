@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:excel/excel.dart';
-import 'package:path_provider/path_provider.dart' as p;
 
 import '../../../app/data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../../core/helpers/shared_directory.dart';
 
 class AcnooExcelReportGenerator {
   // Shared Style
@@ -13,7 +13,7 @@ class AcnooExcelReportGenerator {
     horizontalAlign: HorizontalAlign.Center,
   );
 
-  static FutureOr<String> generateSaleReport(
+  static FutureOr<String?> generateSaleReport(
     List<slm.SaleData> saleList, {
     String? fromDate,
     String? toDate,
@@ -113,7 +113,7 @@ class AcnooExcelReportGenerator {
     //-------------Cell Styling-------------//
 
     //------------------------Generating File & Return Path------------------------//
-    final _dir = (await p.getApplicationDocumentsDirectory()).path;
+    final _dir = (await getDownloadDirectory())?.path;
     final _file = File(
       "$_dir/Sale Report${fromDate ?? ''}${toDate ?? ''}.xlsx",
     );

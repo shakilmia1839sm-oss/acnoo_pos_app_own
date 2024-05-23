@@ -153,6 +153,12 @@ class WarehouseListController extends GetxController
       ),
       loadingWidget: const AcnooLoadingWidget(),
     );
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
     await Share.shareXFiles([XFile(_data)], text: 'Warehouse Report');
   }
 

@@ -43,7 +43,13 @@ class SalesReportView extends StatelessWidget {
                           await AcnooExcelReportGenerator.generateSaleReport(
                         controller.pagingController.itemList ?? [],
                       );
-
+                      if (_path == null) {
+                        return showScaffoldToast(
+                          context: context,
+                          message:
+                              'Unable to generate report! please try again',
+                        );
+                      }
                       await Share.shareXFiles(
                         [XFile(_path)],
                         text: 'Sale Report',

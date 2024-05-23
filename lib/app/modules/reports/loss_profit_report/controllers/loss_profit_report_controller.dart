@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
+import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/generate_pdf.dart';
 
 class LossProfitReportController extends GetxController {
@@ -94,11 +95,18 @@ class LossProfitReportController extends GetxController {
   }
 
   Future<void> getPdfLossProfitReport() async {
-    var data = await generateLossProfitReportPdf(
+    var _data = await generateLossProfitReportPdf(
       lossProfitData: pagingController.itemList ?? [],
       fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
       toDate: toDate ?? DateTime.now().toString().substring(0, 10),
     );
-    await Share.shareXFiles([XFile(data)], text: 'Sales Report');
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
   }
 }

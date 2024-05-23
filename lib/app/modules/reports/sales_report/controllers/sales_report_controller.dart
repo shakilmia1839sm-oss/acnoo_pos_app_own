@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -95,6 +96,12 @@ class SalesReportController extends GetxController {
       ),
       loadingWidget: const AcnooLoadingWidget(),
     );
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
     await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
   }
   //------------Sales List Pagination Properties------------//

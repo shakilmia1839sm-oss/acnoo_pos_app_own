@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../core/helpers/extensions.dart';
+import '../../core/helpers/shared_directory.dart';
 import '../data/business/due_list/due_collection_list_model.dart' as dclm;
 import '../data/business/due_list/due_list_model.dart' as dlm;
 import '../data/business/income_expense/expense_list_model.dart' as expense;
@@ -52,7 +52,7 @@ Future<pw.PageTheme> _pageTheme(PdfPageFormat format) async {
 }
 //----------------------Page Theme----------------------//
 
-FutureOr<String> generateSalesReportPdf({
+FutureOr<String?> generateSalesReportPdf({
   required List<SaleData> salesReport,
   required String fromDate,
   required String toDate,
@@ -78,15 +78,18 @@ FutureOr<String> generateSalesReportPdf({
 
   doc.addPage(_page);
 
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/salesreport.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+
+  final String path = '$_dir/salesreport.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generatePurchaseReportPdf({
+FutureOr<String?> generatePurchaseReportPdf({
   required List<PurchaseData> purchaseReport,
   required String fromDate,
   required String toDate,
@@ -111,15 +114,17 @@ FutureOr<String> generatePurchaseReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/purchasereport.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/purchasereport.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateDueReportPdf({
+FutureOr<String?> generateDueReportPdf({
   required List<dlm.DueParty> dueList,
   required String fromDate,
   required String toDate,
@@ -179,15 +184,17 @@ FutureOr<String> generateDueReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/duereport.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/duereport.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateDueCollectionReportPdf({
+FutureOr<String?> generateDueCollectionReportPdf({
   required List<dclm.TransactionInvoice> dueCollectionList,
   required String fromDate,
   required String toDate,
@@ -212,15 +219,17 @@ FutureOr<String> generateDueCollectionReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Due_Collection_Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Due_Collection_Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateStockReportPdf({
+FutureOr<String?> generateStockReportPdf({
   required List<productsModel.Product> products,
 }) async {
   final pw.Document doc = pw.Document();
@@ -276,15 +285,17 @@ FutureOr<String> generateStockReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Stock Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Stock Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateLossProfitReportPdf({
+FutureOr<String?> generateLossProfitReportPdf({
   required List<slp.LossProfit> lossProfitData,
   required String fromDate,
   required String toDate,
@@ -310,15 +321,17 @@ FutureOr<String> generateLossProfitReportPdf({
 
   doc.addPage(_page);
 
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Loss Profit Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Loss Profit Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateIncomeReportPdf({
+FutureOr<String?> generateIncomeReportPdf({
   required List<income.Datum> incomeList,
   required String fromDate,
   required String toDate,
@@ -378,15 +391,17 @@ FutureOr<String> generateIncomeReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Income Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Income Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateExpenseReportPdf({
+FutureOr<String?> generateExpenseReportPdf({
   required List<expense.Datum> expenseList,
   required String fromDate,
   required String toDate,
@@ -446,15 +461,17 @@ FutureOr<String> generateExpenseReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Expense Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Expense Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateWarehouseListPdf({
+FutureOr<String?> generateWarehouseListPdf({
   required List<wm.Warehouse> warehouseList,
   // required String fromDate,
   // required String toDate,
@@ -514,15 +531,17 @@ FutureOr<String> generateWarehouseListPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Warehouse Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Warehouse Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateSalesReturnReportPdf({
+FutureOr<String?> generateSalesReturnReportPdf({
   required List<rSm.SaleReturnData> salesReturnReport,
   required String fromDate,
   required String toDate,
@@ -550,15 +569,17 @@ FutureOr<String> generateSalesReturnReportPdf({
 
   doc.addPage(_page);
 
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Return Sale Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Return Sale Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generatePurchaseReturnReportPdf({
+FutureOr<String?> generatePurchaseReturnReportPdf({
   required List<prlm.PurchaseReturn> purchaseReturnReport,
   required String fromDate,
   required String toDate,
@@ -586,15 +607,17 @@ FutureOr<String> generatePurchaseReturnReportPdf({
 
   doc.addPage(_page);
 
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Return Purchase Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Return Purchase Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateLedgerReportPdf({
+FutureOr<String?> generateLedgerReportPdf({
   required List<ledger.Datum?> ledgerList,
 }) async {
   final pw.Document doc = pw.Document();
@@ -652,15 +675,17 @@ FutureOr<String> generateLedgerReportPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
-  final String path = '$dir/Ledger Report.pdf';
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/Ledger Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
   return data.path;
 }
 
-FutureOr<String> generateLedgerDetailsPdf({
+FutureOr<String?> generateLedgerDetailsPdf({
   required pldm.Data ledgerDetails,
   String? fromDate,
   String? toDate,
@@ -780,9 +805,11 @@ FutureOr<String> generateLedgerDetailsPdf({
   );
 
   doc.addPage(_page);
-  final String dir = (await getApplicationDocumentsDirectory()).path;
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
   final String path =
-      '$dir/${(ledgerDetails.party?.name) ?? ''} Ledger Details.pdf';
+      '$_dir/${(ledgerDetails.party?.name) ?? ''} Ledger Details.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);

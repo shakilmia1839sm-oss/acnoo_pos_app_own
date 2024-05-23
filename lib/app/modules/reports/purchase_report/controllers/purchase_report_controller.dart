@@ -16,6 +16,7 @@ import '../../../../data/invoice_print_model.dart' as settings;
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../data/user_info/user_info_repo.dart';
+import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PurchaseReportController extends GetxController {
@@ -86,6 +87,13 @@ class PurchaseReportController extends GetxController {
         purchaseReport: await getPurchasesList(1, generate: true),
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
         toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
     await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
   }
 
