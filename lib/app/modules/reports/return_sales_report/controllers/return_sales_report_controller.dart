@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
 import '../../../../data/business/sales/sale/sales_repo.dart';
@@ -10,6 +12,7 @@ import '../../../../data/user_info/user_info_repo.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/generate_pdf.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
 
@@ -101,6 +104,26 @@ class ReturnSalesReportController extends GetxController {
       loadingWidget: const AcnooLoadingWidget(),
     );
     return _path;
+  }
+
+  Future<void> getPdfReturnSaleReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateReturnSaleReport(
+        await fetchSalesReturnData(1, generate: true) ?? [],
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
   }
   //------------Sales List Pagination Properties------------//
 

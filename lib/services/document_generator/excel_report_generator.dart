@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:excel/excel.dart';
 
 import '../../app/data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../app/data/business/sales/sale/return_sales_model.dart' as rslm;
 import '../../app/data/products/purchase/purchase_list_model.dart' as plm;
 import '../../app/data/user_info/user_info_repo.dart';
 import '../../core/helpers/shared_directory.dart';
@@ -148,17 +149,212 @@ class AcnooExcelReportGenerator {
       // Bill amount
       5: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
-        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
       ),
 
       // Paid
       6: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
-        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
       ),
 
       // Due
-      7: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+      7: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Payment Type
+      8: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Sales By
+      9: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 8; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) => cell?.cellStyle = columnStyles[cell.columnIndex],
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Sale Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Sale Report------------------------//
+
+  //------------------------Return Sale Report------------------------//
+  static FutureOr<String?> generateReturnSaleReport(
+    List<rslm.SaleReturnData> purchaseList, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("J6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nReturn Sale Reports\nDuration: ${fromDate ?? ''} to ${toDate ?? ''}',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Date",
+      "Invoice",
+      "Party Name",
+      "Party Type",
+      "Sale",
+      "Paid",
+      "Return",
+      "Payment Type",
+      "Sales By"
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // Sale List
+    purchaseList.asMap().entries.forEach((sale) {
+      final _invoice = (sale.value.invoice != null && sale.value.prefix != null)
+          ? "${sale.value.prefix}${sale.value.invoice}"
+          : "N/A";
+      final _partyType = switch (sale.value.party?.partyType) {
+        "1" => "Supplier",
+        "2" => "Dealer",
+        "3" => "Retailer",
+        "4" => "Wholesaler",
+        _ => "Supplier",
+      };
+
+      final _cells = <CellValue>[
+        IntCellValue(sale.key + 1),
+        DateTimeCellValue.fromDateTime(sale.value.returnDate!),
+        TextCellValue(_invoice),
+        TextCellValue(sale.value.party?.name ?? 'N/A'),
+        TextCellValue(_partyType),
+        DoubleCellValue((sale.value.sale?.grandTotal ?? 0).toDouble()),
+        DoubleCellValue((sale.value.sale?.paidAmount ?? 0).toDouble()),
+        DoubleCellValue((sale.value.grandTotal ?? 0).toDouble()),
+        TextCellValue(sale.value.paymentBy ?? 'N/A'),
+        TextCellValue(sale.value.user?.name ?? 'N/A'),
+      ];
+      _sheet1.appendRow(_cells);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalSaleCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalSaleCelll.value = FormulaCellValue(
+      'SUM(F8:F${_sheet1.rows.length - 1})',
+    );
+
+    final _totalPaidCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalPaidCelll.value = FormulaCellValue(
+      'SUM(G8:G${_sheet1.rows.length - 1})',
+    );
+
+    final _totalReturnCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 7,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalReturnCelll.value = FormulaCellValue(
+      'SUM(H8:H${_sheet1.rows.length - 1})',
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Date
+      1: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomDateTimeNumFormat(formatCode: 'DD/MM/yyyy'),
+      ),
+
+      // Invoice
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Name
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Type
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+      ),
+
+      // Bill amount
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Paid
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Due
+      7: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
 
       // Payment Type
       8: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
@@ -199,14 +395,15 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
     final _dir = (await getDownloadDirectory())?.path;
     final _file = File(
-      "$_dir/Sale Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+      "$_dir/Sale Return Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
     );
     await _file.writeAsBytes(_excel.encode() ?? []);
     return _file.path;
     //------------------------Generating File & Return Path------------------------//
   }
-  //------------------------Sale Report------------------------//
+  //------------------------Return Sale Report------------------------//
 
+  //------------------------Purchase Report------------------------//
   static FutureOr<String?> generatePurchaseReport(
     List<plm.PurchaseData> purchaseList, {
     String? fromDate,
@@ -241,11 +438,12 @@ class AcnooExcelReportGenerator {
     _sheet1.insertRowIterables(_headerRow, 7);
 
     // Sale List
-    purchaseList.asMap().entries.forEach((sale) {
-      final _invoice = (sale.value.invoice != null && sale.value.prefix != null)
-          ? "${sale.value.prefix}${sale.value.invoice}"
-          : "N/A";
-      final _partyType = switch (sale.value.party?.partyType) {
+    purchaseList.asMap().entries.forEach((purchase) {
+      final _invoice =
+          (purchase.value.invoice != null && purchase.value.prefix != null)
+              ? "${purchase.value.prefix}${purchase.value.invoice}"
+              : "N/A";
+      final _partyType = switch (purchase.value.party?.partyType) {
         "1" => "Supplier",
         "2" => "Dealer",
         "3" => "Retailer",
@@ -254,16 +452,16 @@ class AcnooExcelReportGenerator {
       };
 
       final _cells = <CellValue>[
-        IntCellValue(sale.key + 1),
-        DateTimeCellValue.fromDateTime(sale.value.purchaseDate!),
+        IntCellValue(purchase.key + 1),
+        DateTimeCellValue.fromDateTime(purchase.value.purchaseDate!),
         TextCellValue(_invoice),
-        TextCellValue(sale.value.party?.name ?? 'N/A'),
+        TextCellValue(purchase.value.party?.name ?? 'N/A'),
         TextCellValue(_partyType),
-        DoubleCellValue((sale.value.grandTotal ?? 0).toDouble()),
-        DoubleCellValue((sale.value.paidAllAmount ?? 0).toDouble()),
-        DoubleCellValue((sale.value.payableDueAmount ?? 0).toDouble()),
-        TextCellValue(sale.value.paymentType?.name ?? 'N/A'),
-        TextCellValue(sale.value.user?.name ?? 'N/A'),
+        DoubleCellValue((purchase.value.grandTotal ?? 0).toDouble()),
+        DoubleCellValue((purchase.value.paidAllAmount ?? 0).toDouble()),
+        DoubleCellValue((purchase.value.payableDueAmount ?? 0).toDouble()),
+        TextCellValue(purchase.value.paymentType?.name ?? 'N/A'),
+        TextCellValue(purchase.value.user?.name ?? 'N/A'),
       ];
       _sheet1.appendRow(_cells);
     });
@@ -337,17 +535,20 @@ class AcnooExcelReportGenerator {
       // Bill amount
       5: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
-        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
       ),
 
       // Paid
       6: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
-        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
       ),
 
       // Due
-      7: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+      7: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
 
       // Payment Type
       8: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
@@ -394,4 +595,5 @@ class AcnooExcelReportGenerator {
     return _file.path;
     //------------------------Generating File & Return Path------------------------//
   }
+  //------------------------Purchase Report------------------------//
 }
