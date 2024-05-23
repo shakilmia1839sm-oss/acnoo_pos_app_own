@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/document_generator/excel_generator/excel_report_generator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -33,10 +34,20 @@ class SalesReportView extends StatelessWidget {
                 children: [
                   InkWell(
                     onTap: () async {
-                      var data = await GenerateExcelReport().generateSellReport(
-                          controller.pagingController.itemList ?? []);
-                      await Share.shareXFiles([XFile(data)],
-                          text: 'Sale Report');
+                      // var data = await GenerateExcelReport().generateSellReport(
+                      //     controller.pagingController.itemList ?? []);
+                      // await Share.shareXFiles([XFile(data)],
+                      //     text: 'Sale Report');
+
+                      final _path =
+                          await AcnooExcelReportGenerator.generateSaleReport(
+                        controller.pagingController.itemList ?? [],
+                      );
+
+                      await Share.shareXFiles(
+                        [XFile(_path)],
+                        text: 'Sale Report',
+                      );
                     },
                     child: Container(
                       height: 30.h,
