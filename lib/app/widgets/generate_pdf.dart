@@ -758,7 +758,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
       },
     ),
     build: (context) => <pw.Widget>[
-      __PartyLedgerDetails(
+      __PartyLedgerDetailsTable(
         transactions: ledgerDetails.pagination?.transactions ?? [],
         openingBalanceInfo: [
           // Date
@@ -800,6 +800,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
           "${AcnooUtils.businessCurrency}${(_openingBalance).addCommaSeparator}"
         ],
       ),
+      __PartyLedgerDetailsSum(),
     ],
     footer: (context) => __ReportFooter(),
   );
@@ -4360,8 +4361,8 @@ class __LedgerListReportItems extends pw.StatelessWidget {
   }
 }
 
-class __PartyLedgerDetails extends pw.StatelessWidget {
-  __PartyLedgerDetails({
+class __PartyLedgerDetailsTable extends pw.StatelessWidget {
+  __PartyLedgerDetailsTable({
     required this.transactions,
     this.openingBalanceInfo,
   });
@@ -4392,7 +4393,7 @@ class __PartyLedgerDetails extends pw.StatelessWidget {
               fontSize: 10.pdfWidth(_size),
             );
 
-        final _dataTable = pw.Table(
+        return pw.Table(
           border: pw.TableBorder.all(color: PdfColor.fromHex('DEDEDE')),
           columnWidths: _columnWidths,
           defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
@@ -4574,81 +4575,6 @@ class __PartyLedgerDetails extends pw.StatelessWidget {
               ),
           ],
         );
-
-        return pw.Column(
-          children: [
-            _dataTable,
-            pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.end,
-                children: [
-                  // Grand Total
-                  pw.Text(
-                    "Grand Total:",
-                    textAlign: pw.TextAlign.center,
-                    style: _cellStyle.copyWith(
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-                  ),
-
-                  // Total Debit
-                  pw.Text(
-                    "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
-                    textAlign: pw.TextAlign.center,
-                    style: _cellStyle.copyWith(
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-                  ),
-
-                  // Total Credit
-                  pw.Text(
-                    "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
-                    textAlign: pw.TextAlign.center,
-                    style: _cellStyle.copyWith(
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-                  ),
-
-                  // Total Balance
-                  pw.Text(
-                    "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
-                    textAlign: pw.TextAlign.center,
-                    style: _cellStyle.copyWith(
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-                  ),
-                ]
-                    .asMap()
-                    .entries
-                    .map((cell) => pw.Container(
-                          width: [
-                            _size.x * 0.105,
-                            _size.x * 0.115,
-                            _size.x * 0.115,
-                            _size.x * 0.115,
-                          ][cell.key],
-                          padding: pw.EdgeInsets.symmetric(
-                              horizontal: 6.pdfWidth(_size),
-                              vertical: 4.pdfHeight(_size)),
-                          decoration: pw.BoxDecoration(
-                              border: pw.Border.all(
-                            color: PdfColor.fromHex('DEDEDE'),
-                          )),
-                          child: cell.value,
-                        ))
-                    .toList()),
-            pw.SizedBox(height: 5.pdfHeight(_size)),
-
-            // Closing Balance
-            pw.Align(
-              alignment: pw.Alignment.centerRight,
-              child: pw.Text(
-                "Closing balance                ${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
-                textAlign: pw.TextAlign.end,
-                style: _cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
-              ),
-            ),
-          ],
-        );
       },
     );
   }
@@ -4687,6 +4613,92 @@ class __PartyLedgerDetails extends pw.StatelessWidget {
       }
     }
     return 0;
+  }
+}
+
+class __PartyLedgerDetailsSum extends pw.StatelessWidget {
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(builder: (context, constraints) {
+      final _size = constraints!.biggest;
+      final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+            fontSize: 10.pdfWidth(_size),
+          );
+
+      return pw.Column(
+        children: [
+          pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.end,
+              children: [
+                // Grand Total
+                pw.Text(
+                  "Grand Total:",
+                  textAlign: pw.TextAlign.center,
+                  style: _cellStyle.copyWith(
+                    fontWeight: pw.FontWeight.bold,
+                  ),
+                ),
+
+                // Total Debit
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: _cellStyle.copyWith(
+                    fontWeight: pw.FontWeight.bold,
+                  ),
+                ),
+
+                // Total Credit
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: _cellStyle.copyWith(
+                    fontWeight: pw.FontWeight.bold,
+                  ),
+                ),
+
+                // Total Balance
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: _cellStyle.copyWith(
+                    fontWeight: pw.FontWeight.bold,
+                  ),
+                ),
+              ]
+                  .asMap()
+                  .entries
+                  .map((cell) => pw.Container(
+                        width: [
+                          _size.x * 0.105,
+                          _size.x * 0.115,
+                          _size.x * 0.115,
+                          _size.x * 0.115,
+                        ][cell.key],
+                        padding: pw.EdgeInsets.symmetric(
+                            horizontal: 6.pdfWidth(_size),
+                            vertical: 4.pdfHeight(_size)),
+                        decoration: pw.BoxDecoration(
+                            border: pw.Border.all(
+                          color: PdfColor.fromHex('DEDEDE'),
+                        )),
+                        child: cell.value,
+                      ))
+                  .toList()),
+          pw.SizedBox(height: 5.pdfHeight(_size)),
+
+          // Closing Balance
+          pw.Align(
+            alignment: pw.Alignment.centerRight,
+            child: pw.Text(
+              "Closing balance                ${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+              textAlign: pw.TextAlign.end,
+              style: _cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
+            ),
+          ),
+        ],
+      );
+    });
   }
 }
 
