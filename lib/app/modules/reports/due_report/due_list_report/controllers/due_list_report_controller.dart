@@ -2,17 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../quick_access/due/model/due_model.dart';
 
 class DueListReportController extends GetxController {
   final dueListRepo = DueListRepoSingleton.instance;
 
   //------------Sales List Filter Properties------------//
-  late final TextEditingController searchController = TextEditingController();
+  late final searchController = TextEditingController();
   String? fromDate;
   String? toDate;
   String? selectedFilter;
@@ -141,11 +143,15 @@ class DueListReportController extends GetxController {
     return _tempDueData;
   }
 
-  getPdfDueListReport() async {
-    final _data = await generateDueReportPdf(
+  Future<void> getPdfDueListReport() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async => await generateDueReportPdf(
         dueList: duePartyList,
         fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
-        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
@@ -155,11 +161,28 @@ class DueListReportController extends GetxController {
     await Share.shareXFiles([XFile(_data)], text: 'Due Report');
   }
 
+  Future<void> getDueListReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateDueListReport(
+        duePartyList,
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+  }
+
   @override
   void onInit() async {
-    /* pagingController.addPageRequestListener(
-      (pageKey) => pagination(pageKey: pageKey),
-    ); */
     await getDueList();
     super.onInit();
   }

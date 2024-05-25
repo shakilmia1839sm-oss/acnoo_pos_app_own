@@ -9,6 +9,7 @@ import '../../app/data/products/purchase/purchase_list_model.dart' as plm;
 import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
 import '../../../app/data/business/sales/sale_loss_profit_model.dart' as slpm;
+import '../../../app/data/business/due_list/due_list_model.dart' as dlm;
 
 import '../../app/data/user_info/user_info_repo.dart';
 import '../../core/helpers/shared_directory.dart';
@@ -972,4 +973,168 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
   }
   //------------------------Loss Profit Report------------------------//
+
+  //------------------------Due List Report------------------------//
+  static FutureOr<String?> generateDueListReport(
+    List<dlm.DueParty> dueList, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("F6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nDue List Report',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Party Name",
+      "Mobile Number",
+      "Total",
+      "Pay Amount",
+      "Due Amount",
+      // "Total Due"
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // Sale List
+    dueList.asMap().entries.forEach((dueParty) {
+      final _cells = <CellValue>[
+        IntCellValue(dueParty.key + 1),
+        TextCellValue(dueParty.value.name ?? 'N/A'),
+        TextCellValue(dueParty.value.phone ?? 'N/A'),
+        DoubleCellValue((dueParty.value.partyTotalTransaction ?? 0).toDouble()),
+        DoubleCellValue((dueParty.value.partyTotalPaid ?? 0).toDouble()),
+        DoubleCellValue((dueParty.value.partyTotalDue ?? 0).toDouble()),
+        // DoubleCellValue((dueParty.value.partyTotalDue ?? 0).toDouble()),
+      ];
+      _sheet1.appendRow(_cells);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 2,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalBillCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 3,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalBillCelll.value = FormulaCellValue(
+      'SUM(D8:D${_sheet1.rows.length - 1})',
+    );
+
+    final _totalPaidCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalPaidCelll.value = FormulaCellValue(
+      'SUM(E8:E${_sheet1.rows.length - 1})',
+    );
+
+    final _totalDueCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalDueCelll.value = FormulaCellValue(
+      'SUM(F8:F${_sheet1.rows.length - 1})',
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Name
+      1: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Mobile Number
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Total Amount
+      3: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Paid Amount
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Due Amount
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Total Due
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 8; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length + 1).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Due List Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Due List Report------------------------//
 }
