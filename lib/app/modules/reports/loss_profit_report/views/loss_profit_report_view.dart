@@ -31,6 +31,7 @@ class LossProfitReportView extends StatelessWidget {
                   child: Row(
                     children: [
                       InkWell(
+                        onTap: controller.getPdfReturnPurchaseReportExcel,
                         child: Container(
                           height: 30.fWidth(_size),
                           width: 30.fWidth(_size),

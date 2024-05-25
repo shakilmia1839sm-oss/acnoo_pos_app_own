@@ -1,20 +1,9 @@
-import 'dart:convert';
-
 class SalesLossProfitModel {
   bool? success;
   Message? message;
   SalesLossProfitModelData? data;
 
-  SalesLossProfitModel({
-    this.success,
-    this.message,
-    this.data,
-  });
-
-  factory SalesLossProfitModel.fromRawJson(String str) =>
-      SalesLossProfitModel.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
+  SalesLossProfitModel({this.success, this.message, this.data});
 
   factory SalesLossProfitModel.fromJson(Map<String, dynamic> json) =>
       SalesLossProfitModel(
@@ -37,15 +26,7 @@ class SalesLossProfitModelData {
   DataData? data;
   Pagination? pagination;
 
-  SalesLossProfitModelData({
-    this.data,
-    this.pagination,
-  });
-
-  factory SalesLossProfitModelData.fromRawJson(String str) =>
-      SalesLossProfitModelData.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
+  SalesLossProfitModelData({this.data, this.pagination});
 
   factory SalesLossProfitModelData.fromJson(Map<String, dynamic> json) =>
       SalesLossProfitModelData(
@@ -62,23 +43,27 @@ class SalesLossProfitModelData {
 }
 
 class DataData {
+  num? overallTotalSale;
+  num? overallTotalPaid;
+  num? overallTotalDue;
   num? overallTotalProfit;
   num? overallTotalLoss;
   List<LossProfit>? lossProfit;
 
   DataData({
+    this.overallTotalSale,
+    this.overallTotalPaid,
+    this.overallTotalDue,
     this.overallTotalProfit,
     this.overallTotalLoss,
     this.lossProfit,
   });
 
-  factory DataData.fromRawJson(String str) =>
-      DataData.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory DataData.fromJson(Map<String, dynamic> json) => DataData(
-        overallTotalProfit: json["overall_total_profit"],
+        overallTotalSale: json["overall_total_sale"],
+        overallTotalPaid: json["overall_total_paid"],
+        overallTotalDue: json["overall_total_due"],
+        overallTotalProfit: json["overall_total_profit"]?.toDouble(),
         overallTotalLoss: json["overall_total_loss"],
         lossProfit: json["loss_profit"] == null
             ? []
@@ -87,6 +72,9 @@ class DataData {
       );
 
   Map<String, dynamic> toJson() => {
+        "overall_total_sale": overallTotalSale,
+        "overall_total_paid": overallTotalPaid,
+        "overall_total_due": overallTotalDue,
         "overall_total_profit": overallTotalProfit,
         "overall_total_loss": overallTotalLoss,
         "loss_profit": lossProfit == null
@@ -109,7 +97,7 @@ class LossProfit {
   num? saleDetailsSumProfit;
   num? saleDetailsSumLoss;
   Party? party;
-  List<SaleDetails>? saleDetails;
+  List<SaleDetail>? saleDetails;
 
   LossProfit({
     this.id,
@@ -128,31 +116,26 @@ class LossProfit {
     this.saleDetails,
   });
 
-  factory LossProfit.fromRawJson(String str) =>
-      LossProfit.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory LossProfit.fromJson(Map<String, dynamic> json) => LossProfit(
         id: json["id"],
         businessId: json["business_id"],
         partyId: json["party_id"],
         prefix: json["prefix"],
         invoice: json["invoice"],
-        grandTotal: json["grand_total"]?.toDouble(),
-        paidAmount: json["paid_amount"]?.toDouble(),
-        dueAmount: json["due_amount"]?.toDouble(),
-        payableDueAmount: json["payable_due_amount"]?.toDouble(),
+        grandTotal: json["grand_total"],
+        paidAmount: json["paid_amount"],
+        dueAmount: json["due_amount"],
+        payableDueAmount: json["payable_due_amount"],
         saleDate: json["sale_date"] == null
             ? null
             : DateTime.parse(json["sale_date"]),
-        saleDetailsSumProfit: json["sale_details_sum_profit"],
+        saleDetailsSumProfit: json["sale_details_sum_profit"]?.toDouble(),
         saleDetailsSumLoss: json["sale_details_sum_loss"],
         party: json["party"] == null ? null : Party.fromJson(json["party"]),
         saleDetails: json["sale_details"] == null
             ? []
-            : List<SaleDetails>.from(
-                json["sale_details"]!.map((x) => SaleDetails.fromJson(x))),
+            : List<SaleDetail>.from(
+                json["sale_details"]!.map((x) => SaleDetail.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -165,6 +148,7 @@ class LossProfit {
         "paid_amount": paidAmount,
         "due_amount": dueAmount,
         "payable_due_amount": payableDueAmount,
+        "sale_date": saleDate?.toIso8601String(),
         "sale_details_sum_profit": saleDetailsSumProfit,
         "sale_details_sum_loss": saleDetailsSumLoss,
         "party": party?.toJson(),
@@ -180,16 +164,7 @@ class Party {
   String? phone;
   String? email;
 
-  Party({
-    this.id,
-    this.name,
-    this.phone,
-    this.email,
-  });
-
-  factory Party.fromRawJson(String str) => Party.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
+  Party({this.id, this.name, this.phone, this.email});
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
@@ -206,7 +181,7 @@ class Party {
       };
 }
 
-class SaleDetails {
+class SaleDetail {
   int? id;
   int? saleId;
   int? productId;
@@ -221,7 +196,7 @@ class SaleDetails {
   List<String>? serialNo;
   Product? product;
 
-  SaleDetails({
+  SaleDetail({
     this.id,
     this.saleId,
     this.productId,
@@ -237,12 +212,7 @@ class SaleDetails {
     this.product,
   });
 
-  factory SaleDetails.fromRawJson(String str) =>
-      SaleDetails.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory SaleDetails.fromJson(Map<String, dynamic> json) => SaleDetails(
+  factory SaleDetail.fromJson(Map<String, dynamic> json) => SaleDetail(
         id: json["id"],
         saleId: json["sale_id"],
         productId: json["product_id"],
@@ -253,7 +223,7 @@ class SaleDetails {
         discount: json["discount"],
         discountType: json["discount_type"],
         totalPrice: json["total_price"],
-        lossProfit: json["loss_profit"],
+        lossProfit: json["loss_profit"]?.toDouble(),
         serialNo: json["serial_no"] == null
             ? []
             : List<String>.from(json["serial_no"]!.map((x) => x)),
@@ -284,15 +254,7 @@ class Product {
   String? name;
   String? skuCode;
 
-  Product({
-    this.id,
-    this.name,
-    this.skuCode,
-  });
-
-  factory Product.fromRawJson(String str) => Product.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
+  Product({this.id, this.name, this.skuCode});
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         id: json["id"],
@@ -324,11 +286,6 @@ class Pagination {
     this.to,
   });
 
-  factory Pagination.fromRawJson(String str) =>
-      Pagination.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
         total: json["total"],
         perPage: json["per_page"],
@@ -356,10 +313,6 @@ class Message {
     this.message,
     this.alertType,
   });
-
-  factory Message.fromRawJson(String str) => Message.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         message: json["message"],

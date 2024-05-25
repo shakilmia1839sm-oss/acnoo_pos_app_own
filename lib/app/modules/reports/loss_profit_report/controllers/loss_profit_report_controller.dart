@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
@@ -107,6 +108,26 @@ class LossProfitReportController extends GetxController {
         toDate: toDate ?? DateTime.now().toString().substring(0, 10),
       ),
       loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+  }
+
+  Future<void> getPdfReturnPurchaseReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateLossProfitReport(
+        await getSalesLossProfit(1, isReport: true),
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
     );
 
     if (_data == null) {
