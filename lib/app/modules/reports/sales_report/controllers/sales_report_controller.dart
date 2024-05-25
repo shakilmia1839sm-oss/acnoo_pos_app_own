@@ -28,7 +28,7 @@ class SalesReportController extends GetxController {
     'All Sale': null,
     'Paid Sale': 'Paid',
     'Due Sale': 'Due',
-    'Loan Sale': 'Loan',
+    // 'Loan Sale': 'Loan',
     'Return Sale': 'Return',
   };
 
