@@ -78,8 +78,9 @@ class DueListController extends GetxController {
             (_purchaseDue) {
               final _invoice =
                   (_purchaseDue.prefix != null && _purchaseDue.invoice != null)
-                      ? "${_purchaseDue.prefix}${_purchaseDue.invoice}"
+                      ? "${_purchaseDue.prefix}--${_purchaseDue.invoice}"
                       : null;
+
               _tempDueData.add(
                 DueData(
                   party: dueParty,
@@ -103,7 +104,7 @@ class DueListController extends GetxController {
             (_salesDue) {
               final _invoice =
                   (_salesDue.prefix != null && _salesDue.invoice != null)
-                      ? "${_salesDue.prefix}${_salesDue.invoice}"
+                      ? "${_salesDue.prefix}--${_salesDue.invoice}"
                       : null;
               _tempDueData.add(
                 DueData(
@@ -147,31 +148,31 @@ class DueListController extends GetxController {
 
     dueInvModel.DueInvoice _invData = dueInvModel.DueInvoice(
       purchase: baseData.dueType == DueType.PURCHASE
-          ? dueInvModel.Purchase(
+          ? dueInvModel.Sale(
               partyId: _partyInfo?.id,
-              party: dueInvModel.Party(
-                id: _partyInfo?.id,
-                name: _partyInfo?.name,
-                phone: _partyInfo?.phone,
-              ),
+              prefix: baseData.invoiceNumber?.split('--').first,
+              invoice: baseData.invoiceNumber?.split('--').last,
             )
           : null,
       sale: baseData.dueType == DueType.SALES
           ? dueInvModel.Sale(
               partyId: _partyInfo?.id,
-              party: dueInvModel.Party(
-                id: _partyInfo?.id,
-                name: _partyInfo?.name,
-                phone: _partyInfo?.phone,
-              ),
+              prefix: baseData.invoiceNumber?.split('--').first,
+              invoice: baseData.invoiceNumber?.split('--').last,
             )
           : null,
-      invoice: _dueInv?.prefix?.isNotEmpty == true &&
-              _dueInv?.invoice?.isNotEmpty == true
-          ? '${_dueInv?.prefix}${_dueInv?.invoice}'
-          : 'N/A',
-      invoiceID: _dueInv?.id?.toString(),
-      amount: _dueInv?.amount.toString(),
+      party: dueInvModel.Party(
+        id: baseData.party?.id,
+        partyType: baseData.party?.partyType,
+        name: baseData.party?.name,
+        address: baseData.party?.address,
+        email: baseData.party?.email,
+        phone: baseData.party?.phone,
+      ),
+      prefix: _dueInv?.prefix,
+      invoice: _dueInv?.invoice,
+      invoiceID: _dueInv?.id,
+      amount: _dueInv?.amount,
       paymentType: dueInvModel.PaymentType(
         id: _dueInv?.paymentTypeId,
         name: _dueInv?.paymentType?.name,
@@ -252,7 +253,7 @@ class DueListController extends GetxController {
           openingBalanceType: dueData.party?.balanceInfo?.openingBalanceType,
         ),
       ),
-      invoice: dueData.invoiceNumber,
+      invoice: dueData.invoiceNumber?.split('--').join(''),
       grandTotal: dueData.invoiceGrandTotal,
       paidAmount: dueData.invoicePaidAmount,
       dueAmount: dueData.totalDuePaidAmount,

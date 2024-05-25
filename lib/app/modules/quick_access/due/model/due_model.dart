@@ -64,4 +64,4 @@ class DueData {
       };
 }
 
-enum DueType { SALES, PURCHASE, INSTALLMENT }
+enum DueType { OPENING_DUE, SALES, PURCHASE, INSTALLMENT }

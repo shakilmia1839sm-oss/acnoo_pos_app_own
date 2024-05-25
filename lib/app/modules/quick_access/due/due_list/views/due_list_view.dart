@@ -106,12 +106,14 @@ class DueListView extends StatelessWidget {
 
                         return TransactionOverviewCard(
                           customerName: _data.party?.name ?? 'N/A',
-                          invoiceNumber: _data.invoiceNumber ?? '',
+                          invoiceNumber:
+                              _data.invoiceNumber?.split('--').join('') ?? '',
                           invoiceDate: _data.invoiceDate!,
                           currentStatus: switch (_data.dueType) {
                             dm.DueType.SALES => "Sale Due",
                             dm.DueType.PURCHASE => "Purchase Due",
                             dm.DueType.INSTALLMENT => "Installment",
+                            dm.DueType.OPENING_DUE => "Party Due",
                           },
                           status: {
                             "Sale Due": AcnooAppColors.k09,

@@ -45,16 +45,16 @@ class AcnooA4PrintPreview extends StatelessWidget {
               __A4InvoiceHeader(
                 customerName: controller.saleInvoice?.party?.name ??
                     controller.purchaseInvoice?.party?.name ??
-                    (controller.dueInvoice?.purchase?.party?.name ??
-                        controller.dueInvoice?.sale?.party?.name),
+                    (controller.dueInvoice?.party?.name ??
+                        controller.dueInvoice?.party?.name),
                 customerMobile: controller.saleInvoice?.party?.phone ??
                     controller.purchaseInvoice?.party?.phone ??
-                    (controller.dueInvoice?.purchase?.party?.phone ??
-                        controller.dueInvoice?.sale?.party?.phone),
+                    (controller.dueInvoice?.party?.phone ??
+                        controller.dueInvoice?.party?.phone),
                 customerAddress: controller.saleInvoice?.party?.address ??
                     controller.purchaseInvoice?.party?.address ??
-                    (controller.dueInvoice?.purchase?.party?.address ??
-                        controller.dueInvoice?.sale?.party?.address),
+                    (controller.dueInvoice?.party?.address ??
+                        controller.dueInvoice?.party?.address),
                 invoiceDueDate: DateFormat('dd/MM/yyyy').format(
                   controller.purchaseInvoice?.dueDate ??
                       controller.saleInvoice?.dueInstallmentDate ??
@@ -92,9 +92,7 @@ class AcnooA4PrintPreview extends StatelessWidget {
                     controller: controller,
                     descriptions: [controller.dueInvoice?.note ?? ''],
                     note: controller.dueInvoice?.note,
-                    amounts: [
-                      num.tryParse(controller.dueInvoice?.amount ?? '') ?? 0
-                    ],
+                    amounts: [controller.dueInvoice?.amount ?? 0],
                   ),
                 AcnooInvoiceType.SALE ||
                 AcnooInvoiceType.PURCHASE ||

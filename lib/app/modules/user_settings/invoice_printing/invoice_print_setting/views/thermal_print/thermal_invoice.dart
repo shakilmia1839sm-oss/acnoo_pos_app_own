@@ -48,12 +48,12 @@ class AcnooThermalPrintPreview extends StatelessWidget {
               __THInvoiceHeader(
                 customerName: controller.saleInvoice?.party?.name ??
                     controller.purchaseInvoice?.party?.name ??
-                    (controller.dueInvoice?.purchase?.party?.name ??
-                        controller.dueInvoice?.sale?.party?.name),
+                    (controller.dueInvoice?.party?.name ??
+                        controller.dueInvoice?.party?.name),
                 customerMobile: controller.saleInvoice?.party?.phone ??
                     controller.purchaseInvoice?.party?.phone ??
-                    (controller.dueInvoice?.purchase?.party?.phone ??
-                        controller.dueInvoice?.sale?.party?.phone),
+                    (controller.dueInvoice?.party?.phone ??
+                        controller.dueInvoice?.party?.phone),
                 invoiceNumber: controller.saleInvoice?.invoice ??
                     controller.purchaseInvoice?.invoice ??
                     controller.dueInvoice?.invoice,
@@ -80,9 +80,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                     controller: controller,
                     descriptions: [controller.dueInvoice?.note ?? ''],
                     note: controller.dueInvoice?.note,
-                    amounts: [
-                      num.tryParse(controller.dueInvoice?.amount ?? '') ?? 0
-                    ],
+                    amounts: [controller.dueInvoice?.amount ?? 0],
                   ),
                 AcnooInvoiceType.SALE ||
                 AcnooInvoiceType.PURCHASE ||

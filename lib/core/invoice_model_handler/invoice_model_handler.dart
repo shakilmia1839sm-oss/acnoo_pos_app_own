@@ -312,6 +312,32 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
     'Due receipt data cannot be null or empty',
   );
 
+  String _getCollectedFrom() {
+    if (dueInvoice == null) return "N/A";
+    if (dueInvoice.sale == null &&
+        dueInvoice.purchase == null &&
+        dueInvoice.invoiceID == null) {
+      return "Party Due Balance";
+    } else if (dueInvoice.sale?.prefix != null &&
+        dueInvoice.sale?.invoice != null) {
+      return "#${dueInvoice.sale?.prefix}${dueInvoice.sale?.invoice}";
+    } else if (dueInvoice.purchase?.prefix != null &&
+        dueInvoice.purchase?.invoice != null) {
+      return "#${dueInvoice.purchase?.prefix}${dueInvoice.purchase?.invoice}";
+    }
+
+    return "N/A";
+  }
+
+  String _getReceiptInvoice() {
+    if (dueInvoice == null) return "N/A";
+
+    if (dueInvoice.prefix != null && dueInvoice.invoice != null) {
+      return "${dueInvoice.prefix}${dueInvoice.invoice}";
+    }
+    return "N/A";
+  }
+
   return DueCollectionReceiptPDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
@@ -323,24 +349,18 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
           : null,
     ),
     invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
-      customerName:
-          dueInvoice?.sale?.party?.name ?? dueInvoice?.purchase?.party?.name,
-      customerMobile:
-          dueInvoice?.sale?.party?.phone ?? dueInvoice?.purchase?.party?.phone,
-      customerAddress: dueInvoice?.sale?.party?.address ??
-          dueInvoice?.purchase?.party?.address,
-      invoiceNo: dueInvoice?.invoice,
+      customerName: dueInvoice?.party?.name ?? dueInvoice?.party?.name,
+      customerMobile: dueInvoice?.party?.phone ?? dueInvoice?.party?.phone,
+      customerAddress: dueInvoice?.party?.address ?? dueInvoice?.party?.address,
+      invoiceNo: _getReceiptInvoice(),
       date: dueInvoice?.collectDate,
-      billType: dueInvoice?.paymentTypeId == null
-          ? null
-          : int.parse(dueInvoice!.paymentTypeId!),
+      billType:
+          dueInvoice?.paymentTypeId == null ? null : dueInvoice!.paymentTypeId!,
       soldBy: userInfo.name,
       saleBy: userInfo.name,
     ),
-    collectionAmount: num.tryParse(dueInvoice?.amount ?? '0'),
-
-    // TODO: Fix Description later
-    // description: ,
+    collectionAmount: dueInvoice?.amount ?? 0,
+    description: 'Collected From: ${_getCollectedFrom()}',
     note: dueInvoice?.note,
   );
 }
