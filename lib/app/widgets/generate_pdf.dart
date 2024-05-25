@@ -2687,9 +2687,13 @@ class __LossProfitReportItems extends pw.StatelessWidget {
               (p, eV) => p + ((eV.salePrice ?? 0) * ((eV.quantity ?? 0))),
             ) ??
         0;
+    final _invoice = (lossProfitData[index].invoice != null &&
+            lossProfitData[index].prefix != null)
+        ? "${lossProfitData[index].prefix}${lossProfitData[index].invoice}"
+        : "N/A";
 
     final List<String> __rowData = [
-      lossProfitData[index].invoice ?? 'N/A',
+      _invoice,
       lossProfitData[index].party?.name ?? 'N/A',
       lossProfitData[index].party?.phone ?? 'N/A',
       "${AcnooUtils.businessCurrency}${__totalCost.addCommaSeparator}",
