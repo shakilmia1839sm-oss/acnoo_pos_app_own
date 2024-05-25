@@ -4,10 +4,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../../../core/exceptions/network_exeception.dart';
 import '../../../../../services/api_services/api_const.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../products/products/transactionable_product_model.dart' as tlm;
@@ -26,15 +26,23 @@ class _SalesRepository {
   String _getJWT() => _box.read<String>(_storageKeys.bearerToken) ?? '';
 
   List<slm.SaleData> saleList = <slm.SaleData>[];
-  dio.Dio _dioClient = dio.Dio()
-    ..interceptors.add(
+  //----------Http Client----------//
+  dio.Dio _dioClient = dio.Dio(
+    dio.BaseOptions(
+      sendTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 20),
+      receiveTimeout: Duration(seconds: 20),
+      baseUrl: AcnooAppApi().baseUrl,
+    ),
+  )..interceptors.add(
       PrettyDioLogger(
         requestHeader: true,
         requestBody: true,
         responseBody: true,
-        compact: false,
+        compact: true,
       ),
     );
+  //----------Http Client---------//
 
   Future<slm.SalesListModel?> getSaleList({
     String? fromDate,
@@ -55,8 +63,10 @@ class _SalesRepository {
       if (isReport) "filter_report": "Report",
     };
 
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response _response = await _dioClient.get(
+      dio.Response _response = await _dioClient
+          .get(
         _apiConf.baseUrl + _apiConf.sale,
         options: dio.Options(
           headers: {
@@ -65,6 +75,18 @@ class _SalesRepository {
           },
         ),
         queryParameters: _queryParam,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
 
       if (_response.statusCode == 200) {
@@ -86,8 +108,7 @@ class _SalesRepository {
     String? nextPage,
     bool isReport = false,
   }) async {
-    String token = await _getJWT();
-    Map<String, dynamic> queryParam = {
+    Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
       "to_date": toDate,
       "filter": filter,
@@ -96,34 +117,42 @@ class _SalesRepository {
       if (isReport) "filter_report": "Report",
     };
 
-    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.saleLossProfit).replace(
-      queryParameters: queryParam.map((key, value) {
-        if (value != null) {
-          return MapEntry(key, value);
-        }
-        return MapEntry("", "");
-      }),
-    );
-
+    final _cancelToken = dio.CancelToken();
     try {
-      http.Response response = await http.get(
-        _uri,
-        headers: {
-          "Authorization": "Bearer $token",
-          "Accept": "application/json",
+      dio.Response _response = await _dioClient
+          .get(
+        _apiConf.baseUrl + _apiConf.saleLossProfit,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        queryParameters: _queryParam,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
-      if (response.statusCode == 200 || response.statusCode == 404) {
+      if (_response.statusCode == 200 || _response.statusCode == 404) {
         SalesLossProfitModel salesListModel =
-            SalesLossProfitModel.fromJson(jsonDecode(response.body));
+            SalesLossProfitModel.fromJson(_response.data);
 
         return salesListModel;
       } else {
         return null;
       }
-    } on http.ClientException catch (e) {
-      print(e);
+    } on dio.DioException catch (e) {
+      print(e.message);
       return null;
     }
   }
@@ -304,8 +333,11 @@ class _SalesRepository {
     };
 
     log(jsonEncode(_newSale));
+
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response response = await _dioClient.post(
+      dio.Response response = await _dioClient
+          .post(
         _apiConf.baseUrl + _apiConf.sale,
         options: dio.Options(
           headers: {
@@ -314,6 +346,18 @@ class _SalesRepository {
           },
         ),
         data: _newSale,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
       return {
         "statusCode": response.statusCode,
@@ -498,8 +542,10 @@ class _SalesRepository {
     };
 
     log(jsonEncode(_newSale));
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response response = await _dioClient.put(
+      dio.Response response = await _dioClient
+          .put(
         _apiConf.baseUrl + _apiConf.sale + '/$saleID',
         options: dio.Options(
           headers: {
@@ -508,6 +554,18 @@ class _SalesRepository {
           },
         ),
         data: _newSale,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
       return {
         "statusCode": response.statusCode,
@@ -638,8 +696,10 @@ class _SalesRepository {
     };
 
     log(jsonEncode(_newReturn));
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response response = await _dioClient.post(
+      dio.Response response = await _dioClient
+          .post(
         _apiConf.baseUrl + _apiConf.saleReturn,
         options: dio.Options(
           headers: {
@@ -648,6 +708,18 @@ class _SalesRepository {
           },
         ),
         data: _newReturn,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
       return {
         "statusCode": response.statusCode,
@@ -777,8 +849,10 @@ class _SalesRepository {
     };
 
     log(jsonEncode(_newReturn));
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response response = await _dioClient.put(
+      dio.Response response = await _dioClient
+          .put(
         _apiConf.baseUrl + _apiConf.saleReturn + "/$returnId",
         options: dio.Options(
           headers: {
@@ -787,6 +861,18 @@ class _SalesRepository {
           },
         ),
         data: _newReturn,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
       return {
         "statusCode": response.statusCode,
@@ -820,8 +906,10 @@ class _SalesRepository {
       if (isReport) "filter_report": "Report",
     };
 
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response _response = await _dioClient.get(
+      dio.Response _response = await _dioClient
+          .get(
         _apiConf.baseUrl + _apiConf.saleReturn,
         options: dio.Options(
           headers: {
@@ -830,6 +918,18 @@ class _SalesRepository {
           },
         ),
         queryParameters: _queryParam,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
 
       if (_response.statusCode == 200) {
@@ -849,8 +949,11 @@ class _SalesRepository {
   //------Delete Sale-------//
   Future<void> deleteSales(int salesID) async {
     String token = await _getJWT();
+
+    final _cancelToken = dio.CancelToken();
     try {
-      dio.Response _response = await _dioClient.delete(
+      dio.Response _response = await _dioClient
+          .delete(
         _apiConf.baseUrl + _apiConf.sale + '/$salesID',
         options: dio.Options(
           headers: {
@@ -858,6 +961,18 @@ class _SalesRepository {
             'Authorization': 'Bearer $token',
           },
         ),
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
       );
       print(_response);
     } catch (e) {
