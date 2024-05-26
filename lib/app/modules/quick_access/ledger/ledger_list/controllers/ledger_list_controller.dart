@@ -69,7 +69,7 @@ class LedgerListController extends GetxController {
   Future<String?> getPdfLedgerListReport() async {
     final _path = await Get.showOverlay(
       asyncFunction: () async => await generateLedgerReportPdf(
-        ledgerList: pagingController.itemList ?? [],
+        ledgerList: await getLedgerList(1, isReport: true),
       ),
       loadingWidget: const AcnooLoadingWidget(),
     );

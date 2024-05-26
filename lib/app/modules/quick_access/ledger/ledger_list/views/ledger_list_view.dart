@@ -166,7 +166,6 @@ class LedgerListView extends StatelessWidget {
                   ),
                   child: PagedListView(
                     pagingController: controller.pagingController,
-                    padding: EdgeInsets.only(bottom: 80),
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     builderDelegate: PagedChildBuilderDelegate<pllm.Datum?>(
