@@ -352,130 +352,126 @@ class AddNewProductController extends GetxController {
   Map<String, Map<String, dynamic>> drawerSettings = {};
 
   //-------------Add Product Function--------------//
-  void handleAddProduct() => Get.showOverlay(
-        asyncFunction: () async {
-          Map<String, dynamic>? result = await productRepo.addProduct(
-            productName: productNameController.text,
-            productCategoryID: selectedCategory.value!.toString(),
-            skuCode: articleCodeController.text,
-            productType: selectedProductType.value,
-            brandID: selectedBrand.value?.toString(),
-            pModelID: selectedBrandModel.value?.toString(),
-            warrantyID: selectedWarranty.value?.toString(),
-            images: productImages,
-            // Stock Info
-            quantity: productQtyController.text.removeComma,
-            serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
-            freeSerialNo:
-                freeSerialNumbers.isNotEmpty ? freeSerialNumbers : null,
-            freeQuantity: freeQtyController.text.removeComma,
-            unitID: selectedUnit.value?.toString(),
-            warehouseID: selectedWarehouse.value?.toString(),
-            lowQuantity: lowStockController.text.removeComma,
-            expireDate: expireDateController.text,
-            manufacturer: manufactureController.text,
-            manufacturingDate: manufacturingDateController.text,
-            description: descriptionController.text,
-            // Stock Info
+  Future<void> handleAddProduct() async {
+    Map<String, dynamic>? _result = await Get.showOverlay(
+      asyncFunction: () async => await productRepo.addProduct(
+        productName: productNameController.text,
+        productCategoryID: selectedCategory.value!.toString(),
+        skuCode: articleCodeController.text,
+        productType: selectedProductType.value,
+        brandID: selectedBrand.value?.toString(),
+        pModelID: selectedBrandModel.value?.toString(),
+        warrantyID: selectedWarranty.value?.toString(),
+        images: productImages,
+        // Stock Info
+        quantity: productQtyController.text.removeComma,
+        serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
+        freeSerialNo: freeSerialNumbers.isNotEmpty ? freeSerialNumbers : null,
+        freeQuantity: freeQtyController.text.removeComma,
+        unitID: selectedUnit.value?.toString(),
+        warehouseID: selectedWarehouse.value?.toString(),
+        lowQuantity: lowStockController.text.removeComma,
+        expireDate: expireDateController.text,
+        manufacturer: manufactureController.text,
+        manufacturingDate: manufacturingDateController.text,
+        description: descriptionController.text,
+        // Stock Info
 
-            // Pricing Info
-            purchasePrice: purchasePriceController.text.removeComma,
-            salePrice: salesPriceController.text.removeComma,
-            discountType: selectedDiscountType.value,
-            discount: discountController.text.isNotEmpty
-                ? discountController.text.removeComma
-                : "0",
-            dealerPrice: dealerPriceController.text.removeComma,
-            wholesalePrice: wholeSalePriceController.text.removeComma,
-            // Pricing Info
+        // Pricing Info
+        purchasePrice: purchasePriceController.text.removeComma,
+        salePrice: salesPriceController.text.removeComma,
+        discountType: selectedDiscountType.value,
+        discount: discountController.text.isNotEmpty
+            ? discountController.text.removeComma
+            : "0",
+        dealerPrice: dealerPriceController.text.removeComma,
+        wholesalePrice: wholeSalePriceController.text.removeComma,
+        // Pricing Info
 
-            variations: variationList,
-          );
-
-          if (result != null) {
-            if (result['statusCode'] != 201) {
-              return showScaffoldToast(
-                context: Get.context!,
-                message: result['message']?['message']?.toString() ??
-                    'Something went wrong, please try again',
-              );
-            } else {
-              await productRepo.updateProductList().then(
-                    (value) => _updateDependency(),
-                  );
-              Get.back(closeOverlays: true, result: true);
-            }
-          }
-        },
-        loadingWidget: const AcnooLoadingWidget(),
-      );
+        variations: variationList,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    if (_result != null) {
+      if (_result['statusCode'] != 201) {
+        return showScaffoldToast(
+          context: Get.context!,
+          message: _result['message']?['message']?.toString() ??
+              'Something went wrong, please try again',
+        );
+      } else {
+        await productRepo.updateProductList().then(
+              (value) => _updateDependency(),
+            );
+        Get.back(closeOverlays: true, result: true);
+      }
+    }
+  }
   //-------------Add Product Function--------------//
 
   //-------------Edit Product Function--------------//
-  void handleEditing() => Get.showOverlay(
-        asyncFunction: () async {
-          Map<String, dynamic>? result = await productRepo.editProduct(
-            productID: editProductValue!.id!,
-            productName: productNameController.text,
-            productCategoryID: selectedCategory.value!.toString(),
-            skuCode: articleCodeController.text,
-            productType: selectedProductType.value,
-            brandID: selectedBrand.value?.toString(),
-            pModelID: selectedBrandModel.value?.toString(),
-            warrantyID: selectedWarranty.value?.toString(),
-            oldImages: oldImages,
-            images: productImages,
+  Future<void> handleEditing() async {
+    Map<String, dynamic>? result = await Get.showOverlay(
+      asyncFunction: () async => await productRepo.editProduct(
+        productID: editProductValue!.id!,
+        productName: productNameController.text,
+        productCategoryID: selectedCategory.value!.toString(),
+        skuCode: articleCodeController.text,
+        productType: selectedProductType.value,
+        brandID: selectedBrand.value?.toString(),
+        pModelID: selectedBrandModel.value?.toString(),
+        warrantyID: selectedWarranty.value?.toString(),
+        oldImages: oldImages,
+        images: productImages,
 
-            // Stock Info
-            quantity: productQtyController.text.removeComma,
-            serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
-            freeSerialNo:
-                freeSerialNumbers.isNotEmpty ? freeSerialNumbers : null,
-            freeQuantity: freeQtyController.text.removeComma,
-            unitID: selectedUnit.value?.toString(),
-            warehouseID: selectedWarehouse.value?.toString(),
-            lowQuantity: lowStockController.text.removeComma,
-            expireDate: expireDateController.text,
-            manufacturer: manufactureController.text,
-            manufacturingDate: manufacturingDateController.text,
-            description: descriptionController.text,
-            // Stock Info
+        // Stock Info
+        quantity: productQtyController.text.removeComma,
+        serialNo: serialNumbers.isNotEmpty ? serialNumbers : null,
+        freeSerialNo: freeSerialNumbers.isNotEmpty ? freeSerialNumbers : null,
+        freeQuantity: freeQtyController.text.removeComma,
+        unitID: selectedUnit.value?.toString(),
+        warehouseID: selectedWarehouse.value?.toString(),
+        lowQuantity: lowStockController.text.removeComma,
+        expireDate: expireDateController.text,
+        manufacturer: manufactureController.text,
+        manufacturingDate: manufacturingDateController.text,
+        description: descriptionController.text,
+        // Stock Info
 
-            // Pricing Info
-            purchasePrice: purchasePriceController.text.removeComma,
-            salePrice: salesPriceController.text.removeComma,
-            discountType: selectedDiscountType.value,
-            discount: discountController.text.isNotEmpty
-                ? discountController.text.removeComma
-                : "0",
-            dealerPrice: dealerPriceController.text.removeComma,
-            wholesalePrice: wholeSalePriceController.text.removeComma,
-            // Pricing Info
+        // Pricing Info
+        purchasePrice: purchasePriceController.text.removeComma,
+        salePrice: salesPriceController.text.removeComma,
+        discountType: selectedDiscountType.value,
+        discount: discountController.text.isNotEmpty
+            ? discountController.text.removeComma
+            : "0",
+        dealerPrice: dealerPriceController.text.removeComma,
+        wholesalePrice: wholeSalePriceController.text.removeComma,
+        // Pricing Info
 
-            variations: variationList,
-          );
+        variations: variationList,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    if (result != null) {
+      if (result['statusCode'] != 200) {
+        return showScaffoldToast(
+          context: Get.context!,
+          message: result['message']?['message']?.toString() ??
+              'Something went wrong, please try again',
+        );
+      } else {
+        await productRepo.updateProductList().then(
+              (value) => _updateDependency(),
+            );
+        var _decodedData = result['message']?['data'];
 
-          if (result != null) {
-            if (result['statusCode'] != 200) {
-              return showScaffoldToast(
-                context: Get.context!,
-                message: result['message']?['message']?.toString() ??
-                    'Something went wrong, please try again',
-              );
-            } else {
-              await productRepo.updateProductList().then(
-                    (value) => _updateDependency(),
-                  );
-              var _decodedData = result['message']?['data'];
-
-              productsModel.Product? _product =
-                  productsModel.Product.fromJson(_decodedData);
-              Get.back(closeOverlays: true, result: _product);
-            }
-          }
-        },
-        loadingWidget: const AcnooLoadingWidget(),
-      );
+        productsModel.Product? _product =
+            productsModel.Product.fromJson(_decodedData);
+        Get.back(closeOverlays: true, result: _product);
+      }
+    }
+  }
   //-------------Edit Product Function--------------//
 
   //-------Update Dependency--------//
