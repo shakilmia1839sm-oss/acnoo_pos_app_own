@@ -80,7 +80,7 @@ class EditProfileNewView extends StatelessWidget {
                                       : controller.userInfo?.business?.image !=
                                               null
                                           ? DecorationImage(
-                                              fit: BoxFit.cover,
+                                              fit: BoxFit.fitWidth,
                                               image: NetworkImage(
                                                 controller
                                                         .apiConf.imageBaseUrl +

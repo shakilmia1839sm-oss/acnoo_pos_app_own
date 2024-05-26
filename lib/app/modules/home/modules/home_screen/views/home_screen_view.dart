@@ -27,7 +27,7 @@ class HomeScreenView extends StatelessWidget {
                 border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
                 image: controller.userInfoRepo.userInfo?.business?.image != null
                     ? DecorationImage(
-                        fit: BoxFit.cover,
+                        fit: BoxFit.fitWidth,
                         image: NetworkImage(
                           controller.apiConfig.imageBaseUrl +
                               (controller

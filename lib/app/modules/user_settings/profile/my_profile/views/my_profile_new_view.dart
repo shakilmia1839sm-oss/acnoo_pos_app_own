@@ -62,7 +62,7 @@ class MyProfileNewView extends StatelessWidget {
                                                 ?.image !=
                                             null)
                                         ? DecorationImage(
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.fitWidth,
                                             image: NetworkImage(
                                               controller
                                                       .apiConfig.imageBaseUrl +
