@@ -220,48 +220,62 @@ class LedgerListView extends StatelessWidget {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                partyName ?? '',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AcnooAppColors.k02,
-                    ),
+              Flexible(
+                flex: 8,
+                child: Text(
+                  partyName ?? 'N/A',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: AcnooAppColors.k02,
+                      ),
+                ),
               ),
-              Text(
-                "${AcnooUtils.businessCurrency}${closingBalance.abs().addCommaSeparator}",
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AcnooAppColors.k02,
-                    ),
+              Flexible(
+                flex: 3,
+                child: Text(
+                  "${AcnooUtils.businessCurrency}${closingBalance.abs().addCommaSeparator}",
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: AcnooAppColors.k02,
+                      ),
+                ),
               ),
             ],
           ),
           subtitle: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                switch (partyType) {
-                  1 => 'Supplier',
-                  2 => 'Dealer',
-                  3 => 'Retailer',
-                  4 => 'Wholesaler',
-                  _ => 'Retailer',
-                },
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: switch (partyType) {
-                        1 => AcnooAppColors.kPrimary,
-                        2 => AcnooAppColors.k07,
-                        3 => AcnooAppColors.k09,
-                        4 => AcnooAppColors.k06,
-                        _ => AcnooAppColors.k09,
-                      },
-                    ),
+              Flexible(
+                child: Text(
+                  switch (partyType) {
+                    1 => 'Supplier',
+                    2 => 'Dealer',
+                    3 => 'Retailer',
+                    4 => 'Wholesaler',
+                    _ => 'Retailer',
+                  },
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: switch (partyType) {
+                          1 => AcnooAppColors.kPrimary,
+                          2 => AcnooAppColors.k07,
+                          3 => AcnooAppColors.k09,
+                          4 => AcnooAppColors.k06,
+                          _ => AcnooAppColors.k09,
+                        },
+                      ),
+                ),
               ),
-              Text(
-                closingBalance <= 0 ? 'Due' : 'Advance',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: closingBalance <= 0
-                          ? AcnooAppColors.k05
-                          : AcnooAppColors.k09,
-                    ),
+              Flexible(
+                child: Text(
+                  closingBalance <= 0 ? 'Due' : 'Advance',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: closingBalance <= 0
+                            ? AcnooAppColors.k05
+                            : AcnooAppColors.k09,
+                      ),
+                ),
               ),
             ],
           ),
