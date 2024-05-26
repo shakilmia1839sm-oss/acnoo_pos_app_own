@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
@@ -29,6 +31,7 @@ import '../../../../../data/user_info/locale/locale_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 
 class UserSettingsController extends GetxController {
   final _box = Get.find<AcnooLocalStorageService>();
@@ -105,4 +108,103 @@ class UserSettingsController extends GetxController {
       return;
     }
   }
+
+  Future<void> requestBluetoothPermissions() async {
+    if (await Permission.bluetooth.isGranted &&
+        await Permission.bluetoothScan.isGranted &&
+        await Permission.bluetoothConnect.isGranted &&
+        await Permission.bluetoothAdvertise.isGranted &&
+        await Permission.location.isGranted &&
+        await Permission.nearbyWifiDevices.isGranted) {
+      print('All required permissions already granted.');
+      handleThermalPrinterConnection();
+    }
+
+    final List<Permission> permissions = [
+      Permission.bluetooth,
+      Permission.bluetoothScan,
+      Permission.bluetoothConnect,
+      Permission.bluetoothAdvertise,
+      Permission.location,
+      Permission.nearbyWifiDevices
+    ];
+
+    final Map<Permission, PermissionStatus> status = await permissions.request();
+
+    bool allGranted = true;
+    status.forEach((permission, status) {
+      if (!status.isGranted) {
+        allGranted = false;
+        print('Permission $permission is denied.');
+      }
+    });
+
+    if (allGranted) {
+      handleThermalPrinterConnection();
+    } else {
+      print('Some permissions are denied.');
+      await openAppSettings();
+    }
+  }
+
+  Future<void> handleThermalPrinterConnection() async {
+    var permissionStatus = await Permission.bluetooth.request();
+    if (permissionStatus.isGranted) {
+      scanForPrinter();
+    } else if(
+    permissionStatus.isDenied
+    ){
+      handleThermalPrinterConnection();
+    }else {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'Permission Denied',
+      );
+    }
+  }
+
+  void scanForPrinter() async {
+    List<BluetoothInfo> pairedBluetooths = await PrintBluetoothThermal.pairedBluetooths;
+    if (pairedBluetooths.isEmpty) {
+      showScaffoldToast(
+        context: Get.context!,
+        message: 'No Paired Printer Found',
+      );
+      return;
+    } else {
+      //Show Dialog to select printer
+      Get.dialog(
+        AlertDialog(
+          title: const Text('Select Printer'),
+          content: Container(
+            height: 200,
+            width: 200,
+            child: ListView.builder(
+              itemCount: pairedBluetooths.length,
+              itemBuilder: (context, index) {
+                return ListTile(
+                  title: Text(pairedBluetooths[index].name),
+                  onTap: () async {
+                     var status = await PrintBluetoothThermal.connect(macPrinterAddress: pairedBluetooths[index].macAdress);
+                     if(status){
+                       showScaffoldToast(
+                         context: Get.context!,
+                         message: 'Printer Connected',
+                       );} else {
+                        showScaffoldToast(
+                          context: Get.context!,
+                          message: 'Failed to connect',
+                        );
+                     }
+                    Get.back();
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
 }

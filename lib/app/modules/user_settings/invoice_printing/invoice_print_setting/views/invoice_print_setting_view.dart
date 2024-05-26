@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/modules/home/modules/user_settings/controllers/user_settings_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:gap/gap.dart';
@@ -7,6 +8,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
@@ -111,13 +113,25 @@ class InvoicePrintSettingView extends StatelessWidget {
                 visible: controller.drawerSettings['action']!['pos_print']!,
                 child: Expanded(
                   child: InkWell(
-                    onTap: () => Get.toNamed(
-                      '/print-invoice',
-                      arguments: {
-                        'print-type': 'Thermal',
-                        'controller': controller,
-                      },
-                    ),
+                    // onTap: () => Get.toNamed(
+                    //   '/print-invoice',
+                    //   arguments: {
+                    //     'print-type': 'Thermal',
+                    //     'controller': controller,
+                    //   },
+                    // ),
+                    onTap: () async {
+                      var printerStatus = await PrintBluetoothThermal.connectionStatus;
+                      if(!printerStatus){
+                        Get.find<UserSettingsController>().requestBluetoothPermissions();
+                      }else{
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Printer is already connected',
+                        );
+                      }
+
+                    },
                     child: Container(
                       height: 87,
                       color: Color(0xffF5EAFF),
