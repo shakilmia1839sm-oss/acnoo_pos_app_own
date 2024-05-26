@@ -72,8 +72,13 @@ class ReportsController extends GetxController {
     {
       "title": 'Party Statement',
       "icon": "assets/images/report_icons/party_statement.svg",
-      "navigation": "/party-statement-report",
-      "hasFeature": false,
+      "navigation": "/ledger-list",
+      "hasFeature": true,
+      "arguments": {
+        'id': 'statement',
+        'fromReport': false,
+        'title': 'Select Party',
+      },
     },
     /*{
       "title": 'All Parties Report',
