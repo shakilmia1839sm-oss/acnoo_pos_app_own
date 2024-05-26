@@ -35,7 +35,7 @@ class IncomeReportView extends StatelessWidget {
                   child: Row(
                     children: [
                       InkWell(
-                        onTap: () async {},
+                        onTap: controller.getIncomeReportExcel,
                         child: Container(
                           height: 30.fHeight(_size),
                           width: 30.fHeight(_size),

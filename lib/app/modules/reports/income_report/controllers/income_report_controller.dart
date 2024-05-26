@@ -4,11 +4,13 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/income_expense/income_expense_repo.dart';
 import '../../../../data/business/income_expense/income_list_model.dart'
     as income;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/generate_pdf.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class IncomeReportController extends GetxController {
   final incomeRepo = IncomeExpenseRepository.getInstance();
@@ -34,13 +36,17 @@ class IncomeReportController extends GetxController {
   }
 
   late final incomeSearchController = TextEditingController();
-  Future<List<income.Datum>> getIncomeList(int pageKey) async {
+  Future<List<income.Datum>> getIncomeList(
+    int pageKey, {
+    bool isReport = false,
+  }) async {
     try {
       final _result = await incomeRepo.fetchIncomeList(
         nextPage: pageKey.toString(),
         fromDate: fromDate,
         toDate: toDate,
         searchQuery: incomeSearchController.text,
+        isReport: isReport,
       );
 
       _calculateOverview(_result);
@@ -93,5 +99,25 @@ class IncomeReportController extends GetxController {
       );
     }
     await Share.shareXFiles([XFile(_data)], text: 'Due Report');
+  }
+
+  Future<void> getIncomeReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateIncomeReport(
+        await getIncomeList(1, isReport: true),
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
   }
 }

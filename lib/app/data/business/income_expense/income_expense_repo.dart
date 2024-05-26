@@ -58,6 +58,7 @@ class IncomeExpenseRepository {
     String? searchQuery,
     String? nextPage,
     int? perPage,
+    bool isReport = false,
   }) async {
     try {
       dio.Response _response = await _dioClient.get(
@@ -69,6 +70,7 @@ class IncomeExpenseRepository {
           "search": searchQuery,
           "per_page": perPage,
           "page": nextPage,
+          if (isReport) "filter-report": "Report",
         },
       );
 
@@ -291,6 +293,7 @@ class IncomeExpenseRepository {
     String? searchQuery,
     String? nextPage,
     int? perPage,
+    bool isReport = false,
   }) async {
     try {
       dio.Response _response = await _dioClient.get(
@@ -302,6 +305,7 @@ class IncomeExpenseRepository {
           "search": searchQuery,
           "per_page": perPage,
           "page": nextPage,
+          if (isReport) "filter-report": "Report",
         },
       );
 
