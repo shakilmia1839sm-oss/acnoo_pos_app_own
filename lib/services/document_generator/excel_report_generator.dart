@@ -12,6 +12,7 @@ import '../../../app/data/business/sales/sale_loss_profit_model.dart' as slpm;
 import '../../../app/data/business/due_list/due_list_model.dart' as dlm;
 
 import '../../app/data/business/parties/party_ledger_list_model.dart' as pllm;
+import '../../app/data/business/income_expense/expense_list_model.dart' as elrm;
 
 import '../../app/data/user_info/user_info_repo.dart';
 import '../../core/helpers/shared_directory.dart';
@@ -976,7 +977,7 @@ class AcnooExcelReportGenerator {
   }
   //------------------------Loss Profit Report------------------------//
 
-  //------------------------Due List Report------------------------//
+  //------------------------Ledger List Report------------------------//
   static FutureOr<String?> generateLedgerListReport(
     List<pllm.Datum> ledgerList, {
     String? fromDate,
@@ -1143,7 +1144,7 @@ class AcnooExcelReportGenerator {
     return _file.path;
     //------------------------Generating File & Return Path------------------------//
   }
-  //------------------------Due List Report------------------------//
+  //------------------------Ledger List Report------------------------//
 
   //------------------------Due List Report------------------------//
   static FutureOr<String?> generateDueListReport(
@@ -1308,4 +1309,303 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
   }
   //------------------------Due List Report------------------------//
+
+  /*
+  //------------------------Due Collection Report------------------------//
+  static FutureOr<String?> generateDueCollectionReport(
+    List<pllm.Datum> ledgerList, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("G6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nLedger Report',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Party Name",
+      "Phone Number",
+      "Party Type",
+      "Total Amount",
+      "Paid",
+      "Due",
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // Sale List
+    ledgerList.asMap().entries.forEach((party) {
+      final _partyType = switch (party.value.partyType) {
+        "1" => "Supplier",
+        "2" => "Dealer",
+        "3" => "Retailer",
+        "4" => "Wholesaler",
+        _ => "Retailer",
+      };
+
+      final _cells = <CellValue>[
+        IntCellValue(party.key + 1),
+        TextCellValue(party.value.name ?? 'N/A'),
+        TextCellValue(party.value.phone ?? 'N/A'),
+        TextCellValue(_partyType),
+        DoubleCellValue((party.value.partyTotalTransaction ?? 0).toDouble()),
+        DoubleCellValue((party.value.partyTotalPaid ?? 0).toDouble()),
+        DoubleCellValue((party.value.partyTotalDue ?? 0).toDouble()),
+      ];
+      _sheet1.appendRow(_cells);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 3,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalBillCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalBillCelll.value = FormulaCellValue(
+      'SUM(E8:E${_sheet1.rows.length - 1})',
+    );
+
+    final _totalPaidCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalPaidCelll.value = FormulaCellValue(
+      'SUM(F8:F${_sheet1.rows.length - 1})',
+    );
+
+    final _totalDueCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalDueCelll.value = FormulaCellValue(
+      'SUM(G8:G${_sheet1.rows.length - 1})',
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Name
+      1: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Mobile Number
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Type
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Total Amount
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Paid Amount
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Due Amount
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 8; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length + 1).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Ledger List Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Due Collection Report------------------------//
+  */
+
+  //------------------------Expense Report------------------------//
+  static FutureOr<String?> generateExpenseReport(
+    List<elrm.Datum> expenseList, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("E6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nExpense Report\nDuration: ${fromDate ?? ''} to ${toDate ?? ''}',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Date",
+      "Name",
+      "Category",
+      "Amount",
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 6);
+
+    // Sale List
+    expenseList.asMap().entries.forEach((expense) {
+      final _cells = <CellValue>[
+        IntCellValue(expense.key + 1),
+        DateTimeCellValue.fromDateTime(expense.value.expenseDate!),
+        TextCellValue(expense.value.sector ?? 'N/A'),
+        TextCellValue(expense.value.incomeExpenseCategory?.name ?? 'N/A'),
+        DoubleCellValue((expense.value.amount ?? 0).toDouble()),
+      ];
+      _sheet1.appendRow(_cells);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 3,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalDueCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalDueCelll.value = FormulaCellValue(
+      'SUM(E8:E${_sheet1.rows.length - 1})',
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Date
+      1: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomDateTimeNumFormat(formatCode: 'DD/MM/yyyy'),
+      ),
+
+      // Name
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Category Name
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Amount
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(6).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 7; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length + 1).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Expense Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Expense Report------------------------//
 }

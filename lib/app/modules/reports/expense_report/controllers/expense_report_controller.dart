@@ -4,9 +4,11 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/income_expense/expense_list_model.dart'
     as expense;
 import '../../../../data/business/income_expense/income_expense_repo.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/generate_pdf.dart';
 
@@ -34,7 +36,10 @@ class ExpenseReportController extends GetxController {
   }
 
   late final expenseSearchController = TextEditingController();
-  Future<List<expense.Datum>> getExpenseList(int pageKey) async {
+  Future<List<expense.Datum>> getExpenseList(
+    int pageKey, {
+    bool isReport = false,
+  }) async {
     try {
       final _result = await expenseRepo.fetchExpenseList(
         nextPage: pageKey.toString(),
@@ -80,11 +85,18 @@ class ExpenseReportController extends GetxController {
     super.onInit();
   }
 
-  Future<void> getExpenseListReport() async {
-    var _data = await generateExpenseReportPdf(
-        expenseList: pagingController.itemList ?? [],
-        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
-        toDate: toDate ?? DateTime.now().toString().substring(0, 10));
+  Future<void> getDueListReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateExpenseReport(
+        await getExpenseList(
+          1,
+        ),
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
 
     if (_data == null) {
       return showScaffoldToast(
@@ -92,6 +104,25 @@ class ExpenseReportController extends GetxController {
         message: "Unable to generate report! please try again.",
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Due Report');
+    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+  }
+
+  Future<void> getExpenseListReport() async {
+    var _data = await Get.showOverlay(
+      asyncFunction: () async => await generateExpenseReportPdf(
+        expenseList: pagingController.itemList ?? [],
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Expense Report');
   }
 }
