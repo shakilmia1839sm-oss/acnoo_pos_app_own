@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/parties/party_ledger_list_model.dart'
     as pllm;
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
@@ -19,7 +22,10 @@ class LedgerListController extends GetxController {
   late final searchController = TextEditingController();
   int? selectedPartyType;
 
-  Future<List<pllm.Datum>> getLedgerList(int pageKey) async {
+  Future<List<pllm.Datum>> getLedgerList(
+    int pageKey, {
+    bool isReport = false,
+  }) async {
     pllm.PartyLedgerListModel? _data;
     try {
       final result = await partiesRepo.getPartyLedgerList(
@@ -27,6 +33,7 @@ class LedgerListController extends GetxController {
         search: searchController.text,
         perPage: 10,
         filter: selectedPartyType,
+        isReport: isReport,
       );
 
       if (result != null) {
@@ -65,6 +72,24 @@ class LedgerListController extends GetxController {
       loadingWidget: const AcnooLoadingWidget(),
     );
     return _path;
+  }
+
+  Future<void> getLedgerListReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateLedgerListReport(
+        await getLedgerList(1, isReport: true),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Ledger List Report');
   }
 
   @override

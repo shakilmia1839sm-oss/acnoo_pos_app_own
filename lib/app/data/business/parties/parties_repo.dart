@@ -303,6 +303,7 @@ class _PartiesRepository {
     int? perPage,
     String? search,
     int? filter,
+    bool isReport = false,
   }) async {
     try {
       dio.Response _response = await _dioClient.get(
@@ -315,6 +316,7 @@ class _PartiesRepository {
           "per_page": perPage,
           "search": search,
           "filter": filter,
+          if (isReport) "filter_report": "Report",
         },
       );
       final _model = pllm.PartyLedgerListModel.fromJson(_response.data);
