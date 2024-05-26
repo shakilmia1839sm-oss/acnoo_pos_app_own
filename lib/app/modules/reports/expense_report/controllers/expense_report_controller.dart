@@ -46,6 +46,7 @@ class ExpenseReportController extends GetxController {
         fromDate: fromDate,
         toDate: toDate,
         searchQuery: expenseSearchController.text,
+        isReport: isReport,
       );
 
       _calculateOverview(_result);
@@ -85,13 +86,11 @@ class ExpenseReportController extends GetxController {
     super.onInit();
   }
 
-  Future<void> getDueListReportExcel() async {
+  Future<void> getExpenseReportExcel() async {
     final _data = await Get.showOverlay(
       asyncFunction: () async =>
           await AcnooExcelReportGenerator.generateExpenseReport(
-        await getExpenseList(
-          1,
-        ),
+        await getExpenseList(1, isReport: true),
         fromDate: fromDate,
         toDate: toDate,
       ),
