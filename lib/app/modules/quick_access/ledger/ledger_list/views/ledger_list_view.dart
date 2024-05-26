@@ -28,7 +28,7 @@ class LedgerListView extends StatelessWidget {
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
               appBar: AppBar(
-                title: const Text('Ledger'),
+                title: Text(controller.appbarTitle ?? 'Ledger'),
                 actions: !(controller.fromReport)
                     ? null
                     : [
@@ -179,7 +179,10 @@ class LedgerListView extends StatelessWidget {
                           partyType: int.tryParse(item?.partyType ?? '0'),
                           closingBalance: _closingBalance,
                           onTap: () async => await Get.toNamed(
-                            '/ledger-details',
+                            switch (controller.navId) {
+                              'statement' => '/party-statement-report',
+                              _ => '/ledger-details',
+                            },
                             arguments: {
                               'partyId': item?.id,
                               'partyName': item?.name,

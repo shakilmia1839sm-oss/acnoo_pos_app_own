@@ -16,6 +16,8 @@ class LedgerListController extends GetxController {
 
   //------------Ledger List Pagination Properties------------//
   final fromReport = Get.arguments?['fromReport'] ?? false;
+  final String? navId = Get.arguments?['id'];
+  final String? appbarTitle = Get.arguments?['title'];
   final PagingController<int, pllm.Datum?> pagingController =
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
