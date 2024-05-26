@@ -212,6 +212,7 @@ class LedgerDetailsView extends StatelessWidget {
                           item.transactionableType!: switch (
                               item.transactionableType) {
                             "Sale" ||
+                            "Paid Sale" ||
                             "Due Collect" ||
                             "Installment" =>
                               AcnooAppColors.k09,
