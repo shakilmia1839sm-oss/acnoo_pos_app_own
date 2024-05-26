@@ -719,18 +719,22 @@ class CustomerTile extends StatelessWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            party.name ?? '',
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 16.sp,
-              color: Color(0xff22215B),
+          Flexible(
+            child: Text(
+              party.name ?? '',
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 16.sp,
+                color: Color(0xff22215B),
+              ),
             ),
           ),
-          Text(
-            "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs().addCommaSeparator}",
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 16.sp,
-              color: Color(0xff22215B),
+          Flexible(
+            child: Text(
+              "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs().addCommaSeparator}",
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 16.sp,
+                color: Color(0xff22215B),
+              ),
             ),
           ),
         ],
@@ -738,19 +742,23 @@ class CustomerTile extends StatelessWidget {
       subtitle: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            _getPartyTypeText(party.partyType ?? ''),
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 12.spMax,
-              color: _getRoleColor(_getPartyTypeText(party.partyType ?? '')),
+          Flexible(
+            child: Text(
+              _getPartyTypeText(party.partyType ?? ''),
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 12.spMax,
+                color: _getRoleColor(_getPartyTypeText(party.partyType ?? '')),
+              ),
             ),
           ),
-          Text(
-            (party.balance ?? 0) < 0 ? "Due" : "Advance",
-            style: AcnooTextStyle.kSubtitleText.copyWith(
-              fontSize: 12.spMax,
-              color: _getBalanceColor(
-                (party.balance ?? 0) < 0 ? "Due" : "Advance",
+          Flexible(
+            child: Text(
+              (party.balance ?? 0) < 0 ? "Due" : "Advance",
+              style: AcnooTextStyle.kSubtitleText.copyWith(
+                fontSize: 12.spMax,
+                color: _getBalanceColor(
+                  (party.balance ?? 0) < 0 ? "Due" : "Advance",
+                ),
               ),
             ),
           ),
