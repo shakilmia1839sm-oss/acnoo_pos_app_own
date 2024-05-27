@@ -69,9 +69,14 @@ class PartyDetailsController extends GetxController {
       Uri uri = Uri(scheme: 'mailto', path: emailAddress);
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri);
+      } else {
+        return showScaffoldToast(
+          context: Get.context!,
+          message: 'No email app found to open this address.',
+        );
       }
     } else {
-      showScaffoldToast(
+      return showScaffoldToast(
         context: Get.context!,
         message: 'No email address added!',
       );

@@ -282,7 +282,10 @@ class PartyDetailsView extends StatelessWidget {
                             "${AcnooUtils.businessCurrency}${(num.tryParse(controller.party?.balanceInfo?.openingBalance ?? '0') ?? 0).addCommaSeparator}",
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
-                          color: AcnooAppColors.k05,
+                          color: switch (controller.party?.openingBalanceType) {
+                            "Advance" => AcnooAppColors.k09,
+                            _ => AcnooAppColors.k05,
+                          },
                         ),
                       ),
                       Visibility(
