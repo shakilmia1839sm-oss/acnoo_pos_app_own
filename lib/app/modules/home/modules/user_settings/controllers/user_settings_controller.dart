@@ -1,3 +1,4 @@
+import 'package:blue_thermal_printer/blue_thermal_printer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -36,11 +37,12 @@ import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 class UserSettingsController extends GetxController {
   final _box = Get.find<AcnooLocalStorageService>();
   final storageKeys = AcnooLocalStorageKeys();
-
+  var bluetoothPrinter= BlueThermalPrinter.instance;
   RxBool isDarkMode = Get.isDarkMode.obs;
 
   final apiConfig = AcnooAppApi();
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  var isConnected = false.obs;
 
   void _eraseRepo() {
     // Business Related Repo
@@ -109,62 +111,69 @@ class UserSettingsController extends GetxController {
     }
   }
 
-  Future<void> requestBluetoothPermissions() async {
-    if (await Permission.bluetooth.isGranted &&
-        await Permission.bluetoothScan.isGranted &&
-        await Permission.bluetoothConnect.isGranted &&
-        await Permission.bluetoothAdvertise.isGranted &&
-        await Permission.location.isGranted &&
-        await Permission.nearbyWifiDevices.isGranted) {
-      print('All required permissions already granted.');
-      handleThermalPrinterConnection();
-    }
+  printerListener() {
+    bluetoothPrinter.onStateChanged().listen((state) {
+      switch (state) {
+        case BlueThermalPrinter.CONNECTED:
+          isConnected.value = true;
+          showScaffoldToast(
+            context: Get.context!,
+            message: 'Printer Connected',
+          );
+          break;
+        case BlueThermalPrinter.DISCONNECTED:
+          isConnected.value = false;
+          showScaffoldToast(
+            context: Get.context!,
+            message: 'Printer Disconnected',
+          );
+          break;
+        case BlueThermalPrinter.DISCONNECT_REQUESTED:
+          isConnected.value = false;
+          break;
+        case BlueThermalPrinter.STATE_TURNING_OFF:
+          isConnected.value = false;
+          break;
+        case BlueThermalPrinter.STATE_OFF:
+          isConnected.value = false;
+          break;
+        case BlueThermalPrinter.STATE_ON:
 
-    final List<Permission> permissions = [
-      Permission.bluetooth,
-      Permission.bluetoothScan,
-      Permission.bluetoothConnect,
-      Permission.bluetoothAdvertise,
-      Permission.location,
-      Permission.nearbyWifiDevices
-    ];
-
-    final Map<Permission, PermissionStatus> status = await permissions.request();
-
-    bool allGranted = true;
-    status.forEach((permission, status) {
-      if (!status.isGranted) {
-        allGranted = false;
-        print('Permission $permission is denied.');
+          break;
+        case BlueThermalPrinter.STATE_TURNING_ON:
+          isConnected.value = false;
+          break;
+        case BlueThermalPrinter.ERROR:
+          showScaffoldToast(
+            context: Get.context!,
+            message: 'Printer Error',
+          );
+          break;
+        default:
+          print(state);
+          break;
       }
     });
-
-    if (allGranted) {
-      handleThermalPrinterConnection();
-    } else {
-      print('Some permissions are denied.');
-      await openAppSettings();
-    }
   }
 
-  Future<void> handleThermalPrinterConnection() async {
-    var permissionStatus = await Permission.bluetooth.request();
-    if (permissionStatus.isGranted) {
+  Future<void> requestBluetoothPermissions() async {
+    var isGranted = await Permission.bluetoothScan.isGranted;
+
+    if (isGranted) {
+      printerListener();
       scanForPrinter();
-    } else if(
-    permissionStatus.isDenied
-    ){
-      handleThermalPrinterConnection();
-    }else {
+    } else {
       showScaffoldToast(
         context: Get.context!,
         message: 'Permission Denied',
       );
+      await Permission.bluetoothScan.request();
+      requestBluetoothPermissions();
     }
   }
 
   void scanForPrinter() async {
-    List<BluetoothInfo> pairedBluetooths = await PrintBluetoothThermal.pairedBluetooths;
+    List<BluetoothDevice> pairedBluetooths = await bluetoothPrinter.getBondedDevices();
     if (pairedBluetooths.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
@@ -183,19 +192,26 @@ class UserSettingsController extends GetxController {
               itemCount: pairedBluetooths.length,
               itemBuilder: (context, index) {
                 return ListTile(
-                  title: Text(pairedBluetooths[index].name),
+                  title: Text(pairedBluetooths[index].name ?? 'Unknown'),
                   onTap: () async {
-                     var status = await PrintBluetoothThermal.connect(macPrinterAddress: pairedBluetooths[index].macAdress);
-                     if(status){
-                       showScaffoldToast(
-                         context: Get.context!,
-                         message: 'Printer Connected',
-                       );} else {
+                    try{
+                      var status = await bluetoothPrinter.connect(pairedBluetooths[index]);
+                      if(status){
+                        showScaffoldToast(
+                          context: Get.context!,
+                          message: 'Printer Connected',
+                        );} else {
                         showScaffoldToast(
                           context: Get.context!,
                           message: 'Failed to connect',
                         );
-                     }
+                      }
+                    }catch(e){
+                      showScaffoldToast(
+                        context: Get.context!,
+                        message: 'Failed to connect',
+                      );
+                    }
                     Get.back();
                   },
                 );

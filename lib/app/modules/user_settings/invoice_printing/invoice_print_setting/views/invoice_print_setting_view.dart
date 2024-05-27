@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 import 'package:share_plus/share_plus.dart';
@@ -121,13 +122,18 @@ class InvoicePrintSettingView extends StatelessWidget {
                     //   },
                     // ),
                     onTap: () async {
-                      var printerStatus = await PrintBluetoothThermal.connectionStatus;
-                      if(!printerStatus){
-                        Get.find<UserSettingsController>().requestBluetoothPermissions();
-                      }else{
+                      var isConnected = Get.find<UserSettingsController>().isConnected.value;
+                      if (!isConnected) {
                         showScaffoldToast(
                           context: context,
-                          message: 'Printer is already connected',
+                          message: 'Printer Not Connected',
+                        );
+                        Get.find<UserSettingsController>().requestBluetoothPermissions();
+                        return;
+                      } else {
+                        showScaffoldToast(
+                          context: context,
+                          message: 'Printer Connected',
                         );
                       }
 
