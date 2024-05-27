@@ -157,7 +157,7 @@ class AddSaleReturnView extends StatelessWidget {
                                                         0) <=
                                                     0
                                                 ? AcnooAppColors.k05
-                                                : AcnooAppColors.kPrimary,
+                                                : AcnooAppColors.k09,
                                           ),
                                     )
                                   ],

@@ -275,7 +275,7 @@ class AddSalesView extends StatelessWidget {
                                                       ?.balanceInfo
                                                       ?.openingBalanceType) {
                                                     "Advance" =>
-                                                      AcnooAppColors.k10,
+                                                      AcnooAppColors.k09,
                                                     "Due" => AcnooAppColors.k05,
                                                     _ => AcnooAppColors.k05
                                                   },
@@ -425,7 +425,7 @@ class AddSalesView extends StatelessWidget {
                                                         ?.balanceInfo
                                                         ?.openingBalanceType) {
                                                       "Advance" =>
-                                                        AcnooAppColors.k10,
+                                                        AcnooAppColors.k09,
                                                       "Due" =>
                                                         AcnooAppColors.k05,
                                                       _ => AcnooAppColors.k05
@@ -557,7 +557,7 @@ class AddSalesView extends StatelessWidget {
                                                           ?.balanceInfo
                                                           ?.openingBalanceType) {
                                                         "Advance" =>
-                                                          AcnooAppColors.k10,
+                                                          AcnooAppColors.k09,
                                                         "Due" =>
                                                           AcnooAppColors.k05,
                                                         _ => AcnooAppColors.k05
