@@ -1,5 +1,8 @@
+
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
 import 'package:electronics_pos/app/modules/home/modules/user_settings/controllers/user_settings_controller.dart';
+import 'package:electronics_pos/services/Printing%20Templates/thermal_printing_samples.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:gap/gap.dart';
@@ -7,7 +10,6 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 import 'package:share_plus/share_plus.dart';
@@ -131,9 +133,18 @@ class InvoicePrintSettingView extends StatelessWidget {
                         Get.find<UserSettingsController>().requestBluetoothPermissions();
                         return;
                       } else {
-                        showScaffoldToast(
-                          context: context,
-                          message: 'Printer Connected',
+                        // try{
+                        //   print("Printing");
+                        //   List<int> bytes = await ThermalPrintingSamples().getTicket(settingsModel: controller.businessSettings.invoicePrintSettingsModel(), invoiceModel: controller.getInvoiceData(),);
+                        //   await PrintBluetoothThermal.writeBytes(bytes);
+                        // } catch (e) {
+                        //   print(e);
+                        // }
+                        ThermalPrintingSamples().sample(
+                          Get.find<UserSettingsController>().bluetoothPrinter,
+                          settingsModel: controller.businessSettings.invoicePrintSettingsModel(),
+                          invoiceModel: controller.getInvoiceData(),
+                          userInfo: controller.userInfo?? UserInfo(),
                         );
                       }
 

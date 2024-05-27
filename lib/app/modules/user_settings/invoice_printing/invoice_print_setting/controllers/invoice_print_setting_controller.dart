@@ -21,6 +21,7 @@ class InvoicePrintSettingController extends GetxController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   String qrString = '';
+
   String _generateQRString(UserInfo? user) {
     if (user == null) return '';
     var _tempString =
@@ -32,6 +33,7 @@ class InvoicePrintSettingController extends GetxController {
   final apiConf = AcnooAppApi();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
   var invoiceSettings = settings.InvoicePrintModel();
+
   //--------------API Repos--------------//
 
   //-----------Providers----------//
@@ -60,6 +62,7 @@ class InvoicePrintSettingController extends GetxController {
       }
     }
   }
+
   //-----------Providers----------//
 
   bool fromTransaction = true;
@@ -71,6 +74,7 @@ class InvoicePrintSettingController extends GetxController {
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
 
   String? pdfPath;
+
   Future<void> _getData(bool fromTransaction) async {
     isLoading(true);
     if (!fromTransaction) return;
@@ -194,6 +198,40 @@ class InvoicePrintSettingController extends GetxController {
     }
     qrString = _generateQRString(userInfo);
     super.onInit();
+  }
+
+  getInvoiceData() {
+    switch (invoiceType) {
+      case AcnooInvoiceType.SALE:
+        return imh.convertToInvoiceModel(
+          userInfo!,
+          saleData: saleInvoice,
+        );
+        break;
+      case AcnooInvoiceType.SALERETURN:
+        return imh.convertToInvoiceModel(
+          userInfo!,
+          saleReturn: saleReturnInvoice,
+        );
+        break;
+      case AcnooInvoiceType.PURCHASE:
+        return imh.convertToInvoiceModel(
+          userInfo!,
+          purchaseData: purchaseInvoice,
+        );
+        break;
+      case AcnooInvoiceType.PURCHASERETURN:
+        return imh.convertToInvoiceModel(
+          userInfo!,
+          purchaseReturn: purchaseReturnInvoice,
+        );
+        break;
+      case AcnooInvoiceType.DUE:
+        return imh.convertToReceiptModel(
+          userInfo!,
+          dueInvoice: dueInvoice,
+        );
+    }
   }
 }
 
