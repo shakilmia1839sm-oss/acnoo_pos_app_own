@@ -101,6 +101,9 @@ class DueListView extends StatelessWidget {
                   ? AcnooEmptyScreen(yourMsg: 'No Data Found')
                   : ListView.builder(
                       itemCount: controller.dueList.length,
+                      padding: EdgeInsets.only(
+                        bottom: controller.dueList.isEmpty ? 0 : 80,
+                      ),
                       itemBuilder: (context, index) {
                         final _data = controller.dueList[index];
 
