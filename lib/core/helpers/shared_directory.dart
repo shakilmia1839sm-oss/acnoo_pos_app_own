@@ -8,7 +8,8 @@ import 'package:permission_handler/permission_handler.dart';
 Future<Directory?> getDownloadDirectory() async {
   if (Platform.isIOS) return getApplicationDocumentsDirectory();
   final deviceInfo = await DeviceInfoPlugin().androidInfo;
-  bool isAndroidX = int.parse(deviceInfo.version.release) > 10;
+
+  bool isAndroidX = int.parse(deviceInfo.version.release.substring(0, 1)) > 10;
   if (!isAndroidX && !await Permission.storage.isGranted) {
     await Permission.storage.request();
   }
