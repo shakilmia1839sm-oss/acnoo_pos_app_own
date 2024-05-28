@@ -759,7 +759,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
     ),
     build: (context) => <pw.Widget>[
       __PartyLedgerDetailsTable(
-        transactions: ledgerDetails.pagination?.transactions ?? [],
+        transactions: (ledgerDetails.pagination?.transactions ?? []),
         openingBalanceInfo: [
           // Date
           ledgerDetails.party?.createdAt == null
@@ -797,7 +797,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
               (!_isDue ? _openingBalance.addCommaSeparator : "0"),
 
           // Balance
-          "${AcnooUtils.businessCurrency}${(_openingBalance).addCommaSeparator}"
+          "${AcnooUtils.businessCurrency}${(_isDue ? _openingBalance : 0).addCommaSeparator}"
         ],
       ),
       __PartyLedgerDetailsSum(),
@@ -4373,10 +4373,26 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
   final List<pldm.Transaction> transactions;
   List<String>? openingBalanceInfo;
 
+  List<num> _debits = [];
+  List<num> _credits = [];
+  List<num> _currentDue = [];
+
+  void _addOpeningBalance() {
+    num _debitBalance = num.tryParse(openingBalanceInfo![9]) ?? 0;
+    num _creditBalance = num.tryParse(openingBalanceInfo![9]) ?? 0;
+
+    final _isDue = _creditBalance <= 0;
+
+    _credits.add(_creditBalance);
+    _debits.add(_debitBalance);
+    _currentDue.add(_isDue ? _debitBalance : 0);
+  }
+
   @override
   pw.Widget build(pw.Context context) {
     return pw.LayoutBuilder(
       builder: (context, constraints) {
+        _addOpeningBalance();
         final _size = constraints!.biggest;
 
         final _columnWidths = {
@@ -4459,18 +4475,20 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
 
             // Other Transaction
             if (transactions.isNotEmpty)
-              ...transactions.map(
+              ...transactions.asMap().entries.map(
                 (transaction) {
-                  final _date = transaction.transactionableDate == null
+                  _checkDebitCredit(transaction: transaction.value);
+                  final _date = transaction.value.transactionableDate == null
                       ? "N/A"
                       : DateFormat('dd/MM/yyyy')
-                          .format(transaction.transactionableDate!);
+                          .format(transaction.value.transactionableDate!);
 
-                  final _invoice = transaction.transactionable?.invoice !=
+                  final _invoice = transaction.value.transactionable?.invoice !=
                               null &&
-                          transaction.transactionable?.prefix != null
-                      ? "${transaction.transactionable?.prefix}${transaction.transactionable?.invoice}"
+                          transaction.value.transactionable?.prefix != null
+                      ? "${transaction.value.transactionable?.prefix}${transaction.value.transactionable?.invoice}"
                       : "N/A";
+
                   return pw.TableRow(
                     children: [
                       // Transaction Date
@@ -4482,14 +4500,15 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
 
                       // Transaction Type
                       pw.Text(
-                        transaction.transactionableType ?? 'N/A',
+                        transaction.value.transactionableType ?? 'N/A',
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle,
                       ),
 
                       // Transaction Mode
                       pw.Text(
-                        switch (transaction.transactionable?.paymentTypeId) {
+                        switch (
+                            transaction.value.transactionable?.paymentTypeId) {
                           1 => "Cash",
                           2 => "Bank",
                           3 => "Cheque",
@@ -4505,28 +4524,29 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
 
                       // A/C Name
                       pw.Text(
-                        transaction.transactionable?.transactionid ?? '',
+                        transaction.value.transactionable?.transactionid ?? '',
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle,
                       ),
 
                       // Narration
                       pw.Text(
-                        transaction.transactionable?.note ?? '',
+                        transaction.value.transactionable?.note ?? '',
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle,
                       ),
 
                       // Chq No.
                       pw.Text(
-                        transaction.transactionable?.paymentAccountCard ?? '',
+                        transaction.value.transactionable?.paymentAccountCard ??
+                            '',
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle,
                       ),
 
                       // Received By
                       pw.Text(
-                        transaction.transactionable?.user?.name ?? '',
+                        transaction.value.transactionable?.user?.name ?? '',
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle,
                       ),
@@ -4541,8 +4561,8 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                       // Debit
                       // TODO: Fix Debit Credit Calculation
                       pw.Text(
-                        '${_checkDebit(transactionType: 'debit', model: transaction, balance: 0)}',
-                        // "${AcnooUtils.businessCurrency}${((transaction.transactionable?.amount ?? 0)).addCommaSeparator}",
+                        '${_debits[transaction.key + 1]}',
+                        // "${AcnooUtils.businessCurrency}${((transaction.value. transactionable?.amount ?? 0)).addCommaSeparator}",
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle.copyWith(
                           fontWeight: pw.FontWeight.bold,
@@ -4551,8 +4571,8 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
 
                       // Credit
                       pw.Text(
-                        '${_checkDebit(transactionType: 'Credit', model: transaction, balance: 0)}',
-                        // "${AcnooUtils.businessCurrency}${(/*transaction.transactionable?.amount ??*/ 10000000).addCommaSeparator}",
+                        '${_credits[transaction.key + 1]}',
+                        // "${AcnooUtils.businessCurrency}${(/*transaction.value. transactionable?.amount ??*/ 10000000).addCommaSeparator}",
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle.copyWith(
                           fontWeight: pw.FontWeight.bold,
@@ -4561,7 +4581,8 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
 
                       // Balance
                       pw.Text(
-                        "${AcnooUtils.businessCurrency}${(/*transaction.transactionable?.amount ??*/ 10000000).addCommaSeparator}",
+                        "${_currentDue[transaction.key + 1]}",
+                        // "${AcnooUtils.businessCurrency}${(/*transaction.value. transactionable?.amount ??*/ 10000000).addCommaSeparator}",
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle.copyWith(
                           fontWeight: pw.FontWeight.bold,
@@ -4581,6 +4602,39 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
         );
       },
     );
+  }
+
+  void _checkDebitCredit({required pldm.Transaction transaction}) {
+    final _transactionType =
+        transaction.transactionableType?.trim().toLowerCase();
+
+    if (_transactionType == 'sale') {
+      _debits.add(
+          _currentDue.last + (transaction.transactionable?.grandTotal ?? 0));
+      _credits.add(0);
+      _currentDue.add(transaction.transactionable?.grandTotal ?? 0);
+
+      return;
+    } else if (_transactionType == 'paid sale') {
+      _debits.add(0);
+      _credits.add(transaction.transactionable?.amount ?? 0);
+      _currentDue.add(
+        _currentDue.last - (transaction.transactionable?.amount ?? 0),
+      );
+      return;
+    } else if (_transactionType == 'due collect') {
+      _debits.add(0);
+      _credits.add(transaction.transactionable?.amount ?? 0);
+      _currentDue.add(
+        _currentDue.last - (transaction.transactionable?.amount ?? 0),
+      );
+    }
+
+    _debits.add(0);
+    _credits.add(0);
+    _currentDue.add(0);
+
+    return;
   }
 
   num _checkDebit(

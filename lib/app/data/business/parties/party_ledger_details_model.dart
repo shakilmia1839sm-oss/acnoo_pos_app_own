@@ -266,6 +266,7 @@ class Transactionable {
   int? bankId;
   String? transactionid;
   String? image;
+  String? receivedStatus;
   int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -316,6 +317,7 @@ class Transactionable {
     this.bankId,
     this.transactionid,
     this.image,
+    this.receivedStatus,
     this.status,
     this.createdAt,
     this.updatedAt,
@@ -371,6 +373,7 @@ class Transactionable {
         bankId: json["bank_id"],
         transactionid: json["transactionid"],
         image: json["image"],
+        receivedStatus: json["received_status"],
         status: json["status"],
         createdAt: json["created_at"] == null
             ? null
@@ -440,6 +443,7 @@ class Transactionable {
         "bank_id": bankId,
         "transactionid": transactionid,
         "image": image,
+        "received_status": receivedStatus,
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),

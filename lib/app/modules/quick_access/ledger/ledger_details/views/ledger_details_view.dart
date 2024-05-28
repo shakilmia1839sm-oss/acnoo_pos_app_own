@@ -97,7 +97,7 @@ class LedgerDetailsView extends StatelessWidget {
                             );
                           }
 
-                          Get.toNamed(
+                          await Get.toNamed(
                             '/invoice-print-setting',
                             arguments: {'pdfPath': _path},
                           );
@@ -199,54 +199,101 @@ class LedgerDetailsView extends StatelessWidget {
                       final _hasDue =
                           (item.transactionable?.payableDueAmount ?? 0) > 0;
 
-                      return TransactionOverviewCard(
-                        // customerName: _partyName ?? 'N/A',
-                        showMultiStatus: true,
-                        multiStatus: [
-                          item.transactionableType!,
-                          !_hasDue ? "Paid" : "Due",
-                          if (_hasReturn)
-                            item.transactionable!.returnStatus!.displayTag!,
-                        ],
-                        status: <String, Color>{
-                          item.transactionableType!: switch (
-                              item.transactionableType) {
-                            "Sale" ||
-                            "Paid Sale" ||
-                            "Due Collect" ||
-                            "Installment" =>
-                              AcnooAppColors.k09,
-                            "Due Payment" || "Purchase" => AcnooAppColors.k05,
-                            _ => Colors.transparent,
-                          },
-                          "Paid": AcnooAppColors.k09,
-                          "Due": AcnooAppColors.k05,
-                          "Return": AcnooAppColors.k07,
-                        },
-                        invoiceNumber: (item.transactionable?.prefix != null &&
-                                item.transactionable?.invoice != null)
-                            ? "${item.transactionable?.prefix}${item.transactionable?.invoice}"
-                            : 'N/A',
-                        invoiceDate: item.transactionableDate!,
-                        calcValues: <String, num>{
-                          "Total": switch (
-                              item.transactionableType?.trim().toLowerCase()) {
-                            "due payment" ||
-                            "due collect" =>
-                              item.transactionable?.amount ?? 0,
-                            _ => 0,
-                          },
-                          "Paid": item.transactionable?.paidAmount ?? 0,
-                          "Due": item.transactionable?.payableDueAmount ?? 0,
-                        },
-                        calcValuesStyle: <String, TextStyle?>{
-                          "Due":
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    color: Colors.red,
-                                    fontWeight: FontWeight.w500,
-                                  )
-                        },
-                      );
+                      final _showItem = switch (
+                          item.transactionableType?.trim().toLowerCase()) {
+                        "paid sale" || "paid purchase" => false,
+                        _ => true,
+                      };
+
+                      return !_showItem
+                          ? SizedBox.shrink()
+                          : TransactionOverviewCard(
+                              // customerName: _partyName ?? 'N/A',
+                              showMultiStatus: true,
+                              multiStatus: [
+                                item.transactionableType!,
+                                !_hasDue ? "Paid" : "Due",
+                                if (_hasReturn)
+                                  item.transactionable!.returnStatus!
+                                      .displayTag!,
+                              ],
+                              status: <String, Color>{
+                                item.transactionableType!: switch (
+                                    item.transactionableType) {
+                                  "Sale" ||
+                                  "Due Collect" ||
+                                  "Installment" =>
+                                    AcnooAppColors.k09,
+                                  "Due Payment" ||
+                                  "Purchase" =>
+                                    AcnooAppColors.k05,
+                                  _ => Colors.transparent,
+                                },
+                                "Paid": AcnooAppColors.k09,
+                                "Due": AcnooAppColors.k05,
+                                "Return": AcnooAppColors.k07,
+                              },
+                              invoiceNumber: (item.transactionable?.prefix !=
+                                          null &&
+                                      item.transactionable?.invoice != null)
+                                  ? "${item.transactionable?.prefix}${item.transactionable?.invoice}"
+                                  : 'N/A',
+                              invoiceDate: item.transactionableDate!,
+                              calcValues: <String, num>{
+                                "Total": switch (item.transactionableType
+                                    ?.trim()
+                                    .toLowerCase()) {
+                                  // For Sale & Purchase
+                                  "sale" ||
+                                  "purchase" =>
+                                    item.transactionable?.grandTotal ?? 0,
+
+                                  // For Due Collect/Payment
+                                  "due payment" ||
+                                  "due collect" =>
+                                    item.transactionable?.dueAmount ?? 0,
+                                  _ => 0,
+                                },
+                                "Paid": switch (item.transactionableType
+                                    ?.trim()
+                                    .toLowerCase()) {
+                                  // For Sale & Purchase
+                                  "sale" ||
+                                  "purchase" =>
+                                    item.transactionable?.paidAmount ?? 0,
+
+                                  // For Due Collect/Payment
+                                  "due payment" ||
+                                  "due collect" =>
+                                    item.transactionable?.amount ?? 0,
+                                  _ => 0,
+                                },
+                                "Due": switch (item.transactionableType
+                                    ?.trim()
+                                    .toLowerCase()) {
+                                  // For Sale & Purchase
+                                  "sale" ||
+                                  "purchase" =>
+                                    item.transactionable?.dueAmount ?? 0,
+
+                                  // For Due Collect/Payment
+                                  "due payment" ||
+                                  "due collect" =>
+                                    item.transactionable?.remainingDueAmount ??
+                                        0,
+                                  _ => 0,
+                                },
+                              },
+                              calcValuesStyle: <String, TextStyle?>{
+                                "Due": Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.w500,
+                                    )
+                              },
+                            );
                     },
                   ),
                 ),
