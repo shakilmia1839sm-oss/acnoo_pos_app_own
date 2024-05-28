@@ -10,6 +10,8 @@ import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
 import '../../../app/data/business/sales/sale_loss_profit_model.dart' as slpm;
 import '../../../app/data/business/due_list/due_list_model.dart' as dlm;
+import '../../app/data/business/due_list/due_collection_list_model.dart'
+    as dclm;
 
 import '../../app/data/business/parties/party_ledger_list_model.dart' as pllm;
 import '../../app/data/business/income_expense/expense_list_model.dart' as elrm;
@@ -1311,10 +1313,9 @@ class AcnooExcelReportGenerator {
   }
   //------------------------Due List Report------------------------//
 
-  /*
   //------------------------Due Collection Report------------------------//
   static FutureOr<String?> generateDueCollectionReport(
-    List<pllm.Datum> ledgerList, {
+    List<dclm.TransactionInvoice> collectionList, {
     String? fromDate,
     String? toDate,
   }) async {
@@ -1327,40 +1328,35 @@ class AcnooExcelReportGenerator {
       CellIndex.indexByString("A1"),
       CellIndex.indexByString("G6"),
       customValue: TextCellValue(
-        '${_userInfo?.business?.name ?? "N/A"}\nLedger Report',
+        '${_userInfo?.business?.name ?? "N/A"}\nDue Collection Report\nDuration: ${fromDate ?? ''} to ${toDate ?? ''}',
       ),
     );
 
     // Inserting Table Header Row
     final _headerRow = [
       "S.L",
+      "Date",
+      "Invoice",
       "Party Name",
-      "Phone Number",
-      "Party Type",
-      "Total Amount",
+      "Total",
       "Paid",
       "Due",
     ].map((columnName) => TextCellValue(columnName)).toList();
     _sheet1.insertRowIterables(_headerRow, 7);
 
     // Sale List
-    ledgerList.asMap().entries.forEach((party) {
-      final _partyType = switch (party.value.partyType) {
-        "1" => "Supplier",
-        "2" => "Dealer",
-        "3" => "Retailer",
-        "4" => "Wholesaler",
-        _ => "Retailer",
-      };
+    collectionList.asMap().entries.forEach((collection) {
+      // final _partyType = switch (collection.value.party.) {
+      //   "1" => "Supplier",
+      //   "2" => "Dealer",
+      //   "3" => "Retailer",
+      //   "4" => "Wholesaler",
+      //   _ => "Retailer",
+      // };
 
       final _cells = <CellValue>[
-        IntCellValue(party.key + 1),
-        TextCellValue(party.value.name ?? 'N/A'),
-        TextCellValue(party.value.phone ?? 'N/A'),
-        TextCellValue(_partyType),
-        DoubleCellValue((party.value.partyTotalTransaction ?? 0).toDouble()),
-        DoubleCellValue((party.value.partyTotalPaid ?? 0).toDouble()),
-        DoubleCellValue((party.value.partyTotalDue ?? 0).toDouble()),
+        IntCellValue(collection.key + 1),
+        // DateTimeCellValue.fromDateTime(collection.value.)
       ];
       _sheet1.appendRow(_cells);
     });
@@ -1480,7 +1476,6 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
   }
   //------------------------Due Collection Report------------------------//
-  */
 
   //------------------------Expense Report------------------------//
   static FutureOr<String?> generateExpenseReport(

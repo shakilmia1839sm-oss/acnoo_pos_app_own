@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/due_list/due_collection_list_model.dart'
     as dclm;
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -77,6 +78,26 @@ class DueCollectionReportController extends GetxController {
       loadingWidget: const AcnooLoadingWidget(),
     );
     return _path;
+  }
+
+  Future<void> getDueCollectionReportExcel() async {
+    // final _data = await Get.showOverlay(
+    //   asyncFunction: () async =>
+    //       await AcnooExcelReportGenerator.generateDueCollectionReport(
+    //     duePartyList,
+    //     fromDate: fromDate,
+    //     toDate: toDate,
+    //   ),
+    //   loadingWidget: const AcnooLoadingWidget(),
+    // );
+
+    // if (_data == null) {
+    //   return showScaffoldToast(
+    //     context: Get.context!,
+    //     message: "Unable to generate report! please try again.",
+    //   );
+    // }
+    // await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
   }
 
   @override
