@@ -685,150 +685,7 @@ FutureOr<String?> generateLedgerReportPdf({
   return data.path;
 }
 
-num totalDebit = 0;
-num totalCredit = 0;
-num totalBalance = 0;
-void __resetValues() {
-  totalDebit = 0;
-  totalCredit = 0;
-  totalBalance = 0;
-}
-
 FutureOr<String?> generateLedgerDetailsPdf({
-  required pldm.Data ledgerDetails,
-  String? fromDate,
-  String? toDate,
-}) async {
-  final pw.Document doc = pw.Document();
-  final userInfo = UserInfoRepoSingleton.instance.userInfo;
-
-  final _party = ledgerDetails.party;
-
-  final _isDue = _party?.balanceInfo?.openingBalanceType == "Due";
-  num _openingBalance =
-      num.tryParse(_party?.balanceInfo?.openingBalance ?? '0') ?? 0;
-
-  final _pageFormat = PdfPageFormat.a4.landscape;
-
-  // LedgerSumValues.reset();
-  final pw.MultiPage _page = pw.MultiPage(
-    pageTheme: await _pageTheme(_pageFormat),
-    header: (context) => pw.LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints!.biggest;
-
-        return pw.Align(
-          child: pw.Padding(
-            padding: pw.EdgeInsets.only(bottom: 16.pdfWidth(_size)),
-            child: pw.Column(
-              mainAxisSize: pw.MainAxisSize.min,
-              children: [
-                pw.Text(
-                  userInfo?.business?.name ?? 'N/A',
-                  style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 16.pdfWidth(_size),
-                        fontWeight: pw.FontWeight.bold,
-                        color: PdfColors.blueGrey900,
-                      ),
-                ),
-                pw.SizedBox(height: 6.pdfHeight(_size)),
-                pw.Text(
-                  'Party Ledger',
-                  style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 16.pdfWidth(_size),
-                        fontWeight: pw.FontWeight.bold,
-                        color: PdfColors.blueGrey900,
-                      ),
-                ),
-                pw.SizedBox(height: 4.pdfHeight(_size)),
-                pw.Text(
-                  ledgerDetails.party?.name ?? 'N/A',
-                  style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 14.pdfWidth(_size),
-                        fontWeight: pw.FontWeight.bold,
-                        color: PdfColors.blueGrey900,
-                      ),
-                ),
-                pw.SizedBox(height: 4.pdfHeight(_size)),
-                if (fromDate != null && toDate != null)
-                  pw.Text(
-                    "$fromDate To $toDate",
-                    style: pw.Theme.of(context).paragraphStyle.copyWith(
-                          color: PdfColors.grey600,
-                          fontSize: 10.pdfWidth(_size),
-                        ),
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
-    ),
-    build: (context) {
-      return [
-        __PartyLedgerDetailsTable(
-          transactions: (ledgerDetails.pagination?.transactions ?? []),
-          openingBalanceInfo: [
-            // Date
-            ledgerDetails.party?.createdAt == null
-                ? "N/A"
-                : DateFormat("dd/MM/yyyy")
-                    .format(ledgerDetails.party!.createdAt!),
-
-            // // Type
-            // "",
-
-            // Transaction Mode
-            "Opening Balance",
-
-            // A/C Name
-            "",
-
-            // Narration
-            "",
-
-            // Chq No.
-            "",
-
-            // // Received By
-            // "N/A",
-
-            // Invoice No
-            "",
-
-            // Debit
-            (_isDue ? _openingBalance.addCommaSeparator : "0"),
-
-            // Credit
-            (!_isDue ? _openingBalance.addCommaSeparator : "0"),
-
-            // Balance
-            "${(_isDue ? _openingBalance : _openingBalance * (-1)).addCommaSeparator}",
-          ],
-        ),
-        __PartyLedgerDetailsSum(
-          totalDebit: totalDebit,
-          totalCredit: totalCredit,
-          closingBalance: totalBalance,
-        ),
-      ];
-    },
-    footer: (context) => __ReportFooter(),
-  );
-
-  doc.addPage(_page);
-  // final String dir = (await getApplicationDocumentsDirectory()).path;
-  final _dir = (await getDownloadDirectory())?.path;
-  if (_dir == null) return null;
-  final String path =
-      '$_dir/${(ledgerDetails.party?.name) ?? ''} Ledger Details.pdf';
-  final File file = File(path);
-  var pdf = await doc.save();
-  var data = await file.writeAsBytes(pdf);
-  return data.path;
-}
-
-FutureOr<String?> generateLedgerDetailsPdf2({
   required pldm.Data ledgerDetails,
   String? fromDate,
   String? toDate,
@@ -898,6 +755,22 @@ FutureOr<String?> generateLedgerDetailsPdf2({
     return;
   }
 
+  void _addOpeningBalance() {
+    num _debitBalance = _isDue ? _openingBalance : 0;
+    num _creditBalance = _isDue ? 0 : _openingBalance;
+
+    transactionDates.add(_party?.createdAt);
+    transactionModes.add('Opening Balance');
+    accountNumbers.add(null);
+    narrations.add(null);
+    checkNumbers.add(null);
+    vouchers.add(null);
+    _credits.add(_creditBalance);
+    _debits.add(_debitBalance);
+    _currentDue.add(_isDue ? _debitBalance : _creditBalance * (-1));
+  }
+
+  _addOpeningBalance();
   ledgerDetails.pagination?.transactions?.forEach((transaction) {
     final _transactionMode = switch (transaction.transactionableType) {
       'Sale' || 'Purchase' => 'Credit ${transaction.transactionableType}',
@@ -905,14 +778,19 @@ FutureOr<String?> generateLedgerDetailsPdf2({
       _ =>
         'Received By ${_getPaymentBy(transaction.transactionable?.paymentTypeId)}'
     };
+    final _invoice = transaction.transactionable?.invoice != null &&
+            transaction.transactionable?.prefix != null
+        ? "${transaction.transactionable?.prefix}${transaction.transactionable?.invoice}"
+        : "N/A";
 
-    _checkDebitCredit(transaction: transaction);
     transactionDates.add(transaction.transactionableDate);
     transactionModes.add(_transactionMode);
     accountNumbers.add(transaction.transactionable?.transactionid);
-    // narrations.add(value)
+    narrations.add(transaction.transactionable?.note);
+    checkNumbers.add(transaction.transactionable?.paymentAccountCard);
+    vouchers.add(_invoice);
+    _checkDebitCredit(transaction: transaction);
   });
-
   //----------------------------Ledger Calculation Part----------------------------//
 
   final pw.MultiPage _page = pw.MultiPage(
@@ -935,20 +813,11 @@ FutureOr<String?> generateLedgerDetailsPdf2({
                         color: PdfColors.blueGrey900,
                       ),
                 ),
-                pw.SizedBox(height: 6.pdfHeight(_size)),
+                pw.SizedBox(height: 2.pdfHeight(_size)),
                 pw.Text(
                   'Party Ledger',
                   style: pw.Theme.of(context).header3.copyWith(
                         fontSize: 16.pdfWidth(_size),
-                        fontWeight: pw.FontWeight.bold,
-                        color: PdfColors.blueGrey900,
-                      ),
-                ),
-                pw.SizedBox(height: 4.pdfHeight(_size)),
-                pw.Text(
-                  ledgerDetails.party?.name ?? 'N/A',
-                  style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 14.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
                         color: PdfColors.blueGrey900,
                       ),
@@ -962,32 +831,72 @@ FutureOr<String?> generateLedgerDetailsPdf2({
                           fontSize: 10.pdfWidth(_size),
                         ),
                   ),
+
+                // Account Name
+                pw.Row(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    pw.Flexible(
+                      child: pw.Text(
+                        'Account Name :  ',
+                        style: pw.Theme.of(context).header3.copyWith(
+                              fontSize: 12.5.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.blueGrey900,
+                            ),
+                      ),
+                    ),
+                    pw.Expanded(
+                      child: pw.Column(
+                        mainAxisSize: pw.MainAxisSize.min,
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          // Customer Name
+                          pw.Text(
+                            _party?.name ?? 'N/A',
+                            style: pw.Theme.of(context).header3.copyWith(
+                                  fontSize: 13.pdfWidth(_size),
+                                  fontWeight: pw.FontWeight.bold,
+                                  color: PdfColors.blueGrey900,
+                                ),
+                          ),
+
+                          pw.Text(
+                            "${_party?.address ?? 'N/A'}\n${_party?.phone ?? 'N/A'}",
+                            style: pw.Theme.of(context).header3.copyWith(
+                                  fontSize: 12.pdfWidth(_size),
+                                  color: PdfColors.blueGrey900,
+                                ),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                )
               ],
             ),
           ),
         );
       },
     ),
-    build: (context) {
-      return [
-        __PartyLedgerDetailsTable2(
-          transactionDates: transactionDates,
-          transactionModes: transactionModes,
-          accountNumbers: accountNumbers,
-          narrations: narrations,
-          checkNumbers: checkNumbers,
-          vouchers: vouchers,
-          debits: _debits,
-          credits: _credits,
-          dueBalances: _currentDue,
-        ),
-        __PartyLedgerDetailsSum(
-          totalDebit: totalDebit,
-          totalCredit: totalCredit,
-          closingBalance: totalBalance,
-        ),
-      ];
-    },
+    build: (context) => [
+      __PartyLedgerDetailsTable(
+        transactionDates: transactionDates,
+        transactionModes: transactionModes,
+        accountNumbers: accountNumbers,
+        narrations: narrations,
+        checkNumbers: checkNumbers,
+        vouchers: vouchers,
+        debits: _debits,
+        credits: _credits,
+        dueBalances: _currentDue,
+      ),
+      __PartyLedgerDetailsSum(
+        totalDebit: _debits.fold<num>(0, (p, eV) => p + eV),
+        totalCredit: _credits.fold<num>(0, (p, eV) => p + eV),
+        closingBalance: _currentDue.last,
+      ),
+    ],
     footer: (context) => __ReportFooter(),
   );
 
@@ -4553,308 +4462,6 @@ class __LedgerListReportItems extends pw.StatelessWidget {
 
 class __PartyLedgerDetailsTable extends pw.StatelessWidget {
   __PartyLedgerDetailsTable({
-    required this.transactions,
-    this.openingBalanceInfo,
-    // required this.lastCalculation,
-  });
-  final List<pldm.Transaction> transactions;
-  final List<String>? openingBalanceInfo;
-  // final void Function(num totalDebit, num totalCredit, num totalBalance)
-  //     lastCalculation;
-
-  List<num> _debits = [];
-  List<num> _credits = [];
-  List<num> _currentDue = [];
-
-  void _addOpeningBalance() {
-    num _debitBalance =
-        num.tryParse(openingBalanceInfo?[6].removeComma ?? '0') ?? 0;
-    num _creditBalance =
-        num.tryParse(openingBalanceInfo?[7].removeComma ?? '0') ?? 0;
-
-    final _isDue = _creditBalance <= 0;
-
-    _credits.add(_creditBalance);
-    _debits.add(_debitBalance);
-    _currentDue.add(_isDue ? _debitBalance : _creditBalance * (-1));
-  }
-
-  @override
-  pw.Widget build(pw.Context context) {
-    return pw.LayoutBuilder(
-      builder: (context, constraints) {
-        _addOpeningBalance();
-        final _size = constraints!.biggest;
-
-        final _columnWidths = {
-          0: pw.FixedColumnWidth(_size.x * 0.090),
-          1: pw.FixedColumnWidth(_size.x * 0.135),
-          2: pw.FlexColumnWidth(),
-          3: pw.FlexColumnWidth(),
-          4: pw.FlexColumnWidth(),
-          5: pw.FixedColumnWidth(_size.x * 0.105),
-          6: pw.FixedColumnWidth(_size.x * 0.110),
-          7: pw.FixedColumnWidth(_size.x * 0.110),
-          8: pw.FixedColumnWidth(_size.x * 0.115),
-        };
-
-        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
-              fontSize: 10.pdfWidth(_size),
-            );
-
-        return pw.Table(
-          border: pw.TableBorder.all(color: PdfColor.fromHex('DEDEDE')),
-          columnWidths: _columnWidths,
-          defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
-          children: <pw.TableRow>[
-            // Header Row
-            pw.TableRow(
-              children: [
-                "Date",
-                // "Type",
-                "Transaction Mode",
-                "A/C Name",
-                "Narration",
-                "Chq No.",
-                // "Received By",
-                "Voucher",
-                "Debit",
-                "Credit",
-                "Balance",
-              ]
-                  .asMap()
-                  .entries
-                  .map(
-                    (header) => pw.Padding(
-                      padding: pw.EdgeInsets.symmetric(
-                        horizontal: 6.pdfWidth(_size),
-                        vertical: 4.pdfHeight(_size),
-                      ),
-                      child: pw.Text(
-                        header.value,
-                        textAlign: switch (header.key) {
-                          1 => pw.TextAlign.left,
-                          _ => pw.TextAlign.center,
-                        },
-                        style: pw.Theme.of(context).paragraphStyle.copyWith(
-                              fontSize: 10.pdfWidth(_size),
-                              fontWeight: pw.FontWeight.bold,
-                              color: PdfColors.black,
-                            ),
-                      ),
-                    ),
-                  )
-                  .toList(),
-            ),
-
-            // Opening Balance Header
-            if (openingBalanceInfo != null)
-              pw.TableRow(
-                children: openingBalanceInfo!
-                    .asMap()
-                    .entries
-                    .map(
-                      (cell) => pw.Padding(
-                        padding: pw.EdgeInsets.symmetric(
-                          horizontal: 6.pdfWidth(_size),
-                          vertical: 4.pdfHeight(_size),
-                        ),
-                        child: pw.Text(
-                          "${cell.key > 5 ? AcnooUtils.businessCurrency : ''}${cell.value}",
-                          textAlign: switch (cell.key) {
-                            0 || 1 => pw.TextAlign.left,
-                            _ => pw.TextAlign.center,
-                          },
-                          style: _cellStyle,
-                        ),
-                      ),
-                    )
-                    .toList(),
-              ),
-
-            // Other Transaction
-            if (transactions.isNotEmpty)
-              ...transactions.asMap().entries.map(
-                (transaction) {
-                  _checkDebitCredit(transaction: transaction.value);
-                  final _date = transaction.value.transactionableDate == null
-                      ? "N/A"
-                      : DateFormat('dd/MM/yyyy')
-                          .format(transaction.value.transactionableDate!);
-
-                  final _invoice = transaction.value.transactionable?.invoice !=
-                              null &&
-                          transaction.value.transactionable?.prefix != null
-                      ? "${transaction.value.transactionable?.prefix}${transaction.value.transactionable?.invoice}"
-                      : "N/A";
-
-                  return pw.TableRow(
-                    children: [
-                      // Transaction Date
-                      pw.Text(
-                        _date,
-                        textAlign: pw.TextAlign.left,
-                        style: _cellStyle,
-                      ),
-
-                      // // Transaction Type
-                      // pw.Text(
-                      //   transaction.value.transactionableType ?? 'N/A',
-                      //   textAlign: pw.TextAlign.center,
-                      //   style: _cellStyle,
-                      // ),
-
-                      // Transaction Mode
-                      pw.Text(
-                        switch (transaction.value.transactionableType) {
-                          'Sale' ||
-                          'Purchase' =>
-                            'Credit ${transaction.value.transactionableType}',
-                          null => 'N/A',
-                          _ =>
-                            'Received By ${_getPaymentBy(transaction.value.transactionable?.paymentTypeId)}'
-                        },
-                        textAlign: pw.TextAlign.left,
-                        style: _cellStyle,
-                      ),
-
-                      // A/C Name
-                      pw.Text(
-                        transaction.value.transactionable?.transactionid ?? '',
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-
-                      // Narration
-                      pw.Text(
-                        transaction.value.transactionable?.note ?? '',
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-
-                      // Chq No.
-                      pw.Text(
-                        transaction.value.transactionable?.paymentAccountCard ??
-                            '',
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-
-                      // // Received By
-                      // pw.Text(
-                      //   transaction.value.transactionable?.user?.name ?? '',
-                      //   textAlign: pw.TextAlign.center,
-                      //   style: _cellStyle,
-                      // ),
-
-                      // Invoice No.
-                      pw.Text(
-                        _invoice,
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-
-                      // Debit
-                      // TODO: Fix Debit Credit Calculation
-                      pw.Text(
-                        "${AcnooUtils.businessCurrency}${_debits[transaction.key + 1].addCommaSeparator}",
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle.copyWith(
-                            // fontWeight: pw.FontWeight.bold,
-                            ),
-                      ),
-
-                      // Credit
-                      pw.Text(
-                        "${AcnooUtils.businessCurrency}${_credits[transaction.key + 1].addCommaSeparator}",
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle.copyWith(
-                            // fontWeight: pw.FontWeight.bold,
-                            ),
-                      ),
-
-                      // Balance
-                      pw.Text(
-                        "${AcnooUtils.businessCurrency}${_currentDue[transaction.key + 1].addCommaSeparator}",
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle.copyWith(
-                            // fontWeight: pw.FontWeight.bold,
-                            ),
-                      ),
-                    ]
-                        .map(
-                          (cell) => pw.Padding(
-                              padding: pw.EdgeInsets.symmetric(
-                                  horizontal: 6.pdfWidth(_size),
-                                  vertical: 4.pdfHeight(_size)),
-                              child: cell),
-                        )
-                        .toList(),
-                  );
-                },
-              ),
-          ],
-        );
-      },
-    );
-  }
-
-  String _getPaymentBy(int? id) {
-    return switch (id) {
-      1 => "Cash",
-      2 => "Bank",
-      3 => "Cheque",
-      4 => "Mobile Banking",
-      5 => "Loan",
-      6 => "Due",
-      7 => "Wallet",
-      _ => "N/A",
-    };
-  }
-
-  void _checkDebitCredit({required pldm.Transaction transaction}) {
-    final _transactionType =
-        transaction.transactionableType?.trim().toLowerCase();
-    if (_transactionType == 'sale') {
-      final _debit = (transaction.transactionable?.grandTotal ?? 0);
-      final _credit = 0;
-      final _balance = _currentDue.last + _debit;
-      _debits.add(_debit);
-      _credits.add(_credit);
-      _currentDue.add(_balance);
-
-      _setValues();
-      return;
-    } else if (switch (_transactionType) {
-      'paid sale' || 'due collect' => true,
-      _ => false,
-    }) {
-      final _debit = 0;
-      final _credit = transaction.transactionable?.amount ?? 0;
-      final _balance = _currentDue.last - _credit;
-
-      _debits.add(_debit);
-      _credits.add(_credit);
-      _currentDue.add(_balance);
-      _setValues();
-      return;
-    }
-    _debits.add(0);
-    _credits.add(0);
-    _currentDue.add(0);
-    return;
-  }
-
-  void _setValues() {
-    __resetValues();
-    totalDebit = _debits.fold<num>(0, (p, eV) => p + (eV));
-    totalCredit = _credits.fold<num>(0, (p, eV) => p + (eV));
-    totalBalance = _currentDue.last;
-  }
-}
-
-class __PartyLedgerDetailsTable2 extends pw.StatelessWidget {
-  __PartyLedgerDetailsTable2({
     required this.transactionDates,
     required this.transactionModes,
     required this.accountNumbers,
@@ -5125,10 +4732,11 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
                   .asMap()
                   .entries
                   .map((cell) => pw.Container(
+                        constraints: pw.BoxConstraints(minHeight: 33),
                         width: [
-                          _size.x - ((_size.x * 0.115) * 3),
-                          _size.x * 0.115,
-                          _size.x * 0.115,
+                          _size.x - ((_size.x * 0.110) * 2 + (_size.x * 0.115)),
+                          _size.x * 0.110,
+                          _size.x * 0.110,
                           _size.x * 0.115,
                         ][cell.key],
                         padding: pw.EdgeInsets.symmetric(
