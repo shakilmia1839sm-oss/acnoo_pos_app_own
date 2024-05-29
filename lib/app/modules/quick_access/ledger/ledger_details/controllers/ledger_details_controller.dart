@@ -80,7 +80,7 @@ class LedgerDetailsController extends GetxController {
         );
         if (_data == null || _data.data == null) return null;
 
-        return await generateLedgerDetailsPdf2(
+        return await generateLedgerDetailsPdf(
           ledgerDetails: _data.data!,
           fromDate: fromDate,
           toDate: toDate,

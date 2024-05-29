@@ -63,6 +63,7 @@ class Party {
   String? name;
   String? phone;
   String? email;
+  String? address;
   num? balance;
   BalanceInfo? balanceInfo;
   DateTime? createdAt;
@@ -72,6 +73,7 @@ class Party {
     this.name,
     this.phone,
     this.email,
+    this.address,
     this.balance,
     this.balanceInfo,
     this.createdAt,
@@ -82,6 +84,7 @@ class Party {
         name: json["name"],
         phone: json["phone"],
         email: json["email"],
+        address: json["address"],
         balance: json["balance"],
         balanceInfo: json["balance_info"] == null
             ? null
@@ -96,6 +99,7 @@ class Party {
         "name": name,
         "phone": phone,
         "email": email,
+        "address": address,
         "balance": balance,
         "balance_info": balanceInfo?.toJson(),
         "created_at": createdAt?.toIso8601String(),
