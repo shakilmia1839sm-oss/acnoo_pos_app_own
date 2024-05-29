@@ -685,6 +685,15 @@ FutureOr<String?> generateLedgerReportPdf({
   return data.path;
 }
 
+num totalDebit = 0;
+num totalCredit = 0;
+num totalBalance = 0;
+void __resetValues() {
+  totalDebit = 0;
+  totalCredit = 0;
+  totalBalance = 0;
+}
+
 FutureOr<String?> generateLedgerDetailsPdf({
   required pldm.Data ledgerDetails,
   String? fromDate,
@@ -701,11 +710,9 @@ FutureOr<String?> generateLedgerDetailsPdf({
 
   final _pageFormat = PdfPageFormat.a4.landscape;
 
+  // LedgerSumValues.reset();
   final pw.MultiPage _page = pw.MultiPage(
-    pageTheme: await _pageTheme(
-      _pageFormat,
-      // orientation: pw.PageOrientation.landscape,
-    ),
+    pageTheme: await _pageTheme(_pageFormat),
     header: (context) => pw.LayoutBuilder(
       builder: (context, constraints) {
         final _size = constraints!.biggest;
@@ -757,51 +764,55 @@ FutureOr<String?> generateLedgerDetailsPdf({
         );
       },
     ),
-    build: (context) => <pw.Widget>[
-      __PartyLedgerDetailsTable(
-        transactions: (ledgerDetails.pagination?.transactions ?? []),
-        openingBalanceInfo: [
-          // Date
-          ledgerDetails.party?.createdAt == null
-              ? "N/A"
-              : DateFormat("dd/MM/yyyy")
-                  .format(ledgerDetails.party!.createdAt!),
+    build: (context) {
+      return [
+        __PartyLedgerDetailsTable(
+          transactions: (ledgerDetails.pagination?.transactions ?? []),
+          openingBalanceInfo: [
+            // Date
+            ledgerDetails.party?.createdAt == null
+                ? "N/A"
+                : DateFormat("dd/MM/yyyy")
+                    .format(ledgerDetails.party!.createdAt!),
 
-          // Type
-          "",
+            // // Type
+            // "",
 
-          // Transaction Mode
-          "Opening Balance",
+            // Transaction Mode
+            "Opening Balance",
 
-          // A/C Name
-          "",
+            // A/C Name
+            "",
 
-          // Narration
-          "",
+            // Narration
+            "",
 
-          // Chq No.
-          "",
+            // Chq No.
+            "",
 
-          // Received By
-          "N/A",
+            // // Received By
+            // "N/A",
 
-          // Invoice No
-          "",
+            // Invoice No
+            "",
 
-          // Debit
-          "${AcnooUtils.businessCurrency}" +
-              (_isDue ? _openingBalance.addCommaSeparator : "0"),
+            // Debit
+            (_isDue ? _openingBalance.addCommaSeparator : "0"),
 
-          // Credit
-          "${AcnooUtils.businessCurrency}" +
-              (!_isDue ? _openingBalance.addCommaSeparator : "0"),
+            // Credit
+            (!_isDue ? _openingBalance.addCommaSeparator : "0"),
 
-          // Balance
-          "${AcnooUtils.businessCurrency}${(_isDue ? _openingBalance : 0).addCommaSeparator}"
-        ],
-      ),
-      __PartyLedgerDetailsSum(),
-    ],
+            // Balance
+            "${(_isDue ? _openingBalance : _openingBalance * (-1)).addCommaSeparator}",
+          ],
+        ),
+        __PartyLedgerDetailsSum(
+          totalDebit: totalDebit,
+          totalCredit: totalCredit,
+          closingBalance: totalBalance,
+        ),
+      ];
+    },
     footer: (context) => __ReportFooter(),
   );
 
@@ -4369,23 +4380,28 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
   __PartyLedgerDetailsTable({
     required this.transactions,
     this.openingBalanceInfo,
+    // required this.lastCalculation,
   });
   final List<pldm.Transaction> transactions;
-  List<String>? openingBalanceInfo;
+  final List<String>? openingBalanceInfo;
+  // final void Function(num totalDebit, num totalCredit, num totalBalance)
+  //     lastCalculation;
 
   List<num> _debits = [];
   List<num> _credits = [];
   List<num> _currentDue = [];
 
   void _addOpeningBalance() {
-    num _debitBalance = num.tryParse(openingBalanceInfo![9]) ?? 0;
-    num _creditBalance = num.tryParse(openingBalanceInfo![9]) ?? 0;
+    num _debitBalance =
+        num.tryParse(openingBalanceInfo?[6].removeComma ?? '0') ?? 0;
+    num _creditBalance =
+        num.tryParse(openingBalanceInfo?[7].removeComma ?? '0') ?? 0;
 
     final _isDue = _creditBalance <= 0;
 
     _credits.add(_creditBalance);
     _debits.add(_debitBalance);
-    _currentDue.add(_isDue ? _debitBalance : 0);
+    _currentDue.add(_isDue ? _debitBalance : _creditBalance * (-1));
   }
 
   @override
@@ -4396,17 +4412,15 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
         final _size = constraints!.biggest;
 
         final _columnWidths = {
-          0: pw.FlexColumnWidth(),
-          1: pw.FlexColumnWidth(),
+          0: pw.FixedColumnWidth(_size.x * 0.090),
+          1: pw.FixedColumnWidth(_size.x * 0.135),
           2: pw.FlexColumnWidth(),
           3: pw.FlexColumnWidth(),
           4: pw.FlexColumnWidth(),
-          5: pw.FlexColumnWidth(),
-          6: pw.FlexColumnWidth(),
-          7: pw.FixedColumnWidth(_size.x * 0.105),
+          5: pw.FixedColumnWidth(_size.x * 0.105),
+          6: pw.FixedColumnWidth(_size.x * 0.110),
+          7: pw.FixedColumnWidth(_size.x * 0.110),
           8: pw.FixedColumnWidth(_size.x * 0.115),
-          9: pw.FixedColumnWidth(_size.x * 0.115),
-          10: pw.FixedColumnWidth(_size.x * 0.115),
         };
 
         final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
@@ -4422,13 +4436,13 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
             pw.TableRow(
               children: [
                 "Date",
-                "Type",
+                // "Type",
                 "Transaction Mode",
                 "A/C Name",
                 "Narration",
                 "Chq No.",
-                "Received By",
-                "Invoice No.",
+                // "Received By",
+                "Voucher",
                 "Debit",
                 "Credit",
                 "Balance",
@@ -4443,7 +4457,10 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                       ),
                       child: pw.Text(
                         header.value,
-                        textAlign: pw.TextAlign.center,
+                        textAlign: switch (header.key) {
+                          1 => pw.TextAlign.left,
+                          _ => pw.TextAlign.center,
+                        },
                         style: pw.Theme.of(context).paragraphStyle.copyWith(
                               fontSize: 10.pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
@@ -4462,11 +4479,18 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                     .asMap()
                     .entries
                     .map(
-                      (cell) => pw.Text(
-                        cell.value,
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle.copyWith(
-                          fontWeight: cell.key > 7 ? pw.FontWeight.bold : null,
+                      (cell) => pw.Padding(
+                        padding: pw.EdgeInsets.symmetric(
+                          horizontal: 6.pdfWidth(_size),
+                          vertical: 4.pdfHeight(_size),
+                        ),
+                        child: pw.Text(
+                          "${cell.key > 5 ? AcnooUtils.businessCurrency : ''}${cell.value}",
+                          textAlign: switch (cell.key) {
+                            0 || 1 => pw.TextAlign.left,
+                            _ => pw.TextAlign.center,
+                          },
+                          style: _cellStyle,
                         ),
                       ),
                     )
@@ -4494,31 +4518,28 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                       // Transaction Date
                       pw.Text(
                         _date,
-                        textAlign: pw.TextAlign.center,
+                        textAlign: pw.TextAlign.left,
                         style: _cellStyle,
                       ),
 
-                      // Transaction Type
-                      pw.Text(
-                        transaction.value.transactionableType ?? 'N/A',
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
+                      // // Transaction Type
+                      // pw.Text(
+                      //   transaction.value.transactionableType ?? 'N/A',
+                      //   textAlign: pw.TextAlign.center,
+                      //   style: _cellStyle,
+                      // ),
 
                       // Transaction Mode
                       pw.Text(
-                        switch (
-                            transaction.value.transactionable?.paymentTypeId) {
-                          1 => "Cash",
-                          2 => "Bank",
-                          3 => "Cheque",
-                          4 => "Mobile Banking",
-                          5 => "Loan",
-                          6 => "Due",
-                          7 => "Wallet",
-                          _ => "N/A",
+                        switch (transaction.value.transactionableType) {
+                          'Sale' ||
+                          'Purchase' =>
+                            'Credit ${transaction.value.transactionableType}',
+                          null => 'N/A',
+                          _ =>
+                            'Received By ${_getPaymentBy(transaction.value.transactionable?.paymentTypeId)}'
                         },
-                        textAlign: pw.TextAlign.center,
+                        textAlign: pw.TextAlign.left,
                         style: _cellStyle,
                       ),
 
@@ -4544,12 +4565,12 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                         style: _cellStyle,
                       ),
 
-                      // Received By
-                      pw.Text(
-                        transaction.value.transactionable?.user?.name ?? '',
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
+                      // // Received By
+                      // pw.Text(
+                      //   transaction.value.transactionable?.user?.name ?? '',
+                      //   textAlign: pw.TextAlign.center,
+                      //   style: _cellStyle,
+                      // ),
 
                       // Invoice No.
                       pw.Text(
@@ -4561,39 +4582,38 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                       // Debit
                       // TODO: Fix Debit Credit Calculation
                       pw.Text(
-                        '${_debits[transaction.key + 1]}',
-                        // "${AcnooUtils.businessCurrency}${((transaction.value. transactionable?.amount ?? 0)).addCommaSeparator}",
+                        "${AcnooUtils.businessCurrency}${_debits[transaction.key + 1].addCommaSeparator}",
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle.copyWith(
-                          fontWeight: pw.FontWeight.bold,
-                        ),
+                            // fontWeight: pw.FontWeight.bold,
+                            ),
                       ),
 
                       // Credit
                       pw.Text(
-                        '${_credits[transaction.key + 1]}',
-                        // "${AcnooUtils.businessCurrency}${(/*transaction.value. transactionable?.amount ??*/ 10000000).addCommaSeparator}",
+                        "${AcnooUtils.businessCurrency}${_credits[transaction.key + 1].addCommaSeparator}",
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle.copyWith(
-                          fontWeight: pw.FontWeight.bold,
-                        ),
+                            // fontWeight: pw.FontWeight.bold,
+                            ),
                       ),
 
                       // Balance
                       pw.Text(
-                        "${_currentDue[transaction.key + 1]}",
-                        // "${AcnooUtils.businessCurrency}${(/*transaction.value. transactionable?.amount ??*/ 10000000).addCommaSeparator}",
+                        "${AcnooUtils.businessCurrency}${_currentDue[transaction.key + 1].addCommaSeparator}",
                         textAlign: pw.TextAlign.center,
                         style: _cellStyle.copyWith(
-                          fontWeight: pw.FontWeight.bold,
-                        ),
+                            // fontWeight: pw.FontWeight.bold,
+                            ),
                       ),
                     ]
-                        .map((cell) => pw.Padding(
-                            padding: pw.EdgeInsets.symmetric(
-                                horizontal: 6.pdfWidth(_size),
-                                vertical: 4.pdfHeight(_size)),
-                            child: cell))
+                        .map(
+                          (cell) => pw.Padding(
+                              padding: pw.EdgeInsets.symmetric(
+                                  horizontal: 6.pdfWidth(_size),
+                                  vertical: 4.pdfHeight(_size)),
+                              child: cell),
+                        )
                         .toList(),
                   );
                 },
@@ -4604,77 +4624,69 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
     );
   }
 
+  String _getPaymentBy(int? id) {
+    return switch (id) {
+      1 => "Cash",
+      2 => "Bank",
+      3 => "Cheque",
+      4 => "Mobile Banking",
+      5 => "Loan",
+      6 => "Due",
+      7 => "Wallet",
+      _ => "N/A",
+    };
+  }
+
   void _checkDebitCredit({required pldm.Transaction transaction}) {
     final _transactionType =
         transaction.transactionableType?.trim().toLowerCase();
-
     if (_transactionType == 'sale') {
-      _debits.add(
-          _currentDue.last + (transaction.transactionable?.grandTotal ?? 0));
-      _credits.add(0);
-      _currentDue.add(transaction.transactionable?.grandTotal ?? 0);
+      final _debit = (transaction.transactionable?.grandTotal ?? 0);
+      final _credit = 0;
+      final _balance = _currentDue.last + _debit;
+      _debits.add(_debit);
+      _credits.add(_credit);
+      _currentDue.add(_balance);
 
+      _setValues();
       return;
-    } else if (_transactionType == 'paid sale') {
-      _debits.add(0);
-      _credits.add(transaction.transactionable?.amount ?? 0);
-      _currentDue.add(
-        _currentDue.last - (transaction.transactionable?.amount ?? 0),
-      );
+    } else if (switch (_transactionType) {
+      'paid sale' || 'due collect' => true,
+      _ => false,
+    }) {
+      final _debit = 0;
+      final _credit = transaction.transactionable?.amount ?? 0;
+      final _balance = _currentDue.last - _credit;
+
+      _debits.add(_debit);
+      _credits.add(_credit);
+      _currentDue.add(_balance);
+      _setValues();
       return;
-    } else if (_transactionType == 'due collect') {
-      _debits.add(0);
-      _credits.add(transaction.transactionable?.amount ?? 0);
-      _currentDue.add(
-        _currentDue.last - (transaction.transactionable?.amount ?? 0),
-      );
     }
-
     _debits.add(0);
     _credits.add(0);
     _currentDue.add(0);
-
     return;
   }
 
-  num _checkDebit(
-      {required String transactionType,
-      required pldm.Transaction model,
-      required num balance}) {
-    print('Total Sale : ${(model.transactionable?.grandTotal)}');
-    print('Total Due : ${(model.transactionable?.dueAmount)}');
-    if (transactionType.toLowerCase() == 'debit') {
-      if (model.transactionableType?.toLowerCase() == 'sale') {
-        return (model.transactionable?.grandTotal ?? 0);
-      }
-      // else if (model.transactionableType?.toLowerCase() == 'purchase') {
-      //   return (model.transactionable?.grandTotal ?? 0) -
-      //       (model.transactionable?.payableDueAmount ?? 0);
-      // }
-      else if (model.transactionableType?.toLowerCase() == 'due collect') {
-        return 0;
-      } else if (model.transactionableType?.toLowerCase() == 'due payment') {
-        return (model.transactionable?.amount ?? 0);
-      }
-    } else if (transactionType.toLowerCase() == 'credit') {
-      if (model.transactionableType?.toLowerCase() == 'sale') {
-        return (model.transactionable?.grandTotal ?? 0) -
-            (model.transactionable?.dueAmount ?? 0);
-      }
-      //  else if (model.transactionableType?.toLowerCase() == 'purchase') {
-      //   return (model.transactionable?.payableDueAmount ?? 0);
-      // }
-      else if (model.transactionableType?.toLowerCase() == 'due collect') {
-        return (model.transactionable?.amount ?? 0);
-      } else if (model.transactionableType?.toLowerCase() == 'due payment') {
-        return 0;
-      }
-    }
-    return 0;
+  void _setValues() {
+    __resetValues();
+    totalDebit = _debits.fold<num>(0, (p, eV) => p + (eV));
+    totalCredit = _credits.fold<num>(0, (p, eV) => p + (eV));
+    totalBalance = _currentDue.last;
   }
 }
 
 class __PartyLedgerDetailsSum extends pw.StatelessWidget {
+  final num totalDebit;
+  final num totalCredit;
+  final num closingBalance;
+  __PartyLedgerDetailsSum({
+    required this.totalDebit,
+    required this.totalCredit,
+    required this.closingBalance,
+  });
   @override
   pw.Widget build(pw.Context context) {
     return pw.LayoutBuilder(builder: (context, constraints) {
@@ -4699,7 +4711,7 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
 
                 // Total Debit
                 pw.Text(
-                  "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${totalDebit.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: _cellStyle.copyWith(
                     fontWeight: pw.FontWeight.bold,
@@ -4708,7 +4720,7 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
 
                 // Total Credit
                 pw.Text(
-                  "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${totalCredit.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: _cellStyle.copyWith(
                     fontWeight: pw.FontWeight.bold,
@@ -4717,7 +4729,7 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
 
                 // Total Balance
                 pw.Text(
-                  "${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${closingBalance.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: _cellStyle.copyWith(
                     fontWeight: pw.FontWeight.bold,
@@ -4728,14 +4740,15 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
                   .entries
                   .map((cell) => pw.Container(
                         width: [
-                          _size.x * 0.105,
+                          _size.x - ((_size.x * 0.115) * 3),
                           _size.x * 0.115,
                           _size.x * 0.115,
                           _size.x * 0.115,
                         ][cell.key],
                         padding: pw.EdgeInsets.symmetric(
-                            horizontal: 6.pdfWidth(_size),
-                            vertical: 4.pdfHeight(_size)),
+                          horizontal: 6.pdfWidth(_size),
+                          vertical: (5.5).pdfHeight(_size),
+                        ),
                         decoration: pw.BoxDecoration(
                             border: pw.Border.all(
                           color: PdfColor.fromHex('DEDEDE'),
@@ -4749,7 +4762,7 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
           pw.Align(
             alignment: pw.Alignment.centerRight,
             child: pw.Text(
-              "Closing balance                ${AcnooUtils.businessCurrency}${10000000.addCommaSeparator}",
+              "Closing balance                ${AcnooUtils.businessCurrency}${closingBalance.addCommaSeparator}",
               textAlign: pw.TextAlign.end,
               style: _cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
             ),
@@ -4770,13 +4783,15 @@ class __ReportFooter extends pw.StatelessWidget {
         return pw.Row(
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
-            pw.Text(
-              'Development By:acnoo.com',
-              style: pw.Theme.of(context).paragraphStyle.copyWith(
-                    fontSize: 12.pdfWidth(_size),
-                    color: PdfColor.fromHex('716B6B'),
+            context.pagesCount != context.pageNumber
+                ? pw.SizedBox()
+                : pw.Text(
+                    'Development By:acnoo.com',
+                    style: pw.Theme.of(context).paragraphStyle.copyWith(
+                          fontSize: 12.pdfWidth(_size),
+                          color: PdfColor.fromHex('716B6B'),
+                        ),
                   ),
-            ),
             pw.Text(
               'Page-${context.pageNumber}',
               style: pw.Theme.of(context).paragraphStyle.copyWith(
