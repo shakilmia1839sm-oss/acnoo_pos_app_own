@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart' as dio;
 import 'package:electronics_pos/app/data/business/dashboard_overview/income_expense_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/loss_profit_overview_model.dart';
+import 'package:electronics_pos/app/data/business/dashboard_overview/overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_graph_data_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
@@ -71,6 +72,28 @@ class OverviewRepository {
       ItemOverviewModel? _itemOverview;
       if(_response.statusCode == 200){
         _itemOverview = ItemOverviewModel.fromJson(_response.data);
+      }
+      return _itemOverview;
+    } on dio.DioException catch (e) {
+      if (kDebugMode) print(e);
+    }
+    return null;
+  }
+
+  Future<OverviewModel?> getOverview(DateTime from) async {
+    try {
+      String token = await _getJWT();
+      String fromDate = DateFormat("dd/MM/yyyy").format(from);
+      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      dio.Response _response = await _dioClient.get(
+        apiConf.overviewApp + "?from_date=$fromDate&to_date=$toDate",
+        options: dio.Options(
+          headers: _getHeaders(token: token),
+        ),
+      );
+      OverviewModel? _itemOverview;
+      if(_response.statusCode == 200){
+        _itemOverview = OverviewModel.fromJson(_response.data);
       }
       return _itemOverview;
     } on dio.DioException catch (e) {

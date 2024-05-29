@@ -1,5 +1,6 @@
 import 'package:electronics_pos/app/data/business/dashboard_overview/income_expense_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/loss_profit_overview_model.dart';
+import 'package:electronics_pos/app/data/business/dashboard_overview/overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/overview_repo.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
@@ -15,13 +16,14 @@ class DashboardController extends GetxController {
 
   @override
   void onInit() {
-    initOverviewData();
-    saleOverviewData("Daily");
-    purchaseOverviewData("Daily");
-    lossProfitOverviewData("Daily");
-    incomeExpenseOverviewData("Daily");
-    saleGraphData("Weekly");
-    purchaseGraphData("Weekly");
+    // initOverviewData();
+    // saleOverviewData("Daily");
+    // purchaseOverviewData("Daily");
+    // lossProfitOverviewData("Daily");
+    // incomeExpenseOverviewData("Daily");
+    // saleGraphData("Weekly");
+    // purchaseGraphData("Weekly");
+    overviewData(selectedSalesGraphFilter);
     super.onInit();
   }
 
@@ -43,8 +45,10 @@ class DashboardController extends GetxController {
   var selectedSalesFilter = 'Daily';
   var selectedPurchaseFilter = 'Daily';
   var selectedIncomeExpenseFilter = 'Daily';
-  var selectedSalesGraphFilter = 'Weekly';
   var selectedPurchaseGraphFilter = 'Weekly';
+
+  var selectedSalesGraphFilter = 'Monthly';
+  var overviewModel = OverviewModel().obs;
   ItemOverviewModel itemOverviewModel = ItemOverviewModel();
   SalesOverviewModel salesOverviewModel = SalesOverviewModel();
   SalesGraphDataModel salesGraphModel = SalesGraphDataModel();
@@ -54,6 +58,28 @@ class DashboardController extends GetxController {
   var splineAreaData = <SplineAreaData>[].obs;
   var splineAreaPurchaseData = <SplineAreaData>[].obs;
 
+
+  Future<void> overviewData(String filter) async {
+    overviewModel.value = OverviewModel();
+    splineAreaData.clear();
+    splineAreaPurchaseData.clear();
+    await overviewRepo.getOverview(getFromAndToDate(filter)).then((itemData) {
+      overviewModel.value = itemData ?? OverviewModel();
+      if(itemData?.dataa?.purchasechart?[0].datac?.isNotEmpty ?? true){
+        for(Datac element in itemData ?.dataa?.purchasechart?[0].datac ??[]){
+          splineAreaPurchaseData.add(SplineAreaData(element.name!, element.totalAmount!.toDouble()));
+          splineAreaPurchaseData.refresh();
+        }
+      }
+      if(itemData?.dataa?.salechart?[0].datab?.isNotEmpty ?? true){
+        for(Datab element in itemData ?.dataa?.salechart?[0].datab ??[]){
+          splineAreaData.add(SplineAreaData(element.name!, element.totalAmount!.toDouble()));
+          splineAreaData.refresh();
+        }
+      }
+      update();
+    });
+  }
 
   Future<void> initOverviewData() async {
     await overviewRepo.getItemOverview().then((itemData) {

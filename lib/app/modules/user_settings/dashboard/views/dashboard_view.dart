@@ -116,7 +116,7 @@ class DashboardView extends StatelessWidget {
                                     .toList(),
                                 onChanged: (value) async {
                                   controller.selectedSalesGraphFilter = value!;
-                                  await controller.saleGraphData(value);
+                                  await controller.overviewData(value);
                                   controller.update();
                                 },
                               ),
@@ -163,56 +163,56 @@ class DashboardView extends StatelessWidget {
                                   activationMode: ActivationMode.singleTap,
                                   shouldAlwaysShow: true),
                             ),
-                            DropdownButtonHideUnderline(
-                              child: DropdownButton2(
-                                style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontSize: 14, color: AcnooAppColors.k03),
-                                dropdownStyleData: DropdownStyleData(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                ),
-                                customButton: Container(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 16),
-                                  width: 122,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Text(
-                                        controller.selectedPurchaseGraphFilter,
-                                        textAlign: TextAlign.end,
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      SizedBox(width: 6),
-                                      Icon(
-                                        UniconsLine.angle_down,
-                                        color: AcnooAppColors.k03,
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                value: controller.selectedPurchaseGraphFilter,
-                                items: controller.graphFilters
-                                    .map(
-                                      (e) => DropdownMenuItem(
-                                        child: Text(e),
-                                        value: e,
-                                      ),
-                                    )
-                                    .toList(),
-                                onChanged: (value) async {
-                                  controller.selectedPurchaseGraphFilter =
-                                      value!;
-                                  await controller.purchaseGraphData(value);
-                                  controller.update();
-                                },
-                              ),
-                            )
+                            // DropdownButtonHideUnderline(
+                            //   child: DropdownButton2(
+                            //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                            //         fontSize: 14, color: AcnooAppColors.k03),
+                            //     dropdownStyleData: DropdownStyleData(
+                            //       decoration: BoxDecoration(
+                            //         borderRadius: BorderRadius.circular(5),
+                            //       ),
+                            //     ),
+                            //     customButton: Container(
+                            //       padding:
+                            //           const EdgeInsets.symmetric(vertical: 16),
+                            //       width: 122,
+                            //       child: Row(
+                            //         mainAxisAlignment: MainAxisAlignment.end,
+                            //         children: [
+                            //           Text(
+                            //             controller.selectedPurchaseGraphFilter,
+                            //             textAlign: TextAlign.end,
+                            //             style: AcnooTextStyle.kSubtitleText
+                            //                 .copyWith(
+                            //               fontSize: 14,
+                            //               fontWeight: FontWeight.w500,
+                            //             ),
+                            //           ),
+                            //           SizedBox(width: 6),
+                            //           Icon(
+                            //             UniconsLine.angle_down,
+                            //             color: AcnooAppColors.k03,
+                            //           )
+                            //         ],
+                            //       ),
+                            //     ),
+                            //     value: controller.selectedPurchaseGraphFilter,
+                            //     items: controller.graphFilters
+                            //         .map(
+                            //           (e) => DropdownMenuItem(
+                            //             child: Text(e),
+                            //             value: e,
+                            //           ),
+                            //         )
+                            //         .toList(),
+                            //     onChanged: (value) async {
+                            //       controller.selectedPurchaseGraphFilter =
+                            //           value!;
+                            //       await controller.purchaseGraphData(value);
+                            //       controller.update();
+                            //     },
+                            //   ),
+                            // )
                           ],
                         ),
                       ],
@@ -236,7 +236,7 @@ class DashboardView extends StatelessWidget {
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
                             amount:
-                                controller.itemOverviewModel.data?.product ?? 0,
+                                controller.overviewModel.value.dataa?.product ?? 0,
                             title: 'Total Items',
                             showDollaSign: false,
                           ),
@@ -246,7 +246,7 @@ class DashboardView extends StatelessWidget {
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
                             amount: controller
-                                    .itemOverviewModel.data?.productcategory ??
+                                    .overviewModel.value.dataa?.productcategory ??
                                 0,
                             title: 'Item Category',
                             showDollaSign: false,
@@ -281,7 +281,7 @@ class DashboardView extends StatelessWidget {
                             //         ?.productInfo?.first.totalSalePrice ??
                             //     0,
                             amount: controller
-                                .itemOverviewModel.data?.productinfo?.totalQuantity ?? 0,
+                                .overviewModel.value.dataa?.productinfo?.totalQuantity ?? 0,
                             title: 'Stock value',
                           ),
                         ),
@@ -293,7 +293,7 @@ class DashboardView extends StatelessWidget {
                             //         ?.productInfo?.first.totalQuantity ??
                             //     "0"),
                             amount: controller
-                                .itemOverviewModel.data?.lowstockitem ?? 0,
+                                .overviewModel.value.dataa?.lowstockitem ?? 0,
                             showDollaSign: false,
                             title: 'Low stock',
                           ),
@@ -317,54 +317,54 @@ class DashboardView extends StatelessWidget {
                         ),
 
                         //Filter Dropdown
-                        DropdownButtonHideUnderline(
-                          child: DropdownButton2(
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 14, color: AcnooAppColors.k03),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            customButton: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              width: 122,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    controller.selectedSalesFilter,
-                                    textAlign: TextAlign.end,
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(width: 6),
-                                  Icon(
-                                    UniconsLine.angle_down,
-                                    color: AcnooAppColors.k03,
-                                  )
-                                ],
-                              ),
-                            ),
-                            value: controller.selectedSalesFilter,
-                            items: controller.filters
-                                .map(
-                                  (e) => DropdownMenuItem(
-                                    child: Text(e),
-                                    value: e,
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (value) async {
-                              controller.selectedSalesFilter = value!;
-                              await controller.saleOverviewData(value);
-                              controller.update();
-                            },
-                          ),
-                        )
+                        // DropdownButtonHideUnderline(
+                        //   child: DropdownButton2(
+                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                        //         fontSize: 14, color: AcnooAppColors.k03),
+                        //     dropdownStyleData: DropdownStyleData(
+                        //       decoration: BoxDecoration(
+                        //         borderRadius: BorderRadius.circular(5),
+                        //       ),
+                        //     ),
+                        //     customButton: Container(
+                        //       padding: const EdgeInsets.symmetric(vertical: 16),
+                        //       width: 122,
+                        //       child: Row(
+                        //         mainAxisAlignment: MainAxisAlignment.end,
+                        //         children: [
+                        //           Text(
+                        //             controller.selectedSalesFilter,
+                        //             textAlign: TextAlign.end,
+                        //             style:
+                        //                 AcnooTextStyle.kSubtitleText.copyWith(
+                        //               fontSize: 14,
+                        //               fontWeight: FontWeight.w500,
+                        //             ),
+                        //           ),
+                        //           SizedBox(width: 6),
+                        //           Icon(
+                        //             UniconsLine.angle_down,
+                        //             color: AcnooAppColors.k03,
+                        //           )
+                        //         ],
+                        //       ),
+                        //     ),
+                        //     value: controller.selectedSalesFilter,
+                        //     items: controller.filters
+                        //         .map(
+                        //           (e) => DropdownMenuItem(
+                        //             child: Text(e),
+                        //             value: e,
+                        //           ),
+                        //         )
+                        //         .toList(),
+                        //     onChanged: (value) async {
+                        //       controller.selectedSalesFilter = value!;
+                        //       await controller.saleOverviewData(value);
+                        //       controller.update();
+                        //     },
+                        //   ),
+                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
@@ -379,8 +379,7 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.salesOverviewModel.data?.saleInfo
-                                    ?.first.paidTotal ??
+                            amount: controller.overviewModel.value.dataa?.saleinfo?.first.paidTotal ??
                                 0,
                             title: 'Paid Sale',
                           ),
@@ -388,8 +387,7 @@ class DashboardView extends StatelessWidget {
                         SizedBox(width: 10),
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.salesOverviewModel.data?.saleInfo
-                                    ?.first.dueTotal ??
+                            amount: controller.overviewModel.value.dataa?.saleinfo?.first.dueTotal ??
                                 0,
                             title: 'Due Sale',
                           ),
@@ -413,61 +411,60 @@ class DashboardView extends StatelessWidget {
                         ),
 
                         //Filter Dropdown
-                        DropdownButtonHideUnderline(
-                          child: DropdownButton2(
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 14, color: AcnooAppColors.k03),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            customButton: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              width: 122,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    controller.selectedPurchaseFilter,
-                                    textAlign: TextAlign.end,
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(width: 6),
-                                  Icon(
-                                    UniconsLine.angle_down,
-                                    color: AcnooAppColors.k03,
-                                  )
-                                ],
-                              ),
-                            ),
-                            value: controller.selectedPurchaseFilter,
-                            items: controller.filters
-                                .map(
-                                  (e) => DropdownMenuItem(
-                                    child: Text(e),
-                                    value: e,
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (value) {
-                              controller.selectedPurchaseFilter = value!;
-                              controller.purchaseOverviewData(value);
-                              controller.update();
-                            },
-                          ),
-                        )
+                        // DropdownButtonHideUnderline(
+                        //   child: DropdownButton2(
+                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                        //         fontSize: 14, color: AcnooAppColors.k03),
+                        //     dropdownStyleData: DropdownStyleData(
+                        //       decoration: BoxDecoration(
+                        //         borderRadius: BorderRadius.circular(5),
+                        //       ),
+                        //     ),
+                        //     customButton: Container(
+                        //       padding: const EdgeInsets.symmetric(vertical: 16),
+                        //       width: 122,
+                        //       child: Row(
+                        //         mainAxisAlignment: MainAxisAlignment.end,
+                        //         children: [
+                        //           Text(
+                        //             controller.selectedPurchaseFilter,
+                        //             textAlign: TextAlign.end,
+                        //             style:
+                        //                 AcnooTextStyle.kSubtitleText.copyWith(
+                        //               fontSize: 14,
+                        //               fontWeight: FontWeight.w500,
+                        //             ),
+                        //           ),
+                        //           SizedBox(width: 6),
+                        //           Icon(
+                        //             UniconsLine.angle_down,
+                        //             color: AcnooAppColors.k03,
+                        //           )
+                        //         ],
+                        //       ),
+                        //     ),
+                        //     value: controller.selectedPurchaseFilter,
+                        //     items: controller.filters
+                        //         .map(
+                        //           (e) => DropdownMenuItem(
+                        //             child: Text(e),
+                        //             value: e,
+                        //           ),
+                        //         )
+                        //         .toList(),
+                        //     onChanged: (value) {
+                        //       controller.selectedPurchaseFilter = value!;
+                        //       controller.purchaseOverviewData(value);
+                        //       controller.update();
+                        //     },
+                        //   ),
+                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
                     OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: controller.purchaseOverviewModel.data
-                              ?.purchaseInfo?.first.totalAmount ??
+                      amount: controller.overviewModel.value.dataa?.purchaseinfo?.first.totalAmount ??
                           0,
                       title: 'Total Purchase',
                     ),
@@ -477,8 +474,7 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.purchaseOverviewModel.data
-                                    ?.purchaseInfo?.first.paidTotal ??
+                            amount: controller.overviewModel.value.dataa?.purchaseinfo?.first.paidTotal ??
                                 0,
                             title: 'Paid Purchase',
                           ),
@@ -487,8 +483,7 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.purchaseOverviewModel.data
-                                    ?.purchaseInfo?.first.dueTotal ??
+                            amount: controller.overviewModel.value.dataa?.purchaseinfo?.first.dueTotal ??
                                 0,
                             title: 'Due Purchase',
                           ),
@@ -512,56 +507,56 @@ class DashboardView extends StatelessWidget {
                         ),
 
                         //Filter Dropdown
-                        DropdownButtonHideUnderline(
-                          child: DropdownButton2(
-                            buttonStyleData:
-                                ButtonStyleData(padding: EdgeInsets.zero),
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 14, color: AcnooAppColors.k03),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            customButton: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              width: 122,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    controller.selectedlossProfitFilter,
-                                    textAlign: TextAlign.end,
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(width: 6),
-                                  Icon(
-                                    UniconsLine.angle_down,
-                                    color: AcnooAppColors.k03,
-                                  )
-                                ],
-                              ),
-                            ),
-                            value: controller.selectedlossProfitFilter,
-                            items: controller.filters
-                                .map(
-                                  (e) => DropdownMenuItem(
-                                    child: Text(e),
-                                    value: e,
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (value) {
-                              controller.selectedlossProfitFilter = value!;
-                              controller.lossProfitOverviewData(value);
-                              controller.update();
-                            },
-                          ),
-                        )
+                        // DropdownButtonHideUnderline(
+                        //   child: DropdownButton2(
+                        //     buttonStyleData:
+                        //         ButtonStyleData(padding: EdgeInsets.zero),
+                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                        //         fontSize: 14, color: AcnooAppColors.k03),
+                        //     dropdownStyleData: DropdownStyleData(
+                        //       decoration: BoxDecoration(
+                        //         borderRadius: BorderRadius.circular(5),
+                        //       ),
+                        //     ),
+                        //     customButton: Container(
+                        //       padding: const EdgeInsets.symmetric(vertical: 16),
+                        //       width: 122,
+                        //       child: Row(
+                        //         mainAxisAlignment: MainAxisAlignment.end,
+                        //         children: [
+                        //           Text(
+                        //             controller.selectedlossProfitFilter,
+                        //             textAlign: TextAlign.end,
+                        //             style:
+                        //                 AcnooTextStyle.kSubtitleText.copyWith(
+                        //               fontSize: 14,
+                        //               fontWeight: FontWeight.w500,
+                        //             ),
+                        //           ),
+                        //           SizedBox(width: 6),
+                        //           Icon(
+                        //             UniconsLine.angle_down,
+                        //             color: AcnooAppColors.k03,
+                        //           )
+                        //         ],
+                        //       ),
+                        //     ),
+                        //     value: controller.selectedlossProfitFilter,
+                        //     items: controller.filters
+                        //         .map(
+                        //           (e) => DropdownMenuItem(
+                        //             child: Text(e),
+                        //             value: e,
+                        //           ),
+                        //         )
+                        //         .toList(),
+                        //     onChanged: (value) {
+                        //       controller.selectedlossProfitFilter = value!;
+                        //       controller.lossProfitOverviewData(value);
+                        //       controller.update();
+                        //     },
+                        //   ),
+                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
@@ -570,8 +565,7 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.lossProfitOverviewModel.data
-                                    ?.lossProfitInfo?.first.totalProfit ??
+                            amount: controller.overviewModel.value.dataa?.lossprofit?.first.totalProfit ??
                                 0,
                             title: 'Total Profit',
                           ),
@@ -580,8 +574,7 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFDEDE),
-                            amount: controller.lossProfitOverviewModel.data
-                                    ?.lossProfitInfo?.first.totalLoss ??
+                            amount: controller.overviewModel.value.dataa?.lossprofit?.first.totalLoss ??
                                 0,
                             title: 'Total Loss',
                           ),
@@ -605,56 +598,56 @@ class DashboardView extends StatelessWidget {
                         ),
 
                         //Filter Dropdown
-                        DropdownButtonHideUnderline(
-                          child: DropdownButton2(
-                            buttonStyleData:
-                                ButtonStyleData(padding: EdgeInsets.zero),
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 14, color: AcnooAppColors.k03),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            customButton: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              width: 122,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    controller.selectedIncomeExpenseFilter,
-                                    textAlign: TextAlign.end,
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(width: 6),
-                                  Icon(
-                                    UniconsLine.angle_down,
-                                    color: AcnooAppColors.k03,
-                                  )
-                                ],
-                              ),
-                            ),
-                            value: controller.selectedIncomeExpenseFilter,
-                            items: controller.filters
-                                .map(
-                                  (e) => DropdownMenuItem(
-                                    child: Text(e),
-                                    value: e,
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (value) {
-                              controller.selectedIncomeExpenseFilter = value!;
-                              controller.incomeExpenseOverviewData(value);
-                              controller.update();
-                            },
-                          ),
-                        )
+                        // DropdownButtonHideUnderline(
+                        //   child: DropdownButton2(
+                        //     buttonStyleData:
+                        //         ButtonStyleData(padding: EdgeInsets.zero),
+                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
+                        //         fontSize: 14, color: AcnooAppColors.k03),
+                        //     dropdownStyleData: DropdownStyleData(
+                        //       decoration: BoxDecoration(
+                        //         borderRadius: BorderRadius.circular(5),
+                        //       ),
+                        //     ),
+                        //     customButton: Container(
+                        //       padding: const EdgeInsets.symmetric(vertical: 16),
+                        //       width: 122,
+                        //       child: Row(
+                        //         mainAxisAlignment: MainAxisAlignment.end,
+                        //         children: [
+                        //           Text(
+                        //             controller.selectedIncomeExpenseFilter,
+                        //             textAlign: TextAlign.end,
+                        //             style:
+                        //                 AcnooTextStyle.kSubtitleText.copyWith(
+                        //               fontSize: 14,
+                        //               fontWeight: FontWeight.w500,
+                        //             ),
+                        //           ),
+                        //           SizedBox(width: 6),
+                        //           Icon(
+                        //             UniconsLine.angle_down,
+                        //             color: AcnooAppColors.k03,
+                        //           )
+                        //         ],
+                        //       ),
+                        //     ),
+                        //     value: controller.selectedIncomeExpenseFilter,
+                        //     items: controller.filters
+                        //         .map(
+                        //           (e) => DropdownMenuItem(
+                        //             child: Text(e),
+                        //             value: e,
+                        //           ),
+                        //         )
+                        //         .toList(),
+                        //     onChanged: (value) {
+                        //       controller.selectedIncomeExpenseFilter = value!;
+                        //       controller.incomeExpenseOverviewData(value);
+                        //       controller.update();
+                        //     },
+                        //   ),
+                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
@@ -663,8 +656,7 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.incomeExpenseOverviewModel.data
-                                    ?.expenseInfo ??
+                            amount: controller.overviewModel.value.dataa?.incomeexpense?.first.expenseinfo ??
                                 0,
                             title: 'Total Expense',
                           ),
@@ -673,8 +665,7 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.incomeExpenseOverviewModel.data
-                                    ?.incomeInfo ??
+                            amount: controller.overviewModel.value.dataa?.incomeexpense?.first.incomeinfo ??
                                 0,
                             title: 'Total Income',
                           ),
