@@ -236,7 +236,8 @@ class DashboardView extends StatelessWidget {
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
                             amount:
-                                controller.overviewModel.value.dataa?.product ?? 0,
+                                controller.overviewModel.value.dataa?.product ??
+                                    0,
                             title: 'Total Items',
                             showDollaSign: false,
                           ),
@@ -245,8 +246,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller
-                                    .overviewModel.value.dataa?.productcategory ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.productcategory ??
                                 0,
                             title: 'Item Category',
                             showDollaSign: false,
@@ -280,8 +281,9 @@ class DashboardView extends StatelessWidget {
                             // amount: controller.itemOverviewModel.data
                             //         ?.productInfo?.first.totalSalePrice ??
                             //     0,
-                            amount: controller
-                                .overviewModel.value.dataa?.productinfo?.totalQuantity ?? 0,
+                            amount: controller.overviewModel.value.dataa
+                                    ?.productinfo?.totalPurchasePrice ??
+                                0,
                             title: 'Stock value',
                           ),
                         ),
@@ -293,7 +295,8 @@ class DashboardView extends StatelessWidget {
                             //         ?.productInfo?.first.totalQuantity ??
                             //     "0"),
                             amount: controller
-                                .overviewModel.value.dataa?.lowstockitem ?? 0,
+                                    .overviewModel.value.dataa?.lowstockitem ??
+                                0,
                             showDollaSign: false,
                             title: 'Low stock',
                           ),
@@ -379,7 +382,8 @@ class DashboardView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.overviewModel.value.dataa?.saleinfo?.first.paidTotal ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.saleinfo?.first.paidTotal ??
                                 0,
                             title: 'Paid Sale',
                           ),
@@ -387,7 +391,8 @@ class DashboardView extends StatelessWidget {
                         SizedBox(width: 10),
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.overviewModel.value.dataa?.saleinfo?.first.dueTotal ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.saleinfo?.first.dueTotal ??
                                 0,
                             title: 'Due Sale',
                           ),
@@ -464,7 +469,8 @@ class DashboardView extends StatelessWidget {
                     // SizedBox(height: 16),
                     OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
-                      amount: controller.overviewModel.value.dataa?.purchaseinfo?.first.totalAmount ??
+                      amount: controller.overviewModel.value.dataa?.purchaseinfo
+                              ?.firstOrNull?.totalAmount ??
                           0,
                       title: 'Total Purchase',
                     ),
@@ -474,7 +480,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.overviewModel.value.dataa?.purchaseinfo?.first.paidTotal ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.purchaseinfo?.firstOrNull?.paidTotal ??
                                 0,
                             title: 'Paid Purchase',
                           ),
@@ -483,7 +490,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.overviewModel.value.dataa?.purchaseinfo?.first.dueTotal ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.purchaseinfo?.firstOrNull?.dueTotal ??
                                 0,
                             title: 'Due Purchase',
                           ),
@@ -565,7 +573,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.overviewModel.value.dataa?.lossprofit?.first.totalProfit ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.lossprofit?.first.totalProfit ??
                                 0,
                             title: 'Total Profit',
                           ),
@@ -574,7 +583,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFDEDE),
-                            amount: controller.overviewModel.value.dataa?.lossprofit?.first.totalLoss ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.lossprofit?.first.totalLoss ??
                                 0,
                             title: 'Total Loss',
                           ),
@@ -656,7 +666,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffFFE7CB),
-                            amount: controller.overviewModel.value.dataa?.incomeexpense?.first.expenseinfo ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.incomeexpense?.first.expenseinfo ??
                                 0,
                             title: 'Total Expense',
                           ),
@@ -665,7 +676,8 @@ class DashboardView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             bgColor: Color(0xffD6F1E0),
-                            amount: controller.overviewModel.value.dataa?.incomeexpense?.first.incomeinfo ??
+                            amount: controller.overviewModel.value.dataa
+                                    ?.incomeexpense?.first.incomeinfo ??
                                 0,
                             title: 'Total Income',
                           ),
