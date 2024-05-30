@@ -2197,7 +2197,7 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
       200,
     ];
     final List<String> __rowData = [
-      dueCollectionList[index].invoice ?? 'N/A',
+      "${(dueCollectionList[index].invoice != null && dueCollectionList[index].prefix != null) ? "${dueCollectionList[index].prefix}${dueCollectionList[index].invoice}" : 'N/A'}",
       dueCollectionList[index].party?.name ?? 'N/A',
       dueCollectionList[index].party?.phone ?? 'N/A',
       "${AcnooUtils.businessCurrency}${dueCollectionList[index].grandTotal?.addCommaSeparator ?? '0'}",
@@ -2357,7 +2357,10 @@ class __DueCollectionReportItems extends pw.StatelessWidget {
 
                                   // Payment Slip
                                   pw.Text(
-                                    collection.value.invoice ?? 'N/A',
+                                    (collection.value.invoice != null &&
+                                            collection.value.prefix != null)
+                                        ? '${collection.value.prefix}${collection.value.invoice}'
+                                        : 'N/A',
                                     style: pw.Theme.of(context)
                                         .paragraphStyle
                                         .copyWith(

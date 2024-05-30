@@ -156,6 +156,7 @@ class DueCollection {
   int? id;
   int? saleId;
   int? userId;
+  String? prefix;
   String? invoice;
   int? paymentTypeId;
   num? amount;
@@ -175,6 +176,7 @@ class DueCollection {
     this.id,
     this.saleId,
     this.userId,
+    this.prefix,
     this.invoice,
     this.paymentTypeId,
     this.amount,
@@ -200,6 +202,7 @@ class DueCollection {
         id: json["id"],
         saleId: json["sale_id"],
         userId: json["user_id"],
+        prefix: json["prefix"],
         invoice: json["invoice"],
         paymentTypeId: json["payment_type_id"],
         amount: json["amount"]?.toDouble(),
@@ -228,6 +231,7 @@ class DueCollection {
         "id": id,
         "sale_id": saleId,
         "user_id": userId,
+        "prefix": prefix,
         "invoice": invoice,
         "payment_type_id": paymentTypeId,
         "amount": amount,
@@ -247,6 +251,7 @@ class DueCollection {
 
 class Party {
   int? id;
+  String? partyType;
   String? name;
   String? email;
   String? phone;
@@ -256,6 +261,7 @@ class Party {
 
   Party({
     this.id,
+    this.partyType,
     this.name,
     this.email,
     this.phone,
@@ -270,6 +276,7 @@ class Party {
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
         id: json["id"],
+        partyType: json["party_type"],
         name: json["name"],
         email: json["email"],
         phone: json["phone"],
@@ -282,6 +289,7 @@ class Party {
 
   Map<String, dynamic> toJson() => {
         "id": id,
+        "party_type": partyType,
         "name": name,
         "email": email,
         "phone": phone,
