@@ -794,109 +794,79 @@ FutureOr<String?> generateLedgerDetailsPdf({
   //----------------------------Ledger Calculation Part----------------------------//
 
   final pw.MultiPage _page = pw.MultiPage(
-    pageTheme: await _pageTheme(_pageFormat),
-    header: (context) => pw.LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints!.biggest;
+    pageTheme: await _pageTheme(_pageFormat).then(
+      (theme) => theme.copyWith(
+        margin: pw.EdgeInsets.fromLTRB(20, 20, 20, 10),
+      ),
+    ),
+    header: (context) => !(context.pageNumber <= 1)
+        ? pw.SizedBox()
+        : pw.LayoutBuilder(
+            builder: (context, constraints) {
+              final _size = constraints!.biggest;
 
-        return pw.Align(
-          child: pw.Padding(
-            padding: pw.EdgeInsets.only(bottom: 16.pdfWidth(_size)),
-            child: pw.Column(
-              mainAxisSize: pw.MainAxisSize.min,
-              children: [
-                pw.Text(
-                  userInfo?.business?.name ?? 'N/A',
-                  style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 16.pdfWidth(_size),
-                        fontWeight: pw.FontWeight.bold,
-                        color: PdfColors.blueGrey900,
-                      ),
-                ),
-                pw.SizedBox(height: 2.pdfHeight(_size)),
-                pw.Text(
-                  'Party Ledger',
-                  style: pw.Theme.of(context).header3.copyWith(
-                        fontSize: 16.pdfWidth(_size),
-                        fontWeight: pw.FontWeight.bold,
-                        color: PdfColors.blueGrey900,
-                      ),
-                ),
-                pw.SizedBox(height: 4.pdfHeight(_size)),
-                if (fromDate != null && toDate != null)
-                  pw.Text(
-                    "$fromDate To $toDate",
-                    style: pw.Theme.of(context).paragraphStyle.copyWith(
-                          color: PdfColors.grey600,
-                          fontSize: 10.pdfWidth(_size),
-                        ),
-                  ),
-
-                // Account Name
-                pw.Row(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Flexible(
-                      child: pw.Text(
-                        'Account Name :  ',
+              return pw.Align(
+                child: pw.Padding(
+                  padding: pw.EdgeInsets.only(bottom: 16.pdfWidth(_size)),
+                  child: pw.Column(
+                    mainAxisSize: pw.MainAxisSize.min,
+                    children: [
+                      pw.Text(
+                        userInfo?.business?.name ?? 'N/A',
                         style: pw.Theme.of(context).header3.copyWith(
-                              fontSize: 12.5.pdfWidth(_size),
+                              fontSize: (17.5).pdfWidth(_size),
                               fontWeight: pw.FontWeight.bold,
                               color: PdfColors.blueGrey900,
                             ),
                       ),
-                    ),
-                    pw.Expanded(
-                      child: pw.Column(
-                        mainAxisSize: pw.MainAxisSize.min,
-                        crossAxisAlignment: pw.CrossAxisAlignment.start,
-                        children: [
-                          // Customer Name
-                          pw.Text(
-                            _party?.name ?? 'N/A',
-                            style: pw.Theme.of(context).header3.copyWith(
-                                  fontSize: 13.pdfWidth(_size),
-                                  fontWeight: pw.FontWeight.bold,
-                                  color: PdfColors.blueGrey900,
-                                ),
-                          ),
-
-                          pw.Text(
-                            "${_party?.address ?? 'N/A'}\n${_party?.phone ?? 'N/A'}",
-                            style: pw.Theme.of(context).header3.copyWith(
-                                  fontSize: 12.pdfWidth(_size),
-                                  color: PdfColors.blueGrey900,
-                                ),
-                          ),
-                        ],
+                      pw.SizedBox(height: 2.pdfHeight(_size)),
+                      pw.Text(
+                        'Party Ledger',
+                        style: pw.Theme.of(context).header3.copyWith(
+                              fontSize: 16.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.blueGrey900,
+                            ),
                       ),
-                    )
-                  ],
-                )
-              ],
-            ),
+                      pw.SizedBox(height: 4.pdfHeight(_size)),
+                      if (fromDate != null && toDate != null)
+                        pw.Text(
+                          "$fromDate To $toDate",
+                          style: pw.Theme.of(context).paragraphStyle.copyWith(
+                                color: PdfColors.grey600,
+                                fontSize: 10.pdfWidth(_size),
+                              ),
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
-        );
-      },
-    ),
-    build: (context) => [
-      __PartyLedgerDetailsTable(
-        transactionDates: transactionDates,
-        transactionModes: transactionModes,
-        accountNumbers: accountNumbers,
-        narrations: narrations,
-        checkNumbers: checkNumbers,
-        vouchers: vouchers,
-        debits: _debits,
-        credits: _credits,
-        dueBalances: _currentDue,
-      ),
-      __PartyLedgerDetailsSum(
-        totalDebit: _debits.fold<num>(0, (p, eV) => p + eV),
-        totalCredit: _credits.fold<num>(0, (p, eV) => p + eV),
-        closingBalance: _currentDue.last,
-      ),
-    ],
+    build: (context) {
+      return [
+        // Party Info
+        __PartyLedgerPartyInfo(party: _party),
+
+        // Party Ledger Info
+        __PartyLedgerDetailsTable(
+          transactionDates: transactionDates,
+          transactionModes: transactionModes,
+          accountNumbers: accountNumbers,
+          narrations: narrations,
+          checkNumbers: checkNumbers,
+          vouchers: vouchers,
+          debits: _debits,
+          credits: _credits,
+          dueBalances: _currentDue,
+        ),
+        __PartyLedgerDetailsSum(
+          totalDebit: _debits.fold<num>(0, (p, eV) => p + eV),
+          totalCredit: _credits.fold<num>(0, (p, eV) => p + eV),
+          closingBalance: _currentDue.last,
+        ),
+      ];
+    },
     footer: (context) => __ReportFooter(),
   );
 
@@ -4463,6 +4433,77 @@ class __LedgerListReportItems extends pw.StatelessWidget {
   }
 }
 
+class __PartyLedgerPartyInfo extends pw.StatelessWidget {
+  __PartyLedgerPartyInfo({required this.party});
+  final pldm.Party? party;
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Column(
+          children: [
+            ...{
+              "Name": party?.name ?? 'N/A',
+              "Mobile": party?.phone ?? 'N/A',
+              "Address": party?.address ?? 'N/A',
+            }.entries.map(
+                  (item) => pw.Row(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.SizedBox(
+                        width: (_size.x * 0.085).pdfWidth(_size),
+                        child: pw.Row(
+                          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                          children: [
+                            pw.Text(
+                              item.key,
+                              style: pw.Theme.of(context).header3.copyWith(
+                                    fontSize: 12.5.pdfWidth(_size),
+                                    fontWeight: switch (item.key) {
+                                      'Name' => pw.FontWeight.bold,
+                                      _ => null,
+                                    },
+                                    color: PdfColors.blueGrey900,
+                                  ),
+                            ),
+                            pw.Text(
+                              " : ",
+                              style: pw.Theme.of(context).header3.copyWith(
+                                    fontSize: 12.5.pdfWidth(_size),
+                                    fontWeight: switch (item.key) {
+                                      'Name' => pw.FontWeight.bold,
+                                      _ => null,
+                                    },
+                                    color: PdfColors.blueGrey900,
+                                  ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      pw.Text(
+                        item.value,
+                        style: pw.Theme.of(context).header3.copyWith(
+                              fontSize: 13.pdfWidth(_size),
+                              fontWeight: switch (item.key) {
+                                'Name' => pw.FontWeight.bold,
+                                _ => null,
+                              },
+                              color: PdfColors.blueGrey900,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+            pw.SizedBox(height: 6.pdfHeight(_size)),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class __PartyLedgerDetailsTable extends pw.StatelessWidget {
   __PartyLedgerDetailsTable({
     required this.transactionDates,
@@ -4552,7 +4593,9 @@ class __PartyLedgerDetailsTable extends pw.StatelessWidget {
                             child: pw.Text(
                               header.value,
                               textAlign: switch (header.key) {
+                                0 => pw.TextAlign.left,
                                 1 => pw.TextAlign.left,
+                                2 => pw.TextAlign.left,
                                 _ => pw.TextAlign.center,
                               },
                               style:
@@ -4699,7 +4742,7 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
                 // Grand Total
                 pw.Text(
                   "Grand Total:",
-                  textAlign: pw.TextAlign.center,
+                  textAlign: pw.TextAlign.end,
                   style: _cellStyle.copyWith(
                     fontWeight: pw.FontWeight.bold,
                   ),
