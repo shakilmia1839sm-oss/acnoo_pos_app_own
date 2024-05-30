@@ -1340,25 +1340,34 @@ class AcnooExcelReportGenerator {
       "Party Name",
       "Total",
       "Paid",
-      "Due",
+      "Due"
     ].map((columnName) => TextCellValue(columnName)).toList();
     _sheet1.insertRowIterables(_headerRow, 7);
 
     // Sale List
     collectionList.asMap().entries.forEach((collection) {
-      // final _partyType = switch (collection.value.party.) {
-      //   "1" => "Supplier",
-      //   "2" => "Dealer",
-      //   "3" => "Retailer",
-      //   "4" => "Wholesaler",
-      //   _ => "Retailer",
-      // };
+      List<List<CellValue>> _cells = [];
+      if (collection.value.dueCollects?.isNotEmpty == true) {
+        collection.value.dueCollects?.forEach((dueCollect) {
+          final _slNo = IntCellValue(_cells.length + 1);
+          final _date = switch (dueCollect.collectDate) {
+            null => TextCellValue('N/A'),
+            _ => DateTimeCellValue.fromDateTime(dueCollect.collectDate!),
+          };
+          final _invoice = TextCellValue(
+            (dueCollect.prefix != null && dueCollect.invoice != null)
+                ? "${dueCollect.prefix}${dueCollect.invoice}"
+                : "N/A",
+          );
+          final _partyName = TextCellValue(
+            collection.value.party?.name ?? 'N/A',
+          );
 
-      final _cells = <CellValue>[
-        IntCellValue(collection.key + 1),
-        // DateTimeCellValue.fromDateTime(collection.value.)
-      ];
-      _sheet1.appendRow(_cells);
+          final _totalAmount = DoubleCellValue(
+            (collection.value.dueAmount ?? 0).toDouble(),
+          );
+        });
+      }
     });
 
     // Bottom Row

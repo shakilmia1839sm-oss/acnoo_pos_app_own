@@ -29,12 +29,7 @@ class DueCollectionReportView extends StatelessWidget {
               child: Row(
                 children: [
                   InkWell(
-                    onTap: () async {
-                      // var data = await GenerateExcelReport()
-                      //     .generateSellReport(controller.salesList);
-                      // await Share.shareXFiles([XFile(data)],
-                      //     text: 'Sale Report');
-                    },
+                    onTap: controller.getDueCollectionReportExcel,
                     child: Container(
                       height: 30.h,
                       width: 30.h,
