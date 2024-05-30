@@ -340,7 +340,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                             scrollDirection: Axis.horizontal,
                             child: DataTable(
                               headingRowHeight: 34,
-                              columnSpacing: 26,
+                              columnSpacing: 28,
                               border: TableBorder.all(
                                 color: AcnooAppColors.kLine,
                               ),
@@ -364,8 +364,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                                       DataCell(
                                         Text(
                                           _history?.collectDate != null
-                                              ? DateFormat('dd MMM yyyy')
-                                                  .format(
+                                              ? DateFormat('dd/MM/yyyy').format(
                                                   _history!.collectDate!,
                                                 )
                                               : '',
@@ -379,14 +378,16 @@ class _PaymentHistoryDialog extends StatelessWidget {
                                         onTap: () => onDateTap?.call(index),
                                       ),
                                       DataCell(
-                                        Text(
-                                          _history?.prefix?.isNotEmpty ==
-                                                      true &&
-                                                  _history?.invoice
-                                                          ?.isNotEmpty ==
-                                                      true
-                                              ? '${_history?.prefix}${_history?.invoice}'
-                                              : 'N/A',
+                                        Center(
+                                          child: Text(
+                                            _history?.prefix?.isNotEmpty ==
+                                                        true &&
+                                                    _history?.invoice
+                                                            ?.isNotEmpty ==
+                                                        true
+                                                ? '${_history?.prefix}${_history?.invoice}'
+                                                : 'N/A',
+                                          ),
                                         ),
                                       ),
                                       DataCell(
