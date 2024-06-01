@@ -162,7 +162,7 @@ class StockTab extends StatelessWidget {
                 Visibility(
                   visible: controller
                           .drawerSettings["item_stock"]!["low_quantity"]! &&
-                      controller.drawerSettings["item_info"]!["warehouse"]! &&
+                      // controller.drawerSettings["item_info"]!["warehouse"]! &&
                       controller.selectedProductType.value ==
                           productModel.ProductType.Standard,
                   child: Expanded(
