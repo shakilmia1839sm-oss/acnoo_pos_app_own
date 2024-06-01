@@ -356,8 +356,7 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
       date: dueInvoice?.collectDate,
       billType:
           dueInvoice?.paymentTypeId == null ? null : dueInvoice!.paymentTypeId!,
-      soldBy: userInfo.name,
-      saleBy: userInfo.name,
+      receivedBy: dueInvoice?.user?.name,
     ),
     collectionAmount: dueInvoice?.amount ?? 0,
     description: 'Collected From: ${_getCollectedFrom()}',

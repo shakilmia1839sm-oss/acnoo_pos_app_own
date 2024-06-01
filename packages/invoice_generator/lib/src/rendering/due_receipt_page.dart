@@ -64,8 +64,7 @@ class DueReceiptPage {
           invoiceNo: receiptPDFModel.invoiceHeaderPDFModel?.invoiceNo,
           date: receiptPDFModel.invoiceHeaderPDFModel?.date,
           billType: receiptPDFModel.invoiceHeaderPDFModel?.billType,
-          saleBy: receiptPDFModel.invoiceHeaderPDFModel?.saleBy,
-          soldBy: receiptPDFModel.invoiceHeaderPDFModel?.soldBy,
+          receivedBy: receiptPDFModel.invoiceHeaderPDFModel?.receivedBy,
         ),
         pw.SizedBox(height: _pageSize().height * 0.016),
 

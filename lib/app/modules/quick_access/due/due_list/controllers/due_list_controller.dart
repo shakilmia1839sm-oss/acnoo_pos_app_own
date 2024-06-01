@@ -65,6 +65,7 @@ class DueListController extends GetxController {
   }
   //------------Due List Pagination Properties------------//
 
+  final String invoiceResolver = (01020304).hashCode.toString();
   List<DueData> _makeDueList(List<DueParty> dp) {
     if (dp.isEmpty) return [];
 
@@ -76,10 +77,10 @@ class DueListController extends GetxController {
         if (dueParty.partyType == '1') {
           dueParty.purchase?.forEach(
             (_purchaseDue) {
-              final _invoice =
-                  (_purchaseDue.prefix != null && _purchaseDue.invoice != null)
-                      ? "${_purchaseDue.prefix}--${_purchaseDue.invoice}"
-                      : null;
+              final _invoice = (_purchaseDue.prefix != null &&
+                      _purchaseDue.invoice != null)
+                  ? "${_purchaseDue.prefix}${invoiceResolver}${_purchaseDue.invoice}"
+                  : null;
 
               _tempDueData.add(
                 DueData(
@@ -102,10 +103,10 @@ class DueListController extends GetxController {
         } else {
           dueParty.sales?.forEach(
             (_salesDue) {
-              final _invoice =
-                  (_salesDue.prefix != null && _salesDue.invoice != null)
-                      ? "${_salesDue.prefix}--${_salesDue.invoice}"
-                      : null;
+              final _invoice = (_salesDue.prefix != null &&
+                      _salesDue.invoice != null)
+                  ? "${_salesDue.prefix}${invoiceResolver}${_salesDue.invoice}"
+                  : null;
               _tempDueData.add(
                 DueData(
                   party: dueParty,
@@ -150,15 +151,15 @@ class DueListController extends GetxController {
       purchase: baseData.dueType == DueType.PURCHASE
           ? dueInvModel.Sale(
               partyId: _partyInfo?.id,
-              prefix: baseData.invoiceNumber?.split('--').first,
-              invoice: baseData.invoiceNumber?.split('--').last,
+              prefix: baseData.invoiceNumber?.split(invoiceResolver).first,
+              invoice: baseData.invoiceNumber?.split(invoiceResolver).last,
             )
           : null,
       sale: baseData.dueType == DueType.SALES
           ? dueInvModel.Sale(
               partyId: _partyInfo?.id,
-              prefix: baseData.invoiceNumber?.split('--').first,
-              invoice: baseData.invoiceNumber?.split('--').last,
+              prefix: baseData.invoiceNumber?.split(invoiceResolver).first,
+              invoice: baseData.invoiceNumber?.split(invoiceResolver).last,
             )
           : null,
       party: dueInvModel.Party(
@@ -189,15 +190,12 @@ class DueListController extends GetxController {
     required DueData dueData,
   }) async {
     final _dueCollects = dueData.history?.map<dclm.DueCollection>((_) {
-      final _invoice =
-          _.prefix?.isNotEmpty == true && _.invoice?.isNotEmpty == true
-              ? '${_.prefix}${_.invoice}'
-              : 'N/A';
       return dclm.DueCollection(
         id: _.id,
         saleId: _.saleId,
         userId: _.userId,
-        invoice: _invoice,
+        prefix: _.prefix,
+        invoice: _.invoice,
         paymentTypeId: _.paymentTypeId,
         amount: _.amount,
         remainingDueAmount: _.remainingDueAmount,
@@ -215,15 +213,12 @@ class DueListController extends GetxController {
     }).toList();
 
     final _duePayments = dueData.history?.map<dclm.DueCollection>((_) {
-      final _invoice =
-          _.prefix?.isNotEmpty == true && _.invoice?.isNotEmpty == true
-              ? '${_.prefix}${_.invoice}'
-              : 'N/A';
       return dclm.DueCollection(
         id: _.id,
         saleId: _.saleId,
         userId: _.userId,
-        invoice: _invoice,
+        prefix: _.prefix,
+        invoice: _.invoice,
         paymentTypeId: _.paymentTypeId,
         amount: _.amount,
         remainingDueAmount: _.remainingDueAmount,
@@ -253,7 +248,8 @@ class DueListController extends GetxController {
           openingBalanceType: dueData.party?.balanceInfo?.openingBalanceType,
         ),
       ),
-      invoice: dueData.invoiceNumber?.split('--').join(''),
+      prefix: dueData.invoiceNumber?.split(invoiceResolver).first,
+      invoice: dueData.invoiceNumber?.split(invoiceResolver).last,
       grandTotal: dueData.invoiceGrandTotal,
       paidAmount: dueData.invoicePaidAmount,
       dueAmount: dueData.totalDuePaidAmount,

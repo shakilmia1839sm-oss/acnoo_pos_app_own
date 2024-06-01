@@ -38,6 +38,7 @@ class InvoiceHeaderPDFModel {
   final int? billType;
   final String? soldBy;
   final String? saleBy;
+  final String? receivedBy;
   InvoiceHeaderPDFModel({
     this.customerName,
     this.customerMobile,
@@ -48,6 +49,7 @@ class InvoiceHeaderPDFModel {
     this.billType,
     this.soldBy,
     this.saleBy,
+    this.receivedBy,
     this.invoiceFlag,
   });
 }

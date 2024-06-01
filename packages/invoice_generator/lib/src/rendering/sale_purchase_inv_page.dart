@@ -266,6 +266,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
     this.billType,
     this.soldBy,
     this.saleBy,
+    this.receivedBy,
   });
   final Size pageSize;
   final PDFTextSizes pdfTextSize;
@@ -282,6 +283,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
   final int? billType;
   final String? soldBy;
   final String? saleBy;
+  final String? receivedBy;
 
   pw.TextStyle _labelStyle(pw.Context context) =>
       pw.Theme.of(context).paragraphStyle.copyWith(
@@ -302,11 +304,12 @@ class __InvoiceHeader extends pw.StatelessWidget {
     };
 
     final Map<String, String?> _invoiceInfo = {
-      "Invoice No": invoiceNo,
+      (receivedBy != null ? "Receipt No" : "Invoice No"): invoiceNo,
       "Date": date == null ? null : DateFormat('dd/MM/yyyy').format(date!),
       // "Bill Type": billType,
-      "Sold By": soldBy,
-      "Sale By ": saleBy,
+      if (soldBy != null) "Sold By": soldBy,
+      if (saleBy != null) "Sale By": saleBy,
+      if (receivedBy != null) "Received By": receivedBy,
     };
     return pw.Column(
       children: [
