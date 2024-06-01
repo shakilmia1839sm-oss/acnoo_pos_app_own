@@ -125,8 +125,9 @@ class DueListView extends StatelessWidget {
                             "Purchase Due": AcnooAppColors.k06,
                           },
                           calcValues: {
-                            "Total": _data.invoiceTotalDue ?? 0,
-                            "Paid": _data.totalDuePaidAmount ?? 0,
+                            "Total": _data.invoiceGrandTotal ?? 0,
+                            "Paid": (_data.invoiceGrandTotal ?? 0) -
+                                (_data.currentDueAmount ?? 0),
                             "Due": _data.currentDueAmount ?? 0,
                           },
                           calcValuesStyle: {
