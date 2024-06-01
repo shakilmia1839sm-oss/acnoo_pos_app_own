@@ -28,6 +28,7 @@ class MyProfileController extends GetxController {
     'Phone Number': null,
     'Email': null,
     // 'Language': null,
+    'Shop Address': null,
     'Opening Bal..': null,
     'NID Verified': null,
     'Plan Name': null,
@@ -39,6 +40,7 @@ class MyProfileController extends GetxController {
     userInfoMap['Owner name'] = userInfo.name;
     userInfoMap['Phone Number'] = userInfo.phone;
     userInfoMap['Email'] = userInfo.email;
+    userInfoMap['Shop Address'] = userInfo.business?.businessAddress;
     // userInfoMap['Language'] = userInfo.language?.name;
     userInfoMap['Opening Bal..'] =
         "${AcnooUtils.businessCurrency}${(userInfo.business?.balance ?? 0).addCommaSeparator}";
