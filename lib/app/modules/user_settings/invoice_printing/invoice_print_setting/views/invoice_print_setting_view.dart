@@ -1,8 +1,4 @@
-
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/app/data/user_info/user_info_model.dart';
-import 'package:electronics_pos/app/modules/home/modules/user_settings/controllers/user_settings_controller.dart';
-import 'package:electronics_pos/services/Printing%20Templates/thermal_printing_samples.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:gap/gap.dart';
@@ -11,7 +7,6 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
-import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
@@ -20,6 +15,9 @@ import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
+import '../../../../../data/user_info/user_info_model.dart';
+import '../../../../home/modules/user_settings/controllers/user_settings_controller.dart';
+import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
 import 'thermal_print/custom_invoice_table.dart';
 
 part 'a4_print/a4_invoice.dart';
@@ -124,13 +122,15 @@ class InvoicePrintSettingView extends StatelessWidget {
                     //   },
                     // ),
                     onTap: () async {
-                      var isConnected = Get.find<UserSettingsController>().isConnected.value;
+                      var isConnected =
+                          Get.find<UserSettingsController>().isConnected.value;
                       if (!isConnected) {
                         showScaffoldToast(
                           context: context,
                           message: 'Printer Not Connected',
                         );
-                        Get.find<UserSettingsController>().requestBluetoothPermissions();
+                        Get.find<UserSettingsController>()
+                            .requestBluetoothPermissions();
                         return;
                       } else {
                         // try{
@@ -142,12 +142,12 @@ class InvoicePrintSettingView extends StatelessWidget {
                         // }
                         ThermalPrintingSamples().sample(
                           Get.find<UserSettingsController>().bluetoothPrinter,
-                          settingsModel: controller.businessSettings.invoicePrintSettingsModel(),
+                          settingsModel: controller.businessSettings
+                              .invoicePrintSettingsModel(),
                           invoiceModel: controller.getInvoiceData(),
-                          userInfo: controller.userInfo?? UserInfo(),
+                          userInfo: controller.userInfo ?? UserInfo(),
                         );
                       }
-
                     },
                     child: Container(
                       height: 87,
