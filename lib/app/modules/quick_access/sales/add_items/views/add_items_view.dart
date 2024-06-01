@@ -454,7 +454,9 @@ class AddItemsView extends StatelessWidget {
                           child: TextFormField(
                             controller: controller.purchasePriceController,
                             keyboardType: TextInputType.number,
-                            // readOnly: true,
+                            enabled: !(!controller.fromPurchase &&
+                                controller.selectedPartyType != null &&
+                                controller.selectedPartyType != "1"),
                             decoration: InputDecoration(
                               labelText: 'Purchase Price*',
                               hintText: 'Ex. 10',
@@ -465,7 +467,6 @@ class AddItemsView extends StatelessWidget {
                               }
                               return null;
                             },
-
                             inputFormatters: [
                               AcnooInputNumberFormatter.commaSeparator,
                             ],
@@ -480,6 +481,9 @@ class AddItemsView extends StatelessWidget {
                         Expanded(
                           child: TextFormField(
                             controller: controller.salesPriceController,
+                            enabled: !(!controller.fromPurchase &&
+                                controller.selectedPartyType != null &&
+                                controller.selectedPartyType != "3"),
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
                               labelText: 'Sales Price*',
@@ -519,6 +523,9 @@ class AddItemsView extends StatelessWidget {
                               child: TextFormField(
                                 controller: controller.dealerPriceController,
                                 keyboardType: TextInputType.number,
+                                enabled: !(!controller.fromPurchase &&
+                                    controller.selectedPartyType != null &&
+                                    controller.selectedPartyType != "2"),
                                 decoration: InputDecoration(
                                   labelText: 'Dealer Price',
                                   hintText: 'Ex. 1000',
@@ -548,6 +555,9 @@ class AddItemsView extends StatelessWidget {
                               child: TextFormField(
                                 controller: controller.wholesalePriceController,
                                 keyboardType: TextInputType.number,
+                                enabled: !(!controller.fromPurchase &&
+                                    controller.selectedPartyType != null &&
+                                    controller.selectedPartyType != "4"),
                                 decoration: InputDecoration(
                                   labelText: 'Wholesale Price',
                                   hintText: 'Ex. 1000',

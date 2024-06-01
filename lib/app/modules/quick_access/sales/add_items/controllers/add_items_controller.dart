@@ -250,13 +250,13 @@ class AddItemsController extends GetxController {
       unit: selectedItem.unit,
       selectedSerialNo: selectedSerial,
       selectedfreeSerialNo: selectedFreeSerial,
-      discount: _selectedPartyType == null || _selectedPartyType == "3"
+      discount: selectedPartyType == null || selectedPartyType == "3"
           ? (_isPercentage
               ? _discountAmount
               : (num.tryParse(discountSalesPriceController.text.removeComma) ??
                   0))
           : 0,
-      discountInPercent: _selectedPartyType == null || _selectedPartyType == "3"
+      discountInPercent: selectedPartyType == null || selectedPartyType == "3"
           ? (_isPercentage
               ? (num.tryParse(discountSalesPriceController.text.removeComma) ??
                   0)
@@ -362,9 +362,9 @@ class AddItemsController extends GetxController {
   //--------Drawer Settings---------//
 
   //--------Calculate discount based on party type---------//
-  String? _selectedPartyType;
+  String? selectedPartyType;
   void calculatePartyDiscount() {
-    num _basePrice = switch (_selectedPartyType) {
+    num _basePrice = switch (selectedPartyType) {
       // "1" => (selectedProduct.value?.purchasePrice ?? 0),
       "2" => (selectedProduct.value?.dealerPrice ?? 0),
       "3" => (selectedProduct.value?.unitPrice ?? 0),
@@ -372,7 +372,7 @@ class AddItemsController extends GetxController {
       _ => (selectedProduct.value?.unitPrice ?? 0),
     };
 
-    String _enteredPriceText = switch (_selectedPartyType) {
+    String _enteredPriceText = switch (selectedPartyType) {
       // "1" => purchasePriceController.text,
       "2" => dealerPriceController.text,
       "3" => salesPriceController.text,
@@ -414,7 +414,7 @@ class AddItemsController extends GetxController {
     isEditMode = Get.arguments?['isEditMode'] ?? false;
 
     _prevWarehouseId = Get.arguments?['warehouseId'];
-    _selectedPartyType = Get.arguments?['party_type'];
+    selectedPartyType = Get.arguments?['party_type'];
     if (!isEditMode) selectedWarehouse = _prevWarehouseId;
 
     _worker = debounce(
