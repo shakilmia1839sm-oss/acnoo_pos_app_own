@@ -46,8 +46,10 @@ class InvoicePrintSettingView extends StatelessWidget {
             Visibility(
               visible: !controller.fromTransaction,
               child: IconButton(
-                onPressed: () =>
-                    controller.scaffoldKey.currentState?.openEndDrawer(),
+                onPressed: () async => await Get.to(
+                  () => InvoicePrintSettingsPage(controller: controller),
+                )?.then((_) => controller.update()),
+                // controller.scaffoldKey.currentState?.openEndDrawer(),
                 icon: Icon(IconlyLight.setting, size: 24),
               ),
             ),

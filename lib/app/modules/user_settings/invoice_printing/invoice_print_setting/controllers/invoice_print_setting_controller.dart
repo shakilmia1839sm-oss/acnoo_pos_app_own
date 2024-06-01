@@ -125,8 +125,6 @@ class InvoicePrintSettingController extends GetxController {
       );
     }
 
-    print(_hasItemDiscount);
-
     final _path = await Get.showOverlay(
       asyncFunction: () async {
         return invoiceType == AcnooInvoiceType.DUE

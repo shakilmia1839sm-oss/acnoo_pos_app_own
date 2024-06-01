@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,8 @@ import '../../../../../data/business/business_settings/business_settings_repo.da
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/invoice_print_setting_controller.dart';
+
+part 'invoice_print_settings_page.dart';
 
 class InvoicePrintDrawerSettings extends StatelessWidget {
   const InvoicePrintDrawerSettings({
