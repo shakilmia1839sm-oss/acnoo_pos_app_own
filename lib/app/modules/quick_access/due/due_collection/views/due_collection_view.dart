@@ -735,7 +735,9 @@ class DueCollectionView extends StatelessWidget {
                                   value: controller.selectedPaymentType.value,
                                   items: controller.paymentTypeRepo.paymentTypes
                                       .where(
-                                          (element) => element.name != "Loan")
+                                        (element) => !(["Loan", "Due"]
+                                            .contains(element.name)),
+                                      )
                                       .map(
                                         (paymentType) => DropdownMenuItem(
                                           child: Text(paymentType.name),

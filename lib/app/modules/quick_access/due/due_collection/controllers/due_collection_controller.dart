@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/data/business/parties/parties_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -17,6 +16,7 @@ import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../purchase/purchase_list/controllers/purchase_list_controller.dart';
+import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../sales/sales_list/controllers/sales_list_controller.dart';
 import '../../due_list/controllers/due_list_controller.dart';
 import '../../model/due_model.dart' as dd;
@@ -169,7 +169,7 @@ class DueCollectionController extends GetxController {
     if (party.partyType == "1") {
       for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
         final _invoice = (dueInv.invoice != null && dueInv.prefix != null)
-            ? "${dueInv.prefix}-${dueInv.invoice}"
+            ? "${dueInv.prefix}${dueInv.invoice}"
             : null;
         partyDueData.add(dd.DueData(
           party: party,
@@ -182,7 +182,7 @@ class DueCollectionController extends GetxController {
     } else {
       for (var dueInv in party.sales ?? <dlm.Purchase>[]) {
         final _invoice = (dueInv.invoice != null && dueInv.prefix != null)
-            ? "${dueInv.prefix}-${dueInv.invoice}"
+            ? "${dueInv.prefix}${dueInv.invoice}"
             : null;
         partyDueData.add(dd.DueData(
           party: party,
