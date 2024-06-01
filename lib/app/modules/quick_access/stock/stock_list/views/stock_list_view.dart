@@ -17,7 +17,7 @@ class StockListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetX<StockListController>(
+    return GetBuilder<StockListController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: const Text('Stock List'),
@@ -140,34 +140,36 @@ class StockListView extends StatelessWidget {
               SizedBox(height: 10),*/
 
               // Overview
-              Row(
-                children: [
-                  Expanded(
-                    child: OverviewContainer(
-                      amount: controller.itemQty.value,
-                      title: "Items Qty",
-                      bgColor: Color(0xffFFECD7),
-                      showDollaSign: false,
+              Obx(
+                () => Row(
+                  children: [
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.itemQty.value,
+                        title: "Items Qty",
+                        bgColor: Color(0xffFFECD7),
+                        showDollaSign: false,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: OverviewContainer(
-                      amount: controller.stockValue.value,
-                      title: "Stock Value",
-                      bgColor: Color(0xffD7FFEE),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.stockValue.value,
+                        title: "Stock Value",
+                        bgColor: Color(0xffD7FFEE),
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: OverviewContainer(
-                      amount: controller.lowStock.value,
-                      title: "Low Stock",
-                      bgColor: Color(0xffFFD9D9),
-                      showDollaSign: false,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OverviewContainer(
+                        amount: controller.lowStock.value,
+                        title: "Low Stock",
+                        bgColor: Color(0xffFFD9D9),
+                        showDollaSign: false,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 10),
 
@@ -212,9 +214,7 @@ class StockListView extends StatelessWidget {
           ).marginSymmetric(horizontal: 20, vertical: 16),
           child: ObxValue(
             (productList) => productList.isEmpty
-                ? AcnooEmptyScreen(
-                    yourMsg: 'No Product Found',
-                  )
+                ? AcnooEmptyScreen(yourMsg: 'No Product Found')
                 : ListView.builder(
                     itemCount: productList.length,
                     itemBuilder: (context, index) {

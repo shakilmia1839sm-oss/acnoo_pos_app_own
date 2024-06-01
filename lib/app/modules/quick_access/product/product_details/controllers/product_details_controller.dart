@@ -9,6 +9,7 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../product_list/controllers/product_list_controller.dart';
+import '../../../stock/stock_list/controllers/stock_list_controller.dart';
 
 class ProductDetailsController extends GetxController {
   late productsModel.Product product;
@@ -86,20 +87,22 @@ class ProductDetailsController extends GetxController {
   }
 
   //-------Update Dependency--------//
-  ProductListController? _productListController;
-  void _findDepency() {
-    if (Get.isRegistered<ProductListController>()) {
-      _productListController = Get.find<ProductListController>();
-    } else {
-      _productListController =
-          Get.put<ProductListController>(ProductListController());
-    }
-  }
-
   void _updateDependency() {
-    _findDepency();
-    if (_productListController != null) {
-      _productListController!.handleSearch();
+    if (Get.isRegistered<ProductListController>()) {
+      Get.find<ProductListController>().handleSearch();
+    } else {
+      Get.put<ProductListController>(ProductListController()).handleSearch();
+    }
+
+    if (Get.isRegistered<StockListController>()) {
+      final _stockController = Get.find<StockListController>();
+      _stockController.getProductData();
+      _stockController.handleSearch();
+    } else {
+      final _stockController =
+          Get.put<StockListController>(StockListController());
+      _stockController.getProductData();
+      _stockController.handleSearch();
     }
   }
 

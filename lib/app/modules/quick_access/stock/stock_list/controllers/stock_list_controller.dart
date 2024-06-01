@@ -21,6 +21,11 @@ class StockListController extends GetxController {
     bool complete = await productsRepo.getProductList() &&
         await categoryRepo.getCategoryList();
     complete ? isLoading(false) : isLoading(true);
+    itemQty(productsRepo.productsModel?.data?.productInfo?.totalQuantity);
+    stockValue(
+      productsRepo.productsModel?.data?.productInfo?.totalPurchasePrice,
+    );
+    lowStock(productsRepo.productsModel?.data?.lowStockItem);
   }
   //-------Get Product List From Repo------//
 
@@ -91,14 +96,7 @@ class StockListController extends GetxController {
 
   @override
   void onInit() async {
-    await getProductData().then((_) {
-      itemQty(productsRepo.productsModel?.data?.productInfo?.totalQuantity);
-      stockValue(
-        productsRepo.productsModel?.data?.productInfo?.totalPurchasePrice,
-      );
-      lowStock(productsRepo.productsModel?.data?.lowStockItem);
-      handleSearch();
-    }).then((_) => update());
+    await getProductData().then((_) => handleSearch()).then((_) => update());
     super.onInit();
   }
 
