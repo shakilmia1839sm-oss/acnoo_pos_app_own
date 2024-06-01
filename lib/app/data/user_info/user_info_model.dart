@@ -288,7 +288,7 @@ class Plan {
   num? duration;
   String? durationType;
   List<Feature>? features;
-  String? status;
+  int? status;
   DateTime? createdAt;
   DateTime? updatedAt;
 
