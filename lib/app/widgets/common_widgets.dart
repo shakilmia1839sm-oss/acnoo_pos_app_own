@@ -719,7 +719,8 @@ class CustomerTile extends StatelessWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Flexible(
+          Expanded(
+            flex: 8,
             child: Text(
               party.name ?? '',
               style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -729,6 +730,7 @@ class CustomerTile extends StatelessWidget {
             ),
           ),
           Flexible(
+            flex: 4,
             child: Text(
               "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs().addCommaSeparator}",
               style: AcnooTextStyle.kSubtitleText.copyWith(
