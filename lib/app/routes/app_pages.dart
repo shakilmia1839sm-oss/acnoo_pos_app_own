@@ -218,12 +218,14 @@ import '../modules/reports/party_statement_report/bindings/party_statement_repor
 import '../modules/reports/party_statement_report/views/party_statement_report_view.dart';
 import '../modules/reports/purchase_report/bindings/purchase_report_binding.dart';
 import '../modules/reports/purchase_report/views/purchase_report_view.dart';
+import '../modules/reports/return_purchase_report/bindings/return_purchase_report_binding.dart';
+import '../modules/reports/return_purchase_report/views/return_purchase_report_view.dart';
 import '../modules/reports/return_sales_report/bindings/return_sales_report_binding.dart';
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/reports/return_purchase_report/bindings/return_purchase_report_binding.dart';
-import '../modules/reports/return_purchase_report/views/return_purchase_report_view.dart';
+import '../modules/user_settings/invoice_printing/set_default_devices/bindings/set_default_devices_binding.dart';
+import '../modules/user_settings/invoice_printing/set_default_devices/views/set_default_devices_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
@@ -982,6 +984,11 @@ class AppPages {
       name: _Paths.RETURN_PURCHASE_REPORT,
       page: () => const ReturnPurchaseReportView(),
       binding: ReturnPurchaseReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.SET_DEFAULT_DEVICES,
+      page: () => const SetDefaultDevicesView(),
+      binding: SetDefaultDevicesBinding(),
     ),
   ];
 }

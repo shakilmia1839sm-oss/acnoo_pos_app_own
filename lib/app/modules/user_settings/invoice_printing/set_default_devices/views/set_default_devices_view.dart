@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'package:get/get.dart';
+
+import '../../../../../widgets/constants.dart';
+import '../controllers/set_default_devices_controller.dart';
+import '../../../../../widgets/common_widgets.dart';
+
+part '_bluetooth_devices_tab.dart';
+
+class SetDefaultDevicesView extends StatelessWidget {
+  const SetDefaultDevicesView({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<SetDefaultDevicesController>(
+      init: SetDefaultDevicesController(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(title: const Text('Set Default Device')),
+        body: DefaultTabController(
+          length: 3,
+          child: AcnooScaffoldContainer(
+            topBar: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AcnooAppColors.kbg2,
+                border: Border(
+                  bottom: BorderSide(
+                    color: AcnooAppColors.kLine,
+                  ),
+                ),
+              ),
+              child: TabBar(
+                tabs: [
+                  "Bluetooth",
+                  "USB",
+                  "WiFi",
+                ].map((_tab) => Tab(child: Text(_tab))).toList(),
+                labelColor: AcnooAppColors.kPrimary,
+                indicator: BoxDecoration(
+                  color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: AcnooAppColors.kPrimary,
+                      width: 1.2,
+                    ),
+                  ),
+                ),
+                unselectedLabelColor: AcnooAppColors.kParagraphColor,
+              ),
+            ),
+            child: TabBarView(
+              children: [
+                __BluetoothDevicesTab(controller: controller),
+                SizedBox(),
+                SizedBox(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
