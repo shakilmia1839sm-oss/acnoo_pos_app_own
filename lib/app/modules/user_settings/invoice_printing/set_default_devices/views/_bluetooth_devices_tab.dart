@@ -78,13 +78,13 @@ class __BluetoothDevicesTab extends StatelessWidget {
                                         fontSize: 16.sp,
                                       ),
                                   subtitle: Text(device.key),
-                                  trailing: _buildSetDefaultButton(
-                                    context,
+                                  trailing: _SetDefaultButton(
                                     isDefault:
                                         device.value["isDefault"] as bool,
                                     onTap: () {
                                       // TODO: Perform other action here to get/set default device
-                                      controller.demoDevices.value.forEach(
+                                      controller.demoBluetoothDevices.value
+                                          .forEach(
                                         (deviceMac, props) {
                                           if (deviceMac == device.key) {
                                             props['isDefault'] = true;
@@ -100,7 +100,7 @@ class __BluetoothDevicesTab extends StatelessWidget {
                               })
                           ],
                         ),
-                        controller.demoDevices,
+                        controller.demoBluetoothDevices,
                       ),
                     ),
                   ),
@@ -134,45 +134,12 @@ class __BluetoothDevicesTab extends StatelessWidget {
                         ),
                 ),
                 child: Text('Scan For New Device'),
-              ).marginSymmetric(horizontal: 20, vertical: 16),
+              ).marginSymmetric(horizontal: 20.w, vertical: 16.h),
               controller.isScanning,
             ),
           ],
         );
       },
-    );
-  }
-
-  Widget _buildSetDefaultButton(
-    BuildContext context, {
-    required bool isDefault,
-    required void Function() onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      splashColor: Colors.red,
-      child: FittedBox(
-        child: Container(
-          constraints: BoxConstraints.tightForFinite(height: 38.w),
-          padding: REdgeInsets.symmetric(
-            horizontal: isDefault ? 14 : 8,
-            vertical: 8,
-          ),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AcnooAppColors.kPrimary.withOpacity(isDefault ? 1 : 0.15),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            isDefault ? 'Default' : 'Set Default',
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: isDefault
-                      ? AcnooAppColors.kWhite
-                      : AcnooAppColors.kPrimary,
-                ),
-          ),
-        ),
-      ),
     );
   }
 

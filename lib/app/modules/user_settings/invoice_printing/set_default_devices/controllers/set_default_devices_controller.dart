@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 class SetDefaultDevicesController extends GetxController {
-  Rx<Map<String, dynamic>> demoDevices = Rx({
+  Rx<Map<String, dynamic>> demoBluetoothDevices = Rx({
     "86:67:7A:3B:9F:11": {
       "name": "PT-280",
       "isDefault": true,
@@ -19,6 +19,7 @@ class SetDefaultDevicesController extends GetxController {
       "isDefault": false,
     },
   });
+  Rx<Map<String, dynamic>> demoWifiDevices = Rx({});
 
   Rx<bool?> isScanning = Rx<bool?>(null);
   RxDouble scanningTimeout = RxDouble(30);
