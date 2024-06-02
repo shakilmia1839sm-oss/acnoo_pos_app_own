@@ -95,24 +95,9 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
           ...widget.controller.drawerSettings["printer_settings"]!.entries
               .map((printer) {
             if (printer.value is! Map) {
-              return Container(
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(
-                      color: AcnooAppColors.kLine,
-                    ),
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Default Preview'),
-                    _defaultPreviewDropdown(
-                      widget.controller.drawerSettings["printer_settings"]![
-                          "default_preview"],
-                    ),
-                  ],
-                ),
+              return _defaultPreviewWidget(
+                widget.controller
+                    .drawerSettings["printer_settings"]!["default_preview"],
               ).marginOnly(bottom: 12);
             } else {
               return switch (printer.key) {
@@ -420,30 +405,14 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
     );
   }
 
-  Widget _defaultPreviewDropdown(String? selectedValue) {
-    return DropdownButton2(
-      style: AcnooDropdownStyle.textStyle,
-      iconStyleData: AcnooDropdownStyle.iconStyle,
-      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-      underline: SizedBox.shrink(),
-      items: [
-        "A4",
-        "Thermal",
-      ]
-          .map(
-            (preview) => DropdownMenuItem(
-              child: Text(preview),
-              value: preview.toUpperCase(),
-            ),
-          )
-          .toList(),
-      value: selectedValue,
-      onChanged: (newValue) => setState(() {
-        widget.controller.drawerSettings['printer_settings']
-            ?['default_preview'] = newValue;
-        widget.controller.update();
-      }),
+  Widget _defaultPreviewWidget(String? selectedValue) {
+    return BuildToggleRow(
+      title: "Make Thermal Printer Default",
+      value: selectedValue == "A4",
+      onChanged: (value) => setState(
+        () => widget.controller.drawerSettings['printer_settings']
+            ?['default_preview'] = value ? "A4" : "Thermal",
+      ),
     );
   }
 
@@ -526,36 +495,10 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
           ),
           const RSizedBox(height: 4),
 
-          Container(
-            padding: REdgeInsets.fromLTRB(0, 16, 0, 16),
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(
-                  color: AcnooAppColors.kLine,
-                ),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Text(
-                    'Set default thermal printer',
-                    style: AcnooDropdownStyle.textStyle,
-                  ),
-                ),
-                Icon(
-                  FeatherIcons.chevronRight,
-                  color: AcnooAppColors.kParagraphColor,
-                )
-              ],
-            ),
-          ),
-
           ...widget.controller.drawerSettings["printer_settings"]!.entries
               .map((printer) {
             if (printer.value is! Map) {
-              return _defaultPreviewDropdown(
+              return _defaultPreviewWidget(
                 widget.controller
                     .drawerSettings["printer_settings"]!["default_preview"],
               ).marginOnly(bottom: 12);
@@ -856,8 +799,35 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
                   ),
               };
             }
-          }),
+          }).toList()
+            ..insert(1, __buildDefaultThermalNavTile()),
         ],
+      ),
+    );
+  }
+
+  Widget __buildDefaultThermalNavTile() {
+    return Container(
+      margin: REdgeInsets.fromLTRB(0, 0, 0, 16),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: AcnooAppColors.kLine,
+          ),
+        ),
+      ),
+      child: ListTile(
+        onTap: () => Get.toNamed('/set-default-devices'),
+        contentPadding: REdgeInsets.fromLTRB(0, 0, 0, 6),
+        visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+        title: Text(
+          'Set default thermal printer',
+          style: AcnooDropdownStyle.textStyle,
+        ),
+        trailing: Icon(
+          FeatherIcons.chevronRight,
+          color: AcnooAppColors.kParagraphColor,
+        ),
       ),
     );
   }
@@ -886,39 +856,14 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
     );
   }
 
-  Widget _defaultPreviewDropdown(String? value) {
-    bool _isThermalDefault = value == "Thermal";
+  Widget _defaultPreviewWidget(String? selectedValue) {
     return BuildToggleRow(
-      title: "Set default thermal printer",
-      value: _isThermalDefault,
-      onChanged: (value) => setState(() {
-        if (value) {}
-      }),
+      title: "Make Thermal Printer Default",
+      value: selectedValue == "Thermal",
+      onChanged: (value) => setState(
+        () => widget.controller.drawerSettings['printer_settings']
+            ?['default_preview'] = value ? "Thermal" : "A4",
+      ),
     );
-
-    // DropdownButton2(
-    //   style: AcnooDropdownStyle.textStyle,
-    //   iconStyleData: AcnooDropdownStyle.iconStyle,
-    //   dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-    //   menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-    //   underline: SizedBox.shrink(),
-    //   items: [
-    //     "A4",
-    //     "Thermal",
-    //   ]
-    //       .map(
-    //         (preview) => DropdownMenuItem(
-    //           child: Text(preview),
-    //           value: preview.toUpperCase(),
-    //         ),
-    //       )
-    //       .toList(),
-    //   value: selectedValue,
-    //   onChanged: (newValue) => setState(() {
-    //     widget.controller.drawerSettings['printer_settings']
-    //         ?['default_preview'] = newValue;
-    //     widget.controller.update();
-    //   }),
-    // );
   }
 }

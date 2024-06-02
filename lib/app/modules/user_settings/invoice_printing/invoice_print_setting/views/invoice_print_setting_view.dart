@@ -56,6 +56,7 @@ class InvoicePrintSettingView extends StatelessWidget {
           ],
         ),
 
+        /*
         endDrawer: (controller.fromTransaction)
             ? null
             : InvoicePrintDrawerSettings(controller: controller),
@@ -68,6 +69,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                     message: error,
                   ),
                 ),
+        */
 
         //Action Button
         bottomNavigationBar: DecoratedBox(
