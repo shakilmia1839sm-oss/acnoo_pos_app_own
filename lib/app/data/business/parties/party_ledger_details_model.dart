@@ -26,7 +26,9 @@ class Data {
   num? salePurchaseTotal;
   num? currentDue;
   num? collectPaymentDue;
+  num? salePurchasePaid;
   num? totalTransaction;
+  num? currentBalance;
 
   Data({
     this.party,
@@ -34,7 +36,9 @@ class Data {
     this.salePurchaseTotal,
     this.currentDue,
     this.collectPaymentDue,
+    this.salePurchasePaid,
     this.totalTransaction,
+    this.currentBalance,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -45,7 +49,9 @@ class Data {
         salePurchaseTotal: json["salePurchaseTotal"],
         currentDue: json["currentDue"],
         collectPaymentDue: json["collectPaymentDue"],
+        salePurchasePaid: json["salePurchasePaid"],
         totalTransaction: json["totalTransaction"],
+        currentBalance: json["currentBalance"],
       );
 
   Map<String, dynamic> toJson() => {

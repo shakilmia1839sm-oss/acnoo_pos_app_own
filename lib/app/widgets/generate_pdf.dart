@@ -730,7 +730,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
     if (_transactionType == 'sale') {
       final _debit = (transaction.transactionable?.grandTotal ?? 0);
       final _credit = 0;
-      final _balance = _currentDue.last + _debit;
+      final _balance = (_currentDue.lastOrNull ?? 0) + _debit;
 
       _debits.add(_debit);
       _credits.add(_credit);
@@ -770,7 +770,24 @@ FutureOr<String?> generateLedgerDetailsPdf({
     _currentDue.add(_isDue ? _debitBalance : _creditBalance * (-1));
   }
 
-  _addOpeningBalance();
+  void _checkCurrentBalance() {
+    if (fromDate == null || _party == null || _party.createdAt == null) return;
+
+    final _fromDate = DateTime.parse(
+      fromDate.split('/').reversed.toList().join('-'),
+    );
+    final _partyCretedAt = DateTime.parse(
+      _party.createdAt!.toIso8601String().substring(0, 10),
+    );
+
+    final _showOpeningBalance = _fromDate.isBefore(_partyCretedAt) ||
+        _fromDate.isAtSameMomentAs(_partyCretedAt);
+
+    if (_showOpeningBalance) return _addOpeningBalance();
+  }
+
+  _checkCurrentBalance();
+
   ledgerDetails.pagination?.transactions?.forEach((transaction) {
     final _transactionMode = switch (transaction.transactionableType) {
       'Sale' || 'Purchase' => 'Credit ${transaction.transactionableType}',
@@ -863,7 +880,8 @@ FutureOr<String?> generateLedgerDetailsPdf({
         __PartyLedgerDetailsSum(
           totalDebit: _debits.fold<num>(0, (p, eV) => p + eV),
           totalCredit: _credits.fold<num>(0, (p, eV) => p + eV),
-          closingBalance: _currentDue.last,
+          totalBalance: _currentDue.last,
+          closingBalance: ledgerDetails.currentBalance ?? 0,
         ),
       ];
     },
@@ -4721,9 +4739,11 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
   final num totalDebit;
   final num totalCredit;
   final num closingBalance;
+  final num totalBalance;
   __PartyLedgerDetailsSum({
     required this.totalDebit,
     required this.totalCredit,
+    required this.totalBalance,
     required this.closingBalance,
   });
   @override
@@ -4768,7 +4788,7 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
 
                 // Total Balance
                 pw.Text(
-                  "${AcnooUtils.businessCurrency}${closingBalance.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${totalBalance.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: _cellStyle.copyWith(
                     fontWeight: pw.FontWeight.bold,
