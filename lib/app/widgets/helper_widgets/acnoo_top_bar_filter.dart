@@ -13,9 +13,11 @@ class AcnooTopbarFilter extends StatefulWidget {
   const AcnooTopbarFilter({
     super.key,
     this.onSelectDate,
+    this.selectedFilter = 'Daily',
   });
 
   final void Function(String fromDate, String toDate)? onSelectDate;
+  final selectedFilter;
 
   @override
   State<AcnooTopbarFilter> createState() => _AcnooTopbarFilterState();
@@ -132,7 +134,8 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
   void initState() {
     _fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
     _toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-    _selectedFilter = _filters.first;
+    _selectedFilter = widget.selectedFilter;
+    selectFilter(_selectedFilter);
     widget.onSelectDate?.call(_fromDate, _toDate);
 
     super.initState();

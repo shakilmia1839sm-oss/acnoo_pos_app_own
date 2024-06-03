@@ -5,6 +5,7 @@ import 'package:electronics_pos/app/data/business/dashboard_overview/overview_re
 import 'package:electronics_pos/app/data/business/dashboard_overview/purchase_overview_model.dart';
 import 'package:electronics_pos/app/data/business/dashboard_overview/sales_overview_model.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/business/dashboard_overview/item_overview_model.dart';
@@ -23,7 +24,7 @@ class DashboardController extends GetxController {
     // incomeExpenseOverviewData("Daily");
     // saleGraphData("Weekly");
     // purchaseGraphData("Weekly");
-    overviewData(selectedSalesGraphFilter);
+    overviewData();
     super.onInit();
   }
 
@@ -46,7 +47,8 @@ class DashboardController extends GetxController {
   var selectedPurchaseFilter = 'Daily';
   var selectedIncomeExpenseFilter = 'Daily';
   var selectedPurchaseGraphFilter = 'Weekly';
-
+  String? fromDate;
+  String? toDate;
   var selectedSalesGraphFilter = 'Monthly';
   var overviewModel = OverviewModel().obs;
   ItemOverviewModel itemOverviewModel = ItemOverviewModel();
@@ -59,11 +61,11 @@ class DashboardController extends GetxController {
   var splineAreaPurchaseData = <SplineAreaData>[].obs;
 
 
-  Future<void> overviewData(String filter) async {
+  Future<void> overviewData() async {
     overviewModel.value = OverviewModel();
     splineAreaData.clear();
     splineAreaPurchaseData.clear();
-    await overviewRepo.getOverview(getFromAndToDate(filter)).then((itemData) {
+    await overviewRepo.getOverview(fromDate ?? DateFormat("dd/MM/yyyy").format(DateTime.now().subtract(Duration(days: 30))), toDate ?? DateFormat("dd/MM/yyyy").format(DateTime.now())).then((itemData) {
       overviewModel.value = itemData ?? OverviewModel();
       if(itemData?.dataa?.purchasechart?[0].datac?.isNotEmpty ?? true){
         for(Datac element in itemData ?.dataa?.purchasechart?[0].datac ??[]){

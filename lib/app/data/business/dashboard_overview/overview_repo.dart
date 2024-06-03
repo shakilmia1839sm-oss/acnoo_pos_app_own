@@ -80,13 +80,13 @@ class OverviewRepository {
     return null;
   }
 
-  Future<OverviewModel?> getOverview(DateTime from) async {
+  Future<OverviewModel?> getOverview(String from, String to) async {
     try {
       String token = await _getJWT();
-      String fromDate = DateFormat("dd/MM/yyyy").format(from);
-      String toDate = DateFormat("dd/MM/yyyy").format(DateTime.now());
+      // String fromDate = DateFormat("dd/MM/yyyy").format(DateTime.parse(from));
+      // String toDate = DateFormat("dd/MM/yyyy").format(DateTime.parse(to));
       dio.Response _response = await _dioClient.get(
-        apiConf.overviewApp + "?from_date=$fromDate&to_date=$toDate",
+        apiConf.overviewApp + "?from_date=$from&to_date=$to",
         options: dio.Options(
           headers: _getHeaders(token: token),
         ),
