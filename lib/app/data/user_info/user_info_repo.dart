@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../services/api_services/api_const.dart';
+import '../../../core/exceptions/network_exeception.dart';
 import '../../../services/storage_service/local_storage_service.dart';
 import '../auth/business_categories.dart' as businessCategories;
 import 'invoice_prefix_model.dart' as ivPx;
@@ -153,51 +154,51 @@ class _UserInfoRepo {
     num? openingBalance,
     File? profileImage,
   }) async {
-    http.MultipartRequest request = http.MultipartRequest(
-      "POST",
-      Uri.parse(_apiConf.baseUrl + _apiConf.profileUpdate),
-    );
+    final _formData = dio.FormData.fromMap({
+      "name": fullName,
+      "business_category_id": businessCategoryID,
+      "business_name": businessName,
+      "phone": phoneNumber,
+      "balance": openingBalance,
+      "lang": lang,
+      "business_address": companyAddress,
+      "image": profileImage == null
+          ? null
+          : dio.MultipartFile.fromFile(profileImage.path),
+    });
 
-    // Add fields to the request if they are not null
-    if (fullName != null) request.fields["name"] = fullName;
-    request.fields["business_category_id"] = businessCategoryID.toString();
-    request.fields["business_name"] = businessName;
-    if (phoneNumber != null) request.fields["phone"] = phoneNumber;
-    if (openingBalance != null)
-      request.fields["balance"] = openingBalance.toString();
-    if (lang != null) request.fields["lang"] = lang;
-    if (companyAddress != null)
-      request.fields["business_address"] = companyAddress;
-
-    // Add image to the request if available
-    if (profileImage != null) {
-      request.files.add(
-        await http.MultipartFile.fromPath(
-          "image",
-          File(profileImage.path).path,
-        ),
-      );
-    }
-
-    // Set authorization header
-    request.headers.addAll(
-      {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
+    final _cancelToken = dio.CancelToken();
     try {
-      var response = await http.Response.fromStream(await request.send());
+      dio.Response _response = await _dioClient
+          .post(
+        _apiConf.profileUpdate,
+        options: dio.Options(headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        }),
+        data: _formData,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
+      );
 
       return {
-        "statusCode": response.statusCode,
-        "message": jsonDecode(response.body),
+        "statusCode": _response.statusCode,
+        "message": _response.data,
       };
-    } on http.ClientException catch (e) {
+    } on dio.DioException catch (e) {
       return {
-        "statusCode": -1,
-        "message": e.message,
+        "statusCode": e.response?.statusCode ?? -1,
+        "message": e.response?.statusMessage,
       };
     }
   }
