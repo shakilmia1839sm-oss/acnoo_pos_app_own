@@ -265,6 +265,7 @@ class Transactionable {
   int? purchaseId;
   int? partyId;
   int? userId;
+  num? ledgerBalance;
   User? user;
   String? prefix;
   String? invoice;
@@ -315,6 +316,7 @@ class Transactionable {
     this.businessId,
     this.saleId,
     this.partyId,
+    this.ledgerBalance,
     this.userId,
     this.user,
     this.prefix,
@@ -370,6 +372,7 @@ class Transactionable {
         saleId: json["sale_id"],
         partyId: json["party_id"],
         userId: json["user_id"],
+        ledgerBalance: json["ledger_balance"],
         user: json["user"] == null ? null : User.fromJson(json['user']),
         prefix: json["prefix"],
         invoice: json["invoice"],
@@ -442,6 +445,7 @@ class Transactionable {
         "sale_id": saleId,
         "party_id": partyId,
         "user_id": userId,
+        "ledger_balance": ledgerBalance,
         "user": user?.toJson(),
         "prefix": prefix,
         "invoice": invoice,

@@ -7,10 +7,7 @@ import '../../../../widgets/constants.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
-import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../../../../widgets/helper_widgets/acnoo_search_field.dart';
-import '../../../../data/business/parties/party_ledger_details_model.dart'
-    as pldm;
 
 import '../controllers/party_statement_report_controller.dart';
 
@@ -22,7 +19,7 @@ class PartyStatementReportView extends StatelessWidget {
     return GetBuilder<PartyStatementReportController>(
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _size = constraints.biggest;
+          // final _size = constraints.biggest;
 
           return Scaffold(
             appBar: AppBar(
@@ -162,109 +159,10 @@ class PartyStatementReportView extends StatelessWidget {
                   pagingController: controller.transactionPaging,
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
-                  builderDelegate: PagedChildBuilderDelegate<pldm.Transaction>(
+                  builderDelegate:
+                      PagedChildBuilderDelegate<Map<String, dynamic>>(
                     itemBuilder: (context, item, index) {
-                      final _hasReturn =
-                          item.transactionable?.returnStatus != null;
-
-                      final _hasDue =
-                          (item.transactionable?.payableDueAmount ?? 0) > 0;
-
-                      final _showItem = switch (
-                          item.transactionableType?.trim().toLowerCase()) {
-                        "paid sale" || "paid purchase" => false,
-                        _ => true,
-                      };
-
-                      return !_showItem
-                          ? SizedBox.shrink()
-                          : TransactionOverviewCard(
-                              // customerName: _partyName ?? 'N/A',
-                              showMultiStatus: true,
-                              multiStatus: [
-                                item.transactionableType!,
-                                !_hasDue ? "Paid" : "Due",
-                                if (_hasReturn)
-                                  item.transactionable!.returnStatus!
-                                      .displayTag!,
-                              ],
-                              status: <String, Color>{
-                                item.transactionableType!: switch (
-                                    item.transactionableType) {
-                                  "Sale" ||
-                                  "Due Collect" ||
-                                  "Installment" =>
-                                    AcnooAppColors.k09,
-                                  "Due Payment" ||
-                                  "Purchase" =>
-                                    AcnooAppColors.k05,
-                                  _ => Colors.transparent,
-                                },
-                                "Paid": AcnooAppColors.k09,
-                                "Due": AcnooAppColors.k05,
-                                "Return": AcnooAppColors.k07,
-                              },
-                              invoiceNumber: (item.transactionable?.prefix !=
-                                          null &&
-                                      item.transactionable?.invoice != null)
-                                  ? "${item.transactionable?.prefix}${item.transactionable?.invoice}"
-                                  : 'N/A',
-                              invoiceDate: item.transactionableDate!,
-                              calcValues: <String, num>{
-                                "Total": switch (item.transactionableType
-                                    ?.trim()
-                                    .toLowerCase()) {
-                                  // For Sale & Purchase
-                                  "sale" ||
-                                  "purchase" =>
-                                    item.transactionable?.grandTotal ?? 0,
-
-                                  // For Due Collect/Payment
-                                  "due payment" ||
-                                  "due collect" =>
-                                    item.transactionable?.dueAmount ?? 0,
-                                  _ => 0,
-                                },
-                                "Paid": switch (item.transactionableType
-                                    ?.trim()
-                                    .toLowerCase()) {
-                                  // For Sale & Purchase
-                                  "sale" ||
-                                  "purchase" =>
-                                    item.transactionable?.paidAmount ?? 0,
-
-                                  // For Due Collect/Payment
-                                  "due payment" ||
-                                  "due collect" =>
-                                    item.transactionable?.amount ?? 0,
-                                  _ => 0,
-                                },
-                                "Due": switch (item.transactionableType
-                                    ?.trim()
-                                    .toLowerCase()) {
-                                  // For Sale & Purchase
-                                  "sale" ||
-                                  "purchase" =>
-                                    item.transactionable?.dueAmount ?? 0,
-
-                                  // For Due Collect/Payment
-                                  "due payment" ||
-                                  "due collect" =>
-                                    item.transactionable?.remainingDueAmount ??
-                                        0,
-                                  _ => 0,
-                                },
-                              },
-                              calcValuesStyle: <String, TextStyle?>{
-                                "Due": Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      color: Colors.red,
-                                      fontWeight: FontWeight.w500,
-                                    )
-                              },
-                            );
+                      return _buildStatementTile(item);
                     },
                   ),
                 ),
@@ -274,5 +172,9 @@ class PartyStatementReportView extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Widget _buildStatementTile(Map<String, dynamic> item) {
+    return Container();
   }
 }
