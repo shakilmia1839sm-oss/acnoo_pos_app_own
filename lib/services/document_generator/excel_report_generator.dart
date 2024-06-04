@@ -1326,7 +1326,7 @@ class AcnooExcelReportGenerator {
     // Company Info
     _sheet1.merge(
       CellIndex.indexByString("A1"),
-      CellIndex.indexByString("G6"),
+      CellIndex.indexByString("I6"),
       customValue: TextCellValue(
         '${_userInfo?.business?.name ?? "N/A"}\nDue Collection Report\nDuration: ${fromDate ?? ''} to ${toDate ?? ''}',
       ),
@@ -1338,37 +1338,121 @@ class AcnooExcelReportGenerator {
       "Date",
       "Invoice",
       "Party Name",
+      "Phone Number",
       "Total",
       "Paid",
-      "Due"
+      "Due",
+      "Balance",
     ].map((columnName) => TextCellValue(columnName)).toList();
-    _sheet1.insertRowIterables(_headerRow, 7);
+    _sheet1.insertRowIterables(_headerRow, 6);
 
-    // Sale List
-    collectionList.asMap().entries.forEach((collection) {
-      List<List<CellValue>> _cells = [];
-      if (collection.value.dueCollects?.isNotEmpty == true) {
-        collection.value.dueCollects?.forEach((dueCollect) {
-          final _slNo = IntCellValue(_cells.length + 1);
-          final _date = switch (dueCollect.collectDate) {
-            null => TextCellValue('N/A'),
-            _ => DateTimeCellValue.fromDateTime(dueCollect.collectDate!),
-          };
-          final _invoice = TextCellValue(
-            (dueCollect.prefix != null && dueCollect.invoice != null)
-                ? "${dueCollect.prefix}${dueCollect.invoice}"
-                : "N/A",
-          );
-          final _partyName = TextCellValue(
-            collection.value.party?.name ?? 'N/A',
-          );
+    int _startRow = 8;
+    int end = 8;
+    for (int i = 0; i < collectionList.length; i++) {
+      final _transaction = collectionList[i];
+      final _dueCollects = _transaction.dueCollects ?? [];
 
-          final _totalAmount = DoubleCellValue(
-            (collection.value.dueAmount ?? 0).toDouble(),
-          );
-        });
-      }
-    });
+      final _date = (_transaction.dueCollects?.isNotEmpty == true)
+          ? _transaction.saleDate
+          : (_transaction.duePayments?.isNotEmpty == true)
+              ? _transaction.purchaseDate
+              : null;
+
+      end = _startRow + _dueCollects.length + 2;
+      // Merge S.L Field
+      _sheet1.merge(
+        CellIndex.indexByString("A$_startRow"),
+        CellIndex.indexByString("A$end"),
+        // customValue: IntCellValue(1),
+      );
+
+      // Merge Date Field
+      _sheet1.merge(
+        CellIndex.indexByString("B$_startRow"),
+        CellIndex.indexByString("B$end"),
+        customValue: _date == null
+            ? TextCellValue('N/A')
+            : DateTimeCellValue.fromDateTime(_date),
+      );
+
+      // Insert Invoice Row
+      final _invoice =
+          _transaction.prefix != null && _transaction.invoice != null
+              ? "${_transaction.prefix}${_transaction.prefix}"
+              : "N/A";
+      _sheet1
+          .cell(
+            CellIndex.indexByColumnRow(columnIndex: 2, rowIndex: _startRow - 1),
+          )
+          .value = TextCellValue(_invoice);
+
+      // Insert Party Name
+      _sheet1
+          .cell(
+            CellIndex.indexByColumnRow(
+              columnIndex: 3,
+              rowIndex: _startRow - 1,
+            ),
+          )
+          .value = TextCellValue(_transaction.party?.name ?? 'N/A');
+
+      // Insert Party Phone Number
+      _sheet1
+          .cell(
+            CellIndex.indexByColumnRow(
+              columnIndex: 4,
+              rowIndex: _startRow - 1,
+            ),
+          )
+          .value = TextCellValue(_transaction.party?.phone ?? 'N/A');
+
+      // Insert Invoice Total Amount
+      _sheet1
+          .cell(
+            CellIndex.indexByColumnRow(
+              columnIndex: 5,
+              rowIndex: _startRow - 1,
+            ),
+          )
+          .value = DoubleCellValue((_transaction.grandTotal ?? 0).toDouble());
+
+      // Insert Invoice Paid Amount
+      _sheet1
+          .cell(
+            CellIndex.indexByColumnRow(
+              columnIndex: 6,
+              rowIndex: _startRow - 1,
+            ),
+          )
+          .value = DoubleCellValue((_transaction.paidAmount ?? 0).toDouble());
+
+      // Insert Invoice Due Amount
+      _sheet1
+          .cell(
+            CellIndex.indexByColumnRow(
+              columnIndex: 6,
+              rowIndex: _startRow - 1,
+            ),
+          )
+          .value = DoubleCellValue((_transaction.dueAmount ?? 0).toDouble());
+
+      // Merge Balance Field
+      _sheet1.merge(
+        CellIndex.indexByString("I$_startRow"),
+        CellIndex.indexByString("I$end"),
+        customValue: DoubleCellValue(
+          (_transaction.payableDueAmount ?? 0).toDouble(),
+        ),
+      );
+
+      // Inner Header
+      // final _innerHeaders = ["S.L", "Date", "PaymentSlip", "Amount"]
+      //     .map((innerHeader) => TextCellValue(innerHeader))
+      //     .toList();
+      // _sheet1.insertRowIterables(_innerHeaders, _startRow);
+
+      _startRow = end + 1;
+    }
 
     // Bottom Row
     _sheet1.merge(
@@ -1377,71 +1461,68 @@ class AcnooExcelReportGenerator {
         rowIndex: _sheet1.rows.length + 1,
       ),
       CellIndex.indexByColumnRow(
-        columnIndex: 3,
+        columnIndex: 7,
         rowIndex: _sheet1.rows.length + 1,
       ),
       customValue: TextCellValue('Total'),
     );
 
-    final _totalBillCelll = _sheet1.cell(
-      CellIndex.indexByColumnRow(
-        columnIndex: 4,
-        rowIndex: _sheet1.rows.length - 1,
-      ),
-    );
-    _totalBillCelll.value = FormulaCellValue(
-      'SUM(E8:E${_sheet1.rows.length - 1})',
-    );
-
-    final _totalPaidCelll = _sheet1.cell(
-      CellIndex.indexByColumnRow(
-        columnIndex: 5,
-        rowIndex: _sheet1.rows.length - 1,
-      ),
-    );
-    _totalPaidCelll.value = FormulaCellValue(
-      'SUM(F8:F${_sheet1.rows.length - 1})',
-    );
-
     final _totalDueCelll = _sheet1.cell(
       CellIndex.indexByColumnRow(
-        columnIndex: 6,
+        columnIndex: 8,
         rowIndex: _sheet1.rows.length - 1,
       ),
     );
     _totalDueCelll.value = FormulaCellValue(
-      'SUM(G8:G${_sheet1.rows.length - 1})',
+      'SUM(I8:I${_sheet1.rows.length - 1})',
     );
 
     //-------------Cell Styling-------------//
     final columnStyles = {
       // S.L
-      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
-
-      // Party Name
-      1: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
-
-      // Mobile Number
-      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
-
-      // Party Type
-      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
-
-      // Total Amount
-      4: _cellStyle.copyWith(
+      0: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
-        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+        verticalAlignVal: VerticalAlign.Center,
       ),
 
-      // Paid Amount
+      // Date Field
+      1: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        verticalAlignVal: VerticalAlign.Center,
+        numberFormat: CustomDateTimeNumFormat(formatCode: 'DD/MM/yyyy'),
+      ),
+
+      // Invoice Field
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Name
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Phone Number
+      4: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Total Amount
       5: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
         numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
       ),
 
-      // Due Amount
+      // Paid Amount
       6: _cellStyle.copyWith(
         horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Due Amount
+      7: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Balance
+      8: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        verticalAlignVal: VerticalAlign.Center,
         numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
       ),
     };
@@ -1464,8 +1545,7 @@ class AcnooExcelReportGenerator {
     // Other Row
     for (var i = 8; i <= _sheet1.rows.length; i++) {
       _sheet1.row(i).forEach(
-            (cell) =>
-                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+            (cell) => cell?.cellStyle = columnStyles[cell.columnIndex],
           );
     }
 
