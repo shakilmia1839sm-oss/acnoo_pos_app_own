@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:excel/excel.dart';
+import 'package:intl/intl.dart';
 
 import '../../app/data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../app/data/business/sales/sale/return_sales_model.dart' as rslm;
@@ -1363,7 +1364,7 @@ class AcnooExcelReportGenerator {
       _sheet1.merge(
         CellIndex.indexByString("A$_startRow"),
         CellIndex.indexByString("A$end"),
-        // customValue: IntCellValue(1),
+        customValue: IntCellValue(i+1),
       );
 
       // Merge Date Field
@@ -1372,7 +1373,7 @@ class AcnooExcelReportGenerator {
         CellIndex.indexByString("B$end"),
         customValue: _date == null
             ? TextCellValue('N/A')
-            : DateTimeCellValue.fromDateTime(_date),
+            : TextCellValue(DateFormat('d MMM, yyyy').format(_date)),
       );
 
       // Insert Invoice Row
@@ -1446,10 +1447,10 @@ class AcnooExcelReportGenerator {
       );
 
       // Inner Header
-      // final _innerHeaders = ["S.L", "Date", "PaymentSlip", "Amount"]
-      //     .map((innerHeader) => TextCellValue(innerHeader))
-      //     .toList();
-      // _sheet1.insertRowIterables(_innerHeaders, _startRow);
+      final _innerHeaders = [" S.L ", " Date ", "PaymentSlip", "Amount"]
+          .map((innerHeader) => TextCellValue(innerHeader))
+          .toList();
+      _sheet1.insertRowIterables(_innerHeaders, _startRow,startingColumn: 2);
 
       _startRow = end + 1;
     }
