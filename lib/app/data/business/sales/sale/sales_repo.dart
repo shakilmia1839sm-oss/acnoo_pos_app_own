@@ -201,7 +201,6 @@ class _SalesRepository {
     String? transactionID,
 
     //Cheque Payment
-    String? chequeNo,
     File? image,
     String? note,
   }) async {

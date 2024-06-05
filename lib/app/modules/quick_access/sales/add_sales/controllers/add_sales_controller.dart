@@ -860,6 +860,12 @@ class AddSalesController extends GetxController {
           break;
         }
 
+      case 3:
+        {
+          _tranctionID = chequeNumberController.text;
+          break;
+        }
+
       // Mobile Bank Payment
       case 4:
         {
@@ -963,7 +969,6 @@ class AddSalesController extends GetxController {
         // Bank & Mobile Banking
         bankID: _bankID,
         transactionID: _tranctionID,
-        chequeNo: chequeNumberController.text,
 
         note: descriptionController.text,
         image: image.value,

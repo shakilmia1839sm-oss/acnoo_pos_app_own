@@ -2268,6 +2268,8 @@ class AddSalesView extends StatelessWidget {
                       child: Padding(
                         padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
                         child: TextFormField(
+                          controller: controller.chequeNumberController,
+                          keyboardType: TextInputType.text,
                           decoration: InputDecoration(
                             labelText: 'Cheque No.',
                             hintText: 'Enter Cheque No.',
