@@ -17,7 +17,7 @@ class PartyStatementReportController extends GetxController {
   String? partyName = Get.arguments?['partyName'];
   late final searchController = TextEditingController();
 
-  RxNum totalTransaction = RxNum(0);
+  RxNum totalPaid = RxNum(0);
   RxNum totalDue = RxNum(0);
   RxNum closingBalance = RxNum(0);
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
@@ -73,7 +73,7 @@ class PartyStatementReportController extends GetxController {
               'transactionInvoice': '',
               'transactionDate': _party?.createdAt == null
                   ? "N/A"
-                  : DateFormat().format(_party!.createdAt!),
+                  : DateFormat("dd MMM yyyy").format(_party!.createdAt!),
               'transactionAmount':
                   num.tryParse(_party?.balanceInfo?.openingBalance ?? '0') ?? 0,
               'ledgerBalance':
@@ -89,9 +89,17 @@ class PartyStatementReportController extends GetxController {
             (transaction) {
               final Map<String, dynamic> _items = {};
               _items['transactionMode'] = transaction.transactionableType;
-              _items['transactionInvoice'] =
-                  transaction.transactionable?.invoice;
-              _items['transactionDate'] = transaction.transactionableDate;
+              _items['transactionInvoice'] = (transaction
+                              .transactionable?.prefix ==
+                          null &&
+                      transaction.transactionable?.invoice == null)
+                  ? 'N/A'
+                  : '${transaction.transactionable!.prefix}${transaction.transactionable!.invoice}';
+              _items['transactionDate'] =
+                  transaction.transactionableDate == null
+                      ? "N/A"
+                      : DateFormat("dd MMM yyyy")
+                          .format(transaction.transactionableDate!);
 
               _items['transactionAmount'] =
                   transaction.transactionable?.grandTotal ??
@@ -114,8 +122,9 @@ class PartyStatementReportController extends GetxController {
           transactionPaging.appendPage(_newItems, nextPageKey);
         }
       }
-      totalTransaction(_data?.data?.totalTransaction ?? 0);
+      totalPaid(_data?.data?.salePurchasePaid ?? 0);
       totalDue(_data?.data?.currentDue ?? 0);
+      closingBalance(_data?.data?.currentBalance ?? 0);
     } catch (error) {
       transactionPaging.error = error;
     }

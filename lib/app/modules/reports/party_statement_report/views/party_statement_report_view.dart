@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../widgets/constants.dart';
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
@@ -114,8 +115,8 @@ class PartyStatementReportView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: OverviewContainer(
-                            amount: controller.totalTransaction.value,
-                            title: 'Total Transaction',
+                            amount: controller.totalPaid.value,
+                            title: 'Paid Amount',
                             bgColor: Color(0xffD7FFEE),
                           ),
                         ),
@@ -123,7 +124,7 @@ class PartyStatementReportView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             amount: controller.totalDue.value,
-                            title: 'Total Due',
+                            title: 'Due Amount',
                             bgColor: Color(0xffFFD9D9),
                           ),
                         ),
@@ -162,10 +163,42 @@ class PartyStatementReportView extends StatelessWidget {
                   builderDelegate:
                       PagedChildBuilderDelegate<Map<String, dynamic>>(
                     itemBuilder: (context, item, index) {
-                      return _buildStatementTile(item);
+                      return _buildStatementTile(context, item);
                     },
                   ),
                 ),
+              ),
+            ),
+            bottomNavigationBar: DecoratedBox(
+              decoration: BoxDecoration(color: AcnooAppColors.kWhite),
+              child: ObxValue(
+                (closingBalance) {
+                  final _textStyle =
+                      Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            color: (closingBalance.value <= 0)
+                                ? AcnooAppColors.k05
+                                : AcnooAppColors.k09,
+                            fontWeight: FontWeight.w600,
+                          );
+                  return Container(
+                    color: _textStyle?.color?.withOpacity(0.125),
+                    padding: REdgeInsets.fromLTRB(20, 16, 20, 14),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Closing Due Balance: ',
+                          style: _textStyle,
+                        ),
+                        Text(
+                          "${AcnooUtils.businessCurrency}${closingBalance.value.addCommaSeparator}",
+                          style: _textStyle,
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                controller.closingBalance,
               ),
             ),
           );
@@ -174,7 +207,108 @@ class PartyStatementReportView extends StatelessWidget {
     );
   }
 
-  Widget _buildStatementTile(Map<String, dynamic> item) {
-    return Container();
+  Widget _buildStatementTile(BuildContext context, Map<String, dynamic> item) {
+    final bool _isOpeningBalance = item["isOpeningBalance"] ?? false;
+    return Container(
+      padding: REdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      child: Row(
+        children: [
+          // Transaction Details Field
+          Expanded(
+            flex: 4,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item['transactionMode'] ?? 'N/A',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                ),
+                Text(
+                  item['transactionDate'] ?? "N/A",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: 14.sp,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                )
+              ],
+            ),
+          ),
+
+          // Invoice Field
+          Expanded(
+            flex: 3,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _isOpeningBalance
+                      ? 'Invocie'
+                      : "#${item['transactionInvoice'] ?? 'N/A'}",
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.normal,
+                        fontSize: 16.sp,
+                        color: AcnooAppColors.kParagraphColor,
+                      ),
+                ),
+                if (!_isOpeningBalance)
+                  Text(
+                    "Balance",
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.normal,
+                          fontSize: 14.sp,
+                        ),
+                  )
+              ],
+            ),
+          ),
+
+          // Balance Fields
+          Expanded(
+            flex: 3,
+            child: Column(
+              // mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: _isOpeningBalance
+                  ? [
+                      Text(
+                        AcnooUtils.businessCurrency +
+                            ((item['transactionAmount'] as num?) ?? 0)
+                                .addCommaSeparator,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: AcnooAppColors.k09,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      )
+                    ]
+                  : [
+                      Text(
+                        AcnooUtils.businessCurrency +
+                            ((item['transactionAmount'] as num?) ?? 0)
+                                .addCommaSeparator,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.normal,
+                              color: AcnooAppColors.kParagraphColor,
+                              fontSize: 14.sp,
+                            ),
+                      ),
+                      Text(
+                        AcnooUtils.businessCurrency +
+                            ((item['ledgerBalance'] as num?) ?? 0)
+                                .addCommaSeparator,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16.sp,
+                            ),
+                      ),
+                    ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
