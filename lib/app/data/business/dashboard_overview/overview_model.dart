@@ -1,16 +1,18 @@
 class OverviewModel {
   OverviewModel({
-      bool? success, 
-      Message? message, 
-      Dataa? dataa,}){
+    bool? success,
+    Message? message,
+    Dataa? dataa,
+  }) {
     _success = success;
     _message = message;
     _dataa = dataa;
-}
+  }
 
   OverviewModel.fromJson(dynamic json) {
     _success = json['success'];
-    _message = json['message'] != null ? Message.fromJson(json['message']) : null;
+    _message =
+        json['message'] != null ? Message.fromJson(json['message']) : null;
     _dataa = json['data'] != null ? Dataa.fromJson(json['data']) : null;
   }
   bool? _success;
@@ -32,24 +34,26 @@ class OverviewModel {
     }
     return map;
   }
-
 }
 
 class Dataa {
   Dataa({
-      num? productcategory, 
-      num? product, 
-      num? lowstockitem, 
-      ProductInfo? productinfo, 
-      List<PurchaseInfo>? purchaseinfo, 
-      List<SaleInfo>? saleinfo, 
-      List<LossProfit>? lossprofit, 
-      List<IncomeExpense>? incomeexpense, 
-      List<SaleChart>? salechart, 
-      List<PurchaseChart>? purchasechart,}){
+    num? productcategory,
+    num? product,
+    num? lowstockitem,
+    num? grossTotal,
+    ProductInfo? productinfo,
+    List<PurchaseInfo>? purchaseinfo,
+    List<SaleInfo>? saleinfo,
+    List<LossProfit>? lossprofit,
+    List<IncomeExpense>? incomeexpense,
+    List<SaleChart>? salechart,
+    List<PurchaseChart>? purchasechart,
+  }) {
     _productcategory = productcategory;
     _product = product;
     _lowstockitem = lowstockitem;
+    _grossTotal = grossTotal;
     _productinfo = productinfo;
     _purchaseinfo = purchaseinfo;
     _saleinfo = saleinfo;
@@ -57,13 +61,16 @@ class Dataa {
     _incomeexpense = incomeexpense;
     _salechart = salechart;
     _purchasechart = purchasechart;
-}
+  }
 
   Dataa.fromJson(dynamic json) {
     _productcategory = json['product-category'];
     _product = json['product'];
     _lowstockitem = json['low-stock-item'];
-    _productinfo = json['product-info'] != null ? ProductInfo.fromJson(json['product-info']) : null;
+    _grossTotal = json['gross_total'];
+    _productinfo = json['product-info'] != null
+        ? ProductInfo.fromJson(json['product-info'])
+        : null;
     if (json['purchase-info'] != null) {
       _purchaseinfo = [];
       json['purchase-info'].forEach((v) {
@@ -104,6 +111,7 @@ class Dataa {
   num? _productcategory;
   num? _product;
   num? _lowstockitem;
+  num? _grossTotal;
   ProductInfo? _productinfo;
   List<PurchaseInfo>? _purchaseinfo;
   List<SaleInfo>? _saleinfo;
@@ -115,6 +123,7 @@ class Dataa {
   num? get productcategory => _productcategory;
   num? get product => _product;
   num? get lowstockitem => _lowstockitem;
+  num? get grossTotal => _grossTotal;
   ProductInfo? get productinfo => _productinfo;
   List<PurchaseInfo>? get purchaseinfo => _purchaseinfo;
   List<SaleInfo>? get saleinfo => _saleinfo;
@@ -128,6 +137,7 @@ class Dataa {
     map['product-category'] = _productcategory;
     map['product'] = _product;
     map['low-stock-item'] = _lowstockitem;
+    map['gross_total'] = _grossTotal;
     if (_productinfo != null) {
       map['product-info'] = _productinfo?.toJson();
     }
@@ -151,16 +161,16 @@ class Dataa {
     }
     return map;
   }
-
 }
 
 class PurchaseChart {
   PurchaseChart({
-      List<String>? name, 
-      List<Datac>? datac,}){
+    List<String>? name,
+    List<Datac>? datac,
+  }) {
     _name = name;
     _datac = datac;
-}
+  }
 
   PurchaseChart.fromJson(dynamic json) {
     _name = json['name'] != null ? json['name'].cast<String>() : [];
@@ -185,18 +195,18 @@ class PurchaseChart {
     }
     return map;
   }
-
 }
 
 class Datac {
   Datac({
-      String? date, 
-      String? name, 
-      num? totalAmount,}){
+    String? date,
+    String? name,
+    num? totalAmount,
+  }) {
     _date = date;
     _name = name;
     _totalAmount = totalAmount;
-}
+  }
 
   Datac.fromJson(dynamic json) {
     _date = json['date'];
@@ -218,16 +228,16 @@ class Datac {
     map['total_amount'] = _totalAmount;
     return map;
   }
-
 }
 
 class SaleChart {
   SaleChart({
-      List<String>? name, 
-      List<Datab>? datab,}){
+    List<String>? name,
+    List<Datab>? datab,
+  }) {
     _name = name;
     _datab = datab;
-}
+  }
 
   SaleChart.fromJson(dynamic json) {
     _name = json['name'] != null ? json['name'].cast<String>() : [];
@@ -252,18 +262,18 @@ class SaleChart {
     }
     return map;
   }
-
 }
 
 class Datab {
   Datab({
-      String? date, 
-      String? name, 
-      num? totalAmount,}){
+    String? date,
+    String? name,
+    num? totalAmount,
+  }) {
     _date = date;
     _name = name;
     _totalAmount = totalAmount;
-}
+  }
 
   Datab.fromJson(dynamic json) {
     _date = json['date'];
@@ -285,20 +295,20 @@ class Datab {
     map['total_amount'] = _totalAmount;
     return map;
   }
-
 }
 
 class IncomeExpense {
   IncomeExpense({
-      num? incomeinfo, 
-      num? expenseinfo,}){
+    num? incomeinfo,
+    num? expenseinfo,
+  }) {
     _incomeinfo = incomeinfo;
     _expenseinfo = expenseinfo;
-}
+  }
 
   IncomeExpense.fromJson(dynamic json) {
-    _incomeinfo = json['income-info'];
-    _expenseinfo = json['expense-info'];
+    _incomeinfo = json['income_info'];
+    _expenseinfo = json['expense_info'];
   }
   num? _incomeinfo;
   num? _expenseinfo;
@@ -308,20 +318,20 @@ class IncomeExpense {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['income-info'] = _incomeinfo;
-    map['expense-info'] = _expenseinfo;
+    map['income_info'] = _incomeinfo;
+    map['expense_info'] = _expenseinfo;
     return map;
   }
-
 }
 
 class LossProfit {
   LossProfit({
-      num? totalProfit, 
-      num? totalLoss,}){
+    num? totalProfit,
+    num? totalLoss,
+  }) {
     _totalProfit = totalProfit;
     _totalLoss = totalLoss;
-}
+  }
 
   LossProfit.fromJson(dynamic json) {
     _totalProfit = json['total_profit'];
@@ -339,18 +349,18 @@ class LossProfit {
     map['total_loss'] = _totalLoss;
     return map;
   }
-
 }
 
 class SaleInfo {
   SaleInfo({
-      num? grandTotal, 
-      num? paidTotal, 
-      num? dueTotal,}){
+    num? grandTotal,
+    num? paidTotal,
+    num? dueTotal,
+  }) {
     _grandTotal = grandTotal;
     _paidTotal = paidTotal;
     _dueTotal = dueTotal;
-}
+  }
 
   SaleInfo.fromJson(dynamic json) {
     _grandTotal = json['grand_total'];
@@ -372,18 +382,18 @@ class SaleInfo {
     map['due_total'] = _dueTotal;
     return map;
   }
-
 }
 
 class PurchaseInfo {
   PurchaseInfo({
-      num? totalAmount, 
-      num? paidTotal, 
-      num? dueTotal,}){
+    num? totalAmount,
+    num? paidTotal,
+    num? dueTotal,
+  }) {
     _totalAmount = totalAmount;
     _paidTotal = paidTotal;
     _dueTotal = dueTotal;
-}
+  }
 
   PurchaseInfo.fromJson(dynamic json) {
     _totalAmount = json['total_amount'];
@@ -405,18 +415,18 @@ class PurchaseInfo {
     map['due_total'] = _dueTotal;
     return map;
   }
-
 }
 
 class ProductInfo {
   ProductInfo({
-      num? totalPurchasePrice, 
-      num? totalSalePrice, 
-      num? totalQuantity,}){
+    num? totalPurchasePrice,
+    num? totalSalePrice,
+    num? totalQuantity,
+  }) {
     _totalPurchasePrice = totalPurchasePrice;
     _totalSalePrice = totalSalePrice;
     _totalQuantity = totalQuantity;
-}
+  }
 
   ProductInfo.fromJson(dynamic json) {
     _totalPurchasePrice = json['total_purchase_price'];
@@ -438,16 +448,16 @@ class ProductInfo {
     map['total_quantity'] = _totalQuantity;
     return map;
   }
-
 }
 
 class Message {
   Message({
-      String? message, 
-      String? alerttype,}){
+    String? message,
+    String? alerttype,
+  }) {
     _message = message;
     _alerttype = alerttype;
-}
+  }
 
   Message.fromJson(dynamic json) {
     _message = json['message'];
@@ -465,5 +475,4 @@ class Message {
     map['alert-type'] = _alerttype;
     return map;
   }
-
 }
