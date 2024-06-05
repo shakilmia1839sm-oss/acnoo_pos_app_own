@@ -77,6 +77,7 @@ class LedgerDetailsController extends GetxController {
           searchQuery: searchController.text,
           fromDate: fromDate,
           toDate: toDate,
+          isReport: true,
         );
         if (_data == null || _data.data == null) return null;
 

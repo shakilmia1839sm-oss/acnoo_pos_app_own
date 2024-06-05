@@ -335,6 +335,7 @@ class _PartiesRepository {
     String? searchQuery,
     String? nextPage,
     int? perPage = 20,
+    bool isReport = false,
   }) async {
     Map<String, dynamic> _queryParam = {
       "from_date": fromDate,
@@ -342,6 +343,7 @@ class _PartiesRepository {
       "search": searchQuery,
       "page": nextPage,
       "per_page": perPage,
+      if (isReport) "filter_report": "Report"
     };
 
     try {
