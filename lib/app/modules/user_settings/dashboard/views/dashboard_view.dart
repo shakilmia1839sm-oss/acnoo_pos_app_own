@@ -324,56 +324,6 @@ class DashboardView extends StatelessWidget {
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 18, fontWeight: FontWeight.w500),
                         ),
-
-                        //Filter Dropdown
-                        // DropdownButtonHideUnderline(
-                        //   child: DropdownButton2(
-                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
-                        //         fontSize: 14, color: AcnooAppColors.k03),
-                        //     dropdownStyleData: DropdownStyleData(
-                        //       decoration: BoxDecoration(
-                        //         borderRadius: BorderRadius.circular(5),
-                        //       ),
-                        //     ),
-                        //     customButton: Container(
-                        //       padding: const EdgeInsets.symmetric(vertical: 16),
-                        //       width: 122,
-                        //       child: Row(
-                        //         mainAxisAlignment: MainAxisAlignment.end,
-                        //         children: [
-                        //           Text(
-                        //             controller.selectedSalesFilter,
-                        //             textAlign: TextAlign.end,
-                        //             style:
-                        //                 AcnooTextStyle.kSubtitleText.copyWith(
-                        //               fontSize: 14,
-                        //               fontWeight: FontWeight.w500,
-                        //             ),
-                        //           ),
-                        //           SizedBox(width: 6),
-                        //           Icon(
-                        //             UniconsLine.angle_down,
-                        //             color: AcnooAppColors.k03,
-                        //           )
-                        //         ],
-                        //       ),
-                        //     ),
-                        //     value: controller.selectedSalesFilter,
-                        //     items: controller.filters
-                        //         .map(
-                        //           (e) => DropdownMenuItem(
-                        //             child: Text(e),
-                        //             value: e,
-                        //           ),
-                        //         )
-                        //         .toList(),
-                        //     onChanged: (value) async {
-                        //       controller.selectedSalesFilter = value!;
-                        //       await controller.saleOverviewData(value);
-                        //       controller.update();
-                        //     },
-                        //   ),
-                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
@@ -420,56 +370,6 @@ class DashboardView extends StatelessWidget {
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 18, fontWeight: FontWeight.w500),
                         ),
-
-                        //Filter Dropdown
-                        // DropdownButtonHideUnderline(
-                        //   child: DropdownButton2(
-                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
-                        //         fontSize: 14, color: AcnooAppColors.k03),
-                        //     dropdownStyleData: DropdownStyleData(
-                        //       decoration: BoxDecoration(
-                        //         borderRadius: BorderRadius.circular(5),
-                        //       ),
-                        //     ),
-                        //     customButton: Container(
-                        //       padding: const EdgeInsets.symmetric(vertical: 16),
-                        //       width: 122,
-                        //       child: Row(
-                        //         mainAxisAlignment: MainAxisAlignment.end,
-                        //         children: [
-                        //           Text(
-                        //             controller.selectedPurchaseFilter,
-                        //             textAlign: TextAlign.end,
-                        //             style:
-                        //                 AcnooTextStyle.kSubtitleText.copyWith(
-                        //               fontSize: 14,
-                        //               fontWeight: FontWeight.w500,
-                        //             ),
-                        //           ),
-                        //           SizedBox(width: 6),
-                        //           Icon(
-                        //             UniconsLine.angle_down,
-                        //             color: AcnooAppColors.k03,
-                        //           )
-                        //         ],
-                        //       ),
-                        //     ),
-                        //     value: controller.selectedPurchaseFilter,
-                        //     items: controller.filters
-                        //         .map(
-                        //           (e) => DropdownMenuItem(
-                        //             child: Text(e),
-                        //             value: e,
-                        //           ),
-                        //         )
-                        //         .toList(),
-                        //     onChanged: (value) {
-                        //       controller.selectedPurchaseFilter = value!;
-                        //       controller.purchaseOverviewData(value);
-                        //       controller.update();
-                        //     },
-                        //   ),
-                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
@@ -519,58 +419,6 @@ class DashboardView extends StatelessWidget {
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 18, fontWeight: FontWeight.w500),
                         ),
-
-                        //Filter Dropdown
-                        // DropdownButtonHideUnderline(
-                        //   child: DropdownButton2(
-                        //     buttonStyleData:
-                        //         ButtonStyleData(padding: EdgeInsets.zero),
-                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
-                        //         fontSize: 14, color: AcnooAppColors.k03),
-                        //     dropdownStyleData: DropdownStyleData(
-                        //       decoration: BoxDecoration(
-                        //         borderRadius: BorderRadius.circular(5),
-                        //       ),
-                        //     ),
-                        //     customButton: Container(
-                        //       padding: const EdgeInsets.symmetric(vertical: 16),
-                        //       width: 122,
-                        //       child: Row(
-                        //         mainAxisAlignment: MainAxisAlignment.end,
-                        //         children: [
-                        //           Text(
-                        //             controller.selectedlossProfitFilter,
-                        //             textAlign: TextAlign.end,
-                        //             style:
-                        //                 AcnooTextStyle.kSubtitleText.copyWith(
-                        //               fontSize: 14,
-                        //               fontWeight: FontWeight.w500,
-                        //             ),
-                        //           ),
-                        //           SizedBox(width: 6),
-                        //           Icon(
-                        //             UniconsLine.angle_down,
-                        //             color: AcnooAppColors.k03,
-                        //           )
-                        //         ],
-                        //       ),
-                        //     ),
-                        //     value: controller.selectedlossProfitFilter,
-                        //     items: controller.filters
-                        //         .map(
-                        //           (e) => DropdownMenuItem(
-                        //             child: Text(e),
-                        //             value: e,
-                        //           ),
-                        //         )
-                        //         .toList(),
-                        //     onChanged: (value) {
-                        //       controller.selectedlossProfitFilter = value!;
-                        //       controller.lossProfitOverviewData(value);
-                        //       controller.update();
-                        //     },
-                        //   ),
-                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
@@ -620,58 +468,6 @@ class DashboardView extends StatelessWidget {
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 18, fontWeight: FontWeight.w500),
                         ),
-
-                        //Filter Dropdown
-                        // DropdownButtonHideUnderline(
-                        //   child: DropdownButton2(
-                        //     buttonStyleData:
-                        //         ButtonStyleData(padding: EdgeInsets.zero),
-                        //     style: AcnooTextStyle.kSubtitleText.copyWith(
-                        //         fontSize: 14, color: AcnooAppColors.k03),
-                        //     dropdownStyleData: DropdownStyleData(
-                        //       decoration: BoxDecoration(
-                        //         borderRadius: BorderRadius.circular(5),
-                        //       ),
-                        //     ),
-                        //     customButton: Container(
-                        //       padding: const EdgeInsets.symmetric(vertical: 16),
-                        //       width: 122,
-                        //       child: Row(
-                        //         mainAxisAlignment: MainAxisAlignment.end,
-                        //         children: [
-                        //           Text(
-                        //             controller.selectedIncomeExpenseFilter,
-                        //             textAlign: TextAlign.end,
-                        //             style:
-                        //                 AcnooTextStyle.kSubtitleText.copyWith(
-                        //               fontSize: 14,
-                        //               fontWeight: FontWeight.w500,
-                        //             ),
-                        //           ),
-                        //           SizedBox(width: 6),
-                        //           Icon(
-                        //             UniconsLine.angle_down,
-                        //             color: AcnooAppColors.k03,
-                        //           )
-                        //         ],
-                        //       ),
-                        //     ),
-                        //     value: controller.selectedIncomeExpenseFilter,
-                        //     items: controller.filters
-                        //         .map(
-                        //           (e) => DropdownMenuItem(
-                        //             child: Text(e),
-                        //             value: e,
-                        //           ),
-                        //         )
-                        //         .toList(),
-                        //     onChanged: (value) {
-                        //       controller.selectedIncomeExpenseFilter = value!;
-                        //       controller.incomeExpenseOverviewData(value);
-                        //       controller.update();
-                        //     },
-                        //   ),
-                        // )
                       ],
                     ),
                     // SizedBox(height: 16),
