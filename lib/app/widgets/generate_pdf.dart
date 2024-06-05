@@ -4798,7 +4798,10 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
                   .asMap()
                   .entries
                   .map((cell) => pw.Container(
-                        constraints: pw.BoxConstraints(minHeight: 33),
+                        constraints: pw.BoxConstraints(
+                          minHeight: cell.key == 0 ? 35 : 33,
+                          maxHeight: cell.key == 0 ? 38 : 35,
+                        ),
                         width: [
                           _size.x - ((_size.x * 0.110) * 2 + (_size.x * 0.115)),
                           _size.x * 0.110,
