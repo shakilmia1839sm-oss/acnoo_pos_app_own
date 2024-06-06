@@ -85,7 +85,7 @@ class PartyStatementReportController extends GetxController {
             },
 
           // Other transaction
-          ...(_data.data?.pagination?.transactions ?? []).map(
+          ...(_data.data?.transactions ?? []).map(
             (transaction) {
               final Map<String, dynamic> _items = {};
               _items['transactionMode'] = transaction.transactionableType;

@@ -41,7 +41,7 @@ class LedgerDetailsController extends GetxController {
       );
 
       if (_data != null) {
-        final _newItems = _data.data?.pagination?.transactions ?? [];
+        final _newItems = _data.data?.transactions ?? [];
         final _isLastPage = _data.data?.pagination?.lastPage ==
             _data.data?.pagination?.currentPage;
 

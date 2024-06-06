@@ -788,7 +788,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
 
   _checkCurrentBalance();
 
-  ledgerDetails.pagination?.transactions?.forEach((transaction) {
+  ledgerDetails.transactions?.forEach((transaction) {
     final _transactionMode = switch (transaction.transactionableType) {
       'Sale' || 'Purchase' => 'Credit ${transaction.transactionableType}',
       null => 'N/A',

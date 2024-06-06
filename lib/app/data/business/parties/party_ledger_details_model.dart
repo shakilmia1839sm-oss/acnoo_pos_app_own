@@ -22,6 +22,7 @@ class PartyLedgerDetailsModel {
 
 class Data {
   Party? party;
+  List<Transaction>? transactions;
   Pagination? pagination;
   num? salePurchaseTotal;
   num? currentDue;
@@ -32,6 +33,7 @@ class Data {
 
   Data({
     this.party,
+    this.transactions,
     this.pagination,
     this.salePurchaseTotal,
     this.currentDue,
@@ -43,24 +45,33 @@ class Data {
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         party: json["party"] == null ? null : Party.fromJson(json["party"]),
-        pagination: json["transaction"] == null
+        transactions: json["transaction"] == null
+            ? []
+            : List<Transaction>.from(
+                json["transaction"]!.map((x) => Transaction.fromJson(x))),
+        pagination: json["pagination"] == null
             ? null
-            : Pagination.fromJson(json["transaction"]),
+            : Pagination.fromJson(json["pagination"]),
         salePurchaseTotal: json["salePurchaseTotal"],
         currentDue: json["currentDue"],
         collectPaymentDue: json["collectPaymentDue"],
         salePurchasePaid: json["salePurchasePaid"],
         totalTransaction: json["totalTransaction"],
-        currentBalance: json["currentBalance"],
+        currentBalance: json["currentBalance"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
         "party": party?.toJson(),
-        "transaction": pagination?.toJson(),
+        "transaction": transactions == null
+            ? []
+            : List<dynamic>.from(transactions!.map((x) => x.toJson())),
+        "pagination": pagination?.toJson(),
         "salePurchaseTotal": salePurchaseTotal,
         "currentDue": currentDue,
         "collectPaymentDue": collectPaymentDue,
+        "salePurchasePaid": salePurchasePaid,
         "totalTransaction": totalTransaction,
+        "currentBalance": currentBalance,
       };
 }
 
@@ -130,75 +141,38 @@ class BalanceInfo {
 }
 
 class Pagination {
-  int? currentPage;
-  List<Transaction>? transactions;
-  String? firstPageUrl;
-  int? from;
-  int? lastPage;
-  String? lastPageUrl;
-  List<Link>? links;
-  String? nextPageUrl;
-  String? path;
-  int? perPage;
-  String? prevPageUrl;
-  int? to;
   int? total;
+  int? perPage;
+  int? currentPage;
+  int? lastPage;
+  String? nextPageUrl;
+  String? prevPageUrl;
 
   Pagination({
-    this.currentPage,
-    this.transactions,
-    this.firstPageUrl,
-    this.from,
-    this.lastPage,
-    this.lastPageUrl,
-    this.links,
-    this.nextPageUrl,
-    this.path,
-    this.perPage,
-    this.prevPageUrl,
-    this.to,
     this.total,
+    this.perPage,
+    this.currentPage,
+    this.lastPage,
+    this.nextPageUrl,
+    this.prevPageUrl,
   });
 
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
-        currentPage: json["current_page"],
-        transactions: json["data"] == null
-            ? []
-            : List<Transaction>.from(
-                json["data"]!.map((x) => Transaction.fromJson(x))),
-        firstPageUrl: json["first_page_url"],
-        from: json["from"],
-        lastPage: json["last_page"],
-        lastPageUrl: json["last_page_url"],
-        links: json["links"] == null
-            ? []
-            : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
-        nextPageUrl: json["next_page_url"],
-        path: json["path"],
-        perPage: json["per_page"],
-        prevPageUrl: json["prev_page_url"],
-        to: json["to"],
         total: json["total"],
+        perPage: json["per_page"],
+        currentPage: json["current_page"],
+        lastPage: json["last_page"],
+        nextPageUrl: json["next_page_url"],
+        prevPageUrl: json["prev_page_url"],
       );
 
   Map<String, dynamic> toJson() => {
-        "current_page": currentPage,
-        "data": transactions == null
-            ? []
-            : List<dynamic>.from(transactions!.map((x) => x.toJson())),
-        "first_page_url": firstPageUrl,
-        "from": from,
-        "last_page": lastPage,
-        "last_page_url": lastPageUrl,
-        "links": links == null
-            ? []
-            : List<dynamic>.from(links!.map((x) => x.toJson())),
-        "next_page_url": nextPageUrl,
-        "path": path,
-        "per_page": perPage,
-        "prev_page_url": prevPageUrl,
-        "to": to,
         "total": total,
+        "per_page": perPage,
+        "current_page": currentPage,
+        "last_page": lastPage,
+        "next_page_url": nextPageUrl,
+        "prev_page_url": prevPageUrl,
       };
 }
 
@@ -515,26 +489,6 @@ class User {
         "name": name,
         "email": email,
         "phone": phone,
-      };
-}
-
-class Link {
-  String? url;
-  String? label;
-  bool? active;
-
-  Link({this.url, this.label, this.active});
-
-  factory Link.fromJson(Map<String, dynamic> json) => Link(
-        url: json["url"],
-        label: json["label"],
-        active: json["active"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "url": url,
-        "label": label,
-        "active": active,
       };
 }
 
