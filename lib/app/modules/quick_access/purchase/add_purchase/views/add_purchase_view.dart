@@ -1729,6 +1729,40 @@ class AddPurchaseView extends StatelessWidget {
                                     ],
                                   ),
                                 ),
+
+                                // Due Date
+                                Visibility(
+                                  visible:
+                                      controller.selectedPaymentType != 5 &&
+                                          controller.dueAmount > 0,
+                                  child: TextFormField(
+                                    controller: controller.dueDateController,
+                                    readOnly: true,
+                                    decoration: InputDecoration(
+                                      labelText: 'Due Date',
+                                      hintText: 'Select Due Date',
+                                      // suffixIcon: Icon(
+                                      //   IconlyLight.calendar,
+                                      //   size: 18.sp,
+                                      // ),
+                                      // suffixIconConstraints:
+                                      //     BoxConstraints(minWidth: 16 * 1.5),
+                                    ),
+                                    onTap: () => showDatePicker(
+                                      context: context,
+                                      initialDate: DateTime.now(),
+                                      firstDate: DateTime(2000),
+                                      lastDate: DateTime(2030),
+                                    ).then(
+                                      (selectedDate) => selectedDate == null
+                                          ? null
+                                          : controller.dateController.text =
+                                              DateFormat('dd/MM/yyyy').format(
+                                              selectedDate,
+                                            ),
+                                    ),
+                                  ).marginOnly(top: 20.h),
+                                ),
                               ],
                             ),
                           ),
