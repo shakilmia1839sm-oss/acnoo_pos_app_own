@@ -920,6 +920,9 @@ class DueCollectionView extends StatelessWidget {
                             child: Padding(
                               padding: REdgeInsets.fromLTRB(24, 24, 24, 12),
                               child: TextFormField(
+                                controller:
+                                    controller.bankTransactionIDController,
+                                keyboardType: TextInputType.text,
                                 decoration: InputDecoration(
                                   labelText: 'Cheque No.',
                                   hintText: 'Enter Cheque No.',
