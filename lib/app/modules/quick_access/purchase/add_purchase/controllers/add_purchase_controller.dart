@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -31,6 +30,7 @@ import '../../../../../data/products/weight/weights_mode.dart' as pWm;
 import '../../../../../data/user_info/bank_accounts/banks_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
+import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/common_widgets.dart';
 
 class AddPurchaseController extends GetxController {
@@ -267,47 +267,41 @@ class AddPurchaseController extends GetxController {
 
   //------Basic Info------//
   Rx<String?> invoicePrefix = Rx<String?>(null);
-  final TextEditingController invoiceNoController = TextEditingController();
-  final TextEditingController dateController = TextEditingController();
-  final TextEditingController timeController = TextEditingController();
-  final TextEditingController partyListController = TextEditingController();
+  late final invoiceNoController = TextEditingController();
+  late final dateController = TextEditingController();
+  late final timeController = TextEditingController();
+  late final partyListController = TextEditingController();
   //------Basic Info------//
 
   //------Purchase Amounts------//
-  final TextEditingController discountInPercentController =
-      TextEditingController();
-  final TextEditingController discountInCashController =
-      TextEditingController();
+  late final discountInPercentController = TextEditingController();
+  late final discountInCashController = TextEditingController();
 
-  final TextEditingController vatInPercentController = TextEditingController();
-  final TextEditingController vatInCashController = TextEditingController();
+  late final vatInPercentController = TextEditingController();
+  late final vatInCashController = TextEditingController();
 
-  final TextEditingController receivedAmountController =
-      TextEditingController();
+  late final receivedAmountController = TextEditingController();
   //------Purchase Amounts------//
 
   //------Bank Payment Info------//
   //TODO:Fix Bank Payment after api upgrade
-  final TextEditingController bankNameController = TextEditingController();
-  final TextEditingController bankAccountNumberController =
-      TextEditingController();
+  late final bankNameController = TextEditingController();
+  late final bankAccountNumberController = TextEditingController();
   //------Bank Payment Info------//
 
   //------Cheque Payment Info------//
-  final TextEditingController chequeNumberController = TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
+  late final chequeNumberController = TextEditingController();
+  late final descriptionController = TextEditingController();
   //------Cheque Payment Info------//
 
   //------Bank & Mobile banking Payment Info------//
-  late final TextEditingController bankTransactionIDController =
-      TextEditingController();
+  late final bankTransactionIDController = TextEditingController();
 
-  late final TextEditingController mobileBankTransactionIDController =
-      TextEditingController();
+  late final mobileBankTransactionIDController = TextEditingController();
   //------Bank & Mobile banking Payment Info------//
 
-  final TextEditingController dueDateController = TextEditingController();
-  final TextEditingController installmentStartDate = TextEditingController();
+  late final dueDateController = TextEditingController();
+  late final installmentStartDate = TextEditingController();
 
   //-------------Add Purchase Form Field Controlelrs--------------//
 
@@ -537,7 +531,6 @@ class AddPurchaseController extends GetxController {
           userID: userInfoRepo.userInfo!.id!,
           purchaseDate:
               dateController.text.addTimeWithDate(timeController.text),
-          dueDate: dueDateController.text,
           items: purchaseRepo.items,
 
           //TODO:Fix GT Calculation
@@ -551,6 +544,7 @@ class AddPurchaseController extends GetxController {
           paidAmount: dueAmount <= 0 ? grandTotal : paidAmount,
           dueAmount: dueAmount <= 0 ? 0 : dueAmount,
           paymentTypeID: paidAmount <= 0 ? 6 : selectedPaymentType.value!.id,
+          dueDate: dueAmount > 0 ? dueDateController.text : null,
           isAdjustment: 1,
           image: image.value,
           note: descriptionController.text,
@@ -590,7 +584,7 @@ class AddPurchaseController extends GetxController {
           userID: userInfoRepo.userInfo!.id!,
           purchaseDate:
               dateController.text.addTimeWithDate(timeController.text),
-          dueDate: dueDateController.text,
+          dueDate: dueAmount > 0 ? dueDateController.text : null,
           items: purchaseRepo.items,
 
           //TODO:Fix GT Calculation
@@ -656,6 +650,7 @@ class AddPurchaseController extends GetxController {
   @override
   void onInit() async {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    dueDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     isEditMode = Get.arguments['isEditMode'] ?? false;
     //--------Purchase Drawer Settings--------//

@@ -214,6 +214,13 @@ class DueCollectionController extends GetxController {
         }
         break;
 
+      // Bank Payment
+      case 3:
+        {
+          _transactionID = bankTransactionIDController.text;
+        }
+        break;
+
       // Mobile Bank Payment
       case 4:
         {

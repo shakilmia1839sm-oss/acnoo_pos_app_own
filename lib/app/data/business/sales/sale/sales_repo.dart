@@ -319,7 +319,7 @@ class _SalesRepository {
       "installment_amount": "${installmentAmount ?? 0}",
       "num_installment": "${numberOfInstallment ?? 0}",
       "days_id": _daysID,
-      "due_installment_date": "${dueInstallmentDate}",
+      "due_installment_date": dueInstallmentDate,
       // "due_payment_status": 1, //1=duepayment,2=emi
 
       "bank_id": bankID,
@@ -528,7 +528,7 @@ class _SalesRepository {
       "installment_amount": "${installmentAmount ?? 0}",
       "num_installment": "${numberOfInstallment ?? 0}",
       "days_id": _daysID,
-      "due_installment_date": "${dueInstallmentDate}",
+      "due_installment_date": dueInstallmentDate,
       // "due_payment_status": 1, //1=duepayment,2=emi
 
       "bank_id": bankID,
