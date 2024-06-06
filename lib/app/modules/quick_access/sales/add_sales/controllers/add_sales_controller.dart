@@ -851,6 +851,10 @@ class AddSalesController extends GetxController {
       _dueInstallmentDate =
           DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
     }
+    String? _dueDate;
+    if (dueAmount > 0 && dueDateController.text.isNotEmpty) {
+      _dueDate = dueDateController.text;
+    }
 
     //Check Payment id
     switch (selectedPaymentType) {
@@ -967,7 +971,7 @@ class AddSalesController extends GetxController {
         installmentAmount: _installmentAmount,
         dueInstallmentDate: switch (selectedPaymentType) {
           5 => _dueInstallmentDate,
-          _ => dueDateController.text,
+          _ => _dueDate,
         },
         daysID: _daysID,
 
@@ -1043,6 +1047,10 @@ class AddSalesController extends GetxController {
           DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
       _dueInstallmentDate =
           DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+    }
+    String? _dueDate;
+    if (dueAmount > 0 && dueDateController.text.isNotEmpty) {
+      _dueDate = dueDateController.text;
     }
 
     //Check Payment id
@@ -1155,7 +1163,7 @@ class AddSalesController extends GetxController {
         installmentAmount: _installmentAmount,
         dueInstallmentDate: switch (selectedPaymentType) {
           5 => _dueInstallmentDate,
-          _ => dueDateController.text,
+          _ => _dueDate,
         },
         daysID: _daysID,
 
