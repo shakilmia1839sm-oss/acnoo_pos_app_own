@@ -117,14 +117,16 @@ class ItemTransferInvoicePage {
       ],
       footer: (context) => __InvoiceFooter(
         _pageSize(),
-        showMessageTitle: settingsModel
-            .printerSettings.normalPrinter.printFooterSettings.showMessageTitle,
-        showCustomMessage: settingsModel.printerSettings.normalPrinter
-            .printFooterSettings.showCustomMessage,
-        messageTitle: settingsModel.printerSettings.normalPrinter
-            .printFooterSettings.customMessagePDFModel?.messageTitle,
-        customMessage: settingsModel.printerSettings.normalPrinter
-            .printFooterSettings.customMessagePDFModel?.customMessage,
+        showMessageTitle: false,
+        showCustomMessage: false,
+        // showMessageTitle: settingsModel
+        //     .printerSettings.normalPrinter.printFooterSettings.showMessageTitle,
+        // showCustomMessage: settingsModel.printerSettings.normalPrinter
+        //     .printFooterSettings.showCustomMessage,
+        // messageTitle: settingsModel.printerSettings.normalPrinter
+        //     .printFooterSettings.customMessagePDFModel?.messageTitle,
+        // customMessage: settingsModel.printerSettings.normalPrinter
+        //     .printFooterSettings.customMessagePDFModel?.customMessage,
         leftSignatureType: 'Form Warehouse Signature',
         rightSignatureType: 'To Warehouse Signature',
       ),
