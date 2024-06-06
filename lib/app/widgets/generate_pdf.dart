@@ -12,16 +12,15 @@ import '../data/business/due_list/due_collection_list_model.dart' as dclm;
 import '../data/business/due_list/due_list_model.dart' as dlm;
 import '../data/business/income_expense/expense_list_model.dart' as expense;
 import '../data/business/income_expense/income_list_model.dart' as income;
-import '../data/business/sales/sale/sales_list_model.dart';
+import '../data/business/parties/party_ledger_details_model.dart' as pldm;
+import '../data/business/parties/party_ledger_list_model.dart' as ledger;
 import '../data/business/sales/sale/return_sales_model.dart' as rSm;
+import '../data/business/sales/sale/sales_list_model.dart';
 import '../data/business/sales/sale_loss_profit_model.dart' as slp;
 import '../data/products/products/products_model.dart' as productsModel;
 import '../data/products/purchase/purchase_list_model.dart';
 import '../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../data/products/warehouse/warehouse_model.dart' as wm;
-import '../data/business/parties/party_ledger_list_model.dart' as ledger;
-import '../data/business/parties/party_ledger_details_model.dart' as pldm;
-
 import '../data/user_info/user_info_repo.dart';
 import 'constants.dart';
 

@@ -10,14 +10,14 @@ import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
+import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/generate_pdf.dart';
+import '../../../../home/modules/user_settings/controllers/user_settings_controller.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
-import '../../../../../data/user_info/user_info_model.dart';
-import '../../../../home/modules/user_settings/controllers/user_settings_controller.dart';
-import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
 import 'thermal_print/custom_invoice_table.dart';
 
 part 'a4_print/a4_invoice.dart';

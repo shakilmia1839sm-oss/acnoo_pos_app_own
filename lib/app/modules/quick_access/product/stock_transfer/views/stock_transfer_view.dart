@@ -4,7 +4,6 @@ import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +14,6 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../sales/add_sales/widgets/added_item_widget.dart';
 import '../controllers/stock_transfer_controller.dart';
-
 import '../widgets/_item_selector.dart';
 
 class StockTransferView extends StatelessWidget {

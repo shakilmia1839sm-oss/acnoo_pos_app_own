@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:get/get.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/set_default_devices_controller.dart';
-import '../../../../../widgets/common_widgets.dart';
 
+part '../widgets/_default_button.dart';
 part '_bluetooth_devices_tab.dart';
 part '_usb_device_tab.dart';
 part '_wifi_device_tab.dart';
-
-part '../widgets/_default_button.dart';
 
 class SetDefaultDevicesView extends StatelessWidget {
   const SetDefaultDevicesView({super.key});

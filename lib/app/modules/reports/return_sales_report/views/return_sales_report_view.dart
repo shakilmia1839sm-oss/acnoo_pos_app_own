@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
@@ -12,8 +13,6 @@ import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/return_sales_report_controller.dart';
-
-import '../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
 
 class ReturnSalesReportView extends StatelessWidget {
   const ReturnSalesReportView({super.key});

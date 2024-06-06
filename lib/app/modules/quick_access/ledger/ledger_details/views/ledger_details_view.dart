@@ -4,15 +4,14 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
-import '../../../../home/modules/home_screen/widgets/overview_container.dart';
-import '../../../parties/party_details/widgets/transaction_info.dart';
-import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
-import '../controllers/ledger_details_controller.dart';
-
 import '../../../../../data/business/parties/party_ledger_details_model.dart'
     as pldm;
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
+import '../../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
+import '../../../../home/modules/home_screen/widgets/overview_container.dart';
+import '../../../parties/party_details/widgets/transaction_info.dart';
+import '../controllers/ledger_details_controller.dart';
 
 class LedgerDetailsView extends StatelessWidget {
   const LedgerDetailsView({super.key});

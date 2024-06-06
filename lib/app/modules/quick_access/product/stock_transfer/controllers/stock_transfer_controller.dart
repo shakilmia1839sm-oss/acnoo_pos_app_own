@@ -4,25 +4,24 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 
-import '../../../../../data/products/products/transactionable_product_model.dart';
-import '../../../../../data/products/warehouse/warehouse_repo.dart';
-import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
-    as stlm;
-import '../../../../../data/products/products/products_model.dart' as pdm;
-import '../../../../../data/products/sizes/sizes_model.dart' as pds;
-import '../../../../../data/products/types/types_model.dart' as pdT;
-import '../../../../../data/products/weight/weights_mode.dart' as pdw;
-import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
-import '../../../../../data/products/colors/colors_model.dart' as pdc;
-
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
-import '../../../../../widgets/common_widgets.dart';
-import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
+import '../../../../../data/products/colors/colors_model.dart' as pdc;
+import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/products/products_repo.dart';
-import '../../warehouse_list/controllers/warehouse_list_controller.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/sizes/sizes_model.dart' as pds;
+import '../../../../../data/products/types/types_model.dart' as pdT;
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
+import '../../../../../data/products/warehouse/warehouse_repo.dart';
+import '../../../../../data/products/weight/weights_mode.dart' as pdw;
+import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../warehouse_list/controllers/warehouse_list_controller.dart';
 
 class StockTransferController extends GetxController {
   //---------------------Repository---------------------//

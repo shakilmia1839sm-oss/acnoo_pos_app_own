@@ -6,21 +6,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:searchfield/searchfield.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
-import '../../../../../data/products/products/transactionable_product_model.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
+import '../../../../../data/products/colors/colors_model.dart' as pdc;
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
 import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/products/products_repo.dart';
+import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../data/products/sizes/sizes_model.dart' as pds;
 import '../../../../../data/products/types/types_model.dart' as pdT;
 import '../../../../../data/products/weight/weights_mode.dart' as pdw;
-import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
-import '../../../../../data/products/colors/colors_model.dart' as pdc;
-
-import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
 import '../../../sales/add_items/widgets/serial_no_popup.dart';
 

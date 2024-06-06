@@ -22,7 +22,6 @@ import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/products/sizes/sizes_model.dart' as pSm;
 import '../../../../../data/products/types/types_model.dart' as pTm;
 import '../../../../../data/products/units/units_repo.dart';
-import '../../purchase_list/controllers/purchase_list_controller.dart';
 import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/warehouse/warehouse_model.dart';
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
@@ -32,6 +31,7 @@ import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../purchase_list/controllers/purchase_list_controller.dart';
 
 class AddPurchaseController extends GetxController {
   //-----------Add Purchase Drawer Key----------//

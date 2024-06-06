@@ -32,7 +32,6 @@ import '../../../../../data/user_info/locale/locale_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 
 class UserSettingsController extends GetxController {
   final _box = Get.find<AcnooLocalStorageService>();

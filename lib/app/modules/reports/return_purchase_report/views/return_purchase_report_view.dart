@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
@@ -13,9 +14,6 @@ import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
 import '../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../../../quick_access/parties/party_details/widgets/transaction_info.dart';
 import '../controllers/return_purchase_report_controller.dart';
-
-import '../../../../data/products/purchase/purchase_return_list_model.dart'
-    as prlm;
 
 class ReturnPurchaseReportView extends StatelessWidget {
   const ReturnPurchaseReportView({super.key});

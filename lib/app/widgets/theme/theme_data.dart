@@ -9,7 +9,7 @@ class AcnooTheme {
     fontFamily: 'Poppins',
     colorScheme:
         ThemeData().colorScheme.copyWith(primary: AcnooAppColors.kPrimary),
-
+    useMaterial3: false,
     //Appereance
     scaffoldBackgroundColor: AcnooAppColors.kPrimary,
     appBarTheme: AppBarTheme(
@@ -22,7 +22,6 @@ class AcnooTheme {
         fontWeight: FontWeight.w500,
       ),
     ),
-
     floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: AcnooAppColors.kPrimary,
         foregroundColor: AcnooAppColors.kWhite),
@@ -36,7 +35,6 @@ class AcnooTheme {
         ),
       ),
     ),
-
     //Icon Data
     iconTheme: IconThemeData(size: 24.sp),
     iconButtonTheme: IconButtonThemeData(
@@ -44,7 +42,6 @@ class AcnooTheme {
         iconSize: MaterialStateProperty.all(24.sp),
       ),
     ),
-
     //Text field theme
     inputDecorationTheme: InputDecorationTheme(
         contentPadding: REdgeInsets.fromLTRB(12, 14, 12, 14),
@@ -57,7 +54,6 @@ class AcnooTheme {
           color: AcnooAppColors.k02.withOpacity(0.65),
           fontSize: 18.spMax,
         ),
-
         //Enabled Border
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(
@@ -105,7 +101,6 @@ class AcnooTheme {
         ),
         //Suffix Icon Color
         suffixIconColor: AcnooAppColors.k03),
-
     //Checkbox theme
     checkboxTheme: CheckboxThemeData(
       shape: RoundedRectangleBorder(
@@ -135,7 +130,7 @@ class AcnooTheme {
     fontFamily: 'Poppins',
     colorScheme:
         ThemeData().colorScheme.copyWith(primary: AcnooAppColors.kPrimary),
-
+    useMaterial3: false,
     //Appereance
     scaffoldBackgroundColor: AcnooAppColors.kDarkbg,
     appBarTheme: AppBarTheme(

@@ -224,8 +224,6 @@ import '../modules/reports/return_sales_report/bindings/return_sales_report_bind
 import '../modules/reports/return_sales_report/views/return_sales_report_view.dart';
 import '../modules/reports/sales_report/bindings/sales_report_binding.dart';
 import '../modules/reports/sales_report/views/sales_report_view.dart';
-import '../modules/user_settings/invoice_printing/set_default_devices/bindings/set_default_devices_binding.dart';
-import '../modules/user_settings/invoice_printing/set_default_devices/views/set_default_devices_view.dart';
 import '../modules/user_settings/about_us/bindings/about_us_binding.dart';
 import '../modules/user_settings/about_us/views/about_us_view.dart';
 import '../modules/user_settings/add_new_feedback/bindings/add_new_feedback_binding.dart';
@@ -248,6 +246,8 @@ import '../modules/user_settings/invoice_printing/invoice_print_setting/bindings
 import '../modules/user_settings/invoice_printing/invoice_print_setting/views/invoice_print_setting_view.dart';
 import '../modules/user_settings/invoice_printing/print_invoice/bindings/print_invoice_binding.dart';
 import '../modules/user_settings/invoice_printing/print_invoice/views/print_invoice_view.dart';
+import '../modules/user_settings/invoice_printing/set_default_devices/bindings/set_default_devices_binding.dart';
+import '../modules/user_settings/invoice_printing/set_default_devices/views/set_default_devices_view.dart';
 import '../modules/user_settings/packages/subscription/bindings/subscription_binding.dart';
 import '../modules/user_settings/packages/subscription/views/subscription_view.dart';
 import '../modules/user_settings/packages/your_package/bindings/your_package_binding.dart';

@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 
-import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../widgets/constants.dart';
+import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/constants.dart';
 
 class MyProfileController extends GetxController {
   //----------Providers------------//

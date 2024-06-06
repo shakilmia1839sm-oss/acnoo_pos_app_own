@@ -9,11 +9,11 @@ import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import '../products/transactionable_product_model.dart';
+import 'stock_transfer_list_model.dart' as stlm;
 import 'warehouse_model.dart' as wm;
 import 'warehouse_product_model.dart' as wpm;
 import 'warehouse_purchase_model.dart' as wprm;
 import 'warehouse_sales_model.dart' as wsm;
-import 'stock_transfer_list_model.dart' as stlm;
 
 class WarehouseRepository {
   //----------------Singleton Instance----------------//

@@ -1,12 +1,13 @@
-import 'package:http/http.dart' as http;
 import 'package:blue_thermal_printer/blue_thermal_printer.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_esc_pos_utils/flutter_esc_pos_utils.dart';
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
+
 import '../../app/data/user_info/user_info_model.dart';
-import '../printing_templates/printerenum.dart';
 import '../api_services/api_const.dart';
+import '../printing_templates/printerenum.dart';
 
 class ThermalPrintingSamples {
   Future<List<int>> getTicket({

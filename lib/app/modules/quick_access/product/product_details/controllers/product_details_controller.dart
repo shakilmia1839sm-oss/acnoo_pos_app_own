@@ -8,8 +8,8 @@ import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../product_list/controllers/product_list_controller.dart';
 import '../../../stock/stock_list/controllers/stock_list_controller.dart';
+import '../../product_list/controllers/product_list_controller.dart';
 
 class ProductDetailsController extends GetxController {
   late productsModel.Product product;
