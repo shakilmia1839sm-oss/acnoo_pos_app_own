@@ -376,6 +376,7 @@ class AddSalesController extends GetxController {
   late final vatInCashController = TextEditingController();
 
   late final receivedAmountController = TextEditingController();
+  late final dueDateController = TextEditingController();
   //------Sale Amounts------//
 
   //------Bank & Mobile banking Payment Info------//
@@ -843,11 +844,12 @@ class AddSalesController extends GetxController {
     String? _tranctionID;
 
     //Format Installment Start Date
-    String _formatedDate = "";
+    String? _dueInstallmentDate;
     if (installmentStartDate.text.isNotEmpty) {
       DateTime _installmentStartDateRaw =
           DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
-      _formatedDate = DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+      _dueInstallmentDate =
+          DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
     }
 
     //Check Payment id
@@ -963,7 +965,10 @@ class AddSalesController extends GetxController {
         installmentTypeID: _installmentTypeID,
         numberOfInstallment: _numberOfInstallment,
         installmentAmount: _installmentAmount,
-        dueInstallmentDate: _formatedDate,
+        dueInstallmentDate: switch (selectedPaymentType) {
+          5 => _dueInstallmentDate,
+          _ => dueDateController.text,
+        },
         daysID: _daysID,
 
         // Bank & Mobile Banking
@@ -973,7 +978,7 @@ class AddSalesController extends GetxController {
         note: descriptionController.text,
         image: image.value,
       ),
-      loadingWidget: AcnooLoadingWidget(),
+      loadingWidget: const AcnooLoadingWidget(),
     );
 
     if (_result == null) {
@@ -1032,11 +1037,12 @@ class AddSalesController extends GetxController {
     String? _tranctionID;
 
     //Format Installment Start Date
-    String _formatedDate = "";
+    String? _dueInstallmentDate;
     if (installmentStartDate.text.isNotEmpty) {
       DateTime _installmentStartDateRaw =
           DateFormat("dd MMM yyyy").parse(installmentStartDate.text);
-      _formatedDate = DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
+      _dueInstallmentDate =
+          DateFormat("dd/MM/yyyy").format(_installmentStartDateRaw);
     }
 
     //Check Payment id
@@ -1147,7 +1153,10 @@ class AddSalesController extends GetxController {
         installmentTypeID: _installmentTypeID,
         numberOfInstallment: _numberOfInstallment,
         installmentAmount: _installmentAmount,
-        dueInstallmentDate: _formatedDate,
+        dueInstallmentDate: switch (selectedPaymentType) {
+          5 => _dueInstallmentDate,
+          _ => dueDateController.text,
+        },
         daysID: _daysID,
 
         // Bank & Mobile Banking
@@ -1158,7 +1167,7 @@ class AddSalesController extends GetxController {
         note: descriptionController.text,
         image: image.value,
       ),
-      loadingWidget: AcnooLoadingWidget(),
+      loadingWidget: const AcnooLoadingWidget(),
     );
 
     if (_result == null) {
@@ -1239,6 +1248,7 @@ class AddSalesController extends GetxController {
 
     if (!isEditMode) {
       dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+      dueDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
       timeController.text = DateFormat('hh:mm a').format(DateTime.now());
       await userInfoRepo.getNextInvoice().then((value) {
         if (value != null) {
