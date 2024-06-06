@@ -742,7 +742,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
     }) {
       final _debit = 0;
       final _credit = transaction.transactionable?.amount ?? 0;
-      final _balance = _currentDue.last - _credit;
+      final _balance = (_currentDue.lastOrNull ?? 0) - _credit;
 
       _debits.add(_debit);
       _credits.add(_credit);
@@ -799,12 +799,22 @@ FutureOr<String?> generateLedgerDetailsPdf({
             transaction.transactionable?.prefix != null
         ? "${transaction.transactionable?.prefix}${transaction.transactionable?.invoice}"
         : "N/A";
+    final _paymentTypeId = transaction.transactionable?.paymentTypeId;
 
     transactionDates.add(transaction.transactionableDate);
     transactionModes.add(_transactionMode);
-    accountNumbers.add(transaction.transactionable?.transactionid);
+    accountNumbers.add(
+      switch (_paymentTypeId) {
+        2 || 4 => true,
+        _ => false,
+      }
+          ? transaction.transactionable?.transactionid
+          : null,
+    );
     narrations.add(transaction.transactionable?.note);
-    checkNumbers.add(transaction.transactionable?.paymentAccountCard);
+    checkNumbers.add(
+      _paymentTypeId != 3 ? null : transaction.transactionable?.transactionid,
+    );
     vouchers.add(_invoice);
     _checkDebitCredit(transaction: transaction);
   });
