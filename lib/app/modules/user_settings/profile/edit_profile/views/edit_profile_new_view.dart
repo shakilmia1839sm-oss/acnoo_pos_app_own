@@ -1,7 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
@@ -27,18 +27,17 @@ class EditProfileNewView extends StatelessWidget {
               visible: !controller.isLoading.value,
               child: Container(
                 color: AcnooAppColors.kWhite,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                padding: REdgeInsets.fromLTRB(20, 12, 20, 16),
                 child: TextButton(
                   onPressed: () => controller.handleSubmit(
                     loadingWidget: AcnooLoadingWidget(),
                   ),
                   style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
                     textStyle: MaterialStateProperty.all(
-                      TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
                     ),
                   ),
-                  child: Text('Update'),
+                  child: const Text('Update'),
                 ),
               ),
             ),
@@ -46,7 +45,7 @@ class EditProfileNewView extends StatelessWidget {
               child: controller.isLoading.value
                   ? Center(child: CircularProgressIndicator())
                   : SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                      padding: REdgeInsets.fromLTRB(20, 30, 20, 0),
                       child: Form(
                         key: controller.formKey,
                         child: Column(
@@ -55,17 +54,17 @@ class EditProfileNewView extends StatelessWidget {
                             Text(
                               'Profile Picture (Optional)',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
-                                fontSize: 16,
+                                fontSize: 16.sp,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Profile Image
                             Align(
                               child: Container(
-                                height: 100,
-                                width: 100,
+                                height: 100.w,
+                                width: 100.w,
                                 alignment: Alignment.bottomRight,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
@@ -125,10 +124,11 @@ class EditProfileNewView extends StatelessWidget {
                                                 )
                                               ],
                                               shape: CircleBorder(
-                                                  side: BorderSide(
-                                                      color:
-                                                          AcnooAppColors.kWhite,
-                                                      width: 2)),
+                                                side: BorderSide(
+                                                  color: AcnooAppColors.kWhite,
+                                                  width: 2,
+                                                ),
+                                              ),
                                               color: AcnooAppColors.kPrimary),
                                           child: Icon(UniconsLine.camera),
                                         ),
@@ -138,7 +138,7 @@ class EditProfileNewView extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Company or Business Name
                             TextFormField(
@@ -155,7 +155,7 @@ class EditProfileNewView extends StatelessWidget {
                                 return null;
                               },
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Shop Owner Name
                             TextFormField(
@@ -166,7 +166,7 @@ class EditProfileNewView extends StatelessWidget {
                                 hintText: 'Enter shop owner name',
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Shop Address
                             TextFormField(
@@ -177,7 +177,7 @@ class EditProfileNewView extends StatelessWidget {
                                 hintText: 'Enter shop address',
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Phone Number
                             TextFormField(
@@ -189,7 +189,7 @@ class EditProfileNewView extends StatelessWidget {
                                 hintText: 'Enter phone number',
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Email
                             TextFormField(
@@ -200,7 +200,7 @@ class EditProfileNewView extends StatelessWidget {
                                 hintText: 'Enter email address',
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Language
                             /*
@@ -228,7 +228,8 @@ class EditProfileNewView extends StatelessWidget {
                               onChanged: (value) => controller
                                   .selectedLanguage = value.toString(),
                             ),
-                            const Gap(16),
+                                                        const RSizedBox(height: 16),
+
                             */
 
                             // Country
@@ -260,7 +261,7 @@ class EditProfileNewView extends StatelessWidget {
                               onChanged: (value) =>
                                   controller.countryCode = value,
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             //Opening Balance
                             TextFormField(
@@ -278,7 +279,7 @@ class EditProfileNewView extends StatelessWidget {
                                 controller.businessOpeningBalanceController,
                               ),
                             ),
-                            const Gap(16),
+                            const RSizedBox(height: 16),
 
                             // Date Of Birth
                             TextFormField(
