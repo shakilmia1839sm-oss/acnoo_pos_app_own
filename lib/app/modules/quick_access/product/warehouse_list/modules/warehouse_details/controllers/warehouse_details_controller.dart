@@ -17,7 +17,10 @@ class WarehouseDetailsController extends GetxController
   String warehouseName = Get.parameters['name'] ?? 'N/A';
 
   List<String> tabs = [...WarehouseDetailsType.values.map((e) => e.label)];
-  late TabController tabController;
+  late final tabController = TabController(
+    length: tabs.length,
+    vsync: this,
+  );
   late final searchFieldController = TextEditingController();
 
   RxNum totalStockValue = RxNum(0);
@@ -177,7 +180,7 @@ class WarehouseDetailsController extends GetxController
 
   @override
   void onInit() async {
-    tabController = TabController(length: tabs.length, vsync: this)
+    tabController
       ..addListener(() {
         searchFieldController.clear();
         update();
@@ -188,9 +191,9 @@ class WarehouseDetailsController extends GetxController
     super.onInit();
   }
 
-  @override
-  void onClose() {
-    tabController.dispose();
-    super.onClose();
-  }
+  // @override
+  // void onClose() {
+  //   tabController.dispose();
+  //   super.onClose();
+  // }
 }

@@ -285,8 +285,15 @@ class __WarehouseList extends StatelessWidget {
         ),
       ),
       child: ListTile(
-        onTap: () =>
-            Get.arguments == null ? null : Get.back(result: warehouse.id),
+        onTap: () async => Get.arguments == null
+            ? await Get.toNamed(
+                '/warehouse-details',
+                parameters: {
+                  'id': warehouse.id.toString(),
+                  'name': warehouse.name ?? 'N/A',
+                },
+              )?.then((_) => controller.update())
+            : Get.back(result: warehouse.id),
         contentPadding: EdgeInsets.zero,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
