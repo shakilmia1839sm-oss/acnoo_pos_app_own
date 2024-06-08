@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:searchfield/searchfield.dart';
 
@@ -170,14 +171,18 @@ class AcnooDropdownSearchItem<T> {
         builder: (context, constraints) {
           final _size = constraints.biggest;
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: REdgeInsets.symmetric(horizontal: 12, vertical: 6),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [productName, stockQuantity ?? SizedBox.shrink()],
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Flexible(flex: 8, child: productName),
+                    Flexible(flex: 4, child: stockQuantity ?? SizedBox.shrink())
+                  ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -187,16 +192,20 @@ class AcnooDropdownSearchItem<T> {
                   }
                       .entries
                       .map(
-                        (e) => Text.rich(
-                          TextSpan(
-                            text: e.key + " : ",
-                            children: [TextSpan(text: e.value)],
+                        (e) => Flexible(
+                          child: Text.rich(
+                            TextSpan(
+                              text: e.key + " : ",
+                              children: [TextSpan(text: e.value)],
+                            ),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  fontSize: 13,
+                                  color: AcnooAppColors.k02,
+                                ),
                           ),
-                          style:
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: 13,
-                                    color: AcnooAppColors.k02,
-                                  ),
                         ),
                       )
                       .toList(),
