@@ -1,10 +1,10 @@
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/app_info/faq_list_model.dart' as faq;
 import '../../../../data/app_info/tutorial_list_model.dart' as tutorial;
 import '../../../../widgets/common_widgets.dart';
@@ -20,7 +20,7 @@ class SupportHelpdeskView extends StatelessWidget {
     return GetBuilder<SupportHelpdeskController>(
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _size = constraints.biggest;
+          // final _size = constraints.biggest;
 
           return Scaffold(
             appBar: AppBar(
@@ -74,10 +74,10 @@ class __FAQListTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final _size = constraints.biggest;
+        // final _size = constraints.biggest;
 
         return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -86,15 +86,15 @@ class __FAQListTab extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
-              ).marginOnly(bottom: 16.fHeight(_size)),
+              ).marginOnly(bottom: 16.h),
 
               // FAQ List
               ...faqList
                   .map(
                     (faqs) => Padding(
-                      padding: EdgeInsets.only(bottom: 16.fHeight(_size)),
+                      padding: REdgeInsets.only(bottom: 16),
                       child: Container(
-                        padding: const EdgeInsets.all(12),
+                        padding: REdgeInsets.all(12),
                         decoration: BoxDecoration(
                           border: Border.all(color: AcnooAppColors.kLine),
                           borderRadius: BorderRadius.circular(8),
@@ -112,7 +112,7 @@ class __FAQListTab extends StatelessWidget {
                                     faqs.question ?? '',
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14,
+                                      fontSize: 14.sp,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -128,7 +128,7 @@ class __FAQListTab extends StatelessWidget {
                           content: Text(
                             faqs.answer ?? '',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 13,
+                              fontSize: 13.sp,
                               color: AcnooAppColors.kParagraphColor,
                             ),
                           ),
@@ -168,15 +168,14 @@ class __TutorialsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final _size = constraints.biggest;
+        // final _size = constraints.biggest;
 
         return tutorialList.isEmpty
             ? AcnooEmptyScreen(yourMsg: 'No data found')
             : ListView.builder(
                 shrinkWrap: true,
                 addAutomaticKeepAlives: false,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 itemCount: tutorialList.length,
                 itemBuilder: (context, index) {
                   final _tutorial = tutorialList[index];
@@ -184,7 +183,7 @@ class __TutorialsTab extends StatelessWidget {
                   return InkWell(
                     onTap: () => _launchURL(_tutorial.video),
                     child: __buildTutorialCard(context, _tutorial).marginOnly(
-                      bottom: 24.fHeight(_size),
+                      bottom: 24.h,
                     ),
                   );
                 },
@@ -194,6 +193,7 @@ class __TutorialsTab extends StatelessWidget {
   }
 
   Widget __buildTutorialCard(BuildContext context, tutorial.Datum data) {
+    final _imageURL = "https://i.ytimg.com/vi/${data.video}/maxresdefault.jpg";
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -204,12 +204,12 @@ class __TutorialsTab extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
         ),
-        const SizedBox(height: 12),
+        const RSizedBox(height: 12),
         AspectRatio(
-          aspectRatio: 366 / 180,
+          aspectRatio: 366.w / 180.h,
           child: Container(
             decoration: BoxDecoration(
-              image: DecorationImage(image: NetworkImage(data.thumbnail ?? '')),
+              image: DecorationImage(image: NetworkImage(_imageURL)),
             ),
           ),
         )
