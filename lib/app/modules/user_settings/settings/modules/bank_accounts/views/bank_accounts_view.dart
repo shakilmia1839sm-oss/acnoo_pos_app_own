@@ -84,165 +84,175 @@ class BankAccountsView extends StatelessWidget {
                         final bank = controller.bankRepo.bankList[index];
                         return Padding(
                           padding: REdgeInsets.only(bottom: 16),
-                          child: Container(
-                            padding: REdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: AcnooAppColors.kLine,
+                          child: InkWell(
+                            onTap: () => Get.arguments == null
+                                ? null
+                                : Get.back(result: bank.id),
+                            child: Container(
+                              padding: REdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
                               ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      height: 40.h,
-                                      width: 52.w,
-                                      decoration: BoxDecoration(
-                                        color: Colors.amber,
-                                        borderRadius: BorderRadius.circular(5),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: AcnooAppColors.kLine,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Container(
+                                        height: 40.h,
+                                        width: 52.w,
+                                        decoration: BoxDecoration(
+                                          color: Colors.amber,
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                        ),
                                       ),
-                                    ),
-                                    Gap(12),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        RSizedBox(
-                                          width:
-                                              ScreenUtil().screenWidth * 0.55,
-                                          child: Text(
-                                            bank.name ?? 'N/A',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 16.sp,
+                                      Gap(12),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          RSizedBox(
+                                            width:
+                                                ScreenUtil().screenWidth * 0.55,
+                                            child: Text(
+                                              bank.name ?? 'N/A',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 16.sp,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        Gap(4),
-                                        Text(
-                                          bank.account == null
-                                              ? "No account number"
-                                              : (bank.account ?? '')
-                                                  .replaceRange(
-                                                  0,
-                                                  (bank.account?.length ?? 0) >
-                                                          4
-                                                      ? (bank.account?.length ??
-                                                              0) -
-                                                          4
-                                                      : 0,
-                                                  '*' *
-                                                      ((bank.account?.length ??
-                                                                  0) >
-                                                              4
-                                                          ? (bank.account
-                                                                      ?.length ??
-                                                                  0) -
-                                                              4
-                                                          : 0),
-                                                ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                                PopupMenuButton(
-                                  iconSize: 24,
-                                  onSelected: (value) async {
-                                    switch (value) {
-                                      case "View":
-                                        showDialog(
-                                          context: context,
-                                          builder: (context) =>
-                                              _BankDetails(bankData: bank),
-                                        );
-                                        break;
+                                          Gap(4),
+                                          Text(
+                                            bank.account == null
+                                                ? "No account number"
+                                                : (bank.account ?? '')
+                                                    .replaceRange(
+                                                    0,
+                                                    (bank.account?.length ??
+                                                                0) >
+                                                            4
+                                                        ? (bank.account
+                                                                    ?.length ??
+                                                                0) -
+                                                            4
+                                                        : 0,
+                                                    '*' *
+                                                        ((bank.account?.length ??
+                                                                    0) >
+                                                                4
+                                                            ? (bank.account
+                                                                        ?.length ??
+                                                                    0) -
+                                                                4
+                                                            : 0),
+                                                  ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  PopupMenuButton(
+                                    iconSize: 24,
+                                    onSelected: (value) async {
+                                      switch (value) {
+                                        case "View":
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) =>
+                                                _BankDetails(bankData: bank),
+                                          );
+                                          break;
 
-                                      case "Edit":
-                                        await Get.toNamed("/add-bank-account",
-                                            arguments: {
-                                              "isEditMode": true,
-                                              "editBankValue": bank,
-                                            })?.then(
-                                          (value) => controller.update(),
-                                        );
-                                        break;
+                                        case "Edit":
+                                          await Get.toNamed("/add-bank-account",
+                                              arguments: {
+                                                "isEditMode": true,
+                                                "editBankValue": bank,
+                                              })?.then(
+                                            (value) => controller.update(),
+                                          );
+                                          break;
 
-                                      case "Delete":
-                                        showDialog(
-                                          context: context,
-                                          builder: (popupContext) =>
-                                              ShowRemoveAlert(
-                                            msg:
-                                                "Are you sure want to delete this bank",
-                                            onYes: () => controller
-                                                .deleteBank(bank.id!)
-                                                .then(
-                                                  (value) => Navigator.pop(
-                                                      popupContext),
-                                                ),
-                                            onCancel: () =>
-                                                Navigator.pop(popupContext),
-                                          ),
-                                        );
-                                        break;
-                                      default:
-                                    }
-                                  },
-                                  itemBuilder: (context) => [
-                                    PopupMenuItem(
-                                      // height: 40,
-                                      value: "View",
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            FeatherIcons.eye,
-                                            color: AcnooAppColors.kPrimary,
-                                          ),
-                                          Gap(8),
-                                          Text("View"),
-                                        ],
+                                        case "Delete":
+                                          showDialog(
+                                            context: context,
+                                            builder: (popupContext) =>
+                                                ShowRemoveAlert(
+                                              msg:
+                                                  "Are you sure want to delete this bank",
+                                              onYes: () => controller
+                                                  .deleteBank(bank.id!)
+                                                  .then(
+                                                    (value) => Navigator.pop(
+                                                        popupContext),
+                                                  ),
+                                              onCancel: () =>
+                                                  Navigator.pop(popupContext),
+                                            ),
+                                          );
+                                          break;
+                                        default:
+                                      }
+                                    },
+                                    itemBuilder: (context) => [
+                                      PopupMenuItem(
+                                        // height: 40,
+                                        value: "View",
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              FeatherIcons.eye,
+                                              color: AcnooAppColors.kPrimary,
+                                            ),
+                                            Gap(8),
+                                            Text("View"),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    PopupMenuItem(
-                                      // height: 40,
-                                      value: "Edit",
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            FeatherIcons.edit3,
-                                            color: AcnooAppColors.k09,
-                                          ),
-                                          Gap(8),
-                                          Text("Edit"),
-                                        ],
+                                      PopupMenuItem(
+                                        // height: 40,
+                                        value: "Edit",
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              FeatherIcons.edit3,
+                                              color: AcnooAppColors.k09,
+                                            ),
+                                            Gap(8),
+                                            Text("Edit"),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    PopupMenuItem(
-                                      // height: 40,
-                                      value: "Delete",
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            FeatherIcons.trash2,
-                                            color: AcnooAppColors.k06,
-                                          ),
-                                          Gap(8),
-                                          Text("Delete"),
-                                        ],
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ],
+                                      PopupMenuItem(
+                                        // height: 40,
+                                        value: "Delete",
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              FeatherIcons.trash2,
+                                              color: AcnooAppColors.k06,
+                                            ),
+                                            Gap(8),
+                                            Text("Delete"),
+                                          ],
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         );

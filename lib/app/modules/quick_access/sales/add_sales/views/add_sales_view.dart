@@ -2245,7 +2245,12 @@ class AddSalesView extends StatelessWidget {
                                   controller.selectedBank = null;
                                   await Get.offNamed(
                                     '/bank-accounts',
-                                  )?.then((value) => controller.update());
+                                    //Sending blank object to trigger !=null condition on CategoryListView
+                                    arguments: {},
+                                  )?.then((value) {
+                                    controller.selectedBank = value;
+                                    controller.update();
+                                  });
                                 },
                               ),
 
