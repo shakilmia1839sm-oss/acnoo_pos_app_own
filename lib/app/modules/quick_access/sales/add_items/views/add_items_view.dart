@@ -760,9 +760,10 @@ class AddItemsView extends StatelessWidget {
                           .drawerSettings["item_info"]!["description"]!,
                       child: TextField(
                         maxLines: 3,
+                        controller: controller.descriptionController,
                         decoration: InputDecoration(
-                          labelText: 'Description',
-                          hintText: 'Enter description',
+                          labelText: 'Note',
+                          hintText: 'Enter note',
                         ),
                       ),
                     )
