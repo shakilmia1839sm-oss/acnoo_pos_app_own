@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,8 +9,10 @@ import '../../../../../widgets/constants.dart';
 import '../controllers/add_purchase_controller.dart';
 
 class AddPurchaseDrawerSettings extends StatelessWidget {
-  const AddPurchaseDrawerSettings({Key? key, required this.controller})
-      : super(key: key);
+  const AddPurchaseDrawerSettings({
+    super.key,
+    required this.controller,
+  });
   final AddPurchaseController controller;
 
   @override
@@ -210,6 +213,69 @@ class AddPurchaseDrawerSettings extends StatelessWidget {
                           ),
                           RSizedBox(height: 24),
                           */
+
+                          // Invoice Prefix Navigation
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: const Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Invoice Prefix',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              const RSizedBox(height: 6),
+                              InkWell(
+                                onTap: () async {
+                                  Get.close(1);
+                                  final _result = await Get.toNamed(
+                                    '/invoice-prefix',
+                                  );
+
+                                  if (_result != null && _result is String) {
+                                    final _lowerCaseResult =
+                                        _result.trim().toLowerCase();
+                                    if (_lowerCaseResult == 'updated') {
+                                      await controller.setInvoicePrefix();
+                                    }
+                                  }
+                                },
+                                child: Container(
+                                  padding: REdgeInsets.fromLTRB(0, 14, 0, 14),
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                          color: AcnooAppColors.kLine),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Flexible(
+                                        flex: 8,
+                                        child: Text(
+                                          "Manage Invoice Prefix",
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AcnooTextStyle.kSubtitleText,
+                                        ),
+                                      ),
+                                      Flexible(
+                                        flex: 3,
+                                        child: Icon(FeatherIcons.chevronRight),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                          const RSizedBox(height: 24),
                         ],
                       ),
                     )

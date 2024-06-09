@@ -647,6 +647,14 @@ class AddPurchaseController extends GetxController {
     ]);
   }
 
+  //--------Set Invoice Prefix--------//
+  Future<void> setInvoicePrefix() async {
+    await userInfoRepo
+        .getNextInvoice()
+        .then((__) => invoicePrefix(__?.purchasePrefix));
+  }
+  //--------Set Invoice Prefix--------//
+
   @override
   void onInit() async {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
@@ -672,9 +680,7 @@ class AddPurchaseController extends GetxController {
       // selectedPaymentType(paymentTypeRepo.paymentTypes.first);
 
       if (!isEditMode) {
-        userInfoRepo.getNextInvoice().then(
-              (__) => invoicePrefix(__?.purchasePrefix),
-            );
+        setInvoicePrefix();
       }
 
       updateSupplierList();
