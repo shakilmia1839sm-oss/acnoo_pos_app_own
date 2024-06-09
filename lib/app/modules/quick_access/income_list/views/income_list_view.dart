@@ -193,8 +193,8 @@ class __AllIncomeTab extends StatelessWidget {
 
         return DecoratedBox(
           decoration: BoxDecoration(
-            border: Border.all(color: AcnooAppColors.kLine),
-            borderRadius: BorderRadius.circular(8),
+            border: Border(bottom: BorderSide(color: AcnooAppColors.kLine)),
+            // borderRadius: BorderRadius.circular(8),
           ),
           child: ListTile(
             visualDensity: VisualDensity(horizontal: -2, vertical: -2),
@@ -447,8 +447,10 @@ class __IncomeCategoryTab extends StatelessWidget {
                           ),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              border: Border.all(color: AcnooAppColors.kLine),
-                              borderRadius: BorderRadius.circular(4),
+                              border: Border(
+                                  bottom:
+                                      BorderSide(color: AcnooAppColors.kLine)),
+                              // borderRadius: BorderRadius.circular(8),
                             ),
                             child: ListTile(
                               visualDensity: VisualDensity(
