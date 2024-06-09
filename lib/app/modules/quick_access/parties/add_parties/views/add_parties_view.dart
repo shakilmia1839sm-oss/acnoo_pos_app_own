@@ -274,8 +274,8 @@ class __BalanceTab extends StatelessWidget {
             Expanded(
               child: TextFormField(
                 controller: controller.openingBalanceController,
-                // enabled: !controller.isEditMode &&
-                //     !(controller.editPartyValue?.hasTransaction ?? true),
+                enabled: !controller.isEditMode &&
+                    !(controller.editPartyValue?.hasTransaction ?? false),
                 decoration: InputDecoration(
                   labelText: 'Opening Balance',
                   hintText: 'Enter balance',

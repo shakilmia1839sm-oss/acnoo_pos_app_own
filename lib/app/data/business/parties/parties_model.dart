@@ -47,7 +47,7 @@ class Parties {
   String? nextPageUrl;
   String? path;
   int? perPage;
-  dynamic prevPageUrl;
+  String? prevPageUrl;
   int? to;
   int? total;
 
@@ -135,6 +135,9 @@ class Party {
   String? businessCategoryName;
   int? businessCategoryId;
   bool? hasTransaction;
+  num? partyGrandTotal;
+  num? partyPaidAmount;
+  num? partyDueTotal;
 
   Party({
     this.id,
@@ -163,6 +166,9 @@ class Party {
     this.businessCategoryName,
     this.businessCategoryId,
     this.hasTransaction,
+    this.partyGrandTotal,
+    this.partyPaidAmount,
+    this.partyDueTotal,
   });
 
   factory Party.fromJson(Map<String, dynamic> json) => Party(
@@ -200,7 +206,11 @@ class Party {
         businessBusinessCategoryId: json["business.business_category_id"],
         businessCategoryName: json["business_category.name"],
         businessCategoryId: json["business_category.id"],
-        hasTransaction: json["has_transaction"],
+        hasTransaction:
+            !(json["is_transaction"] == null || json["is_transaction"] == 0),
+        partyGrandTotal: json["party_grand_total"],
+        partyPaidAmount: json["party_paid_amount"],
+        partyDueTotal: json["party_due_total"],
       );
 
   Map<String, dynamic> toJson() => {
