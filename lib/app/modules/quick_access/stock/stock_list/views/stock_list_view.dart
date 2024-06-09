@@ -20,7 +20,7 @@ class StockListView extends StatelessWidget {
     return GetBuilder<StockListController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Stock List'),
+          title: Text(Get.arguments?['appbarTitle'] ?? 'Stock List'),
           actions: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),

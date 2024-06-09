@@ -26,6 +26,13 @@ class ReportsController extends GetxController {
       "navigation": "/return-purchase-report",
       "hasFeature": true,
     },
+    {
+      "title": 'Stock Report',
+      "icon": "assets/images/report_icons/stock_report.svg",
+      "navigation": "/stock-list",
+      "hasFeature": true,
+      "arguments": {'appbarTitle': "Stock Report"},
+    },
     /*{
       "title": 'All Transactions',
       "icon": "assets/images/report_icons/all_transactions.svg",
