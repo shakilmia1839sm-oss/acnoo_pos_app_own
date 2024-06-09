@@ -1,3 +1,4 @@
+import 'package:electronics_pos/app/modules/user_settings/dashboard/controllers/dashboard_controller.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -105,7 +106,12 @@ class HomeView extends StatelessWidget {
                 return Expanded(
                   child: Material(
                     child: InkWell(
-                      onTap: () => controller.currentIndex(index),
+                      onTap: () {
+                        controller.currentIndex(index);
+                        if(index == 1){
+                          Get.isRegistered<DashboardController>() ? Get.find<DashboardController>().overviewData() : Get.put(DashboardController());
+                        }
+                      },
                       child: Tooltip(
                         message: item.label,
                         child: AspectRatio(
