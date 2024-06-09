@@ -32,7 +32,7 @@ class InvoicePrefixView extends StatelessWidget {
                     var _status = await controller.handleSavingSettings();
 
                     if (_status == null) {
-                      Get.back(closeOverlays: true);
+                      Get.back(closeOverlays: true, result: 'updated');
                       return;
                     }
 

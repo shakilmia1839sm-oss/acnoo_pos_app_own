@@ -1225,6 +1225,16 @@ class AddSalesController extends GetxController {
   }
   //--------Update Dependencies--------//
 
+  //--------Set Invoice Prefix--------//
+  Future<void> setInvoicePrefix() async {
+    await userInfoRepo.getNextInvoice().then((value) {
+      if (value != null) {
+        invoiceNoController.text = value.saleInvoice?.split('-').join('') ?? '';
+      }
+    });
+  }
+  //--------Set Invoice Prefix--------//
+
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
@@ -1258,12 +1268,7 @@ class AddSalesController extends GetxController {
       dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
       dueDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
       timeController.text = DateFormat('hh:mm a').format(DateTime.now());
-      await userInfoRepo.getNextInvoice().then((value) {
-        if (value != null) {
-          invoiceNoController.text =
-              value.saleInvoice?.split('-').join('') ?? '';
-        }
-      });
+      await setInvoicePrefix();
     }
 
     super.onInit();

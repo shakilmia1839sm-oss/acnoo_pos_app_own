@@ -848,20 +848,27 @@ class AddSalesView extends StatelessWidget {
                                                           showItemName: true,
                                                           showItemQty: true,
                                                           showItemPrice: controller
-                                                                      .drawerSettings[
-                                                                  'item_info']![
-                                                              'sale_price']!,
+                                                                          .drawerSettings[
+                                                                      'item_info']![
+                                                                  'sale_price'] ??
+                                                              false,
                                                           showFreeQty: controller
-                                                                      .drawerSettings[
-                                                                  'item_info']![
-                                                              'free_quantity']!,
+                                                                          .drawerSettings[
+                                                                      'item_info']
+                                                                  ?[
+                                                                  'free_quantity'] ??
+                                                              false,
                                                           showItemDiscount:
                                                               controller.drawerSettings[
-                                                                      'item_info']![
-                                                                  'discount']!,
+                                                                          'item_info']
+                                                                      ?[
+                                                                      'discount'] ??
+                                                                  false,
                                                           showItemTax: controller
-                                                                  .drawerSettings[
-                                                              'item_info']!['tax']!,
+                                                                          .drawerSettings[
+                                                                      'item_info']
+                                                                  ?['tax'] ??
+                                                              false,
                                                         ),
                                                         direction:
                                                             Axis.horizontal,
@@ -1079,11 +1086,13 @@ class AddSalesView extends StatelessWidget {
                               children: [
                                 //Tax & Discount
                                 Visibility(
-                                  visible: controller.drawerSettings[
-                                              'taxes_discount_total']![
-                                          'discount']! ||
-                                      controller.drawerSettings[
-                                          'taxes_discount_total']!['vat']!,
+                                  visible: (controller.drawerSettings[
+                                                  'taxes_discount_total']
+                                              ?['discount'] ??
+                                          false) ||
+                                      (controller.drawerSettings[
+                                              'taxes_discount_total']?['vat'] ??
+                                          false),
                                   child: Column(
                                     children: [
                                       //Title Section
@@ -1119,10 +1128,11 @@ class AddSalesView extends StatelessWidget {
                                           children: [
                                             // VAT Amount
                                             Visibility(
-                                              visible: controller
-                                                          .drawerSettings[
-                                                      'taxes_discount_total']![
-                                                  'vat']!,
+                                              visible: (controller
+                                                              .drawerSettings[
+                                                          'taxes_discount_total']
+                                                      ?['vat'] ??
+                                                  false),
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -1211,10 +1221,11 @@ class AddSalesView extends StatelessWidget {
 
                                             //Discount
                                             Visibility(
-                                              visible: controller
-                                                          .drawerSettings[
-                                                      'taxes_discount_total']![
-                                                  'discount']!,
+                                              visible: (controller
+                                                              .drawerSettings[
+                                                          'taxes_discount_total']
+                                                      ?['discount'] ??
+                                                  false),
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -1690,8 +1701,9 @@ class AddSalesView extends StatelessWidget {
 
                             //Interest Rate
                             Visibility(
-                              visible: controller
-                                  .drawerSettings['loan']!['interest']!,
+                              visible: (controller.drawerSettings['loan']
+                                      ?['interest'] ??
+                                  false),
                               child: Column(
                                 children: [
                                   Container(
@@ -1794,10 +1806,12 @@ class AddSalesView extends StatelessWidget {
 
                             //Installment
                             Visibility(
-                              visible: controller.drawerSettings['loan']![
-                                      'Number_of_installment']! ||
-                                  controller.drawerSettings['loan']![
-                                      'amount_of_installment']!,
+                              visible: (controller.drawerSettings['loan']
+                                          ?['Number_of_installment'] ??
+                                      false) ||
+                                  (controller.drawerSettings['loan']
+                                          ?['amount_of_installment'] ??
+                                      false),
                               child: Container(
                                 padding: REdgeInsets.symmetric(
                                   horizontal: 10,
@@ -1814,8 +1828,10 @@ class AddSalesView extends StatelessWidget {
                                   children: [
                                     //Number Of Installment
                                     Visibility(
-                                      visible: controller.drawerSettings[
-                                          'loan']!['Number_of_installment']!,
+                                      visible:
+                                          (controller.drawerSettings['loan']
+                                                  ?['Number_of_installment'] ??
+                                              false),
                                       child: Row(
                                         children: [
                                           Column(
@@ -1866,8 +1882,10 @@ class AddSalesView extends StatelessWidget {
 
                                     //Amount Of Installment
                                     Visibility(
-                                      visible: controller.drawerSettings[
-                                          'loan']!['amount_of_installment']!,
+                                      visible:
+                                          (controller.drawerSettings['loan']
+                                                  ?['amount_of_installment'] ??
+                                              false),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -1916,8 +1934,9 @@ class AddSalesView extends StatelessWidget {
 
                             //Collection
                             Visibility(
-                              visible: controller
-                                  .drawerSettings['loan']!['collect']!,
+                              visible: (controller.drawerSettings['loan']
+                                      ?['collect'] ??
+                                  false),
                               child: Container(
                                 padding: REdgeInsets.fromLTRB(10, 20, 10, 16),
                                 decoration: BoxDecoration(
@@ -2085,8 +2104,9 @@ class AddSalesView extends StatelessWidget {
 
                             //Installment Date
                             Visibility(
-                              visible: controller.drawerSettings['loan']![
-                                  'installment_start_date']!,
+                              visible: (controller.drawerSettings['loan']
+                                      ?['installment_start_date'] ??
+                                  false),
                               child: Container(
                                 padding: REdgeInsets.symmetric(
                                     horizontal: 10, vertical: 14),
@@ -2327,8 +2347,10 @@ class AddSalesView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Visibility(
-                              visible: controller.drawerSettings[
-                                  'transaction_header']!['description']!,
+                              visible: (controller
+                                          .drawerSettings['transaction_header']
+                                      ?['description'] ??
+                                  false),
                               child: Expanded(
                                 flex: 7,
                                 child: RSizedBox(
@@ -2346,8 +2368,10 @@ class AddSalesView extends StatelessWidget {
                               ),
                             ),
                             Visibility(
-                              visible: controller.drawerSettings[
-                                  'transaction_header']!['image']!,
+                              visible: (controller
+                                          .drawerSettings['transaction_header']
+                                      ?['image'] ??
+                                  false),
                               child: Row(
                                 children: [
                                   const RSizedBox(width: 10),

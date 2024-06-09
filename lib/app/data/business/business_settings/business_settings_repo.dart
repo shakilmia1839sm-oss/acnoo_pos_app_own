@@ -154,9 +154,15 @@ class BusinessSettingsRepository extends GetxService {
         ),
         data: _newSettings,
       )
-          .timeout(Duration(seconds: 20), onTimeout: () {
-        throw CustomTimeoutException(requestOptions: dio.RequestOptions());
-      });
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          throw _reason;
+        },
+      );
       if (_response.statusCode == 200) {
         await getBusinessSettings(reloadSettings: true);
         return null;

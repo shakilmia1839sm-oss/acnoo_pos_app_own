@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -64,7 +65,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                color: Color(0xffDFE7FF),
+                                color: const Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
                                   'Transaction Header',
@@ -73,124 +74,13 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              RSizedBox(height: 4),
-                              ...controller
-                                  .drawerSettings["transaction_header"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.SALE.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings[
-                                            "transaction_header"]![entry.key] =
-                                        value;
-                                    controller.update();
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                          RSizedBox(height: 24),
-
-                          //Item Section
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
-                                child: Text(
-                                  'Items Section',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              RSizedBox(height: 4),
-                              ...controller.drawerSettings["item_info"]!.entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.SALE.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings["item_info"]![
-                                        entry.key] = value;
-                                    controller.update();
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                          RSizedBox(height: 24),
-
-                          //Taxes, Discount & Total
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                color: Color(0xffDFE7FF),
-                                padding: REdgeInsets.symmetric(horizontal: 4),
-                                child: Text(
-                                  'Taxes, Discount & Total',
-                                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              RSizedBox(height: 4),
-                              ...controller
-                                  .drawerSettings["taxes_discount_total"]!
-                                  .entries
-                                  .map(
-                                (entry) => BuildToggleRow(
-                                  title: controller.businessSettings.titleDict
-                                          .getSettingsTitle(
-                                        ABSettingsType.SALE.titlePrefix +
-                                            entry.key,
-                                      ) ??
-                                      '',
-                                  value: entry.value,
-                                  onChanged: (value) {
-                                    controller.drawerSettings[
-                                            "taxes_discount_total"]![
-                                        entry.key] = value;
-                                    controller.update();
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                          RSizedBox(height: 24),
-
-                          //Loan
-                          Visibility(
-                            visible: controller.selectedPaymentType == 5,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  color: Color(0xffDFE7FF),
-                                  padding: REdgeInsets.symmetric(horizontal: 4),
-                                  child: Text(
-                                    'Loan',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                                RSizedBox(height: 4),
-                                ...controller.drawerSettings["loan"]!.entries
+                              const RSizedBox(height: 4),
+                              if (controller
+                                      .drawerSettings["transaction_header"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["transaction_header"]!
+                                    .entries
                                     .map(
                                   (entry) => BuildToggleRow(
                                     title: controller.businessSettings.titleDict
@@ -201,16 +91,202 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                         '',
                                     value: entry.value,
                                     onChanged: (value) {
-                                      controller.drawerSettings["loan"]![
-                                          entry.key] = value;
+                                      controller.drawerSettings[
+                                              "transaction_header"]
+                                          ?[entry.key] = value;
                                       controller.update();
                                     },
                                   ),
                                 ),
+                            ],
+                          ),
+                          const RSizedBox(height: 24),
+
+                          //Item Section
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: const Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Items Section',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              const RSizedBox(height: 4),
+                              if (controller.drawerSettings["item_info"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["item_info"]!.entries
+                                    .map(
+                                  (entry) => BuildToggleRow(
+                                    title: controller.businessSettings.titleDict
+                                            .getSettingsTitle(
+                                          ABSettingsType.SALE.titlePrefix +
+                                              entry.key,
+                                        ) ??
+                                        '',
+                                    value: entry.value,
+                                    onChanged: (value) {
+                                      controller.drawerSettings["item_info"]
+                                          ?[entry.key] = value;
+                                      controller.update();
+                                    },
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const RSizedBox(height: 24),
+
+                          //Taxes, Discount & Total
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: const Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Taxes, Discount & Total',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              const RSizedBox(height: 4),
+                              if (controller
+                                      .drawerSettings["taxes_discount_total"] !=
+                                  null)
+                                ...controller
+                                    .drawerSettings["taxes_discount_total"]!
+                                    .entries
+                                    .map(
+                                  (entry) => BuildToggleRow(
+                                    title: controller.businessSettings.titleDict
+                                            .getSettingsTitle(
+                                          ABSettingsType.SALE.titlePrefix +
+                                              entry.key,
+                                        ) ??
+                                        '',
+                                    value: entry.value,
+                                    onChanged: (value) {
+                                      controller.drawerSettings[
+                                              "taxes_discount_total"]
+                                          ?[entry.key] = value;
+                                      controller.update();
+                                    },
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const RSizedBox(height: 24),
+
+                          //Loan
+                          Visibility(
+                            visible: controller.selectedPaymentType == 5,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  color: const Color(0xffDFE7FF),
+                                  padding: REdgeInsets.symmetric(horizontal: 4),
+                                  child: Text(
+                                    'Loan',
+                                    style:
+                                        AcnooTextStyle.kSubtitleText.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                const RSizedBox(height: 4),
+                                if (controller.drawerSettings["loan"] != null)
+                                  ...controller.drawerSettings["loan"]!.entries
+                                      .map(
+                                    (entry) => BuildToggleRow(
+                                      title: controller
+                                              .businessSettings.titleDict
+                                              .getSettingsTitle(
+                                            ABSettingsType.SALE.titlePrefix +
+                                                entry.key,
+                                          ) ??
+                                          '',
+                                      value: entry.value,
+                                      onChanged: (value) {
+                                        controller.drawerSettings["loan"]
+                                            ?[entry.key] = value;
+                                        controller.update();
+                                      },
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
-                          RSizedBox(height: 24),
+                          // const RSizedBox(height: 24),
+
+                          // Invoice Prefix Navigation
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: const Color(0xffDFE7FF),
+                                padding: REdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  'Invoice Prefix',
+                                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              const RSizedBox(height: 6),
+                              InkWell(
+                                onTap: () async {
+                                  Get.close(1);
+                                  final _result = await Get.toNamed(
+                                    '/invoice-prefix',
+                                  );
+
+                                  if (_result != null && _result is String) {
+                                    final _lowerCaseResult =
+                                        _result.trim().toLowerCase();
+                                    if (_lowerCaseResult == 'updated') {
+                                      await controller.setInvoicePrefix();
+                                    }
+                                  }
+                                },
+                                child: Container(
+                                  padding: REdgeInsets.fromLTRB(0, 14, 0, 14),
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                          color: AcnooAppColors.kLine),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Flexible(
+                                        flex: 8,
+                                        child: Text(
+                                          "Manage Invoice Prefix",
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AcnooTextStyle.kSubtitleText,
+                                        ),
+                                      ),
+                                      Flexible(
+                                        flex: 3,
+                                        child: Icon(FeatherIcons.chevronRight),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                          const RSizedBox(height: 24),
                         ],
                       ),
                     )
