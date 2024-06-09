@@ -1581,7 +1581,7 @@ class AddSalesView extends StatelessWidget {
                               ),
                             ],
                           ),
-                          DropdownButton2(
+                          DropdownButton2<int?>(
                             underline: SizedBox(),
                             customButton: Container(
                               margin: REdgeInsets.symmetric(vertical: 14),
@@ -1616,7 +1616,7 @@ class AddSalesView extends StatelessWidget {
                               ),
                             ),
                             dropdownStyleData: DropdownStyleData(
-                              width: 135,
+                              width: 135.w,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -1625,15 +1625,17 @@ class AddSalesView extends StatelessWidget {
                                 fontSize: 13.spMax,
                                 color: AcnooAppColors.kParagraphColor),
                             value: controller.selectedPaymentType,
-                            items: List.generate(
-                              controller.paymentTypeRepo.paymentTypes.length,
-                              (index) => DropdownMenuItem(
-                                child: Text(controller
-                                    .paymentTypeRepo.paymentTypes[index].name),
-                                value: controller
-                                    .paymentTypeRepo.paymentTypes[index].id,
-                              ),
-                            ),
+                            items: controller.paymentTypeRepo.paymentTypes
+                                .where((element) {
+                                  if (controller.selectedSalesMode.value ==
+                                      "Cash") {
+                                    return element.name != "Due";
+                                  }
+                                  return true;
+                                })
+                                .map((item) => DropdownMenuItem<int?>(
+                                    child: Text(item.name), value: item.id))
+                                .toList(),
                             onChanged: (value) {
                               controller.selectedPaymentType = value;
                               controller.update();
