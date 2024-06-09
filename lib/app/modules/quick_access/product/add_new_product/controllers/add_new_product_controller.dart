@@ -26,6 +26,7 @@ import '../../../../../data/products/weight/weight_repo.dart';
 import '../../../../../shared_controller/image_picker_controller.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../stock/stock_list/controllers/stock_list_controller.dart';
 import '../../product_list/controllers/product_list_controller.dart';
 
 class AddNewProductController extends GetxController {
@@ -475,20 +476,22 @@ class AddNewProductController extends GetxController {
   //-------------Edit Product Function--------------//
 
   //-------Update Dependency--------//
-  ProductListController? _productListController;
-  void _findDepency() {
-    if (Get.isRegistered<ProductListController>()) {
-      _productListController = Get.find<ProductListController>();
-    } else {
-      _productListController =
-          Get.put<ProductListController>(ProductListController());
-    }
-  }
-
   void _updateDependency() {
-    _findDepency();
-    if (_productListController != null) {
-      _productListController!.handleSearch();
+    if (Get.isRegistered<ProductListController>()) {
+      Get.find<ProductListController>().handleSearch();
+    } else {
+      Get.put<ProductListController>(ProductListController()).handleSearch();
+    }
+
+    if (Get.isRegistered<StockListController>()) {
+      final _stockController = Get.find<StockListController>();
+      _stockController.getProductData();
+      _stockController.handleSearch();
+    } else {
+      final _stockController =
+          Get.put<StockListController>(StockListController());
+      _stockController.getProductData();
+      _stockController.handleSearch();
     }
   }
   //-------Update Dependency--------//
