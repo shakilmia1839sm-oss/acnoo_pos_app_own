@@ -52,12 +52,12 @@ class Data {
         pagination: json["pagination"] == null
             ? null
             : Pagination.fromJson(json["pagination"]),
-        salePurchaseTotal: json["salePurchaseTotal"],
-        currentDue: json["currentDue"],
-        collectPaymentDue: json["collectPaymentDue"],
-        salePurchasePaid: json["salePurchasePaid"],
-        totalTransaction: json["totalTransaction"],
-        currentBalance: json["currentBalance"]?.toDouble(),
+        salePurchaseTotal: json["salePurchaseTotalAll"],
+        currentDue: json["currentDueAll"],
+        collectPaymentDue: json["collectPaymentDueAll"],
+        salePurchasePaid: json["salePurchasePaidAll"],
+        totalTransaction: json["totalTransactionAll"],
+        currentBalance: json["currentBalance"],
       );
 
   Map<String, dynamic> toJson() => {
