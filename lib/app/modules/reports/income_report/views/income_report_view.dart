@@ -159,8 +159,8 @@ class IncomeReportView extends StatelessWidget {
       builder: (context, constraints) {
         return DecoratedBox(
           decoration: BoxDecoration(
-            border: Border.all(color: AcnooAppColors.kLine),
-            borderRadius: BorderRadius.circular(8),
+            border: Border(bottom: BorderSide(color: AcnooAppColors.kLine)),
+            // borderRadius: BorderRadius.circular(8),
           ),
           child: ListTile(
             visualDensity: VisualDensity(horizontal: -2, vertical: -2),
