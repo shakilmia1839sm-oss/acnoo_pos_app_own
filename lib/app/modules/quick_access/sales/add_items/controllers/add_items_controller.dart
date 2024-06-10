@@ -226,8 +226,9 @@ class AddItemsController extends GetxController {
     bool _isPercentage = selectedDiscountType == 'Percentage';
 
     num _discountAmount = _calculateDiscount(
-      basePrice:
-          fromPurchase ? selectedItem.purchasePrice : selectedItem.salePrice,
+      basePrice: fromPurchase
+          ? selectedItem.purchasePrice
+          : (selectedItem.unitPrice ?? 0),
       value: num.tryParse(discountSalesPriceController.text.removeComma) ?? 0,
       isPercent: _isPercentage,
     );
