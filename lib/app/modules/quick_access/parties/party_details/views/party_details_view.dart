@@ -289,7 +289,7 @@ class PartyDetailsView extends StatelessWidget {
                         ),
                       ),
                       Visibility(
-                        visible: controller.party?.partyType != "1",
+                        // visible: controller.party?.partyType != "1",
                         child: AcnooInfoRow(
                           title: 'Credit Limit',
                           value:
