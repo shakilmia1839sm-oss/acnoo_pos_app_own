@@ -13,6 +13,7 @@ import '../data/business/due_list/due_list_model.dart' as dlm;
 import '../data/business/income_expense/expense_list_model.dart' as expense;
 import '../data/business/income_expense/income_list_model.dart' as income;
 import '../data/business/parties/party_ledger_details_model.dart' as pldm;
+import '../data/business/parties/party_statement_details_model.dart' as psdm;
 import '../data/business/parties/party_ledger_list_model.dart' as ledger;
 import '../data/business/sales/sale/return_sales_model.dart' as rSm;
 import '../data/business/sales/sale/sales_list_model.dart';
@@ -892,6 +893,65 @@ FutureOr<String?> generateLedgerDetailsPdf({
           totalBalance: _currentDue.last,
           closingBalance: ledgerDetails.currentBalance ?? 0,
         ),
+      ];
+    },
+    footer: (context) => __ReportFooter(),
+  );
+
+  doc.addPage(_page);
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path =
+      '$_dir/${(ledgerDetails.party?.name) ?? ''} Ledger Details.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
+FutureOr<String?> generatePartyStatementDetailsPdf({
+  required psdm.Data ledgerDetails,
+  String? fromDate,
+  String? toDate,
+}) async {
+  final pw.Document doc = pw.Document();
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+  final _pageFormat = PdfPageFormat.a4.landscape;
+
+  //----------------------------Party Statement Calculation Part----------------------------//
+  String _getPaymentBy(int? id) {
+    return switch (id) {
+      1 => "Cash",
+      2 => "Bank",
+      3 => "Cheque",
+      4 => "Mobile Banking",
+      5 => "Loan",
+      6 => "Due",
+      7 => "Wallet",
+      _ => "N/A",
+    };
+  }
+
+  //----------------------------Party Statement Calculation Part----------------------------//
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(_pageFormat).then(
+      (theme) => theme.copyWith(
+        margin: pw.EdgeInsets.fromLTRB(20, 20, 20, 10),
+      ),
+    ),
+    header: (context) => !(context.pageNumber <= 1)
+        ? pw.SizedBox()
+        : __ReportHeader(
+            companyName: userInfo?.business?.name,
+            fromDate: fromDate,
+            toDate: toDate,
+            reportName: "Party Statement Reports",
+          ),
+    build: (context) {
+      return [
+        pw.Text('asdadasd'),
       ];
     },
     footer: (context) => __ReportFooter(),
@@ -4842,6 +4902,14 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
         ],
       );
     });
+  }
+}
+
+class __PartyStatementDetails extends pw.StatelessWidget {
+  @override
+  pw.Widget build(pw.Context context) {
+    // TODO: implement build
+    throw UnimplementedError();
   }
 }
 

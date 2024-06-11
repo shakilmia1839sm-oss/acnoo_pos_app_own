@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../../data/business/parties/parties_repo.dart';
 import '../../../../data/business/parties/party_statement_details_model.dart'
     as psdm;
+import '../../../../widgets/generate_pdf.dart';
+import '../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PartyStatementReportController extends GetxController {
   //-------------------Repository-------------------//
@@ -91,5 +93,29 @@ class PartyStatementReportController extends GetxController {
       (pageKey) => fetchLedgerDetailsData(pageKey),
     );
     super.onInit();
+  }
+
+  Future<String?> getPdfPartyStatementDetailsReport() async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async {
+        final _data = await partiesRepo.getPartyStatementDetails(
+          partyId: _partyId!,
+          nextPage: 1.toString(),
+          searchQuery: searchController.text,
+          fromDate: fromDate,
+          toDate: toDate,
+          isReport: true,
+        );
+        if (_data == null || _data.data == null) return null;
+
+        return await generatePartyStatementDetailsPdf(
+          ledgerDetails: _data.data!,
+          fromDate: fromDate,
+          toDate: toDate,
+        );
+      },
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    return _path;
   }
 }

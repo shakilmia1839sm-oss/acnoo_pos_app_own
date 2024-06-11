@@ -53,7 +53,25 @@ class PartyStatementReportView extends StatelessWidget {
                         ),
                         RSizedBox.horizontal(16),
                         InkWell(
-                          // onTap: controller.getPdfSalesReport,
+                          onTap: () async {
+                            final _path = await controller
+                                .getPdfPartyStatementDetailsReport();
+                            if (_path == null) {
+                              return showScaffoldToast(
+                                context: context,
+                                message:
+                                    'Unable to generate pdf! please try again.',
+                              );
+                            }
+                            // await Share.shareXFiles(
+                            //   [XFile(_path)],
+                            //   text: 'Ledger Details Report',
+                            // );
+                            await Get.toNamed(
+                              '/invoice-print-setting',
+                              arguments: {'pdfPath': _path},
+                            );
+                          },
                           child: Container(
                             height: 30.h,
                             width: 30.h,
