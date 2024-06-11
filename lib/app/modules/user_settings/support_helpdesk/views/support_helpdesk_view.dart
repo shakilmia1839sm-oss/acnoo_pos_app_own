@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../../../data/app_info/faq_list_model.dart' as faq;
 import '../../../../data/app_info/tutorial_list_model.dart' as tutorial;
@@ -150,20 +150,6 @@ class __TutorialsTab extends StatelessWidget {
 
   final List<tutorial.Datum> tutorialList;
 
-  Future<void> _launchURL(String? tutorialURL) async {
-    if (tutorialURL != null && tutorialURL.isNotEmpty) {
-      Uri uri = Uri.parse(tutorialURL);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      }
-    } else {
-      showScaffoldToast(
-        context: Get.context!,
-        message: 'No email address added!',
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -181,7 +167,12 @@ class __TutorialsTab extends StatelessWidget {
                   final _tutorial = tutorialList[index];
 
                   return InkWell(
-                    onTap: () => _launchURL(_tutorial.video),
+                    onTap: () => showAdaptiveDialog(
+                      context: context,
+                      builder: (popupContext) => TutorialVideoPlayer(
+                        videoId: _tutorial.video!,
+                      ),
+                    ),
                     child: __buildTutorialCard(context, _tutorial).marginOnly(
                       bottom: 24.h,
                     ),
@@ -214,6 +205,85 @@ class __TutorialsTab extends StatelessWidget {
           ),
         )
       ],
+    );
+  }
+}
+
+class TutorialVideoPlayer extends StatefulWidget {
+  const TutorialVideoPlayer({super.key, required this.videoId});
+
+  final String videoId;
+
+  @override
+  State<TutorialVideoPlayer> createState() => _TutorialVideoPlayerState();
+}
+
+class _TutorialVideoPlayerState extends State<TutorialVideoPlayer> {
+  late final _controller = YoutubePlayerController(
+    initialVideoId: widget.videoId,
+    flags: YoutubePlayerFlags(
+      autoPlay: true,
+      hideControls: true,
+    ),
+  );
+
+  bool _showCloseBtn = true;
+  void _handleCloseVisibility() async {
+    await Future.delayed(
+      const Duration(milliseconds: 3500),
+      () => mounted ? setState(() => _showCloseBtn = false) : null,
+    );
+  }
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _handleCloseVisibility(),
+    );
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog.fullscreen(
+      child: GestureDetector(
+        onTap: _showCloseBtn
+            ? null
+            : () {
+                setState(() => _showCloseBtn = true);
+                _handleCloseVisibility();
+              },
+        child: Stack(
+          children: [
+            Positioned.fill(child: YoutubePlayer(controller: _controller)),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: Visibility(
+                visible: _showCloseBtn,
+                child: IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  iconSize: 24.sp,
+                  icon: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AcnooAppColors.kWhite,
+                    ),
+                    child: Icon(Icons.close),
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }
