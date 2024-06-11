@@ -12,7 +12,7 @@ Future<Directory?> getDownloadDirectory() async {
 
   bool isAndroidX = false;
   try{
-    isAndroidX =  int.parse(deviceInfo.version.release) > 10;
+    isAndroidX =  deviceInfo.version.sdkInt < 33;
   }catch(e){
     isAndroidX = false;
   }
