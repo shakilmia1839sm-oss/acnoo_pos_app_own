@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/party_ledger_details_model.dart'
@@ -95,11 +96,14 @@ class LedgerDetailsView extends StatelessWidget {
                                   'Unable to generate pdf! please try again.',
                             );
                           }
-
-                          await Get.toNamed(
-                            '/invoice-print-setting',
-                            arguments: {'pdfPath': _path},
+                          await Share.shareXFiles(
+                            [XFile(_path)],
+                            text: 'Ledger Details Report',
                           );
+                          // await Get.toNamed(
+                          //   '/invoice-print-setting',
+                          //   arguments: {'pdfPath': _path},
+                          // );
                         },
                         child: Container(
                           height: 30.h,
