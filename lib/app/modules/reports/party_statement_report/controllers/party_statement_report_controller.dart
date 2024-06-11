@@ -4,8 +4,8 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../data/business/parties/parties_repo.dart';
-import '../../../../data/business/parties/party_ledger_details_model.dart'
-    as pldm;
+import '../../../../data/business/parties/party_statement_details_model.dart'
+    as psdm;
 
 class PartyStatementReportController extends GetxController {
   //-------------------Repository-------------------//
@@ -19,7 +19,6 @@ class PartyStatementReportController extends GetxController {
 
   RxNum totalPaid = RxNum(0);
   RxNum totalDue = RxNum(0);
-  RxNum closingBalance = RxNum(0);
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
 
@@ -29,9 +28,9 @@ class PartyStatementReportController extends GetxController {
   Future<void> fetchLedgerDetailsData(int pageKey) async {
     if (_partyId == null) return;
 
-    pldm.PartyLedgerDetailsModel? _data;
+    psdm.PartyStatementDetailsModel? _data;
     try {
-      _data = await partiesRepo.getPartyLedgerDetails(
+      _data = await partiesRepo.getPartyStatementDetails(
         partyId: _partyId!,
         nextPage: pageKey.toString(),
         searchQuery: searchController.text,
@@ -40,50 +39,7 @@ class PartyStatementReportController extends GetxController {
       );
 
       if (_data != null) {
-        final _party = _data.data?.party;
-        bool _checkCurrentBalance() {
-          if (fromDate == null || _party == null || _party.createdAt == null) {
-            return false;
-          }
-
-          final _fromDate = DateTime.parse(
-            fromDate!.split('/').reversed.toList().join('-'),
-          );
-          final _partyCretedAt = DateTime.parse(
-            _party.createdAt!.toIso8601String().substring(0, 10),
-          );
-
-          final _showOpeningBalance = _fromDate.isBefore(_partyCretedAt) ||
-              _fromDate.isAtSameMomentAs(_partyCretedAt);
-
-          if (_showOpeningBalance) {
-            return true;
-          }
-
-          return false;
-        }
-
         final _newItems = [
-          // Opening Balance
-          if (_data.data?.pagination?.currentPage == 1 &&
-              _checkCurrentBalance())
-            {
-              'isOpeningBalance': true,
-              'transactionMode': 'Opening Balance',
-              'transactionInvoice': '',
-              'transactionDate': _party?.createdAt == null
-                  ? "N/A"
-                  : DateFormat("dd MMM yyyy").format(_party!.createdAt!),
-              'transactionAmount':
-                  num.tryParse(_party?.balanceInfo?.openingBalance ?? '0') ?? 0,
-              'ledgerBalance':
-                  (num.tryParse(_party?.balanceInfo?.openingBalance ?? '0') ??
-                          0) *
-                      (_party?.balanceInfo?.openingBalanceType == 'Due'
-                          ? 1
-                          : (-1)),
-            },
-
           // Other transaction
           ...(_data.data?.transactions ?? []).map(
             (transaction) {
@@ -105,8 +61,7 @@ class PartyStatementReportController extends GetxController {
                   transaction.transactionable?.grandTotal ??
                       transaction.transactionable?.amount ??
                       0;
-              _items['ledgerBalance'] =
-                  transaction.transactionable?.ledgerBalance ?? 0;
+              _items['dueAmount'] = transaction.transactionable?.dueAmount ?? 0;
 
               return _items;
             },
@@ -122,9 +77,8 @@ class PartyStatementReportController extends GetxController {
           transactionPaging.appendPage(_newItems, nextPageKey);
         }
       }
-      totalPaid(_data?.data?.salePurchasePaid ?? 0);
-      totalDue(_data?.data?.currentDue ?? 0);
-      closingBalance(_data?.data?.currentBalance ?? 0);
+      totalPaid(_data?.data?.salePurchasePaidAll ?? 0);
+      totalDue(_data?.data?.salePurchaseDueAll ?? 0);
     } catch (error) {
       transactionPaging.error = error;
     }

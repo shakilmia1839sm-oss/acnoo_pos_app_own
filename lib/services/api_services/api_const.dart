@@ -48,6 +48,7 @@ class AcnooAppApi {
   final String customerList = "/customers";
   final String partyLedgerList = "/party-ledger";
   final String partyLedgerDetails = "/party-ledger-details";
+  final String partyStatementDetails = "/party-statement-details";
 
   //Sales
   final String sale = "/sale";

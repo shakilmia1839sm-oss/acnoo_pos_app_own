@@ -10,6 +10,7 @@ import '../../../widgets/constants.dart' show AcnooUtils;
 import 'add_parties_model.dart';
 import 'parties_model.dart';
 import 'party_ledger_details_model.dart' as pldm;
+import 'party_statement_details_model.dart' as psdm;
 import 'party_ledger_list_model.dart' as pllm;
 
 class _PartiesRepository {
@@ -360,6 +361,48 @@ class _PartiesRepository {
 
       if (_response.statusCode == 200) {
         final _data = pldm.PartyLedgerDetailsModel.fromJson(_response.data);
+        return _data;
+      }
+
+      return null;
+    } on dio.DioException catch (e) {
+      print(e.message);
+      return null;
+    }
+  }
+
+  Future<psdm.PartyStatementDetailsModel?> getPartyStatementDetails({
+    required int partyId,
+    String? fromDate,
+    String? toDate,
+    String? searchQuery,
+    String? nextPage,
+    int? perPage = 20,
+    bool isReport = false,
+  }) async {
+    Map<String, dynamic> _queryParam = {
+      "from_date": fromDate,
+      "to_date": toDate,
+      "search": searchQuery,
+      "page": nextPage,
+      "per_page": perPage,
+      if (isReport) "filter_report": "Report"
+    };
+
+    try {
+      dio.Response _response = await _dioClient.get(
+        _apiConf.baseUrl + _apiConf.partyStatementDetails + "/$partyId",
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer ${_getJWT()}",
+            "Accept": "application/json",
+          },
+        ),
+        queryParameters: _queryParam,
+      );
+
+      if (_response.statusCode == 200) {
+        final _data = psdm.PartyStatementDetailsModel.fromJson(_response.data);
         return _data;
       }
 
