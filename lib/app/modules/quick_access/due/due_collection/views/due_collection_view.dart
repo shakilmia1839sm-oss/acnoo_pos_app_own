@@ -395,7 +395,8 @@ class DueCollectionView extends StatelessWidget {
                                                     AcnooDropdownSearchItem
                                                         .otherItems<
                                                             dlm.DueParty>(
-                                                  searchKey: dueParty.name!,
+                                                  searchKey:
+                                                      dueParty.name ?? '',
                                                   leadingTitle: Text(
                                                     dueParty.name ?? '',
                                                     style: AcnooTextStyle
