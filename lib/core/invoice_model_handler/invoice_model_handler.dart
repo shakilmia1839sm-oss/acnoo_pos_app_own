@@ -134,6 +134,47 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     return null;
   }
 
+  Map<String, dynamic> _getCustomerDetails() {
+    String? _customerName;
+    String? _customerMobile;
+    String? _customerAddress;
+
+    if (saleData != null) {
+      if (saleData.creditCash?.trim().toLowerCase() == 'cash' &&
+          saleData.partyId == null) {
+        _customerName = 'Cash';
+      } else {
+        _customerName = saleData.party?.name;
+      }
+      _customerMobile = saleData.party?.phone;
+      _customerAddress = saleData.party?.address;
+    }
+
+    if (saleReturn != null) {
+      _customerName = saleReturn.party?.name;
+      _customerMobile = saleReturn.party?.phone;
+      _customerAddress = saleReturn.party?.address;
+    }
+
+    if (purchaseData != null) {
+      _customerName = purchaseData.party?.name;
+      _customerMobile = purchaseData.party?.phone;
+      _customerAddress = purchaseData.party?.address;
+    }
+
+    if (purchaseReturn != null) {
+      _customerName = purchaseReturn.party?.name;
+      _customerMobile = purchaseReturn.party?.phone;
+      _customerAddress = purchaseReturn.party?.address;
+    }
+
+    return {
+      "name": _customerName,
+      "mobile": _customerMobile,
+      "address": _customerAddress,
+    };
+  }
+
   return SalePurcahsePDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
@@ -145,18 +186,9 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           : null,
     ),
     invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
-      customerName: saleData?.party?.name ??
-          saleReturn?.party?.name ??
-          purchaseData?.party?.name ??
-          purchaseReturn?.party?.name,
-      customerMobile: saleData?.party?.phone ??
-          saleReturn?.party?.phone ??
-          purchaseData?.party?.phone ??
-          purchaseReturn?.party?.phone,
-      customerAddress: saleData?.party?.address ??
-          saleReturn?.party?.address ??
-          purchaseData?.party?.address ??
-          purchaseReturn?.party?.address,
+      customerName: _getCustomerDetails()['name'] as String?,
+      customerMobile: _getCustomerDetails()['mobile'] as String?,
+      customerAddress: _getCustomerDetails()['address'] as String?,
       invoiceNo: _invoiceNumber(),
       date: saleData?.saleDate ??
           saleReturn?.returnDate ??

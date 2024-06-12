@@ -111,8 +111,8 @@ class AddSalesController extends GetxController {
       );
       partyListController.text = selectedParty.value?.name ?? '';
     }
+    selectedSalesMode.value = _data.creditCash ?? 'Credit';
     // Get Party Data
-
     // Get Sale Details
     invoiceNoController.text = "${_data.prefix ?? ''}${_data.invoice ?? ''}";
     if (_data.saleDate != null) {
@@ -1238,7 +1238,12 @@ class AddSalesController extends GetxController {
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-    selectedSalesMode.value = salesMode.first;
+
+    if (!isEditMode) {
+      selectedSalesMode.value = salesMode.first;
+    } else {
+      checkIfEditMode(isEditMode).then((_) => update());
+    }
     selectedProducts(salesRepo.items);
     updateCustomerList();
 
@@ -1257,10 +1262,8 @@ class AddSalesController extends GetxController {
     });
     //--------Sale Drawer Settings--------//
 
-    await getAPIData().then((value) {
-      // selectedPaymentType = paymentTypeRepo.paymentTypes.first.id;
+    await getAPIData().then((_) {
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
-      checkIfEditMode(isEditMode);
       update();
     });
 

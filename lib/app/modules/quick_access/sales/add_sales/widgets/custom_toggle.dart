@@ -7,24 +7,25 @@ class AcnooCustomToggle extends StatefulWidget {
     super.key,
     required this.values,
     required this.selectedValue,
-    required this.onValueChanged,
+    required this.onChanged,
   });
-
   final List<String> values;
   final String selectedValue;
-  final Function(String) onValueChanged;
+  final void Function(String value) onChanged;
 
   @override
   State<AcnooCustomToggle> createState() => _AcnooCustomToggleState();
 }
 
 class _AcnooCustomToggleState extends State<AcnooCustomToggle> {
-  late String selectedValue;
+  String _selectedValue = '';
 
   @override
   void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      mounted ? setState(() => _selectedValue = widget.selectedValue) : null;
+    });
     super.initState();
-    selectedValue = widget.selectedValue;
   }
 
   @override
@@ -49,15 +50,15 @@ class _AcnooCustomToggleState extends State<AcnooCustomToggle> {
                     (value) => Expanded(
                       child: InkWell(
                         onTap: () {
-                          setState(() => selectedValue = value);
-                          widget.onValueChanged(selectedValue);
+                          setState(() => _selectedValue = value);
+                          widget.onChanged(_selectedValue);
                         },
                         child: Container(
                           height: _size.height,
                           width: (_size.width - 8) / 2,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: selectedValue == value
+                            color: _selectedValue == value
                                 ? AcnooAppColors.kPrimary
                                 : null,
                             borderRadius: BorderRadius.circular(12),
@@ -69,7 +70,7 @@ class _AcnooCustomToggleState extends State<AcnooCustomToggle> {
                                 .bodyMedium
                                 ?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  color: selectedValue == value
+                                  color: _selectedValue == value
                                       ? AcnooAppColors.kWhite
                                       : Color(0xff7D7D7D),
                                 ),

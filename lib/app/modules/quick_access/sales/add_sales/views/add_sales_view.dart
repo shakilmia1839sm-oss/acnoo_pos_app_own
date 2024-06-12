@@ -43,10 +43,13 @@ class AddSalesView extends StatelessWidget {
                   children: [
                     AspectRatio(
                       aspectRatio: 127 / 32,
-                      child: AcnooCustomToggle(
-                        values: ['Credit', 'Cash'],
-                        selectedValue: controller.selectedSalesMode.value,
-                        onValueChanged: controller.handleSalesMode,
+                      child: ObxValue(
+                        (selected) => AcnooCustomToggle(
+                          values: ['Credit', 'Cash'],
+                          selectedValue: selected.value,
+                          onChanged: controller.handleSalesMode,
+                        ),
+                        controller.selectedSalesMode,
                       ),
                     ),
                     const Gap(16),
