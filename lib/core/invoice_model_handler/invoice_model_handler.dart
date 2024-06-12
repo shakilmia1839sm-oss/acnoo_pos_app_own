@@ -197,7 +197,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       billType:
           saleData?.paymentTypeId ?? purchaseData?.paymentTypeId ?? _billType(),
       soldBy: userInfo.name,
-      saleBy: userInfo.name,
+      // saleBy: userInfo.name,
       invoiceFlag: _invoiceFlag(),
     ),
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
