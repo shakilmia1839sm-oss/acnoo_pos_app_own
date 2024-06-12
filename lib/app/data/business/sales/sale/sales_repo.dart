@@ -279,9 +279,10 @@ class _SalesRepository {
         "sale_free_serial_no": _saleFreeSerial,
         "discount_type":
             (item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
-        "discount": (item.isPercentDiscount ?? false)
-            ? item.discountInPercent
-            : item.discount,
+        "discount": 0,
+        // (item.isPercentDiscount ?? false)
+        //     ? item.discountInPercent
+        //     : item.discount,
         "variation": _isStandard ? [] : _newVariation,
       };
     }).toList();
@@ -294,30 +295,30 @@ class _SalesRepository {
 
     final Map<String, dynamic> _newSale = {
       "credit_cash": saleMode,
-      "party_id": "$partyID",
+      "party_id": partyID,
       "name": buyerName,
       "phone": buyerPhoneNumber,
-      "user_id": "$userID",
-      "sale_date": "$saleDate",
+      "user_id": userID,
+      "sale_date": saleDate,
       "items": _newItems,
-      "total_amount": "$subtotalAmount",
-      "discount": "$discountAmount",
-      "discount_percent": "$discountInPercent",
-      "vat": "$vatAmount",
-      "vat_percent": "$vatInPercent",
+      "total_amount": subtotalAmount,
+      "discount": discountAmount,
+      "discount_percent": discountInPercent,
+      "vat": vatAmount,
+      "vat_percent": vatInPercent,
       if (serviceCharge != null) "service_charge": serviceCharge,
-      "grand_total": "$grandTotal",
-      "paid_amount": "$paidAmount",
-      "due_amount": "$dueAmount",
-      "payment_type_id": "$paymentTypeID",
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "due_amount": dueAmount,
+      "payment_type_id": paymentTypeID,
 
       //Loan Related Fields
-      "interest_amount": "${interestAmount ?? 0}",
-      "interest_rate": "${interestRate ?? 0}",
-      "payable_due_amount": "${dueAmount + (interestAmount ?? 0)}",
+      "interest_amount": interestAmount ?? 0,
+      "interest_rate": interestRate ?? 0,
+      "payable_due_amount": dueAmount + (interestAmount ?? 0),
       "installment_type_id": installmentTypeID,
-      "installment_amount": "${installmentAmount ?? 0}",
-      "num_installment": "${numberOfInstallment ?? 0}",
+      "installment_amount": installmentAmount ?? 0,
+      "num_installment": numberOfInstallment ?? 0,
       "days_id": _daysID,
       "due_installment_date": dueInstallmentDate,
       // "due_payment_status": 1, //1=duepayment,2=emi
@@ -488,9 +489,10 @@ class _SalesRepository {
         "sale_free_serial_no": _saleFreeSerial,
         "discount_type":
             (item.isPercentDiscount ?? false) ? "Percentage" : "Fixed",
-        "discount": (item.isPercentDiscount ?? false)
-            ? item.discountInPercent
-            : item.discount,
+        "discount": 0,
+        //  (item.isPercentDiscount ?? false)
+        //     ? item.discountInPercent
+        //     : item.discount,
         "variation": _isStandard ? [] : _newVariation,
       };
     }).toList();
@@ -503,30 +505,30 @@ class _SalesRepository {
 
     final Map<String, dynamic> _newSale = {
       "credit_cash": saleMode,
-      "party_id": "$partyID",
+      "party_id": partyID,
       "name": buyerName,
       "phone": buyerPhoneNumber,
-      "user_id": "$userID",
-      "sale_date": "$saleDate",
+      "user_id": userID,
+      "sale_date": saleDate,
       "items": _newItems,
-      "total_amount": "$subtotalAmount",
-      "discount": "$discountAmount",
-      "discount_percent": "$discountInPercent",
-      "vat": "$vatAmount",
-      "vat_percent": "$vatInPercent",
+      "total_amount": subtotalAmount,
+      "discount": discountAmount,
+      "discount_percent": discountInPercent,
+      "vat": vatAmount,
+      "vat_percent": vatInPercent,
       if (serviceCharge != null) "service_charge": serviceCharge,
-      "grand_total": "$grandTotal",
-      "paid_amount": "$paidAmount",
-      "due_amount": "$dueAmount",
-      "payment_type_id": "$paymentTypeID",
+      "grand_total": grandTotal,
+      "paid_amount": paidAmount,
+      "due_amount": dueAmount,
+      "payment_type_id": paymentTypeID,
 
       //Loan Related Fields
-      "interest_amount": "${interestAmount ?? 0}",
-      "interest_rate": "${interestRate ?? 0}",
-      "payable_due_amount": "${dueAmount + (interestAmount ?? 0)}",
+      "interest_amount": interestAmount ?? 0,
+      "interest_rate": interestRate ?? 0,
+      "payable_due_amount": dueAmount + (interestAmount ?? 0),
       "installment_type_id": installmentTypeID,
-      "installment_amount": "${installmentAmount ?? 0}",
-      "num_installment": "${numberOfInstallment ?? 0}",
+      "installment_amount": installmentAmount ?? 0,
+      "num_installment": numberOfInstallment ?? 0,
       "days_id": _daysID,
       "due_installment_date": dueInstallmentDate,
       // "due_payment_status": 1, //1=duepayment,2=emi
