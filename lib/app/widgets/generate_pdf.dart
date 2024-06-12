@@ -911,29 +911,13 @@ FutureOr<String?> generateLedgerDetailsPdf({
 }
 
 FutureOr<String?> generatePartyStatementDetailsPdf({
-  required psdm.Data ledgerDetails,
+  required psdm.Data statementDetails,
   String? fromDate,
   String? toDate,
 }) async {
   final pw.Document doc = pw.Document();
   final userInfo = UserInfoRepoSingleton.instance.userInfo;
-  final _pageFormat = PdfPageFormat.a4.landscape;
-
-  //----------------------------Party Statement Calculation Part----------------------------//
-  String _getPaymentBy(int? id) {
-    return switch (id) {
-      1 => "Cash",
-      2 => "Bank",
-      3 => "Cheque",
-      4 => "Mobile Banking",
-      5 => "Loan",
-      6 => "Due",
-      7 => "Wallet",
-      _ => "N/A",
-    };
-  }
-
-  //----------------------------Party Statement Calculation Part----------------------------//
+  final _pageFormat = PdfPageFormat.a4;
 
   final pw.MultiPage _page = pw.MultiPage(
     pageTheme: await _pageTheme(_pageFormat).then(
@@ -943,17 +927,64 @@ FutureOr<String?> generatePartyStatementDetailsPdf({
     ),
     header: (context) => !(context.pageNumber <= 1)
         ? pw.SizedBox()
-        : __ReportHeader(
-            companyName: userInfo?.business?.name,
-            fromDate: fromDate,
-            toDate: toDate,
-            reportName: "Party Statement Reports",
+        : pw.LayoutBuilder(
+            builder: (context, constraints) {
+              final _size = constraints!.biggest;
+
+              return pw.Align(
+                child: pw.Padding(
+                  padding: pw.EdgeInsets.only(bottom: 20.pdfWidth(_size)),
+                  child: pw.Column(
+                    mainAxisSize: pw.MainAxisSize.min,
+                    children: [
+                      pw.Text(
+                        userInfo?.business?.name ?? 'N/A',
+                        style: pw.Theme.of(context).header3.copyWith(
+                              fontSize: 16.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.blueGrey900,
+                            ),
+                      ),
+                      pw.Text(
+                        "Customer Name: ${statementDetails.party?.name}",
+                        style: pw.Theme.of(context).header3.copyWith(
+                              fontSize: 16.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.blueGrey900,
+                            ),
+                      ),
+                      pw.SizedBox(height: 4.pdfHeight(_size)),
+                      pw.Text(
+                        "Party Statement Reports",
+                        style: pw.Theme.of(context).header3.copyWith(
+                              fontSize: 16.pdfWidth(_size),
+                              fontWeight: pw.FontWeight.normal,
+                              color: PdfColors.blueGrey900,
+                            ),
+                      ),
+                      pw.SizedBox(height: 4.pdfHeight(_size)),
+                      pw.Text(
+                        "Duration : $fromDate to $toDate",
+                        style: pw.Theme.of(context).paragraphStyle.copyWith(
+                              color: PdfColors.grey600,
+                              fontSize: 10.pdfWidth(_size),
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
-    build: (context) {
-      return [
-        pw.Text('asdadasd'),
-      ];
-    },
+    build: (context) => [
+      __PartyStatementDetails(
+        transactions: statementDetails.transactions ?? [],
+        totalTransaction: statementDetails.salePurchaseTotal ?? 0,
+        totalReceived: statementDetails.receivedAmount ?? 0,
+        totalDue: statementDetails.salePurchaseDue ?? 0,
+        totalReturn: statementDetails.salePurchaseReturn ?? 0,
+      ),
+    ],
     footer: (context) => __ReportFooter(),
   );
 
@@ -962,7 +993,7 @@ FutureOr<String?> generatePartyStatementDetailsPdf({
   final _dir = (await getDownloadDirectory())?.path;
   if (_dir == null) return null;
   final String path =
-      '$_dir/${(ledgerDetails.party?.name) ?? ''} Ledger Details.pdf';
+      '$_dir/${(statementDetails.party?.name) ?? ''} Ledger Details.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
@@ -4906,10 +4937,269 @@ class __PartyLedgerDetailsSum extends pw.StatelessWidget {
 }
 
 class __PartyStatementDetails extends pw.StatelessWidget {
+  __PartyStatementDetails({
+    required this.transactions,
+    required this.totalTransaction,
+    required this.totalReceived,
+    required this.totalDue,
+    required this.totalReturn,
+  });
+  final List<psdm.Transaction> transactions;
+  final num totalTransaction;
+  final num totalReceived;
+  final num totalDue;
+  final num totalReturn;
+
   @override
   pw.Widget build(pw.Context context) {
-    // TODO: implement build
-    throw UnimplementedError();
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+        final _tableBorder = pw.BorderSide(
+          width: 0.5.pdfWidth(_size),
+          color: PdfColor.fromHex('DEDEDE'),
+        );
+
+        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+              fontSize: 10.pdfWidth(_size),
+            );
+        return pw.Table(
+          border: pw.TableBorder(
+            horizontalInside: _tableBorder,
+            left: _tableBorder,
+            right: _tableBorder,
+            bottom: _tableBorder,
+            top: _tableBorder,
+          ),
+          children: [
+            // Header
+            pw.TableRow(
+              decoration: pw.BoxDecoration(
+                color: PdfColor.fromHex('DEDEDE'),
+              ),
+              children: [
+                "Date",
+                "Invoice",
+                // "Party Type",
+                "Tnx Type",
+                "Total",
+                "Received",
+                "Due",
+                "Return Sales",
+              ].map((header) {
+                return pw.Padding(
+                  padding: pw.EdgeInsets.symmetric(
+                    horizontal: 10.pdfWidth(_size),
+                    vertical: 5.pdfHeight(_size),
+                  ),
+                  child: pw.Text(
+                    header,
+                    textAlign: switch (header) {
+                      "Date" => pw.TextAlign.start,
+                      _ => pw.TextAlign.center,
+                    },
+                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                          fontSize: 12.pdfWidth(_size),
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColor.fromHex('2E2E3E'),
+                        ),
+                  ),
+                );
+              }).toList(),
+            ),
+
+            // Info Row
+            ...List.generate(_generateTransactions(transactions).length,
+                (index) {
+              final _transaction = _generateTransactions(transactions)[index];
+
+              return pw.TableRow(
+                children: [
+                  pw.Text(
+                    "${_transaction['date'] ?? 'N/A'}",
+                    textAlign: pw.TextAlign.start,
+                    style: _cellStyle,
+                  ),
+                  pw.Text("${_transaction["invoice"] ?? 'N/A'}",
+                      style: _cellStyle),
+                  pw.Text(
+                    "${_transaction["tnxType"]}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${(_transaction["total"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${(_transaction["received"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${(_transaction["due"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle,
+                  ),
+                  pw.Text(
+                    "${AcnooUtils.businessCurrency}${(_transaction["return"] as num?)?.addCommaSeparator ?? 0}",
+                    textAlign: pw.TextAlign.center,
+                    style: _cellStyle,
+                  ),
+                ]
+                    .map(
+                      (cellWidget) => pw.Padding(
+                        padding: pw.EdgeInsets.symmetric(
+                          horizontal: 10.pdfWidth(_size),
+                          vertical: 5.pdfHeight(_size),
+                        ),
+                        child: cellWidget,
+                      ),
+                    )
+                    .toList(),
+              );
+            }),
+
+            // Total Calculation
+            pw.TableRow(
+              children: [
+                ...List.generate(2, (index) => pw.SizedBox()),
+                pw.Text(
+                  'Total : ',
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${totalTransaction.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${totalReceived.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${totalDue.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  "${AcnooUtils.businessCurrency}${totalReturn.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+              ]
+                  .map(
+                    (widget) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 10.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
+                      ),
+                      child: widget,
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  List<Map<String, dynamic>> _generateTransactions(
+    List<psdm.Transaction> transactions,
+  ) {
+    if (transactions.isEmpty) return [];
+
+    String _getPartyType(String? partyType) {
+      return switch (partyType) {
+        "1" => "Supplier",
+        "2" => "Dealer",
+        "3" => "Retailer",
+        "4" => "Wholesaler",
+        _ => "N/A"
+      };
+    }
+
+    List<Map<String, dynamic>> _transactionList = [];
+    for (final transaction in transactions) {
+      final _date = transaction.transactionableDate == null
+          ? null
+          : DateFormat("dd MMM yyyy").format(transaction.transactionableDate!);
+      final _invoice = (transaction.transactionable?.prefix == null &&
+              transaction.transactionable?.invoice == null)
+          ? null
+          : "${transaction.transactionable?.prefix}${transaction.transactionable?.invoice}";
+
+      final _newTransaction = {
+        "date": _date,
+        "invoice": _invoice,
+        // "partyType":_getPartyType(transaction.transactionable.)
+        "tnxType": transaction.transactionableType ?? 'N/A',
+        "total": switch (
+            transaction.transactionableType?.trim().toLowerCase()) {
+          "sale" || "purchase" => transaction.transactionable?.grandTotal ?? 0,
+          "sale return" || "purchase return" => 0,
+          "due collect" ||
+          "due payment" =>
+            transaction.transactionable?.dueAmount ?? 0,
+          _ => 0,
+        },
+
+        "received": switch (
+            transaction.transactionableType?.trim().toLowerCase()) {
+          "sale" || "purchase" => transaction.transactionable?.paidAmount ?? 0,
+          "sale return" || "purchase return" => 0,
+          "due collect" ||
+          "due payment" =>
+            transaction.transactionable?.amount ?? 0,
+          _ => 0,
+        },
+
+        "due": switch (transaction.transactionableType?.trim().toLowerCase()) {
+          "sale" || "purchase" => transaction.transactionable?.dueAmount ?? 0,
+          "sale return" || "purchase return" => 0,
+          "due collect" ||
+          "due payment" =>
+            transaction.transactionable?.remainingDueAmount ?? 0,
+          _ => 0,
+        },
+
+        "return": switch (
+            transaction.transactionableType?.trim().toLowerCase()) {
+          "sale return" ||
+          "purchase return" =>
+            transaction.transactionable?.grandTotal ?? 0,
+          _ => 0,
+        }
+      };
+
+      _transactionList.add(_newTransaction);
+    }
+
+    return _transactionList;
   }
 }
 

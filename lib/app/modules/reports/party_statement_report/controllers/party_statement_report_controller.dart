@@ -79,8 +79,8 @@ class PartyStatementReportController extends GetxController {
           transactionPaging.appendPage(_newItems, nextPageKey);
         }
       }
-      totalPaid(_data?.data?.salePurchasePaidAll ?? 0);
-      totalDue(_data?.data?.salePurchaseDueAll ?? 0);
+      totalPaid(_data?.data?.salePurchasePaid ?? 0);
+      totalDue(_data?.data?.salePurchaseDue ?? 0);
     } catch (error) {
       transactionPaging.error = error;
     }
@@ -109,7 +109,7 @@ class PartyStatementReportController extends GetxController {
         if (_data == null || _data.data == null) return null;
 
         return await generatePartyStatementDetailsPdf(
-          ledgerDetails: _data.data!,
+          statementDetails: _data.data!,
           fromDate: fromDate,
           toDate: toDate,
         );
