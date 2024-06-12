@@ -10,23 +10,24 @@ Future<Directory?> getDownloadDirectory() async {
 
   final deviceInfo = await DeviceInfoPlugin().androidInfo;
 
-  bool isAndroidX = false;
-  try{
-    isAndroidX =  deviceInfo.version.sdkInt < 33;
-  }catch(e){
-    isAndroidX = false;
-  }
+  bool isAndroidX = deviceInfo.version.sdkInt < 33;
+
+  // try{
+  //   isAndroidX =  deviceInfo.version.sdkInt < 33;
+  // }catch(e){
+  //   isAndroidX = false;
+  // }
 
   if (!isAndroidX && !await Permission.storage.isGranted) {
     await Permission.storage.request();
   }
 
-  if (!isAndroidX &&
-      (await Permission.storage.isDenied ||
-          await Permission.storage.isPermanentlyDenied)) {
-    Get.snackbar('Permission Required', 'Please allow storage permission');
-    return null;
-  }
+  // if (!isAndroidX &&
+  //     (await Permission.storage.isDenied ||
+  //         await Permission.storage.isPermanentlyDenied)) {
+  //   Get.snackbar('Permission Required', 'Please allow storage permission $isAndroidX');
+  //   return null;
+  // }
 
   String _localPath = '/storage/emulated/0/Download';
   final savedDir = Directory(_localPath);
