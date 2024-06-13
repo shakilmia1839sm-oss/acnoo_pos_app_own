@@ -66,7 +66,7 @@ class LedgerDetailsView extends StatelessWidget {
                   child: Row(
                     children: [
                       InkWell(
-                        onTap: () {},
+                        onTap: controller.getLedgerDetailsReportExcel,
                         child: Container(
                           height: 30.h,
                           width: 30.h,

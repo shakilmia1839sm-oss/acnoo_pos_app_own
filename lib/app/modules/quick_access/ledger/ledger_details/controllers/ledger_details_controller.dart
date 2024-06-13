@@ -2,10 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/parties/party_ledger_details_model.dart'
     as pldm;
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
@@ -90,5 +93,38 @@ class LedgerDetailsController extends GetxController {
       loadingWidget: const AcnooLoadingWidget(),
     );
     return _path;
+  }
+
+  Future<void> getLedgerDetailsReportExcel() async {
+    final _data = await partiesRepo.getPartyLedgerDetails(
+      partyId: _partyId!,
+      nextPage: 1.toString(),
+      searchQuery: searchController.text,
+      fromDate: fromDate,
+      toDate: toDate,
+      isReport: true,
+    );
+    if (_data == null || _data.data == null) return null;
+
+    final _pdfPath = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateLedgerDetailsReport(
+        _data.data!,
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_pdfPath == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles(
+      [XFile(_pdfPath)],
+      text: 'Party Ledger Details Report',
+    );
   }
 }

@@ -11,6 +11,8 @@ import '../../app/data/business/due_list/due_collection_list_model.dart'
 import '../../app/data/business/income_expense/expense_list_model.dart' as elrm;
 import '../../app/data/business/income_expense/income_list_model.dart' as ilrm;
 import '../../app/data/business/parties/party_ledger_list_model.dart' as pllm;
+import '../../app/data/business/parties/party_ledger_details_model.dart'
+    as pldm;
 import '../../app/data/business/sales/sale/return_sales_model.dart' as rslm;
 import '../../app/data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../app/data/products/purchase/purchase_list_model.dart' as plm;
@@ -1149,6 +1151,281 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
   }
   //------------------------Ledger List Report------------------------//
+
+  //------------------------Ledger Details Report------------------------//
+  static FutureOr<String?> generateLedgerDetailsReport(
+    pldm.Data ledgerDetails, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("J6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nLedger Details Report${(fromDate == null && toDate == null) ? '' : '\nDuration ${fromDate} to ${toDate}'}',
+      ),
+    );
+
+    // Party Info
+    _sheet1.merge(
+      CellIndex.indexByString("A7"),
+      CellIndex.indexByString("J10"),
+      customValue: TextCellValue(
+        'Name  : ${ledgerDetails.party?.name ?? 'N/A'}\nMobile  : ${ledgerDetails.party?.phone ?? 'N/A'}\nAddress  : ${ledgerDetails.party?.address ?? 'N/A'}',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Date",
+      "Transaction Mode",
+      "A/C Name",
+      "Narration",
+      "Chq No.",
+      "Voucher",
+      "Debit",
+      "Credit",
+      "Balance"
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 10);
+
+    //----------------------------Ledger Calculation Part----------------------------//
+    //----------Opening Balance----------//
+    final _party = ledgerDetails.party;
+    final _isDue = _party?.balanceInfo?.openingBalanceType == "Due";
+    num _openingBalance =
+        num.tryParse(_party?.balanceInfo?.openingBalance ?? '0') ?? 0;
+    //----------Opening Balance----------//
+
+    String _getPaymentBy(int? id) {
+      return switch (id) {
+        1 => "Cash",
+        2 => "Bank",
+        3 => "Cheque",
+        4 => "Mobile Banking",
+        5 => "Loan",
+        6 => "Due",
+        7 => "Wallet",
+        _ => "N/A",
+      };
+    }
+
+    (num debit, num credit, num balance) _checkDebitCredit({
+      required pldm.Transaction transaction,
+    }) {
+      final _transactionType =
+          transaction.transactionableType?.trim().toLowerCase();
+      if (_transactionType == 'sale') {
+        final _debit = (transaction.transactionable?.grandTotal ?? 0);
+        final _credit = 0;
+        final _balance = transaction.transactionable?.ledgerBalance ?? 0;
+
+        return (_debit, _credit, _balance);
+      } else if (switch (_transactionType) {
+        'paid sale' || 'due collect' => true,
+        _ => false,
+      }) {
+        final _debit = 0;
+        final _credit = transaction.transactionable?.amount ?? 0;
+        final _balance = transaction.transactionable?.ledgerBalance ?? 0;
+
+        return (_debit, _credit, _balance);
+      }
+      return (0, 0, 0);
+    }
+
+    List<List<CellValue>> _transactionList = [];
+    ledgerDetails.transactions?.forEach((transaction) {
+      final _paymentTypeId = transaction.transactionable?.paymentTypeId;
+
+      final _transactionDate = transaction.transactionableDate == null
+          ? TextCellValue("N/A")
+          : DateTimeCellValue.fromDateTime(transaction.transactionableDate!);
+
+      final _transactionMode = switch (transaction.transactionableType) {
+        'Sale' || 'Purchase' => 'Credit ${transaction.transactionableType}',
+        null => 'N/A',
+        _ =>
+          'Received By ${_getPaymentBy(transaction.transactionable?.paymentTypeId)}'
+      };
+
+      final _accountNumber = switch (_paymentTypeId) {
+        2 || 4 => true,
+        _ => false,
+      }
+          ? transaction.transactionable?.transactionid ?? "N/A"
+          : "";
+
+      final _narration = transaction.transactionable?.note ?? '';
+      final _chqNo = _paymentTypeId != 3
+          ? ""
+          : transaction.transactionable?.transactionid ?? "N/A";
+
+      final _invoice = transaction.transactionable?.invoice != null &&
+              transaction.transactionable?.prefix != null
+          ? "${transaction.transactionable?.prefix}${transaction.transactionable?.invoice}"
+          : "N/A";
+
+      final _dcb = _checkDebitCredit(transaction: transaction);
+      final _newTransaction = [
+        _transactionDate,
+        TextCellValue(_transactionMode),
+        TextCellValue(_accountNumber),
+        TextCellValue(_narration),
+        TextCellValue(_chqNo),
+        TextCellValue(_invoice),
+        DoubleCellValue(_dcb.$1.toDouble()),
+        DoubleCellValue(_dcb.$2.toDouble()),
+        DoubleCellValue(_dcb.$3.toDouble())
+      ];
+
+      _transactionList.add(_newTransaction);
+    });
+
+    _transactionList.asMap().forEach((sl, row) {
+      row.insert(0, IntCellValue(sl + 1));
+      _sheet1.appendRow(row);
+    });
+
+    final _totalDebit = ledgerDetails.salePurchaseTotal ?? 0;
+    final _totalCredit = (ledgerDetails.salePurchasePaid ?? 0) +
+        (ledgerDetails.collectPaymentDue ?? 0);
+    //----------------------------Ledger Calculation Part----------------------------//
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalDebitCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 7,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalDebitCell.value = DoubleCellValue(_totalDebit.toDouble());
+
+    final _totalCreditCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 8,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalCreditCell.value = DoubleCellValue(_totalCredit.toDouble());
+
+    final _lastBalaceCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 9,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _lastBalaceCell.value = DoubleCellValue(
+      (ledgerDetails.currentBalance ?? 0).toDouble(),
+    );
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Date
+      1: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomDateTimeNumFormat(formatCode: 'DD/MM/yyyy'),
+      ),
+
+      // Transaction Mode
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Account Name
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Narration
+      4: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Chq No.
+      5: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Voucher
+      6: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Debit
+      7: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Credit
+      8: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Balance
+      9: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    final _topNextCell = _sheet1.cell(CellIndex.indexByString('A10'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+    _topNextCell.cellStyle = _cellStyle.copyWith(
+      horizontalAlignVal: HorizontalAlign.Left,
+      verticalAlignVal: VerticalAlign.Top,
+      fontSizeVal: 12,
+    );
+
+    // Header Row
+    _sheet1.row(10).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 11; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length + 1).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Ledger Details Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Ledger Details Report------------------------//
 
   //------------------------Due List Report------------------------//
   static FutureOr<String?> generateDueListReport(
