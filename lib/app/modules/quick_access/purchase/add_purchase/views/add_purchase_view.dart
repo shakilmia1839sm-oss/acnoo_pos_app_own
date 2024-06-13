@@ -153,6 +153,7 @@ class AddPurchaseView extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         //Invoice Field
+                                        /*
                                         Expanded(
                                           child: FormField(
                                             enabled: !controller.isEditMode,
@@ -264,7 +265,25 @@ class AddPurchaseView extends StatelessWidget {
                                             },
                                           ),
                                         ),
-
+                                        */
+                                        Expanded(
+                                          child: TextFormField(
+                                            controller:
+                                                controller.invoiceNoController,
+                                            keyboardType: TextInputType.text,
+                                            decoration: InputDecoration(
+                                              labelText: "Invoice No*",
+                                              hintText: 'Enter Invoice',
+                                            ),
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return "Please enter invoice number";
+                                              }
+                                              return null;
+                                            },
+                                          ).marginOnly(right: 10),
+                                        ),
                                         //Date Field
                                         Expanded(
                                           child: TextFormField(

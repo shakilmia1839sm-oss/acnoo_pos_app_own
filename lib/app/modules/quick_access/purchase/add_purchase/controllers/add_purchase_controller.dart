@@ -651,7 +651,7 @@ class AddPurchaseController extends GetxController {
   Future<void> setInvoicePrefix() async {
     await userInfoRepo
         .getNextInvoice()
-        .then((__) => invoicePrefix(__?.purchasePrefix));
+        .then((__) => invoiceNoController..text = __?.purchasePrefix ?? '');
   }
   //--------Set Invoice Prefix--------//
 
@@ -679,9 +679,7 @@ class AddPurchaseController extends GetxController {
     await getAPIData().then((value) {
       // selectedPaymentType(paymentTypeRepo.paymentTypes.first);
 
-      if (!isEditMode) {
-        setInvoicePrefix();
-      }
+      if (!isEditMode) setInvoicePrefix();
 
       updateSupplierList();
       update();
