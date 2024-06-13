@@ -33,7 +33,7 @@ class PartyStatementReportView extends StatelessWidget {
                     child: Row(
                       children: [
                         InkWell(
-                          // onTap: controller.getPdfSaleReportExcel,
+                          onTap: controller.getPartyStatmentDetailsReportExcel,
                           child: Container(
                             height: 30.h,
                             width: 30.h,

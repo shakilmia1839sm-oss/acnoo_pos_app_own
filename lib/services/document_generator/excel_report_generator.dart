@@ -16,6 +16,8 @@ import '../../app/data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../app/data/products/purchase/purchase_list_model.dart' as plm;
 import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
+import '../../app/data/business/parties/party_statement_details_model.dart'
+    as psdm;
 import '../../app/data/user_info/user_info_repo.dart';
 import '../../core/helpers/shared_directory.dart';
 
@@ -1816,6 +1818,238 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
   }
   //------------------------Due Collection Report------------------------//
+
+  //------------------------Party Statement Details Report------------------------//
+  static FutureOr<String?> generatePartyStatementDetailsReport(
+    psdm.Data statementDetails, {
+    String? fromDate,
+    String? toDate,
+  }) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("H6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nParty Statement Reports\nCustomer Name: ${statementDetails.party?.name ?? "N/A"}\n${(fromDate == null && toDate == null) ? '' : "Duration: ${fromDate} to ${toDate}"}',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Date",
+      "Invoice",
+      "Tnx Type",
+      "Total",
+      "Received",
+      "Due",
+      "Return Sales"
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // Transaction List
+    statementDetails.transactions?.asMap().entries.forEach((transaction) {
+      final _dateCell = transaction.value.transactionableDate == null
+          ? TextCellValue('N/A')
+          : DateTimeCellValue.fromDateTime(
+              transaction.value.transactionableDate!,
+            );
+
+      final _transactionAmount =
+          switch (transaction.value.transactionableType?.trim().toLowerCase()) {
+        "sale" ||
+        "purchase" =>
+          transaction.value.transactionable?.grandTotal ?? 0,
+        "sale return" || "purchase return" => 0,
+        "due collect" ||
+        "due payment" =>
+          transaction.value.transactionable?.dueAmount ?? 0,
+        _ => 0,
+      };
+
+      final _receivedAmount =
+          switch (transaction.value.transactionableType?.trim().toLowerCase()) {
+        "sale" ||
+        "purchase" =>
+          transaction.value.transactionable?.paidAmount ?? 0,
+        "sale return" || "purchase return" => 0,
+        "due collect" ||
+        "due payment" =>
+          transaction.value.transactionable?.amount ?? 0,
+        _ => 0,
+      };
+
+      final _dueAmount =
+          switch (transaction.value.transactionableType?.trim().toLowerCase()) {
+        "sale" ||
+        "purchase" =>
+          transaction.value.transactionable?.dueAmount ?? 0,
+        "sale return" || "purchase return" => 0,
+        "due collect" ||
+        "due payment" =>
+          transaction.value.transactionable?.remainingDueAmount ?? 0,
+        _ => 0,
+      };
+
+      final _returnAmount =
+          switch (transaction.value.transactionableType?.trim().toLowerCase()) {
+        "sale return" ||
+        "purchase return" =>
+          transaction.value.transactionable?.grandTotal ?? 0,
+        _ => 0,
+      };
+
+      final _cells = <CellValue>[
+        IntCellValue(transaction.key + 1),
+        _dateCell,
+        TextCellValue(transaction.value.transactionable?.invoice ?? 'N/A'),
+        TextCellValue(transaction.value.transactionableType ?? 'N/A'),
+        DoubleCellValue(_transactionAmount.toDouble()),
+        DoubleCellValue(_receivedAmount.toDouble()),
+        DoubleCellValue(_dueAmount.toDouble()),
+        DoubleCellValue(_returnAmount.toDouble()),
+      ];
+      _sheet1.appendRow(_cells);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 3,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalAmountCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalAmountCell.value = DoubleCellValue(
+      (statementDetails.salePurchaseTotal ?? 0).toDouble(),
+    );
+
+    final _totalReceivedCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalReceivedCell.value = DoubleCellValue(
+      (statementDetails.receivedAmount ?? 0).toDouble(),
+    );
+
+    final _totalDueCelll = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalDueCelll.value = DoubleCellValue(
+      (statementDetails.salePurchaseDue ?? 0).toDouble(),
+    );
+
+    final _totalReturnCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 7,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalReturnCell.value = DoubleCellValue(
+      (statementDetails.salePurchaseReturn ?? 0).toDouble(),
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Transaction Date
+      1: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomDateTimeNumFormat(formatCode: 'DD/MM/yyyy'),
+      ),
+
+      // Invoice Number
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Transaction Type
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Total Amount
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Received Amount
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Due Amount
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Return Amount
+      7: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 8; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length + 1).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/${statementDetails.party?.name ?? "Party"} Statement Report${fromDate?.split('/').join('-') ?? ''}${toDate?.split('/').join('-') ?? ''}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Party Statement Details Report------------------------//
 
   //------------------------Expense Report------------------------//
   static FutureOr<String?> generateExpenseReport(
