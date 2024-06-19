@@ -36,5 +36,5 @@ Future<Directory?> getDownloadDirectory() async {
     savedDir.create();
   }
 
-  return savedDir;
+  return getApplicationDocumentsDirectory();
 }

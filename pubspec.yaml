@@ -69,6 +69,7 @@ dependencies:
   print_bluetooth_thermal: ^1.1.0
   colornames: ^0.1.0
   flutter_esc_pos_utils: ^1.0.1
+  flutter_barcode_scanner: ^2.0.0
   
   # Local Package
   invoice_generator:

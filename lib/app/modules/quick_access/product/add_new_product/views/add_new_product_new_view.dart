@@ -447,8 +447,7 @@ class AddNewProductNewView extends StatelessWidget {
                                             flex: 1,
                                             child: InkResponse(
                                               //TODO: Add Barcode scan
-                                              onTap: () =>
-                                                  print('Scan Barcode'),
+                                              onTap: () =>controller.scanBarcode(),
                                               child: Container(
                                                 padding:
                                                     const EdgeInsets.all(10),

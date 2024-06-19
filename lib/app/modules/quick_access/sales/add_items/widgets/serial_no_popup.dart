@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:gap/gap.dart';
 import 'package:iconly/iconly.dart';
 
@@ -533,14 +534,24 @@ class _PurchaseProductSerialNoPopupState
                   flex: 2,
                   child: AspectRatio(
                     aspectRatio: 15 / 13,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AcnooAppColors.kPrimary.withOpacity(0.25),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Icon(
-                        IconlyBold.scan,
-                        color: AcnooAppColors.kPrimary,
+                    child: InkWell(
+                      onTap: () async {
+                        String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
+                            "#ff6666", "Cancel", true, ScanMode.BARCODE);
+                        if (barcodeScanRes != '-1') {
+                          _newSerialNo.add(barcodeScanRes);
+                          setState(() => _newSerialNo);
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: AcnooAppColors.kPrimary.withOpacity(0.25),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(
+                          IconlyBold.scan,
+                          color: AcnooAppColors.kPrimary,
+                        ),
                       ),
                     ),
                   ),

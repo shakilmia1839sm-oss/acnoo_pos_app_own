@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -513,5 +514,13 @@ class AddNewProductController extends GetxController {
     await fetchRepoData().then((value) => update());
 
     super.onInit();
+  }
+
+  scanBarcode() async {
+    String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
+        "#ff6666", "Cancel", true, ScanMode.BARCODE);
+    if (barcodeScanRes != '-1') {
+      articleCodeController.text = barcodeScanRes;
+    }
   }
 }
