@@ -715,7 +715,7 @@ class __THCopyrightMessage extends StatelessWidget {
 
             // Transaction Time
             Text(
-              DateFormat('yyyy-MM-dd HH:mm:ss.ms').format(transactionTime),
+              DateFormat('yyyy-MM-dd hh:mma').format(transactionTime),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: 14,
                   ),
