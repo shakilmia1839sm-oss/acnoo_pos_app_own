@@ -3,6 +3,7 @@ import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:gap/gap.dart';
 import 'package:iconly/iconly.dart';
 
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 
 class SaleProductSerialNoPopup extends StatefulWidget {
@@ -391,10 +392,20 @@ class _PurchaseProductSerialNoPopupState
   List<String> _newSerialNo = [];
 
   void _addSerial(TextEditingController controller) {
-    _newSerialNo.add(controller.text);
-    controller.clear();
+    if(_newSerialNo.contains(controller.text)) {
+      controller.clear();
+      showScaffoldToast(
+        context: context,
+        message: 'Serial No. already added',
+      );
+      return;
+    }else{
+      _newSerialNo.add(controller.text);
+      controller.clear();
 
-    setState(() => _newSerialNo);
+      setState(() => _newSerialNo);
+    }
+
   }
 
   @override
@@ -539,8 +550,17 @@ class _PurchaseProductSerialNoPopupState
                         String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
                             "#ff6666", "Cancel", true, ScanMode.BARCODE);
                         if (barcodeScanRes != '-1') {
-                          _newSerialNo.add(barcodeScanRes);
-                          setState(() => _newSerialNo);
+                          if(_newSerialNo.contains(barcodeScanRes)) {
+                            showScaffoldToast(
+                              context: context,
+                              message: 'Serial No. already added',
+                            );
+                            return;
+                          } else{
+                            _newSerialNo.add(barcodeScanRes);
+                            setState(() => _newSerialNo);
+                          }
+
                         }
                       },
                       child: Container(
