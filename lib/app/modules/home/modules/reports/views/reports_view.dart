@@ -22,7 +22,7 @@ class ReportsView extends StatelessWidget {
           title: Text('Reports'),
         ),
         body: AcnooScaffoldContainer(
-          childBgColor: AcnooAppColors.kbg,
+          // childBgColor: AcnooAppColors.kbg,
           child: SizedBox(
             height: MediaQuery.of(context).size.height,
             child: SingleChildScrollView(
