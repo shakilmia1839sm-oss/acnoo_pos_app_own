@@ -298,6 +298,18 @@ class PartyDetailsView extends StatelessWidget {
                               fontSize: 14.spMax, color: AcnooAppColors.k05),
                         ),
                       ),
+                      AcnooInfoRow(
+                        title: 'Closing Balance',
+                        value:
+                            "${AcnooUtils.businessCurrency}${(controller.party?.closingBalance ?? 0).addCommaSeparator}",
+                        valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.spMax,
+                          color: switch (controller.party?.openingBalanceType) {
+                            "Advance" => AcnooAppColors.k09,
+                            _ => AcnooAppColors.k05,
+                          },
+                        ),
+                      ),
                       const RSizedBox(height: 6),
 
                       //Recent Transaction

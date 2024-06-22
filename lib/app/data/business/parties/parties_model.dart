@@ -117,6 +117,7 @@ class Party {
   String? partyType;
   String? address;
   num? balance;
+  num? closingBalance;
   num? creditLimit;
   BalanceInfo? balanceInfo;
   DateTime? date;
@@ -148,6 +149,7 @@ class Party {
     this.partyType,
     this.address,
     this.balance,
+    this.closingBalance,
     this.creditLimit,
     this.balanceInfo,
     this.date,
@@ -180,6 +182,7 @@ class Party {
         partyType: json["party_type"],
         address: json["address"],
         balance: json["balance"],
+        closingBalance: json["closing_balance"],
         creditLimit: json["credit_limit"],
         balanceInfo: json["balance_info"] == null
             ? null
@@ -222,6 +225,7 @@ class Party {
         "party_type": partyType,
         "address": address,
         "balance": balance,
+        "closing_balance": closingBalance,
         "credit_limit": creditLimit,
         "balance_info": balanceInfo?.toJson(),
         "date": date?.toIso8601String(),
