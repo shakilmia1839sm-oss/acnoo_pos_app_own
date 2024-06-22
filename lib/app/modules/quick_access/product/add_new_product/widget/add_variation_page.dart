@@ -2320,7 +2320,7 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                     ],
                               onTap: () =>
                                   AcnooUtils.clearIfZero(_discountController),
-                            ),
+                            ).marginOnly(bottom: 20.fHeight(_size)),
                           ),
                         ],
                       ).marginOnly(right: 20.fWidth(_size)),
