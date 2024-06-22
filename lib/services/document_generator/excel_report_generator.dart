@@ -20,6 +20,9 @@ import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
 import '../../app/data/business/parties/party_statement_details_model.dart'
     as psdm;
+
+import '../../app/data/products/products/products_model.dart' as productsModel;
+
 import '../../app/data/user_info/user_info_repo.dart';
 import '../../core/helpers/shared_directory.dart';
 
@@ -804,6 +807,159 @@ class AcnooExcelReportGenerator {
     //------------------------Generating File & Return Path------------------------//
   }
   //------------------------Return Purchase Report------------------------//
+
+  //------------------------Stock Report------------------------//
+  static FutureOr<String?> generateStockReport(
+    List<productsModel.Product> productList,
+  ) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+    final _today = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("G6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nStock Report\n${_today}',
+      ),
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Item Name",
+      "Item Category",
+      "Purchase Price",
+      "Sale Price",
+      "Stock Quantity",
+      "Stock Value",
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // Product List
+    List<List<CellValue>> _rows = [];
+    productList.forEach((product) {
+      if (product.productStocks?.isNotEmpty == true) {
+        product.productStocks?.forEach((stock) {
+          final _stockValue =
+              (stock.quantity ?? 0) * (stock.purchasePrice ?? 0);
+          final _cells = <CellValue>[
+            TextCellValue(product.name ?? 'N/A'),
+            TextCellValue(product.productCategory?.name ?? 'N/A'),
+            DoubleCellValue((stock.purchasePrice ?? 0).toDouble()),
+            DoubleCellValue((stock.salePrice ?? 0).toDouble()),
+            DoubleCellValue((stock.quantity ?? 0).toDouble()),
+            DoubleCellValue(_stockValue.toDouble()),
+          ];
+          _rows.add(_cells);
+        });
+      }
+    });
+    _rows.asMap().forEach((sl, row) {
+      row.insert(0, IntCellValue(sl + 1));
+      _sheet1.appendRow(row);
+    });
+
+    // Bottom Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total'),
+    );
+
+    final _totalStockValueCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalStockValueCell.value = FormulaCellValue(
+      'SUM(G8:G${_sheet1.rows.length - 1})',
+    );
+
+    //-------------Cell Styling-------------//
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Product Name
+      1: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Product's Category Name
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Purchase Price
+      3: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Sale Price
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Stock Quantity
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###'),
+      ),
+
+      // Stock Value
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Header Row
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    // Other Row
+    for (var i = 8; i <= _sheet1.rows.length; i++) {
+      _sheet1.row(i).forEach(
+            (cell) =>
+                cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(),
+          );
+    }
+
+    // Last Row (Total Value Row)
+    _sheet1.row(_sheet1.rows.length).forEach(
+          (lastRow) => lastRow?.cellStyle = _cellStyle.copyWith(boldVal: true),
+        );
+    //-------------Cell Styling-------------//
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/Stock Report${_today.split('/').join('-')}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------Stock Report------------------------//
 
   //------------------------Loss Profit Report------------------------//
   static FutureOr<String?> generateLossProfitReport(

@@ -5,7 +5,6 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
-import '../../../../../widgets/generate_excel_report.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
@@ -27,12 +26,7 @@ class StockListView extends StatelessWidget {
               child: Row(
                 children: [
                   InkWell(
-                    onTap: () async {
-                      var data = await GenerateExcelReport()
-                          .generateStockReport(controller.productList);
-                      await Share.shareXFiles([XFile(data)],
-                          text: 'Stock Report');
-                    },
+                    onTap: controller.getStockReportExcel,
                     child: Container(
                       height: 30,
                       width: 30,
