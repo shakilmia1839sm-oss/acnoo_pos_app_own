@@ -48,6 +48,7 @@ class WelcomeNewView extends StatelessWidget {
                     ),
                     Gap(_windowSize.height * 0.040),
 
+                    /*
                     // Sign Up with Mobile Button
                     OutlinedButton(
                       onPressed: () => Get.toNamed('/signup-with-phone'),
@@ -67,7 +68,7 @@ class WelcomeNewView extends StatelessWidget {
                       ),
                     ),
                     Gap(_windowSize.height * 0.016),
-
+                    */
                     // Sign Up with Email Button
                     OutlinedButton(
                       onPressed: () => Get.toNamed('/signup-with-email'),
@@ -88,6 +89,7 @@ class WelcomeNewView extends StatelessWidget {
                     ),
                     Gap(_windowSize.height * 0.016),
 
+                    /*
                     // Continue with Google Button
                     OutlinedButton(
                       onPressed: () {},
@@ -158,6 +160,8 @@ class WelcomeNewView extends StatelessWidget {
                       ),
                     ),
                     Gap(_windowSize.height * 0.030),
+                    const Spacer(),
+                    */
 
                     // Divider
                     Row(
@@ -192,7 +196,6 @@ class WelcomeNewView extends StatelessWidget {
                       ],
                     ),
                     Gap(_windowSize.height * 0.016),
-
                     // Admin Login
                     Align(
                       child: TextButton(
@@ -202,7 +205,7 @@ class WelcomeNewView extends StatelessWidget {
                       ),
                     ),
                     Gap(_windowSize.height * 0.016),
-
+                    /*
                     // Staff Login
                     Align(
                       alignment: Alignment.center,
@@ -236,6 +239,7 @@ class WelcomeNewView extends StatelessWidget {
                         ),
                       ),
                     )
+                    */
                   ],
                 ).marginAll(_windowSize.height * 0.020),
               );
