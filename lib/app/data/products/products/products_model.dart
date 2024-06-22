@@ -170,6 +170,7 @@ class Product {
   DateTime? createdAt;
   DateTime? updatedAt;
   DateTime? deletedAt;
+  num? stockValue;
   Brand? brand;
   PModel? pModel;
   Brand? productCategory;
@@ -199,6 +200,7 @@ class Product {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
+    this.stockValue,
     this.brand,
     this.pModel,
     this.productCategory,
@@ -245,6 +247,7 @@ class Product {
         deletedAt: json["deleted_at"] == null
             ? null
             : DateTime.parse(json["deleted_at"]),
+        stockValue: json["stock_value"],
         brand: json["brand"] == null ? null : Brand.fromJson(json["brand"]),
         pModel:
             json["p_model"] == null ? null : PModel.fromJson(json["p_model"]),
@@ -280,7 +283,8 @@ class Product {
         "description": description,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "deleted_at": deletedAt,
+        "deleted_at": deletedAt?.toIso8601String(),
+        "stock_value": stockValue,
         "brand": brand?.toJson(),
         "p_model": pModel?.toJson(),
         "product_category": productCategory?.toJson(),

@@ -2613,8 +2613,8 @@ class __StockReportItems extends pw.StatelessWidget {
             ),
 
             // Info Row
-            ...List.generate(_generateStockList(productList).length, (index) {
-              final _stockItem = _generateStockList(productList)[index];
+            ...List.generate(_generateStockList().length, (index) {
+              final _stockItem = _generateStockList()[index];
 
               return pw.TableRow(
                 children: [
@@ -2641,7 +2641,7 @@ class __StockReportItems extends pw.StatelessWidget {
                     style: _cellStyle,
                   ),
                   pw.Text(
-                    "${AcnooUtils.businessCurrency}${(((_stockItem["stock_quantity"] as num?) ?? 0) * ((_stockItem["purchase_price"] as num?) ?? 0)).addCommaSeparator}",
+                    "${AcnooUtils.businessCurrency}${(((_stockItem["stock_value"] as num?) ?? 0)).addCommaSeparator}",
                     textAlign: pw.TextAlign.end,
                     style: _cellStyle.copyWith(
                       fontWeight: pw.FontWeight.bold,
@@ -2675,7 +2675,7 @@ class __StockReportItems extends pw.StatelessWidget {
                       ),
                 ),
                 pw.Text(
-                  "${AcnooUtils.businessCurrency}${_generateStockList(productList).fold<num>(0, (p, e) => p + (((e["stock_quantity"] as num?) ?? 0) * ((e["purchase_price"] as num?) ?? 0))).addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${productList.fold<num>(0, (p, eV) => p + (eV.stockValue ?? 0)).addCommaSeparator}",
                   textAlign: pw.TextAlign.end,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -2701,31 +2701,28 @@ class __StockReportItems extends pw.StatelessWidget {
     );
   }
 
-  List<Map<String, dynamic>> _generateStockList(
-    List<productsModel.Product> productList,
-  ) {
+  List<Map<String, dynamic>> _generateStockList() {
     if (productList.isEmpty) return [];
-    List<Map<String, dynamic>> _stockList = [];
-
-    for (final _product in productList) {
-      if (_product.productType != productsModel.ProductType.Standard ||
-          _product.productStocks == null ||
-          _product.productStocks!.isEmpty) {
-        continue;
-      }
-      for (final _stock in _product.productStocks!) {
-        final _newStock = {
-          "item_name": _product.name,
-          "item_category": _product.productCategory?.name,
-          "purchase_price": _stock.purchasePrice,
-          "sale_price": _stock.unitPrice,
-          "stock_quantity": _stock.quantity,
-        };
-        _stockList.add(_newStock);
-      }
-    }
-
-    return _stockList;
+    return productList.fold<List<Map<String, dynamic>>>(
+      [],
+      (stockList, product) => stockList
+        ..addAll(
+          product.productStocks?.map(
+                (stock) {
+                  return {
+                    "item_name": product.name,
+                    "item_category": product.productCategory?.name,
+                    "purchase_price": stock.purchasePrice,
+                    "sale_price": stock.unitPrice,
+                    "stock_quantity": stock.quantity,
+                    "stock_value":
+                        (stock.quantity ?? 0) * (stock.purchasePrice ?? 0),
+                  };
+                },
+              ).toList() ??
+              [],
+        ),
+    );
   }
 }
 
