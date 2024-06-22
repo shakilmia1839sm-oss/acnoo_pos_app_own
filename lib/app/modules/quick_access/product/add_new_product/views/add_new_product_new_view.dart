@@ -623,125 +623,106 @@ class AddNewProductNewView extends StatelessWidget {
                                             itemBuilder: (context, index) {
                                               var _variation = controller
                                                   .variationList[index];
-                                              return Padding(
-                                                padding: EdgeInsets.fromLTRB(
-                                                  20,
-                                                  index == 0 ? 12 : 0,
-                                                  20,
-                                                  12,
+                                              return Slidable(
+                                                child: InkWell(
+                                                  onTap: () async =>
+                                                      await _handleVariationPage(
+                                                    context,
+                                                    controller,
+                                                    variation: _variation,
+                                                    isEditMode:
+                                                        controller.isEditMode,
+                                                  ),
+                                                  child: __buildVariationTile(
+                                                    context,
+                                                    variation: _variation,
+                                                    hasColor:
+                                                        controller.drawerSettings[
+                                                                    'variation']
+                                                                ?['color'] ??
+                                                            false,
+                                                    hasSize:
+                                                        controller.drawerSettings[
+                                                                    'variation']
+                                                                ?['size'] ??
+                                                            false,
+                                                    hasWeight:
+                                                        controller.drawerSettings[
+                                                                    'variation']
+                                                                ?['weight'] ??
+                                                            false,
+                                                    hasCapacity:
+                                                        controller.drawerSettings[
+                                                                    'variation']
+                                                                ?['capacity'] ??
+                                                            false,
+                                                    hasType:
+                                                        controller.drawerSettings[
+                                                                    'variation']
+                                                                ?['type'] ??
+                                                            false,
+                                                    hasFreeQty: controller
+                                                                    .drawerSettings[
+                                                                'item_stock']?[
+                                                            'free_quantity'] ??
+                                                        false,
+                                                    hasLowQty: controller
+                                                                    .drawerSettings[
+                                                                'item_stock']
+                                                            ?['low_quantity'] ??
+                                                        false,
+                                                  ),
                                                 ),
-                                                child: Slidable(
-                                                  child: InkWell(
-                                                    onTap: () async =>
+                                                direction: Axis.horizontal,
+                                                endActionPane: ActionPane(
+                                                  motion: DrawerMotion(),
+                                                  children: [
+                                                    SlidableAction(
+                                                      onPressed:
+                                                          (context) async {
                                                         await _handleVariationPage(
-                                                      context,
-                                                      controller,
-                                                      variation: _variation,
-                                                      isEditMode:
-                                                          controller.isEditMode,
-                                                    ),
-                                                    child: __buildVariationTile(
-                                                      context,
-                                                      variation: _variation,
-                                                      hasColor:
-                                                          controller.drawerSettings[
-                                                                      'variation']
-                                                                  ?['color'] ??
-                                                              false,
-                                                      hasSize:
-                                                          controller.drawerSettings[
-                                                                      'variation']
-                                                                  ?['size'] ??
-                                                              false,
-                                                      hasWeight:
-                                                          controller.drawerSettings[
-                                                                      'variation']
-                                                                  ?['weight'] ??
-                                                              false,
-                                                      hasCapacity: controller
-                                                                      .drawerSettings[
-                                                                  'variation']
-                                                              ?['capacity'] ??
-                                                          false,
-                                                      hasType:
-                                                          controller.drawerSettings[
-                                                                      'variation']
-                                                                  ?['type'] ??
-                                                              false,
-                                                      hasFreeQty: controller
-                                                                      .drawerSettings[
-                                                                  'item_stock']
-                                                              ?[
-                                                              'free_quantity'] ??
-                                                          false,
-                                                      hasLowQty: controller
-                                                                      .drawerSettings[
-                                                                  'item_stock']
-                                                              ?[
-                                                              'low_quantity'] ??
-                                                          false,
-                                                    ),
-                                                  ),
-                                                  direction: Axis.horizontal,
-                                                  endActionPane: ActionPane(
-                                                    motion: DrawerMotion(),
-                                                    children: [
-                                                      SlidableAction(
-                                                        onPressed:
-                                                            (context) async {
-                                                          await _handleVariationPage(
-                                                            context,
-                                                            controller,
-                                                            variation:
-                                                                _variation,
-                                                            isEditMode:
-                                                                controller
-                                                                    .isEditMode,
-                                                          );
-                                                        },
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .horizontal(
-                                                          left: Radius.circular(
-                                                              8),
-                                                        ),
-                                                        icon: IconlyLight.edit,
-                                                        foregroundColor:
-                                                            AcnooAppColors.k09,
-                                                        backgroundColor:
-                                                            AcnooAppColors.k09
-                                                                .withOpacity(
-                                                                    .05),
+                                                          context,
+                                                          controller,
+                                                          variation: _variation,
+                                                          isEditMode: controller
+                                                              .isEditMode,
+                                                        );
+                                                      },
+                                                      borderRadius: BorderRadius
+                                                          .horizontal(
+                                                        left:
+                                                            Radius.circular(8),
                                                       ),
-                                                      SlidableAction(
-                                                        onPressed: (context) {
-                                                          controller
-                                                              .variationList
-                                                              .removeWhere(
-                                                            (element) =>
-                                                                element?.id ==
-                                                                _variation?.id,
-                                                          );
-                                                          controller.update();
-                                                        },
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .horizontal(
-                                                          right:
-                                                              Radius.circular(
-                                                                  8),
-                                                        ),
-                                                        icon:
-                                                            IconlyLight.delete,
-                                                        foregroundColor:
-                                                            AcnooAppColors.k06,
-                                                        backgroundColor:
-                                                            AcnooAppColors.k06
-                                                                .withOpacity(
-                                                                    .05),
-                                                      )
-                                                    ],
-                                                  ),
+                                                      icon: IconlyLight.edit,
+                                                      foregroundColor:
+                                                          AcnooAppColors.k09,
+                                                      backgroundColor:
+                                                          AcnooAppColors.k09
+                                                              .withOpacity(.05),
+                                                    ),
+                                                    SlidableAction(
+                                                      onPressed: (context) {
+                                                        controller.variationList
+                                                            .removeWhere(
+                                                          (element) =>
+                                                              element?.id ==
+                                                              _variation?.id,
+                                                        );
+                                                        controller.update();
+                                                      },
+                                                      borderRadius: BorderRadius
+                                                          .horizontal(
+                                                        right:
+                                                            Radius.circular(8),
+                                                      ),
+                                                      icon: IconlyLight.delete,
+                                                      foregroundColor:
+                                                          AcnooAppColors.k06,
+                                                      backgroundColor:
+                                                          AcnooAppColors.k06
+                                                              .withOpacity(.05),
+                                                    )
+                                                  ],
                                                 ),
                                               );
                                             },
@@ -1269,8 +1250,8 @@ class AddNewProductNewView extends StatelessWidget {
             vertical: 8,
           ),
           decoration: BoxDecoration(
-            border: Border.all(color: AcnooAppColors.kLine),
-            borderRadius: BorderRadius.circular(8),
+            border: Border(bottom: BorderSide(color: AcnooAppColors.kLine)),
+            // borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

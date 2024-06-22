@@ -1523,7 +1523,12 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
             children: [
               // Modal Header
               Container(
-                padding: REdgeInsets.fromLTRB(16, 12, 16, 0),
+                padding: REdgeInsets.fromLTRB(16, 12, 16, 8),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: AcnooAppColors.kLine),
+                  ),
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -1624,12 +1629,7 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                     ),
                                   ),
                                 ).marginOnly(
-                                  right: _hasSize ||
-                                          _hasWeight ||
-                                          _hasCapacity ||
-                                          _hasType
-                                      ? _size.width * 0.024
-                                      : 0,
+                                  right: _size.width * 0.024,
                                   bottom: _size.height * 0.020,
                                 )
                               : SizedBox.shrink(),
@@ -1697,9 +1697,7 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                     ),
                                   ),
                                 ).marginOnly(
-                                  right: _hasWeight || _hasCapacity || _hasType
-                                      ? _size.width * 0.024
-                                      : 0,
+                                  right: _size.width * 0.024,
                                   bottom: _size.height * 0.020,
                                 )
                               : SizedBox.shrink(),
