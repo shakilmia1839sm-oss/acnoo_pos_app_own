@@ -13,7 +13,6 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
-import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/capacity/capacities_model.dart'
     as capacityModel;
 import '../../../../../data/products/colors/colors_model.dart' as colorModel;
@@ -447,7 +446,8 @@ class AddNewProductNewView extends StatelessWidget {
                                             flex: 1,
                                             child: InkResponse(
                                               //TODO: Add Barcode scan
-                                              onTap: () =>controller.scanBarcode(),
+                                              onTap: () =>
+                                                  controller.scanBarcode(),
                                               child: Container(
                                                 padding:
                                                     const EdgeInsets.all(10),
@@ -631,44 +631,56 @@ class AddNewProductNewView extends StatelessWidget {
                                                   12,
                                                 ),
                                                 child: Slidable(
-                                                  child: __buildVariationTile(
-                                                    context,
-                                                    variation: _variation,
-                                                    hasColor:
-                                                        controller.drawerSettings[
-                                                                    'variation']
-                                                                ?['color'] ??
-                                                            false,
-                                                    hasSize:
-                                                        controller.drawerSettings[
-                                                                    'variation']
-                                                                ?['size'] ??
-                                                            false,
-                                                    hasWeight:
-                                                        controller.drawerSettings[
-                                                                    'variation']
-                                                                ?['weight'] ??
-                                                            false,
-                                                    hasCapacity:
-                                                        controller.drawerSettings[
-                                                                    'variation']
-                                                                ?['capacity'] ??
-                                                            false,
-                                                    hasType:
-                                                        controller.drawerSettings[
-                                                                    'variation']
-                                                                ?['type'] ??
-                                                            false,
-                                                    hasFreeQty: controller
-                                                                    .drawerSettings[
-                                                                'item_stock']?[
-                                                            'free_quantity'] ??
-                                                        false,
-                                                    hasLowQty: controller
-                                                                    .drawerSettings[
-                                                                'item_stock']
-                                                            ?['low_quantity'] ??
-                                                        false,
+                                                  child: InkWell(
+                                                    onTap: () async =>
+                                                        await _handleVariationPage(
+                                                      context,
+                                                      controller,
+                                                      variation: _variation,
+                                                      isEditMode:
+                                                          controller.isEditMode,
+                                                    ),
+                                                    child: __buildVariationTile(
+                                                      context,
+                                                      variation: _variation,
+                                                      hasColor:
+                                                          controller.drawerSettings[
+                                                                      'variation']
+                                                                  ?['color'] ??
+                                                              false,
+                                                      hasSize:
+                                                          controller.drawerSettings[
+                                                                      'variation']
+                                                                  ?['size'] ??
+                                                              false,
+                                                      hasWeight:
+                                                          controller.drawerSettings[
+                                                                      'variation']
+                                                                  ?['weight'] ??
+                                                              false,
+                                                      hasCapacity: controller
+                                                                      .drawerSettings[
+                                                                  'variation']
+                                                              ?['capacity'] ??
+                                                          false,
+                                                      hasType:
+                                                          controller.drawerSettings[
+                                                                      'variation']
+                                                                  ?['type'] ??
+                                                              false,
+                                                      hasFreeQty: controller
+                                                                      .drawerSettings[
+                                                                  'item_stock']
+                                                              ?[
+                                                              'free_quantity'] ??
+                                                          false,
+                                                      hasLowQty: controller
+                                                                      .drawerSettings[
+                                                                  'item_stock']
+                                                              ?[
+                                                              'low_quantity'] ??
+                                                          false,
+                                                    ),
                                                   ),
                                                   direction: Axis.horizontal,
                                                   endActionPane: ActionPane(
@@ -1120,6 +1132,7 @@ class AddNewProductNewView extends StatelessWidget {
     productModel.CustomVariation? variation,
     bool isEditMode = false,
   }) async {
+    /*
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -1155,6 +1168,46 @@ class AddNewProductNewView extends StatelessWidget {
             controller.update();
           },
         ),
+      ),
+    );
+    */
+
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (modalContext) => __AddVariationModal(
+        previousList: controller.variationList,
+        controller: controller,
+        variation: variation,
+        isEditProduct: isEditMode,
+        onSave: (newVariation) {
+          if (variation == null) {
+            controller.variationList.add(newVariation);
+          } else {
+            int _index = controller.variationList.indexWhere(
+              (element) => element?.id == variation.id,
+            );
+            if (_index != -1) {
+              controller.variationList[_index] = newVariation;
+            }
+          }
+
+          num _totalQty = controller.variationList.fold<num>(
+            0,
+            (p, eV) => p + (eV?.quantity ?? 0),
+          );
+          num _totalFreeQty = controller.variationList.fold<num>(
+            0,
+            (p, eV) => p + (eV?.freeQuantity ?? 0),
+          );
+
+          controller.productQtyController.text = _totalQty.addCommaSeparator;
+          controller.freeQtyController.text = _totalFreeQty.addCommaSeparator;
+          controller.update();
+        },
       ),
     );
   }
