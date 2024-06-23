@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -20,22 +20,22 @@ class LossProfitReportView extends StatelessWidget {
     return GetBuilder<LossProfitReportController>(
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _size = constraints.biggest;
+          // final _size = constraints.biggest;
 
           return Scaffold(
             appBar: AppBar(
               title: Text('Loss/Profit Report'),
               actions: [
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                   child: Row(
                     children: [
                       InkWell(
                         onTap: controller.getPdfReturnPurchaseReportExcel,
                         child: Container(
-                          height: 30.fWidth(_size),
-                          width: 30.fWidth(_size),
-                          padding: EdgeInsets.all(5),
+                          height: 30.w,
+                          width: 30.w,
+                          padding: REdgeInsets.all(5),
                           decoration: BoxDecoration(
                             // color: AcnooAppColors.kWhite.withOpacity(0.05),
                             border: Border.all(
@@ -54,9 +54,9 @@ class LossProfitReportView extends StatelessWidget {
                       InkWell(
                         onTap: controller.getPdfLossProfitReport,
                         child: Container(
-                          height: 30.fWidth(_size),
-                          width: 30.fWidth(_size),
-                          padding: EdgeInsets.all(5),
+                          height: 30.w,
+                          width: 30.w,
+                          padding: REdgeInsets.all(5),
                           decoration: BoxDecoration(
                             border: Border.all(
                               color: AcnooAppColors.kWhite,
