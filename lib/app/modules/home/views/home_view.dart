@@ -108,8 +108,10 @@ class HomeView extends StatelessWidget {
                     child: InkWell(
                       onTap: () {
                         controller.currentIndex(index);
-                        if(index == 1){
-                          Get.isRegistered<DashboardController>() ? Get.find<DashboardController>().overviewData() : Get.put(DashboardController());
+                        if (index == 1) {
+                          Get.isRegistered<DashboardController>()
+                              ? Get.find<DashboardController>().overviewData()
+                              : Get.put(DashboardController());
                         }
                       },
                       child: Tooltip(
@@ -119,8 +121,8 @@ class HomeView extends StatelessWidget {
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: index == controller.currentIndex.value
-                                  ? AcnooAppColors.kbg
-                                  : null,
+                                  ? AcnooAppColors.kWhite
+                                  : AcnooAppColors.kWhite,
                             ),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
