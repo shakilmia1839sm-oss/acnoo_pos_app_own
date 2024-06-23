@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -145,21 +146,25 @@ class __AllExpenseTab extends StatelessWidget {
             // Expense List
             Expanded(
               child: RefreshIndicator.adaptive(
-                onRefresh: () =>
-                    Future.sync(() => controller.pagingController.refresh()),
+                onRefresh: () => Future.sync(
+                  () => controller.pagingController.refresh(),
+                ),
                 child: PagedListView(
                   pagingController: controller.pagingController,
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   builderDelegate: PagedChildBuilderDelegate<expense.Datum>(
                     itemBuilder: (context, item, index) => Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        index == 0 ? 12 : 0,
-                        20,
-                        16,
+                      padding: REdgeInsets.fromLTRB(20, 0, 20, 12),
+                      child: InkWell(
+                        onTap: () => showDialog(
+                          context: context,
+                          builder: (context) => __ExpenseDetailsDialog(
+                            expenseData: item,
+                          ),
+                        ),
+                        child: __buildExpenseTile(context, item: item),
                       ),
-                      child: __buildExpenseTile(context, item: item),
                     ),
                   ),
                 ),
@@ -201,7 +206,8 @@ class __AllExpenseTab extends StatelessWidget {
             // borderRadius: BorderRadius.circular(8),
           ),
           child: ListTile(
-            visualDensity: VisualDensity(horizontal: -2, vertical: -2),
+            visualDensity: VisualDensity(horizontal: -4, vertical: -3),
+            contentPadding: EdgeInsets.zero,
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -381,7 +387,7 @@ class __ExpenseDetailsDialog extends StatelessWidget {
         final _size = constraints.biggest;
 
         return Dialog(
-          insetPadding: const EdgeInsets.all(20),
+          insetPadding: REdgeInsets.all(20),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusDirectional.circular(10),
           ),
@@ -390,8 +396,7 @@ class __ExpenseDetailsDialog extends StatelessWidget {
             children: [
               // Header
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: REdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(color: AcnooAppColors.kLine),
@@ -402,16 +407,14 @@ class __ExpenseDetailsDialog extends StatelessWidget {
                   children: [
                     Text(
                       expenseData.sector ?? '',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: 16.fWidth(_size),
-                          ),
+                      style: Theme.of(context).appBarTheme.titleTextStyle,
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
                       icon: CircleAvatar(
                         backgroundColor: AcnooAppColors.kbg3,
                         foregroundColor: AcnooAppColors.k02,
-                        radius: 16.fWidth(_size),
+                        radius: 16.r,
                         child: Icon(Icons.close),
                       ),
                       visualDensity: VisualDensity(
@@ -451,8 +454,8 @@ class __ExpenseDetailsDialog extends StatelessWidget {
                   );
                 }).toList(),
               ).marginSymmetric(
-                horizontal: 16.fWidth(_size),
-                vertical: 12.fWidth(_size),
+                horizontal: 16.w,
+                vertical: 12..h,
               ),
             ],
           ),
@@ -512,12 +515,7 @@ class __ExpenseCategoryTab extends StatelessWidget {
                         final _category = controller.expenseCategoryList[index];
 
                         return Padding(
-                          padding: EdgeInsets.fromLTRB(
-                            20,
-                            index == 0 ? 12 : 0,
-                            20,
-                            16,
-                          ),
+                          padding: REdgeInsets.fromLTRB(20, 0, 20, 12),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               border: Border(
@@ -527,11 +525,10 @@ class __ExpenseCategoryTab extends StatelessWidget {
                             ),
                             child: ListTile(
                               visualDensity: VisualDensity(
-                                horizontal: -2,
-                                vertical: -2,
+                                horizontal: -4,
+                                vertical: -4,
                               ),
-                              contentPadding:
-                                  const EdgeInsets.fromLTRB(12, 0, 8, 0),
+                              contentPadding: EdgeInsets.zero,
                               title: Text(
                                 _category.name ?? 'N/A',
                                 style: Theme.of(context)
