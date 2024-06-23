@@ -732,10 +732,13 @@ class CustomerTile extends StatelessWidget {
           Flexible(
             flex: 4,
             child: Text(
-              "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs().addCommaSeparator}",
+              "${AcnooUtils.businessCurrency}${(party.closingBalance ?? 0).abs().addCommaSeparator}",
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 16.sp,
-                color: Color(0xff22215B),
+                // color: Color(0xff22215B),
+                color: _getBalanceColor(
+                  (party.closingBalance ?? 0) < 0 ? "Due" : "Advance",
+                ),
               ),
             ),
           ),
@@ -755,12 +758,13 @@ class CustomerTile extends StatelessWidget {
           ),
           Flexible(
             child: Text(
-              (party.balance ?? 0) < 0 ? "Due" : "Advance",
+              // (party.closingBalance ?? 0) < 0 ? "Due" : "Advance",
+              'Balance',
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 12.spMax,
-                color: _getBalanceColor(
-                  (party.balance ?? 0) < 0 ? "Due" : "Advance",
-                ),
+                // color: _getBalanceColor(
+                //   (party.closingBalance ?? 0) < 0 ? "Due" : "Advance",
+                // ),
               ),
             ),
           ),
