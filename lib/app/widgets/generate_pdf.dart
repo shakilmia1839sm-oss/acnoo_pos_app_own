@@ -890,7 +890,7 @@ FutureOr<String?> generateLedgerDetailsPdf({
         __PartyLedgerDetailsSum(
           totalDebit: _debits.fold<num>(0, (p, eV) => p + eV),
           totalCredit: _credits.fold<num>(0, (p, eV) => p + eV),
-          totalBalance: _currentDue.last,
+          totalBalance: _currentDue.lastOrNull ?? 0,
           closingBalance: ledgerDetails.currentBalance ?? 0,
         ),
       ];
