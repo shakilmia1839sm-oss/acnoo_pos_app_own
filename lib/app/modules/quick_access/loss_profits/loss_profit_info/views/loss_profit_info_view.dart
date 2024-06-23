@@ -1,5 +1,6 @@
 import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -17,18 +18,17 @@ class LossProfitInfoView extends StatelessWidget {
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: Text(controller.lossProfit?.party?.name ?? ''),
-
-          /*
           actions: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
                 children: [
                   InkWell(
+                    onTap: controller.getPdfReturnPurchaseReportExcel,
                     child: Container(
-                      height: 30,
-                      width: 30,
-                      padding: EdgeInsets.all(5),
+                      height: 30.w,
+                      width: 30.w,
+                      padding: REdgeInsets.all(5),
                       decoration: BoxDecoration(
                         // color: AcnooAppColors.kWhite.withOpacity(0.22),
                         border: Border.all(
@@ -42,12 +42,13 @@ class LossProfitInfoView extends StatelessWidget {
                           'assets/images/acnoo_assets/sheet_icon.png'),
                     ),
                   ),
-                  SizedBox(width: 16),
+                  RSizedBox(width: 16),
                   InkWell(
+                    onTap: controller.getPdfLossProfitReport,
                     child: Container(
-                      height: 30,
-                      width: 30,
-                      padding: EdgeInsets.all(5),
+                      height: 30.w,
+                      width: 30.w,
+                      padding: REdgeInsets.all(5),
                       decoration: BoxDecoration(
                         border: Border.all(
                           color: AcnooAppColors.kWhite,
@@ -60,6 +61,7 @@ class LossProfitInfoView extends StatelessWidget {
                           'assets/images/acnoo_assets/pdf_icon.png'),
                     ),
                   ),
+                  /*
                   SizedBox(width: 16),
                   InkWell(
                     child: Container(
@@ -78,12 +80,12 @@ class LossProfitInfoView extends StatelessWidget {
                       child: Image.asset(
                           'assets/images/acnoo_assets/printer_icon.png'),
                     ),
-                  ),
+                  )
+                  */
                 ],
               ),
             )
           ],
-          */
         ),
         body: AcnooScaffoldContainer(
           topBar: Row(
