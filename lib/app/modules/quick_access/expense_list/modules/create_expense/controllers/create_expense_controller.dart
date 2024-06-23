@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../data/business/income_expense/expense_list_model.dart'
     as elm;
+import '../../../../../../data/business/income_expense/income_expense_category_model.dart';
 import '../../../../../../data/business/income_expense/income_expense_repo.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -106,6 +107,13 @@ class CreateExpenseController extends GetxController {
         return;
       }
     }
+  }
+
+  List<IncomeExpenseCategory?> getCategory() {
+    return [
+      ...expenseRepo.incomeExpenseCategory
+          .where((element) => element.value?.toLowerCase() == 'expense')
+    ];
   }
 
   @override

@@ -141,19 +141,41 @@ class CreateExpenseView extends StatelessWidget {
                           menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                           decoration: InputDecoration(
                             labelText: 'Expense Category',
-                            hintText: 'Select category',
                           ),
+                          hint: Text('Select category'),
                           value: controller.expenseCategoryId,
-                          items: controller.expenseRepo.incomeExpenseCategory
-                              .where((element) =>
-                                  element.value?.toLowerCase() == 'expense')
-                              .map<DropdownMenuItem<int?>>(
-                                (category) => DropdownMenuItem(
-                                  child: Text(category.name ?? 'N/A'),
-                                  value: category.id,
+                          items: [
+                            // First Item
+                            AcnooDropdownStyle.firstItem(
+                              title: 'Select Category',
+                              actionTitle: '+ Add New',
+                              value: null,
+                              enabled: false,
+                              onTap: () async {
+                                controller.expenseCategoryId = null;
+                                await Get.offNamed(
+                                  '/create-expense-category',
+                                  //Sending blank object to trigger !=null condition
+                                  arguments: {},
+                                )?.then(
+                                  (value) {
+                                    controller.getCategory();
+                                    controller.expenseCategoryId = value;
+                                    controller.update();
+                                  },
+                                );
+                              },
+                            ),
+
+                            ...controller
+                                .getCategory()
+                                .map<DropdownMenuItem<int?>>(
+                                  (category) => DropdownMenuItem(
+                                    child: Text(category?.name ?? 'N/A'),
+                                    value: category?.id,
+                                  ),
                                 ),
-                              )
-                              .toList(),
+                          ],
                           onChanged: (value) {
                             controller.expenseCategoryId = value;
                             controller.update();
