@@ -700,6 +700,7 @@ class AddItemsView extends StatelessWidget {
                             onTap: () => AcnooUtils.clearIfZero(
                               controller.discountSalesPriceController,
                             ),
+                            /*
                             validator: (value) {
                               if (value == null || value.isEmpty) return null;
 
@@ -745,6 +746,7 @@ class AddItemsView extends StatelessWidget {
 
                               return null;
                             },
+                            */
                             inputFormatters: [
                               AcnooInputNumberFormatter.commaSeparator,
                             ],
