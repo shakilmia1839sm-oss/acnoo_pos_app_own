@@ -34,64 +34,17 @@ class IncomeReportView extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      InkWell(
+                      ReportGenBtn.excelIcon(
                         onTap: controller.getIncomeReportExcel,
-                        child: Container(
-                          height: 30.fHeight(_size),
-                          width: 30.fHeight(_size),
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                              'assets/images/acnoo_assets/sheet_icon.png'),
-                        ),
                       ),
                       SizedBox(width: 16.fWidth(_size)),
-                      InkWell(
+                      ReportGenBtn.pdfIcon(
                         onTap: controller.getIncomeListReport,
-                        child: Container(
-                          height: 30.fHeight(_size),
-                          width: 30.fHeight(_size),
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                              'assets/images/acnoo_assets/pdf_icon.png'),
-                        ),
                       ),
 
                       /*
-                     SizedBox(width: 16.fWidth(_size)),
-                      InkWell(
-                        child: Container(
-                          height: 30.fHeight(_size),
-                          width: 30.fHeight(_size),
-                          padding: const EdgeInsets.all(5),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                              'assets/images/acnoo_assets/printer_icon.png'),
-                        ),
-                      ),
+                      SizedBox(width: 16.fWidth(_size)),
+                      ReportGenBtn.printerIcon(),
                       */
                     ],
                   ),

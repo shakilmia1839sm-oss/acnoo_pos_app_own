@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -22,30 +22,14 @@ class StockListView extends StatelessWidget {
           title: Text(Get.arguments?['appbarTitle'] ?? 'Stock List'),
           actions: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
                 children: [
-                  InkWell(
+                  ReportGenBtn.excelIcon(
                     onTap: controller.getStockReportExcel,
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        // color: AcnooAppColors.kWhite.withOpacity(0.22),
-                        border: Border.all(
-                          color: AcnooAppColors.kWhite,
-                          width: 1.2,
-                          strokeAlign: BorderSide.strokeAlignOutside,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Image.asset(
-                          'assets/images/acnoo_assets/sheet_icon.png'),
-                    ),
                   ),
-                  const SizedBox(width: 16),
-                  InkWell(
+                  const RSizedBox(width: 16),
+                  ReportGenBtn.pdfIcon(
                     onTap: () async {
                       var _pdfPath = await controller.getPdfStockReport();
                       if (_pdfPath == null) {
@@ -61,42 +45,11 @@ class StockListView extends StatelessWidget {
                         text: 'Stock Report',
                       );
                     },
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: AcnooAppColors.kWhite,
-                          width: 1.2,
-                          strokeAlign: BorderSide.strokeAlignOutside,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Image.asset(
-                          'assets/images/acnoo_assets/pdf_icon.png'),
-                    ),
                   ),
+
                   /*
-                  const SizedBox(width: 16),
-                  InkWell(
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      padding: EdgeInsets.all(5),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: AcnooAppColors.kWhite,
-                          width: 1.2,
-                          strokeAlign: BorderSide.strokeAlignOutside,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Image.asset(
-                          'assets/images/acnoo_assets/printer_icon.png'),
-                    ),
-                  ),
+                  const RSizedBox(width: 16),
+                  ReportGenBtn.printerIcon(),
                   */
                 ],
               ),

@@ -22,61 +22,11 @@ class ItemDetailReportView extends GetView<ItemDetailReportController> {
             padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               children: [
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      // color: AcnooAppColors.kWhite.withOpacity(0.22),
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Image.asset(
-                        'assets/images/acnoo_assets/sheet_icon.png'),
-                  ),
-                ),
-                RSizedBox.horizontal(16),
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child:
-                        Image.asset('assets/images/acnoo_assets/pdf_icon.png'),
-                  ),
-                ),
-                RSizedBox.horizontal(16),
-                InkWell(
-                  child: Container(
-                    height: 30.h,
-                    width: 30.h,
-                    padding: REdgeInsets.all(5),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AcnooAppColors.kWhite,
-                        width: 1.2,
-                        strokeAlign: BorderSide.strokeAlignOutside,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Image.asset(
-                        'assets/images/acnoo_assets/printer_icon.png'),
-                  ),
-                ),
+                ReportGenBtn.excelIcon(),
+                const RSizedBox(width: 16),
+                ReportGenBtn.pdfIcon(),
+                const RSizedBox(width: 16),
+                ReportGenBtn.printerIcon(),
               ],
             ),
           )

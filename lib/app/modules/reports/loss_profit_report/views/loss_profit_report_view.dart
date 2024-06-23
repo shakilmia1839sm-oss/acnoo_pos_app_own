@@ -30,49 +30,16 @@ class LossProfitReportView extends StatelessWidget {
                   padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                   child: Row(
                     children: [
-                      InkWell(
+                      ReportGenBtn.excelIcon(
                         onTap: controller.getPdfReturnPurchaseReportExcel,
-                        child: Container(
-                          height: 30.w,
-                          width: 30.w,
-                          padding: REdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            // color: AcnooAppColors.kWhite.withOpacity(0.05),
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                            'assets/images/acnoo_assets/sheet_icon.png',
-                          ),
-                        ),
                       ),
-                      SizedBox(width: 16),
-                      InkWell(
+                      const RSizedBox(width: 16),
+                      ReportGenBtn.pdfIcon(
                         onTap: controller.getPdfLossProfitReport,
-                        child: Container(
-                          height: 30.w,
-                          width: 30.w,
-                          padding: REdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                            'assets/images/acnoo_assets/pdf_icon.png',
-                          ),
-                        ),
-                      ),
+                      )
 
                       /*
-                      SizedBox(width: 16),
+                      const RSizedBox(width: 16),
                       InkWell(
                         child: Container(
                           height: 30.fWidth(_size),

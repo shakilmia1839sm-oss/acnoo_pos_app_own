@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
@@ -28,70 +29,20 @@ class ExpenseReportView extends StatelessWidget {
               title: const Text('Expense Report'),
               actions: [
                 Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 20.fWidth(_size),
-                    vertical: 16.fHeight(_size),
-                  ),
+                  padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
                   child: Row(
                     children: [
-                      InkWell(
+                      ReportGenBtn.excelIcon(
                         onTap: controller.getExpenseReportExcel,
-                        child: Container(
-                          height: 30.fHeight(_size),
-                          width: 30.fHeight(_size),
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                              'assets/images/acnoo_assets/sheet_icon.png'),
-                        ),
                       ),
-                      SizedBox(width: 16.fWidth(_size)),
-                      InkWell(
+                      const RSizedBox(width: 16),
+                      ReportGenBtn.pdfIcon(
                         onTap: controller.getExpenseListReport,
-                        child: Container(
-                          height: 30.fHeight(_size),
-                          width: 30.fHeight(_size),
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                              'assets/images/acnoo_assets/pdf_icon.png'),
-                        ),
                       ),
 
                       /*
-                      SizedBox(width: 16.fWidth(_size)),
-                      InkWell(
-                        child: Container(
-                          height: 30.fHeight(_size),
-                          width: 30.fHeight(_size),
-                          padding: const EdgeInsets.all(5),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AcnooAppColors.kWhite,
-                              width: 1.2,
-                              strokeAlign: BorderSide.strokeAlignOutside,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Image.asset(
-                              'assets/images/acnoo_assets/printer_icon.png'),
-                        ),
-                      ),
+                      const RSizedBox(width: 16),
+                      ReportGenBtn.printerIcon(),
                       */
                     ],
                   ),
