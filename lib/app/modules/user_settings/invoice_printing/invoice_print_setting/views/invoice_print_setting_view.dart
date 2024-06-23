@@ -7,6 +7,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
@@ -80,13 +81,16 @@ class InvoicePrintSettingView extends StatelessWidget {
                 visible: controller.drawerSettings['action']!['print']!,
                 child: Expanded(
                   child: InkWell(
-                    onTap: () => Get.toNamed(
-                      '/print-invoice',
-                      arguments: {
-                        'print-type': 'A4',
-                        'controller': controller,
-                      },
-                    ),
+                    onTap: () async {
+                      controller.printPdf();
+                      // Get.toNamed(
+                      //   '/print-invoice',
+                      //   arguments: {
+                      //     'print-type': 'A4',
+                      //     'controller': controller,
+                      //   },
+                      // );
+                    },
                     child: Container(
                       height: 87,
                       alignment: Alignment.center,
