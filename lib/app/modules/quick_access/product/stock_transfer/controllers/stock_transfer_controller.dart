@@ -48,7 +48,7 @@ class StockTransferController extends GetxController {
 
     //------------Set Invoice Fields------------//
     if (_data.prefix != null && _data.invoice != null) {
-      invoiceController.text = "${_data.prefix}-${_data.invoice}";
+      invoiceController.text = "${_data.prefix}${_data.invoice}";
       _stockTransferId = _data.id;
     }
     if (_data.transferDate != null) {
@@ -290,7 +290,7 @@ class StockTransferController extends GetxController {
     if (!isEditMode) {
       dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
       userInfoRepo.getNextInvoice().then((value) {
-        final invoice = value?.stockTransferInvoice?.toString();
+        final invoice = value?.stockTransferInvoice?.split('-').join('');
 
         if (invoice != null) {
           invoiceController.text = invoice;
