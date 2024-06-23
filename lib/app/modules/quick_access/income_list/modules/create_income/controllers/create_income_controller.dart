@@ -109,11 +109,14 @@ class CreateIncomeController extends GetxController {
     }
   }
 
-  List<IncomeExpenseCategory?> getCategory() {
-    return [
-      ...incomeRepo.incomeExpenseCategory
-          .where((element) => element.value?.toLowerCase() == 'income')
-    ];
+  RxList<IncomeExpenseCategory?> incomeCategories =
+      <IncomeExpenseCategory?>[].obs;
+
+  void getCategory() {
+    final _catList = incomeRepo.incomeExpenseCategory
+        .where((element) => element.value?.toLowerCase() == 'income')
+        .toList();
+    incomeCategories(_catList);
   }
 
   @override
@@ -121,6 +124,7 @@ class CreateIncomeController extends GetxController {
     dateController.text = DateFormat("dd/MM/yyyy").format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
     isEditMode = Get.arguments?['isEditMode'] ?? false;
+    getCategory();
     checkIfEditMode(isEditMode);
     super.onInit();
   }

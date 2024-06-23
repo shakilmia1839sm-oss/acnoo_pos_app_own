@@ -133,60 +133,61 @@ class CreateExpenseView extends StatelessWidget {
                         SizedBox(height: 16.fHeight(_size)),
 
                         // Expense Category
-                        DropdownButtonFormField2<int?>(
-                          style: AcnooDropdownStyle.textStyle,
-                          iconStyleData: AcnooDropdownStyle.iconStyle,
-                          buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                          dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                          menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                          decoration: InputDecoration(
-                            labelText: 'Expense Category',
-                          ),
-                          hint: Text('Select category'),
-                          value: controller.expenseCategoryId,
-                          items: [
-                            // First Item
-                            AcnooDropdownStyle.firstItem(
-                              title: 'Select Category',
-                              actionTitle: '+ Add New',
-                              value: null,
-                              enabled: false,
-                              onTap: () async {
-                                controller.expenseCategoryId = null;
-                                await Get.offNamed(
-                                  '/create-expense-category',
-                                  //Sending blank object to trigger !=null condition
-                                  arguments: {},
-                                )?.then(
-                                  (value) {
-                                    controller.getCategory();
-                                    controller.expenseCategoryId = value;
-                                    controller.update();
-                                  },
-                                );
-                              },
+                        ObxValue(
+                          (expenseCategories) => DropdownButtonFormField2<int?>(
+                            style: AcnooDropdownStyle.textStyle,
+                            iconStyleData: AcnooDropdownStyle.iconStyle,
+                            buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                            dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                            menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                            decoration: InputDecoration(
+                              labelText: 'Expense Category',
                             ),
+                            hint: Text('Select category'),
+                            value: controller.expenseCategoryId,
+                            items: [
+                              // First Item
+                              AcnooDropdownStyle.firstItem(
+                                title: 'Select Category',
+                                actionTitle: '+ Add New',
+                                value: null,
+                                enabled: false,
+                                onTap: () async {
+                                  controller.expenseCategoryId = null;
+                                  await Get.offNamed(
+                                    '/create-expense-category',
+                                    //Sending blank object to trigger !=null condition
+                                    arguments: {},
+                                  )?.then(
+                                    (value) {
+                                      controller.getCategory();
+                                      controller.expenseCategoryId = value;
+                                    },
+                                  );
+                                },
+                              ),
 
-                            ...controller
-                                .getCategory()
-                                .map<DropdownMenuItem<int?>>(
-                                  (category) => DropdownMenuItem(
-                                    child: Text(category?.name ?? 'N/A'),
-                                    value: category?.id,
-                                  ),
+                              ...expenseCategories.map<DropdownMenuItem<int?>>(
+                                (category) => DropdownMenuItem(
+                                  child: Text(category?.name ?? 'N/A'),
+                                  value: category?.id,
                                 ),
-                          ],
-                          onChanged: (value) {
-                            controller.expenseCategoryId = value;
-                            controller.update();
-                          },
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
-                          validator: (value) {
-                            if (value == null) {
-                              return 'Please select expense category';
-                            }
-                            return null;
-                          },
+                              ),
+                            ],
+                            onChanged: (value) {
+                              controller.expenseCategoryId = value;
+                              controller.update();
+                            },
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            validator: (value) {
+                              if (value == null) {
+                                return 'Please select expense category';
+                              }
+                              return null;
+                            },
+                          ),
+                          controller.expenseCategories,
                         ),
                         SizedBox(height: 16.fHeight(_size)),
 

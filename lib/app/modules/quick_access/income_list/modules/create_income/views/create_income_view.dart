@@ -133,60 +133,61 @@ class CreateIncomeView extends StatelessWidget {
                         SizedBox(height: 16.fHeight(_size)),
 
                         // Income Category
-                        DropdownButtonFormField2<int?>(
-                          style: AcnooDropdownStyle.textStyle,
-                          iconStyleData: AcnooDropdownStyle.iconStyle,
-                          buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                          dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                          menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                          decoration: InputDecoration(
-                            labelText: 'Income Category',
-                          ),
-                          hint: Text('Select category'),
-                          value: controller.incomeCategoryId,
-                          items: [
-                            // First Item
-                            AcnooDropdownStyle.firstItem(
-                              title: 'Select Category',
-                              actionTitle: '+ Add New',
-                              value: null,
-                              enabled: false,
-                              onTap: () async {
-                                controller.incomeCategoryId = null;
-                                await Get.offNamed(
-                                  '/create-income-category',
-                                  //Sending blank object to trigger !=null condition
-                                  arguments: {},
-                                )?.then(
-                                  (value) {
-                                    controller.getCategory();
-                                    controller.incomeCategoryId = value;
-                                    controller.update();
-                                  },
-                                );
-                              },
+                        ObxValue(
+                          (incomeCategories) => DropdownButtonFormField2<int?>(
+                            style: AcnooDropdownStyle.textStyle,
+                            iconStyleData: AcnooDropdownStyle.iconStyle,
+                            buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                            dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                            menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                            decoration: InputDecoration(
+                              labelText: 'Income Category',
                             ),
+                            hint: Text('Select category'),
+                            value: controller.incomeCategoryId,
+                            items: [
+                              // First Item
+                              AcnooDropdownStyle.firstItem(
+                                title: 'Select Category',
+                                actionTitle: '+ Add New',
+                                value: null,
+                                enabled: false,
+                                onTap: () async {
+                                  controller.incomeCategoryId = null;
+                                  await Get.offNamed(
+                                    '/create-income-category',
+                                    //Sending blank object to trigger !=null condition
+                                    arguments: {},
+                                  )?.then(
+                                    (value) {
+                                      controller.getCategory();
+                                      controller.incomeCategoryId = value;
+                                    },
+                                  );
+                                },
+                              ),
 
-                            ...controller
-                                .getCategory()
-                                .map<DropdownMenuItem<int?>>(
-                                  (category) => DropdownMenuItem(
-                                    child: Text(category?.name ?? 'N/A'),
-                                    value: category?.id,
-                                  ),
-                                )
-                          ],
-                          onChanged: (value) {
-                            controller.incomeCategoryId = value;
-                            controller.update();
-                          },
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
-                          validator: (value) {
-                            if (value == null) {
-                              return 'Please select income category';
-                            }
-                            return null;
-                          },
+                              ...incomeCategories.map<DropdownMenuItem<int?>>(
+                                (category) => DropdownMenuItem(
+                                  child: Text(category?.name ?? 'N/A'),
+                                  value: category?.id,
+                                ),
+                              )
+                            ],
+                            onChanged: (value) {
+                              controller.incomeCategoryId = value;
+                              controller.update();
+                            },
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            validator: (value) {
+                              if (value == null) {
+                                return 'Please select income category';
+                              }
+                              return null;
+                            },
+                          ),
+                          controller.incomeCategories,
                         ),
                         SizedBox(height: 16.fHeight(_size)),
 
