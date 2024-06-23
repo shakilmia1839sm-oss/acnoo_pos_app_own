@@ -1165,3 +1165,63 @@ class AcnooDashedDivider extends StatelessWidget {
     );
   }
 }
+
+// Report Generating Buttons
+class ReportGenBtn extends StatelessWidget {
+  const ReportGenBtn._({
+    required this.key,
+    this.onTap,
+    required this.iconPath,
+  }) : super(key: key);
+  final Key? key;
+  final void Function()? onTap;
+  final String iconPath;
+
+  const ReportGenBtn.excelIcon({
+    Key? key,
+    void Function()? onTap,
+  }) : this._(
+          key: key,
+          iconPath: 'assets/images/acnoo_assets/sheet_icon.png',
+          onTap: onTap,
+        );
+
+  const ReportGenBtn.pdfIcon({
+    Key? key,
+    void Function()? onTap,
+  }) : this._(
+          key: key,
+          iconPath: 'assets/images/acnoo_assets/pdf_icon.png',
+          onTap: onTap,
+        );
+
+  const ReportGenBtn.printerIcon({
+    Key? key,
+    void Function()? onTap,
+  }) : this._(
+          key: key,
+          iconPath: 'assets/images/acnoo_assets/printer_icon.png',
+          onTap: onTap,
+        );
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        height: 30.w,
+        width: 30.w,
+        padding: REdgeInsets.all(5),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: AcnooAppColors.kWhite,
+            width: 1.2.w,
+            strokeAlign: BorderSide.strokeAlignOutside,
+          ),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: Image.asset(iconPath),
+      ),
+    );
+  }
+}
