@@ -172,7 +172,10 @@ class LossProfitInfoView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        controller.lossProfit?.invoice ?? 'N/A',
+                        (controller.lossProfit?.prefix != null &&
+                                controller.lossProfit?.invoice != null)
+                            ? "#${controller.lossProfit?.prefix}${controller.lossProfit?.invoice}"
+                            : 'N/A',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
