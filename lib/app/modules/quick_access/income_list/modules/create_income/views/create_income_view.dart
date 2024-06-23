@@ -141,19 +141,41 @@ class CreateIncomeView extends StatelessWidget {
                           menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                           decoration: InputDecoration(
                             labelText: 'Income Category',
-                            hintText: 'Select category',
                           ),
+                          hint: Text('Select category'),
                           value: controller.incomeCategoryId,
-                          items: controller.incomeRepo.incomeExpenseCategory
-                              .where((element) =>
-                                  element.value?.toLowerCase() == 'income')
-                              .map<DropdownMenuItem<int?>>(
-                                (category) => DropdownMenuItem(
-                                  child: Text(category.name ?? 'N/A'),
-                                  value: category.id,
-                                ),
-                              )
-                              .toList(),
+                          items: [
+                            // First Item
+                            AcnooDropdownStyle.firstItem(
+                              title: 'Select Category',
+                              actionTitle: '+ Add New',
+                              value: null,
+                              enabled: false,
+                              onTap: () async {
+                                controller.incomeCategoryId = null;
+                                await Get.offNamed(
+                                  '/create-income-category',
+                                  //Sending blank object to trigger !=null condition
+                                  arguments: {},
+                                )?.then(
+                                  (value) {
+                                    controller.getCategory();
+                                    controller.incomeCategoryId = value;
+                                    controller.update();
+                                  },
+                                );
+                              },
+                            ),
+
+                            ...controller
+                                .getCategory()
+                                .map<DropdownMenuItem<int?>>(
+                                  (category) => DropdownMenuItem(
+                                    child: Text(category?.name ?? 'N/A'),
+                                    value: category?.id,
+                                  ),
+                                )
+                          ],
                           onChanged: (value) {
                             controller.incomeCategoryId = value;
                             controller.update();
