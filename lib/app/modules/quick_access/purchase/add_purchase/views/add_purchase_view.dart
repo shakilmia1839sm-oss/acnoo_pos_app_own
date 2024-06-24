@@ -1628,7 +1628,7 @@ class AddPurchaseView extends StatelessWidget {
                                                     ),
                                                     const RSizedBox(width: 12),
                                                     Text(
-                                                      'Received',
+                                                      'Payment',
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
                                                           .copyWith(
