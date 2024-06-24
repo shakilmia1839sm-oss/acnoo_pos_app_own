@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -26,7 +27,7 @@ class ProfileSetupNewView extends StatelessWidget {
                 : null,
             leadingWidth:
                 Get.arguments?['previousRoute'] == '/splash' ? 24 : null,
-            title: Text('Setup Profile'),
+            title: Text(LangKeys.setupProfile.tr),
           ),
           body: AcnooScaffoldContainer(
             child: controller.isLoading.value
@@ -44,23 +45,22 @@ class ProfileSetupNewView extends StatelessWidget {
                             keyboardType: TextInputType.name,
                             textInputAction: TextInputAction.next,
                             decoration: InputDecoration(
-                              labelText: 'Company & Business Name*',
-                              hintText: 'Enter  company & business name',
+                              labelText: LangKeys.companyAndBusinessName.tr,
+                              hintText: LangKeys.enterCompanyAndBusinessName.tr,
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Please enter company or business name";
+                                return LangKeys.pleaseEnterCompanyOrBusinessName.tr;
                               }
                               return null;
                             },
                           ),
                           const Gap(20),
-
                           // Business category
                           DropdownButtonFormField2(
                             decoration: InputDecoration(
-                              labelText: 'Business Category*',
-                              hintText: 'Select Category',
+                              labelText: LangKeys.businessCategory.tr,
+                              hintText: LangKeys.selectCategory.tr,
                             ),
                             // style: AcnooTextStyle.kSubtitleText
                             //     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
@@ -85,7 +85,7 @@ class ProfileSetupNewView extends StatelessWidget {
                             onChanged: controller.selectedCategoryId,
                             validator: (value) {
                               if (value == null) {
-                                return 'Please select business category';
+                                return LangKeys.pleaseSelectBusinessCategory.tr;
                               }
                               return null;
                             },
@@ -99,8 +99,8 @@ class ProfileSetupNewView extends StatelessWidget {
                             keyboardType: TextInputType.number,
                             textInputAction: TextInputAction.done,
                             decoration: InputDecoration(
-                              labelText: 'Opening Balance',
-                              hintText: 'Enter balance',
+                              labelText: LangKeys.openingBalance.tr,
+                              hintText: LangKeys.enterBalance.tr,
                             ),
                             inputFormatters: [
                               AcnooInputNumberFormatter.commaSeparator,
@@ -121,7 +121,7 @@ class ProfileSetupNewView extends StatelessWidget {
                               }
                             },
                             style: AcnooButtonStyle.kPrimaryTextButton,
-                            child: Text('Continue'),
+                            child: Text(LangKeys.continues.tr),
                           ),
                         ],
                       ),

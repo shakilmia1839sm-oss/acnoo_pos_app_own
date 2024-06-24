@@ -1,10 +1,10 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
@@ -20,7 +20,7 @@ class OwnerLoginView extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Log In'),
+            title:  Text(LangKeys.login.tr),
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
@@ -36,8 +36,8 @@ class OwnerLoginView extends StatelessWidget {
                       validator: (value) => controller.formController.validator
                           .validateEmail(value),
                       decoration: InputDecoration(
-                        labelText: 'Email',
-                        hintText: 'Enter email address',
+                        labelText: LangKeys.email.tr,
+                        hintText: LangKeys.enterEmail.tr,
                       ),
                     ),
                     const Gap(20),
@@ -51,7 +51,7 @@ class OwnerLoginView extends StatelessWidget {
                       validator: (value) => controller.formController.validator
                           .validatePassword(value),
                       decoration: InputDecoration(
-                        labelText: 'Password',
+                        labelText: LangKeys.password.tr,
                         hintText: '••••••••',
                         suffixIcon: IconButton(
                           onPressed: () => controller.formController
@@ -90,7 +90,7 @@ class OwnerLoginView extends StatelessWidget {
                                 ),
                               ),
                               TextSpan(
-                                text: '  Remember me',
+                                text: '  ${LangKeys.rememberMe.tr}',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 16.sp,
                                   color: AcnooAppColors.kParagraphColor,
@@ -106,7 +106,7 @@ class OwnerLoginView extends StatelessWidget {
                         // Forgot Password
                         Text.rich(
                           TextSpan(
-                            text: 'Forgot Password?',
+                            text: '${LangKeys.forgotPassword.tr}?',
                             recognizer: TapGestureRecognizer()
                               ..onTap = () => Get.toNamed('/forgot-password'),
                           ),
@@ -130,17 +130,17 @@ class OwnerLoginView extends StatelessWidget {
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Login'),
+                      child: Text(LangKeys.login.tr),
                     ),
                     const Gap(16),
 
                     // SignUp Redirect Button
                     Text.rich(
                       TextSpan(
-                        text: 'Don’t have an account? ',
+                        text: '${LangKeys.dontHaveAnAccount.tr}? ',
                         children: [
                           TextSpan(
-                            text: 'Sign Up',
+                            text: LangKeys.signUp.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.spMax,
                               fontWeight: FontWeight.w600,

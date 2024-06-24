@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:get/get.dart';
 
 part 'language_keys/en_US.dart';

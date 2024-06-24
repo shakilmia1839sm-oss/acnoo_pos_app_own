@@ -1,9 +1,9 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
@@ -19,7 +19,7 @@ class LoginView extends StatelessWidget {
         child: Scaffold(
           extendBody: true,
           resizeToAvoidBottomInset: false,
-          appBar: AppBar(title: Text('Log In')),
+          appBar: AppBar(title: Text(LangKeys.login.tr)),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
@@ -57,7 +57,7 @@ class LoginView extends StatelessWidget {
                               .formController.validator
                               .validateEmail(value),
                           decoration: InputDecoration(
-                              labelText: 'Email', hintText: 'user@example.com'),
+                              labelText: LangKeys.email.tr, hintText: 'user@example.com'),
                         ),
                         RSizedBox(height: 20),
 
@@ -73,7 +73,7 @@ class LoginView extends StatelessWidget {
                               .formController.validator
                               .validatePassword(value),
                           decoration: InputDecoration(
-                            labelText: 'Password',
+                            labelText: LangKeys.password.tr,
                             hintText: '••••••••',
                             suffixIcon: IconButton(
                               onPressed: () => controller.formController
@@ -105,7 +105,7 @@ class LoginView extends StatelessWidget {
                                 ),
                                 RSizedBox.horizontal(12),
                                 Text(
-                                  'Save Password?',
+                                  '${LangKeys.savePassword.tr}?',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 12.spMax,
                                     color: AcnooAppColors.kParagraphColor,
@@ -117,7 +117,7 @@ class LoginView extends StatelessWidget {
                             InkResponse(
                               onTap: () => Get.toNamed('/forgot-password'),
                               child: Text(
-                                'Forgot Password?',
+                                '${LangKeys.forgotPassword.tr}?',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.sp, color: Color(0xff757575)),
                               ),
@@ -125,7 +125,6 @@ class LoginView extends StatelessWidget {
                           ],
                         ),
                         RSizedBox(height: 24),
-
                         //Login Btn
                         TextButton(
                           onPressed: () {
@@ -142,20 +141,20 @@ class LoginView extends StatelessWidget {
                                   AcnooTextStyle.kHeadingText.copyWith(
                                       fontSize: 20.sp,
                                       color: AcnooAppColors.k02))),
-                          child: Text('Login'),
+                          child: Text(LangKeys.login.tr),
                         ),
                         RSizedBox(height: 24),
 
                         //Register Btn
                         Text.rich(
                           TextSpan(
-                            text: 'Haven’t any account? ',
+                            text: '${LangKeys.havenotAnyAccount.tr}? ',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.spMax,
                             ),
                             children: [
                               TextSpan(
-                                  text: 'Register',
+                                  text: LangKeys.register.tr,
                                   recognizer: TapGestureRecognizer()
                                     ..onTap =
                                         () => Get.offAndToNamed('/register'),

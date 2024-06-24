@@ -1,4 +1,5 @@
 import 'package:electronics_pos/core/helpers/extensions.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -52,7 +53,7 @@ class SplashView extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'Copyright: Acnoo',
+                            '${LangKeys.copyright.tr}: ${LangKeys.companyName.tr}',
                             textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme
@@ -64,7 +65,7 @@ class SplashView extends StatelessWidget {
                           ),
                           SizedBox(height: 8.fHeight(_size)),
                           Text(
-                            'Version 1.0.0',
+                            '${LangKeys.version.tr} ${LangKeys.stableVersion.tr}',
                             textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme

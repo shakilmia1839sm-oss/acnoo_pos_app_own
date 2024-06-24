@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -28,12 +29,12 @@ class WelcomeView extends GetView<WelcomeController> {
               ),
             ),
             RSizedBox(height: 109),
-            Text('Create a Free Account',
+            Text(LangKeys.createFreeAccount.tr,
                 style: AcnooTextStyle.kHeadingText
                     .copyWith(color: AcnooAppColors.k02)),
             RSizedBox(height: 16),
             Text(
-              'Welcome to our platform! To get started, we\ninvite you to create a free account.\nWith an account, ',
+              'Welcome to our platform! To get started, we\ninvite you to create a free account.\nWith an account,',
               textAlign: TextAlign.center,
               style: AcnooTextStyle.kSubtitleText,
             ),

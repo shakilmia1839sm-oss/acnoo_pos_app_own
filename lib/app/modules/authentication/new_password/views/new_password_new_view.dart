@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -16,7 +17,7 @@ class NewPasswordNewView extends StatelessWidget {
     return GetX<NewPasswordController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Create New Password'),
+          title:  Text(LangKeys.createNewPassword.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,7 +28,7 @@ class NewPasswordNewView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Replace the password with a new one for more security',
+                    LangKeys.replaceThePasswordWithANewForONeMoreSecurity.tr,
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       color: AcnooAppColors.kParagraphColor,
                     ),
@@ -42,7 +43,7 @@ class NewPasswordNewView extends StatelessWidget {
                         .validatePassword(value, isRegistrationForm: true),
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
-                      labelText: 'Password',
+                      labelText: LangKeys.password.tr,
                       hintText: '••••••••',
                       suffixIcon: IconButton(
                         onPressed: () => controller.formController
@@ -67,7 +68,7 @@ class NewPasswordNewView extends StatelessWidget {
                         .validateConfirmPassword(
                             value, controller.passwordController.text),
                     decoration: InputDecoration(
-                      labelText: 'Confirm Password',
+                      labelText: LangKeys.confirmPassword.tr,
                       hintText: '••••••••',
                       suffixIcon: IconButton(
                         onPressed: () => controller.formController
@@ -96,7 +97,7 @@ class NewPasswordNewView extends StatelessWidget {
                     },
                     autofocus: true,
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text("Continue"),
+                    child: Text(LangKeys.continues.tr),
                   ),
                 ],
               ),
@@ -126,7 +127,7 @@ class _StatusWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Changed Successfully',
+                LangKeys.changedSuccessfully.tr,
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   color: AcnooAppColors.k02,
                   fontSize: 20.spMax,
@@ -135,14 +136,14 @@ class _StatusWidget extends StatelessWidget {
               ),
               RSizedBox(height: 16),
               Text(
-                'Your password was changed successfully!',
+                LangKeys.yourPasswordWasChangeSuccessfully.tr,
                 textAlign: TextAlign.center,
                 style:
                     AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
               ),
               RSizedBox(height: 16),
               Text(
-                'Please log in to your account.',
+                LangKeys.pleaseLoginToYourAccount.tr,
                 textAlign: TextAlign.center,
                 style:
                     AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
@@ -151,7 +152,7 @@ class _StatusWidget extends StatelessWidget {
               TextButton(
                 onPressed: onPress,
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('Login'),
+                child: Text(LangKeys.login.tr),
               )
             ],
           ),

@@ -1,9 +1,9 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
-
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
@@ -18,7 +18,7 @@ class OtpVerificationView extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           resizeToAvoidBottomInset: false,
-          appBar: AppBar(title: Text('Verification')),
+          appBar: AppBar(title: Text(LangKeys.verifaciton.tr)),
           body: AcnooScaffoldContainer(
             child: Form(
               key: controller.formKey,
@@ -30,7 +30,7 @@ class OtpVerificationView extends StatelessWidget {
                     Text.rich(
                       TextSpan(
                         text:
-                            '6-digits pin has been sent to your email address, ',
+                            LangKeys.sixDigitPinHasBeenSentToYourEmailAddress.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.spMax,
                           color: AcnooAppColors.kParagraphColor,
@@ -87,9 +87,9 @@ class OtpVerificationView extends StatelessWidget {
                       forceErrorState: true,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'OTP cannot be empty';
+                          return LangKeys.otpCannotBeEmpty.tr;
                         } else if (value.length < 6) {
-                          return 'Please enter all digits';
+                          return LangKeys.pleaseEnterAllDigit.tr;
                         }
                         return null;
                       },
@@ -119,13 +119,13 @@ class OtpVerificationView extends StatelessWidget {
                               visible: controller.remainingSeconds.value <= 0,
                               child: Text.rich(
                                 TextSpan(
-                                  text: 'Didn’t receive code? ',
+                                  text: '${LangKeys.didnotReciveCode.tr}? ',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 16.spMax,
                                   ),
                                   children: [
                                     TextSpan(
-                                      text: 'Resend Code',
+                                      text: LangKeys.resendCode.tr,
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () async {
                                           controller.remainingSeconds(150);
@@ -170,7 +170,7 @@ class OtpVerificationView extends StatelessWidget {
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Verify'),
+                      child: Text(LangKeys.verify.tr),
                     ),
                   ],
                 ),
@@ -199,7 +199,7 @@ class _OtpConfirmDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Verification Successfull',
+              LangKeys.verificationSuccessful.tr,
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 color: AcnooAppColors.k02,
                 fontSize: 20.spMax,
@@ -208,13 +208,13 @@ class _OtpConfirmDialog extends StatelessWidget {
             ),
             RSizedBox(height: 16),
             Text(
-              'Your account was created successfully!',
+              LangKeys.yourAccountWasCreatedSuccessful.tr,
               textAlign: TextAlign.center,
               style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
             ),
             RSizedBox(height: 12),
             Text(
-              'Please log in to your account.',
+              LangKeys.pleaseLoginToYourAccount.tr,
               textAlign: TextAlign.center,
               style: AcnooTextStyle.kSubtitleText.copyWith(fontSize: 16.spMax),
             ),
@@ -222,7 +222,7 @@ class _OtpConfirmDialog extends StatelessWidget {
             TextButton(
               onPressed: onPress,
               style: AcnooButtonStyle.kPrimaryTextButton,
-              child: Text('Login'),
+              child: Text(LangKeys.login.tr),
             )
           ],
         ),

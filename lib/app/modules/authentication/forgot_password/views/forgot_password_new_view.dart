@@ -1,4 +1,5 @@
 import 'package:electronics_pos/app/widgets/helper_widgets/otp_verification_dialog.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -16,7 +17,7 @@ class ForgotPasswordNewView extends StatelessWidget {
     return GetBuilder<ForgotPasswordController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Forgot Password'),
+          title:  Text(LangKeys.forgotPassword.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,7 +28,7 @@ class ForgotPasswordNewView extends StatelessWidget {
                 children: [
                   // Description
                   Text(
-                    'Reset your password by using your email address',
+                    LangKeys.resetYourPasswordUsingEmailAddress.tr,
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       color: AcnooAppColors.kParagraphColor,
                     ),
@@ -39,8 +40,8 @@ class ForgotPasswordNewView extends StatelessWidget {
                     controller: controller.emailEditingController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      labelText: 'Email',
-                      hintText: 'Enter email address',
+                      labelText: LangKeys.email.tr,
+                      hintText: LangKeys.enterEmail.tr,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
@@ -92,7 +93,7 @@ class ForgotPasswordNewView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text('Continue'),
+                    child: Text(LangKeys.continues.tr),
                   ),
                 ],
               ),
