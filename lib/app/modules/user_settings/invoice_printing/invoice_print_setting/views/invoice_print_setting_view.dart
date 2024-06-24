@@ -80,13 +80,16 @@ class InvoicePrintSettingView extends StatelessWidget {
                 visible: controller.drawerSettings['action']!['print']!,
                 child: Expanded(
                   child: InkWell(
-                    onTap: () => Get.toNamed(
-                      '/print-invoice',
-                      arguments: {
-                        'print-type': 'A4',
-                        'controller': controller,
-                      },
-                    ),
+                    onTap: () {
+                      controller.printPdf();
+                      // Get.toNamed(
+                      //   '/print-invoice',
+                      //   arguments: {
+                      //     'print-type': 'A4',
+                      //     'controller': controller,
+                      //   },
+                      // );
+                    },
                     child: Container(
                       height: 87,
                       alignment: Alignment.center,

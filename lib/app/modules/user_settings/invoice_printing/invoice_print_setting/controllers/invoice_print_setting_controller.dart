@@ -1,6 +1,11 @@
+import 'dart:io';
+
+import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:invoice_generator/invoice_generator.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/printing.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
@@ -197,7 +202,17 @@ class InvoicePrintSettingController extends GetxController {
     qrString = _generateQRString(userInfo);
     super.onInit();
   }
-
+  void printPdf() async {
+    if(pdfPath != null) {
+      final file = File(pdfPath!);
+      final bytes = await file.readAsBytes();
+      await Printing.layoutPdf(
+        onLayout: (PdfPageFormat format) async => bytes,
+      );
+    }else{
+      showScaffoldToast(context: Get.context!, message: "No PDF found to print");
+    }
+  }
   getInvoiceData() {
     switch (invoiceType) {
       case AcnooInvoiceType.SALE:
