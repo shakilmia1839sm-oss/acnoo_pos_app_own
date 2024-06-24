@@ -13,7 +13,6 @@ import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
-import '../../../../../widgets/generate_excel_report.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
 import '../../../parties/party_details/widgets/transaction_info.dart';
 import '../controllers/warehouse_list_controller.dart';
@@ -41,17 +40,7 @@ class WarehouseListView extends StatelessWidget {
                     child: Row(
                       children: [
                         ReportGenBtn.excelIcon(
-                          // TODO:Fix Warehouse excel report
-                          onTap: () async {
-                            var data = await GenerateExcelReport
-                                .generateWarehouseReport(
-                              controller.warehouseRepo.warehouseList,
-                            );
-                            await Share.shareXFiles(
-                              [XFile(data)],
-                              text: 'Warehouse Report Report',
-                            );
-                          },
+                          onTap: controller.getWarehouseReportExcel,
                         ),
                         RSizedBox.horizontal(16),
                         ReportGenBtn.pdfIcon(
