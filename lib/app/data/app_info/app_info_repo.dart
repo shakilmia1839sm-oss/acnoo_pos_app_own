@@ -146,6 +146,11 @@ class AppInfoRepository {
           throw _reason;
         },
       );
-    } catch (e) {}
+      final _data = bannersModel.BannersModel.fromJson(_response.data);
+      return _data;
+    } on dio.DioException catch (e) {
+      print(e.toString());
+      return null;
+    }
   }
 }

@@ -5,10 +5,12 @@ import 'package:get/get.dart';
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../data/app_info/app_info_repo.dart';
 
 class HomeScreenController extends GetxController {
   final apiConfig = AcnooAppApi();
   final userInfoRepo = UserInfoRepoSingleton.instance;
+  final _appInfoRepo = AppInfoRepository.getInstance();
 
   final _box = Get.find<AcnooLocalStorageService>();
   final _storageKeys = AcnooLocalStorageKeys();
@@ -24,14 +26,26 @@ class HomeScreenController extends GetxController {
   RxList<Map<String, dynamic>> menuItems = <Map<String, dynamic>>[].obs;
 
   //Banner Ads
-  List<String> bannerAds = [
-    'assets/images/banner_images/banner_image01.png',
-    'assets/images/banner_images/banner_image02.png'
-  ];
+  List<String> bannerAds = [];
+  Future<void> getBannerAds() async {
+    bannerAds.clear();
+
+    final _data = await _appInfoRepo.getBanners();
+    if (_data != null) {
+      _data.banners?.forEach((banner) {
+        if (banner.value?.thumbnail != null) {
+          bannerAds.add(banner.value!.thumbnail!);
+          print("banner ads:${bannerAds.length}");
+        }
+      });
+    }
+    update();
+  }
 
   @override
   void onInit() async {
     getUserInfo();
+    getBannerAds();
     await handleRetriveGridOrder().then((_) => update());
 
     //For Subscription Popup
