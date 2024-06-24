@@ -144,12 +144,14 @@ class AddItemsView extends StatelessWidget {
                         ),
                         emptyWidget: AcnooDropdownSearchItem.emptyItem(
                           notFoundText: 'Item Not Found!',
+                          /*
                           onTrailingTap: () async {
                             FocusScope.of(context).unfocus();
                             await Get.toNamed('/product-list')?.then(
                               (value) => controller.update(),
                             );
                           },
+                          */
                         ),
                         inputType: TextInputType.name,
                         itemHeight: 100,
