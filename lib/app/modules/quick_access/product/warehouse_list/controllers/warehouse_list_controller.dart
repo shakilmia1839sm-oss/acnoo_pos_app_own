@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
@@ -152,6 +153,24 @@ class WarehouseListController extends GetxController
       ),
       loadingWidget: const AcnooLoadingWidget(),
     );
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Warehouse Report');
+  }
+
+  Future<void> getWarehouseReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateWarehouseReport(
+        warehouseRepo.warehouseList,
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,

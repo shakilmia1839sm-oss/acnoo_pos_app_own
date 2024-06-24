@@ -59,9 +59,17 @@ class AddItemsView extends StatelessWidget {
               children: [
                 Expanded(
                   child: TextButton(
-                    onPressed: () => Get.back(),
+                    onPressed: () {
+                      if (controller.isEditMode) {
+                        controller.removeProduct(
+                          controller.selectedProduct.value,
+                        );
+                      }
+
+                      Get.back(closeOverlays: true);
+                    },
                     style: AcnooButtonStyle.kTertiaryButton,
-                    child: Text('Cancel'),
+                    child: Text(controller.isEditMode ? 'Delete' : 'Cancel'),
                   ),
                 ),
                 const Gap(20),
@@ -144,12 +152,14 @@ class AddItemsView extends StatelessWidget {
                         ),
                         emptyWidget: AcnooDropdownSearchItem.emptyItem(
                           notFoundText: 'Item Not Found!',
+                          /*
                           onTrailingTap: () async {
                             FocusScope.of(context).unfocus();
                             await Get.toNamed('/product-list')?.then(
                               (value) => controller.update(),
                             );
                           },
+                          */
                         ),
                         inputType: TextInputType.name,
                         itemHeight: 100,

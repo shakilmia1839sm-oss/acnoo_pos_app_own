@@ -221,27 +221,8 @@ class TutorialVideoPlayer extends StatefulWidget {
 class _TutorialVideoPlayerState extends State<TutorialVideoPlayer> {
   late final _controller = YoutubePlayerController(
     initialVideoId: widget.videoId,
-    flags: YoutubePlayerFlags(
-      autoPlay: true,
-      hideControls: true,
-    ),
+    flags: YoutubePlayerFlags(autoPlay: true),
   );
-
-  bool _showCloseBtn = true;
-  void _handleCloseVisibility() async {
-    await Future.delayed(
-      const Duration(milliseconds: 3500),
-      () => mounted ? setState(() => _showCloseBtn = false) : null,
-    );
-  }
-
-  @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _handleCloseVisibility(),
-    );
-    super.initState();
-  }
 
   @override
   void dispose() {
@@ -252,37 +233,23 @@ class _TutorialVideoPlayerState extends State<TutorialVideoPlayer> {
   @override
   Widget build(BuildContext context) {
     return Dialog.fullscreen(
-      child: GestureDetector(
-        onTap: _showCloseBtn
-            ? null
-            : () {
-                setState(() => _showCloseBtn = true);
-                _handleCloseVisibility();
-              },
-        child: Stack(
-          children: [
-            Positioned.fill(child: YoutubePlayer(controller: _controller)),
-            Positioned(
-              top: 12,
-              right: 12,
-              child: Visibility(
-                visible: _showCloseBtn,
-                child: IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  iconSize: 24.sp,
-                  icon: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AcnooAppColors.kWhite,
-                    ),
-                    child: Icon(Icons.close),
-                  ),
-                ),
+      child: YoutubePlayer(
+        controller: _controller,
+        topActions: [
+          const Spacer(),
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            iconSize: 24.sp,
+            icon: Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AcnooAppColors.kWhite,
               ),
-            )
-          ],
-        ),
+              child: Icon(Icons.close),
+            ),
+          )
+        ],
       ),
     );
   }

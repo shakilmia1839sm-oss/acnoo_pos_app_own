@@ -112,6 +112,7 @@ class AcnooDropdownSearchItem<T> {
     required String notFoundText,
     void Function()? onTrailingTap,
     String? trailingText,
+    bool showAddNew = false,
   }) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -126,27 +127,28 @@ class AcnooDropdownSearchItem<T> {
               color: AcnooAppColors.k02,
             ),
           ),
-          InkWell(
-            onTap: onTrailingTap,
-            child: Row(
-              children: [
-                Icon(
-                  Icons.add_circle,
-                  color: AcnooAppColors.kPrimary,
-                  size: 20,
-                ),
-                SizedBox(width: 4),
-                Text(
-                  trailingText ?? 'Add New',
-                  style: AcnooTextStyle.kSubtitleText.copyWith(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
+          if (showAddNew)
+            InkWell(
+              onTap: onTrailingTap,
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.add_circle,
                     color: AcnooAppColors.kPrimary,
+                    size: 20,
                   ),
-                ),
-              ],
-            ),
-          )
+                  SizedBox(width: 4),
+                  Text(
+                    trailingText ?? 'Add New',
+                    style: AcnooTextStyle.kSubtitleText.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: AcnooAppColors.kPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            )
         ],
       ),
     );

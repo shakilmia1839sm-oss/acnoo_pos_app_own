@@ -398,6 +398,14 @@ class AddItemsController extends GetxController {
   }
   //--------Calculate discount based on party type---------//
 
+  //--------Handle Removing Product---------//
+  void removeProduct(TransactionableProduct? item) {
+    if (item == null && !isEditMode) return;
+    final _list = fromPurchase ? purchaseRepo.items : salesRepo.items;
+    _list.remove(item);
+  }
+  //--------Handle Removing Product---------//
+
   @override
   void onInit() async {
     businessSettings.cloudSettings?.product?.toJson().forEach((key, value) {
