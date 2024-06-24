@@ -266,7 +266,7 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                               ),
                             ),
                           ),
-                          RSizedBox(height: 4),
+                          const RSizedBox(height: 4),
                           ...widget.controller.drawerSettings["action"]!.entries
                               .map(
                             (entry) => (entry.value is bool)
@@ -299,13 +299,13 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                             color: Color(0xffDFE7FF),
                             padding: REdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Invoice Footer',
+                              'Invoice Footer Description',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
-                          RSizedBox(height: 4),
+                          const RSizedBox(height: 4),
                           ...widget.controller
                               .drawerSettings["print_footer_settings"]!.entries
                               .map(
@@ -378,7 +378,7 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                                                   ?["message_body"],
                                             ),
                                             decoration: InputDecoration(
-                                              labelText: 'Enter message',
+                                              labelText: 'Enter description',
                                             ),
                                             onChanged: (value) =>
                                                 widget.controller
@@ -666,7 +666,7 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
                               ),
                             ),
                           ),
-                          RSizedBox(height: 4),
+                          const RSizedBox(height: 4),
                           ...widget.controller.drawerSettings["action"]!.entries
                               .map(
                             (entry) => (entry.value is bool)
@@ -696,16 +696,16 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            color: Color(0xffDFE7FF),
+                            color: const Color(0xffDFE7FF),
                             padding: REdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Invoice Footer',
+                              'Invoice Footer Description',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
-                          RSizedBox(height: 4),
+                          const RSizedBox(height: 4),
                           ...widget.controller
                               .drawerSettings["print_footer_settings"]!.entries
                               .map(
@@ -778,7 +778,7 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
                                                   ?["message_body"],
                                             ),
                                             decoration: InputDecoration(
-                                              labelText: 'Enter message',
+                                              labelText: 'Enter description',
                                             ),
                                             onChanged: (value) =>
                                                 widget.controller
