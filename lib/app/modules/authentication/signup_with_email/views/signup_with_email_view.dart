@@ -1,11 +1,11 @@
 import 'package:electronics_pos/app/widgets/helper_widgets/loading_widget.dart';
 import 'package:electronics_pos/app/widgets/helper_widgets/otp_verification_dialog.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/signup_with_email_controller.dart';
@@ -20,7 +20,7 @@ class SignupWithEmailView extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Sign Up With Email'),
+            title:  Text(LangKeys.signUpWithEmail.tr),
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
@@ -34,8 +34,8 @@ class SignupWithEmailView extends StatelessWidget {
                       controller: controller.emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
-                        labelText: 'Email',
-                        hintText: 'Enter email',
+                        labelText: LangKeys.email.tr,
+                        hintText: LangKeys.enterEmail.tr,
                       ),
                       validator: (value) => controller.formController.validator
                           .validateEmail(value),
@@ -51,7 +51,7 @@ class SignupWithEmailView extends StatelessWidget {
                       validator: (value) => controller.formController.validator
                           .validatePassword(value),
                       decoration: InputDecoration(
-                        labelText: 'Password',
+                        labelText: LangKeys.password.tr,
                         hintText: '••••••••',
                         suffixIcon: IconButton(
                           onPressed: () => controller.formController
@@ -66,7 +66,6 @@ class SignupWithEmailView extends StatelessWidget {
                       ),
                     ),
                     const Gap(24),
-
                     // Terms & Condition Agreement
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,20 +91,20 @@ class SignupWithEmailView extends StatelessWidget {
                         Flexible(
                           child: Text.rich(
                             TextSpan(
-                              text: 'I agree to aPOS ',
+                              text: LangKeys.iagreeToApos.tr,
                               children: [
                                 TextSpan(
-                                  text: 'Terms of Service ',
+                                  text: LangKeys.termOfServices.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.kPrimary,
                                   ),
                                 ),
                                 TextSpan(
-                                  text: 'and have read and acknowledged ',
+                                  text: LangKeys.andHaveReadAndAcknowledge.tr,
                                 ),
                                 TextSpan(
-                                  text: 'Privacy Policy',
+                                  text: LangKeys.privacyPolicy.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.kPrimary,
@@ -122,7 +121,6 @@ class SignupWithEmailView extends StatelessWidget {
                       ],
                     ),
                     const Gap(24),
-
                     TextButton(
                       onPressed: () {
                         if (controller.formKey.currentState!.validate()) {
@@ -149,13 +147,13 @@ class SignupWithEmailView extends StatelessWidget {
                             showScaffoldToast(
                               context: context,
                               message:
-                                  'Please check terms and conditions and try again.',
+                                  LangKeys.pleaseCheckTermAndConditionAndCheckAgain.tr,
                             );
                           }
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Continue'),
+                      child: Text(LangKeys.continues.tr),
                     )
                   ],
                 ),

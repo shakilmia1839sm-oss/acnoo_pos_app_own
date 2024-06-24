@@ -106,7 +106,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     }
 
     if (prefix != null && invoice != null) {
-      return prefix + '-' + invoice;
+      return prefix + invoice;
     }
 
     return null;

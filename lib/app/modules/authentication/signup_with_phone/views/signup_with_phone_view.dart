@@ -1,9 +1,9 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/signup_with_phone_controller.dart';
@@ -17,7 +17,7 @@ class SignupWithPhoneView extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Sign Up With Mobile'),
+            title:  Text(LangKeys.signUpWithMobile.tr),
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
@@ -29,8 +29,8 @@ class SignupWithPhoneView extends StatelessWidget {
                     TextFormField(
                       controller: controller.phoneNumberController,
                       decoration: InputDecoration(
-                        labelText: 'Mobile Number',
-                        hintText: 'Enter mobile number',
+                        labelText: LangKeys.mobileNumber.tr,
+                        hintText: LangKeys.enterMobileNumber.tr,
                       ),
                     ),
                     const Gap(24),
@@ -44,7 +44,7 @@ class SignupWithPhoneView extends StatelessWidget {
                       validator: (value) => controller.formController.validator
                           .validatePassword(value),
                       decoration: InputDecoration(
-                        labelText: 'Password',
+                        labelText: LangKeys.password.tr,
                         hintText: '••••••••',
                         suffixIcon: IconButton(
                           onPressed: () => controller.formController
@@ -59,7 +59,6 @@ class SignupWithPhoneView extends StatelessWidget {
                       ),
                     ),
                     const Gap(24),
-
                     // Terms & Condition Agreement
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,20 +84,20 @@ class SignupWithPhoneView extends StatelessWidget {
                         Flexible(
                           child: Text.rich(
                             TextSpan(
-                              text: 'I agree to aPOS ',
+                              text: '${LangKeys.iagreeToApos.tr} ',
                               children: [
                                 TextSpan(
-                                  text: 'Terms of Service ',
+                                  text: '${LangKeys.termOfServices.tr} ',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.kPrimary,
                                   ),
                                 ),
                                 TextSpan(
-                                  text: 'and have read and acknowledged ',
+                                  text: '${LangKeys.andHaveReadAndAcknowledge.tr} ',
                                 ),
                                 TextSpan(
-                                  text: 'Privacy Policy',
+                                  text: LangKeys.privacyPolicy.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.kPrimary,
@@ -125,7 +124,7 @@ class SignupWithPhoneView extends StatelessWidget {
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Continue'),
+                      child: Text(LangKeys.continues.tr),
                     )
                   ],
                 ),

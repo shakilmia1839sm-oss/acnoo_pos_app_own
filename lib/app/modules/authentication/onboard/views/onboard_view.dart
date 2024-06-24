@@ -1,9 +1,9 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import '../../../../widgets/constants.dart';
 import '../controllers/onboard_controller.dart';
 
@@ -145,7 +145,7 @@ class OnboardView extends StatelessWidget {
                                 ),
                                 child: Text.rich(
                                   TextSpan(
-                                    text: lastPage ? 'Get Started' : 'Next ',
+                                    text: lastPage ? LangKeys.getStarted.tr : LangKeys.next.tr,
                                     children: [
                                       WidgetSpan(
                                         child: Icon(
@@ -164,7 +164,7 @@ class OnboardView extends StatelessWidget {
                           const RSizedBox(height: 24),
                           Text.rich(
                             TextSpan(
-                              text: 'Skip',
+                              text: LangKeys.skip.tr,
                               recognizer: TapGestureRecognizer()
                                 ..onTap = controller.handleSkip,
                             ),

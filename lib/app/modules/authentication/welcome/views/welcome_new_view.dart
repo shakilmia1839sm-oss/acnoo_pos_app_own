@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class WelcomeNewView extends StatelessWidget {
                   children: [
                     // Title
                     Text(
-                      'Create a  Account',
+                      LangKeys.createFreeAccount.tr,
                       style: AcnooTextStyle.kHeadingText.copyWith(
                         fontSize: 28,
                         fontWeight: FontWeight.w600,
@@ -40,7 +41,7 @@ class WelcomeNewView extends StatelessWidget {
 
                     // Subtitle
                     Text(
-                      'Sign up with your email and mobile or continue with social media',
+                      LangKeys.welcomeDescription.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 16,
                         color: AcnooAppColors.kParagraphColor,
@@ -83,7 +84,7 @@ class WelcomeNewView extends StatelessWidget {
                             color: AcnooAppColors.k06,
                           ),
                           Gap(_windowSize.width * 0.008),
-                          Text('Sign Up With Email'),
+                          Text(LangKeys.signUpWithEmail.tr),
                         ],
                       ),
                     ),
@@ -177,7 +178,7 @@ class WelcomeNewView extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'or',
+                          LangKeys.or.tr,
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
@@ -201,7 +202,7 @@ class WelcomeNewView extends StatelessWidget {
                       child: TextButton(
                         onPressed: () => Get.toNamed('/owner-login'),
                         style: AcnooButtonStyle.kPrimaryTextButton,
-                        child: Text('Login'),
+                        child: Text(LangKeys.login.tr),
                       ),
                     ),
                     Gap(_windowSize.height * 0.016),

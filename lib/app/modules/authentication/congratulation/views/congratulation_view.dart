@@ -1,7 +1,7 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/congratulation_controller.dart';
@@ -23,7 +23,7 @@ class CongratulationView extends GetView<CongratulationController> {
           style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
               textStyle: MaterialStateProperty.all(
                   TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
-          child: Text('Continue'),
+          child: Text(LangKeys.continues.tr),
         ),
       ),
       body: AcnooScaffoldContainer(
@@ -41,7 +41,7 @@ class CongratulationView extends GetView<CongratulationController> {
                 ),
               ),
               RSizedBox(height: 46),
-              Text('Congratulations',
+              Text(LangKeys.continues.tr,
                   style: AcnooTextStyle.kHeadingText
                       .copyWith(color: AcnooAppColors.k02)),
               RSizedBox(height: 16),

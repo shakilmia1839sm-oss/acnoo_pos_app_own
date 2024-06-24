@@ -1,10 +1,12 @@
 import 'package:dio/dio.dart' as dio;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../../core/exceptions/network_exeception.dart';
 import '../../../services/api_services/api_const.dart';
 import 'faq_list_model.dart' as faqModel;
 import 'terms_conditions_model.dart' as tcm;
 import 'tutorial_list_model.dart' as tlm;
+import 'banners_model.dart' as bannersModel;
 
 class AppInfoRepository {
   //----------------Singleton Instance----------------//
@@ -119,6 +121,35 @@ class AppInfoRepository {
       final _model = tcm.TermsConditionsModel.fromJson(_response.data);
       return _model;
     } on dio.DioException catch (e) {
+      return null;
+    }
+  }
+
+  Future<bannersModel.BannersModel?> getBanners() async {
+    final _cancelToken = dio.CancelToken();
+    try {
+      dio.Response _response = await _dioClient
+          .get(
+        "/banner",
+        options: dio.Options(
+          headers: _getHeaders(),
+        ),
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+          _cancelToken.cancel(_reason);
+          throw _reason;
+        },
+      );
+      final _data = bannersModel.BannersModel.fromJson(_response.data);
+      return _data;
+    } on dio.DioException catch (e) {
+      print(e.toString());
       return null;
     }
   }

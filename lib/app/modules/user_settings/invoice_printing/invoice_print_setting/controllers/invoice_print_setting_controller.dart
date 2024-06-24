@@ -19,6 +19,7 @@ import '../../../../../data/products/purchase/purchase_return_list_model.dart'
     as prlm;
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class InvoicePrintSettingController extends GetxController {
@@ -201,16 +202,17 @@ class InvoicePrintSettingController extends GetxController {
     qrString = _generateQRString(userInfo);
     super.onInit();
   }
-
-
   void printPdf() async {
-    final file = File(pdfPath!);
-    final bytes = await file.readAsBytes();
-    await Printing.layoutPdf(
-      onLayout: (PdfPageFormat format) async => bytes,
-    );
+    if(pdfPath != null) {
+      final file = File(pdfPath!);
+      final bytes = await file.readAsBytes();
+      await Printing.layoutPdf(
+        onLayout: (PdfPageFormat format) async => bytes,
+      );
+    }else{
+      showScaffoldToast(context: Get.context!, message: "No PDF found to print");
+    }
   }
-
   getInvoiceData() {
     switch (invoiceType) {
       case AcnooInvoiceType.SALE:

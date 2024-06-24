@@ -343,9 +343,14 @@ class AddNewProductNewView extends StatelessWidget {
                                           AcnooDropdownStyle.iconStyle,
                                       dropdownStyleData:
                                           AcnooDropdownStyle.dropdownStyle,
-                                      style: AcnooDropdownStyle.textStyle,
+                                      style:
+                                          AcnooDropdownStyle.textStyle.copyWith(
+                                        // TODO: Fix Dropdown Overflow later
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                       menuItemStyleData:
                                           AcnooDropdownStyle.menuItemStyle,
+                                      isExpanded: true,
                                       decoration: InputDecoration(
                                         labelText: 'Product category*',
                                       ),

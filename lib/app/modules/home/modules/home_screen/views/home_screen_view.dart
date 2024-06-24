@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -178,39 +179,40 @@ class HomeScreenView extends StatelessWidget {
                   padding: REdgeInsets.fromLTRB(20, 12, 0, 12),
                   child: Text(
                     'What’s new',
-                    style: AcnooTextStyle.kHeadingText
-                        .copyWith(fontSize: 18.sp, color: AcnooAppColors.k02),
+                    style: AcnooTextStyle.kHeadingText.copyWith(
+                      fontSize: 18.sp,
+                      color: AcnooAppColors.k02,
+                    ),
                   ),
                 ),
                 //What's New Banner
                 RSizedBox(
                   height: 150,
                   child: ListView.builder(
-                    physics: BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
                     shrinkWrap: true,
+                    addAutomaticKeepAlives: false,
                     itemCount: controller.bannerAds.length,
-                    itemBuilder: (context, index) => Padding(
-                      padding: REdgeInsets.only(
-                          left:
-                              index == controller.bannerAds.length - 1 ? 0 : 20,
-                          right: index == controller.bannerAds.length - 1
-                              ? 0
-                              : 18),
-                      child: Container(
-                        height: 150.h,
-                        width: 318.w,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(5),
-                          image: DecorationImage(
-                            image: AssetImage(controller.bannerAds[index]),
+                    itemBuilder: (context, index) {
+                      final _url = controller.apiConfig.imageBaseUrl +
+                          controller.bannerAds[index];
+                      return InkWell(
+                        onTap: () => Get.toNamed('/support-helpdesk'),
+                        child: AspectRatio(
+                          aspectRatio: 16 / 9,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(5),
+                            child: CachedNetworkImage(
+                              imageUrl: _url,
+                              fit: BoxFit.fitWidth,
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
+                        ).marginOnly(left: index == 0 ? 20.w : 0, right: 20.w),
+                      );
+                    },
                   ),
                 ),
-                RSizedBox(height: 24),
+                const RSizedBox(height: 24),
               ],
             ),
           ),

@@ -182,8 +182,7 @@ class StockTransferView extends StatelessWidget {
                     ObxValue(
                       (toWarehouse) => DropdownButtonFormField2<int?>(
                         hint: Text('Select Warehouse'),
-                        decoration:
-                            InputDecoration(labelText: 'From Warehouse'),
+                        decoration: InputDecoration(labelText: 'To Warehouse'),
                         style: AcnooDropdownStyle.textStyle,
                         iconStyleData: AcnooDropdownStyle.iconStyle,
                         buttonStyleData: AcnooDropdownStyle.buttonStyle,

@@ -1,22 +1,25 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
+import 'package:get/get.dart';
+
 class AcnooOnboardData {
   static final List<AcnooOnboardItem> onboardItem = [
     AcnooOnboardItem(
       image: 'assets/images/onboard_images/onboard_new_01.png',
-      title: 'Acnoo POS',
+      title: LangKeys.onboardTitle1.tr,
       subtitle:
-          "Manage your product, Sales, Purchases, Stock, due, Loan, Loss/Profit, Ledger, Store.",
+          LangKeys.onboardSubTitle1.tr,
     ),
     AcnooOnboardItem(
       image: 'assets/images/onboard_images/onboard_new_02.png',
-      title: 'Sales Online Store',
+      title: LangKeys.onboardTitle2.tr,
       subtitle:
-          "Sale your product with online store also you can manage your order and store  by Mobile.",
+          LangKeys.onboardSubtitle2.tr,
     ),
     AcnooOnboardItem(
       image: 'assets/images/onboard_images/onboard_new_03.png',
-      title: 'Web  Dashboard',
+      title: LangKeys.onboardTitle3.tr,
       subtitle:
-          "Efficient Point of Sale System for Smooth work in any business category Transactions",
+          LangKeys.onboardSubtitle3.tr,
     )
   ];
 }

@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,7 +21,7 @@ class RegisterView extends StatelessWidget {
         child: Scaffold(
           extendBody: true,
           resizeToAvoidBottomInset: false,
-          appBar: AppBar(title: Text('Register')),
+          appBar: AppBar(title: Text(LangKeys.register.tr)),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
@@ -59,7 +60,7 @@ class RegisterView extends StatelessWidget {
                               .formController.validator
                               .validateEmail(value),
                           decoration: InputDecoration(
-                            labelText: 'Email',
+                            labelText: LangKeys.email.tr,
                             hintText: 'user@example.com',
                           ),
                         ),
@@ -77,7 +78,7 @@ class RegisterView extends StatelessWidget {
                               .validatePassword(value,
                                   isRegistrationForm: true),
                           decoration: InputDecoration(
-                            labelText: 'Password',
+                            labelText: LangKeys.password.tr,
                             hintText: '••••••••',
                             suffixIcon: IconButton(
                               onPressed: () => controller.formController
@@ -106,7 +107,7 @@ class RegisterView extends StatelessWidget {
                               .validateConfirmPassword(
                                   value, controller.passwordController.text),
                           decoration: InputDecoration(
-                            labelText: 'Confirm Password',
+                            labelText: LangKeys.confirmPassword.tr,
                             hintText: '••••••••',
                             suffixIcon: IconButton(
                               onPressed: () => controller.formController
@@ -134,7 +135,7 @@ class RegisterView extends StatelessWidget {
                             ),
                             RSizedBox.horizontal(12),
                             Text(
-                              'Save Password?',
+                              '${LangKeys.savePassword.tr}?',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 14.spMax,
                                 color: AcnooAppColors.kParagraphColor,
@@ -173,19 +174,19 @@ class RegisterView extends StatelessWidget {
                                   fontSize: 20.sp, color: AcnooAppColors.k02),
                             ),
                           ),
-                          child: Text('Register'),
+                          child: Text(LangKeys.register.tr),
                         ),
                         RSizedBox(height: 24),
 
                         //Login Btn
                         Text.rich(
                           TextSpan(
-                            text: 'Already have an account? ',
+                            text: '${LangKeys.alreadyHaveAnAccount.tr}? ',
                             style: AcnooTextStyle.kSubtitleText
                                 .copyWith(fontSize: 14.spMax),
                             children: [
                               TextSpan(
-                                text: 'Login',
+                                text: LangKeys.login.tr,
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () => Get.offAndToNamed('/login'),
                                 style: AcnooTextStyle.kHeadingText.copyWith(
@@ -229,11 +230,11 @@ class ConfirmMailDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Verify Your Email',
+              Text(LangKeys.verifyYourEmail.tr,
                   style: AcnooTextStyle.kHeadingText
                       .copyWith(color: AcnooAppColors.k02)),
               RSizedBox(height: 16),
-              Text('We have sent a confirmation email to',
+              Text(LangKeys.weHaveAConfirmationEmailSendTo.tr,
                   textAlign: TextAlign.center,
                   style: AcnooTextStyle.kSubtitleText),
               RSizedBox(height: 4),
@@ -244,14 +245,14 @@ class ConfirmMailDialog extends StatelessWidget {
                     .copyWith(fontSize: 16.sp, color: AcnooAppColors.k02),
               ),
               RSizedBox(height: 12),
-              Text('It May be that the mail ended up in your spam folder.',
+              Text(LangKeys.itMayBeThatTheMailEndedUpInYourSpamFolder.tr,
                   textAlign: TextAlign.center,
                   style: AcnooTextStyle.kSubtitleText),
               RSizedBox(height: 17),
               TextButton(
                   onPressed: onPress,
                   style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text('Got it'))
+                  child: Text(LangKeys.gotIt.tr))
             ],
           ),
         ),
