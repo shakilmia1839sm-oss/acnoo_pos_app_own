@@ -286,12 +286,14 @@ class AddPurchaseReturnView extends StatelessWidget {
                                           onReturnChange: (qty) {
                                             _item.quantity = qty;
                                           },
-                                          onSerialTap: () async =>
-                                              await _getSerialPopup(
-                                            context,
-                                            controller,
-                                            returnItem: _item,
-                                          ),
+                                          onSerialTap: () async {
+                                            final _qty = await _getSerialPopup(
+                                              context,
+                                              controller,
+                                              returnItem: _item,
+                                            );
+                                            return _qty;
+                                          },
                                           showItemName: true,
                                           showItemPrice: true,
                                           showItemQty: true,
@@ -612,7 +614,7 @@ class AddPurchaseReturnView extends StatelessWidget {
     );
   }
 
-  Future<void> _getSerialPopup(
+  Future<int> _getSerialPopup(
     BuildContext context,
     AddPurchaseReturnController controller, {
     required tpm.TransactionableProduct returnItem,
@@ -630,9 +632,10 @@ class AddPurchaseReturnView extends StatelessWidget {
 
     if (_slResult != null && _slResult is int) {
       returnItem.quantity = _slResult;
+      controller.update();
+      return _slResult;
     }
-
-    controller.update();
+    return 0;
   }
 
   Widget _buildPaymentByDropdownButton(

@@ -64,7 +64,7 @@ class AddedItemWidget extends StatefulWidget {
   final Icon? prefixIcon;
   final bool hasSerialNo;
 
-  final void Function()? onSerialTap;
+  final Future<int> Function()? onSerialTap;
   final void Function(int value)? onSuffixTap;
   final void Function(int value)? onPrefixTap;
   final void Function(int value)? onReturnChange;
@@ -83,22 +83,20 @@ class AddedItemWidget extends StatefulWidget {
 }
 
 class _AddedItemWidgetState extends State<AddedItemWidget> {
-  late TextEditingController? _returnQTYCtrl;
+  late final _returnQTYCtrl = TextEditingController();
   int _returnqty = 0;
 
-  void setQty() =>
-      _returnQTYCtrl = TextEditingController(text: _returnqty.toString());
+  void setQty() => setState(() => _returnQTYCtrl.text = _returnqty.toString());
 
   @override
   void initState() {
-    setQty();
+    _returnqty = widget.returnQTY;
+    if (mounted) setQty();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    _returnqty = widget.returnQTY;
-    setQty();
     return LayoutBuilder(
       builder: (context, constraints) {
         // final _size = constraints.biggest;
@@ -235,7 +233,12 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                               TextSpan(
                                 text: 'Select Serial No.',
                                 recognizer: TapGestureRecognizer()
-                                  ..onTap = widget.onSerialTap,
+                                  ..onTap = () async {
+                                    final _result =
+                                        await widget.onSerialTap?.call();
+
+                                    setQty();
+                                  },
                               ),
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 15,
@@ -252,7 +255,9 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                             decoration: AcnooInputDecoration.kUnstyledTextField
                                 .copyWith(
                               hintText: '0',
-                              constraints: BoxConstraints.tight(Size(92, 30)),
+                              constraints: BoxConstraints.tight(
+                                Size(92, 30),
+                              ),
                               prefixIcon: InkWell(
                                 onTap: widget.hasSerialNo
                                     ? widget.onSerialTap
@@ -338,11 +343,11 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                               int _enteredQty = int.tryParse(value) ?? 0;
 
                               if (widget.selectedQty < _enteredQty) {
-                                showScaffoldToast(
+                                _returnQTYCtrl.clear();
+                                return showScaffoldToast(
                                   context: context,
                                   message: 'Invalid return quantity',
                                 );
-                                return;
                               } else {
                                 widget.onReturnChange != null
                                     ? widget.onReturnChange!(_enteredQty)
@@ -353,11 +358,11 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                 setQty();
                               }
                             },
-                            onEditingComplete: () {
-                              setState(() => FocusScope.of(context).unfocus());
-                            },
-                            onTap: () =>
-                                AcnooUtils.clearIfZero(_returnQTYCtrl!),
+                            onEditingComplete: () =>
+                                FocusManager.instance.primaryFocus?.unfocus(),
+                            onTap: () => AcnooUtils.clearIfZero(
+                              _returnQTYCtrl,
+                            ),
                           ),
                         ],
                       )

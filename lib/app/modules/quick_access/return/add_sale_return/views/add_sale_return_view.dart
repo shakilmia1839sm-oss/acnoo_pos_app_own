@@ -619,7 +619,7 @@ class AddSaleReturnView extends StatelessWidget {
     );
   }
 
-  Future<void> _getSerialPopup(
+  Future<int> _getSerialPopup(
     BuildContext context,
     AddSaleReturnController controller, {
     required tpm.TransactionableProduct returnItem,
@@ -643,9 +643,11 @@ class AddSaleReturnView extends StatelessWidget {
 
     if (_slResult != null && _slResult is int) {
       returnItem.quantity = _slResult;
+      controller.update();
+      return _slResult;
     }
 
-    controller.update();
+    return 0;
   }
 
   Widget _buildPaymentByDropdownButton(
