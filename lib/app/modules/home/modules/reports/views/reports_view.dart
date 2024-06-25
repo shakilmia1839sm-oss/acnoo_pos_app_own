@@ -1,9 +1,9 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/reports_controller.dart';
@@ -19,7 +19,7 @@ class ReportsView extends StatelessWidget {
         appBar: AppBar(
           leading: SizedBox(),
           leadingWidth: 20,
-          title: Text('Reports'),
+          title: Text(LangKeys.reports.tr),
         ),
         body: AcnooScaffoldContainer(
           // childBgColor: AcnooAppColors.kbg,

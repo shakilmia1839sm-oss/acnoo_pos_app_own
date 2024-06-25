@@ -1,10 +1,10 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/user_settings_controller.dart';
@@ -16,21 +16,21 @@ class UserSettingsView extends StatelessWidget {
     List<Map<String, dynamic>> settingsItems = [
       // TODO:Enable disabled features for next version
       {
-        'title': 'My Profile',
+        'title': LangKeys.myProfile.tr,
         'icon': FeatherIcons.user,
         'color': 0xff567DF4,
         'navigation': '/my-profile',
         'arguments': null,
       },
       {
-        'title': 'Your Package',
+        'title': LangKeys.yourPackage.tr,
         'icon': UniconsLine.gift,
         'color': 0xffFF722C,
         'navigation': '/your-package',
         'arguments': null,
       },
       {
-        'title': 'Dashboard',
+        'title': LangKeys.dashBoard.tr,
         'icon': FeatherIcons.grid,
         'color': 0xffB218C9,
         'navigation': '/dashboard',
@@ -46,21 +46,21 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': 'Settings',
+        'title': LangKeys.setting.tr,
         'icon': FeatherIcons.tool,
         'color': 0xff04D0F8,
         'navigation': '/settings',
         'arguments': null,
       },
       {
-        'title': 'Invoice Print',
+        'title': LangKeys.invoicePrint.tr,
         'icon': FeatherIcons.fileText,
         'color': 0xff567DF4,
         'navigation': '/invoice-print-setting',
         'arguments': {'fromTransaction': false},
       },
       {
-        'title': 'Invoice Prefix',
+        'title': LangKeys.invoicePrefix.tr,
         'icon': Icons.receipt_long,
         'color': 0xff9C00E5,
         'navigation': '/invoice-prefix',
@@ -76,7 +76,7 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': 'Support & Helpdesk',
+        'title': LangKeys.supportAndHelpDesk.tr,
         'icon': IconlyLight.chat,
         'color': 0xff5D1BEA,
         'navigation': '/support-helpdesk',
@@ -92,21 +92,21 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': 'Terms & Conditions',
+        'title': LangKeys.termAndCondition.tr,
         'icon': FeatherIcons.helpCircle,
         'color': 0xffB218C9,
         'navigation': '/terms-conditions',
         'arguments': null,
       },
       {
-        'title': 'About Us',
+        'title': LangKeys.aboutUs.tr,
         'icon': FeatherIcons.alertCircle,
         'color': 0xff04D0F8,
         'navigation': '/about-us',
         'arguments': null,
       },
       {
-        'title': 'Log Out',
+        'title': LangKeys.logOut.tr,
         'icon': FeatherIcons.logOut,
         'color': 0xffFF722C,
         'navigation': '',
@@ -155,7 +155,7 @@ class UserSettingsView extends StatelessWidget {
                     .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
               ),
               Text(
-                'Free plan',
+                LangKeys.freePlan.tr,
                 style: AcnooTextStyle.kSubtitleText,
               )
             ],
@@ -203,12 +203,11 @@ class UserSettingsView extends StatelessWidget {
                   },
                 ),
               ),
-
               //Copyright
               Padding(
                 padding: REdgeInsets.all(20),
                 child: Text(
-                  'Acnoo POS V-1.0',
+                  '${LangKeys.appName} V-1.0',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.spMax,
                     color: AcnooAppColors.k03,

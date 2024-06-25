@@ -1,8 +1,8 @@
 import 'package:blue_thermal_printer/blue_thermal_printer.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
-
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
@@ -96,7 +96,7 @@ class UserSettingsController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong, please try again',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -117,14 +117,14 @@ class UserSettingsController extends GetxController {
           isConnected.value = true;
           showScaffoldToast(
             context: Get.context!,
-            message: 'Printer Connected',
+            message: LangKeys.printerConnected.tr,
           );
           break;
         case BlueThermalPrinter.DISCONNECTED:
           isConnected.value = false;
           showScaffoldToast(
             context: Get.context!,
-            message: 'Printer Disconnected',
+            message: LangKeys.printerDisconnected.tr,
           );
           break;
         case BlueThermalPrinter.DISCONNECT_REQUESTED:
@@ -145,7 +145,7 @@ class UserSettingsController extends GetxController {
         case BlueThermalPrinter.ERROR:
           showScaffoldToast(
             context: Get.context!,
-            message: 'Printer Error',
+            message: LangKeys.printerError.tr,
           );
           break;
         default:
@@ -164,7 +164,7 @@ class UserSettingsController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'Permission Denied',
+        message: LangKeys.permissionDenied.tr,
       );
       await Permission.bluetoothScan.request();
       requestBluetoothPermissions();
@@ -176,14 +176,14 @@ class UserSettingsController extends GetxController {
     if (pairedBluetooths.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No Paired Printer Found',
+        message: LangKeys.noPairedPrinterFound.tr,
       );
       return;
     } else {
       //Show Dialog to select printer
       Get.dialog(
         AlertDialog(
-          title: const Text('Select Printer'),
+          title:  Text(LangKeys.selectPrinter.tr),
           content: Container(
             height: 200,
             width: 200,
@@ -198,17 +198,17 @@ class UserSettingsController extends GetxController {
                       if(status){
                         showScaffoldToast(
                           context: Get.context!,
-                          message: 'Printer Connected',
+                          message: LangKeys.printerConnected.tr,
                         );} else {
                         showScaffoldToast(
                           context: Get.context!,
-                          message: 'Failed to connect',
+                          message: LangKeys.failedToConnect.tr,
                         );
                       }
                     }catch(e){
                       showScaffoldToast(
                         context: Get.context!,
-                        message: 'Failed to connect',
+                        message: LangKeys.failedToConnect.tr,
                       );
                     }
                     Get.back();
@@ -221,7 +221,4 @@ class UserSettingsController extends GetxController {
       );
     }
   }
-
-
-
 }
