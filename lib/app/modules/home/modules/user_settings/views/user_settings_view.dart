@@ -76,7 +76,7 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': LangKeys.supportAndHelpDesk.tr,
+        'title': LangKeys.tutorialAndFAQ.tr,
         'icon': IconlyLight.chat,
         'color': 0xff5D1BEA,
         'navigation': '/support-helpdesk',
