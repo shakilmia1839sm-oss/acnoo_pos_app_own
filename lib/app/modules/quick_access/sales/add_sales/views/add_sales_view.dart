@@ -2342,81 +2342,76 @@ class AddSalesView extends StatelessWidget {
                     ),
 
                     //Description & Image
-                    Visibility(
-                      visible: controller.selectedPaymentType == 3,
-                      child: Padding(
-                        padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Visibility(
-                              visible: (controller
-                                          .drawerSettings['transaction_header']
-                                      ?['description'] ??
-                                  false),
-                              child: Expanded(
-                                flex: 7,
-                                child: RSizedBox(
-                                  height: 72,
-                                  child: TextFormField(
-                                    controller:
-                                        controller.descriptionController,
-                                    keyboardType: TextInputType.multiline,
-                                    maxLines: 2,
-                                    decoration: InputDecoration(
-                                        labelText: 'Description',
-                                        hintText: 'Add note'),
-                                  ),
+                    Padding(
+                      padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Visibility(
+                            visible:
+                                (controller.drawerSettings['transaction_header']
+                                        ?['description'] ??
+                                    false),
+                            child: Expanded(
+                              flex: 7,
+                              child: RSizedBox(
+                                height: 72,
+                                child: TextFormField(
+                                  controller: controller.descriptionController,
+                                  keyboardType: TextInputType.multiline,
+                                  maxLines: 2,
+                                  decoration: InputDecoration(
+                                      labelText: 'Description',
+                                      hintText: 'Add note'),
                                 ),
                               ),
                             ),
-                            Visibility(
-                              visible: (controller
-                                          .drawerSettings['transaction_header']
-                                      ?['image'] ??
-                                  false),
-                              child: Row(
-                                children: [
-                                  const RSizedBox(width: 10),
-                                  InkWell(
-                                    onTap: () => showDialog(
-                                      context: context,
-                                      builder: (context) =>
-                                          AcnooImagePickerPopup(
-                                        galleryImage: () =>
-                                            controller.pickImage(false),
-                                        cameraImage: () =>
-                                            controller.pickImage(true),
-                                      ),
-                                    ),
-                                    child: Container(
-                                      padding: REdgeInsets.all(22),
-                                      decoration: BoxDecoration(
-                                        image: controller.image.value != null
-                                            ? DecorationImage(
-                                                fit: BoxFit.cover,
-                                                image: FileImage(
-                                                  controller.image.value!,
-                                                ),
-                                              )
-                                            : null,
-                                        borderRadius: BorderRadius.circular(5),
-                                        border: Border.all(
-                                          color: AcnooAppColors.kLine,
-                                        ),
-                                      ),
-                                      child: Icon(
-                                        IconlyBold.camera,
-                                        size: 24.sp,
-                                        color: AcnooAppColors.k03,
-                                      ),
+                          ),
+                          Visibility(
+                            visible:
+                                (controller.drawerSettings['transaction_header']
+                                        ?['image'] ??
+                                    false),
+                            child: Row(
+                              children: [
+                                const RSizedBox(width: 10),
+                                InkWell(
+                                  onTap: () => showDialog(
+                                    context: context,
+                                    builder: (context) => AcnooImagePickerPopup(
+                                      galleryImage: () =>
+                                          controller.pickImage(false),
+                                      cameraImage: () =>
+                                          controller.pickImage(true),
                                     ),
                                   ),
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
+                                  child: Container(
+                                    padding: REdgeInsets.all(22),
+                                    decoration: BoxDecoration(
+                                      image: controller.image.value != null
+                                          ? DecorationImage(
+                                              fit: BoxFit.cover,
+                                              image: FileImage(
+                                                controller.image.value!,
+                                              ),
+                                            )
+                                          : null,
+                                      borderRadius: BorderRadius.circular(5),
+                                      border: Border.all(
+                                        color: AcnooAppColors.kLine,
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      IconlyBold.camera,
+                                      size: 24.sp,
+                                      color: AcnooAppColors.k03,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
                       ),
                     )
                   ],
