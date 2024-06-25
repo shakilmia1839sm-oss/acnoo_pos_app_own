@@ -374,7 +374,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Discount (%) ${widget.discountInPercent.toStringAsFixed(2)}',
+                            'Discount (${widget.discountInPercent.addCommaSeparator}%)',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.sp,
                               color: AcnooAppColors.k05,
