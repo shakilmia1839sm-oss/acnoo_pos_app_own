@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+
 import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -202,8 +202,7 @@ class HomeScreenView extends StatelessWidget {
                           aspectRatio: 16 / 9,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(5),
-                            child: CachedNetworkImage(
-                              imageUrl: _url,
+                            child: Image.network(_url,
                               fit: BoxFit.fitWidth,
                             ),
                           ),

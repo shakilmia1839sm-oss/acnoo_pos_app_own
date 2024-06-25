@@ -427,7 +427,7 @@ class DashboardView extends StatelessWidget {
                       ),
                       // SizedBox(height: 16),
                       OverviewContainer(
-                        bgColor: Color(0xffFFE7CB),
+                        bgColor: Color(0xffC5FDBF),
                         amount:
                             controller.overviewModel.value.dataa?.grossTotal ?? 0,
                         title: 'Gross Profit',

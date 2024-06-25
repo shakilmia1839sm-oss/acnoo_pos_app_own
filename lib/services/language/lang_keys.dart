@@ -157,6 +157,7 @@ abstract class LangKeys {
   static const setting = "Setting";
   static const invoicePrint = "Invoice Print";
   static const invoicePrefix = "Invoice Prefix";
+  static const supportAndHelpDesk = "Support & Helpdesk";
   static const tutorialAndFAQ = "Tutorial & FAQ";
   static const termAndCondition = "Terms & Conditions";
   static const aboutUs = "About Us";
