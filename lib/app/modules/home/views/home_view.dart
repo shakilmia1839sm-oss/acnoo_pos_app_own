@@ -1,4 +1,3 @@
-import 'package:electronics_pos/app/modules/user_settings/dashboard/controllers/dashboard_controller.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
 import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +12,7 @@ import '../modules/home_screen/views/home_screen_view.dart';
 import '../modules/online_store/views/online_store_view.dart';
 import '../modules/reports/views/reports_view.dart';
 import '../modules/user_settings/views/user_settings_view.dart';
+import '../../user_settings/dashboard/controllers/dashboard_controller.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -123,7 +123,7 @@ class HomeView extends StatelessWidget {
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: index == controller.currentIndex.value
-                                  ? AcnooAppColors.kWhite
+                                  ? AcnooAppColors.kPrimary.withOpacity(0.025)
                                   : AcnooAppColors.kWhite,
                             ),
                             child: Column(
