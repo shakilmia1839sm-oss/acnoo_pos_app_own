@@ -21,7 +21,7 @@ abstract class LangKeys{
   static const email="Email";
   static const enterEmail="Enter Email";
   static const password="Password";
-  static const iagreeToApos="I agree to aPOS";
+  static const iAgreeToAPOS="I agree to aPOS";
   static const termOfServices="Terms of Service";
   static const andHaveReadAndAcknowledge="and have read and acknowledged";
   static const privacyPolicy="Privacy Policy";
@@ -49,14 +49,14 @@ abstract class LangKeys{
   static const pleaseSelectBusinessCategory="Please select business category";
   static const pleaseEnterCompanyOrBusinessName="Please enter company or business name";
   static const forgotPassword="Forgot Password";
-  static const dontHaveAnAccount="Don’t have an account";
+  static const doNtHaveAnAccount="Don’t have an account";
   static const signUp="Sing Up";
-  static const verifaciton="Verification";
+  static const verification="Verification";
   static const sixDigitPinHasBeenSentToYourEmailAddress="6-digits pin has been sent to your email address,";
   static const otpCannotBeEmpty="OTP cannot be empty";
   static const resendCode="Resend Code";
   static const verify="Verify";
-  static const didnotReciveCode="Didn’t receive code";
+  static const didNotReceiveCode="Didn’t receive code";
   static const pleaseEnterAllDigit="Please enter all digits";
   static const verificationSuccessful="Verification Successful";
   static const yourAccountWasCreatedSuccessful="Your account was created successfully!";
@@ -65,7 +65,7 @@ abstract class LangKeys{
   static const replaceThePasswordWithANewForONeMoreSecurity="Replace the password with a new one for more security";
   static const changedSuccessfully="Changed Successfully";
   static const yourPasswordWasChangeSuccessfully="Your password was changed successfully!";
-  static const havenotAnyAccount="Haven’t any account";
+  static const haveNotAnyAccount="Haven’t any account";
   static const resetYourPasswordUsingEmailAddress="Reset your password by using your email address";
   static const congratulation="Congratulations";
   static const home="Home";
@@ -108,4 +108,19 @@ abstract class LangKeys{
   static const expenseAndIncome="Expense & Income";
   static const totalExpense="Total Expense";
   static const totalIncome="Total Income";
+  static const onlineStore="Online Store";
+  static const doeStore="Doe Store";
+  static const shareYourOnlineStoreInSocialMedia="Share your online store on social media, Reach new customers.";
+  static const preview="Preview";
+  static const shareStore="Share Store";
+  static const manageOrders="Mange Orders";
+  static const items="Items";
+  static const seeAll="See All";
+  static const createStore="Create Store";
+  static const totalItem="Total Item";
+  static const totalOrder="Total Order";
+  static const orderPending="Order Pending";
+  static const orderConfirmed="Order Confirmed";
+  static const orderDelivered="Order Delivered";
+  static const orderCancelled="Order Canceled";
 }

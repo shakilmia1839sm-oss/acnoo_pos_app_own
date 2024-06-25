@@ -148,7 +148,7 @@ class LoginView extends StatelessWidget {
                         //Register Btn
                         Text.rich(
                           TextSpan(
-                            text: '${LangKeys.havenotAnyAccount.tr}? ',
+                            text: '${LangKeys.haveNotAnyAccount.tr}? ',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.spMax,
                             ),

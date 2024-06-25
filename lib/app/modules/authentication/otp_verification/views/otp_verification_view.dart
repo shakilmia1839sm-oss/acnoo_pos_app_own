@@ -18,7 +18,7 @@ class OtpVerificationView extends StatelessWidget {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           resizeToAvoidBottomInset: false,
-          appBar: AppBar(title: Text(LangKeys.verifaciton.tr)),
+          appBar: AppBar(title: Text(LangKeys.verification.tr)),
           body: AcnooScaffoldContainer(
             child: Form(
               key: controller.formKey,
@@ -119,7 +119,7 @@ class OtpVerificationView extends StatelessWidget {
                               visible: controller.remainingSeconds.value <= 0,
                               child: Text.rich(
                                 TextSpan(
-                                  text: '${LangKeys.didnotReciveCode.tr}? ',
+                                  text: '${LangKeys.didNotReceiveCode.tr}? ',
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 16.spMax,
                                   ),

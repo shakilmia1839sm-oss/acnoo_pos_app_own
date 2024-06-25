@@ -1,5 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/app/modules/home/modules/online_store/widgets/online_store_drawer_settings.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,7 +8,6 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../online_store/widgets/online_store_product_card.dart';
@@ -18,12 +18,12 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
   @override
   Widget build(BuildContext context) {
     Map<String, Color> summaryContainer = {
-      'Total Item': Color(0xffFFD6D6),
-      'Total Order': Color(0xffD5EFFD),
-      'Order Pending ': Color(0xffE3E1FC),
-      'Order Confirmed': Color(0xffFFE8CC),
-      'Order Delivered': Color(0xffCCEFD2),
-      'Order Canceled': Color(0xffFFD6D6),
+      LangKeys.totalItem.tr: Color(0xffFFD6D6),
+      LangKeys.totalOrder.tr: Color(0xffD5EFFD),
+      LangKeys.orderPending.tr: Color(0xffE3E1FC),
+      LangKeys.orderConfirmed.tr: Color(0xffFFE8CC),
+      LangKeys.orderDelivered.tr: Color(0xffCCEFD2),
+      LangKeys.orderCancelled: Color(0xffFFD6D6),
     };
 
     return Obx(
@@ -32,7 +32,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
         appBar: AppBar(
           leading: SizedBox(),
           leadingWidth: 24.w,
-          title: Text('Online Store'),
+          title: Text(LangKeys.onlineStore.tr),
           actions: [
             controller.hasStore.value
                 ? InkResponse(
@@ -158,7 +158,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Doe Store',
+                                          LangKeys.doeStore.tr,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 20.sp,
@@ -166,7 +166,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                                           ),
                                         ),
                                         Text(
-                                          'Share your online store on social media, Reach new customers.',
+                                          LangKeys.shareYourOnlineStoreInSocialMedia.tr,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                                   fontSize: 16.sp,
@@ -208,7 +208,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                                         ),
                                         RSizedBox.horizontal(8),
                                         Text(
-                                          'Preview',
+                                          LangKeys.preview.tr,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 20.sp,
@@ -235,7 +235,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                                         ),
                                         RSizedBox.horizontal(8),
                                         Text(
-                                          'Share Store',
+                                          LangKeys.shareStore.tr,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 20.sp,
@@ -258,7 +258,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Report',
+                            LangKeys.reports.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w600,
@@ -371,7 +371,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Mange Orders',
+                                LangKeys.manageOrders.tr,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 16.spMax,
                                     fontWeight: FontWeight.w600,
@@ -393,7 +393,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Items',
+                            LangKeys.items.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 18.spMax,
                               fontWeight: FontWeight.w600,
@@ -401,7 +401,7 @@ class OnlineStoreView extends GetView<OnlineStoreController> {
                           ),
                           Text.rich(
                             TextSpan(
-                              text: 'See All',
+                              text: LangKeys.seeAll.tr,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 14.spMax,
                                 color: AcnooAppColors.kParagraphColor,
@@ -467,7 +467,7 @@ class EmptyOnlineStore extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                '+ Create Store',
+                '+ ${LangKeys.createStore.tr}',
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   color: AcnooAppColors.kWhite,
                   fontSize: 18.spMax,

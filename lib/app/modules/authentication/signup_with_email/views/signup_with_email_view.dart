@@ -91,7 +91,7 @@ class SignupWithEmailView extends StatelessWidget {
                         Flexible(
                           child: Text.rich(
                             TextSpan(
-                              text: LangKeys.iagreeToApos.tr,
+                              text: LangKeys.iAgreeToAPOS.tr,
                               children: [
                                 TextSpan(
                                   text: LangKeys.termOfServices.tr,

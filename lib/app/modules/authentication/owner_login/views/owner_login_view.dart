@@ -137,7 +137,7 @@ class OwnerLoginView extends StatelessWidget {
                     // SignUp Redirect Button
                     Text.rich(
                       TextSpan(
-                        text: '${LangKeys.dontHaveAnAccount.tr}? ',
+                        text: '${LangKeys.doNtHaveAnAccount.tr}? ',
                         children: [
                           TextSpan(
                             text: LangKeys.signUp.tr,

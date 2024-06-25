@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import '../../../widgets/constants.dart';
 import '../../user_settings/dashboard/views/dashboard_view.dart';
 import '../controllers/home_controller.dart';
 import '../modules/home_screen/views/home_screen_view.dart';
+import '../modules/online_store/views/online_store_view.dart';
 import '../modules/reports/views/reports_view.dart';
 import '../modules/user_settings/views/user_settings_view.dart';
 
@@ -54,7 +56,7 @@ class HomeView extends StatelessWidget {
       ),
 
       // TODO:Enable this for next version
-      /*
+      // /*
       BottomNavigationBarItem(
         icon: Icon(
           MdiIcons.storefrontOutline,
@@ -66,7 +68,7 @@ class HomeView extends StatelessWidget {
         ),
         label: 'Online Store',
       ),
-      */
+      // */
       BottomNavigationBarItem(
         icon: Icon(
           IconlyLight.profile,
@@ -169,7 +171,7 @@ class HomeView extends StatelessWidget {
               HomeScreenView(),
               DashboardView(),
               ReportsView(),
-              // OnlineStoreView(),
+              OnlineStoreView(),
               UserSettingsView(),
             ],
           ),
