@@ -63,4 +63,8 @@ Map<String, String> _en_US = {
   LangKeys.yourPasswordWasChangeSuccessfully : "Your password was changed successfully!",
   LangKeys.havenotAnyAccount : "Haven’t any account",
   LangKeys.resetYourPasswordUsingEmailAddress : "Reset your password by using your email address",
+  LangKeys.home : "Home",
+  LangKeys.dashBoard : "Dashboard",
+  LangKeys.reports : "Reports",
+  LangKeys.areYouSureToExitAPos : "Are you sure to exit aPOS?",
 };

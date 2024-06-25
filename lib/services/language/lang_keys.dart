@@ -68,4 +68,9 @@ abstract class LangKeys{
   static const havenotAnyAccount="Haven’t any account";
   static const resetYourPasswordUsingEmailAddress="Reset your password by using your email address";
   static const congratulation="Congratulations";
+  static const home="Home";
+  static const dashBoard="Dashboard";
+  static const reports="Reports";
+  static const profile="Profile";
+  static const areYouSureToExitAPos="Are you sure to exit aPOS?";
 }

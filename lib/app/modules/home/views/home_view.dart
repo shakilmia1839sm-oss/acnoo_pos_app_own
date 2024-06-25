@@ -1,10 +1,10 @@
 import 'package:electronics_pos/app/modules/user_settings/dashboard/controllers/dashboard_controller.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
-
 import '../../../widgets/constants.dart';
 import '../../user_settings/dashboard/views/dashboard_view.dart';
 import '../controllers/home_controller.dart';
@@ -28,7 +28,7 @@ class HomeView extends StatelessWidget {
           IconlyBold.home,
           color: _activeColor,
         ),
-        label: 'Home',
+        label: LangKeys.home.tr,
       ),
       BottomNavigationBarItem(
         icon: Icon(
@@ -39,7 +39,7 @@ class HomeView extends StatelessWidget {
           IconlyBold.category,
           color: _activeColor,
         ),
-        label: 'Dashboard',
+        label: LangKeys.dashBoard.tr,
       ),
       BottomNavigationBarItem(
         icon: Icon(
@@ -50,7 +50,7 @@ class HomeView extends StatelessWidget {
           IconlyBold.document,
           color: _activeColor,
         ),
-        label: 'Reports',
+        label: LangKeys.reports.tr,
       ),
 
       // TODO:Enable this for next version
@@ -76,7 +76,7 @@ class HomeView extends StatelessWidget {
           IconlyBold.profile,
           color: _activeColor,
         ),
-        label: 'Profile',
+        label: LangKeys.profile.tr,
       ),
     ];
     return GetX<HomeController>(
@@ -86,7 +86,7 @@ class HomeView extends StatelessWidget {
           var _result = await showDialog<bool>(
             context: context,
             builder: (popupContext) => ShowRemoveAlert(
-              msg: 'Are you sure to exit aPOS?',
+              msg: LangKeys.areYouSureToExitAPos.tr,
               onCancel: () => Navigator.pop(popupContext, false),
               onYes: () => Navigator.pop(popupContext, true),
             ),
