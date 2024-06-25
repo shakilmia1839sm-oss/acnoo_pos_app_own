@@ -115,4 +115,8 @@ Map<String, String> _en_US = {
   LangKeys.orderConfirmed: "Order Confirmed",
   LangKeys.orderDelivered: "Order Delivered",
   LangKeys.orderCancelled: "Order Canceled",
+  LangKeys.daily: "Daily",
+  LangKeys.weekly: "Weekly",
+  LangKeys.monthly: "Monthly",
+  LangKeys.yearly: "Yearly",
 };

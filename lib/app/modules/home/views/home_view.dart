@@ -56,7 +56,7 @@ class HomeView extends StatelessWidget {
       ),
 
       // TODO:Enable this for next version
-      // /*
+      /*
       BottomNavigationBarItem(
         icon: Icon(
           MdiIcons.storefrontOutline,
@@ -68,7 +68,7 @@ class HomeView extends StatelessWidget {
         ),
         label: 'Online Store',
       ),
-      // */
+      */
       BottomNavigationBarItem(
         icon: Icon(
           IconlyLight.profile,
@@ -171,7 +171,7 @@ class HomeView extends StatelessWidget {
               HomeScreenView(),
               DashboardView(),
               ReportsView(),
-              OnlineStoreView(),
+              // OnlineStoreView(),
               UserSettingsView(),
             ],
           ),

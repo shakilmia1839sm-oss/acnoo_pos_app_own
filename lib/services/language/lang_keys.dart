@@ -123,4 +123,8 @@ abstract class LangKeys{
   static const orderConfirmed="Order Confirmed";
   static const orderDelivered="Order Delivered";
   static const orderCancelled="Order Canceled";
+  static const daily="Daily";
+  static const weekly="Weekly";
+  static const monthly="Monthly";
+  static const yearly="Yearly";
 }

@@ -17,10 +17,10 @@ class AcnooDashboardOverview extends StatefulWidget {
 
 class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
   final List<String> filters = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
+    LangKeys.monthly.tr,
+    LangKeys.weekly.tr,
+    LangKeys.monthly.tr,
+    LangKeys.yearly.tr,
   ];
 
   String selectedSalesFilter = '';
