@@ -32,7 +32,12 @@ class DueListView extends StatelessWidget {
               controller.update();
             },
           ),
-          label: Text('+ Payment'),
+          label: ObxValue(
+            (selected) => Text(
+              '+ ${(selected.value == '1') ? 'Payment' : 'Collect'}',
+            ),
+            controller.selectedFilter,
+          ),
         ),
 
         body: AcnooScaffoldContainer(
@@ -84,9 +89,11 @@ class DueListView extends StatelessWidget {
                             .toList(),
                       ),
                     ],
-                    selectedValues: {'Party Type': controller.selectedFilter},
+                    selectedValues: {
+                      'Party Type': controller.selectedFilter.value,
+                    },
                     onChanged: (value) async {
-                      controller.selectedFilter = value?['Party Type'];
+                      controller.selectedFilter.value = value?['Party Type'];
                       await controller.getDueList();
                     },
                   ),

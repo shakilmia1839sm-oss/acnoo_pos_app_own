@@ -19,7 +19,7 @@ class DueListController extends GetxController {
   late final TextEditingController searchController = TextEditingController();
   String? fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   String? toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-  String? selectedFilter;
+  Rx<String?> selectedFilter = Rx<String?>(null);
   //Filter By Frequency
   Map<String, dynamic> filters = <String, dynamic>{
     "All Parties": null,
@@ -42,7 +42,7 @@ class DueListController extends GetxController {
       dueList.clear();
       final result = await dueListRepo.searchDueList(
         searchQuery: searchController.text,
-        filter: selectedFilter,
+        filter: selectedFilter.value,
       );
 
       if (result != null) {
