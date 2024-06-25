@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:reorderable_grid/reorderable_grid.dart';
-
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../controllers/home_controller.dart';
@@ -133,7 +133,7 @@ class HomeScreenView extends StatelessWidget {
                                 )
                               : showScaffoldToast(
                                   context: context,
-                                  message: 'Coming Soon!',
+                                  message: LangKeys.comingSoon.tr,
                                 ),
                         },
                         child: Container(
@@ -178,7 +178,7 @@ class HomeScreenView extends StatelessWidget {
                 Padding(
                   padding: REdgeInsets.fromLTRB(20, 12, 0, 12),
                   child: Text(
-                    'What’s new',
+                    LangKeys.comingSoon.tr,
                     style: AcnooTextStyle.kHeadingText.copyWith(
                       fontSize: 18.sp,
                       color: AcnooAppColors.k02,

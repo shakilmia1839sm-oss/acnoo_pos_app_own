@@ -1,8 +1,8 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/dashboard_overview/overview_repo.dart';
 import '../../../../../widgets/constants.dart';
@@ -73,7 +73,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Total Items & Category',
+                LangKeys.totalItemAndCategory.tr,
                 style: AcnooTextStyle.kSubtitleText
                     .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
               ),
@@ -84,7 +84,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
                       amount: totalItem,
-                      title: 'Total Items',
+                      title: LangKeys.totalItems.tr,
                       showDollaSign: false,
                     ),
                   ),
@@ -93,7 +93,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
                       amount: totalItemCategory,
-                      title: 'Item Category',
+                      title: LangKeys.itemCategory.tr,
                       showDollaSign: false,
                     ),
                   ),
@@ -110,7 +110,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Stock Value',
+                    LangKeys.stockValue.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
                   ),
@@ -172,7 +172,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffB9FDEC),
                       amount: totalStockValue,
-                      title: 'Stock value',
+                      title: LangKeys.stockValue.tr,
                     ),
                   ),
                   SizedBox(width: 10),
@@ -181,7 +181,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                       bgColor: Color(0xffFFD6E2),
                       amount: lowStockItems,
                       showDollaSign: false,
-                      title: 'Low stock',
+                      title: LangKeys.lowStock.tr,
                     ),
                   ),
                 ],
@@ -197,7 +197,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Sales Overview',
+                    LangKeys.salesOverview.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
                   ),
@@ -252,7 +252,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
               // SizedBox(height: 16),
               OverviewContainer(
                 amount: totalSale,
-                title: 'Total Sales',
+                title: LangKeys.totalSales.tr,
               ),
               SizedBox(height: 10),
               Row(
@@ -260,14 +260,14 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                   Expanded(
                     child: OverviewContainer(
                       amount: paidSale,
-                      title: 'Paid Sale',
+                      title: LangKeys.paidSales.tr,
                     ),
                   ),
                   SizedBox(width: 10),
                   Expanded(
                     child: OverviewContainer(
                       amount: dueSale,
-                      title: 'Due Sale',
+                      title: LangKeys.dueSale.tr,
                     ),
                   ),
                 ],
@@ -283,7 +283,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Purchase Overview',
+                    LangKeys.purchaseOverflow.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
                   ),
@@ -339,7 +339,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
               OverviewContainer(
                 bgColor: Color(0xffD6F1E0),
                 amount: totalPurchase,
-                title: 'Total Purchase',
+                title: LangKeys.totalPurchase.tr,
               ),
               SizedBox(height: 10),
               Row(
@@ -348,7 +348,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
                       amount: paidPurchase,
-                      title: 'Paid Purchase',
+                      title: LangKeys.paidPurchase.tr,
                     ),
                   ),
                   SizedBox(width: 10),
@@ -356,7 +356,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
                       amount: duePurchase,
-                      title: 'Due Purchase',
+                      title: LangKeys.duePurchase.tr,
                     ),
                   ),
                 ],
@@ -372,7 +372,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Loss / Profit Overview',
+                    LangKeys.lossOrProfitOverview.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
                   ),
@@ -434,7 +434,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
                       amount: totalProfit,
-                      title: 'Total Profit',
+                      title: LangKeys.totalProfit.tr,
                     ),
                   ),
                   SizedBox(width: 10),
@@ -442,7 +442,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFDEDE),
                       amount: totalLoss,
-                      title: 'Total Loss',
+                      title: LangKeys.totalLoss.tr,
                     ),
                   ),
                 ],
@@ -458,7 +458,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Expense & Income',
+                    LangKeys.expenseAndIncome.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
                   ),
@@ -520,7 +520,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFE7CB),
                       amount: totalExpense,
-                      title: 'Total Expense',
+                      title: LangKeys.totalExpense.tr,
                     ),
                   ),
                   SizedBox(width: 10),
@@ -528,7 +528,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffD6F1E0),
                       amount: totalIncome,
-                      title: 'Total Income',
+                      title: LangKeys.totalIncome.tr,
                     ),
                   ),
                 ],
