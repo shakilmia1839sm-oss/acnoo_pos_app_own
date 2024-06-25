@@ -156,4 +156,19 @@ abstract class LangKeys{
   static const noPairedPrinterFound="No Paired Printer Found";
   static const selectPrinter="Select Printer";
   static const failedToConnect="Failed to connect";
+  static const orderDetails="Order Details";
+  static const changeStatus="Change Status";
+  static const orderId="Order ID";
+  static const pending="Pending";
+  static const orderSummary="Order Summary";
+  static const subtotal="Subtotal";
+  static const vat="VAT";
+  static const deliveryFee="Delivery Fee";
+  static const totalAmount="Total Amount";
+  static const deliveryInformation="Delivery Information";
+  static const orderStatus="Order Status";
+  static const color="Color";
+  static const size="Size";
+  static const price="Price";
+  static const qty="Quantity";
 }

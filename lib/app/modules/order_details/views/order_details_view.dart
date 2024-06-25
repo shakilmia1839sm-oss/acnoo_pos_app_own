@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
       init: OrderDetailsController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text('Order Details'),
+          title: Text(LangKeys.orderDetails.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -43,7 +44,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                   child: Row(
                     children: [
                       Text(
-                        'Change Status',
+                        LangKeys.changeStatus.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 12.spMax,
                           fontWeight: FontWeight.w500,
@@ -79,7 +80,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                         children: [
                           Text.rich(
                             TextSpan(
-                              text: 'Order ID:  ',
+                              text: '${LangKeys.orderId.tr}:  ',
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 16.spMax,
                                 fontWeight: FontWeight.w500,
@@ -97,7 +98,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                             ),
                           ),
                           Text(
-                            'Pending',
+                            LangKeys.pending.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 16.spMax,
                               fontWeight: FontWeight.w500,
@@ -211,7 +212,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
 
                       //Order Summary
                       Text(
-                        'Order Summary',
+                        LangKeys.orderSummary.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.spMax,
                           fontWeight: FontWeight.w600,
@@ -233,7 +234,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Subtotal',
+                                  LangKeys.subtotal.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.k03,
@@ -255,7 +256,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Delivery Fee',
+                                  LangKeys.deliveryFee.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.k03,
@@ -277,7 +278,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'VAT',
+                                  LangKeys.vat.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     color: AcnooAppColors.k03,
@@ -299,7 +300,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Total Amount',
+                                  LangKeys.totalAmount.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontSize: 14.spMax,
                                     fontWeight: FontWeight.w500,
@@ -321,7 +322,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
 
                       //Delivery Information
                       Text(
-                        'Delivery Information',
+                        LangKeys.deliveryInformation.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.spMax,
                           fontWeight: FontWeight.w600,
@@ -339,7 +340,7 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
 
                       //Order Status
                       Text(
-                        'Order Status',
+                        LangKeys.orderStatus.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.spMax,
                           fontWeight: FontWeight.w600,
@@ -415,7 +416,7 @@ class OrderedItemCard extends StatelessWidget {
             children: [
               Text.rich(
                 TextSpan(
-                  text: 'Color: ',
+                  text: '${LangKeys.color.tr}: ',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.spMax,
                     color: AcnooAppColors.kParagraphColor,
@@ -433,7 +434,7 @@ class OrderedItemCard extends StatelessWidget {
               ),
               Text.rich(
                 TextSpan(
-                  text: 'Size: ',
+                  text: '${LangKeys.size.tr}: ',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.spMax,
                     color: AcnooAppColors.kParagraphColor,
@@ -457,7 +458,7 @@ class OrderedItemCard extends StatelessWidget {
             children: [
               Text.rich(
                 TextSpan(
-                  text: 'Price: ',
+                  text: '${LangKeys.price.tr}: ',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.spMax,
                     color: AcnooAppColors.kParagraphColor,
@@ -475,7 +476,7 @@ class OrderedItemCard extends StatelessWidget {
               ),
               Text.rich(
                 TextSpan(
-                  text: 'Qty: ',
+                  text: '${LangKeys.qty.tr}: ',
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontSize: 14.spMax,
                     color: AcnooAppColors.kParagraphColor,
