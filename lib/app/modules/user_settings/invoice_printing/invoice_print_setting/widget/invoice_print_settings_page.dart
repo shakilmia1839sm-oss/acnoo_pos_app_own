@@ -407,7 +407,7 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
 
   Widget _defaultPreviewWidget(String? selectedValue) {
     return BuildToggleRow(
-      title: "Make Thermal Printer Default",
+      title: "Make Regular Printer Default",
       value: selectedValue == "A4",
       onChanged: (value) => setState(
         () => widget.controller.drawerSettings['printer_settings']
