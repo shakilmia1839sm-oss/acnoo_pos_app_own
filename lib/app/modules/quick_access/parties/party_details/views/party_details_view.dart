@@ -283,7 +283,7 @@ class PartyDetailsView extends StatelessWidget {
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: switch (controller.party?.openingBalanceType) {
-                            "Advance" => AcnooAppColors.k09,
+                            "Advance" => AcnooAppColors.kPrimary,
                             _ => AcnooAppColors.k05,
                           },
                         ),
@@ -295,7 +295,7 @@ class PartyDetailsView extends StatelessWidget {
                           value:
                               "${AcnooUtils.businessCurrency}${(controller.party?.creditLimit ?? 0).addCommaSeparator}",
                           valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.spMax, color: AcnooAppColors.k05),
+                              fontSize: 14.spMax, color: AcnooAppColors.k02),
                         ),
                       ),
                       AcnooInfoRow(
@@ -304,10 +304,11 @@ class PartyDetailsView extends StatelessWidget {
                             "${AcnooUtils.businessCurrency}${(controller.party?.closingBalance ?? 0).addCommaSeparator}",
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
-                          color: switch (controller.party?.openingBalanceType) {
-                            "Advance" => AcnooAppColors.k09,
-                            _ => AcnooAppColors.k05,
-                          },
+                          color:
+                              (controller.party?.closingBalance?.isNegative ==
+                                      true)
+                                  ? AcnooAppColors.kPrimary
+                                  : AcnooAppColors.k05,
                         ),
                       ),
                       const RSizedBox(height: 6),
