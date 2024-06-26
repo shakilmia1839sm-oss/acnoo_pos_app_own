@@ -237,7 +237,10 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                     final _result =
                                         await widget.onSerialTap?.call();
 
-                                    setQty();
+                                    setState(
+                                      () => _returnQTYCtrl.text =
+                                          (_result ?? 0).addCommaSeparator,
+                                    );
                                   },
                               ),
                               style: AcnooTextStyle.kSubtitleText.copyWith(
