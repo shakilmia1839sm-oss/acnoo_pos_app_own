@@ -1,6 +1,6 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/constants.dart';
@@ -20,7 +20,7 @@ class CreateExpenseCategoryView extends StatelessWidget {
           return Scaffold(
             appBar: AppBar(
               title: Text(
-                controller.isEditMode ? 'Edit Category' : 'Add Category',
+                controller.isEditMode ? LangKeys.editCategory.tr : LangKeys.addCategory.tr,
               ),
             ),
             body: AcnooScaffoldContainer(
@@ -33,8 +33,8 @@ class CreateExpenseCategoryView extends StatelessWidget {
                       TextFormField(
                         controller: controller.categoryNameController,
                         decoration: InputDecoration(
-                          labelText: 'Category Name',
-                          hintText: 'Enter category name',
+                          labelText: LangKeys.categoryName.tr,
+                          hintText: LangKeys.enterCategoryName.tr,
                         ),
                         keyboardType: TextInputType.name,
                         validator: (value) {

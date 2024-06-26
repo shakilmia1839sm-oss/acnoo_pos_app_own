@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -30,7 +31,7 @@ class ExpenseListView extends StatelessWidget {
 
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Expense'),
+              title:  Text(LangKeys.expense.tr),
               actions: [
                 Visibility(
                   visible: (controller.tabController.animation?.value ?? 0) < 1,
@@ -67,8 +68,8 @@ class ExpenseListView extends StatelessWidget {
                   child: TabBar(
                     controller: controller.tabController,
                     tabs: [
-                      "All Expense",
-                      "Expense Category",
+                      LangKeys.allExpense.tr,
+                      LangKeys.expenseCategory.tr,
                     ].map((_tab) => Tab(child: Text(_tab))).toList(),
                     labelColor: AcnooAppColors.kPrimary,
                     indicator: BoxDecoration(
@@ -127,7 +128,7 @@ class __AllExpenseTab extends StatelessWidget {
             // Overview Container
             Obx(
               () => __OverviewContainer2(
-                title: 'Total Expense',
+                title: LangKeys.totalExpense.tr,
                 value:
                     "${AcnooUtils.businessCurrency}${controller.totalExpense.value.addCommaSeparator}",
               ),
@@ -183,7 +184,7 @@ class __AllExpenseTab extends StatelessWidget {
                   },
                 ),
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ Create Expense'),
+                child: Text('+ ${LangKeys.createExpense.tr}'),
               ).marginAll(16.fWidth(_size)),
             )
           ],
@@ -274,7 +275,7 @@ class __AllExpenseTab extends StatelessWidget {
                 "Delete" => showDialog(
                     context: context,
                     builder: (popupContext) => ShowRemoveAlert(
-                      msg: 'Are you sure you want to delete this income?',
+                      msg: LangKeys.areYouSureYouWantToDeleteThisIncome.tr,
                       onYes: () async =>
                           await controller.deleteExpense(item.id).then(
                                 (_) => Navigator.pop(popupContext),
@@ -483,7 +484,7 @@ class __ExpenseCategoryTab extends StatelessWidget {
           children: [
             // Overview Container
             __OverviewContainer2(
-              title: 'Total Category',
+              title: LangKeys.totalCategory.tr,
               value: controller.expenseRepo.incomeExpenseCategory
                   .where((element) => element.value == "Expense")
                   .length
@@ -506,7 +507,7 @@ class __ExpenseCategoryTab extends StatelessWidget {
             // Expense Category List
             Expanded(
               child: controller.expenseCategoryList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: 'No category found')
+                  ? AcnooEmptyScreen(yourMsg: LangKeys.noCategoryFound.tr)
                   : ListView.builder(
                       shrinkWrap: true,
                       addAutomaticKeepAlives: false,
@@ -570,7 +571,7 @@ class __ExpenseCategoryTab extends StatelessWidget {
                                       builder: (popupContext) =>
                                           ShowRemoveAlert(
                                         msg:
-                                            'Are you sure you want to delete this category?',
+                                            LangKeys.areYouSureYouWantToDeleteThisCategory.tr,
                                         onCancel: () =>
                                             Navigator.pop(popupContext),
                                         onYes: () async => await controller
@@ -619,7 +620,7 @@ class __ExpenseCategoryTab extends StatelessWidget {
                   },
                 ),
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ Add Category'),
+                child: Text('+ ${LangKeys.addCategory.tr}'),
               ).marginAll(16.fWidth(_size)),
             )
           ],

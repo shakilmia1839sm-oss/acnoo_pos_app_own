@@ -221,4 +221,16 @@ abstract class LangKeys {
   static const description = "Description";
   static const addNote = "Add New";
   static const someThingWentWrong = "Something went wrong";
+  static const allExpense = "All Expense";
+  static const expenseCategory = "Expense Category";
+  static const createExpense = "Create Expense";
+  static const areYouSureYouWantToDeleteThisIncome = "Are you sure you want to delete this income?";
+  static const totalCategory = "Total Category";
+  static const noCategoryFound = "No category found";
+  static const areYouSureYouWantToDeleteThisCategory = "Are you sure you want to delete this category?";
+  static const addCategory = "Add Category";
+  static const editCategory = "Edit Category";
+  static const categoryName = "Category Name";
+  static const enterCategoryName = "Enter category name";
+  static const pleaseEnterCategoryName = "Enter category name";
 }
