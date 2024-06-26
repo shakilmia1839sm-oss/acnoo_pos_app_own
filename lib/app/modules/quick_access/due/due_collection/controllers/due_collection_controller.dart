@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -254,7 +255,7 @@ class DueCollectionController extends GetxController {
             showScaffoldToast(
               context: Get.context!,
               message: result["message"]?["message"].toString() ??
-                  'Something went wrong',
+                  LangKeys.someThingWentWrong.tr,
             );
           } else {
             await dueListRepo.updateDueList();

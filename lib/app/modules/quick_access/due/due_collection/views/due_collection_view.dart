@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -27,7 +28,7 @@ class DueCollectionView extends StatelessWidget {
       builder: (controller) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
-          appBar: AppBar(title: const Text('Due Collection')),
+          appBar: AppBar(title:Text(LangKeys.dueCollection.tr)),
 
           //Action Button
           bottomNavigationBar: Visibility(
@@ -41,7 +42,7 @@ class DueCollectionView extends StatelessWidget {
                     child: TextButton(
                       onPressed: () => Get.back(),
                       style: AcnooButtonStyle.kTertiaryButton,
-                      child: Text('Cancel'),
+                      child: Text(LangKeys.cancel.tr),
                     ),
                   ),
                   RSizedBox.horizontal(20),
@@ -51,13 +52,13 @@ class DueCollectionView extends StatelessWidget {
                         if (controller.formKey.currentState!.validate()) {
                           controller.handleDueCollect(
                             statusWidget: StatusDialog(
-                              message: 'Due Collect Successfull',
+                              message: LangKeys.dueCollectionSuccessful.tr,
                               actions: [
                                 TextButton(
                                   onPressed: () =>
                                       Get.back(closeOverlays: true),
                                   style: AcnooButtonStyle.kPrimaryTextButton,
-                                  child: Text('Go Back'),
+                                  child: Text(LangKeys.goBack.tr),
                                 ),
                               ],
                             ),
@@ -66,7 +67,7 @@ class DueCollectionView extends StatelessWidget {
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Save'),
+                      child: Text(LangKeys.save.tr),
                     ),
                   ),
                 ],
@@ -95,15 +96,15 @@ class DueCollectionView extends StatelessWidget {
                                       child: controller.singleCollect
                                           ? InputDecorator(
                                               decoration: InputDecoration(
-                                                hintText: 'Invoice',
-                                                labelText: 'Invoice',
+                                                hintText: LangKeys.invoice.tr,
+                                                labelText: LangKeys.invoice.tr,
                                               ),
                                               child: Text(
                                                 controller.dueInvoice.value
                                                         ?.invoiceNumber
                                                         ?.split('--')
                                                         .join('') ??
-                                                    'Party Due',
+                                                    LangKeys.partyDue.tr,
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -127,7 +128,7 @@ class DueCollectionView extends StatelessWidget {
                                                 menuItemStyleData:
                                                     AcnooDropdownStyle
                                                         .menuItemStyle,
-                                                hint: Text('Select Invoice'),
+                                                hint: Text(LangKeys.partyDue.tr),
                                                 value: selectedInvoice.value,
                                                 items: controller.selectedParty
                                                             .value ==
@@ -143,7 +144,7 @@ class DueCollectionView extends StatelessWidget {
                                                           DropdownMenuItem<
                                                               dd.DueData?>(
                                                             child: Text(
-                                                              'Party Due',
+                                                              LangKeys.partyDue.tr,
                                                             ),
                                                             value: null,
                                                           ),
@@ -210,8 +211,8 @@ class DueCollectionView extends StatelessWidget {
                                         // ),
                                         readOnly: true,
                                         decoration: InputDecoration(
-                                          labelText: 'Date',
-                                          hintText: 'Select Date',
+                                          labelText: LangKeys.date.tr,
+                                          hintText: LangKeys.selectDate.tr,
                                           suffixIconConstraints: BoxConstraints(
                                               minWidth: 16 * 1.5),
                                         ),
@@ -239,8 +240,8 @@ class DueCollectionView extends StatelessWidget {
                                         controller: controller.timeController,
                                         readOnly: true,
                                         decoration: InputDecoration(
-                                          labelText: 'Time',
-                                          hintText: 'Enter Time',
+                                          labelText: LangKeys.time.tr,
+                                          hintText: LangKeys.enterTime.tr,
                                           // suffixIcon: Icon(
                                           //   MdiIcons.clockOutline,
                                           //   size: 18.sp,
@@ -271,7 +272,7 @@ class DueCollectionView extends StatelessWidget {
                                       child: ObxValue(
                                         (party) => Text.rich(
                                           TextSpan(
-                                            text: 'Party Balance:  ',
+                                            text: '${LangKeys.partyBalance.tr}:  ',
                                             children: [
                                               TextSpan(
                                                 text:
@@ -315,13 +316,13 @@ class DueCollectionView extends StatelessWidget {
                                             controller.partyListController,
                                         inputType: TextInputType.name,
                                         searchInputDecoration: InputDecoration(
-                                          labelText: 'Parties*',
-                                          hintText: 'Select Parties',
+                                          labelText: '${LangKeys.parties.tr}*',
+                                          hintText: LangKeys.selectParties.tr,
                                         ),
                                         enabled: !controller.singleCollect,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return "Please select a party";
+                                            return LangKeys.pleaseSelectAParty.tr;
                                           }
                                           return null;
                                         },
@@ -337,7 +338,7 @@ class DueCollectionView extends StatelessWidget {
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
-                                                'Party not found',
+                                                LangKeys.partyNotFound.tr,
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
@@ -356,7 +357,7 @@ class DueCollectionView extends StatelessWidget {
                                                   ),
                                                   RSizedBox(width: 4),
                                                   Text(
-                                                    'Add New',
+                                                    LangKeys.addNew.tr,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -376,8 +377,8 @@ class DueCollectionView extends StatelessWidget {
                                           // First Item
                                           AcnooDropdownSearchItem.firstItem<
                                               dlm.DueParty>(
-                                            title: 'Showing Saved Parties',
-                                            subTitle: 'Add New',
+                                            title: LangKeys.showingSaveParties.tr,
+                                            subTitle: LangKeys.addNew.tr,
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
                                               await Get.toNamed(
@@ -411,7 +412,7 @@ class DueCollectionView extends StatelessWidget {
                                                     dueParty.phone ?? '',
                                                   ),
                                                   tralingTitle: Text(
-                                                    'Balance',
+                                                    LangKeys.balance.tr,
                                                   ),
                                                   tralingSubtitle: Text(
                                                     "${AcnooUtils.businessCurrency}${(dueParty.balance ?? 0).abs()}",
@@ -463,7 +464,7 @@ class DueCollectionView extends StatelessWidget {
                                                     party.phone ?? '',
                                                   ),
                                                   tralingTitle: Text(
-                                                    'Balance',
+                                                    LangKeys.balance.tr,
                                                   ),
                                                   tralingSubtitle: Text(
                                                     "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs()}",
@@ -550,8 +551,8 @@ class DueCollectionView extends StatelessWidget {
                                                     controller.selectedParty
                                                             .value !=
                                                         null)
-                                                ? 'Party Due'
-                                                : 'Invoice Due',
+                                                ? LangKeys.partyDue.tr
+                                                : LangKeys.invoiceDue.tr,
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               fontSize: 16.spMax,
@@ -583,7 +584,7 @@ class DueCollectionView extends StatelessWidget {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            'Received',
+                                            LangKeys.received.tr,
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               fontSize: 16.spMax,
@@ -614,7 +615,7 @@ class DueCollectionView extends StatelessWidget {
                                               validator: (value) {
                                                 if (value == null ||
                                                     value.isEmpty) {
-                                                  return "Please Enter Amount";
+                                                  return LangKeys.pleaseEnterAmount.tr;
                                                 }
                                                 final _inputValue =
                                                     num.tryParse(value
@@ -640,7 +641,7 @@ class DueCollectionView extends StatelessWidget {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            'Total Due',
+                                            LangKeys.totalDue.tr,
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                               fontSize: 16.spMax,
@@ -682,7 +683,7 @@ class DueCollectionView extends StatelessWidget {
                                 Row(
                                   children: [
                                     Text(
-                                      'Payment Type',
+                                      LangKeys.paymentType.tr,
                                       style:
                                           AcnooTextStyle.kSubtitleText.copyWith(
                                         fontSize: 14,
@@ -762,9 +763,9 @@ class DueCollectionView extends StatelessWidget {
                               children: [
                                 // Bank Accounts Dropdown
                                 DropdownButtonFormField2<int?>(
-                                  hint: Text('Select Bank'),
+                                  hint: Text(LangKeys.selectBank.tr),
                                   decoration: InputDecoration(
-                                    labelText: 'Bank Account',
+                                    labelText: LangKeys.bankAccount.tr,
                                   ),
                                   style: AcnooDropdownStyle.textStyle,
                                   iconStyleData: AcnooDropdownStyle.iconStyle,
@@ -775,8 +776,8 @@ class DueCollectionView extends StatelessWidget {
                                   items: [
                                     //First Item
                                     AcnooDropdownStyle.firstItem<int?>(
-                                      title: 'Select Bank',
-                                      actionTitle: '+ Add New',
+                                      title: LangKeys.selectBank.tr,
+                                      actionTitle: '+ ${LangKeys.addNew.tr}',
                                       onTap: () async {
                                         controller.selectedMobileBank = null;
                                         await Get.offNamed(
@@ -807,7 +808,7 @@ class DueCollectionView extends StatelessWidget {
                                   },
                                   validator: (value) {
                                     if (value == null) {
-                                      return "Please select bank";
+                                      return LangKeys.pleaseSelectBank;
                                     }
                                     return null;
                                   },
@@ -819,12 +820,12 @@ class DueCollectionView extends StatelessWidget {
                                   controller: controller
                                       .mobileBankTransactionIDController,
                                   decoration: InputDecoration(
-                                    labelText: 'Transaction ID',
-                                    hintText: 'Enter Transaction ID',
+                                    labelText: LangKeys.transactionId.tr,
+                                    hintText: LangKeys.enterTransactionId.tr,
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return "Please enter transaction id";
+                                      return LangKeys.pleaseEnterTransactionId.tr;
                                     }
                                     return null;
                                   },
@@ -841,9 +842,9 @@ class DueCollectionView extends StatelessWidget {
                               children: [
                                 // Bank Accounts Dropdown
                                 DropdownButtonFormField2<int?>(
-                                  hint: Text('Select Bank'),
+                                  hint: Text(LangKeys.selectBank.tr),
                                   decoration: InputDecoration(
-                                    labelText: 'Bank Account',
+                                    labelText: LangKeys.bankAccount.tr,
                                   ),
                                   style: AcnooDropdownStyle.textStyle,
                                   iconStyleData: AcnooDropdownStyle.iconStyle,
@@ -854,8 +855,8 @@ class DueCollectionView extends StatelessWidget {
                                   items: [
                                     //First Item
                                     AcnooDropdownStyle.firstItem<int?>(
-                                      title: 'Select Bank',
-                                      actionTitle: '+ Add New',
+                                      title: LangKeys.selectBank.tr,
+                                      actionTitle: '+ ${LangKeys.addNew.tr}',
                                       onTap: () async {
                                         controller.selectedBank = null;
                                         await Get.offNamed(
@@ -886,7 +887,7 @@ class DueCollectionView extends StatelessWidget {
                                   },
                                   validator: (value) {
                                     if (value == null) {
-                                      return "Please select bank";
+                                      return LangKeys.pleaseSelectBank.tr;
                                     }
                                     return null;
                                   },
@@ -898,12 +899,12 @@ class DueCollectionView extends StatelessWidget {
                                   controller:
                                       controller.bankTransactionIDController,
                                   decoration: InputDecoration(
-                                    labelText: 'Transaction ID',
-                                    hintText: 'Enter Transaction ID',
+                                    labelText: LangKeys.transactionId.tr,
+                                    hintText: LangKeys.enterTransactionId.tr,
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return "Please enter transaction id";
+                                      return LangKeys.pleaseEnterTransactionId.tr;
                                     }
                                     return null;
                                   },
@@ -924,8 +925,8 @@ class DueCollectionView extends StatelessWidget {
                                     controller.bankTransactionIDController,
                                 keyboardType: TextInputType.text,
                                 decoration: InputDecoration(
-                                  labelText: 'Cheque No.',
-                                  hintText: 'Enter Cheque No.',
+                                  labelText: LangKeys.chequeNumber.tr,
+                                  hintText: LangKeys.enterChequeNumber.tr,
                                 ),
                               ),
                             ),
@@ -947,8 +948,8 @@ class DueCollectionView extends StatelessWidget {
                                           controller.descriptionController,
                                       maxLines: 2,
                                       decoration: InputDecoration(
-                                        labelText: 'Description',
-                                        hintText: 'Add note',
+                                        labelText: LangKeys.description.tr,
+                                        hintText: LangKeys.addNote.tr,
                                       ),
                                     ),
                                   ),
