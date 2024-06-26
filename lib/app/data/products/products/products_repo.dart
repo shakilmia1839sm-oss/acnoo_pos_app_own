@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
+import 'package:electronics_pos/app/data/products/products/single_product_by_code_model.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -126,6 +127,36 @@ class _ProductRepository {
         productsModel = ProductsModel.fromJson(jsonDecode(response.body));
 
         return productsModel;
+      } else {
+        return null;
+      }
+    } on http.ClientException catch (e) {
+      print(e);
+      return null;
+    }
+  }
+
+
+  Future<SingleProductbyCodeModel?> fetchSingleProduct({
+    String? code,
+  }) async {
+    String token = await _getJWT();
+
+    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.productByCode+'?code=$code');
+
+    try {
+      http.Response response = await http.get(
+        _uri,
+        headers: {
+          "Authorization": "Bearer $token",
+          "Accept": "application/json",
+        },
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 404) {
+        var productModel = SingleProductbyCodeModel.fromJson(jsonDecode(response.body));
+
+        return productModel;
       } else {
         return null;
       }

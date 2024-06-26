@@ -8,6 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
@@ -1023,53 +1024,84 @@ class AddSalesView extends StatelessWidget {
                               const RSizedBox(height: 16),
 
                               //Add New Item Button
-                              GestureDetector(
-                                onTap: () async =>
-                                    await Get.toNamed('/add-items', arguments: {
-                                  "fromPurchase": false,
-                                  "warehouseId": controller.selectedWarehouse,
-                                  "party_type":
-                                      controller.selectedParty.value?.partyType,
-                                })?.then(
-                                  (value) {
-                                    controller.handleUpdatingValues(
-                                      receivedAmount: controller
-                                          .receivedAmountController.text,
-                                    );
-                                    controller.update();
-                                  },
-                                ),
-                                child: Container(
-                                  padding: REdgeInsets.symmetric(vertical: 10),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: AcnooAppColors.kWhite,
-                                    borderRadius: BorderRadius.circular(4),
-                                    border: Border.all(
-                                      color: AcnooAppColors.kPrimary,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.add_circle,
-                                        color: AcnooAppColors.kPrimary,
-                                        size: 20.sp,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    flex: 3,
+                                    child: GestureDetector(
+                                      onTap: () async =>
+                                          await Get.toNamed('/add-items', arguments: {
+                                        "fromPurchase": false,
+                                        "warehouseId": controller.selectedWarehouse,
+                                        "party_type":
+                                            controller.selectedParty.value?.partyType,
+                                      })?.then(
+                                        (value) {
+                                          controller.handleUpdatingValues(
+                                            receivedAmount: controller
+                                                .receivedAmountController.text,
+                                          );
+                                          controller.update();
+                                        },
                                       ),
-                                      const RSizedBox(width: 4),
-                                      Text(
-                                        'Add New',
-                                        style: AcnooTextStyle.kSubtitleText
-                                            .copyWith(
-                                          fontSize: 15.sp,
-                                          fontWeight: FontWeight.w500,
-                                          color: AcnooAppColors.kPrimary,
+                                      child: Container(
+                                        padding: REdgeInsets.symmetric(vertical: 10),
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: AcnooAppColors.kWhite,
+                                          borderRadius: BorderRadius.circular(4),
+                                          border: Border.all(
+                                            color: AcnooAppColors.kPrimary,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.add_circle,
+                                              color: AcnooAppColors.kPrimary,
+                                              size: 20.sp,
+                                            ),
+                                            const RSizedBox(width: 4),
+                                            Text(
+                                              'Add New',
+                                              style: AcnooTextStyle.kSubtitleText
+                                                  .copyWith(
+                                                fontSize: 15.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: AcnooAppColors.kPrimary,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                    ],
+                                    ),
                                   ),
-                                ),
+                                  InkResponse(
+                                    //TODO: Add Barcode scan
+                                    onTap: () =>
+                                        controller.scanBarcode(),
+                                    child: Container(
+                                      margin: EdgeInsets.only(left: 10),
+                                      padding:
+                                      const EdgeInsets.all(10),
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: AcnooAppColors
+                                                .kTextFiledBorder),
+                                        borderRadius:
+                                        BorderRadius.circular(4),
+                                      ),
+                                      child: Icon(
+                                        MdiIcons.barcodeScan,
+                                        size: 24,
+                                        color:
+                                        AcnooAppColors.kPrimary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                               const RSizedBox(height: 24),
                             ],

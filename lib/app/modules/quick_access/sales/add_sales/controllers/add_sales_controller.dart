@@ -1,6 +1,8 @@
 import 'dart:io';
-
+import '../../../../../data/products/products/product_search_list_model.dart'
+    as pslm;
 import 'package:flutter/material.dart';
+import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -37,6 +39,7 @@ import '../../sales_list/controllers/sales_list_controller.dart';
 class AddSalesController extends GetxController {
   //-----------Add Sales Drawer Key----------//
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
   //-----------Add Sales Drawer Key----------//
 
   //-----------Api Repos------------//
@@ -50,10 +53,12 @@ class AddSalesController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
   final userInfoRepo = UserInfoRepoSingleton.instance;
   final dueListRepo = DueListRepoSingleton.instance;
+
   //-----------Api Repos------------//
 
   //--------Get API Data---------//
   RxBool isLoading = false.obs;
+
   Future<void> getAPIData() async {
     isLoading(true);
     bool complete = await paymentTypeRepo.getPaymentTypes();
@@ -67,12 +72,14 @@ class AddSalesController extends GetxController {
 
     update();
   }
+
   //--------Get API Data---------//
 
   //-----------Image Picker Functions----------//
   final imagePickerController =
       Get.put<AcnooImagePickerController>(AcnooImagePickerController());
   Rx<File?> image = Rx<File?>(null);
+
   void pickImage(bool isCamera) async {
     final tempImage = isCamera
         ? await imagePickerController.cameraImage()
@@ -83,11 +90,13 @@ class AddSalesController extends GetxController {
       update();
     }
   }
+
   //-----------Image Picker Functions----------//
 
   //-----------Sales Editing Functions----------//
   bool isEditMode = false;
   int? _saleId;
+
   Future<void> checkIfEditMode(bool mode) async {
     if (!mode) return;
 
@@ -353,6 +362,7 @@ class AddSalesController extends GetxController {
     }
     //Payment Details
   }
+
   //-----------Sales Editing Functions----------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
@@ -366,6 +376,7 @@ class AddSalesController extends GetxController {
   late final partyListController = TextEditingController();
   late final buyerNameController = TextEditingController();
   late final buyerPhoneController = TextEditingController();
+
   //------Basic Info------//
 
   //------Sale Amounts------//
@@ -377,17 +388,20 @@ class AddSalesController extends GetxController {
 
   late final receivedAmountController = TextEditingController();
   late final dueDateController = TextEditingController();
+
   //------Sale Amounts------//
 
   //------Bank & Mobile banking Payment Info------//
   late final bankTransactionIDController = TextEditingController();
 
   late final mobileBankTransactionIDController = TextEditingController();
+
   //------Bank & Mobile banking Payment Info------//
 
   //------Cheque Payment Info------//
   late final chequeNumberController = TextEditingController();
   late final descriptionController = TextEditingController();
+
   //------Cheque Payment Info------//
 
   //------Loan Payment Info------//
@@ -398,6 +412,7 @@ class AddSalesController extends GetxController {
   late final installmentAmountController = TextEditingController();
 
   late final installmentStartDate = TextEditingController();
+
   //------Loan Payment Info------//
 
   //-------------Add Sales Form Field Controlelrs--------------//
@@ -427,10 +442,12 @@ class AddSalesController extends GetxController {
       }
     }
   }
+
   //-------------Sales Drawer Settings--------------//
 
   //--------Get Customer's List---------//
   RxList<partiesModel.Party?> customerList = RxList<partiesModel.Party?>([]);
+
   List<partiesModel.Party?> handleSearch({required String query}) {
     String _trimmedQuery = query.trim().toLowerCase();
     var _targetList = partiesRepo.partiesList.where((p) => p?.partyType != '1');
@@ -461,6 +478,7 @@ class AddSalesController extends GetxController {
   //---------Selected Options----------//
   List<String> salesMode = ['Credit', 'Cash'];
   RxString selectedSalesMode = RxString('');
+
   void handleSalesMode(String value) {
     selectedSalesMode.value = value;
     selectedParty.value = null;
@@ -487,6 +505,7 @@ class AddSalesController extends GetxController {
 
   //if Received
   RxBool isReceived = false.obs;
+
   //---------Selected Options----------//
 
   //---------Amount Calculations----------//
@@ -555,6 +574,7 @@ class AddSalesController extends GetxController {
     subtotalAmount = _subtotalAmount;
     return _subtotalAmount;
   }
+
   //-----Calculate Subtotal-----//
 
   //-----Calculate Item Qty-----//
@@ -564,6 +584,7 @@ class AddSalesController extends GetxController {
       (previousValue, element) => previousValue + element.quantity.toInt(),
     );
   }
+
   //-----Calculate Item Qty-----//
 
   /*
@@ -644,6 +665,7 @@ class AddSalesController extends GetxController {
     discountAmount = _discountAmount;
     return _discountAmount;
   }
+
   //-----Calculate Discount Amount-----//
 
   //-----Calculate Total Amount-----//
@@ -651,6 +673,7 @@ class AddSalesController extends GetxController {
     num _totalAmount = subtotalAmount - discountAmount;
     return _totalAmount;
   }
+
   //-----Calculate Total Amount-----//
 
   //-----Calculate VAT Amount-----//
@@ -684,6 +707,7 @@ class AddSalesController extends GetxController {
     vatAmount = _totalVatAmount;
     return _totalVatAmount;
   }
+
   //-----Calculate VAT Amount-----//
 
   //-----Calculate Grand Total Amount-----//
@@ -692,6 +716,7 @@ class AddSalesController extends GetxController {
     grandTotal = _grandTotalAmount;
     return _grandTotalAmount;
   }
+
   //-----Calculate Grand Total Amount-----//
 
   //-----Calculate Due Amount-----//
@@ -702,11 +727,13 @@ class AddSalesController extends GetxController {
 
     return _dueAmount;
   }
+
   //-----Calculate Due Amount-----//
 
   //--------Selected Loan Options--------//
   num interestAmount = 0;
   num totalLoanAmount = 0;
+
   num handleInterestAmount({
     bool isPercent = false,
     required num loanAmount,
@@ -1015,6 +1042,7 @@ class AddSalesController extends GetxController {
       );
     }
   }
+
   //--------Add Sales Function--------//
 
   //--------Edit Sales Function--------//
@@ -1209,6 +1237,69 @@ class AddSalesController extends GetxController {
     }
   }
 
+  scanBarcode() async {
+    String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
+        "#ff6666", "Cancel", true, ScanMode.BARCODE);
+    if (barcodeScanRes != '-1') {
+      var _saleItem =
+          await productRepo.fetchSingleProduct(code: barcodeScanRes);
+      if (_saleItem != null) {
+        if (_saleItem.data == null) {
+          showScaffoldToast(
+            context: Get.context!,
+            message: "Product not found",
+          );
+          return;
+        } else {
+          if (_saleItem.data?.productStocks?.first.quantity == 0) {
+            showScaffoldToast(
+              context: Get.context!,
+              message: "Product is out of stock",
+            );
+            return;
+          } else {
+            pslm.Product _product = pslm.Product(
+              id: _saleItem.data?.id,
+              name: _saleItem.data?.name,
+              skuCode: _saleItem.data?.skuCode,
+              salePrice: _saleItem.data?.productStocks?.firstOrNull?.salePrice,
+              dealerPrice: _saleItem.data?.productStocks?.firstOrNull?.dealerPrice,
+              wholesalePrice: _saleItem.data?.productStocks?.firstOrNull?.wholesalePrice,
+              discountPercent: _saleItem.data?.productStocks?.firstOrNull?.discountInPercent,
+              productCategory: _saleItem.data?.productCategory?.name,
+              productType: _saleItem.data?.productType?.name,
+              pModel: _saleItem.data?.pModel?.name,
+              pModelId: _saleItem.data?.pModel?.id,
+              serialNo: _saleItem.data?.productStocks?.firstOrNull?.serialNo,
+              freeSerialNo: _saleItem.data?.productStocks?.firstOrNull?.freeSerialNo,
+              quantity: _saleItem.data?.quantity,
+              freeQuantity: _saleItem.data?.freeQuantity,
+              unitPrice: _saleItem.data?.productStocks?.firstOrNull?.unitPrice,
+              purchasePrice: _saleItem.data?.productStocks?.firstOrNull?.purchasePrice,
+              unit: _saleItem.data?.unit?.name,
+              unitId: _saleItem.data?.unit?.id,
+            );
+            await Get.toNamed('/add-items', arguments: {
+              "fromPurchase": false,
+              "warehouseId": selectedWarehouse,
+              "party_type": selectedParty.value?.partyType,
+              "isFromBarcode": true,
+              "product": _product,
+            })?.then(
+                  (value) {
+                handleUpdatingValues(
+                  receivedAmount: receivedAmountController.text,
+                );
+                update();
+              },
+            );
+          }
+        }
+      }
+
+    }
+  }
+
   //--------Edit Sales Function--------//
 
   //--------Update Dependencies--------//
@@ -1223,6 +1314,7 @@ class AddSalesController extends GetxController {
 
     _salesListController.pagingController.refresh();
   }
+
   //--------Update Dependencies--------//
 
   //--------Set Invoice Prefix--------//
@@ -1233,6 +1325,7 @@ class AddSalesController extends GetxController {
       }
     });
   }
+
   //--------Set Invoice Prefix--------//
 
   @override

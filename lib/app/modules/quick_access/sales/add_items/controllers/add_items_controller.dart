@@ -28,6 +28,7 @@ class AddItemsController extends GetxController {
 
   bool isEditMode = false;
   bool fromPurchase = true;
+  bool fromBarcode = false;
 
   Future<void> checkIfEditMode(bool mode) async {
     if (!mode) return;
@@ -421,6 +422,10 @@ class AddItemsController extends GetxController {
 
     fromPurchase = Get.arguments?["fromPurchase"] ?? false;
     isEditMode = Get.arguments?['isEditMode'] ?? false;
+    fromBarcode = Get.arguments?['isFromBarcode'] ?? false;
+    if(fromBarcode){
+      handleItemChanging(Get.arguments?['product']);
+    }
 
     _prevWarehouseId = Get.arguments?['warehouseId'];
     selectedPartyType = Get.arguments?['party_type'];
