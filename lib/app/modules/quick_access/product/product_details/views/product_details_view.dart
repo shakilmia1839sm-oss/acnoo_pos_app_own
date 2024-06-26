@@ -210,22 +210,15 @@ class ProductDetailsView extends StatelessWidget {
 
                     // Stock List
                     if (controller.product.productStocks != null)
-                      Container(
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AcnooAppColors.kLine),
-                        ),
-                        child: Column(
-                          children: [
-                            ...controller.product.productStocks!.map(
-                              (_pStock) => __buildStockTile(
-                                context,
-                                variation: _pStock,
-                              ),
+                      Column(
+                        children: [
+                          ...controller.product.productStocks!.map(
+                            (_pStock) => __buildStockTile(
+                              context,
+                              variation: _pStock,
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       )
                   ],
                 ),
