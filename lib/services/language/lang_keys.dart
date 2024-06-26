@@ -161,7 +161,7 @@ abstract class LangKeys {
   static const tutorialAndFAQ = "Tutorial & FAQ";
   static const termAndCondition = "Terms & Conditions";
   static const aboutUs = "About Us";
-  static const logOut = "Log out";
+  static const logOut = "Log Out";
   static const freePlan = "Free plan";
   static const someThingWentWrongPleaseTryAgain =
       "Something went wrong, please try again";
