@@ -226,60 +226,74 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
       items:
           // Sales Items
-          saleData?.saleDetails
-                  ?.map((item) => InvoiceItemPDFModel(
-                        itemName: item.productStock?.product?.name,
-                        quantity:
-                            (item.quantity ?? 0) + (item.saleFreeQuantity ?? 0),
-                        unitPrice: item.salePrice,
-                        subtotalAmount: item.totalPrice,
-                        discount: item.discount,
-                        serialNo: [
-                          ...(item.serialNo ?? []),
-                          ...(item.saleFreeSerialNo ?? []),
-                        ],
-                        warranty: item.warranty,
-                      ))
-                  .toList() ??
+          saleData?.saleDetails?.map((item) {
+                final _stock = item.productStock;
+                final _productName =
+                    "${_stock?.product?.name}, ${_stock?.color?.name ?? ''} ${_stock?.size?.name ?? ''} ${_stock?.weight?.name ?? ''} ${_stock?.capacity?.name ?? ''} ${_stock?.type?.name ?? ''}";
+
+                return InvoiceItemPDFModel(
+                  itemName: _productName,
+                  quantity: (item.quantity ?? 0) + (item.saleFreeQuantity ?? 0),
+                  unitPrice: item.salePrice,
+                  subtotalAmount: item.totalPrice,
+                  discount: item.discount,
+                  serialNo: [
+                    ...(item.serialNo ?? []),
+                    ...(item.saleFreeSerialNo ?? []),
+                  ],
+                  warranty: item.warranty,
+                );
+              }).toList() ??
 
               // Sales Return Items
-              _saleReturnItems()
-                  ?.map((item) => InvoiceItemPDFModel(
-                        itemName: item.productStock?.product?.name,
-                        quantity: item.quantity,
-                        unitPrice: item.salePrice,
-                        subtotalAmount: item.totalPrice,
-                        discount: item.discount,
-                        serialNo: item.serialNo,
-                        warranty: item.warranty,
-                      ))
-                  .toList() ??
+              _saleReturnItems()?.map((item) {
+                final _stock = item.productStock;
+                final _productName =
+                    "${_stock?.product?.name}, ${_stock?.color?.name ?? ''} ${_stock?.size?.name ?? ''} ${_stock?.weight?.name ?? ''} ${_stock?.capacity?.name ?? ''} ${_stock?.type?.name ?? ''}";
+                return InvoiceItemPDFModel(
+                  itemName: _productName,
+                  quantity: item.quantity,
+                  unitPrice: item.salePrice,
+                  subtotalAmount: item.totalPrice,
+                  discount: item.discount,
+                  serialNo: item.serialNo,
+                  warranty: item.warranty,
+                );
+              }).toList() ??
 
               // Purchase Items
-              purchaseData?.purchaseDetails
-                  ?.map((item) => InvoiceItemPDFModel(
-                        itemName: item.productStock?.product?.name,
-                        quantity: item.quantity,
-                        unitPrice: item.purchasePrice,
-                        subtotalAmount: item.totalPrice,
-                        discount: item.discount,
-                        serialNo: item.serialNo,
-                        warranty: item.productStock?.product?.warranty?.name,
-                      ))
-                  .toList() ??
+              purchaseData?.purchaseDetails?.map((item) {
+                final _stock = item.productStock;
+                final _productName =
+                    "${_stock?.product?.name}, ${_stock?.color?.name ?? ''} ${_stock?.size?.name ?? ''} ${_stock?.weight?.name ?? ''} ${_stock?.capacity?.name ?? ''} ${_stock?.type?.name ?? ''}";
+
+                return InvoiceItemPDFModel(
+                  itemName: _productName,
+                  quantity: item.quantity,
+                  unitPrice: item.purchasePrice,
+                  subtotalAmount: item.totalPrice,
+                  discount: item.discount,
+                  serialNo: item.serialNo,
+                  warranty: item.productStock?.product?.warranty?.name,
+                );
+              }).toList() ??
 
               // Purchase Return Items
-              _purchaseReturnItems()
-                  ?.map((item) => InvoiceItemPDFModel(
-                        itemName: item.productStock?.product?.name,
-                        quantity: item.quantity,
-                        unitPrice: item.purchasePrice,
-                        subtotalAmount: item.totalPrice,
-                        discount: item.discount,
-                        serialNo: item.serialNo,
-                        warranty: item.warranty,
-                      ))
-                  .toList(),
+              _purchaseReturnItems()?.map((item) {
+                final _stock = item.productStock;
+                final _productName =
+                    "${_stock?.product?.name}, ${_stock?.color?.name ?? ''} ${_stock?.size?.name ?? ''} ${_stock?.weight?.name ?? ''} ${_stock?.capacity?.name ?? ''} ${_stock?.type?.name ?? ''}";
+
+                return InvoiceItemPDFModel(
+                  itemName: _productName,
+                  quantity: item.quantity,
+                  unitPrice: item.purchasePrice,
+                  subtotalAmount: item.totalPrice,
+                  discount: item.discount,
+                  serialNo: item.serialNo,
+                  warranty: item.warranty,
+                );
+              }).toList(),
       invoiceSubtotal: saleData?.totalAmount ??
           saleReturn?.totalAmount ??
           purchaseData?.totalAmount ??
