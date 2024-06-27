@@ -19,6 +19,8 @@ import '../../../../../widgets/success_dialog.dart';
 import '../../model/due_model.dart' as dd;
 import '../controllers/due_collection_controller.dart';
 
+part '../widgets/_invoice_selector_dialog.dart';
+
 class DueCollectionView extends StatelessWidget {
   const DueCollectionView({super.key});
   @override
@@ -28,7 +30,7 @@ class DueCollectionView extends StatelessWidget {
       builder: (controller) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
-          appBar: AppBar(title:Text(LangKeys.dueCollection.tr)),
+          appBar: AppBar(title: Text(LangKeys.dueCollection.tr)),
 
           //Action Button
           bottomNavigationBar: Visibility(
@@ -128,7 +130,9 @@ class DueCollectionView extends StatelessWidget {
                                                 menuItemStyleData:
                                                     AcnooDropdownStyle
                                                         .menuItemStyle,
-                                                hint: Text(LangKeys.partyDue.tr),
+                                                hint: Text(
+                                                  LangKeys.selectInvoice.tr,
+                                                ),
                                                 value: selectedInvoice.value,
                                                 items: controller.selectedParty
                                                             .value ==
@@ -144,7 +148,8 @@ class DueCollectionView extends StatelessWidget {
                                                           DropdownMenuItem<
                                                               dd.DueData?>(
                                                             child: Text(
-                                                              LangKeys.partyDue.tr,
+                                                              LangKeys
+                                                                  .partyDue.tr,
                                                             ),
                                                             value: null,
                                                           ),
@@ -272,7 +277,8 @@ class DueCollectionView extends StatelessWidget {
                                       child: ObxValue(
                                         (party) => Text.rich(
                                           TextSpan(
-                                            text: '${LangKeys.partyBalance.tr}:  ',
+                                            text:
+                                                '${LangKeys.partyBalance.tr}:  ',
                                             children: [
                                               TextSpan(
                                                 text:
@@ -322,7 +328,8 @@ class DueCollectionView extends StatelessWidget {
                                         enabled: !controller.singleCollect,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return LangKeys.pleaseSelectAParty.tr;
+                                            return LangKeys
+                                                .pleaseSelectAParty.tr;
                                           }
                                           return null;
                                         },
@@ -377,7 +384,8 @@ class DueCollectionView extends StatelessWidget {
                                           // First Item
                                           AcnooDropdownSearchItem.firstItem<
                                               dlm.DueParty>(
-                                            title: LangKeys.showingSaveParties.tr,
+                                            title:
+                                                LangKeys.showingSaveParties.tr,
                                             subTitle: LangKeys.addNew.tr,
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
@@ -615,7 +623,8 @@ class DueCollectionView extends StatelessWidget {
                                               validator: (value) {
                                                 if (value == null ||
                                                     value.isEmpty) {
-                                                  return LangKeys.pleaseEnterAmount.tr;
+                                                  return LangKeys
+                                                      .pleaseEnterAmount.tr;
                                                 }
                                                 final _inputValue =
                                                     num.tryParse(value
@@ -825,7 +834,8 @@ class DueCollectionView extends StatelessWidget {
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return LangKeys.pleaseEnterTransactionId.tr;
+                                      return LangKeys
+                                          .pleaseEnterTransactionId.tr;
                                     }
                                     return null;
                                   },
@@ -904,7 +914,8 @@ class DueCollectionView extends StatelessWidget {
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return LangKeys.pleaseEnterTransactionId.tr;
+                                      return LangKeys
+                                          .pleaseEnterTransactionId.tr;
                                     }
                                     return null;
                                   },
