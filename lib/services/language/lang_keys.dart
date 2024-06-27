@@ -96,7 +96,7 @@ abstract class LangKeys {
   static const stock = "Stock";
   static const salesList = "Sales List";
   static const purchaseList = "Purchase List";
-  static const lossOrProfit = "Loss/Profit";
+  static const lossOrProfit = "Loss & Profit";
   static const ledger = "Ledger";
   static const income = "Income";
   static const expense = "Expense";
@@ -232,5 +232,22 @@ abstract class LangKeys {
   static const editCategory = "Edit Category";
   static const categoryName = "Category Name";
   static const enterCategoryName = "Enter category name";
-  static const pleaseEnterCategoryName = "Enter category name";
+  static const pleaseEnterCategoryName = "Please Enter category name";
+  static const update = "Update";
+  static const editExpense = "Edit Expense";
+  static const pleaseSelectDate = "Please select Date";
+  static const selectTime = "Select Time";
+  static const expenseTitle = "Expense Title";
+  static const enterExpenseName = "Enter expense name";
+  static const pleaseEnterExpenseName = "Please enter expense name";
+  static const pleaseSelectExpenseCategory = "Please select expense category";
+  static const amount = "Amount";
+  static const pleaseEnterAnAmount = "Please enter an amount";
+  static const paymentMethod = "Payment Method";
+  static const selectPaymentMethod = "Select payment method";
+  static const pleaseSelectPaymentMethod = "Please select payment method";
+  static const credit = "Credit";
+  static const cash = "Cash";
+  static const noteOptional = "Note (Optional)";
+  static const enterNote = "Enter Note";
 }

@@ -39,7 +39,7 @@ class CreateExpenseCategoryView extends StatelessWidget {
                         keyboardType: TextInputType.name,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter category name';
+                            return LangKeys.pleaseEnterCategoryName.tr;
                           }
                           return null;
                         },
@@ -58,7 +58,7 @@ class CreateExpenseCategoryView extends StatelessWidget {
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton,
                         child: Text(
-                          controller.isEditMode ? 'Update' : 'Save',
+                          controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr,
                         ),
                       )
                     ],

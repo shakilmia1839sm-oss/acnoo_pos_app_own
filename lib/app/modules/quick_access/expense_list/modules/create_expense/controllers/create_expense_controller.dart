@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -43,7 +44,7 @@ class CreateExpenseController extends GetxController {
   late final timeController = TextEditingController();
   late final expenseTitleController = TextEditingController();
   int? expenseCategoryId;
-  String? selectedPaymentType = "Cash";
+  String? selectedPaymentType = LangKeys.cash.tr;
   late final amountController = TextEditingController();
   late final noteController = TextEditingController();
   //--------------Form Field Props--------------//
@@ -71,7 +72,7 @@ class CreateExpenseController extends GetxController {
         showScaffoldToast(
           context: Get.context!,
           message: _result['message']?['message']?.toString() ??
-              'Somethign went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr,
         );
         return;
       }
@@ -102,7 +103,7 @@ class CreateExpenseController extends GetxController {
         showScaffoldToast(
           context: Get.context!,
           message: _result['message']?['message']?.toString() ??
-              'Somethign went wrong, please try again',
+            LangKeys.someThingWentWrongPleaseTryAgain.tr,
         );
         return;
       }
