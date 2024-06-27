@@ -223,7 +223,7 @@ class AddItemsView extends StatelessWidget {
                                 color: _sProduct?.color,
                                 size: _sProduct?.size,
                                 weight: _sProduct?.weight,
-                                capacity: _sProduct?.capacity,
+                                capacity: _sProduct?.capacity ?? "Not Found",
                                 productType: _sProduct?.type,
                               );
                             },

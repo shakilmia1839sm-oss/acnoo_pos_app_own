@@ -10,17 +10,18 @@ class ReportsController extends GetxController {
       "hasFeature": true,
     },
     {
-      "title": LangKeys.purchaseReport.tr,
-      "icon": "assets/images/report_icons/purchase_report.svg",
-      "navigation": "/purchase-report",
-      "hasFeature": true,
-    },
-    {
       "title": LangKeys.returnSalesReport.tr,
       "icon": "assets/images/report_icons/return_sales.svg",
       "navigation": "/return-sales-report",
       "hasFeature": true,
     },
+    {
+      "title": LangKeys.purchaseReport.tr,
+      "icon": "assets/images/report_icons/purchase_report.svg",
+      "navigation": "/purchase-report",
+      "hasFeature": true,
+    },
+
     {
       "title": LangKeys.returnPurchaseReport.tr,
       "icon": "assets/images/report_icons/return_purchase.svg",

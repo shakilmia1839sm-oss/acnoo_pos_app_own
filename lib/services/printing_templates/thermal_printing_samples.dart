@@ -235,7 +235,9 @@ class ThermalPrintingSamples {
         linesAfter: 1);
 
     bytes += generator.text(
-        'Note: Goods once sold will not be taken back or exchanged.',
+        settingsModel.printerSettings.normalPrinter.printFooterSettings.showCustomMessage
+            ? "${settingsModel.printerSettings.normalPrinter.printFooterSettings.customMessagePDFModel?.messageTitle ?? ""}: ${settingsModel.printerSettings.normalPrinter.printFooterSettings.customMessagePDFModel?.customMessage ?? ""}"
+            : "",
         styles: const PosStyles(align: PosAlign.center, bold: false),
         linesAfter: 1);
 

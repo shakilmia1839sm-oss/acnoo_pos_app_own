@@ -96,7 +96,7 @@ abstract class LangKeys {
   static const stock = "Stock";
   static const salesList = "Sales List";
   static const purchaseList = "Purchase List";
-  static const lossOrProfit = "Loss & Profit";
+  static const lossOrProfit = "Profit & Loss";
   static const ledger = "Ledger";
   static const income = "Income";
   static const expense = "Expense";
@@ -143,10 +143,10 @@ abstract class LangKeys {
   static const yearly = "Yearly";
   static const saleReport = "Sale Report";
   static const purchaseReport = "Purchase Report";
-  static const returnSalesReport = "Return Sales Report";
-  static const returnPurchaseReport = "Return Purchase Report";
+  static const returnSalesReport = "Sales Return Report";
+  static const returnPurchaseReport = "Purchase Return Report";
   static const stockReport = "Stock Report";
-  static const profitAndLoss = "Profit And Loss";
+  static const profitAndLoss = "Profit & Loss";
   static const dueReport = "Due Report";
   static const dueCollection = "Due Collection";
   static const partyStatement = "Party Statement";

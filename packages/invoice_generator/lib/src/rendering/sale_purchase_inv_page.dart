@@ -397,7 +397,7 @@ class __InvoiceHeader extends pw.StatelessWidget {
                             maxWidth: 200,
                           ),
                           child: pw.Text(
-                            customerInfo.value ?? 'N/A',
+                            customerInfo.value ?? '',
                             style: _valueStyle(context),
                           ),
                         )

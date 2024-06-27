@@ -153,6 +153,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                     controller.dueInvoice?.collectDate ??
                     DateTime.now(),
                 qrString: controller.qrString,
+                controller: controller,
                 showSignature: false,
               ),
             ],
@@ -691,11 +692,13 @@ class __THCopyrightMessage extends StatelessWidget {
     super.key,
     required this.transactionTime,
     required this.qrString,
+    required this.controller,
     this.showSignature = true,
   });
   final String qrString;
   final DateTime transactionTime;
   final bool showSignature;
+  final InvoicePrintSettingController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -722,13 +725,13 @@ class __THCopyrightMessage extends StatelessWidget {
             ).marginOnly(bottom: _size.width * 0.044),
 
             // Note
-            Text(
-              'Note: Goods once sold will not be taken back or exchanged.',
+            controller.drawerSettings["print_footer_settings"]!["show_message_title"]! ? Text(
+              controller.drawerSettings["print_footer_settings"]!["message_title"]! + " : " + controller.drawerSettings["print_footer_settings"]!["message_body"]!,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: 14,
                     color: AcnooAppColors.kParagraphColor,
                   ),
-            ).marginOnly(bottom: _size.width * 0.040),
+            ).marginOnly(bottom: _size.width * 0.040) : Container(),
 
             // Credit & QR
             Align(
