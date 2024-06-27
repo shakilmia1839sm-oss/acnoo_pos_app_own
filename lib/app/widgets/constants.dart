@@ -249,6 +249,16 @@ class AcnooUtils {
     }
     return '';
   }
+
+  static String getPartyType(String? partyType) {
+    return switch (partyType) {
+      "1" => "Supplier",
+      "2" => "Dealer",
+      "3" => "Retailer",
+      "4" => "Wholesaler",
+      _ => "N/A"
+    };
+  }
 }
 
 // Dropdown Decoration
