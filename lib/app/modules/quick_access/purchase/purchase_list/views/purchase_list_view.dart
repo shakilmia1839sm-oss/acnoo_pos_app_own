@@ -28,13 +28,31 @@ class PurchaseListView extends StatelessWidget {
             title: Text('Purchase List'),
             actions: [
               Padding(
-                padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-                child: AcnooDateFilterDropdown(
-                  onChanged: ({fromDate, toDate}) {
-                    controller.fromDate = fromDate;
-                    controller.toDate = toDate;
-                    controller.pagingController.refresh();
-                  },
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                child: Row(
+                  children: [
+                    ReportGenBtn.excelIcon(
+                      onTap: controller.getPdfPurchaseReportExcel,
+                    ),
+                    RSizedBox(width: 16),
+                    ReportGenBtn.pdfIcon(
+                      onTap: controller.getPdfPurchaseReport,
+                    ),
+
+                    /*
+                    RSizedBox.horizontal(16),
+                    ReportGenBtn.printerIcon()
+                    */
+
+                    RSizedBox(width: 16),
+                    AcnooDateFilterDropdown(
+                      onChanged: ({fromDate, toDate}) {
+                        controller.fromDate = fromDate;
+                        controller.toDate = toDate;
+                        controller.pagingController.refresh();
+                      },
+                    )
+                  ],
                 ),
               )
             ],

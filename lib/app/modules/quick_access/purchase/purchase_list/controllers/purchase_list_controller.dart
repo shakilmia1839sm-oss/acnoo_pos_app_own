@@ -3,15 +3,19 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm
     show DueParty, BalanceInfo;
 import '../../../../../data/products/purchase/purchase_list_model.dart' as plm;
 import '../../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../due/model/due_model.dart' as dm;
 
@@ -43,7 +47,10 @@ class PurchaseListController extends GetxController
       PagingController(firstPageKey: 1);
   bool _isLastPage = false;
 
-  Future<List<plm.PurchaseData>> getPurchaseList(int pageKey) async {
+  Future<List<plm.PurchaseData>> getPurchaseList(
+    int pageKey, {
+    bool isReport = false,
+  }) async {
     plm.PurchaseListModel? _data;
     try {
       final result = await purchaseRepo.searchPurchaseList(
@@ -52,6 +59,7 @@ class PurchaseListController extends GetxController
         fromDate: fromDate,
         toDate: toDate,
         filter: selectedPurchaseType,
+        isReport: isReport,
       );
 
       if (result != null) {
@@ -158,5 +166,44 @@ class PurchaseListController extends GetxController
       'singleCollect': true,
       'dueData': _dueData,
     });
+  }
+
+  Future<void> getPdfPurchaseReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generatePurchaseReport(
+        await getPurchaseList(1, isReport: true),
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+  }
+
+  Future<void> getPdfPurchaseReport() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async => await generatePurchaseReportPdf(
+        purchaseReport: await getPurchaseList(1, isReport: true),
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
   }
 }
