@@ -28,13 +28,25 @@ class SalesListView extends StatelessWidget {
             title: const Text('Sales List'),
             actions: [
               Padding(
-                padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
-                child: AcnooDateFilterDropdown(
-                  onChanged: ({fromDate, toDate}) {
-                    controller.fromDate = fromDate;
-                    controller.toDate = toDate;
-                    controller.pagingController.refresh();
-                  },
+                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                child: Row(
+                  children: [
+                    ReportGenBtn.excelIcon(
+                      onTap: controller.getPdfSaleReportExcel,
+                    ),
+                    RSizedBox(width: 16),
+                    ReportGenBtn.pdfIcon(
+                      onTap: controller.getPdfSalesReport,
+                    ),
+                    RSizedBox(width: 16),
+                    AcnooDateFilterDropdown(
+                      onChanged: ({fromDate, toDate}) {
+                        controller.fromDate = fromDate;
+                        controller.toDate = toDate;
+                        controller.pagingController.refresh();
+                      },
+                    ),
+                  ],
                 ),
               )
             ],

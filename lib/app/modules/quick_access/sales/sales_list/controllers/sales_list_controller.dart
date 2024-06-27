@@ -3,15 +3,19 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm
     show DueParty, BalanceInfo, DueCollect;
 import '../../../../../data/business/sales/sale/sales_list_model.dart' as slm;
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../due/model/due_model.dart' as dm;
 
@@ -41,7 +45,10 @@ class SalesListController extends GetxController {
   final PagingController<int, slm.SaleData> pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<void> fetchSalesData(int pageKey) async {
+  Future<List<slm.SaleData>?> fetchSalesData(
+    int pageKey, {
+    bool isReport = false,
+  }) async {
     slm.SalesListModel? _data;
     try {
       _data = await salesRepo.getSaleList(
@@ -50,10 +57,13 @@ class SalesListController extends GetxController {
         fromDate: fromDate,
         toDate: toDate,
         filter: selectedFilter,
+        isReport: isReport,
       );
 
       if (_data != null) {
         final _newItems = _data.data?.pagination?.data ?? [];
+        if (isReport) return _newItems;
+
         final isLastPage = _data.data?.pagination?.lastPage ==
             _data.data?.pagination?.currentPage;
 
@@ -68,6 +78,7 @@ class SalesListController extends GetxController {
     } catch (error) {
       pagingController.error = error;
     }
+    return null;
   }
   //------------Sales List Pagination Properties------------//
 
@@ -161,5 +172,43 @@ class SalesListController extends GetxController {
       'singleCollect': true,
       'dueData': _dueData,
     });
+  }
+
+  Future<void> getPdfSalesReport() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async => await generateSalesReportPdf(
+        salesReport: (await fetchSalesData(1, isReport: true)) ?? [],
+        fromDate: fromDate ?? DateTime.now().toString().substring(0, 10),
+        toDate: toDate ?? DateTime.now().toString().substring(0, 10),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
+  }
+
+  Future<void> getPdfSaleReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateSaleReport(
+        (await fetchSalesData(1, isReport: true)) ?? [],
+        fromDate: fromDate,
+        toDate: toDate,
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
   }
 }
