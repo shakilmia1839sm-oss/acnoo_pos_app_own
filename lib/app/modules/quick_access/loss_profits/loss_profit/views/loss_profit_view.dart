@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -19,7 +20,29 @@ class LossProfitView extends StatelessWidget {
     return GetX<LossProfitController>(
       init: LossProfitController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Loss/Profit Details')),
+        appBar: AppBar(
+          title: const Text('Loss/Profit Details'),
+          actions: [
+            Padding(
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Row(
+                children: [
+                  ReportGenBtn.excelIcon(
+                    onTap: controller.getPdfReturnPurchaseReportExcel,
+                  ),
+                  const RSizedBox(width: 16),
+                  ReportGenBtn.pdfIcon(
+                    onTap: controller.getPdfLossProfitReport,
+                  )
+                  /*
+                  const RSizedBox(width: 16),
+                  ReportGenBtn.printerIcon()
+                  */
+                ],
+              ),
+            ),
+          ],
+        ),
         //Action Button
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () async =>
