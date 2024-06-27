@@ -1,18 +1,16 @@
-import 'package:electronics_pos/app/widgets/common_widgets.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import '../../../widgets/constants.dart';
 import '../../user_settings/dashboard/views/dashboard_view.dart';
 import '../controllers/home_controller.dart';
 import '../modules/home_screen/views/home_screen_view.dart';
-import '../modules/online_store/views/online_store_view.dart';
 import '../modules/reports/views/reports_view.dart';
 import '../modules/user_settings/views/user_settings_view.dart';
 import '../../user_settings/dashboard/controllers/dashboard_controller.dart';
+import '../../../widgets/common_widgets.dart';
+import '../../../../services/language/lang_keys.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -109,12 +107,12 @@ class HomeView extends StatelessWidget {
                   child: Material(
                     child: InkWell(
                       onTap: () {
-                        controller.currentIndex(index);
-                        if (index == 1) {
+                        if (index == 1 && controller.currentIndex.value != 1) {
                           Get.isRegistered<DashboardController>()
                               ? Get.find<DashboardController>().overviewData()
                               : Get.put(DashboardController());
                         }
+                        controller.currentIndex(index);
                       },
                       child: Tooltip(
                         message: item.label,
