@@ -175,6 +175,29 @@ SalePurcahsePDFModel? convertToInvoiceModel(
     };
   }
 
+  num _getPartyCurrentDue() {
+    // saleData?.payableDueAmount ??
+    //       saleReturn?.paidDue ??
+    //       purchaseData?.payableDueAmount ??
+    //       purchaseReturn?.paidDue
+    if (saleData != null) {
+      return (saleData.previousDue ?? 0) + (saleData.payableDueAmount ?? 0);
+    }
+
+    if (purchaseData != null) {
+      return (purchaseData.previousDueAmount ?? 0) +
+          (purchaseData.payableDueAmount ?? 0);
+    }
+
+    if (saleReturn != null) {
+      // TODO: Add Calculation when `previous_due` field is added from backend
+    }
+    if (purchaseReturn != null) {
+      // TODO: Add Calculation when `previous_due` field is added from backend
+    }
+    return 0;
+  }
+
   return SalePurcahsePDFModel(
     companyInfoPDFModel: CompanyInfoPDFModel(
       companyName: userInfo.business?.name,
@@ -279,10 +302,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
           saleReturn?.paidAmount ??
           purchaseData?.paidAmount ??
           purchaseReturn?.paidAmount,
-      currentDueAmount: saleData?.payableDueAmount ??
-          saleReturn?.paidDue ??
-          purchaseData?.payableDueAmount ??
-          purchaseReturn?.paidDue,
+      currentDueAmount: _getPartyCurrentDue(),
       previousDueAmount:
           saleData?.previousDue ?? purchaseData?.previousDueAmount,
     ),
