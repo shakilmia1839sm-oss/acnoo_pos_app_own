@@ -19,7 +19,24 @@ class PartiesListView extends StatelessWidget {
       init: PartiesListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text('Party List'),
+          title: const Text('Party List'),
+          actions: [
+            Padding(
+              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Row(
+                children: [
+                  ReportGenBtn.excelIcon(),
+                  RSizedBox.horizontal(16),
+                  ReportGenBtn.pdfIcon(),
+
+                  /*
+                  RSizedBox.horizontal(16),
+                  ReportGenBtn.printerIcon()
+                  */
+                ],
+              ),
+            )
+          ],
         ),
 
         //Action Button

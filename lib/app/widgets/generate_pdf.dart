@@ -22,6 +22,7 @@ import '../data/products/products/products_model.dart' as productsModel;
 import '../data/products/purchase/purchase_list_model.dart';
 import '../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../data/products/warehouse/warehouse_model.dart' as wm;
+import '../data/business/parties/parties_model.dart' as partyModel;
 import '../data/user_info/user_info_repo.dart';
 import 'constants.dart';
 
@@ -611,6 +612,72 @@ FutureOr<String?> generatePurchaseReturnReportPdf({
   final _dir = (await getDownloadDirectory())?.path;
   if (_dir == null) return null;
   final String path = '$_dir/Return Purchase Report.pdf';
+  final File file = File(path);
+  var pdf = await doc.save();
+  var data = await file.writeAsBytes(pdf);
+  return data.path;
+}
+
+FutureOr<String?> generateAllPartiesReportPdf({
+  required List<partyModel.Party> partyList,
+}) async {
+  final pw.Document doc = pw.Document();
+  final userInfo = UserInfoRepoSingleton.instance.userInfo;
+
+  const PdfPageFormat _pageFormat = PdfPageFormat.a4;
+
+  final pw.MultiPage _page = pw.MultiPage(
+    pageTheme: await _pageTheme(_pageFormat),
+    header: (context) => pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+
+        return pw.Align(
+          child: pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: 20.pdfWidth(_size)),
+            child: pw.Column(
+              mainAxisSize: pw.MainAxisSize.min,
+              children: [
+                pw.Text(
+                  userInfo?.business?.name ?? 'N/A',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 7.pdfHeight(_size)),
+                pw.Text(
+                  'All Parties Report',
+                  style: pw.Theme.of(context).header3.copyWith(
+                        fontSize: 16.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.blueGrey900,
+                      ),
+                ),
+                pw.SizedBox(height: 4.pdfHeight(_size)),
+                pw.Text(
+                  "Date : ${DateFormat('dd/MM/yyyy').format(DateTime.now())}",
+                  style: pw.Theme.of(context).paragraphStyle.copyWith(
+                        color: PdfColors.grey600,
+                        fontSize: 10.pdfWidth(_size),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+    build: (context) => <pw.Widget>[__AllPartiesItem(partyList: partyList)],
+    footer: (context) => __ReportFooter(),
+  );
+
+  doc.addPage(_page);
+  // final String dir = (await getApplicationDocumentsDirectory()).path;
+  final _dir = (await getDownloadDirectory())?.path;
+  if (_dir == null) return null;
+  final String path = '$_dir/All Parties Report.pdf';
   final File file = File(path);
   var pdf = await doc.save();
   var data = await file.writeAsBytes(pdf);
@@ -4402,6 +4469,168 @@ class __ReturnPurchaseReportItems extends pw.StatelessWidget {
         );
       },
     );
+  }
+}
+
+class __AllPartiesItem extends pw.StatelessWidget {
+  __AllPartiesItem({required this.partyList});
+  final List<partyModel.Party> partyList;
+
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+        final _tableBorder = pw.BorderSide(
+          width: 0.5.pdfWidth(_size),
+          color: PdfColor.fromHex('DEDEDE'),
+        );
+
+        final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
+              fontSize: 10.pdfWidth(_size),
+            );
+        return pw.Table(
+          border: pw.TableBorder(
+            horizontalInside: _tableBorder,
+            left: _tableBorder,
+            right: _tableBorder,
+            bottom: _tableBorder,
+            top: _tableBorder,
+          ),
+          children: [
+            // Header
+            pw.TableRow(
+              decoration: pw.BoxDecoration(
+                color: PdfColor.fromHex('DEDEDE'),
+              ),
+              children: [
+                "S.L",
+                "Party Name",
+                "Party Type",
+                "Mobile",
+                "Advance",
+                "Supplier Due",
+                "Customer Due",
+              ].map((header) {
+                return pw.Padding(
+                  padding: pw.EdgeInsets.symmetric(
+                    horizontal: 10.pdfWidth(_size),
+                    vertical: 5.pdfHeight(_size),
+                  ),
+                  child: pw.Text(
+                    header,
+                    textAlign: switch (header) {
+                      "Party Name" => pw.TextAlign.center,
+                      _ => pw.TextAlign.center,
+                    },
+                    style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                          fontSize: 12.pdfWidth(_size),
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColor.fromHex('2E2E3E'),
+                        ),
+                  ),
+                );
+              }).toList(),
+            ),
+
+            // Info Row
+            ...partyList.asMap().entries.map(
+                  (party) => pw.TableRow(
+                    children: [
+                      pw.Text("${party.key + 1}", style: _cellStyle),
+                      pw.Text(
+                        "${party.value.name ?? 'N/A'}",
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        "${AcnooUtils.getPartyType(party.value.partyType)}",
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        "${party.value.phone ?? 'N/A'}",
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        "${AcnooUtils.businessCurrency}${_getPartyBalance(party.value).addCommaSeparator}",
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        "${AcnooUtils.businessCurrency}${_getPartyBalance(party.value).addCommaSeparator}",
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        // "${(_stockItem["stock_quantity"] as num?)?.addCommaSeparator ?? 0}",
+                        "",
+                        textAlign: pw.TextAlign.center,
+                        style: _cellStyle,
+                      ),
+                      pw.Text(
+                        // "${AcnooUtils.businessCurrency}${(((_stockItem["stock_value"] as num?) ?? 0)).addCommaSeparator}",
+                        "",
+                        textAlign: pw.TextAlign.end,
+                        style: _cellStyle.copyWith(
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ]
+                        .map(
+                          (cellWidget) => pw.Padding(
+                            padding: pw.EdgeInsets.symmetric(
+                              horizontal: 10.pdfWidth(_size),
+                              vertical: 5.pdfHeight(_size),
+                            ),
+                            child: cellWidget,
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+
+            // Total Calculation
+            pw.TableRow(
+              children: [
+                ...List.generate(5, (index) => pw.SizedBox()),
+                pw.Text(
+                  'Total : ',
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+                pw.Text(
+                  // "${AcnooUtils.businessCurrency}${partyList.fold<num>(0, (p, eV) => p + (eV.stockValue ?? 0)).addCommaSeparator}",
+                  "",
+                  textAlign: pw.TextAlign.end,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+              ]
+                  .map(
+                    (widget) => pw.Padding(
+                      padding: pw.EdgeInsets.symmetric(
+                        horizontal: 10.pdfWidth(_size),
+                        vertical: 5.pdfHeight(_size),
+                      ),
+                      child: widget,
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  num _getPartyBalance(partyModel.Party party) {
+    return 0;
   }
 }
 
