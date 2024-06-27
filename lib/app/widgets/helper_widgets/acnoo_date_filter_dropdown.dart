@@ -72,6 +72,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
       ),
       customButton: Container(
         padding: REdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        height: double.maxFinite,
         decoration: BoxDecoration(
           border: Border.all(
             color: AcnooAppColors.kLine,
