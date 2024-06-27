@@ -1,4 +1,5 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -921,7 +922,7 @@ class ShowRemoveAlert extends StatelessWidget {
                   child: TextButton(
                     onPressed: onCancel,
                     style: AcnooButtonStyle.kTertiaryButton,
-                    child: Text('Cancel'),
+                    child: Text(LangKeys.cancel.tr),
                   ),
                 ),
                 RSizedBox(width: 10),
@@ -929,7 +930,7 @@ class ShowRemoveAlert extends StatelessWidget {
                   child: TextButton(
                     onPressed: onYes,
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text('Yes'),
+                    child: Text(LangKeys.yes.tr),
                   ),
                 ),
               ],

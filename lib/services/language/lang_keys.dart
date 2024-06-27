@@ -250,4 +250,11 @@ abstract class LangKeys {
   static const cash = "Cash";
   static const noteOptional = "Note (Optional)";
   static const enterNote = "Enter Note";
+  static const allIncome = "All Income";
+  static const incomeCategory = "Income Category";
+  static const createIncome = "Create Income";
+  static const view = "View";
+  static const edit = "Edit";
+  static const delete = "Delete";
+  static const yes = "Yes";
 }

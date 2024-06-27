@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -30,7 +31,7 @@ class IncomeListView extends StatelessWidget {
           bool _showBtn = MediaQuery.viewInsetsOf(context).bottom <= 0;
           return Scaffold(
             appBar: AppBar(
-              title: Text('Income'),
+              title: Text(LangKeys.income.tr),
               actions: [
                 Visibility(
                   visible: (controller.tabController.animation?.value ?? 0) < 1,
@@ -67,8 +68,8 @@ class IncomeListView extends StatelessWidget {
                   child: TabBar(
                     controller: controller.tabController,
                     tabs: [
-                      "All Income",
-                      "Income Category",
+                      LangKeys.allIncome.tr,
+                      LangKeys.incomeCategory.tr,
                     ].map((_tab) => Tab(child: Text(_tab))).toList(),
                     labelColor: AcnooAppColors.kPrimary,
                     indicator: BoxDecoration(
@@ -126,7 +127,7 @@ class __AllIncomeTab extends StatelessWidget {
             // Overview Container
             Obx(
               () => __OverviewContainer2(
-                title: 'Total Income',
+                title: LangKeys.totalIncome.tr,
                 value:
                     "${AcnooUtils.businessCurrency}${controller.totalIncome.value.addCommaSeparator}",
               ),
@@ -181,7 +182,7 @@ class __AllIncomeTab extends StatelessWidget {
                   },
                 ),
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ Create Income'),
+                child: Text('+ ${LangKeys.createIncome.tr}'),
               ).marginAll(16.fWidth(_size)),
             )
           ],
@@ -238,9 +239,9 @@ class __AllIncomeTab extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8)),
               child: Icon(MdiIcons.dotsVertical),
               itemBuilder: (context) => {
-                "View": UniconsLine.eye,
-                "Edit": UniconsLine.edit,
-                "Delete": UniconsLine.trash_alt,
+                LangKeys.view.tr: UniconsLine.eye,
+                LangKeys.edit.tr: UniconsLine.edit,
+                LangKeys.delete.tr: UniconsLine.trash_alt,
               }
                   .entries
                   .map(
@@ -260,16 +261,16 @@ class __AllIncomeTab extends StatelessWidget {
                   )
                   .toList(),
               onSelected: (value) async => switch (value) {
-                "View" => showDialog(
+                LangKeys.view => showDialog(
                     context: context,
                     builder: (context) => __IncomeDetailsDialog(
                       incomeData: item,
                     ),
                   ),
-                "Delete" => showDialog(
+                LangKeys.delete => showDialog(
                     context: context,
                     builder: (popupContext) => ShowRemoveAlert(
-                      msg: 'Are you sure you want to delete this income?',
+                      msg: LangKeys.areYouSureYouWantToDeleteThisIncome.tr,
                       onYes: () async =>
                           await controller.deleteIncome(item.id).then(
                                 (_) => Navigator.pop(popupContext),
@@ -277,7 +278,7 @@ class __AllIncomeTab extends StatelessWidget {
                       onCancel: () => Navigator.pop(popupContext),
                     ),
                   ),
-                "Edit" => await Get.toNamed(
+                LangKeys.edit => await Get.toNamed(
                     '/create-income',
                     arguments: {
                       'isEditMode': true,
