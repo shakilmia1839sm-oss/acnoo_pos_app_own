@@ -488,13 +488,13 @@ class AddPurchaseView extends StatelessWidget {
                                                                       .k09,
                                                                 "2" =>
                                                                   AcnooAppColors
-                                                                      .k06,
+                                                                      .k07,
                                                                 "3" =>
                                                                   AcnooAppColors
                                                                       .kPrimary,
                                                                 "4" =>
                                                                   AcnooAppColors
-                                                                      .k07,
+                                                                      .k06,
                                                                 _ => null,
                                                               },
                                                             ),

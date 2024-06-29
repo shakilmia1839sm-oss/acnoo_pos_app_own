@@ -384,13 +384,13 @@ class AddSalesView extends StatelessWidget {
                                                                       .k09,
                                                                 "2" =>
                                                                   AcnooAppColors
-                                                                      .k06,
+                                                                      .k07,
                                                                 "3" =>
                                                                   AcnooAppColors
                                                                       .kPrimary,
                                                                 "4" =>
                                                                   AcnooAppColors
-                                                                      .k07,
+                                                                      .k06,
                                                                 _ => null,
                                                               },
                                                             ),
@@ -1029,13 +1029,15 @@ class AddSalesView extends StatelessWidget {
                                   Expanded(
                                     flex: 3,
                                     child: GestureDetector(
-                                      onTap: () async =>
-                                          await Get.toNamed('/add-items', arguments: {
-                                        "fromPurchase": false,
-                                        "warehouseId": controller.selectedWarehouse,
-                                        "party_type":
-                                            controller.selectedParty.value?.partyType,
-                                      })?.then(
+                                      onTap: () async => await Get.toNamed(
+                                          '/add-items',
+                                          arguments: {
+                                            "fromPurchase": false,
+                                            "warehouseId":
+                                                controller.selectedWarehouse,
+                                            "party_type": controller
+                                                .selectedParty.value?.partyType,
+                                          })?.then(
                                         (value) {
                                           controller.handleUpdatingValues(
                                             receivedAmount: controller
@@ -1045,17 +1047,20 @@ class AddSalesView extends StatelessWidget {
                                         },
                                       ),
                                       child: Container(
-                                        padding: REdgeInsets.symmetric(vertical: 10),
+                                        padding:
+                                            REdgeInsets.symmetric(vertical: 10),
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
                                           color: AcnooAppColors.kWhite,
-                                          borderRadius: BorderRadius.circular(4),
+                                          borderRadius:
+                                              BorderRadius.circular(4),
                                           border: Border.all(
                                             color: AcnooAppColors.kPrimary,
                                           ),
                                         ),
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
                                           children: [
                                             Icon(
                                               Icons.add_circle,
@@ -1065,7 +1070,8 @@ class AddSalesView extends StatelessWidget {
                                             const RSizedBox(width: 4),
                                             Text(
                                               'Add New',
-                                              style: AcnooTextStyle.kSubtitleText
+                                              style: AcnooTextStyle
+                                                  .kSubtitleText
                                                   .copyWith(
                                                 fontSize: 15.sp,
                                                 fontWeight: FontWeight.w500,
@@ -1079,25 +1085,21 @@ class AddSalesView extends StatelessWidget {
                                   ),
                                   InkResponse(
                                     //TODO: Add Barcode scan
-                                    onTap: () =>
-                                        controller.scanBarcode(),
+                                    onTap: () => controller.scanBarcode(),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 10),
-                                      padding:
-                                      const EdgeInsets.all(10),
+                                      padding: const EdgeInsets.all(10),
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                         border: Border.all(
                                             color: AcnooAppColors
                                                 .kTextFiledBorder),
-                                        borderRadius:
-                                        BorderRadius.circular(4),
+                                        borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Icon(
                                         MdiIcons.barcodeScan,
                                         size: 24,
-                                        color:
-                                        AcnooAppColors.kPrimary,
+                                        color: AcnooAppColors.kPrimary,
                                       ),
                                     ),
                                   ),
