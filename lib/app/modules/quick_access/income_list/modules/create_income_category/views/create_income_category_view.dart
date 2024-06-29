@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,7 +20,7 @@ class CreateIncomeCategoryView extends StatelessWidget {
           return Scaffold(
             appBar: AppBar(
               title: Text(
-                controller.isEditMode ? 'Edit Category' : 'Add Category',
+                controller.isEditMode ? LangKeys.editCategory.tr : LangKeys.addCategory.tr,
               ),
             ),
             body: AcnooScaffoldContainer(
@@ -32,13 +33,13 @@ class CreateIncomeCategoryView extends StatelessWidget {
                       TextFormField(
                         controller: controller.categoryNameController,
                         decoration: InputDecoration(
-                          labelText: 'Category Name',
-                          hintText: 'Enter category name',
+                          labelText: LangKeys.categoryName.tr,
+                          hintText: LangKeys.enterCategoryName.tr,
                         ),
                         keyboardType: TextInputType.name,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter category name';
+                            return LangKeys.pleaseEnterCategoryName.tr;
                           }
                           return null;
                         },
@@ -57,7 +58,7 @@ class CreateIncomeCategoryView extends StatelessWidget {
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton,
                         child: Text(
-                          controller.isEditMode ? 'Update' : 'Save',
+                          controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr,
                         ),
                       )
                     ],
