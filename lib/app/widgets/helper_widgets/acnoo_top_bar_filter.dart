@@ -1,6 +1,8 @@
+import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:electronics_pos/services/language/lang_keys.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -39,21 +41,35 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
   ];
 
   Future<void> selectDateRange(BuildContext context) async {
-    var _selectedRange = await showDateRangePicker(
+    final _size = MediaQuery.of(context).size;
+
+    final _selectedRange = await showCalendarDatePicker2Dialog(
       context: context,
-      firstDate: DateTime(2021),
-      lastDate: DateTime.now(),
-      builder: (BuildContext context, Widget? child) => Theme(
-        data: ThemeData.light().copyWith(
-          appBarTheme: AppBarTheme(color: AcnooAppColors.kPrimary),
+      config: CalendarDatePicker2WithActionButtonsConfig(
+        calendarType: CalendarDatePicker2Type.range,
+        customModePickerIcon: Icon(
+          FeatherIcons.chevronDown,
+          color: AcnooAppColors.kPrimary,
+          size: 18,
+        ).marginSymmetric(horizontal: 4),
+        lastMonthIcon: Icon(
+          FeatherIcons.chevronLeft,
+          color: AcnooAppColors.kPrimary,
         ),
-        child: child!,
+        nextMonthIcon: Icon(
+          FeatherIcons.chevronRight,
+          color: AcnooAppColors.kPrimary,
+        ),
       ),
+      dialogSize: Size(_size.width * 0.95, 380),
     );
-    if (_selectedRange == null) return;
+    if (_selectedRange == null) {
+      return;
+    }
+
     _selectedFilter = LangKeys.custom.tr;
-    _fromDate = DateFormat('dd/MM/yyyy').format(_selectedRange.start);
-    _toDate = DateFormat('dd/MM/yyyy').format(_selectedRange.end);
+    _fromDate = DateFormat('dd/MM/yyyy').format(_selectedRange.first!);
+    _toDate = DateFormat('dd/MM/yyyy').format(_selectedRange.last!);
 
     updateFilter(fromDate: _fromDate, toDate: _toDate);
 

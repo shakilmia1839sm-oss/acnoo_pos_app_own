@@ -75,6 +75,7 @@ dependencies:
     path: packages/invoice_generator
   device_info_plus: ^9.1.2
   youtube_player_flutter: ^9.0.1
+  calendar_date_picker2: ^1.1.5
 
   
   

@@ -1,5 +1,7 @@
+import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/services/language/lang_keys.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -39,8 +41,33 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
     _toDate = end;
   }
 
-  Future<void> _setCustomDateRange() async {
-    var dateRange = await showDateRangePicker(
+  Future<void> _setCustomDateRange(BuildContext context) async {
+    final _size = MediaQuery.of(context).size;
+    final dateRange = await showCalendarDatePicker2Dialog(
+      context: context,
+      config: CalendarDatePicker2WithActionButtonsConfig(
+        calendarType: CalendarDatePicker2Type.range,
+        customModePickerIcon: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          child: Icon(
+            FeatherIcons.chevronDown,
+            color: AcnooAppColors.kPrimary,
+            size: 18,
+          ),
+        ),
+        lastMonthIcon: Icon(
+          FeatherIcons.chevronLeft,
+          color: AcnooAppColors.kPrimary,
+        ),
+        nextMonthIcon: Icon(
+          FeatherIcons.chevronRight,
+          color: AcnooAppColors.kPrimary,
+        ),
+      ),
+      dialogSize: Size(_size.width * 0.95, 380),
+    );
+    /*
+     showDateRangePicker(
       context: context,
       firstDate: DateTime.now().subtract(Duration(days: 365)),
       lastDate: DateTime.now(),
@@ -51,9 +78,9 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         child: child!,
       ),
     );
-
+    */
     if (dateRange != null) {
-      _setDateRange(dateRange.start, dateRange.end);
+      _setDateRange(dateRange.first!, dateRange.last!);
     }
   }
 
@@ -136,7 +163,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
             break;
 
           case LangKeys.custom:
-            await _setCustomDateRange();
+            await _setCustomDateRange(context);
             break;
 
           default:
