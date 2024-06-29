@@ -87,7 +87,7 @@ abstract class LangKeys {
   static const profile = "Profile";
   static const areYouSureToExitAPos = "Are you sure to exit aPOS?";
   static const comingSoon = "Coming Soon!";
-  static const whatsNew = "What’s new";
+  static const videoTutorialAndFaqs = "Video Tutorial & FAQs";
   static const sales = "Sales";
   static const parties = "Parties";
   static const purchase = "Purchase";
@@ -316,7 +316,8 @@ abstract class LangKeys {
   static const partyNameIsRequired = "Party name is required";
   static const selectPartyType = "Select party type";
   static const partyTypeIsRequired = "Party type is required";
-  static const phoneNumber = "Phone Number*";
+  static const phoneNumbers = "Phone Number*";
+  static const phoneNumber = "Phone Number";
   static const enterPartyPhoneNumber = "Enter party phone number";
   static const partyPhoneNumberIsRequired = "Party phone number is required";
   static const balanceType = "Balance Type";
@@ -340,4 +341,11 @@ abstract class LangKeys {
   static const updateReference = "Update Reference";
   static const partySetting = "Party Settings";
   static const partyAddress = "Party Address";
+  static const partyDetails = "Party Details";
+  static const viewLedger = "View Ledger";
+  static const call = "Call";
+  static const message = "Message";
+  static const details = "Details";
+  static const name = "Name";
+  static const closingBalance = "Closing Balance";
 }

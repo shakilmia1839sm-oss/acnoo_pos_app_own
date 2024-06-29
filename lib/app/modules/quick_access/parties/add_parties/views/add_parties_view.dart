@@ -232,7 +232,7 @@ class AddPartiesView extends StatelessWidget {
           child: TextFormField(
             controller: controller.partyPhoneController,
             decoration: InputDecoration(
-              labelText: LangKeys.phoneNumber.tr,
+              labelText: LangKeys.phoneNumbers.tr,
               hintText: LangKeys.enterPartyPhoneNumber.tr,
             ),
             keyboardType: TextInputType.phone,

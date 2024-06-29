@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/party_details_controller.dart';
@@ -19,7 +20,7 @@ class PartyDetailsView extends StatelessWidget {
       init: PartyDetailsController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text('Party Details'),
+          title: Text(LangKeys.partyDetails.tr),
           actions: [
             IconButton(
               onPressed: () async =>
@@ -37,7 +38,7 @@ class PartyDetailsView extends StatelessWidget {
             IconButton(
               onPressed: () => Get.dialog(
                 ShowRemoveAlert(
-                  msg: 'Are you sure you want to delete this party?',
+                  msg: LangKeys.areYouSureYouWantToDeleteThisParty.tr,
                   onCancel: () => Get.close(1),
                   onYes: () async {
                     String? _status = await controller.deleteParty(
@@ -73,10 +74,10 @@ class PartyDetailsView extends StatelessWidget {
             // ),
             onPressed: () => showScaffoldToast(
               context: context,
-              message: 'Coming Soon!',
+              message: LangKeys.comingSoon.tr,
             ),
             style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('View Ledger'),
+            child: Text(LangKeys.viewLedger.tr),
           ),
         ),
 
@@ -155,7 +156,7 @@ class PartyDetailsView extends StatelessWidget {
                                         Gap(6),
                                         Flexible(
                                           child: Text(
-                                            'Call',
+                                            LangKeys.call.tr,
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                                     fontSize: 14.sp,
@@ -196,7 +197,7 @@ class PartyDetailsView extends StatelessWidget {
                                         const Gap(6),
                                         Flexible(
                                           child: Text(
-                                            'Message',
+                                            LangKeys.message.tr,
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                                     fontSize: 14.sp,
@@ -237,7 +238,7 @@ class PartyDetailsView extends StatelessWidget {
                                         const Gap(6),
                                         Flexible(
                                           child: Text(
-                                            'Email',
+                                            LangKeys.email.tr,
                                             style: AcnooTextStyle.kSubtitleText
                                                 .copyWith(
                                                     fontSize: 14.sp,
@@ -257,18 +258,18 @@ class PartyDetailsView extends StatelessWidget {
 
                       //Details
                       Text(
-                        'Details',
+                        LangKeys.details.tr,
                         style: AcnooTextStyle.kSubtitleText
                             .copyWith(fontWeight: FontWeight.w600),
                       ),
                       const RSizedBox(height: 8),
                       AcnooInfoRow(
-                          title: 'Name', value: controller.party?.name ?? ''),
+                          title: LangKeys.name.tr, value: controller.party?.name ?? ''),
                       AcnooInfoRow(
-                          title: 'Phone Number',
+                          title: LangKeys.phoneNumber.tr,
                           value: controller.party?.phone ?? ''),
                       AcnooInfoRow(
-                          title: 'Address',
+                          title: LangKeys.address.tr,
                           value: controller.party?.address ?? 'N/A'),
                       /*AcnooInfoRow(
                         title: 'Reward Point',
@@ -277,7 +278,7 @@ class PartyDetailsView extends StatelessWidget {
                             fontSize: 14.spMax, color: AcnooAppColors.k05),
                       ),*/
                       AcnooInfoRow(
-                        title: 'Opening Balance',
+                        title: LangKeys.openingBalance.tr,
                         value:
                             "${AcnooUtils.businessCurrency}${(num.tryParse(controller.party?.balanceInfo?.openingBalance ?? '0') ?? 0).addCommaSeparator}",
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
@@ -291,7 +292,7 @@ class PartyDetailsView extends StatelessWidget {
                       Visibility(
                         // visible: controller.party?.partyType != "1",
                         child: AcnooInfoRow(
-                          title: 'Credit Limit',
+                          title: LangKeys.creditLimit.tr,
                           value:
                               "${AcnooUtils.businessCurrency}${(controller.party?.creditLimit ?? 0).addCommaSeparator}",
                           valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
@@ -299,7 +300,7 @@ class PartyDetailsView extends StatelessWidget {
                         ),
                       ),
                       AcnooInfoRow(
-                        title: 'Closing Balance',
+                        title: LangKeys.closingBalance.tr,
                         value:
                             "${AcnooUtils.businessCurrency}${(controller.party?.closingBalance ?? 0).addCommaSeparator}",
                         valueTextStyle: AcnooTextStyle.kSubtitleText.copyWith(
