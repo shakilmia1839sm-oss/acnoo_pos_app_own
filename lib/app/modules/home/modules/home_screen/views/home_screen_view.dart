@@ -1,13 +1,13 @@
-
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:reorderable_grid/reorderable_grid.dart';
+
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../controllers/home_controller.dart';
 import '../controllers/home_screen_controller.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 class HomeScreenView extends StatelessWidget {
   const HomeScreenView({super.key});
@@ -199,10 +199,11 @@ class HomeScreenView extends StatelessWidget {
                       return InkWell(
                         onTap: () => Get.toNamed('/support-helpdesk'),
                         child: AspectRatio(
-                          aspectRatio: 16 / 9,
+                          aspectRatio: (318.w / 150.h),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(5),
-                            child: Image.network(_url,
+                            child: Image.network(
+                              _url,
                               fit: BoxFit.fitWidth,
                             ),
                           ),
