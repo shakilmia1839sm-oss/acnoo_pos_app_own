@@ -178,7 +178,7 @@ class HomeScreenView extends StatelessWidget {
                 Padding(
                   padding: REdgeInsets.fromLTRB(20, 12, 0, 12),
                   child: Text(
-                    LangKeys.whatsNew.tr,
+                    LangKeys.videoTutorialAndFaqs.tr,
                     style: AcnooTextStyle.kHeadingText.copyWith(
                       fontSize: 18.sp,
                       color: AcnooAppColors.k02,
