@@ -1,8 +1,10 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/core/helpers/extensions.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
@@ -13,7 +15,7 @@ class AcnooTopbarFilter extends StatefulWidget {
   const AcnooTopbarFilter({
     super.key,
     this.onSelectDate,
-    this.selectedFilter = 'Daily',
+    this.selectedFilter = LangKeys.daily,
   });
 
   final void Function(String fromDate, String toDate)? onSelectDate;
@@ -29,11 +31,11 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
 
   late String? _selectedFilter;
   List<String> _filters = [
-    "Daily",
-    "Weekly",
-    "Monthly",
-    "Yearly",
-    "Custom",
+    LangKeys.daily.tr,
+    LangKeys.weekly.tr,
+    LangKeys.monthly.tr,
+    LangKeys.yearly.tr,
+    LangKeys.custom.tr,
   ];
 
   Future<void> selectDateRange(BuildContext context) async {
@@ -49,7 +51,7 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
       ),
     );
     if (_selectedRange == null) return;
-    _selectedFilter = 'Custom';
+    _selectedFilter = LangKeys.custom.tr;
     _fromDate = DateFormat('dd/MM/yyyy').format(_selectedRange.start);
     _toDate = DateFormat('dd/MM/yyyy').format(_selectedRange.end);
 
@@ -73,26 +75,26 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
       _selectedFilter = value;
 
       switch (_selectedFilter) {
-        case 'Daily':
+        case LangKeys.daily:
           _setDateRange(DateTime.now(), DateTime.now());
           break;
 
-        case 'Weekly':
+        case LangKeys.weekly:
           _setDateRange(
               DateTime.now().subtract(Duration(days: 6)), DateTime.now());
           break;
 
-        case 'Monthly':
+        case LangKeys.monthly:
           _setDateRange(DateTime(DateTime.now().year, DateTime.now().month, 1),
               DateTime.now());
           break;
 
-        case 'Yearly':
+        case LangKeys.yearly:
           _setDateRange(DateTime(DateTime.now().year, DateTime.january, 1),
               DateTime.now());
           break;
 
-        case 'Custom':
+        case LangKeys.custom:
           await selectDateRange(context);
           break;
 
@@ -175,7 +177,7 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
                         text: _fromDate,
                         children: [
                           TextSpan(
-                            text: '  To  ',
+                            text: '  ${LangKeys.to.tr}  ',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.fWidth(_size),
                               fontWeight: FontWeight.w500,

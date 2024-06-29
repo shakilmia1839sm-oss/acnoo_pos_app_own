@@ -1,7 +1,9 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
@@ -22,11 +24,11 @@ class AcnooDateFilterDropdown extends StatefulWidget {
 
 class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
   List<String> filters = [
-    'Daily',
-    'Weekly',
-    'Monthly',
-    'Yearly',
-    'Custom',
+    LangKeys.daily.tr,
+    LangKeys.weekly.tr,
+    LangKeys.monthly.tr,
+    LangKeys.yearly.tr,
+    LangKeys.custom.tr,
   ];
   String? _selectedFilter;
   DateTime _fromDate = DateTime.now();
@@ -42,8 +44,8 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
       context: context,
       firstDate: DateTime.now().subtract(Duration(days: 365)),
       lastDate: DateTime.now(),
-      cancelText: "Cancel",
-      confirmText: "Select",
+      cancelText: LangKeys.cancel.tr,
+      confirmText: LangKeys.select.tr,
       builder: (context, child) => Theme(
         data: ThemeData.light(),
         child: child!,
@@ -113,27 +115,27 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         if (_selectedFilter == null) return;
 
         switch (_selectedFilter) {
-          case 'Daily':
+          case LangKeys.daily:
             _setDateRange(DateTime.now(), DateTime.now());
             break;
 
-          case 'Weekly':
+          case LangKeys.weekly:
             _setDateRange(
                 DateTime.now().subtract(Duration(days: 6)), DateTime.now());
             break;
 
-          case 'Monthly':
+          case LangKeys.monthly:
             _setDateRange(
                 DateTime(DateTime.now().year, DateTime.now().month, 1),
                 DateTime.now());
             break;
 
-          case 'Yearly':
+          case LangKeys.yearly:
             _setDateRange(DateTime(DateTime.now().year, DateTime.january, 1),
                 DateTime.now());
             break;
 
-          case 'Custom':
+          case LangKeys.custom:
             await _setCustomDateRange();
             break;
 
