@@ -7,10 +7,8 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../data/business/income_expense/income_list_model.dart'
-    as income;
+import '../../../../data/business/income_expense/income_list_model.dart' as income;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/empty_view.dart';
@@ -356,13 +354,13 @@ class __IncomeDetailsDialog extends StatelessWidget {
               // Info
               Column(
                 children: {
-                  "Category": incomeData.incomeExpenseCategory?.name ?? 'N/A',
-                  "Amount": (incomeData.amount ?? 0).addCommaSeparator,
-                  "Date": incomeData.incomeDate == null
+                  LangKeys.category.tr: incomeData.incomeExpenseCategory?.name ?? 'N/A',
+                  LangKeys.amount.tr: (incomeData.amount ?? 0).addCommaSeparator,
+                  LangKeys.date.tr: incomeData.incomeDate == null
                       ? 'N/A'
                       : DateFormat("dd MMM yyyy")
                           .format(incomeData.incomeDate!),
-                  "Note": incomeData.note ?? 'N/A',
+                  LangKeys.note.tr: incomeData.note ?? 'N/A',
                 }.entries.map((info) {
                   final _textStyle =
                       Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -410,7 +408,7 @@ class __IncomeCategoryTab extends StatelessWidget {
           children: [
             // Overview Container
             __OverviewContainer2(
-              title: 'Total Category',
+              title: LangKeys.totalCategory.tr,
               value: controller.incomeRepo.incomeExpenseCategory
                   .where((element) => element.value == "Income")
                   .length
@@ -433,7 +431,7 @@ class __IncomeCategoryTab extends StatelessWidget {
             // Income Category List
             Expanded(
               child: controller.incomeCategoryList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: 'No category found')
+                  ? AcnooEmptyScreen(yourMsg: LangKeys.noCategoryFound.tr)
                   : ListView.builder(
                       shrinkWrap: true,
                       addAutomaticKeepAlives: false,
@@ -499,7 +497,7 @@ class __IncomeCategoryTab extends StatelessWidget {
                                       builder: (popupContext) =>
                                           ShowRemoveAlert(
                                         msg:
-                                            'Are you sure you want to delete this category?',
+                                            LangKeys.areYouSureYouWantToDeleteThisCategory.tr,
                                         onCancel: () =>
                                             Navigator.pop(popupContext),
                                         onYes: () async => await controller
@@ -547,7 +545,7 @@ class __IncomeCategoryTab extends StatelessWidget {
                   },
                 ),
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ Add Category'),
+                child: Text('+ ${LangKeys.addCategory.tr}'),
               ).marginAll(16.fWidth(_size)),
             )
           ],
