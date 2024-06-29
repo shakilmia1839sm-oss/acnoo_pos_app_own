@@ -296,4 +296,11 @@ abstract class LangKeys {
   static const sendTo = "Send To";
   static const mobile = "Mobile";
   static const product = "Product";
+  static const partyList = "Party List";
+  static const addParty = "Add Parties";
+  static const partyTypes = "Party Type";
+  static const noPartiesFound = "No parties found!";
+  static const areYouSureYouWantToDeleteThisParty = "Are you sure you want to delete this party?";
+  static const payment = "Payment";
+  static const collect = "Collect";
 }

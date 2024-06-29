@@ -269,4 +269,10 @@ Map<String, String> _en_US = {
   LangKeys.sendTo: "Send To",
   LangKeys.mobile: "Mobile",
   LangKeys.product: "Product",
+  LangKeys.partyList: "Party List",
+  LangKeys.addParty: "Add Parties",
+  LangKeys.noPartiesFound: "No parties found!",
+  LangKeys.areYouSureYouWantToDeleteThisParty: "Are you sure you want to delete this party?",
+  LangKeys.payment: "Payment",
+  LangKeys.collect: "Collect",
 };

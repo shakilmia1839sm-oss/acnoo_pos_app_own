@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../../widgets/common_widgets.dart';
+import "../../../../../../services/language/lang_keys.dart";
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
@@ -19,7 +20,7 @@ class PartiesListView extends StatelessWidget {
       init: PartiesListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Party List'),
+          title:  Text(LangKeys.partyList.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -28,7 +29,6 @@ class PartiesListView extends StatelessWidget {
                   ReportGenBtn.excelIcon(),
                   RSizedBox.horizontal(16),
                   ReportGenBtn.pdfIcon(),
-
                   /*
                   RSizedBox.horizontal(16),
                   ReportGenBtn.printerIcon()
@@ -51,7 +51,7 @@ class PartiesListView extends StatelessWidget {
               controller.handleSearch(query: controller.searchController.text);
             }),
             style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('+ Add Parties'),
+            child: Text('+ ${LangKeys.addParty.tr}'),
           ),
         ),
 
@@ -68,14 +68,14 @@ class PartiesListView extends StatelessWidget {
               builder: (context) => AcnooFilterBottomSheet(
                 filters: [
                   AcnooCustomFilters(
-                    title: 'Party Type',
+                    title: LangKeys.partyTypes,
                     filterItems: [
-                      DropdownMenuItem(child: Text('All'), value: -1),
+                      DropdownMenuItem(child: Text(LangKeys.all.tr), value: -1),
                       ...[
-                        "Supplier",
-                        "Dealer",
-                        "Retailer",
-                        "Wholesaler",
+                        LangKeys.supplier.tr,
+                        LangKeys.dealer.tr,
+                        LangKeys.retailer.tr,
+                        LangKeys.wholeSeller.tr,
                       ]
                           .asMap()
                           .entries
@@ -90,10 +90,10 @@ class PartiesListView extends StatelessWidget {
                   )
                 ],
                 selectedValues: {
-                  "Party Type": controller.selectedPartyTypeFilter.value
+                  LangKeys.partyTypes.tr: controller.selectedPartyTypeFilter.value
                 },
                 onChanged: (value) {
-                  controller.selectedPartyTypeFilter(value?["Party Type"]);
+                  controller.selectedPartyTypeFilter(value?[LangKeys.partyTypes.tr]);
                   controller.filterParties(
                     partyTypeID: controller.selectedPartyTypeFilter.value,
                   );
@@ -105,7 +105,7 @@ class PartiesListView extends StatelessWidget {
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.partyList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: 'No parties found!')
+                  ? AcnooEmptyScreen(yourMsg: LangKeys.noPartiesFound.tr)
                   : ListView.builder(
                       itemCount: controller.partyList.length,
                       itemBuilder: (context, index) {
@@ -129,9 +129,9 @@ class PartiesListView extends StatelessWidget {
                             child: Icon(MdiIcons.dotsVertical),
                             itemBuilder: (context) => [
                               if ((_party.balance ?? 0) < 0)
-                                _party.partyType == "1" ? "Payment" : "Collect",
-                              "Edit",
-                              "Delete"
+                                _party.partyType == "1" ? LangKeys.payment.tr: LangKeys.collect.tr,
+                              LangKeys.edit.tr,
+                              LangKeys.delete.tr
                             ].map((action) {
                               return PopupMenuItem<String>(
                                 child: Text(action),
@@ -177,7 +177,7 @@ class PartiesListView extends StatelessWidget {
       await showDialog(
         context: context,
         builder: (popupContext) => ShowRemoveAlert(
-          msg: 'Are you sure you want to delete this party?',
+          msg: LangKeys.areYouSureYouWantToDeleteThisParty.tr,
           onCancel: () => Navigator.pop(popupContext),
           onYes: () async {
             String? _status = await controller.deleteParty(partyId);
