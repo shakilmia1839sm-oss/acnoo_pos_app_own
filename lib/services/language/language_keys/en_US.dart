@@ -231,4 +231,11 @@ Map<String, String> _en_US = {
   LangKeys.edit: "Edit",
   LangKeys.delete: "Delete",
   LangKeys.yes: "Yes",
+  LangKeys.category: "Category",
+  LangKeys.note: "Note",
+  LangKeys.editIncome: "Edit Income",
+  LangKeys.incomeTitle: "Income Title",
+  LangKeys.enterIncomeName: "Enter income name",
+  LangKeys.pleaseEnterIncomeName: "Please enter income name",
+  LangKeys.pleaseSelectIncomeCategory: "Please select income category",
 };

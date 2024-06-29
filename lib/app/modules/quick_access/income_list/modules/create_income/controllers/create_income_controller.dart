@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -43,7 +44,7 @@ class CreateIncomeController extends GetxController {
   late final timeController = TextEditingController();
   late final incomeTitleController = TextEditingController();
   int? incomeCategoryId;
-  String? selectedPaymentType = "Cash";
+  String? selectedPaymentType = LangKeys.cash.tr;
   late final amountController = TextEditingController();
   late final noteController = TextEditingController();
   //--------------Form Field Props--------------//

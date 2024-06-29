@@ -257,4 +257,11 @@ abstract class LangKeys {
   static const edit = "Edit";
   static const delete = "Delete";
   static const yes = "Yes";
+  static const category = "Category";
+  static const note = "Note";
+  static const editIncome = "Edit Income";
+  static const incomeTitle = "Income Title";
+  static const enterIncomeName = "Enter income name";
+  static const pleaseEnterIncomeName = "Please enter income name";
+  static const pleaseSelectIncomeCategory = "Please select income category";
 }

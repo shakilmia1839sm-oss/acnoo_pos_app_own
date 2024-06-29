@@ -1,9 +1,9 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:electronics_pos/core/helpers/number_formatter.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-
 import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../widgets/common_widgets.dart';
 import '../../../../../../widgets/constants.dart';
@@ -24,7 +24,7 @@ class CreateIncomeView extends StatelessWidget {
             child: Scaffold(
               appBar: AppBar(
                 title: Text(
-                  controller.isEditMode ? 'Edit Income' : 'Create Income',
+                  controller.isEditMode ? LangKeys.editIncome.tr : LangKeys.createIncome.tr,
                 ),
               ),
               bottomNavigationBar: Container(
@@ -45,7 +45,7 @@ class CreateIncomeView extends StatelessWidget {
                     }
                   },
                   style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                  child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                 ),
               ),
               body: AcnooScaffoldContainer(
@@ -63,13 +63,13 @@ class CreateIncomeView extends StatelessWidget {
                                 controller: controller.dateController,
                                 readOnly: true,
                                 decoration: InputDecoration(
-                                  labelText: 'Date',
-                                  hintText: 'Select Date',
+                                  labelText: LangKeys.date.tr,
+                                  hintText: LangKeys.selectDate.tr,
                                 ),
                                 keyboardType: TextInputType.datetime,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return "Please select Date";
+                                    return LangKeys.pleaseSelectDate.tr;
                                   }
                                   return null;
                                 },
@@ -95,8 +95,8 @@ class CreateIncomeView extends StatelessWidget {
                                 readOnly: true,
                                 keyboardType: TextInputType.datetime,
                                 decoration: InputDecoration(
-                                  labelText: 'Time',
-                                  hintText: 'Select Time',
+                                  labelText: LangKeys.time.tr,
+                                  hintText: LangKeys.selectTime.tr,
                                 ),
                                 onTap: () async => await showTimePicker(
                                   context: context,
@@ -119,13 +119,13 @@ class CreateIncomeView extends StatelessWidget {
                           keyboardType: TextInputType.name,
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
-                            labelText: 'Income Title',
-                            hintText: 'Enter income name',
+                            labelText: LangKeys.incomeTitle.tr,
+                            hintText: LangKeys.enterIncomeName.tr,
                           ),
                           autovalidateMode: AutovalidateMode.onUserInteraction,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter income name';
+                              return LangKeys.pleaseEnterIncomeName.tr;
                             }
                             return null;
                           },
@@ -141,15 +141,15 @@ class CreateIncomeView extends StatelessWidget {
                             dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
                             menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                             decoration: InputDecoration(
-                              labelText: 'Income Category',
+                              labelText: LangKeys.incomeCategory.tr,
                             ),
-                            hint: Text('Select category'),
+                            hint: Text(LangKeys.selectCategory.tr),
                             value: controller.incomeCategoryId,
                             items: [
                               // First Item
                               AcnooDropdownStyle.firstItem(
-                                title: 'Select Category',
-                                actionTitle: '+ Add New',
+                                title: LangKeys.selectCategory.tr,
+                                actionTitle: '+ ${LangKeys.addNew.tr}',
                                 value: null,
                                 enabled: false,
                                 onTap: () async {
@@ -182,7 +182,7 @@ class CreateIncomeView extends StatelessWidget {
                                 AutovalidateMode.onUserInteraction,
                             validator: (value) {
                               if (value == null) {
-                                return 'Please select income category';
+                                return LangKeys.pleaseSelectIncomeCategory.tr;
                               }
                               return null;
                             },
@@ -195,7 +195,7 @@ class CreateIncomeView extends StatelessWidget {
                         TextFormField(
                           controller: controller.amountController,
                           decoration: InputDecoration(
-                            labelText: 'Amount',
+                            labelText: LangKeys.amount.tr,
                             hintText: 'Ex. ${AcnooUtils.businessCurrency}150',
                           ),
                           // keyboardType: TextInputType.number,
@@ -205,7 +205,7 @@ class CreateIncomeView extends StatelessWidget {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter an amount';
+                              return LangKeys.pleaseEnterAnAmount.tr;
                             }
                             return null;
                           },
@@ -223,11 +223,11 @@ class CreateIncomeView extends StatelessWidget {
                           dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
                           menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                           decoration: InputDecoration(
-                            labelText: 'Payment Method',
-                            hintText: 'Select payment method',
+                            labelText: LangKeys.paymentMethod.tr,
+                            hintText: LangKeys.selectPaymentMethod.tr,
                           ),
                           value: controller.selectedPaymentType,
-                          items: ['Credit', 'Cash']
+                          items: [LangKeys.credit.tr, LangKeys.cash.tr]
                               .map<DropdownMenuItem<String?>>((v) =>
                                   DropdownMenuItem(child: Text(v), value: v))
                               .toList(),
@@ -238,7 +238,7 @@ class CreateIncomeView extends StatelessWidget {
                           autovalidateMode: AutovalidateMode.onUserInteraction,
                           validator: (value) {
                             if (value == null) {
-                              return 'Please select payment method';
+                              return LangKeys.pleaseSelectPaymentMethod.tr;
                             }
                             return null;
                           },
@@ -249,8 +249,8 @@ class CreateIncomeView extends StatelessWidget {
                         TextFormField(
                           controller: controller.noteController,
                           decoration: InputDecoration(
-                            labelText: 'Note (Optional)',
-                            hintText: 'Enter note',
+                            labelText: LangKeys.noteOptional.tr,
+                            hintText: LangKeys.enterNote.tr,
                           ),
                           maxLines: 3,
                           keyboardType: TextInputType.text,
