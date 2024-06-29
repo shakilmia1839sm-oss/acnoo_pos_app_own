@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
-
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/party_ledger_details_model.dart'
     as pldm;
 import '../../../../../widgets/common_widgets.dart';
@@ -50,7 +50,7 @@ class LedgerDetailsView extends StatelessWidget {
                                 ),
                       ),
                       Text(
-                        'Ledger',
+                        LangKeys.ledger.tr,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w500,
                               color: AcnooAppColors.kWhite,
@@ -77,12 +77,12 @@ class LedgerDetailsView extends StatelessWidget {
                             return showScaffoldToast(
                               context: context,
                               message:
-                                  'Unable to generate pdf! please try again.',
+                                  LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                             );
                           }
                           await Share.shareXFiles(
                             [XFile(_path)],
-                            text: 'Ledger Details Report',
+                            text: LangKeys.ledgerDetailsReport.tr,
                           );
                         },
                       )
@@ -116,7 +116,7 @@ class LedgerDetailsView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             amount: controller.totalTransaction.value,
-                            title: 'Total Transaction',
+                            title: LangKeys.totalTransaction.tr,
                             bgColor: Color(0xffD7FFEE),
                           ),
                         ),
@@ -124,7 +124,7 @@ class LedgerDetailsView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             amount: controller.totalDue.value,
-                            title: 'Total Due',
+                            title: LangKeys.totalDue.tr,
                             bgColor: Color(0xffFFD9D9),
                           ),
                         ),
@@ -162,7 +162,7 @@ class LedgerDetailsView extends StatelessWidget {
                               showMultiStatus: true,
                               multiStatus: [
                                 item.transactionableType!,
-                                !_hasDue ? "Paid" : "Due",
+                                !_hasDue ? LangKeys.paid.tr : LangKeys.due.tr,
                                 if (_hasReturn)
                                   item.transactionable!.returnStatus!
                                       .displayTag!,
@@ -179,9 +179,9 @@ class LedgerDetailsView extends StatelessWidget {
                                     AcnooAppColors.k05,
                                   _ => Colors.transparent,
                                 },
-                                "Paid": AcnooAppColors.k09,
-                                "Due": AcnooAppColors.k05,
-                                "Return": AcnooAppColors.k07,
+                                LangKeys.paid.tr: AcnooAppColors.k09,
+                                LangKeys.due.tr: AcnooAppColors.k05,
+                                LangKeys.returns.tr: AcnooAppColors.k07,
                               },
                               invoiceNumber: (item.transactionable?.prefix !=
                                           null &&
@@ -235,7 +235,7 @@ class LedgerDetailsView extends StatelessWidget {
                                 },
                               },
                               calcValuesStyle: <String, TextStyle?>{
-                                "Due": Theme.of(context)
+                                LangKeys.due.tr: Theme.of(context)
                                     .textTheme
                                     .bodyMedium
                                     ?.copyWith(

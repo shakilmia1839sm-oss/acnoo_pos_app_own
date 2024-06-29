@@ -277,4 +277,11 @@ abstract class LangKeys {
   static const due = "Due";
   static const advance = "Advance";
   static const ledgerListReport = "Ledger List Report";
+  static const ledgerDetailsReport = "Ledger Details Report";
+  static const totalTransaction = "Total Transaction";
+  static const paid = "Paid";
+  static const returns = "Return";
+  static const custom = "Custom";
+  static const to = "To";
+  static const select = "Select";
 }

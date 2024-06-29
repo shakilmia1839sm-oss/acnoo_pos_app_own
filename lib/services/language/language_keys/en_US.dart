@@ -251,4 +251,11 @@ Map<String, String> _en_US = {
   LangKeys.due: "Due",
   LangKeys.advance: "Advance",
   LangKeys.ledgerListReport: "Ledger List Report",
+  LangKeys.ledgerDetailsReport: "Ledger Details Report",
+  LangKeys.totalTransaction: "Total Transaction",
+  LangKeys.paid: "Paid",
+  LangKeys.returns: "Return",
+  LangKeys.custom: "Custom",
+  LangKeys.to: "To",
+  LangKeys.select: "Select",
 };
