@@ -258,4 +258,5 @@ Map<String, String> _en_US = {
   LangKeys.custom: "Custom",
   LangKeys.to: "To",
   LangKeys.select: "Select",
+  LangKeys.partyLedgerDetailsReport: "Party Ledger Details Report",
 };

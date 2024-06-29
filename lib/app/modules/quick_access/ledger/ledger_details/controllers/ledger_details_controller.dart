@@ -11,6 +11,7 @@ import '../../../../../data/business/parties/party_ledger_details_model.dart'
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 class LedgerDetailsController extends GetxController {
   //-------------------Repository-------------------//
@@ -119,12 +120,12 @@ class LedgerDetailsController extends GetxController {
     if (_pdfPath == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
     await Share.shareXFiles(
       [XFile(_pdfPath)],
-      text: 'Party Ledger Details Report',
+      text: LangKeys.partyLedgerDetailsReport.tr,
     );
   }
 }

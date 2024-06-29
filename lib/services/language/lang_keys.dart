@@ -284,4 +284,5 @@ abstract class LangKeys {
   static const custom = "Custom";
   static const to = "To";
   static const select = "Select";
+  static const partyLedgerDetailsReport = "Party Ledger Details Report";
 }
