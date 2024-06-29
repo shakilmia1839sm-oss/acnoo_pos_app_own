@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -21,9 +20,11 @@ import '../../../purchase/purchase_list/controllers/purchase_list_controller.dar
 import '../../../sales/sales_list/controllers/sales_list_controller.dart';
 import '../../due_list/controllers/due_list_controller.dart';
 import '../../model/due_model.dart' as dd;
+import '../../../../../../services/language/lang_keys.dart';
 
 class DueCollectionController extends GetxController {
   final formKey = GlobalKey<FormState>();
+  final invoiceState = GlobalKey<FormFieldState<List<dd.DueData>>>();
 
   //---------Api Repos----------//
   final paymentTypeRepo = PaymentTypesRepoSingleton.instance;
@@ -71,6 +72,7 @@ class DueCollectionController extends GetxController {
   late final mobileBankTransactionIDController = TextEditingController();
 
   late final descriptionController = TextEditingController();
+  RxBool isReceived = false.obs;
   //------------TextFormField Controller------------//
 
   //-----------Selected Data-----------//
@@ -83,9 +85,9 @@ class DueCollectionController extends GetxController {
 
     var _data = Get.arguments?['dueData'];
     if (_data != null && _data is dd.DueData) {
-      dueInvoice.value = _data;
+      dueInvoice.value.add(_data);
 
-      getPartyDue(dueInvoice.value?.party);
+      getPartyDue(dueInvoice.value.firstOrNull?.party);
       selectedParty.value = _data.party;
       partyListController.text = selectedParty.value?.name ?? '';
       invoiceDueAmount(_data.currentDueAmount);
@@ -105,7 +107,7 @@ class DueCollectionController extends GetxController {
   }
 
   //Due Data
-  Rx<dd.DueData?> dueInvoice = Rx<dd.DueData?>(null);
+  RxList<dd.DueData?> dueInvoice = RxList<dd.DueData?>([]);
 
   //Selected Party
   Rx<dlm.DueParty?> selectedParty = Rx<dlm.DueParty?>(null);
@@ -119,11 +121,11 @@ class DueCollectionController extends GetxController {
   RxNum remainingDue = RxNum(0);
   void handleDueCalculation(String value) {
     num _paidPaidAmount = num.tryParse(value) ?? 0;
-    num _dueAmount = (dueInvoice.value == null &&
-            (selectedParty.value != null &&
-                (selectedParty.value?.balance ?? 0) < 0))
-        ? (selectedParty.value?.balance ?? 0).abs()
-        : dueInvoice.value?.currentDueAmount ?? 0;
+
+    final _dueAmount = dueInvoice.fold<num>(0, (p, eV) {
+      if (eV == null) return ((selectedParty.value?.balance ?? 0).abs()) + p;
+      return p + (eV.currentDueAmount ?? 0);
+    });
 
     if (_paidPaidAmount > _dueAmount) {
       paidAmountController.clear();
@@ -231,14 +233,24 @@ class DueCollectionController extends GetxController {
         break;
     }
 
+    num _paidAmount = 0;
+    if (dueInvoice.length > 1) {
+      _paidAmount = dueInvoice.fold<num>(0, (p, eV) {
+        if (eV == null) return ((selectedParty.value?.balance ?? 0).abs()) + p;
+        return p + (eV.currentDueAmount ?? 0);
+      });
+    } else {
+      _paidAmount = num.tryParse(paidAmountController.text.removeComma) ?? 0;
+    }
+
     await Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await dueListRepo.collectDue(
           isSaleDue: selectedParty.value?.partyType != '1',
-          dueId: dueInvoice.value?.invoiceID,
+          dueInvoice: dueInvoice,
           userID: userInfoRepo.userInfo!.id!,
           partyId: selectedParty.value?.id,
-          paidAmount: num.tryParse(paidAmountController.text.removeComma) ?? 0,
+          paidAmount: _paidAmount,
           collectDate: dateController.text.addTimeWithDate(timeController.text),
           paymentTypeID: selectedPaymentType.value!.id,
           bankID: _bankId,
@@ -280,7 +292,6 @@ class DueCollectionController extends GetxController {
   //-------Handle Due Collection--------//
 
   //-------Update Dependency--------//
-
   Future<void> _updateDependency() async {
     if (Get.isRegistered<SalesListController>()) {
       await Future.sync(
@@ -341,6 +352,14 @@ class DueCollectionController extends GetxController {
 
       await handleSingleCollect();
       update();
+    });
+
+    ever(dueInvoice, (callback) {
+      final _totalDue = callback.fold<num>(0, (p, eV) {
+        if (eV == null) return ((selectedParty.value?.balance ?? 0).abs()) + p;
+        return p + (eV.currentDueAmount ?? 0);
+      });
+      invoiceDueAmount(_totalDue);
     });
 
     super.onInit();

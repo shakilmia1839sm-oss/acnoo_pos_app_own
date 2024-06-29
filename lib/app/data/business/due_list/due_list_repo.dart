@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
+import 'package:electronics_pos/app/modules/quick_access/due/model/due_model.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -111,7 +113,7 @@ class _DueListRepository {
   }
 
   Future<Map<String, dynamic>?> collectDue({
-    int? dueId,
+    required List<DueData?> dueInvoice,
     int? partyId,
     bool isSaleDue = true,
     required int userID,
@@ -127,7 +129,6 @@ class _DueListRepository {
   }) async {
     String _token = await _getJWT();
     dio.FormData _dueData = dio.FormData.fromMap({
-      (isSaleDue ? "sale_id" : 'purchase_id'): dueId,
       "party_id": partyId,
       "user_id": userID,
       "amount": paidAmount,
@@ -138,36 +139,48 @@ class _DueListRepository {
       "note": note,
       if (image != null) "image": await dio.MultipartFile.fromFile(image.path),
     });
+    if (dueInvoice.isNotEmpty) {
+      for (int i = 0; i < dueInvoice.length; i++) {
+        final _invoice = dueInvoice[i];
+        final _keyName = (isSaleDue ? "sale_id[$i]" : 'purchase_id[$i]');
+        _dueData.fields.add(
+          MapEntry(
+            _keyName,
+            _invoice == null ? '' : _invoice.invoiceID.toString(),
+          ),
+        );
+      }
+    }
 
     Map<String, String> reqRes = {};
     for (var field in _dueData.fields) {
       reqRes[field.key] = field.value;
     }
-    print(reqRes);
+    log(jsonEncode(reqRes));
 
-    try {
-      dio.Response response = await _dioClient.post(
-        _apiConf.baseUrl +
-            (isSaleDue ? _apiConf.dueCollect : _apiConf.duePayment),
-        options: dio.Options(
-          headers: {
-            "Authorization": "Bearer $_token",
-            "Accept": "application/json",
-          },
-        ),
-        data: _dueData,
-      );
-      print('Due status${response.statusCode}');
-      return {
-        "statusCode": response.statusCode,
-        "message": response.data,
-      };
-    } on dio.DioException catch (e) {
-      return {
-        "statusCode": -1,
-        "message": e.response?.data,
-      };
-    }
+    // try {
+    //   dio.Response response = await _dioClient.post(
+    //     _apiConf.baseUrl +
+    //         (isSaleDue ? _apiConf.dueCollect : _apiConf.duePayment),
+    //     options: dio.Options(
+    //       headers: {
+    //         "Authorization": "Bearer $_token",
+    //         "Accept": "application/json",
+    //       },
+    //     ),
+    //     data: _dueData,
+    //   );
+    //   print('Due status${response.statusCode}');
+    //   return {
+    //     "statusCode": response.statusCode,
+    //     "message": response.data,
+    //   };
+    // } on dio.DioException catch (e) {
+    //   return {
+    //     "statusCode": -1,
+    //     "message": e.response?.data,
+    //   };
+    // }
   }
 
   Future<bool> getDueCollectionList() async {

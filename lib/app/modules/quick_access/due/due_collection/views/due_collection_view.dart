@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -8,6 +8,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
+
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
@@ -18,6 +19,7 @@ import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../../model/due_model.dart' as dd;
 import '../controllers/due_collection_controller.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 part '../widgets/_invoice_selector_dialog.dart';
 
@@ -102,107 +104,62 @@ class DueCollectionView extends StatelessWidget {
                                                 labelText: LangKeys.invoice.tr,
                                               ),
                                               child: Text(
-                                                controller.dueInvoice.value
+                                                (controller
+                                                        .dueInvoice
+                                                        .firstOrNull
                                                         ?.invoiceNumber
                                                         ?.split('--')
                                                         .join('') ??
-                                                    LangKeys.partyDue.tr,
+                                                    LangKeys.partyDue.tr),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
                                             )
-                                          : ObxValue(
-                                              (selectedInvoice) =>
-                                                  DropdownButtonFormField2<
-                                                      dd.DueData?>(
-                                                isExpanded: true,
-                                                style: AcnooDropdownStyle
-                                                    .textStyle,
-                                                iconStyleData:
-                                                    AcnooDropdownStyle
-                                                        .iconStyle,
-                                                buttonStyleData:
-                                                    AcnooDropdownStyle
-                                                        .buttonStyle,
-                                                dropdownStyleData:
-                                                    AcnooDropdownStyle
-                                                        .dropdownStyle,
-                                                menuItemStyleData:
-                                                    AcnooDropdownStyle
-                                                        .menuItemStyle,
-                                                hint: Text(
-                                                  LangKeys.selectInvoice.tr,
-                                                ),
-                                                value: selectedInvoice.value,
-                                                items: controller.selectedParty
-                                                            .value ==
-                                                        null
-                                                    ? []
-                                                    : [
-                                                        if (controller
-                                                                .selectedParty
-                                                                .value
-                                                                ?.balance
-                                                                ?.isNegative ??
-                                                            false)
-                                                          DropdownMenuItem<
-                                                              dd.DueData?>(
-                                                            child: Text(
-                                                              LangKeys
-                                                                  .partyDue.tr,
-                                                            ),
-                                                            value: null,
-                                                          ),
-                                                        ...controller
-                                                            .partyDueData
-                                                            .map(
-                                                          (element) =>
-                                                              DropdownMenuItem<
-                                                                  dd.DueData?>(
-                                                            child: Text(
-                                                              element.invoiceNumber ??
-                                                                  '',
-                                                            ),
-                                                            value: element,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                onChanged: (value) {
-                                                  FocusScope.of(context)
-                                                      .unfocus();
-
-                                                  if (value == null) {
-                                                    final party = controller
-                                                        .selectedParty.value;
-                                                    if (party != null &&
-                                                        (party.balance
-                                                                ?.isNegative ??
-                                                            false)) {
-                                                      controller
-                                                          .invoiceDueAmount(
-                                                              party.balance!
-                                                                  .abs());
-                                                    } else {
-                                                      controller
-                                                          .invoiceDueAmount(
-                                                        0.0,
-                                                      );
-                                                    }
-                                                  } else {
-                                                    controller.invoiceDueAmount(
-                                                      value.currentDueAmount ??
-                                                          0.0,
-                                                    );
+                                          : InkWell(
+                                              onTap: () =>
+                                                  _handleSelectingInvoice(
+                                                context,
+                                                controller,
+                                              ),
+                                              child:
+                                                  FormField<List<dd.DueData?>>(
+                                                key: controller.invoiceState,
+                                                initialValue:
+                                                    controller.dueInvoice,
+                                                autovalidateMode:
+                                                    AutovalidateMode
+                                                        .onUserInteraction,
+                                                validator: (value) {
+                                                  if (value == null ||
+                                                      value.isEmpty) {
+                                                    return 'Select Invoice';
                                                   }
-
-                                                  controller.remainingDue(0);
-                                                  selectedInvoice.value = value;
-                                                  controller
-                                                      .paidAmountController
-                                                      .clear();
+                                                  return null;
+                                                },
+                                                builder: (field) {
+                                                  return InputDecorator(
+                                                    decoration: InputDecoration(
+                                                      hintText:
+                                                          LangKeys.invoice.tr,
+                                                      labelText: LangKeys
+                                                          .selectInvoice.tr,
+                                                      suffixIcon:
+                                                          AcnooDropdownStyle
+                                                              .iconStyle.icon,
+                                                      errorText:
+                                                          field.errorText,
+                                                    ),
+                                                    child: Text(
+                                                      controller
+                                                          .dueInvoice.length
+                                                          .toString(),
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                  );
                                                 },
                                               ),
-                                              controller.dueInvoice,
                                             ),
                                     ),
                                     RSizedBox.horizontal(16),
@@ -446,7 +403,7 @@ class DueCollectionView extends StatelessWidget {
                                         ],
                                         onSearchTextChanged: (query) {
                                           controller.selectedParty.value = null;
-                                          controller.dueInvoice.value = null;
+                                          controller.dueInvoice.clear();
                                           controller.partyDueData.clear();
                                           controller.searchKey(query);
 
@@ -496,7 +453,7 @@ class DueCollectionView extends StatelessWidget {
                                               .toList();
                                         },
                                         onSuggestionTap: (selected) {
-                                          controller.dueInvoice.value = null;
+                                          controller.dueInvoice.clear();
                                           controller.remainingDue.value = 0;
                                           FocusScope.of(context).unfocus();
                                           controller
@@ -554,11 +511,12 @@ class DueCollectionView extends StatelessWidget {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            (controller.dueInvoice.value ==
-                                                        null &&
-                                                    controller.selectedParty
-                                                            .value !=
-                                                        null)
+                                            // (controller.dueInvoice.value ==
+                                            //             null &&
+                                            //         controller.selectedParty
+                                            //                 .value !=
+                                            //             null)
+                                            1 == 1
                                                 ? LangKeys.partyDue.tr
                                                 : LangKeys.invoiceDue.tr,
                                             style: AcnooTextStyle.kSubtitleText
@@ -591,17 +549,64 @@ class DueCollectionView extends StatelessWidget {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Text(
-                                            LangKeys.received.tr,
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                              fontSize: 16.spMax,
-                                              fontWeight: FontWeight.w500,
-                                            ),
+                                          Row(
+                                            children: [
+                                              // Received Checkbox
+                                              RSizedBox(
+                                                height: 16,
+                                                width: 16,
+                                                child: ObxValue(
+                                                  (isReceived) {
+                                                    final _isMultiDue =
+                                                        controller.dueInvoice
+                                                                .length >
+                                                            1;
+                                                    return Checkbox(
+                                                      activeColor: _isMultiDue
+                                                          ? AcnooAppColors.k03
+                                                          : null,
+                                                      value: _isMultiDue
+                                                          ? true
+                                                          : isReceived.value,
+                                                      onChanged: (value) {
+                                                        isReceived(value);
+                                                        controller
+                                                            .paidAmountController
+                                                            .text = (isReceived
+                                                                    .value
+                                                                ? controller
+                                                                    .remainingDue
+                                                                    .value
+                                                                : 0)
+                                                            .addCommaSeparator;
+                                                      },
+                                                      visualDensity:
+                                                          const VisualDensity(
+                                                        horizontal: -4,
+                                                        vertical: -4,
+                                                      ),
+                                                    );
+                                                  },
+                                                  controller.isReceived,
+                                                ),
+                                              ).marginOnly(right: 8.w),
+                                              Text(
+                                                LangKeys.received.tr,
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 16.spMax,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                           RSizedBox(
                                             width: 178,
                                             child: TextFormField(
+                                              readOnly:
+                                                  controller.dueInvoice.length >
+                                                      1,
                                               controller: controller
                                                   .paidAmountController,
                                               keyboardType:
@@ -1016,5 +1021,28 @@ class DueCollectionView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _handleSelectingInvoice(
+    BuildContext context,
+    DueCollectionController controller,
+  ) async {
+    final _result = await showDialog(
+      context: context,
+      builder: (popupContext) => __InvoiceSelectorDialog(
+        dueList: [
+          if (controller.selectedParty.value?.balance?.isNegative ?? false)
+            null,
+          ...controller.partyDueData,
+        ],
+        selectedList: controller.dueInvoice,
+        onSave: (selectedList) {
+          controller.dueInvoice(selectedList);
+        },
+      ),
+    );
+    print(_result);
+    controller.update();
+    return;
   }
 }
