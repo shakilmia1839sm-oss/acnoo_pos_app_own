@@ -264,4 +264,17 @@ abstract class LangKeys {
   static const enterIncomeName = "Enter income name";
   static const pleaseEnterIncomeName = "Please enter income name";
   static const pleaseSelectIncomeCategory = "Please select income category";
+  static const unableToGeneratePdfPleaseTryAgain = "Unable to generate pdf! please try again.";
+  static const saleReturnReport = "Sale Return Report";
+  static const partyType = "Party Type*";
+  static const all = "All";
+  static const supplier = "Supplier";
+  static const dealer = "Dealer";
+  static const retailer = "Retailer";
+  static const wholeSeller = "Wholesaler";
+  static const partyId = "partyId";
+  static const partyName = "partyName";
+  static const due = "Due";
+  static const advance = "Advance";
+  static const ledgerListReport = "Ledger List Report";
 }

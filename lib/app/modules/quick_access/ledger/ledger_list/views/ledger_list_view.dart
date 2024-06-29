@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -28,7 +29,7 @@ class LedgerListView extends StatelessWidget {
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
               appBar: AppBar(
-                title: Text(controller.appbarTitle ?? 'Ledger'),
+                title: Text(controller.appbarTitle ?? LangKeys.ledger.tr),
                 actions: !(controller.fromReport)
                     ? null
                     : [
@@ -49,12 +50,12 @@ class LedgerListView extends StatelessWidget {
                                     return showScaffoldToast(
                                       context: context,
                                       message:
-                                          'Unable to generate pdf! please try again.',
+                                          LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                                     );
                                   }
                                   await Share.shareXFiles(
                                     [XFile(_path)],
-                                    text: 'Sale Return Report',
+                                    text: LangKeys.saleReturnReport.tr,
                                   );
                                 },
                               )
@@ -81,13 +82,13 @@ class LedgerListView extends StatelessWidget {
                     builder: (context) => AcnooFilterBottomSheet<int?>(
                       filters: [
                         AcnooCustomFilters(
-                          title: 'Party Type*',
+                          title: LangKeys.partyType.tr,
                           filterItems: {
-                            null: 'All',
-                            1: 'Supplier',
-                            2: 'Dealer',
-                            3: 'Retailer',
-                            4: 'Wholesaler',
+                            null: LangKeys.all.tr,
+                            1: LangKeys.supplier.tr,
+                            2: LangKeys.dealer.tr,
+                            3: LangKeys.retailer.tr,
+                            4: LangKeys.wholeSeller.tr,
                           }
                               .entries
                               .map(
@@ -100,10 +101,10 @@ class LedgerListView extends StatelessWidget {
                         ),
                       ],
                       selectedValues: {
-                        'Party Type*': controller.selectedPartyType,
+                        '${LangKeys.partyType.tr}': controller.selectedPartyType,
                       },
                       onChanged: (value) {
-                        controller.selectedPartyType = value?['Party Type*'];
+                        controller.selectedPartyType = value?[LangKeys.partyType.tr];
                         controller.pagingController.refresh();
                       },
                     ),
@@ -133,8 +134,8 @@ class LedgerListView extends StatelessWidget {
                               _ => '/ledger-details',
                             },
                             arguments: {
-                              'partyId': item?.id,
-                              'partyName': item?.name,
+                              LangKeys.partyId.tr: item?.id,
+                              LangKeys.partyName.tr: item?.name,
                             },
                           ),
                         );
@@ -200,11 +201,11 @@ class LedgerListView extends StatelessWidget {
               Flexible(
                 child: Text(
                   switch (partyType) {
-                    1 => 'Supplier',
-                    2 => 'Dealer',
-                    3 => 'Retailer',
-                    4 => 'Wholesaler',
-                    _ => 'Retailer',
+                      1 => LangKeys.supplier.tr,
+                    2 => LangKeys.dealer.tr,
+                    3 => LangKeys.retailer.tr,
+                    4 => LangKeys.wholeSeller.tr,
+                    _ => LangKeys.retailer.tr,
                   },
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: switch (partyType) {
@@ -219,7 +220,7 @@ class LedgerListView extends StatelessWidget {
               ),
               Flexible(
                 child: Text(
-                  closingBalance <= 0 ? 'Due' : 'Advance',
+                  closingBalance <= 0 ? LangKeys.due.tr : LangKeys.advance.tr,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: closingBalance <= 0
                             ? AcnooAppColors.k05
