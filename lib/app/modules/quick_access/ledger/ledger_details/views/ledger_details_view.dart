@@ -190,7 +190,7 @@ class LedgerDetailsView extends StatelessWidget {
                                   : 'N/A',
                               invoiceDate: item.transactionableDate!,
                               calcValues: <String, num>{
-                                "Total": switch (item.transactionableType
+                                LangKeys.total.tr: switch (item.transactionableType
                                     ?.trim()
                                     .toLowerCase()) {
                                   // For Sale & Purchase
@@ -204,7 +204,7 @@ class LedgerDetailsView extends StatelessWidget {
                                     item.transactionable?.dueAmount ?? 0,
                                   _ => 0,
                                 },
-                                "Paid": switch (item.transactionableType
+                                LangKeys.paid.tr: switch (item.transactionableType
                                     ?.trim()
                                     .toLowerCase()) {
                                   // For Sale & Purchase
@@ -218,7 +218,7 @@ class LedgerDetailsView extends StatelessWidget {
                                     item.transactionable?.amount ?? 0,
                                   _ => 0,
                                 },
-                                "Due": switch (item.transactionableType
+                                LangKeys.due.tr: switch (item.transactionableType
                                     ?.trim()
                                     .toLowerCase()) {
                                   // For Sale & Purchase
