@@ -9,6 +9,7 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../controllers/loss_profit_info_controller.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 class LossProfitInfoView extends StatelessWidget {
   const LossProfitInfoView({super.key});
@@ -47,7 +48,7 @@ class LossProfitInfoView extends StatelessWidget {
                   amount: controller.lossProfit?.saleDetails
                           ?.fold<num>(0, (p, e) => p + (e.quantity ?? 0)) ??
                       0,
-                  title: 'Total Qty',
+                  title: LangKeys.totalQuantity.tr,
                   bgColor: Color(0xffFFECD7),
                   showDollaSign: false,
                 ),
@@ -65,7 +66,7 @@ class LossProfitInfoView extends StatelessWidget {
                           ) ??
                           0)
                       .abs(),
-                  title: 'Total Profit',
+                  title: LangKeys.totalProfit.tr,
                   bgColor: Color(0xffD7FFEE),
                 ),
               ),
@@ -82,7 +83,7 @@ class LossProfitInfoView extends StatelessWidget {
                           ) ??
                           0)
                       .abs(),
-                  title: 'Total Loss',
+                  title: LangKeys.totalLoss.tr,
                   bgColor: Color(0xffFFD9D9),
                 ),
               ),
@@ -98,7 +99,7 @@ class LossProfitInfoView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Send To',
+                        LangKeys.sendTo.tr,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
@@ -114,7 +115,7 @@ class LossProfitInfoView extends StatelessWidget {
                             ),
                       ),
                       Text(
-                        "Mobile : ${controller.lossProfit?.party?.phone ?? 'N/A'}",
+                        "${LangKeys.mobile.tr} : ${controller.lossProfit?.party?.phone ?? 'N/A'}",
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontSize: 13,
                               color: AcnooAppColors.kParagraphColor,
@@ -184,10 +185,10 @@ class LossProfitInfoView extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: {
-                            "Product": TextAlign.start,
-                            "Quantity": TextAlign.center,
-                            "Profit": TextAlign.center,
-                            "Loss": TextAlign.center,
+                            LangKeys.product.tr: TextAlign.start,
+                            LangKeys.qty.tr: TextAlign.center,
+                            LangKeys.profit.tr: TextAlign.center,
+                            LangKeys.loss.tr: TextAlign.center,
                           }
                               .entries
                               .map(

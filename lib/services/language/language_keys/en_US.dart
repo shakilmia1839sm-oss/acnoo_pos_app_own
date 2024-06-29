@@ -265,4 +265,8 @@ Map<String, String> _en_US = {
   LangKeys.total: "Total",
   LangKeys.fullReturn: "Full Return",
   LangKeys.lossOrProfitReports: "Loss/Profit Report",
+  LangKeys.totalQuantity: "Total Quantity",
+  LangKeys.sendTo: "Send To",
+  LangKeys.mobile: "Mobile",
+  LangKeys.product: "Product",
 };

@@ -292,4 +292,8 @@ abstract class LangKeys {
   static const total = "Total";
   static const fullReturn = "Full Return";
   static const lossOrProfitReports = "Loss/Profit Report";
+  static const totalQuantity = "Total Quantity";
+  static const sendTo = "Send To";
+  static const mobile = "Mobile";
+  static const product = "Product";
 }
