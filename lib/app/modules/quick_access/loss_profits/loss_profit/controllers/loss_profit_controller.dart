@@ -11,6 +11,7 @@ import '../../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 class LossProfitController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;
@@ -113,10 +114,10 @@ class LossProfitController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.lossOrProfitReports.tr);
   }
 
   Future<void> getPdfReturnPurchaseReportExcel() async {
@@ -133,9 +134,9 @@ class LossProfitController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.lossOrProfitReports.tr);
   }
 }

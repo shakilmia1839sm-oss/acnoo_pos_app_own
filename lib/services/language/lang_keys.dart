@@ -285,4 +285,11 @@ abstract class LangKeys {
   static const to = "To";
   static const select = "Select";
   static const partyLedgerDetailsReport = "Party Ledger Details Report";
+  static const lossOrProfitDetails = "Loss/Profit Details";
+  static const newSales = "New Sales";
+  static const profit = "Profit";
+  static const loss = "Loss";
+  static const total = "Total";
+  static const fullReturn = "Full Return";
+  static const lossOrProfitReports = "Loss/Profit Report";
 }
