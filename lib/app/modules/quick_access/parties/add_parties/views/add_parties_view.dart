@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
-
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
@@ -13,9 +12,8 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_parties_controller.dart';
-
+import '../../../../../../services/language/lang_keys.dart';
 part '../widgets/add_parties_drawer.dart';
-
 class AddPartiesView extends StatelessWidget {
   const AddPartiesView({super.key});
 
@@ -26,7 +24,7 @@ class AddPartiesView extends StatelessWidget {
       builder: (controller) => Scaffold(
         key: controller.scaffoldKey,
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Party' : 'Add Party'),
+          title: Text(controller.isEditMode ? LangKeys.editParty.tr : LangKeys.addParty.tr),
           actions: [
             // Settings Drawer Button
             IconButton(
@@ -64,7 +62,7 @@ class AddPartiesView extends StatelessWidget {
               }
             },
             style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text(controller.isEditMode ? 'Update' : 'Save'),
+            child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
           ),
         ),
 
@@ -89,7 +87,6 @@ class AddPartiesView extends StatelessWidget {
                 children: [
                   // Party Required Info Field
                   __buildRequiredFields(context, controller),
-
                   // Party Tabbar
                   Visibility(
                     visible: controller.selectedPartyType != null ||
@@ -106,9 +103,9 @@ class AddPartiesView extends StatelessWidget {
                       child: TabBar(
                         controller: controller.tabController,
                         tabs: [
-                          "Balance",
-                          "Address",
-                          "Reference",
+                          LangKeys.balance.tr,
+                          LangKeys.address.tr,
+                          LangKeys.reference.tr,
                         ].map((_tab) => Tab(child: Text(_tab))).toList(),
                         labelColor: AcnooAppColors.kPrimary,
                         indicator: BoxDecoration(
@@ -160,15 +157,15 @@ class AddPartiesView extends StatelessWidget {
         TextFormField(
           controller: controller.partyNameController,
           decoration: InputDecoration(
-            labelText: 'Party Name*',
-            hintText: 'Enter party name',
+            labelText:  LangKeys.partyNames.tr,
+            hintText: LangKeys.enterPartyName.tr,
           ),
           keyboardType: TextInputType.name,
           textInputAction: TextInputAction.next,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (value) {
             if (value == null || value.isEmpty) {
-              return 'Party name is required';
+              return LangKeys.partyNameIsRequired.tr;
             }
             return null;
           },
@@ -186,14 +183,14 @@ class AddPartiesView extends StatelessWidget {
             dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
             menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
             decoration: InputDecoration(
-              labelText: 'Party Type*',
-              hintText: 'Select party type',
+              labelText: LangKeys.partyTypes.tr,
+              hintText: LangKeys.selectPartyType.tr,
             ),
             items: [
               if (!controller.isEditMode ||
                   controller.editPartyValue?.partyType == '1') ...[
                 DropdownMenuItem(
-                  child: Text("Supplier"),
+                  child: Text(LangKeys.supplier.tr),
                   value: 1,
                 ),
               ],
@@ -201,15 +198,15 @@ class AddPartiesView extends StatelessWidget {
                   (controller.isEditMode &&
                       controller.editPartyValue?.partyType != '1')) ...[
                 DropdownMenuItem(
-                  child: Text("Dealer"),
+                  child: Text(LangKeys.dealer.tr),
                   value: 2,
                 ),
                 DropdownMenuItem(
-                  child: Text("Retailer"),
+                  child: Text(LangKeys.retailer.tr),
                   value: 3,
                 ),
                 DropdownMenuItem(
-                  child: Text("Wholesaler"),
+                  child: Text(LangKeys.wholeSeller.tr),
                   value: 4,
                 ),
               ],
@@ -222,7 +219,7 @@ class AddPartiesView extends StatelessWidget {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             validator: (value) {
               if (value == null) {
-                return 'Party type is required';
+                return LangKeys.partyTypeIsRequired.tr;
               }
               return null;
             },
@@ -235,15 +232,15 @@ class AddPartiesView extends StatelessWidget {
           child: TextFormField(
             controller: controller.partyPhoneController,
             decoration: InputDecoration(
-              labelText: 'Phone Number*',
-              hintText: 'Enter party phone number',
+              labelText: LangKeys.phoneNumber.tr,
+              hintText: LangKeys.enterPartyPhoneNumber.tr,
             ),
             keyboardType: TextInputType.phone,
             textInputAction: TextInputAction.next,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Party phone number is required';
+                return LangKeys.partyPhoneNumberIsRequired.tr;
               }
               return null;
             },
@@ -277,8 +274,8 @@ class __BalanceTab extends StatelessWidget {
                 enabled: !controller.isEditMode &&
                     !(controller.editPartyValue?.hasTransaction ?? false),
                 decoration: InputDecoration(
-                  labelText: 'Opening Balance',
-                  hintText: 'Enter balance',
+                  labelText: LangKeys.openingBalance.tr,
+                  hintText: LangKeys.enterBalance.tr,
                 ),
                 keyboardType: TextInputType.number,
                 inputFormatters: [AcnooInputNumberFormatter.commaSeparator],
@@ -294,11 +291,11 @@ class __BalanceTab extends StatelessWidget {
                 dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
                 menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                 decoration: InputDecoration(
-                  labelText: 'Balance Type',
-                  hintText: 'Select balance type',
+                  labelText: LangKeys.balanceType.tr,
+                  hintText: LangKeys.selectBalanceType.tr,
                 ),
                 value: controller.selectedBalanceType,
-                items: ['Advance', 'Due']
+                items: [LangKeys.advance.tr, LangKeys.due.tr]
                     .map((balType) => DropdownMenuItem<String?>(
                         child: Text(balType), value: balType))
                     .toList(),
@@ -330,8 +327,8 @@ class __BalanceTab extends StatelessWidget {
                   child: TextFormField(
                       controller: controller.creditLimitController,
                       decoration: InputDecoration(
-                        labelText: 'Credit Limit',
-                        hintText: 'Enter credit limit',
+                        labelText: LangKeys.creditLimit.tr,
+                        hintText: LangKeys.enterCreditLimit.tr,
                       ),
                       keyboardType: TextInputType.number,
                       inputFormatters: [
@@ -384,8 +381,8 @@ class __BalanceTab extends StatelessWidget {
                     readOnly: true,
                     controller: controller.asOfDateController,
                     decoration: InputDecoration(
-                      labelText: 'As of Date',
-                      hintText: 'Select Date',
+                      labelText: LangKeys.asOfDate.tr,
+                      hintText: LangKeys.selectDate.tr,
                     ),
                     onTap: () => showDatePicker(
                       context: context,
@@ -422,7 +419,7 @@ class __AddressTab extends StatelessWidget {
 
     if (_isDisabled) {
       return Text(
-        'Address settings is disabled\nfrom drawer settings.',
+        '${LangKeys.addressSettingIsDisabled.tr}\n${LangKeys.fromDrawerSetting.tr}.',
         textAlign: TextAlign.center,
       ).marginSymmetric(vertical: 24);
     } else {
@@ -437,8 +434,8 @@ class __AddressTab extends StatelessWidget {
             child: TextFormField(
               controller: controller.partyAddressController,
               decoration: InputDecoration(
-                labelText: 'Address',
-                hintText: 'Enter party\'s address',
+                labelText: LangKeys.address.tr,
+                hintText: LangKeys.enterPartyAddress.tr,
               ),
               keyboardType: TextInputType.streetAddress,
             ).marginOnly(bottom: 16),
@@ -450,8 +447,8 @@ class __AddressTab extends StatelessWidget {
             child: TextFormField(
               controller: controller.partyEmailController,
               decoration: InputDecoration(
-                labelText: 'Email',
-                hintText: 'Enter party email address',
+                labelText: LangKeys.email.tr,
+                hintText: LangKeys.enterPartyEmailAddress.tr,
               ),
               keyboardType: TextInputType.streetAddress,
             ).marginOnly(bottom: 16),
@@ -462,7 +459,7 @@ class __AddressTab extends StatelessWidget {
             visible: (controller.drawerSettings["address"]?["nid_passport"] ??
                 false),
             child: Text(
-              'NID/Passport',
+              LangKeys.nidOrPassword.tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
@@ -552,7 +549,7 @@ class __ReferenceTab extends StatelessWidget {
         !(controller.drawerSettings["reference"]?["reference"] ?? false);
     if (_isDisabled) {
       return Text(
-        'Reference settings is disabled\nfrom drawer settings.',
+        '${LangKeys.referenceSettingIsDisabled.tr}\n${LangKeys.fromDrawerSetting.tr}',
         textAlign: TextAlign.center,
       ).marginSymmetric(vertical: 24);
     } else {
@@ -568,7 +565,7 @@ class __ReferenceTab extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text.rich(
                   TextSpan(
-                    text: 'Reference  ',
+                    text: '${LangKeys.reference.tr}  ',
                     children: [
                       TextSpan(
                         text: '(${controller.partyReferences.length} of 3)',
@@ -613,7 +610,7 @@ class __ReferenceTab extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Add Reference',
+                  LangKeys.addReference.tr,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontSize: 18,
                       ),
@@ -625,14 +622,14 @@ class __ReferenceTab extends StatelessWidget {
             TextFormField(
               controller: controller.referenceFullNameController,
               decoration: InputDecoration(
-                labelText: 'Full Name*',
-                hintText: 'Enter full name',
+                labelText: LangKeys.fullName.tr,
+                hintText: LangKeys.enterFullName.tr,
               ),
               keyboardType: TextInputType.name,
               // autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Reference name is required';
+                  return LangKeys.referenceNameIsRequired.tr;
                 }
                 return null;
               },
@@ -642,14 +639,14 @@ class __ReferenceTab extends StatelessWidget {
             TextFormField(
               controller: controller.referencePhoneNumberController,
               decoration: InputDecoration(
-                labelText: 'Mobile Number*',
-                hintText: 'Enter mobile number',
+                labelText: LangKeys.mobileNumber.tr,
+                hintText: LangKeys.enterMobileNumber.tr,
               ),
               keyboardType: TextInputType.phone,
               // autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Reference mobile number required';
+                  return LangKeys.referenceMobileNumberIsRequired.tr;
                 }
                 return null;
               },
@@ -659,8 +656,8 @@ class __ReferenceTab extends StatelessWidget {
             TextFormField(
               controller: controller.referenceEmailAddressController,
               decoration: InputDecoration(
-                labelText: 'Email',
-                hintText: 'Enter email',
+                labelText: LangKeys.email.tr,
+                hintText: LangKeys.enterEmail.tr,
               ),
               keyboardType: TextInputType.emailAddress,
             ).marginOnly(bottom: 16),
@@ -669,15 +666,15 @@ class __ReferenceTab extends StatelessWidget {
             TextFormField(
               controller: controller.referenceAddressController,
               decoration: InputDecoration(
-                labelText: 'Address',
-                hintText: 'Enter address',
+                labelText: LangKeys.address.tr,
+                hintText: LangKeys.enterAddress.tr,
               ),
               keyboardType: TextInputType.streetAddress,
             ).marginOnly(bottom: 16),
 
             // Reference NID
             Text(
-              'NID/Passport',
+              LangKeys.nidOrPassword.tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
@@ -788,8 +785,8 @@ class __ReferenceTab extends StatelessWidget {
                   ).marginOnly(right: 6),
                   Text(
                     controller.referenceEditModel == null
-                        ? 'Add Reference'
-                        : 'Update Reference',
+                        ? LangKeys.addReference.tr
+                        : LangKeys.updateReference.tr,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],

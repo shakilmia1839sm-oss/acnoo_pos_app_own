@@ -38,7 +38,7 @@ class __AddPartiesDrawerSettings extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        'Party Settings',
+                        LangKeys.partySetting.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 16.fWidth(_size),
                           fontWeight: FontWeight.w500,
@@ -69,7 +69,7 @@ class __AddPartiesDrawerSettings extends StatelessWidget {
                                 horizontal: 4.fWidth(_size),
                               ),
                               child: Text(
-                                'Balance',
+                                LangKeys.balance.tr,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -107,7 +107,7 @@ class __AddPartiesDrawerSettings extends StatelessWidget {
                                 horizontal: 4.fWidth(_size),
                               ),
                               child: Text(
-                                'Party Address',
+                                LangKeys.partyAddress.tr,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -145,7 +145,7 @@ class __AddPartiesDrawerSettings extends StatelessWidget {
                                 horizontal: 4.fWidth(_size),
                               ),
                               child: Text(
-                                'Reference',
+                                LangKeys.reference.tr,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),

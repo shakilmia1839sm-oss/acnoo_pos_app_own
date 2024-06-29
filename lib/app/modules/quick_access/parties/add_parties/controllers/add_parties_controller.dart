@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -103,7 +104,7 @@ class AddPartiesController extends GetxController
   // Balance Fields
   late final openingBalanceController = TextEditingController();
   late final creditLimitController = TextEditingController();
-  String? selectedBalanceType = 'Advance';
+  String? selectedBalanceType = LangKeys.advance.tr;
   late final asOfDateController = TextEditingController();
 
   // Address Fields

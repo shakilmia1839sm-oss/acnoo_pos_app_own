@@ -51,7 +51,7 @@ class PartiesListView extends StatelessWidget {
               controller.handleSearch(query: controller.searchController.text);
             }),
             style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('+ ${LangKeys.addParty.tr}'),
+            child: Text('+ ${LangKeys.addParties.tr}'),
           ),
         ),
 

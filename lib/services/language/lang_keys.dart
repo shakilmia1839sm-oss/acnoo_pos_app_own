@@ -224,10 +224,12 @@ abstract class LangKeys {
   static const allExpense = "All Expense";
   static const expenseCategory = "Expense Category";
   static const createExpense = "Create Expense";
-  static const areYouSureYouWantToDeleteThisIncome = "Are you sure you want to delete this income?";
+  static const areYouSureYouWantToDeleteThisIncome =
+      "Are you sure you want to delete this income?";
   static const totalCategory = "Total Category";
   static const noCategoryFound = "No category found";
-  static const areYouSureYouWantToDeleteThisCategory = "Are you sure you want to delete this category?";
+  static const areYouSureYouWantToDeleteThisCategory =
+      "Are you sure you want to delete this category?";
   static const addCategory = "Add Category";
   static const editCategory = "Edit Category";
   static const categoryName = "Category Name";
@@ -264,7 +266,8 @@ abstract class LangKeys {
   static const enterIncomeName = "Enter income name";
   static const pleaseEnterIncomeName = "Please enter income name";
   static const pleaseSelectIncomeCategory = "Please select income category";
-  static const unableToGeneratePdfPleaseTryAgain = "Unable to generate pdf! please try again.";
+  static const unableToGeneratePdfPleaseTryAgain =
+      "Unable to generate pdf! please try again.";
   static const saleReturnReport = "Sale Return Report";
   static const partyType = "Party Type*";
   static const all = "All";
@@ -297,10 +300,44 @@ abstract class LangKeys {
   static const mobile = "Mobile";
   static const product = "Product";
   static const partyList = "Party List";
-  static const addParty = "Add Parties";
+  static const addParties = "Add Parties";
   static const partyTypes = "Party Type";
   static const noPartiesFound = "No parties found!";
-  static const areYouSureYouWantToDeleteThisParty = "Are you sure you want to delete this party?";
+  static const areYouSureYouWantToDeleteThisParty =
+      "Are you sure you want to delete this party?";
   static const payment = "Payment";
   static const collect = "Collect";
+  static const editParty = "Edit Party";
+  static const addParty = "Add Party";
+  static const address = "Address";
+  static const reference = "Reference";
+  static const partyNames = "Party Name*";
+  static const enterPartyName = "Enter party name";
+  static const partyNameIsRequired = "Party name is required";
+  static const selectPartyType = "Select party type";
+  static const partyTypeIsRequired = "Party type is required";
+  static const phoneNumber = "Phone Number*";
+  static const enterPartyPhoneNumber = "Enter party phone number";
+  static const partyPhoneNumberIsRequired = "Party phone number is required";
+  static const balanceType = "Balance Type";
+  static const selectBalanceType = "Select balance type";
+  static const creditLimit = "Credit Limit";
+  static const enterCreditLimit = "Enter credit limit";
+  static const asOfDate = "As of Date";
+  static const addressSettingIsDisabled = "Address settings is disabled";
+  static const fromDrawerSetting = "from drawer settings";
+  static const enterPartyAddress = "Enter party's address";
+  static const enterPartyEmailAddress = "Enter party email address";
+  static const nidOrPassword = "NID/Passport";
+  static const referenceSettingIsDisabled = "Reference settings is disabled";
+  static const addReference = "Add Reference";
+  static const fullName = "Full Name";
+  static const enterFullName = "Enter Full Name";
+  static const referenceNameIsRequired = "Reference name is required";
+  static const mobileNumbers = "Mobile Number*";
+  static const referenceMobileNumberIsRequired = "Reference mobile number required";
+  static const enterAddress = "Enter Address";
+  static const updateReference = "Update Reference";
+  static const partySetting = "Party Settings";
+  static const partyAddress = "Party Address";
 }
