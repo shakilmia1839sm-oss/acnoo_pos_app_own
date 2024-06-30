@@ -471,15 +471,15 @@ class DueCollectionView extends StatelessWidget {
                                               .selectedParty(selected.item);
                                           controller.getPartyDue(selected.item);
 
-                                          if (selected
-                                                  .item?.balance?.isNegative ??
-                                              false) {
-                                            controller.invoiceDueAmount(
-                                              selected.item?.balance?.abs(),
-                                            );
-                                          } else {
-                                            controller.invoiceDueAmount(0);
-                                          }
+                                          // if (selected
+                                          //         .item?.balance?.isNegative ??
+                                          //     true) {
+                                          //   controller.invoiceDueAmount(
+                                          //     selected.item?.balance?.abs(),
+                                          //   );
+                                          // } else {
+                                          controller.invoiceDueAmount(0);
+                                          // }
                                         },
                                       ),
                                       controller.customerList,
